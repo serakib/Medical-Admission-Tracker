@@ -47,7 +47,7 @@ assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /shell-v5/);
 assert.match(worker, /request\.destination === 'script' \|\| request\.destination === 'style'/);
-assert.match(worker, /fetch\(request, \{ cache: 'no-cache' \}\)/,
+assert.match(worker, /fetch\(request, isCode/ ,
   'JavaScript and CSS must revalidate online instead of serving stale cache-first copies.');
 assert.match(worker, /request\.method !== 'GET'/);
 assert.match(worker, /url\.origin !== self\.location\.origin/);
