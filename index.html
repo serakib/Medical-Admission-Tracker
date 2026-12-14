@@ -343,30 +343,53 @@ box-shadow: none;
             background: rgba(2, 6, 23, .72); backdrop-filter: blur(7px);
         }
         .site-feedback-dialog {
-            width: min(520px, 100%); max-height: min(88vh, 760px); overflow: auto;
+            width: min(560px, 100%); max-height: min(88vh, 760px); overflow: auto;
             padding: 24px; border: 1px solid #dbe5e1; border-radius: 24px;
             background: #fff; color: #172033; box-shadow: 0 24px 80px rgba(0,0,0,.32);
         }
-        .site-feedback-header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-        .site-feedback-header h2 { margin: 0; font-size: 1.45rem; font-weight: 850; }
-        .site-feedback-header p { margin: 6px 0 0; color: #64748b; font-size: .9rem; line-height: 1.6; }
+        .site-feedback-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+        .site-feedback-heading { display: flex; align-items: center; gap: 12px; }
+        .site-feedback-mark {
+            display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px;
+            border-radius: 15px; background: #ecfdf5; color: #047857; font-size: 19px;
+        }
+        .site-feedback-header h2 { margin: 0; font-size: 1.35rem; font-weight: 850; }
+        .site-feedback-header p { margin: 4px 0 0; color: #64748b; font-size: .86rem; line-height: 1.5; }
         .site-feedback-close {
             display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px;
             border: 1px solid #dbe5e1; border-radius: 12px; background: #f8fafc;
             color: #475569; font-size: 18px; cursor: pointer;
         }
+        .site-feedback-conversation { display: grid; gap: 14px; margin-top: 22px; }
+        .site-feedback-prompt {
+            display: flex; align-items: flex-start; gap: 11px; padding: 15px;
+            border: 1px solid #e2e8f0; border-radius: 18px 18px 18px 5px; background: #f8fafc;
+        }
+        .site-feedback-prompt-mark {
+            display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px;
+            border-radius: 50%; background: #d1fae5; color: #047857; font-size: 13px;
+        }
+        .site-feedback-prompt p { margin: 4px 0 0; color: #334155; font-size: .94rem; line-height: 1.55; }
+        .site-feedback-question { margin: 2px 0 0 41px; color: #64748b; font-size: .8rem; font-weight: 750; }
+        .site-feedback-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-left: 41px; }
+        .site-feedback-choice {
+            min-height: 36px; padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 999px;
+            background: #fff; color: #334155; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer;
+            transition: background .16s ease, border-color .16s ease, color .16s ease;
+        }
+        .site-feedback-choice:hover { border-color: #34d399; background: #f0fdf4; }
+        .site-feedback-choice[aria-pressed="true"] { border-color: #059669; background: #ecfdf5; color: #047857; }
         .site-feedback-like-row {
-            display: flex; align-items: center; justify-content: space-between; gap: 14px;
-            margin: 20px 0; padding: 14px 16px; border: 1px solid #e2e8f0;
-            border-radius: 16px; background: #f8fafc;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 15px; background: #fff;
         }
         .site-feedback-like-copy { display: flex; flex-direction: column; gap: 3px; }
-        .site-feedback-like-copy strong { font-size: .92rem; }
-        .site-feedback-like-copy span { color: #64748b; font-size: .78rem; }
+        .site-feedback-like-copy strong { font-size: .84rem; }
+        .site-feedback-like-copy span { color: #64748b; font-size: .74rem; }
         .site-feedback-like-control { display: inline-flex; align-items: center; gap: 9px; }
         .site-feedback-like-button {
-            position: relative; display: flex; flex: 0 0 136px; width: 136px; height: 48px;
-            overflow: hidden; border: 0; border-radius: 16px; background: #1d1d1d;
+            position: relative; display: flex; flex: 0 0 120px; width: 120px; height: 42px;
+            overflow: hidden; border: 0; border-radius: 14px; background: #1d1d1d;
             box-shadow: inset -2px -2px 5px rgba(255,255,255,.2), inset 2px 2px 5px rgba(0,0,0,.1),
                 4px 4px 10px rgba(0,0,0,.4), -2px -2px 8px rgba(255,255,255,.1);
             user-select: none;
@@ -380,15 +403,15 @@ box-shadow: none;
             width: 70%; height: 100%; cursor: pointer;
         }
         .site-feedback-like-button .like-icon {
-            width: 28px; height: 28px; fill: #777; transition: all .2s ease-out;
+            width: 23px; height: 23px; fill: #777; transition: all .2s ease-out;
         }
         .site-feedback-like-button .like-text {
-            color: #fcfcfc; font: 16px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #fcfcfc; font: 14px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         }
         .site-feedback-like-button .like-count {
             position: absolute; right: 0; display: flex; align-items: center; justify-content: center;
             width: 30%; height: 100%; border-left: 2px solid #4e4e4e; color: #a3a3a3;
-            font: 16px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            font: 14px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             font-variant-numeric: tabular-nums; transition: all .5s ease-out;
         }
         .site-feedback-like-button .like-count.two { transform: translateY(40px); }
@@ -415,40 +438,54 @@ box-shadow: none;
             border-left-color: #cbd5e1; color: #64748b;
         }
         html[data-theme="light"] .site-feedback-like-button .on:checked ~ .like-count.two { color: #172033; }
-        .site-feedback-form { display: grid; gap: 11px; }
-        .site-feedback-form label { display: grid; gap: 5px; color: #334155; font-size: .82rem; font-weight: 750; }
-        .site-feedback-form input, .site-feedback-form textarea {
+        .site-feedback-form { display: grid; gap: 10px; }
+        .site-feedback-form > .site-feedback-question { margin-left: 0; }
+        .site-feedback-form textarea, .site-feedback-contact-details input {
             width: 100%; min-width: 0; box-sizing: border-box; padding: 12px 14px;
-            border: 1px solid #cbd5e1; border-radius: 12px; outline: none;
+            border: 1px solid #cbd5e1; border-radius: 15px; outline: none;
             background: #fff; color: #172033; font: inherit; font-size: .92rem;
         }
-        .site-feedback-form textarea { min-height: 120px; resize: vertical; }
-        .site-feedback-form input:focus, .site-feedback-form textarea:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,.12); }
+        .site-feedback-form textarea { min-height: 112px; resize: vertical; }
+        .site-feedback-form textarea:focus, .site-feedback-contact-details input:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,.12); }
+        .site-feedback-form textarea::placeholder { color: #94a3b8; }
+        .site-feedback-composer-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .site-feedback-contact-details { color: #64748b; font-size: .78rem; }
+        .site-feedback-contact-details summary { width: fit-content; cursor: pointer; font-weight: 700; }
+        .site-feedback-contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .site-feedback-contact-fields input { font-size: .82rem !important; padding: 9px 10px !important; }
         .site-feedback-submit {
             display: inline-flex; justify-content: center; align-items: center; gap: 8px;
-            min-height: 46px; border: 0; border-radius: 12px;
+            min-height: 42px; padding: 0 17px; border: 0; border-radius: 14px;
             background: linear-gradient(135deg,#059669,#0284c7); color: #fff;
-            font-weight: 800; cursor: pointer;
+            font-weight: 800; cursor: pointer; white-space: nowrap;
         }
         .site-feedback-submit:disabled { cursor: wait; opacity: .7; }
         .site-feedback-dialog :focus-visible { outline: 3px solid rgba(5,150,105,.55); outline-offset: 3px; }
         .site-feedback-status { min-height: 1.4em; margin: 0; color: #047857; font-size: .82rem; line-height: 1.5; }
         .site-feedback-status.is-error { color: #b91c1c; }
-        .site-feedback-contact-link { justify-self: start; border: 0; padding: 2px 0; background: none; color: #047857; font-size: .82rem; font-weight: 750; text-decoration: underline; cursor: pointer; }
         body.site-feedback-open { overflow: hidden; }
         html.dark .site-feedback-dialog, body.dark .site-feedback-dialog { border-color: #334155; background: #0f172a; color: #e2e8f0; }
         html.dark .site-feedback-header p, body.dark .site-feedback-header p,
+        html.dark .site-feedback-prompt p, body.dark .site-feedback-prompt p,
         html.dark .site-feedback-like-copy span, body.dark .site-feedback-like-copy span { color: #94a3b8; }
+        html.dark .site-feedback-mark, body.dark .site-feedback-mark,
+        html.dark .site-feedback-prompt-mark, body.dark .site-feedback-prompt-mark { background: #064e3b; color: #6ee7b7; }
+        html.dark .site-feedback-prompt, body.dark .site-feedback-prompt { border-color: #334155; background: #111c2f; }
+        html.dark .site-feedback-question, body.dark .site-feedback-question,
+        html.dark .site-feedback-contact-details, body.dark .site-feedback-contact-details { color: #94a3b8; }
+        html.dark .site-feedback-choice, body.dark .site-feedback-choice { border-color: #475569; background: #111827; color: #e2e8f0; }
+        html.dark .site-feedback-choice[aria-pressed="true"], body.dark .site-feedback-choice[aria-pressed="true"] { border-color: #059669; background: #064e3b; color: #a7f3d0; }
+        html.dark .site-feedback-like-row, body.dark .site-feedback-like-row { border-color: #334155; background: #0f172a; }
         html.dark .site-feedback-close, body.dark .site-feedback-close { border-color: #334155; background: #1e293b; color: #cbd5e1; }
-        html.dark .site-feedback-like-row, body.dark .site-feedback-like-row { border-color: #334155; background: #111c2f; }
-        html.dark .site-feedback-form label, body.dark .site-feedback-form label { color: #cbd5e1; }
-        html.dark .site-feedback-form input, html.dark .site-feedback-form textarea,
-        body.dark .site-feedback-form input, body.dark .site-feedback-form textarea { border-color: #475569; background: #111827; color: #f8fafc; }
+        html.dark .site-feedback-form textarea, html.dark .site-feedback-contact-details input,
+        body.dark .site-feedback-form textarea, body.dark .site-feedback-contact-details input { border-color: #475569; background: #111827; color: #f8fafc; }
         html.dark .site-feedback-status.is-error, body.dark .site-feedback-status.is-error { color: #fca5a5; }
         html.dark .site-feedback-contact-link, body.dark .site-feedback-contact-link { color: #6ee7b7; }
         @media (max-width: 520px) {
             .site-feedback-backdrop { align-items: flex-end; padding: 8px; }
             .site-feedback-dialog { max-height: 92vh; padding: 19px; border-radius: 22px; }
+            .site-feedback-contact-fields { grid-template-columns: 1fr; }
+            .site-feedback-like-row { align-items: flex-start; }
         }
         @media (prefers-reduced-motion: reduce) {
             .site-feedback-like-button *, .site-feedback-like-button *::before, .site-feedback-like-button *::after {
@@ -708,43 +745,59 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <div id="site-feedback-modal" class="site-feedback-backdrop" hidden>
       <section class="site-feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="site-feedback-title" aria-describedby="site-feedback-description">
         <div class="site-feedback-header">
-          <div>
-            <h2 id="site-feedback-title">Share your feedback</h2>
-            <p id="site-feedback-description">Tell us what would make your study experience better.</p>
+          <div class="site-feedback-heading">
+            <span class="site-feedback-mark" aria-hidden="true"><i class="fa-regular fa-comments"></i></span>
+            <div>
+              <h2 id="site-feedback-title">Share feedback</h2>
+              <p id="site-feedback-description">A quick note can help make this tracker better.</p>
+            </div>
           </div>
           <button id="site-feedback-close" class="site-feedback-close" type="button" aria-label="Close feedback">&times;</button>
         </div>
-        <div class="site-feedback-like-row">
-          <div class="site-feedback-like-copy"><strong>Enjoying the tracker?</strong><span>Your like is counted for everyone.</span></div>
-          <div class="site-feedback-like-control">
-            <div class="site-feedback-like-button">
-              <input class="on" id="site-feedback-like" type="checkbox" aria-label="Like this website" aria-describedby="site-feedback-like-status" disabled>
-              <label class="like" for="site-feedback-like">
-                <svg class="like-icon" fill-rule="nonzero" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                  <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"></path>
-                </svg>
-                <span class="like-text">Likes</span>
-              </label>
-              <span id="site-feedback-like-count-one" class="like-count one" aria-hidden="true">—</span>
-              <span id="site-feedback-like-count-two" class="like-count two" aria-hidden="true">—</span>
+        <div class="site-feedback-conversation">
+          <div class="site-feedback-prompt">
+            <span class="site-feedback-prompt-mark" aria-hidden="true"><i class="fa-regular fa-comments"></i></span>
+            <p>How has your study experience been so far? Share a thought, suggestion, or anything that could work better.</p>
+          </div>
+          <p class="site-feedback-question" id="site-feedback-type-label">What kind of feedback is it?</p>
+          <div class="site-feedback-choices" role="group" aria-labelledby="site-feedback-type-label">
+            <button class="site-feedback-choice" type="button" data-feedback-type="Appreciation" aria-pressed="false">Loving it</button>
+            <button class="site-feedback-choice" type="button" data-feedback-type="Suggestion" aria-pressed="false">I have a suggestion</button>
+            <button class="site-feedback-choice" type="button" data-feedback-type="Issue" aria-pressed="false">Something is not working</button>
+          </div>
+          <div class="site-feedback-like-row">
+            <div class="site-feedback-like-copy"><strong>Enjoying the tracker?</strong><span>Likes are shared with everyone.</span></div>
+            <div class="site-feedback-like-control">
+              <div class="site-feedback-like-button">
+                <input class="on" id="site-feedback-like" type="checkbox" aria-label="Like this website" aria-describedby="site-feedback-like-status" disabled>
+                <label class="like" for="site-feedback-like">
+                  <svg class="like-icon" fill-rule="nonzero" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"></path>
+                  </svg>
+                  <span class="like-text">Likes</span>
+                </label>
+                <span id="site-feedback-like-count-one" class="like-count one" aria-hidden="true">—</span>
+                <span id="site-feedback-like-count-two" class="like-count two" aria-hidden="true">—</span>
+              </div>
             </div>
           </div>
+          <p id="site-feedback-like-status" class="site-feedback-status" role="status" aria-live="polite"></p>
+          <form id="site-feedback-form" class="site-feedback-form" novalidate>
+            <label class="site-feedback-question" for="site-feedback-message">What would you like to share?</label>
+            <textarea id="site-feedback-message" name="message" maxlength="5000" placeholder="Write your feedback here..." required></textarea>
+            <details class="site-feedback-contact-details">
+              <summary>Add contact details if you'd like a reply</summary>
+              <div class="site-feedback-contact-fields">
+                <input id="site-feedback-name" name="name" type="text" maxlength="120" autocomplete="name" placeholder="Name (optional)" aria-label="Name (optional)">
+                <input id="site-feedback-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Email (optional)" aria-label="Email (optional)">
+              </div>
+            </details>
+            <div class="site-feedback-composer-footer">
+              <p id="site-feedback-status" class="site-feedback-status" role="status" aria-live="polite"></p>
+              <button id="site-feedback-submit" class="site-feedback-submit" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Send feedback</span></button>
+            </div>
+          </form>
         </div>
-        <p id="site-feedback-like-status" class="site-feedback-status" role="status" aria-live="polite"></p>
-        <form id="site-feedback-form" class="site-feedback-form">
-          <label for="site-feedback-name">Your name
-            <input id="site-feedback-name" name="name" type="text" maxlength="120" autocomplete="name" required>
-          </label>
-          <label for="site-feedback-email">Your email
-            <input id="site-feedback-email" name="email" type="email" maxlength="254" autocomplete="email" required>
-          </label>
-          <label for="site-feedback-message">Feedback
-            <textarea id="site-feedback-message" name="message" maxlength="5000" required></textarea>
-          </label>
-          <button id="site-feedback-submit" class="site-feedback-submit" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Send feedback</span></button>
-          <p id="site-feedback-status" class="site-feedback-status" role="status" aria-live="polite"></p>
-          <button class="site-feedback-contact-link" type="button" onclick="document.getElementById('site-feedback-close').click();window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)">Open Get in Touch</button>
-        </form>
       </section>
     </div>
     <script>

@@ -13,6 +13,7 @@
     const likeStatus = $('site-feedback-like-status');
     const formStatus = $('site-feedback-status');
     const closeButton = $('site-feedback-close');
+    const feedbackChoices = Array.from(document.querySelectorAll('[data-feedback-type]'));
     if (!modal || !form || !likeToggle || !likeCountOne || !likeCountTwo) return;
 
     let liked = false;
@@ -21,6 +22,7 @@
     let refreshTimer = 0;
     let previousFocus = null;
     let visitorId = '';
+    let feedbackType = '';
 
     function setStatus(element, message, isError) {
         if (!element) return;
@@ -128,6 +130,15 @@
         }
     });
 
+    feedbackChoices.forEach((choice) => {
+        choice.addEventListener('click', function () {
+            feedbackType = choice.dataset.feedbackType || '';
+            feedbackChoices.forEach((option) => {
+                option.setAttribute('aria-pressed', String(option === choice));
+            });
+        });
+    });
+
     function openFeedback() {
         const trigger = document.activeElement;
         if (typeof window.closeAppSidebar === 'function') window.closeAppSidebar();
@@ -168,7 +179,7 @@
         if (event.key !== 'Tab') return;
         const focusable = Array.from(modal.querySelectorAll(
             'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-        )).filter((element) => !element.hidden);
+        )).filter((element) => !element.hidden && !element.closest('details:not([open])'));
         if (!focusable.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
@@ -193,10 +204,17 @@
             return;
         }
         const name = $('site-feedback-name').value.trim();
-        const email = $('site-feedback-email').value.trim();
+        const emailInput = $('site-feedback-email');
+        const email = emailInput.value.trim();
         const message = $('site-feedback-message').value.trim();
-        if (!name || !email || !message) {
-            setStatus(formStatus, 'Please complete each field before sending.', true);
+        if (!message) {
+            setStatus(formStatus, 'Write a short message before sending.', true);
+            $('site-feedback-message').focus();
+            return;
+        }
+        if (email && !emailInput.checkValidity()) {
+            emailInput.closest('details').open = true;
+            emailInput.reportValidity();
             return;
         }
 
@@ -210,10 +228,12 @@
                 body: JSON.stringify({
                     name,
                     email,
-                    message: '[Website Feedback]\n\n' + message
+                    message: '[Website Feedback]' + (feedbackType ? '\nType: ' + feedbackType : '') + '\n\n' + message
                 })
             });
             form.reset();
+            feedbackType = '';
+            feedbackChoices.forEach((choice) => choice.setAttribute('aria-pressed', 'false'));
             setStatus(formStatus, 'Your feedback was sent through the existing contact channel.', false);
         } catch (error) {
             setStatus(formStatus, 'Could not send feedback. Please try again or use Get in Touch.', true);
