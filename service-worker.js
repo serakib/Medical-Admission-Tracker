@@ -1,9 +1,10 @@
-/* Medical Admission Pro service worker.
- * Only same-origin static files and the public question bank are cached.
- * Authentication, Firebase, Apps Script and all POST requests always use the network.
+/* Medical Admission Tracker service worker.
+ * Cache the complete same-origin app shell as it is used online so the full
+ * main website can reopen from offline.html without a reduced quiz-only UI.
+ * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v4';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v5';
 const DATA_CACHE = CACHE_PREFIX + 'data-v1';
 const CORE_ASSETS = [
   './',
@@ -12,15 +13,24 @@ const CORE_ASSETS = [
   './manifest.webmanifest',
   './public/assets/favicon.svg',
   './public/assets/pwa-icon.svg',
-  './js/features/offline-study.js',
+  './css/style.css',
+  './css/local-icons.css',
+  './css/site-feedback.css',
   './data/questions.json',
   './data/question-bank-info.json'
 ];
+const STATIC_FILE_RE = /\.(?:m?js|css|json|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|otf|avif)$/i;
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    await cache.addAll(CORE_ASSETS);
+    // A temporarily unavailable optional asset must not abort SW installation.
+    await Promise.allSettled(CORE_ASSETS.map(async asset => {
+      try {
+        const response = await fetch(asset, { cache: 'reload' });
+        if (response.ok) await cache.put(asset, response);
+      } catch (_) {}
+    }));
     await self.skipWaiting();
   })());
 });
@@ -52,6 +62,7 @@ self.addEventListener('fetch', event => {
         return response;
       } catch (_) {
         return (await caches.match(request)) ||
+          (await caches.match('./index.html')) ||
           (await caches.match('./offline.html')) ||
           new Response('অফলাইন পৃষ্ঠা পাওয়া যায়নি। আগে একবার ইন্টারনেটসহ ওয়েবসাইট খুলুন।', {
             status: 503,
@@ -73,7 +84,7 @@ self.addEventListener('fetch', event => {
         if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch (_) {
-        const cached = await cache.match(request);
+        const cached = await cache.match(request) || await cache.match(url.pathname);
         if (cached) return cached;
         return new Response('প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।', {
           status: 503,
@@ -84,40 +95,24 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Cache-first for same-origin static assets; never intercept external APIs.
+  if (!STATIC_FILE_RE.test(url.pathname)) return;
+
   event.respondWith((async () => {
-    const shouldRevalidate =
-      request.destination === 'script' ||
-      request.destination === 'style';
-
-    if (shouldRevalidate) {
-      try {
-        const response = await fetch(request, { cache: 'no-cache' });
-        if (response.ok) {
-          const cache = await caches.open(SHELL_CACHE);
-          cache.put(request, response.clone()).catch(() => {});
-        }
-        return response;
-      } catch (_) {
-        return (await caches.match(request)) ||
-          new Response('অফলাইন পৃষ্ঠা পাওয়া যায়নি।', {
-            status: 503,
-            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-          });
+    const cache = await caches.open(SHELL_CACHE);
+    const isCode = /\.(?:m?js|css)$/i.test(url.pathname);
+    try {
+      const response = await fetch(request, isCode ? { cache: 'no-cache' } : {});
+      if (response.ok && response.type !== 'opaque') {
+        cache.put(request, response.clone()).catch(() => {});
       }
+      return response;
+    } catch (_) {
+      const cached = await cache.match(request) || await cache.match(url.pathname);
+      if (cached) return cached;
+      return new Response('এই ফাইলটি offline cache-এ নেই। ইন্টারনেট চালু করে মূল ওয়েবসাইটটি একবার খুলুন।', {
+        status: 503,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
     }
-
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    const response = await fetch(request);
-    if (response.ok && (request.destination === 'script' || request.destination === 'style')) {
-      const cache = await caches.open(SHELL_CACHE);
-      cache.put(request, response.clone()).catch(() => {});
-    } else if (response.ok && (request.destination === 'image' ||
-        request.destination === 'font')) {
-      const cache = await caches.open(SHELL_CACHE);
-      cache.put(request, response.clone()).catch(() => {});
-    }
-    return response;
   })());
 });
