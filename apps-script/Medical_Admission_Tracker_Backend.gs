@@ -25,7 +25,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.15.2';
+const MAT_API_VERSION = '2026.12.15.3';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -46,6 +46,7 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'account-configurable-pb-expiry',
   'account-configurable-pending-friends-leaderboard',
   'monthly-weekly-and-friends-leaderboards',
+  'leaderboard-last-active-timestamp',
   'monthly-rp-ledger-and-monthly-leaderboard',
   'monthly-rank-review-main-rank-safe-zone-demotion-no-promotion-zone',
   'student-search-and-friend-requests',
@@ -1877,7 +1878,7 @@ function matGetLeaderboard_(period, userIds, includeUserIds) {
     return {
       userId: s.UserID, playerId: s.UserID, uid: s.UserID,
       username: s.Name || 'Medical Student', name: s.Name || 'Medical Student',
-      accountType: s.AccountType || 'GUEST', isAdmin: String(s.AccountType || '').toUpperCase() === 'REGISTERED' && matPromoIsAdmin_(s), isGoldName: matPromoHasGoldName_(s), showGoldName: String(s.ShowGoldName == null || s.ShowGoldName === '' ? 'TRUE' : s.ShowGoldName).toUpperCase() !== 'FALSE', college: s.College || '', batch: s.Batch || '',
+      accountType: s.AccountType || 'GUEST', lastActiveAt: String(s.LastSeenAt || s.CreatedAt || ''), isAdmin: String(s.AccountType || '').toUpperCase() === 'REGISTERED' && matPromoIsAdmin_(s), isGoldName: matPromoHasGoldName_(s), showGoldName: String(s.ShowGoldName == null || s.ShowGoldName === '' ? 'TRUE' : s.ShowGoldName).toUpperCase() !== 'FALSE', college: s.College || '', batch: s.Batch || '',
       guestAutoDeletionAt: matGuestAutoDeletionAt_(s, weeklyRP),
       guestDeletionPending: String(s.GuestDeletionScheduledAt || '').trim() !== '',
       guestDeletionScheduledAt: String(s.GuestDeletionScheduledAt || ''),
