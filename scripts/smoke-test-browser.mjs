@@ -140,7 +140,7 @@ try {
     { timeout: 10000 }
   ).catch(() => {});
   await page.waitForFunction(
-    () => window.__matIntegrationsReady === true,
+    () => typeof window.MedGlobalLeague?.getRanks === 'function',
     undefined,
     { timeout: 10000 }
   ).catch(() => {});
@@ -154,7 +154,7 @@ try {
     readyState: document.readyState,
     questionBankLoaded: Boolean(window.app?.questionsLoaded),
     questionCount: Array.isArray(window.app?.questionBank) ? window.app.questionBank.length : null,
-    integrationsReady: window.__matIntegrationsReady === true,
+    globalLeagueReady: typeof window.MedGlobalLeague?.getRanks === 'function',
     loaderExists: Boolean(document.getElementById('mat-initial-entry-loader')),
     loaderVisible: (() => {
       const el = document.getElementById('mat-initial-entry-loader');
@@ -184,8 +184,8 @@ try {
     'The initial splash overlay remained visible after startup or its recovery timeout.');
   assert.equal(appState.dashboardNavigationExists, true,
     'The page did not render dashboard navigation.');
-  assert.equal(appState.integrationsReady, true,
-    'Deferred integrations did not finish loading successfully.');
+  assert.equal(appState.globalLeagueReady, true,
+    'The global leaderboard integration did not initialize.');
 
   console.log('Chromium browser startup test passed.');
 } catch (error) {
