@@ -237,9 +237,11 @@ function ensureAdminDashboard(){
   button.className='w-full flex items-center gap-3 text-left';
   button.innerHTML='<i class="fa-solid fa-shield-halved"></i><span>Admin Management</span>';
   button.addEventListener('click',()=>{
-   // This button is exposed only after getPromoInfo confirms Admin server-side.
+   // The dashboard opens only while backend-confirmed Admin access is active.
+   const d=$('mat-admin-dashboard');
+   if(!d||!adminAccessConfirmed)return;
+   d.classList.remove('hidden');
    window.dispatchEvent(new CustomEvent('mat:admin-management-open'));
-   const d=$('mat-admin-dashboard');if(d)d.classList.remove('hidden');
    if(window.closeAppSidebar)window.closeAppSidebar();
   });
   nav.parentNode.insertBefore(button,nav.nextSibling);
