@@ -118,7 +118,7 @@
 
     likeToggle.disabled = true;
     likeToggle.addEventListener('change', async function () {
-        if (likeBusy || !visitorId) return;
+        if (likeBusy) return;
         const requestedLike = likeToggle.checked;
         setLikeBusy(true);
         setStatus(likeStatus, 'Updating the shared count…', false);
