@@ -25,7 +25,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.15.6';
+const MAT_API_VERSION = '2026.12.15.7';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -51,6 +51,7 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'messenger-style-live-presence-heartbeat',
   'public-profile-interests-and-expiring-status',
   'owner-controlled-public-study-activity-summary',
+  'owner-profile-data-sync-and-privacy-safe-leaderboard',
   'monthly-rp-ledger-and-monthly-leaderboard',
   'monthly-rank-review-main-rank-safe-zone-demotion-no-promotion-zone',
   'student-search-and-friend-requests',
@@ -2004,6 +2005,8 @@ function matGetLeaderboard_(period, userIds, includeUserIds) {
       s.HighestMonthlyRP = highestMonthlyRP;
     }
     const examStats = examStatsByUser[s.UserID] || { matches: 0, correct: 0, wrong: 0, accuracy: 0 };
+    const showBio = String(s.ShowBio || '').toUpperCase() === 'TRUE';
+    const showAddress = String(s.ShowAddress || '').toUpperCase() === 'TRUE';
     return {
       userId: s.UserID, playerId: s.UserID, uid: s.UserID,
       username: s.Name || 'Medical Student', name: s.Name || 'Medical Student',
@@ -2014,10 +2017,11 @@ function matGetLeaderboard_(period, userIds, includeUserIds) {
       guestDeletionReason: String(s.GuestDeletionReason || ''),
       avatar: String(s.Avatar || ''),
     lastActiveAt: String(s.LastSeenAt || ''),
-    bio: String(s.Bio || ''),
-    address: String(s.Address || ''),
-    showBio: String(s.ShowBio || '').toUpperCase() === 'TRUE',
-    showAddress: String(s.ShowAddress || '').toUpperCase() === 'TRUE', Avatar: String(s.Avatar || ''),
+    // Public leaderboard payloads must not leak owner-hidden profile fields.
+    bio: showBio ? String(s.Bio || '') : '',
+    address: showAddress ? String(s.Address || '') : '',
+    showBio: showBio,
+    showAddress: showAddress, Avatar: String(s.Avatar || ''),
       xp: Number(s.XP || 0), level: Number(s.Level || 1),
       // Weekly leaderboard must never display a higher rank for a zero-Weekly-RP account.
       rank: safePeriod === 'weekly' && weeklyRP <= 0 ? MAT_RANKS[0] : (s.Rank || MAT_RANKS[0]),
@@ -3163,13 +3167,28 @@ function matPublicProfile_(r, includeEmail) {
     result.pbExpiryValue = expiry.value;
     result.pbExpiryUnit = expiry.unit;
     result.includePendingFriends = String(s.FriendsIncludePending || '').toLowerCase() === 'true';
+    // The authenticated owner needs the complete saved values to edit private
+    // fields without losing them. This block is never returned by public leaderboard
+    // or public-directory responses, which use matPublicProfile_(..., false).
+    result.bio = String(s.Bio || '');
+    result.address = String(s.Address || '');
+    result.showBio = String(s.ShowBio || '').toUpperCase() === 'TRUE';
+    result.showAddress = String(s.ShowAddress || '').toUpperCase() === 'TRUE';
     result.interests = (function () {
-      try { const list = JSON.parse(String(s.Interests || '[]')); return Array.isArray(list) ? list : []; }
-      catch (_) { return String(s.Interests || '').split(',').filter(Boolean); }
+      try {
+        const list = JSON.parse(String(s.Interests || '[]'));
+        return Array.isArray(list) ? list.map(function (item) { return matCleanText_(item, 40); }).filter(Boolean).slice(0, 12) : [];
+      } catch (_) {
+        return String(s.Interests || '').split(',').map(function (item) { return matCleanText_(item, 40); }).filter(Boolean).slice(0, 12);
+      }
     })();
     result.status = String(s.ProfileStatus || '');
     result.statusExpiresAt = String(s.ProfileStatusExpiresAt || '');
     result.showStudySummary = String(s.ShowStudySummary || '').toUpperCase() === 'TRUE';
+    const noteExpiresAt = String(s.ProfileNoteExpiresAt || '');
+    const noteExpiresMs = noteExpiresAt ? new Date(noteExpiresAt).getTime() : 0;
+    result.note = noteExpiresMs > Date.now() ? String(s.ProfileNote || '') : '';
+    result.noteExpiresAt = result.note ? noteExpiresAt : '';
     result.updatedAt = String(s.UpdatedAt || '');
   }
   return result;
