@@ -835,6 +835,106 @@
     tick(); guestAutoDeletionCountdownTimer = setInterval(tick, 1000);
   }
 
+  function formatProfileTimestamp(value) {
+    const date = new Date(String(value || ''));
+    if (!Number.isFinite(date.getTime())) return 'তথ্য পাওয়া যায়নি';
+    return new Intl.DateTimeFormat('bn-BD', {
+      timeZone: 'Asia/Dhaka', day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', hour12: true
+    }).format(date);
+  }
+
+  async function loadStudentPublicDetails(row) {
+    const targetId = String(row.userId || row.uid || '');
+    const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
+    const lastActive = document.getElementById('student-profile-last-active');
+    const noteHost = document.getElementById('student-profile-public-note');
+    const detailsHost = document.getElementById('student-profile-public-bio-address');
+    const editorHost = document.getElementById('student-profile-own-editor');
+    if (!endpoint || !targetId || !lastActive || !noteHost || !detailsHost || !editorHost) return;
+    lastActive.textContent = 'Last Active: তথ্য আনা হচ্ছে…';
+    noteHost.innerHTML = '';
+    detailsHost.innerHTML = '';
+    editorHost.innerHTML = '';
+    const response = await fetch(endpoint, {
+      method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'follow',
+      headers: { 'Accept': 'application/json,text/plain,*/*', 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'getPublicProfile', userId: targetId })
+    });
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); } catch (_) { throw new Error('Public Profile API JSON response দেয়নি।'); }
+    if (!response.ok || data.success === false) throw new Error(data.error || 'Public Profile load করা যায়নি।');
+    const profile = data.profile || {};
+    lastActive.textContent = 'Last Active: ' + formatProfileTimestamp(profile.lastActiveAt);
+    if (profile.note) {
+      noteHost.innerHTML = '<article class="rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-3"><b>২৪ ঘণ্টার Note</b><p class="mt-2 whitespace-pre-wrap break-words"></p><small class="block mt-2 text-xs text-gray-500 dark:text-gray-400">মেয়াদ শেষ: ' + escapeHTML(formatProfileTimestamp(profile.noteExpiresAt)) + '</small></article>';
+      noteHost.querySelector('p').textContent = profile.note;
+    } else {
+      noteHost.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">এখন কোনো সক্রিয় Note নেই।</p>';
+    }
+    const visibleDetails = [];
+    if (profile.bio) visibleDetails.push({ title: 'Bio', value: profile.bio });
+    if (profile.address) visibleDetails.push({ title: 'Address', value: profile.address });
+    visibleDetails.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'rounded-xl border border-gray-200 dark:border-gray-700 p-3';
+      const heading = document.createElement('strong'); heading.textContent = item.title;
+      const copy = document.createElement('p'); copy.className = 'mt-1 text-sm whitespace-pre-wrap break-words'; copy.textContent = item.value;
+      card.append(heading, copy); detailsHost.appendChild(card);
+    });
+    const own = !!userId() && String(userId()) === targetId;
+    if (!own) {
+      if (!visibleDetails.length) detailsHost.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">এই user কোনো অতিরিক্ত Profile তথ্য প্রকাশ করেননি।</p>';
+      return;
+    }
+    let ownProfile = null;
+    try {
+      const ownResponse = await friendApi('getProfile');
+      ownProfile = ownResponse.user || null;
+    } catch (error) {
+      editorHost.textContent = 'নিজের Profile/Privacy settings edit করতে Guest session বা login যাচাই করুন।';
+      return;
+    }
+    editorHost.innerHTML = '<div class="rounded-xl border border-emerald-200 dark:border-emerald-900 p-3 space-y-3"><h3 class="font-extrabold">আপনার Profile ও Privacy</h3><form id="student-profile-privacy-form" class="space-y-2"><label class="block text-sm font-semibold">Bio<textarea name="bio" maxlength="500" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea></label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showBio"> অন্যরা Bio দেখতে পারবে</label><label class="block text-sm font-semibold">Address / এলাকা<input name="address" maxlength="160" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><small class="block text-xs text-gray-500">নিরাপত্তার জন্য বাসার পূর্ণ ঠিকানা না দিয়ে শুধু শহর/এলাকা লিখুন।</small><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showAddress"> অন্যরা Address দেখতে পারবে</label><button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white">Save Profile & Privacy</button><p class="privacy-status text-xs" role="status"></p></form><form id="student-profile-note-form" class="border-t border-gray-200 dark:border-gray-700 pt-3 space-y-2"><h3 class="font-extrabold">২৪ ঘণ্টার Note Share</h3><textarea name="note" maxlength="500" placeholder="সবার সঙ্গে একটি Note share করুন…" class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea><button type="submit" class="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white">Share Note</button><p class="note-status text-xs" role="status"></p></form></div>';
+    const privacyForm = editorHost.querySelector('#student-profile-privacy-form');
+    privacyForm.elements.bio.value = ownProfile.bio || '';
+    privacyForm.elements.address.value = ownProfile.address || '';
+    privacyForm.elements.showBio.checked = ownProfile.showBio === true;
+    privacyForm.elements.showAddress.checked = ownProfile.showAddress === true;
+    privacyForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = privacyForm.querySelector('button');
+      const status = privacyForm.querySelector('.privacy-status');
+      button.disabled = true;
+      try {
+        await friendApi('updateProfile', {
+          bio: privacyForm.elements.bio.value,
+          address: privacyForm.elements.address.value,
+          showBio: privacyForm.elements.showBio.checked,
+          showAddress: privacyForm.elements.showAddress.checked
+        });
+        status.textContent = 'আপনার Profile ও Privacy settings সংরক্ষিত হয়েছে।';
+        await loadStudentPublicDetails(row);
+      } catch (error) { status.textContent = error.message || 'Save করা যায়নি।'; }
+      finally { button.disabled = false; }
+    });
+    const noteForm = editorHost.querySelector('#student-profile-note-form');
+    noteForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = noteForm.querySelector('button');
+      const status = noteForm.querySelector('.note-status');
+      const note = noteForm.elements.note.value.trim();
+      if (!note) { status.textContent = 'Note লিখুন।'; return; }
+      button.disabled = true;
+      try {
+        await friendApi('publishProfileNote', { note });
+        await loadStudentPublicDetails(row);
+      } catch (error) { status.textContent = error.message || 'Note share করা যায়নি।'; }
+      finally { button.disabled = false; }
+    });
+  }
+
   async function openStudentProfile(row) {
     if (!row) return;
     activePublicProfile = row;
@@ -892,6 +992,10 @@
       trophy.innerHTML = svg + '<div><strong>' + escapeHTML(currentRank) + '</strong><small>Achievement Vault · Current Subrank</small></div>';
     }
     if (view && typeof app.showView === 'function') app.showView('student-profile');
+    loadStudentPublicDetails(row).catch(error => {
+      const host = document.getElementById('student-profile-public-bio-address');
+      if (host) host.textContent = error.message || 'Public Profile load করা যায়নি।';
+    });
     const status = document.getElementById('student-profile-status');
     if (status) status.classList.add('hidden');
     renderRelationshipActions(row);
