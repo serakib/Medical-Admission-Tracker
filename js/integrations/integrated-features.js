@@ -2694,12 +2694,18 @@
           // Success remains visible in the Builder footer; no extra floating notification.
         } catch (error) {
           const message = String(error?.message || error || 'Unknown sync error').slice(0, 260);
-          setAvatarSaveFeedback(
-            localSaved
-              ? 'ডিভাইসে সংরক্ষিত হয়েছে, কিন্তু Account Sync হয়নি: ' + message
-              : message,
-            'error'
-          );
+          // Keep this backend validation detail out of the user interface.
+          // The local avatar and retry-sync action remain available.
+          if (/Unsupported avatar image source/i.test(message)) {
+            setAvatarSaveFeedback('', 'error');
+          } else {
+            setAvatarSaveFeedback(
+              localSaved
+                ? 'ডিভাইসে সংরক্ষিত হয়েছে, কিন্তু Account Sync হয়নি: ' + message
+                : message,
+              'error'
+            );
+          }
           confirmButton.disabled = false;
           confirmButton.dataset.retrySync = localSaved ? '1' : '0';
           confirmButton.textContent = localSaved ? 'আবার Sync করো' : 'আবার চেষ্টা করো';
