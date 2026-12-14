@@ -1799,6 +1799,9 @@ function toggleAppSidebarCollapse(){
                 <div class="min-w-0 flex flex-wrap items-center gap-2"><h1 id="student-profile-name" class="mat-student-profile-title">Student Profile</h1><span id="student-profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
                 <p id="student-profile-college-batch" class="mat-student-profile-meta"></p>
                 <p id="student-profile-rank-level" class="mat-student-profile-meta"></p>
+                <p id="student-profile-last-active" class="mat-student-profile-meta" aria-live="polite">Last Active: —</p>
+                <div id="student-profile-public-note" class="mt-2 max-w-xl"></div>
+                <div id="student-profile-status-line" class="mt-2 hidden text-sm font-semibold text-gray-700 dark:text-gray-200"></div>
               </div>
             </div>
             <div class="p-4 sm:p-6 space-y-6">
@@ -1807,8 +1810,6 @@ function toggleAppSidebarCollapse(){
               <div id="student-profile-actions" class="mat-profile-actions" aria-label="Friend actions"></div>
               <section id="student-profile-public-details" class="rounded-2xl border border-gray-200 dark:border-gray-700 p-4 space-y-3" aria-label="Public profile information">
                 <h2 class="font-extrabold text-lg">Public Profile</h2>
-                <p id="student-profile-last-active" class="text-sm text-gray-600 dark:text-gray-300">Last Active: —</p>
-                <div id="student-profile-public-note"></div>
                 <div id="student-profile-public-bio-address" class="grid gap-3"></div>
                 <div id="student-profile-own-editor"></div>
               </section>
