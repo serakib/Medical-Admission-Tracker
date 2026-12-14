@@ -19,7 +19,7 @@
 
 The currently published website is preserved on a dedicated backup branch so it can be restored if a later update causes problems.
 
-- **Backup branch:** [`backup/live-website-2026-12-14`](https://github.com/serakib/Medical-Admission-Tracker/tree/backup/live-website-2026-12-14)
+- **Backup branch:** [`latest-backup-website-2026-12-14`](https://github.com/serakib/Medical-Admission-Tracker/tree/latest-backup-website-2026-12-14)
 - **Latest backup commit:** [`dc1b6e0`](https://github.com/serakib/Medical-Admission-Tracker/commit/dc1b6e046340b96023eef1f57e468f7bc63ad4f3)
 - **Latest updated:** 14 December 2026, 7:47:40 PM (Bangladesh Standard Time, UTC+06:00)
 - **Backup basis:** Latest verified successful GitHub Pages deployment.
