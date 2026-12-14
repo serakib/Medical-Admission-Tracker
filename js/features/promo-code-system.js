@@ -217,9 +217,14 @@ function ensureAdminDashboard(){
     </main>
    </div>`;
   document.body.appendChild(dashboard);
-  $('mat-admin-dashboard-close').addEventListener('click',()=>dashboard.classList.add('hidden'));
-  dashboard.addEventListener('click',e=>{if(e.target===dashboard)dashboard.classList.add('hidden');});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dashboard.classList.contains('hidden'))dashboard.classList.add('hidden');});
+   const closeAdminDashboard=()=>{
+    if(dashboard.classList.contains('hidden'))return;
+    dashboard.classList.add('hidden');
+    window.dispatchEvent(new CustomEvent('mat:admin-management-close'));
+   };
+   $('mat-admin-dashboard-close').addEventListener('click',closeAdminDashboard);
+   dashboard.addEventListener('click',e=>{if(e.target===dashboard)closeAdminDashboard();});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dashboard.classList.contains('hidden'))closeAdminDashboard();});
   $('mat-admin-dashboard-content').appendChild(panel);
   panel.classList.remove('border-t','border-rose-200','dark:border-rose-900','pt-4');
   panel.classList.add('block','space-y-5');
@@ -833,7 +838,7 @@ async function refresh(){
   else $('mat-promo-assigned-wrap').classList.add('hidden');
   if(d.isAdmin&&d.adminCode){$('mat-promo-admin-code-wrap').classList.remove('hidden');$('mat-promo-admin-code').textContent=d.adminCode;}
   else $('mat-promo-admin-code-wrap').classList.add('hidden');
-  if(d.isAdmin){adminAccessConfirmed=true;ensureAdminDashboard();await loadAdmin();}else{adminAccessConfirmed=false;const b=$('mat-admin-management-nav'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(dash)dash.classList.add('hidden');}
+  if(d.isAdmin){adminAccessConfirmed=true;ensureAdminDashboard();await loadAdmin();}else{adminAccessConfirmed=false;const b=$('mat-admin-management-nav'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
  }catch(e){$('mat-promo-public-code').textContent='Public code load হয়নি';$('mat-promo-message').textContent=e.message;}
  finally{refreshInFlight=false;if(refreshPending){refreshPending=false;Promise.resolve().then(refresh);}}
 }
