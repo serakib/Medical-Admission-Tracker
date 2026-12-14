@@ -3,7 +3,7 @@
  * Authentication, Firebase, Apps Script and all POST requests always use the network.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v3';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v4';
 const DATA_CACHE = CACHE_PREFIX + 'data-v1';
 const CORE_ASSETS = [
   './',
@@ -86,11 +86,34 @@ self.addEventListener('fetch', event => {
 
   // Cache-first for same-origin static assets; never intercept external APIs.
   event.respondWith((async () => {
+    const shouldRevalidate =
+      request.destination === 'script' ||
+      request.destination === 'style';
+
+    if (shouldRevalidate) {
+      try {
+        const response = await fetch(request, { cache: 'no-cache' });
+        if (response.ok) {
+          const cache = await caches.open(SHELL_CACHE);
+          cache.put(request, response.clone()).catch(() => {});
+        }
+        return response;
+      } catch (_) {
+        return (await caches.match(request)) ||
+          new Response('অফলাইন পৃষ্ঠা পাওয়া যায়নি।', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
+      }
+    }
+
     const cached = await caches.match(request);
     if (cached) return cached;
     const response = await fetch(request);
-    if (response.ok && (request.destination === 'script' ||
-        request.destination === 'style' || request.destination === 'image' ||
+    if (response.ok && (request.destination === 'script' || request.destination === 'style')) {
+      const cache = await caches.open(SHELL_CACHE);
+      cache.put(request, response.clone()).catch(() => {});
+    } else if (response.ok && (request.destination === 'image' ||
         request.destination === 'font')) {
       const cache = await caches.open(SHELL_CACHE);
       cache.put(request, response.clone()).catch(() => {});
