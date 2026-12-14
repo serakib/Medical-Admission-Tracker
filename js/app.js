@@ -2428,11 +2428,46 @@ window.handleSubmit = async function() {
   }
 }
 
+// Apply account-control visibility at the exact state transition, not on a later settings render.
+function matHideAccountDeletionControls_() {
+    document.getElementById('account-delete-card')?.classList.add('hidden');
+    document.getElementById('account-guest-delete-card')?.classList.add('hidden');
+    document.getElementById('account-danger-zone-heading')?.classList.add('hidden');
+    document.getElementById('account-danger-zone-description')?.classList.add('hidden');
+}
+
+// Admin Management is only opened after its protected admin entry point is accepted.
+// Hide destructive controls immediately when that entry point is activated.
+document.addEventListener('click', (event) => {
+    const trigger = event.target instanceof Element
+        ? event.target.closest('button, [role="button"], a')
+        : null;
+    if (!trigger || !/admin\\s*management/i.test(String(trigger.innerText || trigger.textContent || '').trim())) return;
+    const liveUser = auth.currentUser || window.app?.authUser || null;
+    if (!liveUser || liveUser.isAnonymous === true) return;
+    window.__matVerifiedAdmin = true;
+    window.__matVerifiedAdminUid = liveUser.uid;
+    matHideAccountDeletionControls_();
+}, true);
+
 // ফায়ারবেস অথেন্টিকেশন লিসেনার ও ডাইনামিক বাটন আপডেট
 onAuthStateChanged(auth, (user) => {
     // Expose the current modular Firebase user for feature modules that need ID tokens.
     window.__matFirebaseAuthUser = user || null;
     if (window.app) window.app.authUser = user || null;
+    // A newly authenticated non-anonymous identity is an approved Registered login.
+    // Remove Guest Delete immediately, before Account Settings is opened/rendered.
+    if (user && user.isAnonymous !== true) {
+        if (window.__matVerifiedAdminUid !== user.uid) {
+            window.__matVerifiedAdmin = false;
+            window.__matVerifiedAdminUid = '';
+        }
+        document.getElementById('account-guest-delete-card')?.classList.add('hidden');
+    } else if (!user) {
+        window.__matVerifiedAdmin = false;
+        window.__matVerifiedAdminUid = '';
+    }
+    if (typeof refreshGuestDeletionCard === 'function') refreshGuestDeletionCard();
     window.dispatchEvent(new CustomEvent('mat:firebase-auth-ready', { detail: { signedIn: !!user } }));
     const sidebarSettingsButton = document.getElementById('sidebar-account-settings-button');
     if (sidebarSettingsButton) {
