@@ -69,6 +69,10 @@ for (const required of ['id="app-sidebar"','id="view-home"','id="view-question-b
   assert.ok(offlineHtml.includes(required), 'Offline entry must contain main website element ' + required);
 }
 assert.ok(offlineHtml.includes('window.MAT_OFFLINE_ENTRY = true;'), 'Offline entry must identify itself as the offline app shell.');
+assert.ok(offlineHtml.includes('id="mat-offline-mode-notice"'), 'Offline page must clearly identify offline mode.');
+assert.ok(offlineHtml.includes('এটি Live Website নয়'), 'Offline page must explain that it is not the live website.');
+assert.ok(offlineHtml.includes('এখানে যা করতে পারবেন'), 'Offline page must explain available actions in Bengali.');
+assert.ok(offlineHtml.includes('এখানে যা করা যাবে না'), 'Offline page must explain unavailable actions in Bengali.');
 assert.doesNotMatch(offlineHtml, /<script\b[^>]*\bsrc=["']https?:\/\//i, 'Offline entry must load scripts locally.');
 assert.doesNotMatch(offlineHtml, /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']https?:\/\/)[^>]*>/i, 'Offline entry must load stylesheets locally.');
 
