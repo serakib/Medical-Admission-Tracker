@@ -1050,6 +1050,22 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     return '';
   }
 
+  function formatLastActive(value) {
+    var timestamp = Date.parse(String(value || ''));
+    if (!Number.isFinite(timestamp) || timestamp <= 0) return 'তথ্য পাওয়া যায়নি';
+    try {
+      return new Intl.DateTimeFormat('bn-BD', {
+        timeZone: 'Asia/Dhaka', day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: true
+      }).format(new Date(timestamp));
+    } catch (_) {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Dhaka', day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: true
+      }).format(new Date(timestamp));
+    }
+  }
+
   function normalizeEntry(raw) {
     raw = raw || {};
     var id = safeText(raw.userId || raw.uid || raw.playerId || raw.UserID || raw.id || raw.name || 'unknown-user', 140);
@@ -1093,6 +1109,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       // Server-owned profile avatar is authoritative for every viewer; local storage is fallback only.
       avatar: safeText(isCurrentAccount ? (ownProfile.avatar || raw.avatar || raw.Avatar || '') : (raw.avatar || raw.Avatar || profileAvatarForUser(id) || ''), 20000),
       accountType: safeText(raw.accountType || raw.AccountType || '', 20),
+      lastActiveAt: safeText(raw.lastActiveAt || raw.LastSeenAt || raw.lastSeenAt || raw.CreatedAt || '', 40),
       isAdmin: raw.isAdmin === true || raw.IsAdmin === true,
       isGoldName: isCurrentAccount
         ? (ownProfile.isGoldName === true || ownProfile.isAdmin === true)
@@ -1154,6 +1171,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var style = document.createElement('style');
     style.id = 'med-sheet-style';
     style.textContent =
+      '.mat-last-active{display:block;margin-top:3px;font-size:10px;line-height:1.35;font-weight:600;color:#64748b;white-space:normal}.dark .mat-last-active{color:#94a3b8}' +
       '.mat-rank-banner{margin:0 0 20px;padding:20px 14px 18px;border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(129,140,248,.3),transparent 45%),linear-gradient(145deg,#101a31,#172744 55%,#101827);border:1px solid rgba(148,163,184,.2);color:#f8fafc;overflow:hidden}' +
       '.mat-rank-head{text-align:center;display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.mat-rank-head strong{font-size:11px;letter-spacing:.18em;color:#c4b5fd}.mat-rank-head small{font-size:12px;color:#cbd5e1}' +
       '.mat-rank-rail{display:flex;align-items:center;width:100%;max-width:none;box-sizing:border-box;margin:0;gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab;user-select:none;padding:9px max(0px,calc((100% - 76px)/2)) 12px;scroll-snap-type:x mandatory}.mat-rank-rail.is-mouse-dragging{cursor:grabbing;scroll-snap-type:none}.mat-rank-rail::-webkit-scrollbar{display:none}' +
@@ -1750,7 +1768,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
           return '<article class="podium-card podium-' + (index + 1) + '" data-med-player="' + escapeHtml(row.userId) + '" data-total-rp="' + Number(row.totalRP || 0) + '" data-monthly-rp="' + Number(row.monthlyRP || row.monthlyRankPoints || 0) + '" data-rank="' + escapeHtml(row.rank) + '" tabindex="0" role="button" aria-label="Open ' + escapeHtml(row.name) + ' student profile">' +
             '<div class="podium-place-label">#' + (index + 1) + '</div><div class="podium-avatar">' + avatarMarkup(row) + '</div>' +
             '<strong>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + '</strong><span>' + Number(row.boardPoints || 0).toLocaleString() + ' ' + ((selectedPeriod === 'weekly' || selectedPeriod === 'friends') ? 'Weekly RP' : 'Monthly RP') + '</span>' +
-            '<small>' + escapeHtml(selectedPeriod === 'monthly' && RANKS.indexOf(String(row.rank || '')) >= 0 ? RANKS[Math.floor(RANKS.indexOf(String(row.rank)) / 5) * 5].split(' ')[0] : row.rank) + ' · Lv.' + Number(row.level || 1) + '</small></article>';
+            '<small>' + escapeHtml(selectedPeriod === 'monthly' && RANKS.indexOf(String(row.rank || '')) >= 0 ? RANKS[Math.floor(RANKS.indexOf(String(row.rank)) / 5) * 5].split(' ')[0] : row.rank) + ' · Lv.' + Number(row.level || 1) + '</small><small class="mat-last-active" title="শেষ সক্রিয় হওয়ার তারিখ ও সময়">শেষ সক্রিয়: ' + escapeHtml(formatLastActive(row.lastActiveAt)) + '</small></article>';
         }).join('');
       }
       if (selectedPeriod === 'weekly' && String(selectedRank || '').trim().toLowerCase() !== 'immortal' && promotionRows.length === 0) appendWeeklyZoneEmpty('এখানে দেখানোর মতো কোনো student নেই।');
@@ -1796,7 +1814,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
             : isInWeeklyPromotionZone(row)
               ? '<small class="leader-safe-status" title="Promotion Zone অর্জিত"><i class="fa-solid fa-arrow-trend-up"></i> Promotion Zone Reached</small>'
               : '<small class="leader-risk-status" title="Promotion Zone-এ যেতে আরও ' + Math.max(0, promotionThreshold - weeklyRP).toLocaleString() + ' RP প্রয়োজন"><i class="fa-solid fa-arrow-trend-up"></i> +' + Math.max(0, promotionThreshold - weeklyRP).toLocaleString() + ' RP to promote</small>';
-        tr.innerHTML = '<td class="leader-row-cell" colspan="2"><div class="leader-row-layout"><div class="leader-person"><span class="leader-avatar">' + avatarMarkup(row) + '</span><span class="leader-name-wrap"><b>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + '</b>' + (row.isMine ? '<em>YOU</em>' : '') + '</span></div><div class="leader-rank-stack"><strong class="leader-rank-number">' + (index + 1) + '</strong><small class="leader-points-label"><i class="fa-solid fa-star leader-rp-star" aria-hidden="true"></i>' + Number(row.boardPoints || 0).toLocaleString() + ' RP</small>' + (selectedPeriod === 'friends' ? '<small class="leader-friend-subrank" style="display:block;color:#a5b4fc;font-size:11px;font-weight:700;line-height:1.2">' + escapeHtml(row.rank || 'Bronze V') + '</small>' : '') + safeStatus + '</div></div></td>';
+        tr.innerHTML = '<td class="leader-row-cell" colspan="2"><div class="leader-row-layout"><div class="leader-person"><span class="leader-avatar">' + avatarMarkup(row) + '</span><span class="leader-name-wrap"><b>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + '</b>' + (row.isMine ? '<em>YOU</em>' : '') + '<small class="mat-last-active" title="শেষ সক্রিয় হওয়ার তারিখ ও সময়">শেষ সক্রিয়: ' + escapeHtml(formatLastActive(row.lastActiveAt)) + '</small></span></div><div class="leader-rank-stack"><strong class="leader-rank-number">' + (index + 1) + '</strong><small class="leader-points-label"><i class="fa-solid fa-star leader-rp-star" aria-hidden="true"></i>' + Number(row.boardPoints || 0).toLocaleString() + ' RP</small>' + (selectedPeriod === 'friends' ? '<small class="leader-friend-subrank" style="display:block;color:#a5b4fc;font-size:11px;font-weight:700;line-height:1.2">' + escapeHtml(row.rank || 'Bronze V') + '</small>' : '') + safeStatus + '</div></div></td>';
         body.appendChild(tr);
       });
       if (selectedPeriod === 'weekly' && !promotionDividerInserted) {
