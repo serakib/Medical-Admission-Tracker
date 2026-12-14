@@ -19,6 +19,7 @@
   const REQUEST_ID_SYNC_DELAY_MS = 2500;
   const REQUEST_ID_SYNC_MAX_ATTEMPTS = 4;
   let activePublicProfile = null;
+  let publicProfileLoadSequence = 0;
   let guestAutoDeletionCountdownTimer = null;
   let lastFriendError = '';
 
@@ -881,6 +882,9 @@
 
   async function loadStudentPublicDetails(row) {
     const targetId = String(row.userId || row.uid || '');
+    const loadSequence = ++publicProfileLoadSequence;
+    const isLatestLoad = () => loadSequence === publicProfileLoadSequence &&
+      String(activePublicProfile?.userId || activePublicProfile?.uid || '') === targetId;
     const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
     const lastActive = document.getElementById('student-profile-last-active');
     const noteHost = document.getElementById('student-profile-public-note');
@@ -900,6 +904,7 @@
     let data;
     try { data = JSON.parse(raw); } catch (_) { throw new Error('Public Profile API JSON response দেয়নি।'); }
     if (!response.ok || data.success === false) throw new Error(data.error || 'Public Profile load করা যায়নি।');
+    if (!isLatestLoad()) return;
     const profile = data.profile || {};
     renderProfilePresence(row, profile);
     if (profile.note) {
@@ -939,8 +944,18 @@
     try {
       const ownResponse = await friendApi('getProfile');
       ownProfile = ownResponse.user || null;
+      if (!isLatestLoad()) return;
+      if (!ownProfile || String(ownProfile.userId || ownProfile.uid || '') !== targetId) {
+        throw new Error('বর্তমান account ও খোলা Profile মেলেনি। পেজ refresh করে আবার চেষ্টা করুন।');
+      }
+      // Keep the central account cache and all dependent app surfaces aligned
+      // with the same authenticated server snapshot used by the editor.
+      if (typeof window.MedGlobalLeague?.applyAccountSnapshot === 'function') {
+        window.MedGlobalLeague.applyAccountSnapshot(ownProfile);
+      }
     } catch (error) {
-      editorHost.textContent = 'নিজের Profile/Privacy settings edit করতে Guest session বা login যাচাই করুন।';
+      if (!isLatestLoad()) return;
+      editorHost.textContent = error.message || 'নিজের Profile/Privacy settings edit করতে Guest session বা login যাচাই করুন।';
       return;
     }
     editorHost.innerHTML = '<div class="rounded-xl border border-emerald-200 dark:border-emerald-900 p-3 space-y-3"><h3 class="font-extrabold">আপনার Profile ও Privacy</h3><form id="student-profile-privacy-form" class="space-y-2"><label class="block text-sm font-semibold">Interests & Subjects <small class="font-normal text-gray-500">(কমা দিয়ে আলাদা করুন, সর্বোচ্চ ১২টি)</small><input name="interests" maxlength="500" placeholder="Biology, Chemistry, Physics, Medical Preparation" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><label class="block text-sm font-semibold">Profile Status <small class="font-normal text-gray-500">(Note থেকে আলাদা)</small><input name="status" maxlength="160" placeholder="Preparing for Medical Admission 2027" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><label class="block text-sm font-semibold">Status Expire Date & Time <small class="font-normal text-gray-500">(ঐচ্ছিক; নিজের সময় নির্ধারণ করুন)</small><input name="statusExpiresAt" type="datetime-local" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><p class="text-xs text-gray-500">সময় না দিলে Status নিজে মুছে না ফেলা পর্যন্ত থাকবে।</p><label class="block text-sm font-semibold">Bio<textarea name="bio" maxlength="500" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea></label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showBio"> অন্যরা Bio দেখতে পারবে</label><label class="block text-sm font-semibold">Address / এলাকা<input name="address" maxlength="160" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><small class="block text-xs text-gray-500">নিরাপত্তার জন্য বাসার পূর্ণ ঠিকানা না দিয়ে শুধু শহর/এলাকা লিখুন।</small><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showAddress"> অন্যরা Address দেখতে পারবে</label><label class="flex items-center gap-2 text-sm border-t border-gray-200 dark:border-gray-700 pt-3"><input type="checkbox" name="showStudySummary"> আমার Study Activity Summary অন্যরা দেখতে পারবে</label><button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white">Save Profile & Privacy</button><p class="privacy-status text-xs" role="status"></p></form><form id="student-profile-note-form" class="border-t border-gray-200 dark:border-gray-700 pt-3 space-y-2"><h3 class="font-extrabold">২৪ ঘণ্টার Note Share</h3><textarea name="note" maxlength="500" placeholder="সবার সঙ্গে একটি Note share করুন…" class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea><button type="submit" class="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white">Share Note</button><p class="note-status text-xs" role="status"></p></form></div>';
@@ -963,7 +978,11 @@
       const status = privacyForm.querySelector('.privacy-status');
       button.disabled = true;
       try {
-        await friendApi('updateProfile', {
+        const profileApi = window.MedGlobalLeague;
+        if (!profileApi || typeof profileApi.updateProfile !== 'function') {
+          throw new Error('Profile sync service প্রস্তুত নয়। পেজ refresh করে আবার চেষ্টা করুন।');
+        }
+        await profileApi.updateProfile({
           bio: privacyForm.elements.bio.value,
           address: privacyForm.elements.address.value,
           showBio: privacyForm.elements.showBio.checked,
