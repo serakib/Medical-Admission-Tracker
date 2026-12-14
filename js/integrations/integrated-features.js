@@ -719,6 +719,10 @@
       border:1px solid var(--line,#e5e7eb)!important;box-shadow:0 2px 10px rgba(15,23,42,.06)!important;
     }
     #view-profile .profile-hero .mat-profile-batch{display:none!important}
+    #view-profile .profile-rank-card{background:var(--surface,#fff)!important;border-color:var(--line,#e5e7eb)!important;box-shadow:var(--shadow-sm,0 1px 3px rgba(15,23,42,.08))!important}
+    #view-profile .profile-rank-card span{color:var(--muted,#64748b)!important}
+    #view-profile .profile-rank-card strong{color:var(--text,#111827)!important}
+    html.dark #view-profile .profile-rank-card strong,body.dark #view-profile .profile-rank-card strong,html[data-theme="dark"] #view-profile .profile-rank-card strong{color:var(--text,#f9fafb)!important}
     #view-profile .profile-hero .eyebrow{color:var(--muted,#64748b)!important}
     #view-profile .profile-hero .profile-name{color:var(--text,#111827)!important}
     #view-profile .profile-hero .profile-subtitle{color:var(--muted,#64748b)!important}
