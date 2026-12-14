@@ -49,6 +49,22 @@
         return id;
     }
 
+    async function getLikeCredentials() {
+        const activeApp = window.app;
+        const authUser = activeApp && activeApp.authUser;
+        if (authUser && typeof authUser.getIdToken === 'function') {
+            return { idToken: await authUser.getIdToken() };
+        }
+        let guestToken = '';
+        try {
+            if (!localStorage.getItem('med_guest_session_expired_v1')) {
+                guestToken = String(localStorage.getItem('med_sheet_guest_token_v1') || '').trim();
+            }
+        } catch (_) {}
+        if (guestToken) return { guestToken };
+        return { visitorId: getVisitorId() };
+    }
+
     async function readJson(response) {
         if (!response.ok) throw new Error('Backend request failed (HTTP ' + response.status + ').');
         const data = await response.json();
@@ -70,10 +86,11 @@
         try {
             const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
             if (!endpoint) throw new Error('Shared like-count API is not configured.');
-            visitorId = getVisitorId();
+            const credentials = await getLikeCredentials();
+            visitorId = credentials.visitorId || '';
             const url = new URL(endpoint);
             url.searchParams.set('action', 'siteLikes');
-            url.searchParams.set('visitorId', visitorId);
+            Object.entries(credentials).forEach(([key, value]) => url.searchParams.set(key, value));
             const response = await fetch(url.toString(), {
                 method: 'GET',
                 mode: 'cors',
@@ -114,7 +131,7 @@
                 credentials: 'omit',
                 cache: 'no-store',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: 'setSiteLike', visitorId, liked: requestedLike })
+                body: JSON.stringify(Object.assign({ action: 'setSiteLike', liked: requestedLike }, await getLikeCredentials()))
             });
             const data = await readJson(response);
             if (!Number.isSafeInteger(Number(data.count)) || Number(data.count) < 0 || typeof data.liked !== 'boolean') {
