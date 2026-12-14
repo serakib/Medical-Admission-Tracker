@@ -1197,18 +1197,18 @@ class MedicalExamApp {
                         });
                         const result = await response.json();
                         if (!response.ok || result.success === false) throw new Error(result.error || 'Account role could not be verified.');
-                        deleteCard.classList.toggle('hidden', result.isSuperAdmin === true);
+                        deleteCard.classList.toggle('hidden', result.isSuperAdmin === true || window.__matAdminManagementOpen === true);
                     } catch (error) {
                         // Fail open for ordinary account usability; server-side deletion
                         // protection remains authoritative for the Super Admin.
-                        deleteCard.classList.remove('hidden');
+                        deleteCard.classList.toggle('hidden', window.__matAdminManagementOpen === true);
                         console.warn('[Account deletion] Could not pre-check Super Admin status:', error);
                     }
                 })();
             }
         }
         const guestDeleteCard = document.getElementById('account-guest-delete-card');
-        if (guestDeleteCard) guestDeleteCard.classList.toggle('hidden', !isGuestProfile);
+        if (guestDeleteCard) guestDeleteCard.classList.toggle('hidden', !isGuestProfile || window.__matAdminManagementOpen === true);
         refreshGuestDeletionCard();
     }
 
