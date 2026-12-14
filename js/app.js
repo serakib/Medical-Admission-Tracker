@@ -1219,7 +1219,7 @@ class MedicalExamApp {
                             hideDeletionControls();
                         } else {
                             // A confirmed non-admin Registered account may use its own Delete Account control.
-                            deleteCard.classList.remove('hidden');
+                            if (window.__matAdminManagementOpen !== true) deleteCard.classList.remove('hidden');
                         }
                         matSyncAccountDangerZoneVisibility_();
                     } catch (error) {
@@ -1230,7 +1230,7 @@ class MedicalExamApp {
                 })();
             }
         }
-        if (guestDeleteCard) guestDeleteCard.classList.toggle('hidden', !isGuestProfile || isAdminAccount);
+        if (guestDeleteCard) guestDeleteCard.classList.toggle('hidden', !isGuestProfile || isAdminAccount || window.__matAdminManagementOpen === true);
         refreshGuestDeletionCard();
         matSyncAccountDangerZoneVisibility_();
     }
@@ -2595,7 +2595,8 @@ function refreshGuestDeletionCard() {
     const isAdmin = profile.isAdmin === true || (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === String(currentUser?.uid || ''));
     const isRegisteredUser = !!currentUser && currentUser.isAnonymous !== true;
     const isConfirmedRegisteredProfile = String(profile.accountType || '').toUpperCase() === 'REGISTERED';
-    const isGuest = !isAdmin && !isRegisteredUser && !isConfirmedRegisteredProfile && (
+    const isAdminManagementOpen = window.__matAdminManagementOpen === true;
+    const isGuest = !isAdminManagementOpen && !isAdmin && !isRegisteredUser && !isConfirmedRegisteredProfile && (
       currentUser
         ? currentUser.isAnonymous === true && String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
         : String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
