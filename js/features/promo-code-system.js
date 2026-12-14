@@ -231,7 +231,12 @@ function ensureAdminDashboard(){
   button.type='button';
   button.className='w-full flex items-center gap-3 text-left';
   button.innerHTML='<i class="fa-solid fa-shield-halved"></i><span>Admin Management</span>';
-  button.addEventListener('click',()=>{const d=$('mat-admin-dashboard');if(d)d.classList.remove('hidden');if(window.closeAppSidebar)window.closeAppSidebar();});
+  button.addEventListener('click',()=>{
+   // This button is exposed only after getPromoInfo confirms Admin server-side.
+   window.dispatchEvent(new CustomEvent('mat:admin-management-open'));
+   const d=$('mat-admin-dashboard');if(d)d.classList.remove('hidden');
+   if(window.closeAppSidebar)window.closeAppSidebar();
+  });
   nav.parentNode.insertBefore(button,nav.nextSibling);
  }
  button.classList.remove('hidden');
