@@ -1,3 +1,5 @@
+assert.match(worker, /discoverAppAssets/);
+assert.match(worker, /match\\(request, \\{ ignoreSearch: true \\}\\)/);
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
