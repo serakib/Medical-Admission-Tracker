@@ -2008,7 +2008,7 @@
             visual = '<span class="mat-avatar-option-fallback-label">' + safeLabel + '</span>';
           }
         }
-        return '<button type="button" class="mat-avatar-option' + (field.key === 'characterPreset' ? ' mat-avatar-character-card' : '') + (isSkinTone ? ' mat-avatar-skin-tone-option' : '') + (selected ? ' is-selected' : '') +
+        return '<button type="button" class="mat-avatar-option' + (field.key === 'characterPreset' ? ' mat-avatar-character-card' : '') + (isColor ? ' mat-avatar-color-option' : '') + (isSkinTone ? ' mat-avatar-skin-tone-option' : '') + (selected ? ' is-selected' : '') +
           '" data-avatar-part="' + field.key + '" data-avatar-value="' + raw +
           (isSkinTone ? '" data-avatar-color="' + raw.replace(/^#/,'') : '') +
           '" title="' + (field.key === 'characterPreset' ? 'চরিত্র' : safeLabel) + (isSkinTone ? ' · #' + raw.replace(/^#/,'') : '') +
@@ -2180,7 +2180,7 @@
       eyebrows:'fa-solid fa-eye-low-vision',
       nose:'fa-solid fa-circle-dot',
       mouth:'fa-solid fa-face-smile',
-      hair:'fa-solid fa-scissors',
+      hair:'fa-solid fa-spa',
       glasses:'fa-solid fa-glasses',
       clothes:'fa-solid fa-shirt',
       pets:'fa-solid fa-paw',
@@ -3786,6 +3786,89 @@ document.addEventListener('student-progress-updated',()=>{renderRankCard();rende
     @media(max-width:760px){
       #profile-avatar-picker.is-expanded .mat-avatar-category i{font-size:22px!important}
       #profile-avatar-picker.is-expanded .mat-avatar-category-arrow i{font-size:16px!important}
+    }
+  `;
+  document.head.appendChild(style);
+})();
+
+
+/* Avatar customization polish: consistent skin cards, visible color swatches and category icon. */
+(() => {
+  if (document.getElementById('mat-avatar-color-swatch-visibility')) return;
+  const style = document.createElement('style');
+  style.id = 'mat-avatar-color-swatch-visibility';
+  style.textContent = `
+    #profile-avatar-picker.is-expanded .mat-avatar-option-grid.mat-avatar-skin-tone-grid {
+      grid-template-columns:repeat(4,minmax(0,1fr))!important;
+      gap:12px!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option {
+      position:relative!important;display:flex!important;flex-direction:column!important;
+      align-items:center!important;justify-content:center!important;gap:10px!important;
+      width:100%!important;min-width:0!important;min-height:148px!important;height:auto!important;
+      padding:14px 8px!important;border:2px solid #777!important;border-radius:18px!important;
+      background:#393939!important;color:#f4f4f5!important;aspect-ratio:auto!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option .mat-avatar-swatch {
+      display:block!important;width:58px!important;height:58px!important;min-width:58px!important;
+      flex:0 0 58px!important;border:3px solid rgba(255,255,255,.72)!important;
+      border-radius:50%!important;background:var(--swatch)!important;opacity:1!important;
+      filter:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option .mat-avatar-swatch-label {
+      display:block!important;position:static!important;width:100%!important;margin:0!important;
+      color:#f4f4f5!important;font-size:13px!important;font-weight:850!important;
+      line-height:1.3!important;text-align:center!important;white-space:normal!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option.is-selected {
+      border-color:#10b981!important;box-shadow:0 0 0 2px rgba(16,185,129,.22)!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option {
+      display:grid!important;place-items:center!important;min-width:0!important;min-height:0!important;
+      width:100%!important;height:auto!important;aspect-ratio:1!important;padding:5px!important;
+      border:2px solid transparent!important;border-radius:15px!important;background:transparent!important;
+      box-shadow:none!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option .mat-avatar-swatch {
+      display:block!important;width:100%!important;height:100%!important;min-width:0!important;
+      border:2px solid rgba(255,255,255,.32)!important;border-radius:13px!important;
+      background:var(--swatch)!important;opacity:1!important;filter:none!important;
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.18)!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option.is-selected {
+      border-color:#10b981!important;padding:3px!important;
+      box-shadow:0 0 0 2px rgba(16,185,129,.2)!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option:hover {
+      transform:translateY(-2px)!important;
+    }
+    html[data-theme="light"] #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option {
+      background:#f1f5f9!important;color:#1f2937!important;border-color:#9ca3af!important;
+    }
+    html[data-theme="light"] #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option .mat-avatar-swatch-label {
+      color:#1f2937!important;
+    }
+    @media(max-width:850px) {
+      #profile-avatar-picker.is-expanded .mat-avatar-option-grid.mat-avatar-skin-tone-grid {
+        grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;
+      }
+      #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option {min-height:122px!important}
+      #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option .mat-avatar-swatch {
+        width:48px!important;height:48px!important;min-width:48px!important;flex-basis:48px!important;
+      }
+      #profile-avatar-picker.is-expanded .mat-avatar-option-grid:has(.mat-avatar-color-option) {
+        grid-template-columns:repeat(4,minmax(0,1fr))!important;
+      }
+    }
+    @media(max-width:420px) {
+      #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option {min-height:108px!important;padding:9px 4px!important}
+      #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option .mat-avatar-swatch {
+        width:42px!important;height:42px!important;min-width:42px!important;flex-basis:42px!important;
+      }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option,
+      #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option {transition:none!important}
     }
   `;
   document.head.appendChild(style);
