@@ -364,15 +364,57 @@ box-shadow: none;
         .site-feedback-like-copy strong { font-size: .92rem; }
         .site-feedback-like-copy span { color: #64748b; font-size: .78rem; }
         .site-feedback-like-control { display: inline-flex; align-items: center; gap: 9px; }
-        .site-feedback-like {
-            display: grid; place-items: center; width: 44px; height: 44px;
-            border: 1px solid #fecdd3; border-radius: 50%; background: #fff1f2;
-            color: #e11d48; font-size: 19px; cursor: pointer; transition: transform .18s ease, background .18s ease;
+        .site-feedback-like-button {
+            position: relative; display: flex; flex: 0 0 136px; width: 136px; height: 48px;
+            overflow: hidden; border: 0; border-radius: 16px; background: #1d1d1d;
+            box-shadow: inset -2px -2px 5px rgba(255,255,255,.2), inset 2px 2px 5px rgba(0,0,0,.1),
+                4px 4px 10px rgba(0,0,0,.4), -2px -2px 8px rgba(255,255,255,.1);
+            user-select: none;
         }
-        .site-feedback-like:hover { transform: scale(1.06); }
-        .site-feedback-like.is-liked { background: #e11d48; color: #fff; }
-        .site-feedback-like:disabled { cursor: wait; opacity: .65; }
-        .site-feedback-count { min-width: 2ch; font-size: 1.1rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+        .site-feedback-like-button .on {
+            position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+            overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); white-space: nowrap;
+        }
+        .site-feedback-like-button .like {
+            display: flex; align-items: center; justify-content: space-evenly;
+            width: 70%; height: 100%; cursor: pointer;
+        }
+        .site-feedback-like-button .like-icon {
+            width: 28px; height: 28px; fill: #777; transition: all .2s ease-out;
+        }
+        .site-feedback-like-button .like-text {
+            color: #fcfcfc; font: 16px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .site-feedback-like-button .like-count {
+            position: absolute; right: 0; display: flex; align-items: center; justify-content: center;
+            width: 30%; height: 100%; border-left: 2px solid #4e4e4e; color: #a3a3a3;
+            font: 16px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            font-variant-numeric: tabular-nums; transition: all .5s ease-out;
+        }
+        .site-feedback-like-button .like-count.two { transform: translateY(40px); }
+        .site-feedback-like-button .on:checked ~ .like .like-icon {
+            fill: #fc4e4e; animation: site-feedback-heart-enlarge .2s ease-out 1;
+        }
+        .site-feedback-like-button .on:checked ~ .like-count.two { transform: translateY(0); color: #fcfcfc; }
+        .site-feedback-like-button .on:checked ~ .like-count.one { transform: translateY(-40px); }
+        .site-feedback-like-button .on:focus-visible + .like {
+            outline: 3px solid #10b981; outline-offset: -3px;
+        }
+        .site-feedback-like-button .on:disabled + .like { cursor: wait; opacity: .65; }
+        @keyframes site-feedback-heart-enlarge {
+            0% { transform: scale(.5); }
+            100% { transform: scale(1.2); }
+        }
+        html[data-theme="light"] .site-feedback-like-button {
+            background: #f1f5f9;
+            box-shadow: inset -2px -2px 5px rgba(255,255,255,.9), inset 2px 2px 5px rgba(15,23,42,.08),
+                4px 4px 10px rgba(15,23,42,.12), -2px -2px 8px rgba(255,255,255,.9);
+        }
+        html[data-theme="light"] .site-feedback-like-button .like-text { color: #334155; }
+        html[data-theme="light"] .site-feedback-like-button .like-count {
+            border-left-color: #cbd5e1; color: #64748b;
+        }
+        html[data-theme="light"] .site-feedback-like-button .on:checked ~ .like-count.two { color: #172033; }
         .site-feedback-form { display: grid; gap: 11px; }
         .site-feedback-form label { display: grid; gap: 5px; color: #334155; font-size: .82rem; font-weight: 750; }
         .site-feedback-form input, .site-feedback-form textarea {
@@ -408,7 +450,11 @@ box-shadow: none;
             .site-feedback-backdrop { align-items: flex-end; padding: 8px; }
             .site-feedback-dialog { max-height: 92vh; padding: 19px; border-radius: 22px; }
         }
-        @media (prefers-reduced-motion: reduce) { .site-feedback-like { transition: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .site-feedback-like-button *, .site-feedback-like-button *::before, .site-feedback-like-button *::after {
+                animation: none !important; transition: none !important;
+            }
+        }
     </style>
 <style id="responsive-sidebar-and-leaderboard-styles">
 :root{--sidebar-width:264px}body{padding-left:var(--sidebar-width)}
@@ -671,10 +717,17 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <div class="site-feedback-like-row">
           <div class="site-feedback-like-copy"><strong>Enjoying the tracker?</strong><span>Your like is counted for everyone.</span></div>
           <div class="site-feedback-like-control">
-            <button id="site-feedback-like" class="site-feedback-like" type="button" aria-label="Like this website" aria-pressed="false" disabled>
-              <i class="fa-solid fa-heart" aria-hidden="true"></i>
-            </button>
-            <span id="site-feedback-like-count" class="site-feedback-count" aria-live="polite">—</span>
+            <div class="site-feedback-like-button">
+              <input class="on" id="site-feedback-like" type="checkbox" aria-label="Like this website" aria-describedby="site-feedback-like-status" disabled>
+              <label class="like" for="site-feedback-like">
+                <svg class="like-icon" fill-rule="nonzero" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"></path>
+                </svg>
+                <span class="like-text">Likes</span>
+              </label>
+              <span id="site-feedback-like-count-one" class="like-count one" aria-hidden="true">—</span>
+              <span id="site-feedback-like-count-two" class="like-count two" aria-hidden="true">—</span>
+            </div>
           </div>
         </div>
         <p id="site-feedback-like-status" class="site-feedback-status" role="status" aria-live="polite"></p>
@@ -2476,7 +2529,7 @@ main > .view-section.hidden { display: none !important; }
     <script src="./js/features/activity-notifications.js?v=visitor-notification-scope-20261111-1" defer></script>
 
 <script src="./js/features/promo-code-system.js?v=visitor-public-promo-read-20261111-2" defer></script>
-<script src="./js/features/site-feedback.js?v=shared-feedback-likes-20261214-1" defer></script>
+<script src="./js/features/site-feedback.js?v=shared-feedback-likes-20261214-2" defer></script>
     <script src="./js/features/break-reminder.js?v=active-study-break-20261110-1" defer></script>
 <script src="./js/features/pwa.js?v=pwa-offline-20261111-1" defer></script>
 <script type="module" src="./js/features/system-tools.js?v=health-backup-20261111-1"></script>

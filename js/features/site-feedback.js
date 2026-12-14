@@ -7,12 +7,13 @@
     const $ = (id) => document.getElementById(id);
     const modal = $('site-feedback-modal');
     const form = $('site-feedback-form');
-    const likeButton = $('site-feedback-like');
-    const likeCount = $('site-feedback-like-count');
+    const likeToggle = $('site-feedback-like');
+    const likeCountOne = $('site-feedback-like-count-one');
+    const likeCountTwo = $('site-feedback-like-count-two');
     const likeStatus = $('site-feedback-like-status');
     const formStatus = $('site-feedback-status');
     const closeButton = $('site-feedback-close');
-    if (!modal || !form || !likeButton || !likeCount) return;
+    if (!modal || !form || !likeToggle || !likeCountOne || !likeCountTwo) return;
 
     let liked = false;
     let likeBusy = false;
@@ -52,10 +53,17 @@
         return data;
     }
 
+    function renderLikes(count, isLiked) {
+        likeToggle.checked = isLiked;
+        likeCountOne.textContent = Number(count - (isLiked ? 1 : 0)).toLocaleString();
+        likeCountTwo.textContent = Number(count + (isLiked ? 0 : 1)).toLocaleString();
+        likeToggle.setAttribute('aria-label', (isLiked ? 'Remove like' : 'Like this website') + '. ' + Number(count).toLocaleString() + ' total likes.');
+    }
+
     async function loadLikes() {
         if (loadingLikes || likeBusy) return;
         loadingLikes = true;
-        likeButton.disabled = true;
+        likeToggle.disabled = true;
         try {
             const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
             if (!endpoint) throw new Error('Shared like-count API is not configured.');
@@ -74,11 +82,8 @@
                 throw new Error('Backend returned an invalid shared like count.');
             }
             liked = data.liked;
-            likeCount.textContent = Number(data.count).toLocaleString();
-            likeButton.setAttribute('aria-pressed', String(liked));
-            likeButton.setAttribute('aria-label', liked ? 'Remove like' : 'Like this website');
-            likeButton.classList.toggle('is-liked', liked);
-            likeButton.disabled = false;
+            renderLikes(Number(data.count), liked);
+            likeToggle.disabled = false;
             setStatus(likeStatus, '', false);
         } finally {
             loadingLikes = false;
@@ -87,13 +92,14 @@
 
     function setLikeBusy(busy) {
         likeBusy = busy;
-        likeButton.disabled = busy;
-        likeButton.setAttribute('aria-busy', String(busy));
+        likeToggle.disabled = busy;
+        likeToggle.setAttribute('aria-busy', String(busy));
     }
 
-    likeButton.disabled = true;
-    likeButton.addEventListener('click', async function () {
+    likeToggle.disabled = true;
+    likeToggle.addEventListener('change', async function () {
         if (likeBusy || !visitorId) return;
+        const requestedLike = likeToggle.checked;
         setLikeBusy(true);
         setStatus(likeStatus, 'Updating the shared count…', false);
         try {
@@ -105,19 +111,17 @@
                 credentials: 'omit',
                 cache: 'no-store',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: 'setSiteLike', visitorId, liked: !liked })
+                body: JSON.stringify({ action: 'setSiteLike', visitorId, liked: requestedLike })
             });
             const data = await readJson(response);
             if (!Number.isSafeInteger(Number(data.count)) || Number(data.count) < 0 || typeof data.liked !== 'boolean') {
                 throw new Error('Backend returned an invalid shared like count.');
             }
-            liked = data.liked === true;
-            likeCount.textContent = Number(data.count).toLocaleString();
-            likeButton.setAttribute('aria-pressed', String(liked));
-            likeButton.setAttribute('aria-label', liked ? 'Remove like' : 'Like this website');
-            likeButton.classList.toggle('is-liked', liked);
+            liked = data.liked;
+            renderLikes(Number(data.count), liked);
             setStatus(likeStatus, liked ? 'Thanks for your like!' : 'Your like was removed.', false);
         } catch (error) {
+            likeToggle.checked = liked;
             setStatus(likeStatus, error.message || 'Could not update the shared like count.', true);
         } finally {
             setLikeBusy(false);
@@ -134,7 +138,7 @@
         document.body.classList.add('site-feedback-open');
         closeButton.focus();
         loadLikes().catch((error) => {
-            likeButton.disabled = true;
+            likeToggle.disabled = true;
             setStatus(likeStatus, error.message || 'Could not load the shared like count.', true);
         });
         window.clearInterval(refreshTimer);
