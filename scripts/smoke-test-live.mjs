@@ -156,7 +156,7 @@ assert.ok(displayedCount && displayedCount[1].trim() === `${questions.length}+`,
 const leaderboardSource = await readFile(new URL('../js/integrations/global-league-system.js', import.meta.url), 'utf8');
 assert.ok(leaderboardSource.includes('function formatLastActive(value)'), 'Leaderboard must format last-active timestamps.');
 assert.ok(leaderboardSource.includes('lastActiveAt: safeText('), 'Leaderboard rows must normalize last-active timestamps.');
-assert.ok(leaderboardSource.includes('শেষ সক্রিয়:'), 'Leaderboard must display the last-active date and time.');
+assert.ok(!leaderboardSource.includes('শেষ সক্রিয়:'), 'Last Active must not be displayed directly on leaderboard rows; it belongs inside the public profile.');
 
 const profileBackend = await readFile(new URL('../apps-script/Medical_Admission_Tracker_Backend.gs', import.meta.url), 'utf8');
 const profileUi = await readFile(new URL('../js/integrations/leaderboard-experience.js', import.meta.url), 'utf8');
