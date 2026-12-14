@@ -1152,9 +1152,10 @@ class MedicalExamApp {
         const theme = document.getElementById('account-theme-status');
         const profileAccountType = String(window.app?.profile?.accountType || '').toUpperCase();
         const hasActiveGuestToken = (() => { try { return !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1'); } catch (_) { return false; } })();
-        // A signed-in non-anonymous Firebase identity is always Registered;
-        // never let a stale cached Guest profile override the live auth identity.
-        const isGuestProfile = user ? user.isAnonymous === true : profileAccountType === 'GUEST' && hasActiveGuestToken;
+        // A backend-confirmed Registered profile overrides a stale anonymous/Guest auth snapshot.
+        const isGuestProfile = profileAccountType === 'REGISTERED'
+            ? false
+            : (user ? user.isAnonymous === true : profileAccountType === 'GUEST' && hasActiveGuestToken);
         let hasGuestToken = false;
         try {
             hasGuestToken = !!localStorage.getItem('med_sheet_guest_token_v1') &&
@@ -1217,8 +1218,10 @@ class MedicalExamApp {
                             window.__matVerifiedAdminUid = liveUser.uid;
                             hideDeletionControls();
                         } else {
-                            deleteCard.classList.add('hidden');
+                            // A confirmed non-admin Registered account may use its own Delete Account control.
+                            deleteCard.classList.remove('hidden');
                         }
+                        matSyncAccountDangerZoneVisibility_();
                     } catch (error) {
                         // Do not expose the destructive control when the account role is unknown.
                         deleteCard.classList.add('hidden');
@@ -1229,6 +1232,7 @@ class MedicalExamApp {
         }
         if (guestDeleteCard) guestDeleteCard.classList.toggle('hidden', !isGuestProfile || isAdminAccount);
         refreshGuestDeletionCard();
+        matSyncAccountDangerZoneVisibility_();
     }
 
     openAccountAuth(mode = 'login') {
@@ -2428,26 +2432,52 @@ window.handleSubmit = async function() {
   }
 }
 
-// Apply account-control visibility at the exact state transition, not on a later settings render.
+// Keep the whole Danger Zone out of the default UI unless an account action is available.
+function matSyncAccountDangerZoneVisibility_() {
+    const section = document.getElementById('account-danger-zone');
+    if (!section) return;
+    const deleteCard = document.getElementById('account-delete-card');
+    const guestDeleteCard = document.getElementById('account-guest-delete-card');
+    const logoutCard = document.getElementById('account-logout-card');
+    const hasDeleteAction = [deleteCard, guestDeleteCard].some(card => card && !card.classList.contains('hidden'));
+    const hasLogoutAction = !!(logoutCard && !logoutCard.classList.contains('hidden'));
+    const adminManagementOpen = window.__matAdminManagementOpen === true;
+    section.classList.toggle('hidden', adminManagementOpen || !(hasDeleteAction || hasLogoutAction));
+    const showDangerHeading = !adminManagementOpen && hasDeleteAction;
+    document.getElementById('account-danger-zone-heading')?.classList.toggle('hidden', !showDangerHeading);
+    document.getElementById('account-danger-zone-description')?.classList.toggle('hidden', !showDangerHeading);
+}
+
+// Apply deletion-control visibility at the exact state transition.
 function matHideAccountDeletionControls_() {
     document.getElementById('account-delete-card')?.classList.add('hidden');
     document.getElementById('account-guest-delete-card')?.classList.add('hidden');
-    document.getElementById('account-danger-zone-heading')?.classList.add('hidden');
-    document.getElementById('account-danger-zone-description')?.classList.add('hidden');
+    matSyncAccountDangerZoneVisibility_();
 }
 
-// The verified Admin workspace dispatches this only when its actual dashboard opens.
-// Never infer Admin privileges from a generic click or an ordinary signed-in session.
+// This event is emitted only by the Admin Management button exposed after backend role verification.
 window.addEventListener('mat:admin-management-open', () => {
+    window.__matAdminManagementOpen = true;
     matHideAccountDeletionControls_();
 });
+window.addEventListener('mat:admin-management-close', () => {
+    window.__matAdminManagementOpen = false;
+    if (typeof refreshGuestDeletionCard === 'function') refreshGuestDeletionCard();
+    matSyncAccountDangerZoneVisibility_();
+});
 
-// Hide Guest Delete only after the backend profile snapshot confirms a Registered account.
+// Hide Guest Delete from the authoritative Medical Sheets snapshot, not Firebase sign-in alone.
 window.addEventListener('student-progress-updated', (event) => {
     const profile = event.detail || {};
     if (profile.source !== 'medical-sheets-api' ||
         String(profile.accountType || profile.AccountType || '').toUpperCase() !== 'REGISTERED') return;
+    const profileId = String(profile.userId || profile.uid || '');
+    const activeId = String(window.app?.profile?.userId || window.app?.profile?.uid || '');
+    if (profileId && activeId && profileId !== activeId) return;
+    if (window.app?.profile) window.app.profile.accountType = 'REGISTERED';
     document.getElementById('account-guest-delete-card')?.classList.add('hidden');
+    if (typeof refreshGuestDeletionCard === 'function') refreshGuestDeletionCard();
+    matSyncAccountDangerZoneVisibility_();
 });
 
 // ফায়ারবেস অথেন্টিকেশন লিসেনার ও ডাইনামিক বাটন আপডেট
@@ -2485,6 +2515,7 @@ onAuthStateChanged(auth, (user) => {
     }
     const accountLogoutCard = document.getElementById('account-logout-card');
     if (accountLogoutCard) accountLogoutCard.classList.toggle('hidden', !isRegisteredUser);
+    matSyncAccountDangerZoneVisibility_();
     const authContainers = document.querySelectorAll('.auth-btn-target');
     authContainers.forEach(container => {
         container.innerHTML = isRegisteredUser
@@ -2563,7 +2594,8 @@ function refreshGuestDeletionCard() {
     const hasGuestToken = !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1');
     const isAdmin = profile.isAdmin === true || (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === String(currentUser?.uid || ''));
     const isRegisteredUser = !!currentUser && currentUser.isAnonymous !== true;
-    const isGuest = !isAdmin && !isRegisteredUser && (
+    const isConfirmedRegisteredProfile = String(profile.accountType || '').toUpperCase() === 'REGISTERED';
+    const isGuest = !isAdmin && !isRegisteredUser && !isConfirmedRegisteredProfile && (
       currentUser
         ? currentUser.isAnonymous === true && String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
         : String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
@@ -2606,6 +2638,7 @@ function refreshGuestDeletionCard() {
       if (title) title.textContent = 'Delete Account';
       if (pending) pending.classList.add('hidden');
       if (cancel) cancel.classList.add('hidden');
+      matSyncAccountDangerZoneVisibility_();
       return;
     }
     const isPending = profile.guestDeletionPending === true && !!profile.guestDeletionScheduledAt;
@@ -2652,6 +2685,7 @@ function refreshGuestDeletionCard() {
     }
     if (cancel) cancel.classList.toggle('hidden', !countdownActive);
     if (start) start.classList.toggle('hidden', isPending);
+    matSyncAccountDangerZoneVisibility_();
 }
 window.addEventListener('student-progress-updated', refreshGuestDeletionCard);
 if (!window.__guestDeletionCountdownTimer) {
