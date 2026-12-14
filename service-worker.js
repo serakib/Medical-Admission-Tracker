@@ -1,6 +1,6 @@
 /* Medical Admission Tracker service worker.
- * Cache the complete same-origin app shell as it is used online so the full
- * main website can reopen from offline.html without a reduced quiz-only UI.
+ * Pre-cache the main page's same-origin dependencies and keep caching static
+ * assets as they are used, so offline.html can run the full website shell.
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
@@ -21,14 +21,34 @@ const CORE_ASSETS = [
 ];
 const STATIC_FILE_RE = /\.(?:m?js|css|json|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|otf|avif)$/i;
 
+async function discoverAppAssets() {
+  const assets = new Set(CORE_ASSETS.map(asset => new URL(asset, self.registration.scope).href));
+  const indexUrl = new URL('./index.html', self.registration.scope).href;
+  try {
+    const response = await fetch(indexUrl, { cache: 'reload' });
+    if (response.ok) {
+      const html = await response.text();
+      for (const match of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+        try {
+          const url = new URL(match[1], self.registration.scope);
+          if (url.origin === self.location.origin && STATIC_FILE_RE.test(url.pathname)) {
+            assets.add(url.href);
+          }
+        } catch (_) {}
+      }
+    }
+  } catch (_) {}
+  return [...assets];
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    // A temporarily unavailable optional asset must not abort SW installation.
-    await Promise.allSettled(CORE_ASSETS.map(async asset => {
+    const assets = await discoverAppAssets();
+    await Promise.allSettled(assets.map(async asset => {
       try {
         const response = await fetch(asset, { cache: 'reload' });
-        if (response.ok) await cache.put(asset, response);
+        if (response.ok && response.type !== 'opaque') await cache.put(asset, response);
       } catch (_) {}
     }));
     await self.skipWaiting();
@@ -62,8 +82,8 @@ self.addEventListener('fetch', event => {
         return response;
       } catch (_) {
         return (await caches.match(request)) ||
-          (await caches.match('./index.html')) ||
-          (await caches.match('./offline.html')) ||
+          (await caches.match(new URL('./index.html', self.registration.scope).href)) ||
+          (await caches.match(new URL('./offline.html', self.registration.scope).href)) ||
           new Response('অফলাইন পৃষ্ঠা পাওয়া যায়নি। আগে একবার ইন্টারনেটসহ ওয়েবসাইট খুলুন।', {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
@@ -84,7 +104,7 @@ self.addEventListener('fetch', event => {
         if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch (_) {
-        const cached = await cache.match(request) || await cache.match(url.pathname);
+        const cached = await cache.match(request, { ignoreSearch: true });
         if (cached) return cached;
         return new Response('প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।', {
           status: 503,
@@ -107,7 +127,7 @@ self.addEventListener('fetch', event => {
       }
       return response;
     } catch (_) {
-      const cached = await cache.match(request) || await cache.match(url.pathname);
+      const cached = await cache.match(request, { ignoreSearch: true });
       if (cached) return cached;
       return new Response('এই ফাইলটি offline cache-এ নেই। ইন্টারনেট চালু করে মূল ওয়েবসাইটটি একবার খুলুন।', {
         status: 503,
