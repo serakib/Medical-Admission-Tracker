@@ -176,6 +176,13 @@ assert.ok(profileBackend.includes('ProfileNoteExpiresAt'), 'Profile notes must h
 assert.ok(profileUi.includes('Last Active: '), 'Last Active must be shown on the public profile.');
 assert.ok(profileUi.includes('student-profile-privacy-form'), 'Profile owner must have privacy controls.');
 assert.ok(profileUi.includes('student-profile-note-form'), 'Profile owner must be able to share a note.');
+assert.ok(profileBackend.includes('public-profile-interests-and-expiring-status'), 'Backend must advertise profile interests and expiring status.');
+assert.ok(profileBackend.includes('owner-controlled-public-study-activity-summary'), 'Backend must advertise owner-controlled study summary privacy.');
+assert.ok(profileBackend.includes('ProfileStatusExpiresAt'), 'Profile status must support a user-selected expiry.');
+assert.ok(profileUi.includes('name="interests"'), 'Profile owner must be able to edit interests.');
+assert.ok(profileUi.includes('name="statusExpiresAt"'), 'Profile owner must be able to choose status expiry.');
+assert.ok(profileUi.includes('name="showStudySummary"'), 'Profile owner must control study summary visibility.');
+assert.ok(profileUi.includes('Completed Quiz'), 'Public study summary must show completed quizzes.');
 
 console.log(`OK live question bank: ${questions.length} questions across ${Object.keys(subjectCounts).length} subjects.`);
 
