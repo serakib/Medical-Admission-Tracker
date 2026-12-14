@@ -176,6 +176,13 @@
         modal.hidden = false;
         document.body.classList.add('site-feedback-open');
         closeButton.focus();
+        // Retry the shared Like state whenever the panel opens. If the first
+        // page-load request failed, the control must not remain disabled until
+        // the visitor refreshes the entire website.
+        loadLikes().catch((error) => {
+            likeToggle.disabled = true;
+            setStatus(likeStatus, error.message || 'Could not load the shared like count.', true);
+        });
     }
 
     function closeFeedback() {
