@@ -61,6 +61,7 @@
     <!-- Firebase compat SDK is bundled locally; Firebase services still require an internet connection. -->
     <script src="./js/vendor/firebase-compat.js?v=local-assets-20261111-1"></script>
     <script src="./js/config/firebase-config.js"></script>
+    <script src="./js/config/contact-config.js?v=contact-channel-20261214-1"></script>
     <!-- Local Font Awesome SVG sprite renderer. -->
     <link rel="stylesheet" href="./css/local-icons.css?v=local-assets-20261111-1">
     <script src="./js/core/local-icons.js?v=local-assets-20261111-1" defer></script>
@@ -334,6 +335,81 @@ box-shadow: none;
             #view-home > footer.site-footer.desktop-canvas { padding-left: 16px; padding-right: 16px; }
         }
     </style>
+    <style id="site-feedback-styles">
+        .site-feedback-backdrop[hidden] { display: none !important; }
+        .site-feedback-backdrop {
+            position: fixed; inset: 0; z-index: 21000; display: flex;
+            align-items: center; justify-content: center; padding: 18px;
+            background: rgba(2, 6, 23, .72); backdrop-filter: blur(7px);
+        }
+        .site-feedback-dialog {
+            width: min(520px, 100%); max-height: min(88vh, 760px); overflow: auto;
+            padding: 24px; border: 1px solid #dbe5e1; border-radius: 24px;
+            background: #fff; color: #172033; box-shadow: 0 24px 80px rgba(0,0,0,.32);
+        }
+        .site-feedback-header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+        .site-feedback-header h2 { margin: 0; font-size: 1.45rem; font-weight: 850; }
+        .site-feedback-header p { margin: 6px 0 0; color: #64748b; font-size: .9rem; line-height: 1.6; }
+        .site-feedback-close {
+            display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px;
+            border: 1px solid #dbe5e1; border-radius: 12px; background: #f8fafc;
+            color: #475569; font-size: 18px; cursor: pointer;
+        }
+        .site-feedback-like-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+            margin: 20px 0; padding: 14px 16px; border: 1px solid #e2e8f0;
+            border-radius: 16px; background: #f8fafc;
+        }
+        .site-feedback-like-copy { display: flex; flex-direction: column; gap: 3px; }
+        .site-feedback-like-copy strong { font-size: .92rem; }
+        .site-feedback-like-copy span { color: #64748b; font-size: .78rem; }
+        .site-feedback-like-control { display: inline-flex; align-items: center; gap: 9px; }
+        .site-feedback-like {
+            display: grid; place-items: center; width: 44px; height: 44px;
+            border: 1px solid #fecdd3; border-radius: 50%; background: #fff1f2;
+            color: #e11d48; font-size: 19px; cursor: pointer; transition: transform .18s ease, background .18s ease;
+        }
+        .site-feedback-like:hover { transform: scale(1.06); }
+        .site-feedback-like.is-liked { background: #e11d48; color: #fff; }
+        .site-feedback-like:disabled { cursor: wait; opacity: .65; }
+        .site-feedback-count { min-width: 2ch; font-size: 1.1rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+        .site-feedback-form { display: grid; gap: 11px; }
+        .site-feedback-form label { display: grid; gap: 5px; color: #334155; font-size: .82rem; font-weight: 750; }
+        .site-feedback-form input, .site-feedback-form textarea {
+            width: 100%; min-width: 0; box-sizing: border-box; padding: 12px 14px;
+            border: 1px solid #cbd5e1; border-radius: 12px; outline: none;
+            background: #fff; color: #172033; font: inherit; font-size: .92rem;
+        }
+        .site-feedback-form textarea { min-height: 120px; resize: vertical; }
+        .site-feedback-form input:focus, .site-feedback-form textarea:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,.12); }
+        .site-feedback-submit {
+            display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+            min-height: 46px; border: 0; border-radius: 12px;
+            background: linear-gradient(135deg,#059669,#0284c7); color: #fff;
+            font-weight: 800; cursor: pointer;
+        }
+        .site-feedback-submit:disabled { cursor: wait; opacity: .7; }
+        .site-feedback-dialog :focus-visible { outline: 3px solid rgba(5,150,105,.55); outline-offset: 3px; }
+        .site-feedback-status { min-height: 1.4em; margin: 0; color: #047857; font-size: .82rem; line-height: 1.5; }
+        .site-feedback-status.is-error { color: #b91c1c; }
+        .site-feedback-contact-link { justify-self: start; border: 0; padding: 2px 0; background: none; color: #047857; font-size: .82rem; font-weight: 750; text-decoration: underline; cursor: pointer; }
+        body.site-feedback-open { overflow: hidden; }
+        html.dark .site-feedback-dialog, body.dark .site-feedback-dialog { border-color: #334155; background: #0f172a; color: #e2e8f0; }
+        html.dark .site-feedback-header p, body.dark .site-feedback-header p,
+        html.dark .site-feedback-like-copy span, body.dark .site-feedback-like-copy span { color: #94a3b8; }
+        html.dark .site-feedback-close, body.dark .site-feedback-close { border-color: #334155; background: #1e293b; color: #cbd5e1; }
+        html.dark .site-feedback-like-row, body.dark .site-feedback-like-row { border-color: #334155; background: #111c2f; }
+        html.dark .site-feedback-form label, body.dark .site-feedback-form label { color: #cbd5e1; }
+        html.dark .site-feedback-form input, html.dark .site-feedback-form textarea,
+        body.dark .site-feedback-form input, body.dark .site-feedback-form textarea { border-color: #475569; background: #111827; color: #f8fafc; }
+        html.dark .site-feedback-status.is-error, body.dark .site-feedback-status.is-error { color: #fca5a5; }
+        html.dark .site-feedback-contact-link, body.dark .site-feedback-contact-link { color: #6ee7b7; }
+        @media (max-width: 520px) {
+            .site-feedback-backdrop { align-items: flex-end; padding: 8px; }
+            .site-feedback-dialog { max-height: 92vh; padding: 19px; border-radius: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .site-feedback-like { transition: none; } }
+    </style>
 <style id="responsive-sidebar-and-leaderboard-styles">
 :root{--sidebar-width:264px}body{padding-left:var(--sidebar-width)}
 .app-sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-width);z-index:10000;display:flex;flex-direction:column;padding:20px 14px 16px;background:rgba(10,18,32,.97);color:#e5edf8;border-right:1px solid rgba(148,163,184,.18);box-shadow:12px 0 38px rgba(0,0,0,.18);backdrop-filter:blur(18px);overflow:hidden;transition:width .22s ease,padding .22s ease}
@@ -573,6 +649,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button data-nav-view="syllabus" onclick="window.app.showView('syllabus');closeAppSidebar()" type="button"><i class="fa-solid fa-book-open"></i><span>Syllabus</span></button>
         <button data-feature-view="medical-hsc-info" data-nav-view="medical-hsc-info" type="button" aria-controls="view-medical-hsc-info" onclick="window.app.showView('medical-hsc-info');closeAppSidebar()"><i class="fa-solid fa-hospital"></i><span>Medical Info</span></button>
         <button data-nav-view="home" onclick="window.app.showView('home');closeAppSidebar();setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)" type="button"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
+        <button type="button" data-open-site-feedback aria-label="Open feedback"><i class="fa-regular fa-comment-dots"></i><span>Feedback</span></button>
       </nav>
       <div class="sidebar-bottom">
         <button id="sidebar-user-trigger" class="sidebar-user-trigger" type="button" onclick="window.app.openProfile();closeAppSidebar()" aria-label="Open Student Profile">
@@ -582,6 +659,41 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button id="sidebar-account-settings-button" class="sidebar-settings-button" onclick="window.app && window.app.openAccountProfile ? window.app.openAccountProfile() : null;closeAppSidebar()" type="button" aria-label="Account settings" title="Account settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
       </div>
     </aside>
+    <div id="site-feedback-modal" class="site-feedback-backdrop" hidden>
+      <section class="site-feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="site-feedback-title" aria-describedby="site-feedback-description">
+        <div class="site-feedback-header">
+          <div>
+            <h2 id="site-feedback-title">Share your feedback</h2>
+            <p id="site-feedback-description">Tell us what would make your study experience better.</p>
+          </div>
+          <button id="site-feedback-close" class="site-feedback-close" type="button" aria-label="Close feedback">&times;</button>
+        </div>
+        <div class="site-feedback-like-row">
+          <div class="site-feedback-like-copy"><strong>Enjoying the tracker?</strong><span>Your like is counted for everyone.</span></div>
+          <div class="site-feedback-like-control">
+            <button id="site-feedback-like" class="site-feedback-like" type="button" aria-label="Like this website" aria-pressed="false" disabled>
+              <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            </button>
+            <span id="site-feedback-like-count" class="site-feedback-count" aria-live="polite">—</span>
+          </div>
+        </div>
+        <p id="site-feedback-like-status" class="site-feedback-status" role="status" aria-live="polite"></p>
+        <form id="site-feedback-form" class="site-feedback-form">
+          <label for="site-feedback-name">Your name
+            <input id="site-feedback-name" name="name" type="text" maxlength="120" autocomplete="name" required>
+          </label>
+          <label for="site-feedback-email">Your email
+            <input id="site-feedback-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+          </label>
+          <label for="site-feedback-message">Feedback
+            <textarea id="site-feedback-message" name="message" maxlength="5000" required></textarea>
+          </label>
+          <button id="site-feedback-submit" class="site-feedback-submit" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Send feedback</span></button>
+          <p id="site-feedback-status" class="site-feedback-status" role="status" aria-live="polite"></p>
+          <button class="site-feedback-contact-link" type="button" onclick="document.getElementById('site-feedback-close').click();window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)">Open Get in Touch</button>
+        </form>
+      </section>
+    </div>
     <script>
 function syncSidebarAuthButton(){
   var button=document.getElementById('sidebar-account-settings-button');
@@ -1873,7 +1985,7 @@ function toggleAppSidebarCollapse(){
    
 <script id="medical-contact-form-handler">
 (function () {
-    const endpoint = 'https://script.google.com/macros/s/AKfycbxsSQIqoWW1w7tDGGlzYPCYWawC-vrLq7kiXBmt-bDAM_wlLsP5u13Ra8t5eKOUk065BA/exec';
+    const endpoint = String(window.MED_CONTACT_ENDPOINT || '').trim();
     function initMedicalContactForm() {
         const form = document.getElementById('medical-contact-form');
         if (!form || form.dataset.handlerReady === '1') return;
@@ -2364,6 +2476,7 @@ main > .view-section.hidden { display: none !important; }
     <script src="./js/features/activity-notifications.js?v=visitor-notification-scope-20261111-1" defer></script>
 
 <script src="./js/features/promo-code-system.js?v=visitor-public-promo-read-20261111-2" defer></script>
+<script src="./js/features/site-feedback.js?v=shared-feedback-likes-20261214-1" defer></script>
     <script src="./js/features/break-reminder.js?v=active-study-break-20261110-1" defer></script>
 <script src="./js/features/pwa.js?v=pwa-offline-20261111-1" defer></script>
 <script type="module" src="./js/features/system-tools.js?v=health-backup-20261111-1"></script>

@@ -25,9 +25,10 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.11.11.2';
+const MAT_API_VERSION = '2026.12.14.1';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
+  'shared-site-like-count',
   'unique-attempted-question-id-sync',
   'permanent-account-deletion-cleans-all-user-ledger-and-friend-records',
   'persistent-guest-accounts',
@@ -136,6 +137,9 @@ function doGet(e) {
   try {
     const action = String((e && e.parameter && e.parameter.action) || 'health');
     if (action === 'health' || action === 'capabilities') return matJson_(matApiHealth_());
+    if (action === 'siteLikes') {
+      return matJson_(matGetSiteLikes_(String((e.parameter && e.parameter.visitorId) || '')));
+    }
     if (action === 'leaderboard' || action === 'getLeaderboard') {
       return matJson_(matGetLeaderboard_(String((e.parameter && e.parameter.period) || 'monthly'), String((e.parameter && e.parameter.ids) || ''), String((e.parameter && e.parameter.includeIds) || '')));
     }
@@ -166,6 +170,8 @@ function matDispatch_(action, p) {
     case 'setupBackend':
       // This action intentionally does not run over the public API.
       throw new Error('Run setupBackend() manually from the Apps Script editor.');
+    case 'setSiteLike':
+      return matSetSiteLike_(p || {});
     case 'createGuest':
     case 'guestCreate':
       return matCreateGuest_(p || {});
@@ -251,6 +257,89 @@ function matDispatch_(action, p) {
   }
 }
 
+/* ------------------------------- Site feedback ------------------------------- */
+
+const MAT_SITE_LIKES_TAB = 'SiteLikes';
+const MAT_SITE_LIKES_HEADERS = ['VisitorHash', 'Liked', 'CreatedAt', 'UpdatedAt'];
+
+function matGetSiteLikesSheet_() {
+  return matEnsureSheet_(
+    MAT_CONFIG.PROFILE_SPREADSHEET_ID,
+    MAT_SITE_LIKES_TAB,
+    MAT_SITE_LIKES_HEADERS,
+    ['VisitorHash']
+  );
+}
+
+function matSiteLikesSnapshot_(visitorHash) {
+  const sheet = matGetSiteLikesSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return { success: true, count: 0, liked: false };
+
+  const rows = sheet.getRange(2, 1, lastRow - 1, MAT_SITE_LIKES_HEADERS.length).getValues();
+  let count = 0;
+  let liked = false;
+  rows.forEach(function (row) {
+    const isLiked = row[1] === true || String(row[1]).toLowerCase() === 'true';
+    if (!isLiked) return;
+    count += 1;
+    if (visitorHash && String(row[0]) === visitorHash) liked = true;
+  });
+  return { success: true, count: count, liked: liked };
+}
+
+function matGetSiteLikes_(visitorId) {
+  const id = String(visitorId || '').trim();
+  if (id && !/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(id)) {
+    throw new Error('Invalid like identifier.');
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(MAT_LOCK_WAIT_MS);
+  try {
+    return matSiteLikesSnapshot_(id ? matSha256_(id) : '');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function matSetSiteLike_(p) {
+  const visitorId = String(p.visitorId || '').trim();
+  if (!/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(visitorId)) {
+    throw new Error('A valid like identifier is required.');
+  }
+  if (typeof p.liked !== 'boolean') throw new Error('Like state must be true or false.');
+
+  const visitorHash = matSha256_(visitorId);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(MAT_LOCK_WAIT_MS);
+  try {
+    const sheet = matGetSiteLikesSheet_();
+    const now = matNowIso_();
+    const lastRow = sheet.getLastRow();
+    let targetRow = 0;
+    let createdAt = now;
+    if (lastRow >= 2) {
+      const rows = sheet.getRange(2, 1, lastRow - 1, MAT_SITE_LIKES_HEADERS.length).getValues();
+      for (let i = 0; i < rows.length; i += 1) {
+        if (String(rows[i][0]) !== visitorHash) continue;
+        targetRow = i + 2;
+        createdAt = rows[i][2] || now;
+        break;
+      }
+    }
+    if (targetRow) {
+      sheet.getRange(targetRow, 2, 1, 3).setValues([[p.liked, createdAt, now]]);
+    } else if (p.liked) {
+      sheet.appendRow([visitorHash, p.liked, now, now]);
+    }
+    const snapshot = matSiteLikesSnapshot_(visitorHash);
+    snapshot.liked = p.liked;
+    return snapshot;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 /* --------------------------- One-time initial setup --------------------------- */
 
 /**
@@ -263,6 +352,7 @@ function setupBackend() {
   const studentsSheet = matGetStudentsSheet_();
   const examsSheet = matGetExamSheet_();
   const friendsSheet = matGetFriendsSheet_();
+  const siteLikesSheet = matGetSiteLikesSheet_();
   matInitializeTop10Snapshot_();
 
   const triggers = ScriptApp.getProjectTriggers();
@@ -316,6 +406,7 @@ function setupBackend() {
     examsSpreadsheet: MAT_CONFIG.EXAM_SPREADSHEET_ID,
     examsTab: examsSheet.getName(),
     friendsTab: friendsSheet.getName(),
+    siteLikesTab: siteLikesSheet.getName(),
     notificationLimit: MAT_CONFIG.ACTIVITY_DAILY_LIMIT,
     activityQueue: 'Persistent FIFO queue stored in ExamAttempts rows',
     weeklyRankReview: 'Sunday-Friday daily Promotion Zone review using current-week RP; Saturday about 01:00 Asia/Dhaka unconditionally resets every existing account to Bronze V and 0 current RP, regardless of Safe Zone; lifetime XP, TotalRP, PB, streaks and history are preserved',
