@@ -2442,7 +2442,7 @@ document.addEventListener('click', (event) => {
     const trigger = event.target instanceof Element
         ? event.target.closest('button, [role="button"], a')
         : null;
-    if (!trigger || !/admin\\s*management/i.test(String(trigger.innerText || trigger.textContent || '').trim())) return;
+    if (!trigger || !/admin\s*management/i.test(String(trigger.innerText || trigger.textContent || '').trim())) return;
     const liveUser = auth.currentUser || window.app?.authUser || null;
     if (!liveUser || liveUser.isAnonymous === true) return;
     window.__matVerifiedAdmin = true;
