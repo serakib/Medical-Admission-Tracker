@@ -501,6 +501,22 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     profile.pbExpiryValue = Math.max(1, Number(user.pbExpiryValue) || 2);
     profile.pbExpiryUnit = ['hour','day','month','year'].indexOf(String(user.pbExpiryUnit || 'hour')) >= 0 ? String(user.pbExpiryUnit || 'hour') : 'hour';
     profile.includePendingFriends = user.includePendingFriends === true;
+    // Profile fields come from the authenticated Medical Sheets profile response.
+    // Keep an explicit empty string/false/empty array when the server returns it so
+    // cleared values and privacy changes replace stale browser snapshots.
+    if (user.bio != null) profile.bio = safeText(user.bio, 500);
+    if (user.address != null) profile.address = safeText(user.address, 160);
+    if (user.showBio != null) profile.showBio = user.showBio === true;
+    if (user.showAddress != null) profile.showAddress = user.showAddress === true;
+    if (Array.isArray(user.interests)) {
+      profile.interests = Array.from(new Set(user.interests.map(function (item) { return safeText(item, 40); }).filter(Boolean))).slice(0, 12);
+    }
+    if (user.status != null) profile.status = safeText(user.status, 160);
+    if (user.statusExpiresAt != null) profile.statusExpiresAt = safeText(user.statusExpiresAt, 40);
+    if (user.showStudySummary != null) profile.showStudySummary = user.showStudySummary === true;
+    if (user.note != null) profile.note = safeText(user.note, 500);
+    if (user.noteExpiresAt != null) profile.noteExpiresAt = safeText(user.noteExpiresAt, 40);
+    if (user.updatedAt != null) profile.updatedAt = safeText(user.updatedAt, 40);
     profile.guestDeletionPending = user.guestDeletionPending === true;
     profile.guestDeletionRequestedAt = String(user.guestDeletionRequestedAt || '');
     profile.guestDeletionScheduledAt = String(user.guestDeletionScheduledAt || '');
@@ -981,10 +997,26 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
   async function updateProfile(fields) {
     fields = fields || {};
     var allowed = {};
-    ['name','college','batch','avatar','bio','address'].forEach(function (key) {
-      if (Object.prototype.hasOwnProperty.call(fields, key)) allowed[key] = safeText(fields[key], key === 'avatar' ? 20000 : (key === 'college' ? 120 : (key === 'batch' ? 40 : (key === 'bio' ? 500 : (key === 'address' ? 160 : 80)))));
+    ['name','college','batch','avatar','bio','address','status'].forEach(function (key) {
+      if (Object.prototype.hasOwnProperty.call(fields, key)) {
+        var maxLength = key === 'avatar' ? 20000
+          : key === 'college' ? 120
+          : key === 'batch' ? 40
+          : key === 'bio' || key === 'address' ? (key === 'bio' ? 500 : 160)
+          : key === 'status' ? 160 : 80;
+        allowed[key] = safeText(fields[key], maxLength);
+      }
     });
-    ['showBio','showAddress'].forEach(function (key) { if (Object.prototype.hasOwnProperty.call(fields, key)) allowed[key] = fields[key] === true; });
+    if (Object.prototype.hasOwnProperty.call(fields, 'interests')) {
+      var rawInterests = Array.isArray(fields.interests) ? fields.interests : String(fields.interests || '').split(',');
+      allowed.interests = Array.from(new Set(rawInterests.map(function (item) { return safeText(item, 40); }).filter(Boolean))).slice(0, 12);
+    }
+    if (Object.prototype.hasOwnProperty.call(fields, 'statusExpiresAt')) {
+      allowed.statusExpiresAt = safeText(fields.statusExpiresAt, 40);
+    }
+    ['showBio','showAddress','showStudySummary'].forEach(function (key) {
+      if (Object.prototype.hasOwnProperty.call(fields, key)) allowed[key] = fields[key] === true;
+    });
     if (Object.prototype.hasOwnProperty.call(allowed, 'name') && allowed.name.length < 2) {
       throw new Error('নাম কমপক্ষে ২ অক্ষরের হতে হবে।');
     }
