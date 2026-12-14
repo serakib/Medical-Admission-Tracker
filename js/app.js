@@ -1183,6 +1183,7 @@ class MedicalExamApp {
         const logoutCard = document.getElementById('account-logout-card');
         if (logoutCard) logoutCard.classList.toggle('hidden', !(isRegisteredUser || hasGuestSession));
         const isAdminAccount = window.app?.profile?.isAdmin === true;
+        const deleteCard = document.getElementById('account-delete-card');
         const guestDeleteCard = document.getElementById('account-guest-delete-card');
         const hideDeletionControls = () => {
             deleteCard?.classList.add('hidden');
@@ -1191,7 +1192,6 @@ class MedicalExamApp {
             document.getElementById('account-danger-zone-description')?.classList.add('hidden');
         };
         if (isAdminAccount) hideDeletionControls();
-        const deleteCard = document.getElementById('account-delete-card');
         // Admin and Super Admin accounts never receive an account-deletion control.
         // Fail closed until the role check succeeds; the backend remains authoritative.
         if (deleteCard) {
