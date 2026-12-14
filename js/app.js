@@ -1150,7 +1150,11 @@ class MedicalExamApp {
         const email = document.getElementById('account-profile-email');
         const status = document.getElementById('account-profile-status');
         const theme = document.getElementById('account-theme-status');
-        const isGuestProfile = Boolean(user?.isAnonymous) || String(window.app?.profile?.accountType || '').toUpperCase() === 'GUEST';
+        const profileAccountType = String(window.app?.profile?.accountType || '').toUpperCase();
+        const hasActiveGuestToken = (() => { try { return !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1'); } catch (_) { return false; } })();
+        // A signed-in non-anonymous Firebase identity is always Registered;
+        // never let a stale cached Guest profile override the live auth identity.
+        const isGuestProfile = user ? user.isAnonymous === true : profileAccountType === 'GUEST' && hasActiveGuestToken;
         let hasGuestToken = false;
         try {
             hasGuestToken = !!localStorage.getItem('med_sheet_guest_token_v1') &&
@@ -1179,6 +1183,12 @@ class MedicalExamApp {
         const logoutCard = document.getElementById('account-logout-card');
         if (logoutCard) logoutCard.classList.toggle('hidden', !(isRegisteredUser || hasGuestSession));
         const isAdminAccount = window.app?.profile?.isAdmin === true;
+        const guestDeleteCard = document.getElementById('account-guest-delete-card');
+        const hideDeletionControls = () => {
+            deleteCard?.classList.add('hidden');
+            guestDeleteCard?.classList.add('hidden');
+        };
+        if (isAdminAccount) hideDeletionControls();
         const deleteCard = document.getElementById('account-delete-card');
         // Admin and Super Admin accounts never receive an account-deletion control.
         // Fail closed until the role check succeeds; the backend remains authoritative.
@@ -1198,7 +1208,14 @@ class MedicalExamApp {
                         });
                         const result = await response.json();
                         if (!response.ok || result.success === false) throw new Error(result.error || 'Account role could not be verified.');
-                        deleteCard.classList.toggle('hidden', result.isAdmin === true || result.isSuperAdmin === true || window.app?.profile?.isAdmin === true);
+                        const verifiedAdmin = result.isAdmin === true || result.isSuperAdmin === true || window.app?.profile?.isAdmin === true;
+                        if (verifiedAdmin) {
+                            if (window.app?.profile) window.app.profile.isAdmin = true;
+                            window.__matVerifiedAdmin = true;
+                            hideDeletionControls();
+                        } else {
+                            deleteCard.classList.add('hidden');
+                        }
                     } catch (error) {
                         // Do not expose the destructive control when the account role is unknown.
                         deleteCard.classList.add('hidden');
@@ -1207,7 +1224,6 @@ class MedicalExamApp {
                 })();
             }
         }
-        const guestDeleteCard = document.getElementById('account-guest-delete-card');
         if (guestDeleteCard) guestDeleteCard.classList.toggle('hidden', !isGuestProfile || isAdminAccount);
         refreshGuestDeletionCard();
     }
@@ -2422,8 +2438,10 @@ onAuthStateChanged(auth, (user) => {
         const icon = sidebarSettingsButton.querySelector('i');
         if (icon) icon.className = 'fa-solid fa-gear';
     }
-    const isGuestProfile = Boolean(user?.isAnonymous) || String(window.app?.profile?.accountType || '').toUpperCase() === 'GUEST';
-    const isRegisteredUser = Boolean(user && !isGuestProfile);
+    const profileAccountType = String(window.app?.profile?.accountType || '').toUpperCase();
+    const hasActiveGuestToken = (() => { try { return !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1'); } catch (_) { return false; } })();
+    const isGuestProfile = user ? user.isAnonymous === true : profileAccountType === 'GUEST' && hasActiveGuestToken;
+    const isRegisteredUser = Boolean(user && user.isAnonymous !== true);
     const accountAuthTarget = document.getElementById('account-profile-auth-target');
     if (accountAuthTarget) {
         accountAuthTarget.innerHTML = isRegisteredUser
@@ -2451,10 +2469,6 @@ window.redirectToLogin = function() {
 window.handleLogout = function() {
     const currentUser = auth.currentUser;
     const profile = window.app?.profile || {};
-    if (profile.isAdmin === true) {
-      card.classList.add('hidden');
-      return;
-    }
     const isGuest = String(profile.accountType || '').toUpperCase() === 'GUEST' && !!localStorage.getItem('med_sheet_guest_token_v1');
     const isRegistered = !!currentUser && !currentUser.isAnonymous && !isGuest;
     if (!isRegistered && !isGuest) return;
@@ -2510,9 +2524,11 @@ function refreshGuestDeletionCard() {
     const card = document.getElementById('account-guest-delete-card');
     if (!card) return;
     const profile = window.app?.profile || {};
-    const isGuest = String(profile.accountType || '').toUpperCase() === 'GUEST' &&
-      (!auth.currentUser || auth.currentUser.isAnonymous) &&
-      !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1');
+    const currentUser = auth.currentUser || window.app?.authUser || null;
+    const hasGuestToken = !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1');
+    const isGuest = currentUser
+      ? currentUser.isAnonymous === true && String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
+      : String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken;
     if (isGuest) card.classList.remove('hidden');
     const title = card.querySelector('h3');
     const description = card.querySelector('p');
@@ -2605,7 +2621,7 @@ window.handleAccountDeletion = function() {
     if (document.getElementById('account-delete-confirmation-modal')) return;
     const user = auth.currentUser || window.app?.authUser;
     const guestProfile = window.app?.profile || {};
-    if (guestProfile.isAdmin === true) {
+    if (guestProfile.isAdmin === true || window.__matVerifiedAdmin === true) {
         console.warn('[Account deletion] Admin account deletion is unavailable.');
         return;
     }
