@@ -158,6 +158,16 @@ assert.ok(leaderboardSource.includes('function formatLastActive(value)'), 'Leade
 assert.ok(leaderboardSource.includes('lastActiveAt: safeText('), 'Leaderboard rows must normalize last-active timestamps.');
 assert.ok(!leaderboardSource.includes('শেষ সক্রিয়:'), 'Last Active must not be displayed directly on leaderboard rows; it belongs inside the public profile.');
 
+const presenceBackend = await readFile(new URL('../apps-script/Medical_Admission_Tracker_Backend.gs', import.meta.url), 'utf8');
+const presenceUi = await readFile(new URL('../js/integrations/global-league-system.js', import.meta.url), 'utf8');
+const profilePresenceUi = await readFile(new URL('../js/integrations/leaderboard-experience.js', import.meta.url), 'utf8');
+assert.ok(presenceBackend.includes("case 'presenceHeartbeat'"), 'Backend must expose authenticated presence heartbeat.');
+assert.ok(presenceBackend.includes('function matPresenceHeartbeat_(p)'), 'Backend presence heartbeat handler must exist.');
+assert.ok(presenceBackend.includes('messenger-style-live-presence-heartbeat'), 'Backend health must advertise live presence support.');
+assert.ok(presenceUi.includes('function isRecentlyOnline(lastActiveAt)'), 'Leaderboard must calculate fresh online presence.');
+assert.ok(presenceUi.includes('mat-online-indicator'), 'Leaderboard must render Messenger-style online indicators.');
+assert.ok(presenceUi.includes("action: 'presenceHeartbeat'"), 'Frontend must send authenticated presence heartbeats.');
+assert.ok(profilePresenceUi.includes("onlineDot.className = 'mat-online-indicator'"), 'Student profile must show the online indicator.');
 const profileBackend = await readFile(new URL('../apps-script/Medical_Admission_Tracker_Backend.gs', import.meta.url), 'utf8');
 const profileUi = await readFile(new URL('../js/integrations/leaderboard-experience.js', import.meta.url), 'utf8');
 assert.ok(profileBackend.includes('function matGetPublicProfile_(p)'), 'Public profile read endpoint must exist.');
