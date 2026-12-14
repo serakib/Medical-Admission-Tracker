@@ -1187,6 +1187,8 @@ class MedicalExamApp {
         const hideDeletionControls = () => {
             deleteCard?.classList.add('hidden');
             guestDeleteCard?.classList.add('hidden');
+            document.getElementById('account-danger-zone-heading')?.classList.add('hidden');
+            document.getElementById('account-danger-zone-description')?.classList.add('hidden');
         };
         if (isAdminAccount) hideDeletionControls();
         const deleteCard = document.getElementById('account-delete-card');
