@@ -152,6 +152,15 @@ assert.ok(leaderboardSource.includes('function formatLastActive(value)'), 'Leade
 assert.ok(leaderboardSource.includes('lastActiveAt: safeText('), 'Leaderboard rows must normalize last-active timestamps.');
 assert.ok(leaderboardSource.includes('শেষ সক্রিয়:'), 'Leaderboard must display the last-active date and time.');
 
+const profileBackend = await readFile(new URL('../apps-script/Medical_Admission_Tracker_Backend.gs', import.meta.url), 'utf8');
+const profileUi = await readFile(new URL('../js/integrations/leaderboard-experience.js', import.meta.url), 'utf8');
+assert.ok(profileBackend.includes('function matGetPublicProfile_(p)'), 'Public profile read endpoint must exist.');
+assert.ok(profileBackend.includes('function matPublishProfileNote_(p)'), '24-hour profile note endpoint must exist.');
+assert.ok(profileBackend.includes('ProfileNoteExpiresAt'), 'Profile notes must have an expiry timestamp.');
+assert.ok(profileUi.includes('Last Active: '), 'Last Active must be shown on the public profile.');
+assert.ok(profileUi.includes('student-profile-privacy-form'), 'Profile owner must have privacy controls.');
+assert.ok(profileUi.includes('student-profile-note-form'), 'Profile owner must be able to share a note.');
+
 console.log(`OK live question bank: ${questions.length} questions across ${Object.keys(subjectCounts).length} subjects.`);
 
 // Check the read-only backend health endpoint so stale Apps Script deployments are visible.
