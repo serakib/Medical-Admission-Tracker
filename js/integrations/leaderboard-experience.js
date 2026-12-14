@@ -843,6 +843,41 @@
       hour: '2-digit', minute: '2-digit', hour12: true
     }).format(date);
   }
+  function profileIsOnline(value) {
+    const timestamp = Date.parse(String(value || ''));
+    return Number.isFinite(timestamp) && timestamp > 0 &&
+      Date.now() - timestamp <= 120000 && timestamp <= Date.now() + 30000;
+  }
+  function renderProfilePresence(row, profile) {
+    const active = document.getElementById('student-profile-last-active');
+    const statusLine = document.getElementById('student-profile-status-line');
+    const avatar = document.getElementById('student-profile-avatar');
+    const online = profileIsOnline(profile.lastActiveAt || row.lastActiveAt);
+    if (active) {
+      active.textContent = online ? '● Active now' : 'Last active · ' + formatProfileTimestamp(profile.lastActiveAt || row.lastActiveAt);
+      active.classList.toggle('text-emerald-600', online);
+      active.classList.toggle('dark:text-emerald-400', online);
+    }
+    if (statusLine) {
+      statusLine.textContent = profile.status
+        ? '“' + String(profile.status) + '”' + (profile.statusExpiresAt ? ' · মেয়াদ ' + formatProfileTimestamp(profile.statusExpiresAt) : '')
+        : '';
+      statusLine.classList.toggle('hidden', !profile.status);
+    }
+    if (avatar) {
+      avatar.style.position = 'relative';
+      avatar.querySelector('.mat-profile-avatar-presence')?.remove();
+      if (online) {
+        const dot = document.createElement('span');
+        dot.className = 'mat-profile-avatar-presence';
+        dot.setAttribute('role', 'img');
+        dot.setAttribute('aria-label', 'Active now');
+        dot.title = 'Active now';
+        dot.style.cssText = 'position:absolute;right:5px;bottom:5px;width:15px;height:15px;border:3px solid #fff;border-radius:50%;background:#22c55e;box-shadow:0 0 0 1px rgba(15,23,42,.12);z-index:2';
+        avatar.appendChild(dot);
+      }
+    }
+  }
 
   async function loadStudentPublicDetails(row) {
     const targetId = String(row.userId || row.uid || '');
@@ -866,15 +901,14 @@
     try { data = JSON.parse(raw); } catch (_) { throw new Error('Public Profile API JSON response দেয়নি।'); }
     if (!response.ok || data.success === false) throw new Error(data.error || 'Public Profile load করা যায়নি।');
     const profile = data.profile || {};
-    lastActive.textContent = 'Last Active: ' + formatProfileTimestamp(profile.lastActiveAt);
+    renderProfilePresence(row, profile);
     if (profile.note) {
-      noteHost.innerHTML = '<article class="rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-3"><b>২৪ ঘণ্টার Note</b><p class="mt-2 whitespace-pre-wrap break-words"></p><small class="block mt-2 text-xs text-gray-500 dark:text-gray-400">মেয়াদ শেষ: ' + escapeHTML(formatProfileTimestamp(profile.noteExpiresAt)) + '</small></article>';
+      noteHost.innerHTML = '<article class="inline-block max-w-full rounded-2xl rounded-tl-sm border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 px-3 py-2 shadow-sm"><b class="block text-[11px] text-sky-700 dark:text-sky-300">২৪ ঘণ্টার Note</b><p class="mt-1 whitespace-pre-wrap break-words text-sm text-gray-800 dark:text-gray-100"></p><small class="block mt-1 text-[10px] text-gray-500 dark:text-gray-400">মেয়াদ শেষ: ' + escapeHTML(formatProfileTimestamp(profile.noteExpiresAt)) + '</small></article>';
       noteHost.querySelector('p').textContent = profile.note;
     } else {
       noteHost.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">এখন কোনো সক্রিয় Note নেই।</p>';
     }
     const visibleDetails = [];
-    if (profile.status) visibleDetails.push({ title: 'Profile Status', value: profile.status + (profile.statusExpiresAt ? ' · মেয়াদ: ' + formatProfileTimestamp(profile.statusExpiresAt) : '') });
     if (Array.isArray(profile.interests) && profile.interests.length) visibleDetails.push({ title: 'Interests & Subjects', value: profile.interests.join(' · ') });
     if (profile.bio) visibleDetails.push({ title: 'Bio', value: profile.bio });
     if (profile.address) visibleDetails.push({ title: 'Address', value: profile.address });
