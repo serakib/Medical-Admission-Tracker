@@ -898,7 +898,7 @@
     }
     const own = !!userId() && String(userId()) === targetId;
     if (!own) {
-      if (!visibleDetails.length) detailsHost.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">এই user কোনো অতিরিক্ত Profile তথ্য প্রকাশ করেননি।</p>';
+      if (!detailsHost.childElementCount) detailsHost.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">এই user কোনো অতিরিক্ত Profile তথ্য প্রকাশ করেননি।</p>';
       return;
     }
     let ownProfile = null;
