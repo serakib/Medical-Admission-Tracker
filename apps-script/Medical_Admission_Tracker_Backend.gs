@@ -1944,7 +1944,12 @@ function matGetLeaderboard_(period, userIds, includeUserIds) {
       guestDeletionPending: String(s.GuestDeletionScheduledAt || '').trim() !== '',
       guestDeletionScheduledAt: String(s.GuestDeletionScheduledAt || ''),
       guestDeletionReason: String(s.GuestDeletionReason || ''),
-      avatar: String(s.Avatar || ''), Avatar: String(s.Avatar || ''),
+      avatar: String(s.Avatar || ''),
+    lastActiveAt: String(s.LastSeenAt || ''),
+    bio: String(s.Bio || ''),
+    address: String(s.Address || ''),
+    showBio: String(s.ShowBio || '').toUpperCase() === 'TRUE',
+    showAddress: String(s.ShowAddress || '').toUpperCase() === 'TRUE', Avatar: String(s.Avatar || ''),
       xp: Number(s.XP || 0), level: Number(s.Level || 1),
       // Weekly leaderboard must never display a higher rank for a zero-Weekly-RP account.
       rank: safePeriod === 'weekly' && weeklyRP <= 0 ? MAT_RANKS[0] : (s.Rank || MAT_RANKS[0]),
