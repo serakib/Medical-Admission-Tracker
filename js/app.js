@@ -1194,7 +1194,7 @@ class MedicalExamApp {
                         const response = await fetch(endpoint, {
                             method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store',
                             headers: { 'Accept': 'application/json,text/plain,*/*', 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify({ action: 'getAccountSettings', idToken })
+                            body: JSON.stringify({ action: 'adminBootstrapStatus', idToken })
                         });
                         const result = await response.json();
                         if (!response.ok || result.success === false) throw new Error(result.error || 'Account role could not be verified.');
