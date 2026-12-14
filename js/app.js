@@ -1182,7 +1182,7 @@ class MedicalExamApp {
         }
         const logoutCard = document.getElementById('account-logout-card');
         if (logoutCard) logoutCard.classList.toggle('hidden', !(isRegisteredUser || hasGuestSession));
-        const isAdminAccount = window.app?.profile?.isAdmin === true || window.__matVerifiedAdmin === true;
+        const isAdminAccount = window.app?.profile?.isAdmin === true || (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === String(user?.uid || ''));
         const deleteCard = document.getElementById('account-delete-card');
         const guestDeleteCard = document.getElementById('account-guest-delete-card');
         const hideDeletionControls = () => {
@@ -1214,6 +1214,7 @@ class MedicalExamApp {
                         if (verifiedAdmin) {
                             if (window.app?.profile) window.app.profile.isAdmin = true;
                             window.__matVerifiedAdmin = true;
+                            window.__matVerifiedAdminUid = liveUser.uid;
                             hideDeletionControls();
                         } else {
                             deleteCard.classList.add('hidden');
@@ -2528,7 +2529,7 @@ function refreshGuestDeletionCard() {
     const profile = window.app?.profile || {};
     const currentUser = auth.currentUser || window.app?.authUser || null;
     const hasGuestToken = !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1');
-    const isAdmin = profile.isAdmin === true || window.__matVerifiedAdmin === true;
+    const isAdmin = profile.isAdmin === true || (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === String(currentUser?.uid || ''));
     const isRegisteredUser = !!currentUser && currentUser.isAnonymous !== true;
     const isGuest = !isAdmin && !isRegisteredUser && (
       currentUser
@@ -2629,7 +2630,7 @@ window.handleAccountDeletion = function() {
     if (document.getElementById('account-delete-confirmation-modal')) return;
     const user = auth.currentUser || window.app?.authUser;
     const guestProfile = window.app?.profile || {};
-    if (guestProfile.isAdmin === true || window.__matVerifiedAdmin === true) {
+    if (guestProfile.isAdmin === true || (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === String(user?.uid || ''))) {
         console.warn('[Account deletion] Admin account deletion is unavailable.');
         return;
     }
