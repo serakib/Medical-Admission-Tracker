@@ -1,5 +1,3 @@
-assert.match(worker, /discoverAppAssets/);
-assert.match(worker, /match\\(request, \\{ ignoreSearch: true \\}\\)/);
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,8 +46,10 @@ assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /shell-v5/);
-assert.match(worker, /request\.destination === 'script' \|\| request\.destination === 'style'/);
-assert.match(worker, /fetch\(request, isCode/ , 'JavaScript and CSS must revalidate online instead of serving stale cache-first copies.');
+assert.ok(worker.includes('STATIC_FILE_RE'));
+assert.ok(worker.includes('discoverAppAssets'));
+assert.ok(worker.includes('match(request, { ignoreSearch: true })'));
+assert.ok(worker.includes("fetch(request, isCode ? { cache: 'no-cache' } : {})"));
 assert.match(worker, /request\.method !== 'GET'/);
 assert.match(worker, /url\.origin !== self\.location\.origin/);
 assert.match(pwaScript, /serviceWorker\.register/);
