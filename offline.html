@@ -109,6 +109,40 @@
     });
   })();
 </script>
+<script>
+  // Route every "Back to Main Website" link according to real connectivity.
+  // A HEAD request bypasses the service worker's GET-only cache fallback.
+  (() => {
+    const MAIN_URL = 'https://serakib.github.io/Medical-Admission-Tracker/';
+    const OFFLINE_URL = 'https://serakib.github.io/Medical-Admission-Tracker/offline.html';
+
+    async function hasInternetAccess() {
+      if (!navigator.onLine) return false;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 2500);
+      try {
+        const response = await fetch(MAIN_URL + '?connectivity-check=' + Date.now(), {
+          method: 'HEAD',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        return response.ok;
+      } catch (_) {
+        return false;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    document.addEventListener('click', async event => {
+      const link = event.target.closest('a[href="./index.html"]');
+      if (!link) return;
+      event.preventDefault();
+      const destination = await hasInternetAccess() ? MAIN_URL : OFFLINE_URL;
+      window.location.assign(destination);
+    });
+  })();
+</script>
 <script src="./js/features/offline-study.js" defer></script>
 </body>
 </html>
