@@ -2436,33 +2436,30 @@ function matHideAccountDeletionControls_() {
     document.getElementById('account-danger-zone-description')?.classList.add('hidden');
 }
 
-// Admin Management is only opened after its protected admin entry point is accepted.
-// Hide destructive controls immediately when that entry point is activated.
-document.addEventListener('click', (event) => {
-    const trigger = event.target instanceof Element
-        ? event.target.closest('button, [role="button"], a')
-        : null;
-    if (!trigger || !/admin\s*management/i.test(String(trigger.innerText || trigger.textContent || '').trim())) return;
-    const liveUser = auth.currentUser || window.app?.authUser || null;
-    if (!liveUser || liveUser.isAnonymous === true) return;
-    window.__matVerifiedAdmin = true;
-    window.__matVerifiedAdminUid = liveUser.uid;
+// The verified Admin workspace dispatches this only when its actual dashboard opens.
+// Never infer Admin privileges from a generic click or an ordinary signed-in session.
+window.addEventListener('mat:admin-management-open', () => {
     matHideAccountDeletionControls_();
-}, true);
+});
+
+// Hide Guest Delete only after the backend profile snapshot confirms a Registered account.
+window.addEventListener('student-progress-updated', (event) => {
+    const profile = event.detail || {};
+    if (profile.source !== 'medical-sheets-api' ||
+        String(profile.accountType || profile.AccountType || '').toUpperCase() !== 'REGISTERED') return;
+    document.getElementById('account-guest-delete-card')?.classList.add('hidden');
+});
 
 // ফায়ারবেস অথেন্টিকেশন লিসেনার ও ডাইনামিক বাটন আপডেট
 onAuthStateChanged(auth, (user) => {
     // Expose the current modular Firebase user for feature modules that need ID tokens.
     window.__matFirebaseAuthUser = user || null;
     if (window.app) window.app.authUser = user || null;
-    // A newly authenticated non-anonymous identity is an approved Registered login.
-    // Remove Guest Delete immediately, before Account Settings is opened/rendered.
-    if (user && user.isAnonymous !== true) {
-        if (window.__matVerifiedAdminUid !== user.uid) {
-            window.__matVerifiedAdmin = false;
-            window.__matVerifiedAdminUid = '';
-        }
-        document.getElementById('account-guest-delete-card')?.classList.add('hidden');
+    // Authentication alone is not approval. Wait for the Medical Sheets profile
+    // snapshot, which carries the backend-confirmed accountType.
+    if (user && window.__matVerifiedAdminUid !== user.uid) {
+        window.__matVerifiedAdmin = false;
+        window.__matVerifiedAdminUid = '';
     } else if (!user) {
         window.__matVerifiedAdmin = false;
         window.__matVerifiedAdminUid = '';
