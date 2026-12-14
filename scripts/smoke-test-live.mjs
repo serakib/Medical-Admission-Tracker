@@ -174,6 +174,11 @@ assert.ok(profileBackend.includes('function matGetPublicProfile_(p)'), 'Public p
 assert.ok(profileBackend.includes('function matPublishProfileNote_(p)'), '24-hour profile note endpoint must exist.');
 assert.ok(profileBackend.includes('ProfileNoteExpiresAt'), 'Profile notes must have an expiry timestamp.');
 assert.ok(profileUi.includes('Last Active: '), 'Last Active must be shown on the public profile.');
+assert.ok(profileUi.includes('function renderProfilePresence(row, profile)'), 'Public profile must render Messenger-style presence.');
+assert.ok(profileUi.includes("active.textContent = online ? '● Active now'"), 'Public profile must show Active now or last active text.');
+assert.ok(profileUi.includes('mat-profile-avatar-presence'), 'Public profile avatar must show a green online dot.');
+assert.ok(profileUi.includes('inline-block max-w-full rounded-2xl rounded-tl-sm'), 'Public 24-hour note must render as a Messenger-style chat bubble.');
+assert.ok(profileUi.includes('student-profile-status-line'), 'Public profile must show the separate profile status beneath the name.');
 assert.ok(profileUi.includes('student-profile-privacy-form'), 'Profile owner must have privacy controls.');
 assert.ok(profileUi.includes('student-profile-note-form'), 'Profile owner must be able to share a note.');
 assert.ok(profileBackend.includes('public-profile-interests-and-expiring-status'), 'Backend must advertise profile interests and expiring status.');
