@@ -1,49 +1,114 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" class="h-full">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#059669">
-  <meta name="description" content="আগে cache করা প্রশ্নব্যাংক দিয়ে offline-এ মেডিকেল ভর্তি MCQ অনুশীলন করুন।">\n  <meta name="robots" content="noindex, follow">\n  <link rel="canonical" href="https://serakib.github.io/Medical-Admission-Tracker/offline.html">
+  <meta name="description" content="আগে cache করা প্রশ্নব্যাংক দিয়ে offline-এ মেডিকেল ভর্তি MCQ অনুশীলন করুন।">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://serakib.github.io/Medical-Admission-Tracker/offline.html">
   <link rel="icon" href="./public/assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/style.css?v=all-countdowns-popup-triggers-20261111-1">
+  <link rel="stylesheet" href="./css/local-icons.css?v=local-assets-20261111-1">
   <title>Offline Practice | Medical Admission Pro</title>
   <style>
-    :root{color-scheme:light dark;--bg:#f1f5f9;--panel:#fff;--ink:#102a35;--muted:#64748b;--accent:#059669;--line:#dbe4ea}
-    @media(prefers-color-scheme:dark){:root{--bg:#0b1720;--panel:#142532;--ink:#e7f2f7;--muted:#a4b5c2;--line:#304452}}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{width:min(760px,100% - 28px);margin:28px auto 56px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-    a,.btn{color:var(--accent);font-weight:700}.card{margin-top:18px;padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 12px 34px #0f172a0b}
-    .muted{color:var(--muted)}.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:#05966918;color:var(--accent);font-size:13px;font-weight:800}
-    h1{font-size:clamp(1.5rem,4vw,2rem);line-height:1.2;margin:14px 0 4px}h2{font-size:1.2rem;margin:14px 0}
-    button,select{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:white;font-weight:800;cursor:pointer}
-    button:disabled{opacity:.5;cursor:not-allowed}.option{display:block;width:100%;text-align:left;margin:10px 0;background:transparent;color:var(--ink);border:1px solid var(--line)}
-    .option[aria-pressed=true]{border-color:var(--accent);background:#05966916}.option.correct{border-color:#059669;background:#05966918}.option.wrong{border-color:#dc2626;background:#dc262618}
-    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}
-    #feedback{padding:12px;border-radius:12px;background:#05966914;margin-top:14px}.progress{height:7px;background:var(--line);border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;width:0;background:var(--accent)}
-    footer{margin-top:22px;color:var(--muted);font-size:13px}
+    .offline-shell{width:min(1120px,100% - 28px);margin:0 auto;padding:18px 0 48px}
+    .offline-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm)}
+    .offline-brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:900;letter-spacing:-.02em}
+    .offline-brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#fff;background:linear-gradient(135deg,#059669,#0284c7);box-shadow:0 8px 20px #05966935}
+    .offline-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .offline-link,.offline-theme{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:.82rem;font-weight:800;text-decoration:none}
+    .offline-theme{cursor:pointer}
+    .offline-hero{position:relative;overflow:hidden;margin-top:20px;padding:clamp(24px,5vw,48px);border:1px solid rgba(255,255,255,.15);border-radius:28px;color:#fff;background:linear-gradient(125deg,#064e3b 0%,#087f6d 52%,#126aa0 100%);box-shadow:0 25px 70px rgba(4,78,59,.18)}
+    .offline-hero:after{content:"";position:absolute;width:260px;height:260px;right:-75px;top:-110px;border-radius:50%;background:rgba(101,231,209,.2);filter:blur(2px);pointer-events:none}
+    .offline-hero .eyebrow{color:#a7f3d0}.offline-hero h1{position:relative;z-index:1;margin:12px 0 8px;font-size:clamp(1.65rem,4vw,2.55rem);line-height:1.25;font-weight:900;letter-spacing:-.03em}
+    .offline-hero p{position:relative;z-index:1;max-width:760px;margin:0;color:#d1fae5;font-size:.94rem;line-height:1.85}
+    .offline-status{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(255,255,255,.24);border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-size:.75rem;font-weight:800}
+    .offline-card{margin-top:18px;padding:clamp(18px,3.5vw,30px);border:1px solid var(--line);border-radius:23px;background:var(--surface);box-shadow:var(--shadow-sm)}
+    .offline-card h2{margin:12px 0;font-size:clamp(1.1rem,2.5vw,1.4rem);font-weight:900;line-height:1.55}
+    .offline-muted{color:var(--muted)}
+    .offline-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid rgba(15,159,134,.2);border-radius:99px;background:rgba(15,159,134,.08);color:var(--brand);font-size:.75rem;font-weight:900}
+    .offline-progress{height:8px;margin:16px 0 22px;overflow:hidden;border-radius:99px;background:var(--surface-2)}
+    .offline-progress>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .25s ease}
+    .offline-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .offline-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--brand-2),var(--accent));color:#fff;font-weight:900;box-shadow:0 10px 24px rgba(15,159,134,.18)}
+    .offline-primary:disabled{opacity:.48;cursor:not-allowed}
+    .option{display:block;width:100%;margin:10px 0;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:var(--surface-2);color:var(--text);text-align:left;line-height:1.65;font-weight:600;transition:border-color .18s,transform .18s,background .18s}
+    .option:not(:disabled):hover{transform:translateY(-1px);border-color:rgba(15,159,134,.5)}
+    .option.correct{border-color:#28a879;background:rgba(40,168,121,.1)}
+    .option.wrong{border-color:#e5484d;background:rgba(229,72,77,.08)}
+    #feedback{margin-top:15px;padding:14px 16px;border:1px solid rgba(15,159,134,.2);border-radius:14px;background:rgba(15,159,134,.08);line-height:1.75}
+    .offline-footer{padding:22px 8px 0;color:var(--muted);font-size:.78rem;line-height:1.8;text-align:center}
+    .hidden{display:none!important}
+    @media(max-width:600px){.offline-shell{width:min(100% - 20px,1120px);padding-top:10px}.offline-topbar{padding:10px 12px}.offline-brand{font-size:.88rem}.offline-brand-mark{width:36px;height:36px}.offline-link,.offline-theme{min-height:36px;padding:0 10px;font-size:.74rem}.offline-hero{border-radius:22px}.offline-card{border-radius:19px}.offline-row .offline-primary{flex:1}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
 </head>
 <body>
-<main>
-  <div class="top"><a href="./index.html">← মূল ওয়েবসাইট</a><span class="pill" id="network-state">Offline Practice</span></div>
-  <h1>ইন্টারনেট ছাড়াই MCQ অনুশীলন</h1>
-  <p class="muted">প্রশ্নব্যাংক আগে একবার অনলাইনে লোড হয়ে cache-এ থাকলে এই অংশটি offline-এ ব্যবহার করা যাবে। ফলাফল এই device-এ সংরক্ষিত হবে; online account-এ sync হবে না।</p>
-  <section class="card" id="loading-card"><strong>প্রশ্নব্যাংক প্রস্তুত হচ্ছে…</strong><p class="muted">প্রথমবার offline ব্যবহারের আগে ওয়েবসাইটটি ইন্টারনেটসহ খুলুন।</p></section>
-  <section class="card hidden" id="quiz-card">
-    <div class="row"><span class="pill" id="subject-label">Mixed</span><span class="muted" id="question-counter">প্রশ্ন ১</span></div>
-    <div class="progress" style="margin:14px 0"><span id="progress-bar"></span></div>
+<div class="offline-shell">
+  <header class="offline-topbar" id="main-header">
+    <a class="offline-brand" href="./index.html">
+      <span class="offline-brand-mark" aria-hidden="true">✚</span>
+      <span>Medical Admission Pro</span>
+    </a>
+    <div class="offline-actions">
+      <span class="offline-status" id="network-state">Offline Practice</span>
+      <button class="offline-theme" id="offline-theme-toggle" type="button" aria-label="থিম পরিবর্তন">◐ থিম</button>
+      <a class="offline-link" href="./index.html">← মূল ওয়েবসাইট</a>
+    </div>
+  </header>
+
+  <section class="offline-hero">
+    <span class="eyebrow">MEDICAL ADMISSION · PRACTICE MODE</span>
+    <h1>ইন্টারনেট ছাড়াই MCQ অনুশীলন</h1>
+    <p>আগে cache করা প্রশ্নব্যাংক থেকে অনুশীলন চালিয়ে যাও। প্রতিটি session-এ সর্বোচ্চ ২০টি random প্রশ্ন থাকবে। তোমার ফলাফল এই device-এ সংরক্ষিত হবে।</p>
+  </section>
+
+  <section class="offline-card" id="loading-card">
+    <span class="offline-chip">প্রশ্নব্যাংক</span>
+    <h2>প্রশ্নব্যাংক প্রস্তুত হচ্ছে…</h2>
+    <p class="offline-muted">প্রথমবার offline ব্যবহারের আগে ইন্টারনেটসহ মূল ওয়েবসাইটটি একবার খুলে নাও।</p>
+  </section>
+
+  <section class="offline-card hidden" id="quiz-card">
+    <div class="offline-row">
+      <span class="offline-chip" id="subject-label">Mixed</span>
+      <span class="offline-muted" id="question-counter">প্রশ্ন ১</span>
+    </div>
+    <div class="offline-progress"><span id="progress-bar"></span></div>
     <h2 id="question-text"></h2>
     <div id="options"></div>
     <div id="feedback" class="hidden" aria-live="polite"></div>
-    <div class="row" style="margin-top:18px"><button id="next-btn" disabled>পরের প্রশ্ন</button><button id="finish-btn" class="hidden">ফলাফল দেখুন</button></div>
+    <div class="offline-row" style="margin-top:20px">
+      <button class="offline-primary" id="next-btn" type="button" disabled>পরের প্রশ্ন</button>
+      <button class="offline-primary hidden" id="finish-btn" type="button">ফলাফল দেখুন</button>
+    </div>
   </section>
-  <section class="card hidden" id="result-card" aria-live="polite">
-    <span class="pill">Session complete</span><h2 id="result-title">অনুশীলন শেষ</h2><p id="result-summary"></p>
-    <div class="row"><button id="again-btn">আবার অনুশীলন</button><a href="./index.html">Online Dashboard</a></div>
+
+  <section class="offline-card hidden" id="result-card" aria-live="polite">
+    <span class="offline-chip">SESSION COMPLETE</span>
+    <h2 id="result-title">অনুশীলন শেষ</h2>
+    <p class="offline-muted" id="result-summary"></p>
+    <div class="offline-row">
+      <button class="offline-primary" id="again-btn" type="button">আবার অনুশীলন</button>
+      <a class="offline-link" href="./index.html">Online Dashboard</a>
+    </div>
   </section>
-  <footer>Offline Practice কেবল এই device-এ progress রাখে। Firebase, leaderboard, login এবং server sync-এর জন্য internet প্রয়োজন।</footer>
-</main>
+
+  <footer class="offline-footer">Offline Practice শুধু এই device-এ progress রাখে। Login, leaderboard এবং server sync-এর জন্য internet প্রয়োজন।<br>© Medical Admission Pro</footer>
+</div>
+<script>
+  (() => {
+    const button = document.getElementById('offline-theme-toggle');
+    const saved = localStorage.getItem('mat-theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    button.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('mat-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+  })();
+</script>
 <script src="./js/features/offline-study.js" defer></script>
 </body>
 </html>
