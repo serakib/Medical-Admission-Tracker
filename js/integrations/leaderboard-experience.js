@@ -874,6 +874,8 @@
       noteHost.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">এখন কোনো সক্রিয় Note নেই।</p>';
     }
     const visibleDetails = [];
+    if (profile.status) visibleDetails.push({ title: 'Profile Status', value: profile.status + (profile.statusExpiresAt ? ' · মেয়াদ: ' + formatProfileTimestamp(profile.statusExpiresAt) : '') });
+    if (Array.isArray(profile.interests) && profile.interests.length) visibleDetails.push({ title: 'Interests & Subjects', value: profile.interests.join(' · ') });
     if (profile.bio) visibleDetails.push({ title: 'Bio', value: profile.bio });
     if (profile.address) visibleDetails.push({ title: 'Address', value: profile.address });
     visibleDetails.forEach(item => {
@@ -883,6 +885,17 @@
       const copy = document.createElement('p'); copy.className = 'mt-1 text-sm whitespace-pre-wrap break-words'; copy.textContent = item.value;
       card.append(heading, copy); detailsHost.appendChild(card);
     });
+    if (profile.studySummary && typeof profile.studySummary === 'object') {
+      const summary = profile.studySummary;
+      const card = document.createElement('article');
+      card.className = 'rounded-xl border border-violet-200 dark:border-violet-900 p-3';
+      card.innerHTML = '<strong>Study Activity Summary</strong><div class="mt-2 grid grid-cols-3 gap-2 text-center"><div><b class="block text-lg"></b><small class="text-xs text-gray-500">মোট Practice</small></div><div><b class="block text-lg"></b><small class="text-xs text-gray-500">Completed Quiz</small></div><div><b class="block text-lg"></b><small class="text-xs text-gray-500">অর্জিত XP Points</small></div></div>';
+      const values = card.querySelectorAll('b');
+      values[0].textContent = fmt(summary.totalPractice);
+      values[1].textContent = fmt(summary.completedQuizzes);
+      values[2].textContent = fmt(summary.earnedPoints);
+      detailsHost.appendChild(card);
+    }
     const own = !!userId() && String(userId()) === targetId;
     if (!own) {
       if (!visibleDetails.length) detailsHost.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">এই user কোনো অতিরিক্ত Profile তথ্য প্রকাশ করেননি।</p>';
@@ -896,12 +909,18 @@
       editorHost.textContent = 'নিজের Profile/Privacy settings edit করতে Guest session বা login যাচাই করুন।';
       return;
     }
-    editorHost.innerHTML = '<div class="rounded-xl border border-emerald-200 dark:border-emerald-900 p-3 space-y-3"><h3 class="font-extrabold">আপনার Profile ও Privacy</h3><form id="student-profile-privacy-form" class="space-y-2"><label class="block text-sm font-semibold">Bio<textarea name="bio" maxlength="500" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea></label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showBio"> অন্যরা Bio দেখতে পারবে</label><label class="block text-sm font-semibold">Address / এলাকা<input name="address" maxlength="160" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><small class="block text-xs text-gray-500">নিরাপত্তার জন্য বাসার পূর্ণ ঠিকানা না দিয়ে শুধু শহর/এলাকা লিখুন।</small><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showAddress"> অন্যরা Address দেখতে পারবে</label><button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white">Save Profile & Privacy</button><p class="privacy-status text-xs" role="status"></p></form><form id="student-profile-note-form" class="border-t border-gray-200 dark:border-gray-700 pt-3 space-y-2"><h3 class="font-extrabold">২৪ ঘণ্টার Note Share</h3><textarea name="note" maxlength="500" placeholder="সবার সঙ্গে একটি Note share করুন…" class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea><button type="submit" class="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white">Share Note</button><p class="note-status text-xs" role="status"></p></form></div>';
+    editorHost.innerHTML = '<div class="rounded-xl border border-emerald-200 dark:border-emerald-900 p-3 space-y-3"><h3 class="font-extrabold">আপনার Profile ও Privacy</h3><form id="student-profile-privacy-form" class="space-y-2"><label class="block text-sm font-semibold">Interests & Subjects <small class="font-normal text-gray-500">(কমা দিয়ে আলাদা করুন, সর্বোচ্চ ১২টি)</small><input name="interests" maxlength="500" placeholder="Biology, Chemistry, Physics, Medical Preparation" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><label class="block text-sm font-semibold">Profile Status <small class="font-normal text-gray-500">(Note থেকে আলাদা)</small><input name="status" maxlength="160" placeholder="Preparing for Medical Admission 2027" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><label class="block text-sm font-semibold">Status Expire Date & Time <small class="font-normal text-gray-500">(ঐচ্ছিক; নিজের সময় নির্ধারণ করুন)</small><input name="statusExpiresAt" type="datetime-local" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><p class="text-xs text-gray-500">সময় না দিলে Status নিজে মুছে না ফেলা পর্যন্ত থাকবে।</p><label class="block text-sm font-semibold">Bio<textarea name="bio" maxlength="500" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea></label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showBio"> অন্যরা Bio দেখতে পারবে</label><label class="block text-sm font-semibold">Address / এলাকা<input name="address" maxlength="160" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><small class="block text-xs text-gray-500">নিরাপত্তার জন্য বাসার পূর্ণ ঠিকানা না দিয়ে শুধু শহর/এলাকা লিখুন।</small><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showAddress"> অন্যরা Address দেখতে পারবে</label><label class="flex items-center gap-2 text-sm border-t border-gray-200 dark:border-gray-700 pt-3"><input type="checkbox" name="showStudySummary"> আমার Study Activity Summary অন্যরা দেখতে পারবে</label><button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white">Save Profile & Privacy</button><p class="privacy-status text-xs" role="status"></p></form><form id="student-profile-note-form" class="border-t border-gray-200 dark:border-gray-700 pt-3 space-y-2"><h3 class="font-extrabold">২৪ ঘণ্টার Note Share</h3><textarea name="note" maxlength="500" placeholder="সবার সঙ্গে একটি Note share করুন…" class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea><button type="submit" class="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white">Share Note</button><p class="note-status text-xs" role="status"></p></form></div>';
     const privacyForm = editorHost.querySelector('#student-profile-privacy-form');
     privacyForm.elements.bio.value = ownProfile.bio || '';
     privacyForm.elements.address.value = ownProfile.address || '';
     privacyForm.elements.showBio.checked = ownProfile.showBio === true;
     privacyForm.elements.showAddress.checked = ownProfile.showAddress === true;
+    privacyForm.elements.interests.value = Array.isArray(ownProfile.interests) ? ownProfile.interests.join(', ') : '';
+    privacyForm.elements.status.value = ownProfile.status || '';
+    privacyForm.elements.statusExpiresAt.value = ownProfile.statusExpiresAt && Number.isFinite(Date.parse(ownProfile.statusExpiresAt))
+      ? new Date(ownProfile.statusExpiresAt).getFullYear() + '-' + String(new Date(ownProfile.statusExpiresAt).getMonth()+1).padStart(2,'0') + '-' + String(new Date(ownProfile.statusExpiresAt).getDate()).padStart(2,'0') + 'T' + String(new Date(ownProfile.statusExpiresAt).getHours()).padStart(2,'0') + ':' + String(new Date(ownProfile.statusExpiresAt).getMinutes()).padStart(2,'0')
+      : '';
+    privacyForm.elements.showStudySummary.checked = ownProfile.showStudySummary === true;
     privacyForm.addEventListener('submit', async event => {
       event.preventDefault();
       const button = privacyForm.querySelector('button');
@@ -912,7 +931,11 @@
           bio: privacyForm.elements.bio.value,
           address: privacyForm.elements.address.value,
           showBio: privacyForm.elements.showBio.checked,
-          showAddress: privacyForm.elements.showAddress.checked
+          showAddress: privacyForm.elements.showAddress.checked,
+          interests: privacyForm.elements.interests.value.split(',').map(value => value.trim()).filter(Boolean),
+          status: privacyForm.elements.status.value,
+          statusExpiresAt: privacyForm.elements.statusExpiresAt.value ? new Date(privacyForm.elements.statusExpiresAt.value).toISOString() : '',
+          showStudySummary: privacyForm.elements.showStudySummary.checked
         });
         status.textContent = 'আপনার Profile ও Privacy settings সংরক্ষিত হয়েছে।';
         await loadStudentPublicDetails(row);
