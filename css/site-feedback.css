@@ -38,7 +38,7 @@
   overflow: hidden; border: 0; border-radius: 16px; background: #1d1d1d;
   box-shadow: inset -2px -2px 5px rgba(255,255,255,.2), inset 2px 2px 5px rgba(0,0,0,.1),
     4px 4px 10px rgba(0,0,0,.4), -2px -2px 8px rgba(255,255,255,.1);
-  user-select: none;
+  user-select: none; cursor: pointer;
 }
 .site-feedback-like-button .on {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
@@ -48,7 +48,7 @@
   display: flex; align-items: center; justify-content: space-evenly; width: 70%; height: 100%; cursor: pointer;
 }
 .site-feedback-like-button .like-icon {
-  width: 28px; height: 28px; flex: 0 0 28px; fill: #777; transition: all .2s ease-out;
+  width: 28px; height: 28px; flex: 0 0 28px; fill: #505050; transition: all .2s ease-out;
 }
 .site-feedback-like-button .like-text { color: #fcfcfc; font: 16px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
 .site-feedback-like-button .like-count {
