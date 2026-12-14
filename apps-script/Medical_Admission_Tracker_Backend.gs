@@ -25,7 +25,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.15.4';
+const MAT_API_VERSION = '2026.12.15.5';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -48,6 +48,7 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'monthly-weekly-and-friends-leaderboards',
   'leaderboard-last-active-timestamp',
   'public-profile-privacy-and-expiring-notes',
+  'messenger-style-live-presence-heartbeat',
   'monthly-rp-ledger-and-monthly-leaderboard',
   'monthly-rank-review-main-rank-safe-zone-demotion-no-promotion-zone',
   'student-search-and-friend-requests',
@@ -190,6 +191,8 @@ function matDispatch_(action, p) {
       return matGetProfile_(p || {});
     case 'getPublicProfile':
       return matGetPublicProfile_(p || {});
+    case 'presenceHeartbeat':
+      return matPresenceHeartbeat_(p || {});
     case 'publishProfileNote':
       return matPublishProfileNote_(p || {});
     case 'progress':
@@ -914,6 +917,16 @@ function matAuthenticate_(p) {
 function matGetProfile_(p) {
   const user = matAuthenticate_(p);
   return { success: true, user: matPublicProfile_(user, true) };
+}
+
+function matPresenceHeartbeat_(p) {
+  const user = matAuthenticate_(p || {});
+  return {
+    success: true,
+    userId: String(user.UserID || ''),
+    lastActiveAt: String(user.LastSeenAt || matNowIso_()),
+    online: true
+  };
 }
 
 function matGetPublicProfile_(p) {
