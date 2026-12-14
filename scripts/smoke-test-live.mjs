@@ -73,6 +73,9 @@ assert.ok(offlineHtml.includes('id="mat-offline-mode-notice"'), 'Offline page mu
 assert.ok(offlineHtml.includes('এটি Live Website নয়'), 'Offline page must explain that it is not the live website.');
 assert.ok(offlineHtml.includes('এখানে যা করতে পারবেন'), 'Offline page must explain available actions in Bengali.');
 assert.ok(offlineHtml.includes('এখানে যা করা যাবে না'), 'Offline page must explain unavailable actions in Bengali.');
+assert.ok(offlineHtml.includes('id="mat-offline-notice-contrast-fix"'), 'Offline explanation must include scoped contrast safeguards.');
+assert.ok(offlineHtml.includes('#mat-offline-mode-notice h2 { color: #0f172a !important; }'), 'Offline title must remain readable in light mode.');
+assert.ok(offlineHtml.includes('html.dark #mat-offline-mode-notice h2'), 'Offline title must have a dark-mode contrast rule.');
 assert.doesNotMatch(offlineHtml, /<script\b[^>]*\bsrc=["']https?:\/\//i, 'Offline entry must load scripts locally.');
 assert.doesNotMatch(offlineHtml, /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']https?:\/\/)[^>]*>/i, 'Offline entry must load stylesheets locally.');
 
