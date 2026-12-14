@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const root = new URL('../', import.meta.url);
+const [backend, globalLeague, profileUi] = await Promise.all([
+  readFile(new URL('apps-script/Medical_Admission_Tracker_Backend.gs', root), 'utf8'),
+  readFile(new URL('js/integrations/global-league-system.js', root), 'utf8'),
+  readFile(new URL('js/integrations/leaderboard-experience.js', root), 'utf8')
+]);
+
+const ownerProfileStart = backend.indexOf('function matPublicProfile_(r, includeEmail)');
+const ownerProfileEnd = backend.indexOf('\nfunction matApiUser_', ownerProfileStart);
+assert.ok(ownerProfileStart >= 0 && ownerProfileEnd > ownerProfileStart, 'Canonical profile serializer must exist.');
+const ownerProfile = backend.slice(ownerProfileStart, ownerProfileEnd);
+assert.ok(ownerProfile.includes('if (includeEmail)'), 'Private profile properties must be restricted to authenticated owner responses.');
+for (const field of ['result.bio = String(s.Bio || \'\')', 'result.address = String(s.Address || \'\')',
+  'result.showBio =', 'result.showAddress =', 'result.interests =', 'result.status =',
+  'result.statusExpiresAt =', 'result.showStudySummary =', 'result.note =', 'result.noteExpiresAt =']) {
+  assert.ok(ownerProfile.includes(field), 'Owner profile response must include ' + field);
+}
+
+const leaderboardStart = backend.indexOf('function matGetLeaderboard_(');
+const leaderboardEnd = backend.indexOf('\nfunction matWeekStartKeyForDate_', leaderboardStart);
+const leaderboard = backend.slice(leaderboardStart, leaderboardEnd);
+assert.ok(leaderboard.includes('bio: showBio ? String(s.Bio || \'\') : \'\''), 'Leaderboard must not expose hidden Bio.');
+assert.ok(leaderboard.includes('address: showAddress ? String(s.Address || \'\') : \'\''), 'Leaderboard must not expose hidden Address.');
+assert.ok(!leaderboard.includes('bio: String(s.Bio || \'\')'), 'Unfiltered Bio must not be returned by leaderboard.');
+assert.ok(!leaderboard.includes('address: String(s.Address || \'\')'), 'Unfiltered Address must not be returned by leaderboard.');
+
+const publicProfileStart = backend.indexOf('function matGetPublicProfile_(p)');
+const publicProfileEnd = backend.indexOf('\nfunction matPublishProfileNote_', publicProfileStart);
+const publicProfile = backend.slice(publicProfileStart, publicProfileEnd);
+assert.ok(publicProfile.includes("bio: showBio ? String(user.Bio || '') : ''"), 'Public Bio must obey its visibility setting.');
+assert.ok(publicProfile.includes("address: showAddress ? String(user.Address || '') : ''"), 'Public Address must obey its visibility setting.');
+assert.match(backend, /MAT_API_VERSION = '2026\.12\.15\.7'/, 'Profile sync changes must bump backend API version.');
+assert.ok(backend.includes("'owner-profile-data-sync-and-privacy-safe-leaderboard'"), 'Backend must advertise the profile sync/privacy capability.');
+
+const applyStart = globalLeague.indexOf('function applyProfile(user)');
+const applyEnd = globalLeague.indexOf('\n  function ', applyStart + 20);
+const applyProfile = globalLeague.slice(applyStart, applyEnd);
+for (const field of ['profile.bio =', 'profile.address =', 'profile.showBio =', 'profile.showAddress =',
+  'profile.interests =', 'profile.status =', 'profile.statusExpiresAt =', 'profile.showStudySummary =',
+  'profile.note =', 'profile.noteExpiresAt =']) {
+  assert.ok(applyProfile.includes(field), 'Central account snapshot must synchronize ' + field);
+}
+
+const updateStart = globalLeague.indexOf('async function updateProfile(fields)');
+const updateEnd = globalLeague.indexOf('\n  // Reuse the exact avatar', updateStart);
+const updateProfile = globalLeague.slice(updateStart, updateEnd);
+for (const field of ['interests', 'status', 'statusExpiresAt', 'showStudySummary']) {
+  assert.ok(updateProfile.includes(field), 'Central updateProfile must accept ' + field);
+}
+
+assert.ok(profileUi.includes('publicProfileLoadSequence'), 'Public profile refreshes must guard against out-of-order responses.');
+assert.ok(profileUi.includes('applyAccountSnapshot(ownProfile)'), 'Latest owner profile read must update the central account snapshot.');
+assert.ok(profileUi.includes('profileApi.updateProfile({'), 'Profile editor must save through the central profile sync pipeline.');
+assert.ok(profileUi.includes('noteForm.elements.note.value = profile.note ||'), 'Profile editor must prefill the current server-side Note.');
+
+console.log('Profile sync regression tests passed: owner data, shared account state, refresh ordering, and privacy-safe public payloads.');
