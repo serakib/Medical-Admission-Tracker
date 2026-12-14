@@ -3629,6 +3629,93 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     }) || null;
   }
 
+
+  async function openPublicProfile(userId) {
+    var targetId = safeText(userId, 140);
+    if (!targetId) return;
+    var overlay = document.getElementById('mat-public-profile-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'mat-public-profile-overlay';
+      overlay.className = 'mat-public-profile-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Student public profile');
+      document.body.appendChild(overlay);
+    }
+    overlay.innerHTML = '<div class="mat-public-profile-backdrop" data-mat-profile-close></div><section class="mat-public-profile-panel"><header><strong>Student Profile</strong><button type="button" data-mat-profile-close aria-label="Close profile">×</button></header><div class="mat-public-profile-content"><p>Profile loading…</p></div></section>';
+    overlay.hidden = false;
+    document.body.classList.add('mat-public-profile-open');
+    var content = overlay.querySelector('.mat-public-profile-content');
+    try {
+      var response = await request({ action: 'getPublicProfile', userId: targetId });
+      var p = response.profile || {};
+      var own = String(currentUserId() || '') === targetId;
+      var ownData = null;
+      if (own) {
+        try {
+          await syncIdentity();
+          var creds = await credentialsForCurrentUser();
+          var ownResponse = await request(Object.assign({ action: 'getProfile' }, creds));
+          ownData = ownResponse.user || null;
+        } catch (_) {}
+      }
+      var lastActive = formatLastActive(p.lastActiveAt);
+      var noteHtml = p.note ? '<article class="mat-public-profile-note"><b>সবার জন্য Note</b><p>' + escapeHtml(p.note) + '</p><small>মেয়াদ শেষ: ' + escapeHtml(formatLastActive(p.noteExpiresAt)) + '</small></article>' : '<p class="mat-public-profile-empty-note">এখন কোনো সক্রিয় Note নেই।</p>';
+      var bioHtml = p.bio ? '<section><b>Bio</b><p>' + escapeHtml(p.bio) + '</p></section>' : '';
+      var addressHtml = p.address ? '<section><b>Address</b><p>' + escapeHtml(p.address) + '</p></section>' : '';
+      var editor = '';
+      if (own && ownData) {
+        editor = '<form class="mat-public-profile-editor" id="mat-public-profile-editor"><h3>আপনার Profile ও Privacy</h3><label>Bio<textarea name="bio" maxlength="500">' + escapeHtml(ownData.bio || '') + '</textarea></label><label class="mat-profile-visibility"><input type="checkbox" name="showBio" ' + (ownData.showBio ? 'checked' : '') + '> অন্যরা Bio দেখতে পারবে</label><label>Address / এলাকা<input name="address" maxlength="160" value="' + escapeHtml(ownData.address || '') + '"></label><small>নিরাপত্তার জন্য বাসার পূর্ণ ঠিকানা না দিয়ে শুধু শহর/এলাকা লিখুন।</small><label class="mat-profile-visibility"><input type="checkbox" name="showAddress" ' + (ownData.showAddress ? 'checked' : '') + '> অন্যরা Address দেখতে পারবে</label><button type="submit">Save Profile & Privacy</button><span class="mat-profile-editor-status" role="status"></span></form><form class="mat-public-profile-note-form" id="mat-public-profile-note-form"><h3>২৪ ঘণ্টার Note Share</h3><textarea name="note" maxlength="500" placeholder="সবার সঙ্গে একটি Note share করুন…"></textarea><button type="submit">Share Note</button><span class="mat-profile-note-status" role="status"></span></form>';
+      }
+      content.innerHTML = '<div class="mat-public-profile-hero"><div class="mat-public-profile-avatar">' + (p.avatar ? '<img src="' + escapeHtml(p.avatar) + '" alt="">' : '<i class="fa-solid fa-user-graduate"></i>') + '</div><div><h2>' + escapeHtml(p.name || 'Medical Student') + '</h2><p>' + escapeHtml(p.accountType || 'Student') + '</p></div></div><div class="mat-public-profile-last-active"><b>Last Active</b><span>' + escapeHtml(lastActive) + '</span></div>' + noteHtml + bioHtml + addressHtml + ((!bioHtml && !addressHtml) ? '<p class="mat-public-profile-private">এই user কোনো অতিরিক্ত Profile তথ্য প্রকাশ করেননি।</p>' : '') + editor;
+      if (own && !ownData) content.insertAdjacentHTML('beforeend','<p class="mat-public-profile-private">নিজের Privacy settings edit করতে পুনরায় sign in/Guest session যাচাই করুন।</p>');
+      var editForm = content.querySelector('#mat-public-profile-editor');
+      if (editForm) editForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var button = editForm.querySelector('button[type="submit"]');
+        var status = editForm.querySelector('.mat-profile-editor-status');
+        button.disabled = true;
+        try {
+          await updateProfile({ bio: editForm.elements.bio.value, address: editForm.elements.address.value, showBio: editForm.elements.showBio.checked, showAddress: editForm.elements.showAddress.checked });
+          if (status) status.textContent = 'Profile ও Privacy settings সংরক্ষিত হয়েছে।';
+          await openPublicProfile(targetId);
+        } catch (error) { if (status) status.textContent = error.message || 'Save করা যায়নি।'; }
+        finally { button.disabled = false; }
+      });
+      var noteForm = content.querySelector('#mat-public-profile-note-form');
+      if (noteForm) noteForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var button = noteForm.querySelector('button[type="submit"]');
+        var status = noteForm.querySelector('.mat-profile-note-status');
+        var note = noteForm.elements.note.value.trim();
+        if (!note) { if (status) status.textContent = 'Note লিখুন।'; return; }
+        button.disabled = true;
+        try {
+          await syncIdentity();
+          var creds = await credentialsForCurrentUser();
+          await request(Object.assign({ action: 'publishProfileNote', note: note }, creds));
+          await openPublicProfile(targetId);
+        } catch (error) { if (status) status.textContent = error.message || 'Note share করা যায়নি।'; }
+        finally { button.disabled = false; }
+      });
+    } catch (error) {
+      content.innerHTML = '<p class="mat-public-profile-private">' + escapeHtml(error.message || 'Profile load করা যায়নি।') + '</p>';
+    }
+  }
+  document.addEventListener('click', function (event) {
+    var trigger = event.target && event.target.closest ? event.target.closest('.mat-public-profile-trigger') : null;
+    if (trigger) { event.preventDefault(); openPublicProfile(trigger.getAttribute('data-user-id')); return; }
+    if (event.target && event.target.closest && event.target.closest('[data-mat-profile-close]')) {
+      var overlay = document.getElementById('mat-public-profile-overlay');
+      if (overlay) overlay.hidden = true;
+      document.body.classList.remove('mat-public-profile-open');
+    }
+  });
+  var publicProfileStyle = document.createElement('style');
+  publicProfileStyle.textContent = '.mat-public-profile-overlay{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;padding:16px}.mat-public-profile-overlay[hidden]{display:none}.mat-public-profile-backdrop{position:absolute;inset:0;background:rgba(2,6,23,.72);backdrop-filter:blur(5px)}.mat-public-profile-panel{position:relative;width:min(620px,100%);max-height:90vh;overflow:auto;border:1px solid #94a3b855;border-radius:22px;background:var(--surface,#fff);color:var(--text,#0f172a);box-shadow:0 24px 80px #0005}.mat-public-profile-panel>header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #94a3b833}.mat-public-profile-panel>header button{font-size:26px;background:transparent;border:0;cursor:pointer}.mat-public-profile-content{padding:20px;display:grid;gap:14px}.mat-public-profile-hero{display:flex;align-items:center;gap:14px}.mat-public-profile-avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#0f766e;color:white;font-size:25px}.mat-public-profile-avatar img{width:100%;height:100%;object-fit:cover}.mat-public-profile-hero h2{margin:0;font-size:20px;font-weight:900}.mat-public-profile-hero p,.mat-public-profile-panel section p{margin:4px 0 0;color:var(--muted,#64748b);white-space:pre-wrap;overflow-wrap:anywhere}.mat-public-profile-last-active,.mat-public-profile-note,.mat-public-profile-panel section,.mat-public-profile-private,.mat-public-profile-empty-note{padding:12px 14px;border:1px solid #94a3b844;border-radius:14px}.mat-public-profile-last-active{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.mat-public-profile-note{background:#0ea5e90c}.mat-public-profile-note p{white-space:pre-wrap;overflow-wrap:anywhere}.mat-public-profile-note small,.mat-public-profile-editor small{color:var(--muted,#64748b)}.mat-public-profile-editor,.mat-public-profile-note-form{display:grid;gap:10px;padding:14px;border:1px solid #94a3b844;border-radius:16px}.mat-public-profile-editor h3,.mat-public-profile-note-form h3{margin:0;font-weight:900}.mat-public-profile-editor label,.mat-public-profile-note-form label{display:grid;gap:5px;font-size:13px;font-weight:750}.mat-public-profile-editor input:not([type=checkbox]),.mat-public-profile-editor textarea,.mat-public-profile-note-form textarea{width:100%;padding:10px;border:1px solid #94a3b8;border-radius:10px;background:transparent;color:inherit;font:inherit}.mat-public-profile-editor textarea,.mat-public-profile-note-form textarea{min-height:82px;resize:vertical}.mat-profile-visibility{display:flex!important;align-items:center;gap:8px}.mat-public-profile-editor button,.mat-public-profile-note-form button{padding:10px 14px;border:0;border-radius:11px;background:linear-gradient(135deg,#059669,#0284c7);color:white;font-weight:850;cursor:pointer}.mat-public-profile-editor button:disabled,.mat-public-profile-note-form button:disabled{opacity:.6}.mat-profile-editor-status,.mat-profile-note-status{font-size:12px;color:var(--muted,#64748b)}body.mat-public-profile-open{overflow:hidden}html.dark .mat-public-profile-panel,body.dark .mat-public-profile-panel{background:#0f172a;color:#e2e8f0}';
+  document.head.appendChild(publicProfileStyle);
+
   app.getDemoLeaderboardRows = function () { return []; };
   app.getLocalLeaderboardRows = function () { return getCache('monthly'); };
   app.setLocalLeaderboardRows = function (rows) { return saveCache(rows, 'monthly'); };
