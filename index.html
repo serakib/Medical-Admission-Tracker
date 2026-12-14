@@ -2367,6 +2367,15 @@ main > .view-section.hidden { display: none !important; }
     };
   }
 
+  // These controls are local UI interactions or own their own focused status.
+  // Do not replace their labels with generic "Working..." or show the global bar.
+  function isQuietUiAction(target) {
+    return !!(target && target.closest && target.closest(
+      '#theme-toggle, #profile-avatar-picker, #profile-avatar-modal, ' +
+      '#site-feedback-modal, #site-feedback-form, [data-open-site-feedback], #site-feedback-sidebar-button'
+    ));
+  }
+
   // Start before an in-app action; leave native navigation untouched so auth,
   // downloads, external links and the existing multi-view app keep working.
   document.addEventListener('click', function (event) {
@@ -2374,6 +2383,7 @@ main > .view-section.hidden { display: none !important; }
       ? event.target.closest('button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]')
       : null;
     if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
+    if (isQuietUiAction(target)) return;
     // PB conversion and promo redeem controls manage their own loading labels.
     markActionButton(target);
     beginForAction();
@@ -2394,6 +2404,7 @@ main > .view-section.hidden { display: none !important; }
   document.addEventListener('submit', function (event) {
     var form = event.target;
     if (!form || form.matches('[target="_blank"]')) return;
+    if (isQuietUiAction(form) || form.matches('#site-feedback-form')) return;
     if (isExamActive()) { hideGlobalBarForExam(); return; }
     var submitter = event.submitter || form.querySelector('button[type="submit"],input[type="submit"]');
     // Promo Code Redeem owns its Redeeming... label and result message.
