@@ -217,9 +217,14 @@ function ensureAdminDashboard(){
     </main>
    </div>`;
   document.body.appendChild(dashboard);
-  $('mat-admin-dashboard-close').addEventListener('click',()=>dashboard.classList.add('hidden'));
-  dashboard.addEventListener('click',e=>{if(e.target===dashboard)dashboard.classList.add('hidden');});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dashboard.classList.contains('hidden'))dashboard.classList.add('hidden');});
+  const closeAdminDashboard=()=>{
+   if(dashboard.classList.contains('hidden'))return;
+   dashboard.classList.add('hidden');
+   window.dispatchEvent(new CustomEvent('mat:admin-management-close'));
+  };
+  $('mat-admin-dashboard-close').addEventListener('click',closeAdminDashboard);
+  dashboard.addEventListener('click',e=>{if(e.target===dashboard)closeAdminDashboard();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dashboard.classList.contains('hidden'))closeAdminDashboard();});
   $('mat-admin-dashboard-content').appendChild(panel);
   panel.classList.remove('border-t','border-rose-200','dark:border-rose-900','pt-4');
   panel.classList.add('block','space-y-5');
@@ -231,7 +236,13 @@ function ensureAdminDashboard(){
   button.type='button';
   button.className='w-full flex items-center gap-3 text-left';
   button.innerHTML='<i class="fa-solid fa-shield-halved"></i><span>Admin Management</span>';
-  button.addEventListener('click',()=>{const d=$('mat-admin-dashboard');if(d)d.classList.remove('hidden');if(window.closeAppSidebar)window.closeAppSidebar();});
+  button.addEventListener('click',()=>{
+   const d=$('mat-admin-dashboard');
+   if(!d||!adminAccessConfirmed)return;
+   d.classList.remove('hidden');
+   window.dispatchEvent(new CustomEvent('mat:admin-management-open'));
+   if(window.closeAppSidebar)window.closeAppSidebar();
+  });
   nav.parentNode.insertBefore(button,nav.nextSibling);
  }
  button.classList.remove('hidden');
