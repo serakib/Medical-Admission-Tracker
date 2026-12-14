@@ -28,10 +28,6 @@ The bell/notification center derives its notification feed from browser-side lea
 
 Merge the notification-state rule in [FIRESTORE_FRIENDS_RULES.md](FIRESTORE_FRIENDS_RULES.md) into the existing Firestore rules. Do not replace the existing private `students/{uid}` rules wholesale. Firebase Security Rules are deployed separately from Apps Script and GitHub Pages.
 
-## 6. Realtime Feedback Like counter
-
-The Feedback modal's global Like count uses Firestore `siteLikeVotes/{uid}` documents and `onSnapshot()` for live updates. Enable the Anonymous provider in Firebase Authentication and merge the rule in [FIRESTORE_SITE_LIKES_RULES.md](FIRESTORE_SITE_LIKES_RULES.md) into the existing Firestore rules. Do not replace existing rules. Existing Google Sheets `SiteLikes` rows are retained as the initial count; Firestore stores only post-migration Like/Unlike changes. Firebase settings and rules must be published separately in Firebase Console.
-
 ## 6. Deployment and verification
 
 After updating the backend source in the existing Apps Script project:

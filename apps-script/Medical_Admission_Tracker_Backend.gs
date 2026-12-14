@@ -170,6 +170,8 @@ function matDispatch_(action, p) {
     case 'setupBackend':
       // This action intentionally does not run over the public API.
       throw new Error('Run setupBackend() manually from the Apps Script editor.');
+    case 'setSiteLike':
+      return matSetSiteLike_(p || {});
     case 'createGuest':
     case 'guestCreate':
       return matCreateGuest_(p || {});
@@ -295,6 +297,44 @@ function matGetSiteLikes_(visitorId) {
   lock.waitLock(MAT_LOCK_WAIT_MS);
   try {
     return matSiteLikesSnapshot_(id ? matSha256_(id) : '');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function matSetSiteLike_(p) {
+  const visitorId = String(p.visitorId || '').trim();
+  if (!/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(visitorId)) {
+    throw new Error('A valid like identifier is required.');
+  }
+  if (typeof p.liked !== 'boolean') throw new Error('Like state must be true or false.');
+
+  const visitorHash = matSha256_(visitorId);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(MAT_LOCK_WAIT_MS);
+  try {
+    const sheet = matGetSiteLikesSheet_();
+    const now = matNowIso_();
+    const lastRow = sheet.getLastRow();
+    let targetRow = 0;
+    let createdAt = now;
+    if (lastRow >= 2) {
+      const rows = sheet.getRange(2, 1, lastRow - 1, MAT_SITE_LIKES_HEADERS.length).getValues();
+      for (let i = 0; i < rows.length; i += 1) {
+        if (String(rows[i][0]) !== visitorHash) continue;
+        targetRow = i + 2;
+        createdAt = rows[i][2] || now;
+        break;
+      }
+    }
+    if (targetRow) {
+      sheet.getRange(targetRow, 2, 1, 3).setValues([[p.liked, createdAt, now]]);
+    } else if (p.liked) {
+      sheet.appendRow([visitorHash, p.liked, now, now]);
+    }
+    const snapshot = matSiteLikesSnapshot_(visitorHash);
+    snapshot.liked = p.liked;
+    return snapshot;
   } finally {
     lock.releaseLock();
   }

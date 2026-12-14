@@ -2009,6 +2009,7 @@
           }
         }
         return '<button type="button" class="mat-avatar-option' + (field.key === 'characterPreset' ? ' mat-avatar-character-card' : '') + (isColor ? ' mat-avatar-color-option' : '') + (isSkinTone ? ' mat-avatar-skin-tone-option' : '') + (selected ? ' is-selected' : '') +
+          (isColor ? ' style="--swatch:#' + raw.replace(/^#/,'') + '"' : '') +
           '" data-avatar-part="' + field.key + '" data-avatar-value="' + raw +
           (isSkinTone ? '" data-avatar-color="' + raw.replace(/^#/,'') : '') +
           '" title="' + (field.key === 'characterPreset' ? 'চরিত্র' : safeLabel) + (isSkinTone ? ' · #' + raw.replace(/^#/,'') : '') +
@@ -2820,7 +2821,7 @@
   // Sidebar navigation remains clickable above the Builder. Any non-profile
   // navigation closes the Builder first, then lets the original click continue.
   document.addEventListener('click', event => {
-    const navigation = event.target.closest('#app-sidebar .sidebar-nav [data-nav-view], #app-sidebar .sidebar-brand');
+    const navigation = event.target.closest('#app-sidebar button, #app-sidebar a, #app-sidebar [role="button"], #app-sidebar [data-nav-view], #app-sidebar .sidebar-brand');
     if (!navigation || !avatarPickerExpanded) return;
     avatarPickerExpanded = false;
     pendingAvatarSource = null;
@@ -3869,6 +3870,46 @@ document.addEventListener('student-progress-updated',()=>{renderRankCard();rende
     @media(prefers-reduced-motion:reduce) {
       #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option,
       #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option {transition:none!important}
+    }
+  `;
+  document.head.appendChild(style);
+})();
+
+
+/* Final avatar palette correction: paint color choices across the whole tile and make selection unmistakable. */
+(() => {
+  if (document.getElementById('mat-avatar-palette-final-fix')) return;
+  const style = document.createElement('style');
+  style.id = 'mat-avatar-palette-final-fix';
+  style.textContent = `
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option:not(.mat-avatar-skin-tone-option) {
+      position:relative!important;display:grid!important;place-items:center!important;
+      width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+      aspect-ratio:1!important;padding:0!important;overflow:hidden!important;
+      border:2px solid rgba(255,255,255,.42)!important;border-radius:13px!important;
+      background:var(--swatch)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option:not(.mat-avatar-skin-tone-option) .mat-avatar-swatch {
+      position:absolute!important;inset:0!important;display:block!important;
+      width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+      border:0!important;border-radius:10px!important;background:var(--swatch)!important;
+      box-shadow:none!important;opacity:1!important;filter:none!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option:not(.mat-avatar-skin-tone-option).is-selected {
+      border:3px solid #10b981!important;box-shadow:0 0 0 2px rgba(16,185,129,.25)!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-color-option:not(.mat-avatar-skin-tone-option).is-selected:after {
+      content:"✓";position:absolute;z-index:2;top:5px;right:5px;display:grid;place-items:center;
+      width:19px;height:19px;border-radius:50%;background:#059669;color:#fff;
+      font-size:12px;font-weight:900;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25);
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option:has(.mat-avatar-swatch).is-selected {
+      border:2px solid #10b981!important;box-shadow:0 0 0 3px rgba(16,185,129,.22)!important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-option.mat-avatar-skin-tone-option:has(.mat-avatar-swatch).is-selected:after {
+      content:"✓";position:absolute;z-index:3;top:5px;right:5px;display:grid;place-items:center;
+      width:20px;height:20px;border-radius:50%;background:#059669;color:#fff;
+      font-size:12px;font-weight:900;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.28);
     }
   `;
   document.head.appendChild(style);

@@ -1178,12 +1178,13 @@ class MedicalExamApp {
         }
         const logoutCard = document.getElementById('account-logout-card');
         if (logoutCard) logoutCard.classList.toggle('hidden', !(isRegisteredUser || hasGuestSession));
+        const isAdminAccount = window.app?.profile?.isAdmin === true;
         const deleteCard = document.getElementById('account-delete-card');
-        // Keep the destructive action hidden until the server confirms this is not
-        // the protected Super Admin identity. The backend independently blocks deletion.
+        // Admin and Super Admin accounts never receive an account-deletion control.
+        // Fail closed until the role check succeeds; the backend remains authoritative.
         if (deleteCard) {
             deleteCard.classList.add('hidden');
-            if (isRegisteredUser) {
+            if (isRegisteredUser && !isAdminAccount) {
                 (async () => {
                     try {
                         const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
@@ -1197,18 +1198,17 @@ class MedicalExamApp {
                         });
                         const result = await response.json();
                         if (!response.ok || result.success === false) throw new Error(result.error || 'Account role could not be verified.');
-                        deleteCard.classList.toggle('hidden', result.isSuperAdmin === true);
+                        deleteCard.classList.toggle('hidden', result.isAdmin === true || result.isSuperAdmin === true || window.app?.profile?.isAdmin === true);
                     } catch (error) {
-                        // Fail open for ordinary account usability; server-side deletion
-                        // protection remains authoritative for the Super Admin.
-                        deleteCard.classList.remove('hidden');
-                        console.warn('[Account deletion] Could not pre-check Super Admin status:', error);
+                        // Do not expose the destructive control when the account role is unknown.
+                        deleteCard.classList.add('hidden');
+                        console.warn('[Account deletion] Could not verify account role; deletion control remains hidden:', error);
                     }
                 })();
             }
         }
         const guestDeleteCard = document.getElementById('account-guest-delete-card');
-        if (guestDeleteCard) guestDeleteCard.classList.toggle('hidden', !isGuestProfile);
+        if (guestDeleteCard) guestDeleteCard.classList.toggle('hidden', !isGuestProfile || isAdminAccount);
         refreshGuestDeletionCard();
     }
 
@@ -2451,6 +2451,10 @@ window.redirectToLogin = function() {
 window.handleLogout = function() {
     const currentUser = auth.currentUser;
     const profile = window.app?.profile || {};
+    if (profile.isAdmin === true) {
+      card.classList.add('hidden');
+      return;
+    }
     const isGuest = String(profile.accountType || '').toUpperCase() === 'GUEST' && !!localStorage.getItem('med_sheet_guest_token_v1');
     const isRegistered = !!currentUser && !currentUser.isAnonymous && !isGuest;
     if (!isRegistered && !isGuest) return;
@@ -2601,6 +2605,10 @@ window.handleAccountDeletion = function() {
     if (document.getElementById('account-delete-confirmation-modal')) return;
     const user = auth.currentUser || window.app?.authUser;
     const guestProfile = window.app?.profile || {};
+    if (guestProfile.isAdmin === true) {
+        console.warn('[Account deletion] Admin account deletion is unavailable.');
+        return;
+    }
     if ((user?.isAnonymous || !user) && String(guestProfile.accountType || '').toUpperCase() === 'GUEST') {
       const overlay = document.createElement('div');
       overlay.id = 'account-delete-confirmation-modal';
