@@ -1000,6 +1000,45 @@ function toggleAppSidebarCollapse(){
             </section>
         </section>
 
+        <style id="mat-offline-notice-contrast-fix">
+            /* Keep the offline explanation readable in both themes, independent of global theme overrides. */
+            #mat-offline-mode-notice,
+            #mat-offline-mode-notice > div,
+            #mat-offline-mode-notice li,
+            #mat-offline-mode-notice p,
+            #mat-offline-mode-notice h2,
+            #mat-offline-mode-notice h3 {
+                opacity: 1 !important;
+                filter: none !important;
+                -webkit-text-fill-color: currentColor;
+                text-shadow: none !important;
+            }
+            #mat-offline-mode-notice > div:first-child { background: #fff7e6 !important; }
+            #mat-offline-mode-notice h2 { color: #0f172a !important; }
+            #mat-offline-mode-notice > div:first-child > p,
+            #mat-offline-mode-notice li { color: #334155 !important; }
+            #mat-offline-mode-notice h3 { color: #047857 !important; }
+            #mat-offline-mode-notice .border-rose-200 h3 { color: #be123c !important; }
+            #mat-offline-mode-notice .bg-emerald-50\/80 { background: #ecfdf5 !important; }
+            #mat-offline-mode-notice .border-rose-200 { background: #fff1f2 !important; }
+            html.dark #mat-offline-mode-notice > div:first-child,
+            body.dark #mat-offline-mode-notice > div:first-child { background: #172033 !important; }
+            html.dark #mat-offline-mode-notice h2,
+            body.dark #mat-offline-mode-notice h2 { color: #f8fafc !important; }
+            html.dark #mat-offline-mode-notice > div:first-child > p,
+            html.dark #mat-offline-mode-notice li,
+            body.dark #mat-offline-mode-notice > div:first-child > p,
+            body.dark #mat-offline-mode-notice li { color: #e2e8f0 !important; }
+            html.dark #mat-offline-mode-notice h3,
+            body.dark #mat-offline-mode-notice h3 { color: #6ee7b7 !important; }
+            html.dark #mat-offline-mode-notice .border-rose-200 h3,
+            body.dark #mat-offline-mode-notice .border-rose-200 h3 { color: #fda4af !important; }
+            html.dark #mat-offline-mode-notice .bg-emerald-50\/80,
+            body.dark #mat-offline-mode-notice .bg-emerald-50\/80 { background: #102b25 !important; }
+            html.dark #mat-offline-mode-notice .border-rose-200,
+            body.dark #mat-offline-mode-notice .border-rose-200 { background: #321c27 !important; }
+        </style>
+
         <!-- VIEW 1: HOME / DASHBOARD -->
         <section id="view-home" class="view-section space-y-8">
             <section id="mat-offline-mode-notice" class="overflow-hidden rounded-3xl border border-amber-300 bg-gradient-to-br from-amber-50 via-white to-sky-50 shadow-sm dark:border-amber-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800" aria-labelledby="mat-offline-mode-title">
