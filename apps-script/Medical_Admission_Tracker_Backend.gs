@@ -25,11 +25,12 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.15.1';
+const MAT_API_VERSION = '2026.12.15.2';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
   'site-likes-per-authenticated-account-and-visitor',
+  'site-likes-authenticated-read-via-post',
   'unique-attempted-question-id-sync',
   'permanent-account-deletion-cleans-all-user-ledger-and-friend-records',
   'persistent-guest-accounts',
@@ -171,6 +172,8 @@ function matDispatch_(action, p) {
     case 'setupBackend':
       // This action intentionally does not run over the public API.
       throw new Error('Run setupBackend() manually from the Apps Script editor.');
+    case 'siteLikes':
+      return matGetSiteLikes_(p || {});
     case 'setSiteLike':
       return matSetSiteLike_(p || {});
     case 'createGuest':
