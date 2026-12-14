@@ -17,15 +17,15 @@
 
 ### 🛟 Live Website Backup Status
 
-The currently published website is preserved on a dedicated backup branch so it can be restored if a later update causes problems.
+The latest verified GitHub Pages website source is preserved on the repository's single dedicated backup branch. The existing branch is reused in place; no additional backup branch is created.
 
-- **Backup branch:** [`latest-backup-website-2026-12-14`](https://github.com/serakib/Medical-Admission-Tracker/tree/latest-backup-website-2026-12-14)
-- **Latest backup commit:** [`dc1b6e0`](https://github.com/serakib/Medical-Admission-Tracker/commit/dc1b6e046340b96023eef1f57e468f7bc63ad4f3)
-- **Latest updated:** 14 December 2026, 7:47:40 PM (Bangladesh Standard Time, UTC+06:00)
-- **Backup basis:** Latest verified successful GitHub Pages deployment.
+- **Backup branch:** [`latest-live-website-backup-2026-12-15-1251-am`](https://github.com/serakib/Medical-Admission-Tracker/tree/latest-live-website-backup-2026-12-15-1251-am)
+- **Latest website source commit:** [`95bf9a8`](https://github.com/serakib/Medical-Admission-Tracker/commit/95bf9a809a647934a8fc60088ce7810094142563)
+- **Latest backup update:** 15 December 2026, 4:42:18 AM (Bangladesh Standard Time, UTC+06:00)
+- **Backup basis:** Latest verified successful GitHub Pages deployment; build, validation, live smoke test, and Chromium startup test passed.
+- **Backend deployment note:** The repository contains Apps Script source version `2026.12.15.7`, but the live API health endpoint still reports `2026.12.15.5`. The newer Apps Script source is therefore included in this backup but is not yet confirmed as deployed to the existing Web App.
 
-The backup branch is intended to be reused and updated in place when a newer safe live version is explicitly selected. Its latest update date and time should be refreshed whenever the backup is replaced.
-
+This is the repository's one stable backup branch. Update it in place when a newer website snapshot is selected; do not create additional backup branches. Refresh its update timestamp whenever the backup is replaced.
 
 ### 📌 Repository Resources
 
