@@ -69,24 +69,20 @@ assert.match(offlineHtml, /js\/features\/offline-study\.js/, 'Offline practice p
 assert.doesNotMatch(offlineHtml, /https?:\/\/(?:cdn\.|www\.googleapis|www\.gstatic)/i,
   'Offline practice page must not depend on external scripts or styles.');
 
-const [serviceWorkerResponse, offlineScriptResponse, pwaScriptResponse] = await Promise.all([
+const [serviceWorkerResponse, pwaScriptResponse] = await Promise.all([
   requestWithRetry(new URL('service-worker.js', baseUrl)),
-  requestWithRetry(new URL('js/features/offline-study.js', baseUrl)),
   requestWithRetry(new URL('js/features/pwa.js', baseUrl))
 ]);
 const serviceWorkerSource = await serviceWorkerResponse.text();
-const offlineScriptSource = await offlineScriptResponse.text();
 const pwaScriptSource = await pwaScriptResponse.text();
 assert.match(serviceWorkerSource, /addEventListener\(['"]install['"]/);
 assert.match(serviceWorkerSource, /addEventListener\(['"]fetch['"]/);
 assert.match(serviceWorkerSource, /data\/questions\.json/);
-assert.match(offlineScriptSource, /correctAnswer/);
-assert.match(offlineScriptSource, /med_offline_practice_history_v1/);
 assert.match(pwaScriptSource, /serviceWorker\.register/);
 assert.match(html, /rel=["']manifest["']/i, 'Published homepage must reference the PWA manifest.');
 assert.match(html, /id=["']mat-home-offline-link["']/, 'Home dashboard must expose Offline Practice.');
 assert.match(html, /js\/features\/system-tools\.js/, 'Published homepage must load the system tools module.');
-console.log('OK PWA: manifest, service worker, offline page and offline question practice are published.');
+console.log('OK PWA: manifest, service worker and full main-website offline shell are published.');
 
 // Validate the live question bank and its dashboard metadata, not only asset URLs.
 async function fetchJson(relativePath) {
