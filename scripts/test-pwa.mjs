@@ -24,7 +24,20 @@ for (const size of ['192x192', '512x512']) {
 for (const required of ['rel="manifest"', 'js/features/pwa.js', 'js/features/system-tools.js']) {
   assert.ok(html.includes(required), 'index.html must include ' + required);
 }
-assert.ok(offline.includes('js/features/offline-study.js'));
+for (const required of [
+  'id="app-sidebar"',
+  'id="view-home"',
+  'id="view-question-bank"',
+  'id="view-exam"',
+  'id="view-profile"',
+  'js/vendor/app.bundle.js',
+  'js/features/site-feedback.js'
+]) {
+  assert.ok(offline.includes(required), 'offline.html must include main website element ' + required);
+}
+assert.ok(offline.includes('window.MAT_OFFLINE_ENTRY = true;'));
+assert.ok(offline.includes('id="mat-initial-entry-loader"'));
+assert.ok(!offline.includes('offline-hero'), 'The old standalone quiz-only UI must not remain.');
 assert.doesNotMatch(offline, /<script[^>]+https?:\/\//i, 'Offline page must not load remote scripts.');
 assert.ok(fs.existsSync(path.join(root, 'public/assets/pwa-icon.svg')));
 assert.match(worker, /pwa-icon\.svg/);
@@ -33,7 +46,7 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v4/);
+assert.match(worker, /shell-v5/);
 assert.match(worker, /request\.destination === 'script' \|\| request\.destination === 'style'/);
 assert.match(worker, /fetch\(request, \{ cache: 'no-cache' \}\)/,
   'JavaScript and CSS must revalidate online instead of serving stale cache-first copies.');
