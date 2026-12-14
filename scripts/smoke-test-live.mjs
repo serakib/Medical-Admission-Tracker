@@ -76,6 +76,9 @@ assert.ok(offlineHtml.includes('এখানে যা করা যাবে �
 assert.ok(offlineHtml.includes('id="mat-offline-notice-contrast-fix"'), 'Offline explanation must include scoped contrast safeguards.');
 assert.ok(offlineHtml.includes('#mat-offline-mode-notice h2 { color: #0f172a !important; }'), 'Offline title must remain readable in light mode.');
 assert.ok(offlineHtml.includes('html.dark #mat-offline-mode-notice h2'), 'Offline title must have a dark-mode contrast rule.');
+assert.ok(offlineHtml.includes('id="mat-back-to-live-website"'), 'Offline notice must provide a direct Live Website link.');
+assert.ok(offlineHtml.includes('#mat-back-to-live-website {'), 'Live Website link must have explicit visible button styling.');
+assert.ok(offlineHtml.includes('visibility: visible !important;') && offlineHtml.includes('background: #047857 !important;'), 'Live Website button must remain visible with a high-contrast background.');
 assert.doesNotMatch(offlineHtml, /<script\b[^>]*\bsrc=["']https?:\/\//i, 'Offline entry must load scripts locally.');
 assert.doesNotMatch(offlineHtml, /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']https?:\/\/)[^>]*>/i, 'Offline entry must load stylesheets locally.');
 
