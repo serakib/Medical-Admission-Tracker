@@ -712,6 +712,24 @@
   humanAvatarStyle.textContent += "html:not([data-theme=\"light\"]) .profile-avatar-picker.is-expanded{background:#121218;color:#f8fafc}html:not([data-theme=\"light\"]) .profile-avatar-builder-header h2{color:#f8fafc}html:not([data-theme=\"light\"]) .profile-avatar-customizer{background:#191922;border-color:#343443}html:not([data-theme=\"light\"]) .profile-avatar-builder-preview{background:#1c1c27;border-color:#343443}html:not([data-theme=\"light\"]) .profile-avatar-builder-actions{background:#191922}html:not([data-theme=\"light\"]) .profile-avatar-group-tab{background:#20202b;border-color:#3b3b4a;color:#e5e7eb}html:not([data-theme=\"light\"]) .profile-avatar-group-tab.is-active{background:#7c3aed;border-color:#7c3aed;color:#fff}html:not([data-theme=\"light\"]) .profile-avatar-part{border-color:#383846;background:#1b1b25}html:not([data-theme=\"light\"]) .profile-avatar-part-option{background:#242431;border-color:#424253;color:#f3f4f6}html:not([data-theme=\"light\"]) .profile-avatar-preview-reset,html:not([data-theme=\"light\"]) .profile-avatar-builder-header button{background:#242431;border-color:#424253;color:#f8fafc}html[data-theme=\"light\"] .profile-avatar-picker.is-expanded{background:#f8fafc;color:#172033}";
   humanAvatarStyle.textContent += '.med-avatar-stack{position:relative;display:block;width:100%;height:100%;aspect-ratio:1;overflow:hidden;border-radius:50%;isolation:isolate}.med-avatar-stack .med-avatar-headphones{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}.med-avatar-stack .med-avatar-base{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:50%}.med-avatar-stack .med-avatar-pet{position:absolute;z-index:3;right:0;bottom:0;width:36%;height:36%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}.profile-avatar-builder-preview .med-avatar-stack{width:min(100%,240px);height:auto;margin:auto}.profile-avatar-builder-preview .med-avatar-stack .med-avatar-base{position:relative;display:block}.profile-avatar-builder-preview .med-avatar-stack .med-avatar-pet{width:34%;height:34%}.profile-avatar-picker.is-expanded{height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:clamp(8px,1.6vh,18px)}.profile-avatar-picker.is-expanded .profile-avatar-builder-header{flex:0 0 auto;margin-bottom:10px}.profile-avatar-picker.is-expanded .profile-avatar-builder{flex:1;min-height:0;overflow:hidden;align-items:stretch}.profile-avatar-picker.is-expanded .profile-avatar-builder-preview{height:100%;min-height:0;max-height:100%;align-self:stretch}.profile-avatar-picker.is-expanded .profile-avatar-customizer{height:100%;max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain}.profile-avatar-picker.is-expanded .profile-avatar-group-fields{min-height:0;overflow:visible;overscroll-behavior:auto}.profile-avatar-picker.is-expanded .profile-avatar-builder-actions{flex:0 0 auto}.profile-avatar-picker.is-expanded .profile-avatar-preview-reset{flex:0 0 auto}@media(max-width:760px){.profile-avatar-picker.is-expanded .profile-avatar-builder{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}.profile-avatar-picker.is-expanded .profile-avatar-builder-preview{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto;gap:8px;padding:7px 10px;min-height:0;height:auto;max-height:132px;align-items:center;justify-content:start}.profile-avatar-picker.is-expanded .profile-avatar-builder-preview .med-avatar-stack{grid-column:2;grid-row:1;width:112px;height:112px;margin:0 auto}.profile-avatar-picker.is-expanded .profile-avatar-builder-preview .med-avatar-stack .med-avatar-base{position:absolute}.profile-avatar-picker.is-expanded .profile-avatar-preview-reset{grid-column:1;grid-row:1;align-self:center;padding:7px 8px;font-size:10px}.profile-avatar-picker.is-expanded .profile-avatar-builder-preview>span{grid-column:3;grid-row:1;font-size:10px}.profile-avatar-picker.is-expanded .profile-avatar-customizer{padding:9px}.profile-avatar-picker.is-expanded .profile-avatar-group-fields{min-height:0}.profile-avatar-picker.is-expanded .profile-avatar-builder-actions{grid-template-columns:1fr 1fr;padding:8px 0}.profile-avatar-picker.is-expanded .profile-avatar-confirm-button{grid-column:1/-1}}@media(max-height:620px) and (max-width:760px){.profile-avatar-picker.is-expanded .profile-avatar-builder-preview{max-height:92px}.profile-avatar-picker.is-expanded .profile-avatar-builder-preview .med-avatar-stack{width:78px;height:78px}.profile-avatar-picker.is-expanded .profile-avatar-part{padding:6px}.profile-avatar-picker.is-expanded .profile-avatar-part-option{min-height:34px;padding:5px 8px}}';
   humanAvatarStyle.textContent += "#view-profile .profile-hero{width:min(100%,360px);margin:0 auto 18px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:#1a1a24;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);box-sizing:border-box}#view-profile .profile-hero>.profile-avatar{width:100px!important;height:100px!important;min-width:100px;min-height:100px;flex:0 0 100px;margin:0 auto;position:relative;border-radius:50%;overflow:visible}#view-profile .profile-hero>.min-w-0.flex-1{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}#view-profile .profile-hero .eyebrow{justify-content:center;color:#9e9e9e}#view-profile .profile-hero .profile-name{margin:0;color:#fff;font-size:21px;font-weight:850;line-height:1.25}#view-profile .profile-hero .profile-subtitle{margin:0;color:#9e9e9e;font-size:13px;overflow-wrap:anywhere}#view-profile .profile-hero .mat-profile-batch{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:999px;background:#4a1525;color:#ff8a80;font-size:12px;font-weight:800}#view-profile .profile-hero .auth-btn-target{width:100%;display:flex;justify-content:center}#view-profile .profile-hero .auth-btn-target button{justify-content:center;min-height:40px}#view-profile .profile-avatar-picker:not(.is-expanded){display:none!important}@media(max-width:420px){#view-profile .profile-hero{width:100%;padding:20px 16px;border-radius:12px}#view-profile .profile-hero .profile-name{font-size:19px}}";
+
+  humanAvatarStyle.textContent += `
+    #view-profile .profile-hero{
+      background:var(--surface,#fff)!important;color:var(--text,#111827)!important;
+      border:1px solid var(--line,#e5e7eb)!important;box-shadow:0 2px 10px rgba(15,23,42,.06)!important;
+    }
+    #view-profile .profile-hero .mat-profile-batch{display:none!important}
+    #view-profile .profile-hero .eyebrow{color:var(--muted,#64748b)!important}
+    #view-profile .profile-hero .profile-name{color:var(--text,#111827)!important}
+    #view-profile .profile-hero .profile-subtitle{color:var(--muted,#64748b)!important}
+    html.dark #view-profile .profile-hero,body.dark #view-profile .profile-hero,
+    html[data-theme="dark"] #view-profile .profile-hero{
+      background:var(--surface,#1f2937)!important;color:var(--text,#f9fafb)!important;
+      border-color:var(--line,#374151)!important;box-shadow:0 2px 12px rgba(0,0,0,.18)!important;
+    }
+    html.dark #view-profile .profile-hero .profile-name,body.dark #view-profile .profile-hero .profile-name,
+    html[data-theme="dark"] #view-profile .profile-hero .profile-name{color:var(--text,#f9fafb)!important}
+  `;
   document.head.appendChild(humanAvatarStyle);
 
   const avatarCustomizerStyle = document.createElement('style');
@@ -1823,9 +1841,10 @@
       try { saved = localStorage.getItem(avatarKey()) || localStorage.getItem(legacyAvatarKey()) || ''; } catch (_) {}
       const savedIsExplicit = isAvatarSource(saved) && !isLegacyPortraitAvatar(stripAvatarDefaultMarker(saved));
       const candidate = !manual && googleAvatar ? googleAvatar : (savedIsExplicit ? stripAvatarDefaultMarker(saved) : storedDefaultAvatarForUser(accountId));
-      const updated = await window.MedGlobalLeague.updateProfile({ avatar: candidate });
+      const syncCandidate = stripAvatarDefaultMarker(candidate);
+      const updated = await window.MedGlobalLeague.updateProfile({ avatar: syncCandidate });
       const sharedAvatar = String(updated?.avatar || '').trim();
-      if (sharedAvatar !== candidate) {
+      if (sharedAvatar !== syncCandidate) {
         throw new Error('Avatar was not confirmed by the server. Deploy the latest Medical_Admission_Tracker_Backend.gs Web App and ensure the Students sheet has an Avatar column.');
       }
       app.profile = Object.assign({}, app.profile || {}, updated || {}, { avatar: sharedAvatar });
@@ -2318,16 +2337,13 @@
   // Guests intentionally keep their own avatar without a Gmail/default-image transition.
   function installAvatarLiveTransitions() {
     const user = app.authUser || null;
-    const gmailPhoto = user ? readGoogleAvatar() : '';
     const hasGuestSession = (() => { try { return !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1'); } catch (_) { return false; } })();
     const targets = Array.from(document.querySelectorAll('#view-profile .profile-hero .profile-avatar,#view-account .profile-hero .profile-avatar,#sidebar-user-avatar'));
     const sidebarAvatar = document.getElementById('sidebar-user-avatar');
     const sidebarWrap = sidebarAvatar?.parentElement;
     if (sidebarWrap) {
       const savedConfig = readAvatarConfig();
-      const petPath = savedConfig.petType !== 'none'
-        ? String(window.MedAvatarCreator.assetPaths?.pets?.[savedConfig.petType] || '')
-        : '';
+      const petPath = savedConfig.petType !== 'none' ? String(window.MedAvatarCreator.assetPaths?.pets?.[savedConfig.petType] || '') : '';
       let companion = sidebarWrap.querySelector('.mat-sidebar-pet-companion');
       if (petPath) {
         if (!companion) {
@@ -2339,15 +2355,11 @@
           sidebarWrap.appendChild(companion);
         }
         if (companion.getAttribute('src') !== petPath) companion.src = petPath;
-      } else {
-        companion?.remove();
-      }
+      } else companion?.remove();
     }
     targets.forEach(element => {
       element.classList.add('mat-avatar-living');
-      if (element.id === 'sidebar-user-avatar' && !(user || hasGuestSession)) {
-        element.parentElement?.querySelector('.mat-sidebar-avatar-edit')?.remove();
-      }
+      if (element.id === 'sidebar-user-avatar' && !(user || hasGuestSession)) element.parentElement?.querySelector('.mat-sidebar-avatar-edit')?.remove();
       if (element.id === 'sidebar-user-avatar' && (user || hasGuestSession)) {
         const wrapper = element.parentElement;
         if (wrapper && !wrapper.querySelector('.mat-sidebar-avatar-edit')) {
@@ -2361,69 +2373,39 @@
           wrapper.appendChild(edit);
         }
       }
-      let customSource = '';
+      let sharedSource = '';
       try {
         const stored = localStorage.getItem(avatarKey()) || '';
         const manual = localStorage.getItem(manualAvatarKey()) === '1';
         const shared = String(app.profile?.avatar || '').replace(/#mat-(?:default|custom)-avatar$/i,'');
-        const recomposeLocalAvatar = source => {
-          const savedConfig = window.MedAvatarCreator.configFromAvatar(source);
-          return savedConfig ? window.MedAvatarCreator.render(savedConfig) : source;
+        const recompose = source => {
+          const config = window.MedAvatarCreator.configFromAvatar(source);
+          return config ? window.MedAvatarCreator.render(config) : source;
         };
-        if (manual && isRenderableAvatarSource(stored)) customSource = recomposeLocalAvatar(stored);
-        else if (shared && shared !== gmailPhoto && isRenderableAvatarSource(shared) && !isLegacyPortraitAvatar(shared)) customSource = recomposeLocalAvatar(shared);
+        if (manual && isRenderableAvatarSource(stored)) sharedSource = recompose(stored);
+        else if (shared && isRenderableAvatarSource(shared) && !isLegacyPortraitAvatar(shared)) sharedSource = recompose(shared);
       } catch (_) {}
-      // Every account gets its own composed avatar and live facial motion.
-      // A Gmail photo is an optional alternate portrait, never a prerequisite.
-      if (!customSource || customSource === gmailPhoto) customSource = window.MedAvatarCreator.render(readAvatarConfig());
-      const key = (gmailPhoto || '') + '|' + customSource;
-      if (element.dataset.matAvatarMotionKey === key && element.querySelector('.mat-avatar-live-layer')) return;
+      if (!sharedSource) sharedSource = window.MedAvatarCreator.render(readAvatarConfig());
+      // Keep the selected account avatar consistent in the sidebar and profile views.
+      if (element.dataset.matAvatarMotionKey === sharedSource && element.querySelector('.mat-avatar-live-layer')) return;
       element.querySelectorAll('.mat-avatar-live-layer').forEach(node => node.remove());
-      element.dataset.matAvatarMotionKey = key;
-      const customLayer = document.createElement('span');
-      customLayer.className = 'mat-avatar-live-layer is-visible';
-      const customConfig = window.MedAvatarCreator.configFromAvatar(customSource);
-      if (customConfig) customLayer.innerHTML = window.MedAvatarCreator.renderLayersMarkup(customSource,customConfig,'account-avatar-stack');
+      element.dataset.matAvatarMotionKey = sharedSource;
+      const layer = document.createElement('span');
+      layer.className = 'mat-avatar-live-layer is-visible';
+      const config = window.MedAvatarCreator.configFromAvatar(sharedSource);
+      if (config) layer.innerHTML = window.MedAvatarCreator.renderLayersMarkup(sharedSource,config,'account-avatar-stack');
       else {
         const image = document.createElement('img');
         image.alt = '';
         image.draggable = false;
-        image.src = customSource;
-        customLayer.appendChild(image);
+        image.src = sharedSource;
+        layer.appendChild(image);
       }
-      let gmailLayer = null;
-      if (gmailPhoto) {
-        gmailLayer = document.createElement('span');
-        gmailLayer.className = 'mat-avatar-live-layer';
-        const gmailImage = document.createElement('img');
-        gmailImage.alt = '';
-        gmailImage.draggable = false;
-        gmailImage.src = gmailPhoto;
-        gmailLayer.appendChild(gmailImage);
-      }
-      element.insertBefore(customLayer, element.firstChild);
-      if (gmailLayer) element.insertBefore(gmailLayer, customLayer.nextSibling);
+      element.insertBefore(layer, element.firstChild);
       const badge = element.querySelector('.mat-profile-edit-badge');
       if (badge) element.appendChild(badge);
-      element.dataset.matAvatarState = 'custom';
-      const switchState = () => {
-        if (!gmailLayer) return;
-        const showGmail = element.dataset.matAvatarState !== 'gmail';
-        element.dataset.matAvatarState = showGmail ? 'gmail' : 'custom';
-        customLayer.classList.toggle('is-visible', !showGmail);
-        gmailLayer.classList.toggle('is-visible', showGmail);
-      };
-      element._matAvatarSwitchState = switchState;
     });
     hydrateLivingAvatarFaces(document);
-  }
-  let avatarTransitionTimer = 0;
-  function startAvatarTransitionCycle() {
-    if (avatarTransitionTimer) clearInterval(avatarTransitionTimer);
-    avatarTransitionTimer = setInterval(() => {
-      if (document.querySelector('#profile-avatar-picker.is-expanded')) return;
-      document.querySelectorAll('.profile-avatar.mat-avatar-living,#sidebar-user-avatar.mat-avatar-living').forEach(element => element._matAvatarSwitchState?.());
-    }, 10000);
   }
   const avatarMotionObserver = new MutationObserver(() => {
     if (installAvatarLiveTransitions._queued) return;
@@ -2438,7 +2420,6 @@
   window.addEventListener('student-auth-state-resolved',installAvatarLiveTransitions);
   window.addEventListener('student-profile-loaded',installAvatarLiveTransitions);
   installAvatarLiveTransitions();
-  startAvatarTransitionCycle();
   document.addEventListener('med-avatar-assets-updated', () => {
     if (avatarPickerExpanded) renderAvatarPicker();
     installAvatarLiveTransitions();
@@ -2637,9 +2618,10 @@
             throw new Error('Account sync service এখনো প্রস্তুত নয়। Internet connection ঠিক করে আবার চেষ্টা করো।');
           }
 
-          const updated = await window.MedGlobalLeague.updateProfile({ avatar: candidate });
+          const syncCandidate = stripAvatarDefaultMarker(candidate);
+          const updated = await window.MedGlobalLeague.updateProfile({ avatar: syncCandidate });
           const serverAvatar = String(updated?.avatar || '').trim();
-          if (serverAvatar !== candidate) {
+          if (serverAvatar !== syncCandidate) {
             throw new Error('Server থেকে নতুন Avatar নিশ্চিত করা যায়নি। Apps Script backend-এর latest version deploy করা আছে কি না পরীক্ষা করো।');
           }
 
