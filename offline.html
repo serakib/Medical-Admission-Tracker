@@ -1037,6 +1037,45 @@ function toggleAppSidebarCollapse(){
             body.dark #mat-offline-mode-notice .bg-emerald-50\/80 { background: #102b25 !important; }
             html.dark #mat-offline-mode-notice .border-rose-200,
             body.dark #mat-offline-mode-notice .border-rose-200 { background: #321c27 !important; }
+            /* Keep the Live Website action visible below its explanatory sentence. */
+            #mat-back-to-live-website {
+                display: inline-flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: relative !important;
+                z-index: 2 !important;
+                min-height: 48px !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 10px !important;
+                padding: 12px 22px !important;
+                border: 1px solid #047857 !important;
+                border-radius: 9999px !important;
+                background: #047857 !important;
+                color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
+                font-size: 14px !important;
+                font-weight: 800 !important;
+                line-height: 1.4 !important;
+                text-decoration: none !important;
+                box-shadow: 0 6px 18px rgba(4, 120, 87, .24) !important;
+            }
+            #mat-back-to-live-website span,
+            #mat-back-to-live-website i {
+                display: inline !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
+            }
+            #mat-back-to-live-website:hover { background: #065f46 !important; }
+            #mat-back-to-live-website:focus-visible { outline: 3px solid #38bdf8 !important; outline-offset: 3px !important; }
+            #mat-offline-mode-notice div:has(> #mat-back-to-live-website) {
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                padding-top: 12px !important;
+            }
         </style>
 
         <!-- VIEW 1: HOME / DASHBOARD -->
