@@ -1158,6 +1158,15 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
         String(a.name || a.username || '').localeCompare(String(b.name || b.username || ''));
     });
   }
+  function isRecentlyOnline(lastActiveAt) {
+    var timestamp = Date.parse(String(lastActiveAt || ''));
+    return Number.isFinite(timestamp) && timestamp > 0 && Date.now() - timestamp <= 120000 && timestamp <= Date.now() + 30000;
+  }
+  function onlineIndicatorMarkup(row) {
+    return isRecentlyOnline(row && row.lastActiveAt)
+      ? '<span class="mat-online-indicator" role="img" aria-label="Active now" title="Active now"></span>'
+      : '';
+  }
   function normalizeRows(rows) {
     var seen = {};
     return sortRows((Array.isArray(rows) ? rows : []).map(normalizeEntry)).filter(function (row) {
@@ -1211,6 +1220,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     style.textContent += '.mat-rule-list details>div>p{margin:10px 0 0;padding:12px 14px;border:1px solid rgba(100,116,139,.18);border-left:3px solid #0d9488;border-radius:11px;background:linear-gradient(110deg,rgba(13,148,136,.09),rgba(13,148,136,.025));color:var(--text,#334155);font-size:12px;line-height:1.75}.mat-rule-list details>div>p:first-child{margin-top:0}.mat-rule-list details:nth-of-type(1)>div>p{border-left-color:#0d9488;background:linear-gradient(110deg,rgba(13,148,136,.10),rgba(13,148,136,.025))}.mat-rule-list details:nth-of-type(2)>div>p{border-left-color:#d97706;background:linear-gradient(110deg,rgba(217,119,6,.10),rgba(217,119,6,.025))}.mat-rule-list details:nth-of-type(3)>div>p{border-left-color:#8b5cf6;background:linear-gradient(110deg,rgba(139,92,246,.10),rgba(139,92,246,.025))}.mat-rule-list details:nth-of-type(5)>div>p{border-left-color:#0284c7;background:linear-gradient(110deg,rgba(2,132,199,.10),rgba(2,132,199,.025))}html.dark .mat-rule-list details>div>p,body.dark .mat-rule-list details>div>p{color:var(--text,#e2e8f0);border-color:rgba(148,163,184,.2);border-left-color:#2dd4bf}html.dark .mat-rule-list details:nth-of-type(2)>div>p,body.dark .mat-rule-list details:nth-of-type(2)>div>p{border-left-color:#fbbf24}html.dark .mat-rule-list details:nth-of-type(3)>div>p,body.dark .mat-rule-list details:nth-of-type(3)>div>p{border-left-color:#c4b5fd}html.dark .mat-rule-list details:nth-of-type(5)>div>p,body.dark .mat-rule-list details:nth-of-type(5)>div>p{border-left-color:#38bdf8}@media(max-width:560px){.mat-rule-list details>div>p{padding:10px 11px;font-size:11px}}';
     style.textContent += '.mat-rank-rail{display:flex;align-items:center;width:100%;max-width:none;box-sizing:border-box;gap:8px;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none;user-select:none;cursor:grab}';
     style.textContent += '.premium-gold-name{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;vertical-align:baseline}.premium-gold-name .gold-char{display:inline-block!important;flex:0 0 auto!important;writing-mode:horizontal-tb!important}.account-gold-name-setting{margin:8px 0 12px;padding:10px 12px;border:1px solid rgba(212,175,55,.35);border-radius:12px}.account-gold-name-setting label{display:flex;align-items:center;gap:10px;cursor:pointer}.account-gold-name-setting label span{display:flex;flex-direction:column;gap:2px}.account-gold-name-setting small{font-size:12px;opacity:.75}.account-gold-name-setting p{margin:5px 0 0;font-size:12px}.account-gold-name-setting[hidden]{display:none!important}';style.textContent += '@keyframes matPremiumGoldShimmer{0%{background-position:-200% 0}100%{background-position:300% 0}}.premium-gold-name{display:inline-flex;align-items:baseline;flex-wrap:wrap;max-width:100%;font-family:Montserrat,system-ui,sans-serif;font-weight:900;letter-spacing:.025em;text-transform:uppercase;filter:drop-shadow(1px 1px 0 #5e3307) drop-shadow(1px 2px 2px rgba(0,0,0,.32));vertical-align:baseline}.premium-gold-name .gold-char{display:inline-block;background:linear-gradient(135deg,#FFF8D0 0%,#FFD700 20%,#FFA500 40%,#FFFFFF 50%,#FFD700 60%,#B8860B 80%,#FFF2A3 100%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:matPremiumGoldShimmer 3.5s linear infinite}.premium-gold-name .gold-space{width:.32em;min-width:.32em;background:none;-webkit-text-fill-color:initial}@media(prefers-reduced-motion:reduce){.premium-gold-name .gold-char{animation:none;background-position:50% 0}}.mat-directory-skeleton{display:block;width:75%;height:12px;margin:3px 0;border-radius:999px;background:linear-gradient(90deg,rgba(148,163,184,.15),rgba(148,163,184,.36),rgba(148,163,184,.15));background-size:200% 100%;animation:matPremiumGoldShimmer 1.5s linear infinite}.mat-directory-skeleton.short{width:48%}@media(prefers-reduced-motion:reduce){.mat-directory-skeleton{animation:none}}';
+    style.textContent += '.mat-online-indicator{display:inline-block;flex:0 0 9px;width:9px;height:9px;margin-left:7px;vertical-align:middle;border-radius:50%;background:#22c55e;border:1.5px solid #fff;box-shadow:0 0 0 2px rgba(34,197,94,.18),0 0 8px rgba(34,197,94,.45)}.mat-student-profile-title .mat-online-indicator{width:10px;height:10px;margin-left:8px}@media(prefers-reduced-motion:no-preference){.mat-online-indicator{animation:mat-online-pulse 2s ease-in-out infinite}}@keyframes mat-online-pulse{0%,100%{box-shadow:0 0 0 2px rgba(34,197,94,.16),0 0 6px rgba(34,197,94,.3)}50%{box-shadow:0 0 0 4px rgba(34,197,94,.08),0 0 11px rgba(34,197,94,.55)}}';
     document.head.appendChild(style);
   }
   function ensureTopControls() {
@@ -1772,7 +1782,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         podium.innerHTML = displayRows.slice(0, 3).map(function (row, index) {
           return '<article class="podium-card podium-' + (index + 1) + '" data-med-player="' + escapeHtml(row.userId) + '" data-total-rp="' + Number(row.totalRP || 0) + '" data-monthly-rp="' + Number(row.monthlyRP || row.monthlyRankPoints || 0) + '" data-rank="' + escapeHtml(row.rank) + '" tabindex="0" role="button" aria-label="Open ' + escapeHtml(row.name) + ' student profile">' +
             '<div class="podium-place-label">#' + (index + 1) + '</div><div class="podium-avatar">' + avatarMarkup(row) + '</div>' +
-            '<strong>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + '</strong><span>' + Number(row.boardPoints || 0).toLocaleString() + ' ' + ((selectedPeriod === 'weekly' || selectedPeriod === 'friends') ? 'Weekly RP' : 'Monthly RP') + '</span>' +
+            '<strong>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + onlineIndicatorMarkup(row) + '</strong><span>' + Number(row.boardPoints || 0).toLocaleString() + ' ' + ((selectedPeriod === 'weekly' || selectedPeriod === 'friends') ? 'Weekly RP' : 'Monthly RP') + '</span>' +
             '<small>' + escapeHtml(selectedPeriod === 'monthly' && RANKS.indexOf(String(row.rank || '')) >= 0 ? RANKS[Math.floor(RANKS.indexOf(String(row.rank)) / 5) * 5].split(' ')[0] : row.rank) + ' · Lv.' + Number(row.level || 1) + '</small></article>';
         }).join('');
       }
@@ -1819,7 +1829,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
             : isInWeeklyPromotionZone(row)
               ? '<small class="leader-safe-status" title="Promotion Zone অর্জিত"><i class="fa-solid fa-arrow-trend-up"></i> Promotion Zone Reached</small>'
               : '<small class="leader-risk-status" title="Promotion Zone-এ যেতে আরও ' + Math.max(0, promotionThreshold - weeklyRP).toLocaleString() + ' RP প্রয়োজন"><i class="fa-solid fa-arrow-trend-up"></i> +' + Math.max(0, promotionThreshold - weeklyRP).toLocaleString() + ' RP to promote</small>';
-        tr.innerHTML = '<td class="leader-row-cell" colspan="2"><div class="leader-row-layout"><div class="leader-person"><span class="leader-avatar">' + avatarMarkup(row) + '</span><span class="leader-name-wrap"><b>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + '</b>' + (row.isMine ? '<em>YOU</em>' : '') + '</span></div><div class="leader-rank-stack"><strong class="leader-rank-number">' + (index + 1) + '</strong><small class="leader-points-label"><i class="fa-solid fa-star leader-rp-star" aria-hidden="true"></i>' + Number(row.boardPoints || 0).toLocaleString() + ' RP</small>' + (selectedPeriod === 'friends' ? '<small class="leader-friend-subrank" style="display:block;color:#a5b4fc;font-size:11px;font-weight:700;line-height:1.2">' + escapeHtml(row.rank || 'Bronze V') + '</small>' : '') + safeStatus + '</div></div></td>';
+        tr.innerHTML = '<td class="leader-row-cell" colspan="2"><div class="leader-row-layout"><div class="leader-person"><span class="leader-avatar">' + avatarMarkup(row) + '</span><span class="leader-name-wrap"><b>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + '</b>' + onlineIndicatorMarkup(row) + (row.isMine ? '<em>YOU</em>' : '') + '</span></div><div class="leader-rank-stack"><strong class="leader-rank-number">' + (index + 1) + '</strong><small class="leader-points-label"><i class="fa-solid fa-star leader-rp-star" aria-hidden="true"></i>' + Number(row.boardPoints || 0).toLocaleString() + ' RP</small>' + (selectedPeriod === 'friends' ? '<small class="leader-friend-subrank" style="display:block;color:#a5b4fc;font-size:11px;font-weight:700;line-height:1.2">' + escapeHtml(row.rank || 'Bronze V') + '</small>' : '') + safeStatus + '</div></div></td>';
         body.appendChild(tr);
       });
       if (selectedPeriod === 'weekly' && !promotionDividerInserted) {
@@ -3781,6 +3791,34 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     var view = document.getElementById('view-leaderboard');
     if (view && !view.classList.contains('hidden')) loadLeaderboard(true);
     flushQueue();
+  });
+  var presenceHeartbeatInFlight = false;
+  async function sendPresenceHeartbeat() {
+    if (presenceHeartbeatInFlight || !navigator.onLine || document.hidden || !currentUserId() || !API_URL()) return;
+    presenceHeartbeatInFlight = true;
+    try {
+      var credentials = await credentialsForCurrentUser();
+      await request(Object.assign({ action: 'presenceHeartbeat' }, credentials), { method: 'POST' });
+    } catch (error) {
+      console.warn('[Presence] Heartbeat refresh failed:', error);
+    } finally {
+      presenceHeartbeatInFlight = false;
+    }
+  }
+  // Presence is based on an authenticated heartbeat, not merely a stale profile timestamp.
+  sendPresenceHeartbeat();
+  window.setInterval(function () {
+    if (document.hidden || !navigator.onLine) return;
+    sendPresenceHeartbeat();
+    var leaderboardView = document.getElementById('view-leaderboard');
+    if (leaderboardView && !leaderboardView.classList.contains('hidden')) loadLeaderboard(true);
+  }, 45000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      sendPresenceHeartbeat();
+      var leaderboardView = document.getElementById('view-leaderboard');
+      if (leaderboardView && !leaderboardView.classList.contains('hidden')) loadLeaderboard(true);
+    }
   });
   window.setInterval(function () { syncDailyStreak(); flushQueue(); }, 30000);
 })();
