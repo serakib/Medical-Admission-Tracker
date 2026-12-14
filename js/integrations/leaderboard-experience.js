@@ -1159,7 +1159,22 @@
         setFriendPanelStatus(successMessage, false);
         await new Promise(resolve => setTimeout(resolve, 1800));
       } else if (action === 'edit-profile') {
-        app.openAccountProfile();
+        // Refresh from the backend before opening the editor so every field is
+        // prefilled with the latest saved profile/privacy values.
+        const profileRow = activePublicProfile;
+        if (!profileRow) return;
+        const editorHost = document.getElementById('student-profile-own-editor');
+        if (editorHost) editorHost.innerHTML = '<p class="text-sm text-gray-500" role="status">আপনার সর্বশেষ Profile তথ্য আনা হচ্ছে…</p>';
+        await loadStudentPublicDetails(profileRow);
+        const editor = document.getElementById('student-profile-own-editor');
+        const form = editor?.querySelector('#student-profile-privacy-form');
+        if (editor) {
+          editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (form) {
+            const firstField = form.querySelector('input:not([type="checkbox"]), textarea');
+            if (firstField) firstField.focus({ preventScroll: true });
+          }
+        }
         return;
       } else if (action === 'login') {
         if (typeof window.MedGlobalLeague?.syncIdentity === 'function') {
