@@ -1109,7 +1109,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       // Server-owned profile avatar is authoritative for every viewer; local storage is fallback only.
       avatar: safeText(isCurrentAccount ? (ownProfile.avatar || raw.avatar || raw.Avatar || '') : (raw.avatar || raw.Avatar || profileAvatarForUser(id) || ''), 20000),
       accountType: safeText(raw.accountType || raw.AccountType || '', 20),
-      lastActiveAt: safeText(raw.lastActiveAt || raw.LastSeenAt || raw.lastSeenAt || raw.CreatedAt || '', 40),
+      lastActiveAt: safeText(raw.lastActiveAt || raw.LastSeenAt || raw.lastSeenAt || '', 40),
       isAdmin: raw.isAdmin === true || raw.IsAdmin === true,
       isGoldName: isCurrentAccount
         ? (ownProfile.isGoldName === true || ownProfile.isAdmin === true)
