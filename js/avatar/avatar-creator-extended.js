@@ -6,7 +6,7 @@
 
   const choices = {
     skinTone: [['#f2d2b4','হালকা বেইজ'],['#edb98a','হালকা গম-রঙ'],['#dfb38e','গম-রঙ'],['#c9916b','মাঝারি শ্যামলা'],['#a96f4e','শ্যামলা'],['#80543e','গাঢ় বাদামি'],['#5e4034','গভীর বাদামি']],
-    eyeShape: [['default','স্বাভাবিক'],['happy','হাসিখুশি'],['closed','বন্ধ'],['side','পাশে তাকানো'],['wink','চোখ টেপা'],['hearts','হার্ট'],['squint','চোখ ছোট'],['eyeRoll','চোখ ঘোরানো']],
+    eyeShape: [['default','স্বাভাবিক'],['cry','কান্নাভেজা'],['happy','হাসিখুশি'],['closed','বন্ধ'],['side','পাশে তাকানো'],['wink','চোখ টেপা'],['hearts','হার্ট'],['squint','চোখ ছোট'],['eyeRoll','চোখ ঘোরানো']],
     eyebrowShape: [['defaultNatural','স্বাভাবিক'],['default','সাধারণ'],['raisedExcited','উঁচু'],['angry','গম্ভীর'],['sadConcerned','চিন্তিত'],['flatNatural','সমান']],
     expression: [['smile','হাসি'],['default','স্বাভাবিক'],['serious','গম্ভীর'],['sad','মন খারাপ'],['screamOpen','অবাক'],['twinkle','উজ্জ্বল'],['concerned','চিন্তিত'],['disbelief','অবিশ্বাস'],['eating','খাচ্ছে'],['grimace','বিব্রত'],['tongue','জিহ্বা'],['vomit','বমি']],
     nose: [['default','স্বাভাবিক']],
@@ -36,7 +36,7 @@
     background: [['a5a8ff','ল্যাভেন্ডার'],['f3d8e8','পিঙ্ক'],['bde0fe','আকাশি'],['caffbf','মিন্ট'],['ffe8a3','হালকা হলুদ'],['121218','ডার্ক']]
   };
   const defaults = {
-    gender:'male', skinTone:'#edb98a', eyeShape:'default', eyebrowShape:'defaultNatural', expression:'smile', nose:'default',
+    gender:'male', skinTone:'#edb98a', eyeShape:'cry', eyebrowShape:'defaultNatural', expression:'smile', nose:'default',
     hairStyle:'shortFlat', hairColor:'2c1b18', facialHair:'none', facialHairColor:'2c1b18',
     glasses:'none', hat:'none', hatColor:'dc2626', clothingType:'blazerAndShirt', clothingColor:'333344', clothingGraphic:'none',
     petType:'none', headphones:'none', characterPreset:'m01', background:'a5a8ff'
@@ -294,7 +294,7 @@
     const identity = String(seed || 'student-default');
     let h = 2166136261; for(let i=0;i<identity.length;i++) h=Math.imul(h^identity.charCodeAt(i),16777619);
     const preset = characterPresets[(Math.abs(h)>>>0)%characterPresets.length];
-    return normalize({...preset,characterPreset:preset.id,background:choices.background[(Math.abs(h+12)>>>0)%choices.background.length][0]});
+    return normalize({...preset,characterPreset:preset.id,eyeShape:'cry',background:choices.background[(Math.abs(h+12)>>>0)%choices.background.length][0]});
   };
   /* Legacy defaultConfig implementation retained below only as unreachable compatibility text. */
   const legacyDefaultConfig = seed => {
