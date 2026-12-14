@@ -309,6 +309,8 @@
     if (typeof unsubscribeLikes === 'function') {
       unsubscribeLikes();
       unsubscribeLikes = null;
+      // If the first snapshot had not arrived, allow the next open to subscribe again.
+      if (!likesReady) likesInitPromise = null;
     }
     if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
   }
