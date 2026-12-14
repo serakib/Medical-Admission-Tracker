@@ -2409,6 +2409,31 @@ window.handleSubmit = async function() {
   }
 }
 
+// Danger Zone visibility follows the actual verified Admin workspace state.
+window.addEventListener('mat:admin-management-open', () => {
+    window.__matAdminManagementOpen = true;
+    document.getElementById('account-delete-card')?.classList.add('hidden');
+    document.getElementById('account-guest-delete-card')?.classList.add('hidden');
+    document.getElementById('account-danger-zone-heading')?.classList.add('hidden');
+    document.getElementById('account-danger-zone-description')?.classList.add('hidden');
+    document.getElementById('account-danger-zone')?.classList.add('hidden');
+});
+window.addEventListener('mat:admin-management-close', () => {
+    window.__matAdminManagementOpen = false;
+    if (typeof refreshGuestDeletionCard === 'function') refreshGuestDeletionCard();
+});
+window.addEventListener('student-progress-updated', (event) => {
+    const profile = event.detail || {};
+    if (profile.source !== 'medical-sheets-api' ||
+        String(profile.accountType || profile.AccountType || '').toUpperCase() !== 'REGISTERED') return;
+    const profileId = String(profile.userId || profile.uid || '');
+    const activeId = String(window.app?.profile?.userId || window.app?.profile?.uid || '');
+    if (profileId && activeId && profileId !== activeId) return;
+    if (window.app?.profile) window.app.profile.accountType = 'REGISTERED';
+    document.getElementById('account-guest-delete-card')?.classList.add('hidden');
+    if (typeof refreshGuestDeletionCard === 'function') refreshGuestDeletionCard();
+});
+
 // ফায়ারবেস অথেন্টিকেশন লিসেনার ও ডাইনামিক বাটন আপডেট
 onAuthStateChanged(auth, (user) => {
     // Expose the current modular Firebase user for feature modules that need ID tokens.
@@ -2506,10 +2531,13 @@ function refreshGuestDeletionCard() {
     const card = document.getElementById('account-guest-delete-card');
     if (!card) return;
     const profile = window.app?.profile || {};
-    const isGuest = String(profile.accountType || '').toUpperCase() === 'GUEST' &&
+    const isAdminManagementOpen = window.__matAdminManagementOpen === true;
+    const isRegisteredProfile = String(profile.accountType || '').toUpperCase() === 'REGISTERED';
+    const isGuest = !isAdminManagementOpen && !isRegisteredProfile &&
+      String(profile.accountType || '').toUpperCase() === 'GUEST' &&
       (!auth.currentUser || auth.currentUser.isAnonymous) &&
       !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1');
-    if (isGuest) card.classList.remove('hidden');
+    card.classList.toggle('hidden', !isGuest);
     const title = card.querySelector('h3');
     const description = card.querySelector('p');
     const start = card.querySelector('#account-guest-delete-start');
