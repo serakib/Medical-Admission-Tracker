@@ -1182,7 +1182,7 @@ class MedicalExamApp {
         }
         const logoutCard = document.getElementById('account-logout-card');
         if (logoutCard) logoutCard.classList.toggle('hidden', !(isRegisteredUser || hasGuestSession));
-        const isAdminAccount = window.app?.profile?.isAdmin === true;
+        const isAdminAccount = window.app?.profile?.isAdmin === true || window.__matVerifiedAdmin === true;
         const deleteCard = document.getElementById('account-delete-card');
         const guestDeleteCard = document.getElementById('account-guest-delete-card');
         const hideDeletionControls = () => {
@@ -2528,10 +2528,16 @@ function refreshGuestDeletionCard() {
     const profile = window.app?.profile || {};
     const currentUser = auth.currentUser || window.app?.authUser || null;
     const hasGuestToken = !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1');
-    const isGuest = currentUser
-      ? currentUser.isAnonymous === true && String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
-      : String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken;
-    if (isGuest) card.classList.remove('hidden');
+    const isAdmin = profile.isAdmin === true || window.__matVerifiedAdmin === true;
+    const isRegisteredUser = !!currentUser && currentUser.isAnonymous !== true;
+    const isGuest = !isAdmin && !isRegisteredUser && (
+      currentUser
+        ? currentUser.isAnonymous === true && String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
+        : String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
+    );
+    // This function also runs every second. Always set visibility both ways:
+    // otherwise a previously visible Guest card survives after login/account switch.
+    card.classList.toggle('hidden', !isGuest);
     const title = card.querySelector('h3');
     const description = card.querySelector('p');
     const start = card.querySelector('#account-guest-delete-start');
