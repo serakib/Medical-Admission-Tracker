@@ -25,7 +25,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.15.3';
+const MAT_API_VERSION = '2026.12.15.4';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -47,6 +47,7 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'account-configurable-pending-friends-leaderboard',
   'monthly-weekly-and-friends-leaderboards',
   'leaderboard-last-active-timestamp',
+  'public-profile-privacy-and-expiring-notes',
   'monthly-rp-ledger-and-monthly-leaderboard',
   'monthly-rank-review-main-rank-safe-zone-demotion-no-promotion-zone',
   'student-search-and-friend-requests',
@@ -95,7 +96,7 @@ const MAT_STUDENT_HEADERS = [
   'UserID', 'Name', 'AccountType', 'Email', 'College', 'Batch', 'Avatar',
   'XP', 'RP', 'RankProgressVersion', 'PB', 'PBEntries', 'TotalRP', 'Level', 'Rank', 'CreatedAt', 'UpdatedAt',
   'SignupTelegramSent', 'GuestTokenHash', 'LastSeenAt', 'LastError', 'LastRewardAttemptID',
-  'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'PBExpiryEnabled', 'PBExpiryValue', 'PBExpiryUnit', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'PromoPB', 'ShowGoldName'
+  'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'PBExpiryEnabled', 'PBExpiryValue', 'PBExpiryUnit', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'PromoPB', 'ShowGoldName', 'Bio', 'Address', 'ShowBio', 'ShowAddress', 'ProfileNote', 'ProfileNoteExpiresAt'
 ];
 
 // Exam records and queued activity notifications share this one tab to keep
@@ -187,6 +188,10 @@ function matDispatch_(action, p) {
     case 'profile':
     case 'getProfile':
       return matGetProfile_(p || {});
+    case 'getPublicProfile':
+      return matGetPublicProfile_(p || {});
+    case 'publishProfileNote':
+      return matPublishProfileNote_(p || {});
     case 'progress':
     case 'getProgress':
       return matGetProgress_(p || {});
@@ -911,6 +916,58 @@ function matGetProfile_(p) {
   return { success: true, user: matPublicProfile_(user, true) };
 }
 
+function matGetPublicProfile_(p) {
+  const userId = String(p && (p.userId || p.uid) || '').trim();
+  if (!userId || userId.length > 140) throw new Error('Valid user ID is required.');
+  const user = matFindStudentById_(userId);
+  if (!user) throw new Error('এই Profile পাওয়া যায়নি।');
+  const showBio = String(user.ShowBio || '').toUpperCase() === 'TRUE';
+  const showAddress = String(user.ShowAddress || '').toUpperCase() === 'TRUE';
+  const expiresAt = String(user.ProfileNoteExpiresAt || '');
+  const expiresMs = expiresAt ? new Date(expiresAt).getTime() : 0;
+  const note = expiresMs > Date.now() ? String(user.ProfileNote || '') : '';
+  return {
+    success: true,
+    profile: {
+      userId: String(user.UserID || ''),
+      name: String(user.Name || 'Medical Student'),
+      accountType: String(user.AccountType || 'GUEST'),
+      avatar: String(user.Avatar || ''),
+      college: String(user.College || ''),
+      batch: String(user.Batch || ''),
+      lastActiveAt: String(user.LastSeenAt || ''),
+      bio: showBio ? String(user.Bio || '') : '',
+      showBio: showBio,
+      address: showAddress ? String(user.Address || '') : '',
+      showAddress: showAddress,
+      note: note,
+      noteExpiresAt: note ? expiresAt : ''
+    }
+  };
+}
+
+function matPublishProfileNote_(p) {
+  const user = matAuthenticate_(p);
+  const note = matCleanText_(p && p.note, 500);
+  if (!note) throw new Error('Note খালি রাখা যাবে না।');
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(MAT_LOCK_WAIT_MS);
+  try {
+    const fresh = matFindStudentById_(user.UserID);
+    if (!fresh) throw new Error('Student profile not found.');
+    matUpdateObjectRow_(matGetStudentsSheet_(), fresh._rowNumber, {
+      ProfileNote: matSheetSafeText_(note),
+      ProfileNoteExpiresAt: expiresAt,
+      UpdatedAt: matNowIso_(),
+      LastSeenAt: matNowIso_()
+    });
+  } finally {
+    lock.releaseLock();
+  }
+  return { success: true, note: note, noteExpiresAt: expiresAt };
+}
+
 /**
  * Return progress history for the authenticated account from the server-side
  * ExamAttempts sheet. XP/RP remain sourced from the Students sheet; browser
@@ -1059,7 +1116,7 @@ function matSyncStreak_(p) {
 
 function matUpdateProfile_(p) {
   const user = matAuthenticate_(p);
-  const allowed = ['name', 'college', 'batch', 'avatar'];
+  const allowed = ['name', 'college', 'batch', 'avatar', 'bio', 'address', 'showBio', 'showAddress'];
   const update = { UpdatedAt: matNowIso_(), LastSeenAt: matNowIso_() };
   if (Object.prototype.hasOwnProperty.call(p, 'name')) {
     const value = matCleanText_(p.name, 80);
@@ -1068,6 +1125,10 @@ function matUpdateProfile_(p) {
   }
   if (Object.prototype.hasOwnProperty.call(p, 'college')) update.College = matSheetSafeText_(matCleanText_(p.college, 120));
   if (Object.prototype.hasOwnProperty.call(p, 'batch')) update.Batch = matSheetSafeText_(matCleanText_(p.batch, 40));
+  if (Object.prototype.hasOwnProperty.call(p, 'bio')) update.Bio = matSheetSafeText_(matCleanText_(p.bio, 500));
+  if (Object.prototype.hasOwnProperty.call(p, 'address')) update.Address = matSheetSafeText_(matCleanText_(p.address, 160));
+  if (Object.prototype.hasOwnProperty.call(p, 'showBio')) update.ShowBio = p.showBio === true ? 'TRUE' : 'FALSE';
+  if (Object.prototype.hasOwnProperty.call(p, 'showAddress')) update.ShowAddress = p.showAddress === true ? 'TRUE' : 'FALSE';
   if (Object.prototype.hasOwnProperty.call(p, 'avatar')) {
     const avatar = String(p.avatar == null ? '' : p.avatar).trim();
     if (avatar.length > 20000) throw new Error('Avatar image is too large to sync. Choose a smaller avatar image.');
