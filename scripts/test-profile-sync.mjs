@@ -42,7 +42,7 @@ assert.ok(publicProfile.includes("address: showAddress ? String(user.Address || 
 assert.match(backend, /MAT_API_VERSION = '2026\.12\.15\.7'/, 'Profile sync changes must bump backend API version.');
 assert.ok(backend.includes("'owner-profile-data-sync-and-privacy-safe-leaderboard'"), 'Backend must advertise the profile sync/privacy capability.');
 
-const applyStart = globalLeague.indexOf('function applyProfile(user)');
+const applyStart = globalLeague.indexOf('function applyProfile(user, options)');
 const applyEnd = globalLeague.indexOf('\n  function ', applyStart + 20);
 const applyProfile = globalLeague.slice(applyStart, applyEnd);
 for (const field of ['profile.bio =', 'profile.address =', 'profile.showBio =', 'profile.showAddress =',
