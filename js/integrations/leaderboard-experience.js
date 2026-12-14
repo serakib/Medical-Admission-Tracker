@@ -980,6 +980,7 @@
       finally { button.disabled = false; }
     });
     const noteForm = editorHost.querySelector('#student-profile-note-form');
+    noteForm.elements.note.value = profile.note || '';
     noteForm.addEventListener('submit', async event => {
       event.preventDefault();
       const button = noteForm.querySelector('button');
