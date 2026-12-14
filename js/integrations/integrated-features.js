@@ -2009,8 +2009,8 @@
           }
         }
         return '<button type="button" class="mat-avatar-option' + (field.key === 'characterPreset' ? ' mat-avatar-character-card' : '') + (isColor ? ' mat-avatar-color-option' : '') + (isSkinTone ? ' mat-avatar-skin-tone-option' : '') + (selected ? ' is-selected' : '') +
-          (isColor ? ' style="--swatch:#' + raw.replace(/^#/,'') + '"' : '') +
-          '" data-avatar-part="' + field.key + '" data-avatar-value="' + raw +
+          '"' + (isColor ? ' style="--swatch:#' + raw.replace(/^#/,'') + '"' : '') +
+          ' data-avatar-part="' + field.key + '" data-avatar-value="' + raw +
           (isSkinTone ? '" data-avatar-color="' + raw.replace(/^#/,'') : '') +
           '" title="' + (field.key === 'characterPreset' ? 'চরিত্র' : safeLabel) + (isSkinTone ? ' · #' + raw.replace(/^#/,'') : '') +
           '" aria-label="' + (field.key === 'characterPreset' ? 'চরিত্র' : field.title + ': ' + safeLabel) + (isSkinTone ? ', #' + raw.replace(/^#/,'') : '') + '" aria-pressed="' + String(selected) + '">' + visual +
