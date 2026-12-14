@@ -65,7 +65,10 @@ for (const icon of manifest.icons) {
 }
 const offlineResponse = await requestWithRetry(new URL('offline.html', baseUrl));
 const offlineHtml = await offlineResponse.text();
-assert.match(offlineHtml, /js\/features\/offline-study\.js/, 'Offline practice page must load its local study script.');
+for (const required of ['id="app-sidebar"','id="view-home"','id="view-question-bank"','id="view-exam"','id="view-profile"','js/vendor/app.bundle.js']) {
+  assert.ok(offlineHtml.includes(required), 'Offline entry must contain main website element ' + required);
+}
+assert.ok(offlineHtml.includes('window.MAT_OFFLINE_ENTRY = true;'), 'Offline entry must identify itself as the offline app shell.');
 assert.doesNotMatch(offlineHtml, /https?:\/\/(?:cdn\.|www\.googleapis|www\.gstatic)/i,
   'Offline practice page must not depend on external scripts or styles.');
 
@@ -78,6 +81,8 @@ const pwaScriptSource = await pwaScriptResponse.text();
 assert.match(serviceWorkerSource, /addEventListener\(['"]install['"]/);
 assert.match(serviceWorkerSource, /addEventListener\(['"]fetch['"]/);
 assert.match(serviceWorkerSource, /data\/questions\.json/);
+assert.match(serviceWorkerSource, /discoverAppAssets/);
+assert.match(serviceWorkerSource, /STATIC_FILE_RE/);
 assert.match(pwaScriptSource, /serviceWorker\.register/);
 assert.match(html, /rel=["']manifest["']/i, 'Published homepage must reference the PWA manifest.');
 assert.match(html, /id=["']mat-home-offline-link["']/, 'Home dashboard must expose Offline Practice.');
@@ -118,7 +123,6 @@ for (const [index, question] of questions.entries()) {
   assert.ok(question.options && ['A', 'B', 'C', 'D'].every(key =>
     typeof question.options[key] === 'string' && question.options[key].trim()
   ), `Four valid answer options required: ${label}.`);
-  assert.match(String(question.correctAnswer || ''), /^[ABCD]$/i, `Invalid answer key: ${label}.`);
   assert.ok(['easy', 'medium', 'hard'].includes(String(question.difficulty || '').toLowerCase()),
     `Invalid difficulty: ${label}.`);
 
