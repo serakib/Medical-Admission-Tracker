@@ -385,7 +385,7 @@ box-shadow: none;
         .site-feedback-status { min-height: 1.3em; margin: 8px 0 0; color: #047857; font-size: .82rem; line-height: 1.4; }
         .site-feedback-status.is-error { color: #b91c1c; }
         .site-feedback-footer {
-            display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 14px;
+            display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-end; gap: 14px;
             min-height: 80px; padding: 12px 24px; border-top: 1px solid #cbd5e1;
         }
         .site-feedback-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
@@ -438,16 +438,10 @@ box-shadow: none;
             0% { transform: scale(.5); }
             100% { transform: scale(1.2); }
         }
-        html[data-theme="light"] .site-feedback-like-button {
-            background: #f1f5f9;
-            box-shadow: inset -2px -2px 5px rgba(255,255,255,.9), inset 2px 2px 5px rgba(15,23,42,.08),
-                4px 4px 10px rgba(15,23,42,.12), -2px -2px 8px rgba(255,255,255,.9);
-        }
-        html[data-theme="light"] .site-feedback-like-button .like-text { color: #334155; }
-        html[data-theme="light"] .site-feedback-like-button .like-count {
-            border-left-color: #cbd5e1; color: #64748b;
-        }
-        html[data-theme="light"] .site-feedback-like-button .on:checked ~ .like-count.two { color: #172033; }
+        .site-feedback-status:empty { display: none; }
+        .sidebar-like-wrap { display: grid; justify-items: start; gap: 5px; padding: 4px 13px 10px; }
+        .sidebar-like-status { margin: 0; color: #fca5a5; font-size: .72rem; line-height: 1.35; }
+        .sidebar-like-status:empty { display: none; }
         .site-feedback-dialog :focus-visible { outline: 3px solid rgba(5,150,105,.65); outline-offset: 3px; }
         body.site-feedback-open { overflow: hidden; }
         html.dark .site-feedback-dialog, body.dark .site-feedback-dialog { border-color: #334155; background: #0f172a; color: #e2e8f0; }
@@ -474,8 +468,13 @@ box-shadow: none;
             .site-feedback-form textarea { min-height: 160px; }
             .site-feedback-footer { min-height: 70px; padding: 10px 16px; gap: 8px; }
             .site-feedback-cancel, .site-feedback-submit { min-width: 78px; min-height: 42px; padding: 0 12px; }
-            .site-feedback-like-button { flex-basis: 100px; width: 100px; }
         }
+        .app-sidebar.sidebar-collapsed .sidebar-like-wrap { justify-items: center; padding-right: 0; padding-left: 0; }
+        .app-sidebar.sidebar-collapsed .site-feedback-like-button { flex-basis: 54px; width: 54px; }
+        .app-sidebar.sidebar-collapsed .site-feedback-like-button .like { width: 65%; }
+        .app-sidebar.sidebar-collapsed .site-feedback-like-button .like-text { display: none; }
+        .app-sidebar.sidebar-collapsed .site-feedback-like-button .like-count { width: 35%; font-size: 10px; }
+        .app-sidebar.sidebar-collapsed .sidebar-like-status { display: none; }
         @media (prefers-reduced-motion: reduce) {
             .site-feedback-like-button *, .site-feedback-like-button *::before, .site-feedback-like-button *::after {
                 animation: none !important; transition: none !important;
@@ -722,6 +721,20 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button data-feature-view="medical-hsc-info" data-nav-view="medical-hsc-info" type="button" aria-controls="view-medical-hsc-info" onclick="window.app.showView('medical-hsc-info');closeAppSidebar()"><i class="fa-solid fa-hospital"></i><span>Medical Info</span></button>
         <button data-nav-view="home" onclick="window.app.showView('home');closeAppSidebar();setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)" type="button"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
         <button type="button" data-open-site-feedback aria-label="Open feedback"><i class="fa-regular fa-comment-dots"></i><span>Feedback</span></button>
+        <div class="sidebar-like-wrap">
+          <div class="site-feedback-like-button">
+            <input class="on" id="site-feedback-like" type="checkbox" aria-label="Like this website" aria-describedby="site-feedback-like-status" disabled>
+            <label class="like" for="site-feedback-like">
+              <svg class="like-icon" fill-rule="nonzero" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"></path>
+              </svg>
+              <span class="like-text">Likes</span>
+            </label>
+            <span id="site-feedback-like-count-one" class="like-count one" aria-hidden="true">—</span>
+            <span id="site-feedback-like-count-two" class="like-count two" aria-hidden="true">—</span>
+          </div>
+          <p id="site-feedback-like-status" class="sidebar-like-status" role="status" aria-live="polite"></p>
+        </div>
       </nav>
       <div class="sidebar-bottom">
         <button id="sidebar-user-trigger" class="sidebar-user-trigger" type="button" onclick="window.app.openProfile();closeAppSidebar()" aria-label="Open Student Profile">
@@ -760,22 +773,10 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
             <label class="site-feedback-message-label" for="site-feedback-message">Message</label>
             <textarea id="site-feedback-message" name="message" maxlength="5000" placeholder="Tell us what you liked or what could be better" required></textarea>
             <p class="site-feedback-privacy-note">Please don’t include sensitive, confidential, or personal data. Your feedback helps us improve our services in line with our <a href="./legal.html#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
-            <p id="site-feedback-like-status" class="site-feedback-status" role="status" aria-live="polite"></p>
             <p id="site-feedback-status" class="site-feedback-status" role="status" aria-live="polite"></p>
           </form>
         </div>
         <div class="site-feedback-footer">
-          <div class="site-feedback-like-button">
-            <input class="on" id="site-feedback-like" type="checkbox" aria-label="Like this website" aria-describedby="site-feedback-like-status" disabled>
-            <label class="like" for="site-feedback-like">
-              <svg class="like-icon" fill-rule="nonzero" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"></path>
-              </svg>
-              <span class="like-text">Likes</span>
-            </label>
-            <span id="site-feedback-like-count-one" class="like-count one" aria-hidden="true">—</span>
-            <span id="site-feedback-like-count-two" class="like-count two" aria-hidden="true">—</span>
-          </div>
           <div class="site-feedback-actions">
             <button id="site-feedback-cancel" class="site-feedback-cancel" type="button">Cancel</button>
             <button id="site-feedback-submit" class="site-feedback-submit" type="submit" form="site-feedback-form">Send</button>
@@ -2565,7 +2566,7 @@ main > .view-section.hidden { display: none !important; }
     <script src="./js/features/activity-notifications.js?v=visitor-notification-scope-20261111-1" defer></script>
 
 <script src="./js/features/promo-code-system.js?v=visitor-public-promo-read-20261111-2" defer></script>
-<script src="./js/features/site-feedback.js?v=shared-feedback-likes-20261214-3" defer></script>
+<script src="./js/features/site-feedback.js?v=shared-feedback-likes-20261214-4" defer></script>
     <script src="./js/features/break-reminder.js?v=active-study-break-20261110-1" defer></script>
 <script src="./js/features/pwa.js?v=pwa-offline-20261111-1" defer></script>
 <script type="module" src="./js/features/system-tools.js?v=health-backup-20261111-1"></script>

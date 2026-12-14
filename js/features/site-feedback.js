@@ -21,7 +21,6 @@
     let liked = false;
     let likeBusy = false;
     let loadingLikes = false;
-    let refreshTimer = 0;
     let previousFocus = null;
     let visitorId = '';
     let feedbackRating = null;
@@ -177,24 +176,12 @@
         modal.hidden = false;
         document.body.classList.add('site-feedback-open');
         closeButton.focus();
-        loadLikes().catch((error) => {
-            likeToggle.disabled = true;
-            setStatus(likeStatus, error.message || 'Could not load the shared like count.', true);
-        });
-        window.clearInterval(refreshTimer);
-        refreshTimer = window.setInterval(() => {
-            if (document.visibilityState === 'visible') {
-                loadLikes().catch((error) => setStatus(likeStatus, error.message || 'Could not refresh the shared like count.', true));
-            }
-        }, 30000);
     }
 
     function closeFeedback() {
         clearFeedback();
         modal.hidden = true;
         document.body.classList.remove('site-feedback-open');
-        window.clearInterval(refreshTimer);
-        refreshTimer = 0;
         if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
     }
 
@@ -261,4 +248,14 @@
             button.disabled = false;
         }
     });
+
+    loadLikes().catch((error) => {
+        likeToggle.disabled = true;
+        setStatus(likeStatus, error.message || 'Could not load the shared like count.', true);
+    });
+    window.setInterval(() => {
+        if (document.visibilityState === 'visible') {
+            loadLikes().catch((error) => setStatus(likeStatus, error.message || 'Could not refresh the shared like count.', true));
+        }
+    }, 30000);
 })();
