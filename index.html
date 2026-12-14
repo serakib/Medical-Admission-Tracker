@@ -2372,7 +2372,9 @@ main > .view-section.hidden { display: none !important; }
   function isQuietUiAction(target) {
     return !!(target && target.closest && target.closest(
       '#theme-toggle, #profile-avatar-picker, #profile-avatar-modal, ' +
-      '#site-feedback-modal, #site-feedback-form, [data-open-site-feedback], #site-feedback-sidebar-button'
+      '#site-feedback-modal, #site-feedback-form, [data-open-site-feedback], ' +
+      '#sidebar-user-trigger, #sidebar-account-settings-button, ' +
+      '.app-sidebar .sidebar-nav button, .app-sidebar .sidebar-action'
     ));
   }
 
