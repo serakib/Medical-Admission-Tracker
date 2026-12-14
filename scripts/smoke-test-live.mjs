@@ -71,7 +71,6 @@ for (const required of ['id="app-sidebar"','id="view-home"','id="view-question-b
 assert.ok(offlineHtml.includes('window.MAT_OFFLINE_ENTRY = true;'), 'Offline entry must identify itself as the offline app shell.');
 assert.doesNotMatch(offlineHtml, /<script\b[^>]*\bsrc=["']https?:\/\//i, 'Offline entry must load scripts locally.');
 assert.doesNotMatch(offlineHtml, /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']https?:\/\/)[^>]*>/i, 'Offline entry must load stylesheets locally.');
-  'Offline practice page must not depend on external scripts or styles.');
 
 const [serviceWorkerResponse, pwaScriptResponse] = await Promise.all([
   requestWithRetry(new URL('service-worker.js', baseUrl)),
