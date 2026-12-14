@@ -25,10 +25,11 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.14.1';
+const MAT_API_VERSION = '2026.12.15.1';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
+  'site-likes-per-authenticated-account-and-visitor',
   'unique-attempted-question-id-sync',
   'permanent-account-deletion-cleans-all-user-ledger-and-friend-records',
   'persistent-guest-accounts',
@@ -305,7 +306,7 @@ function matSiteLikeIdentityHash_(p) {
   if (!/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(visitorId)) {
     throw new Error('A valid visitor identifier is required.');
   }
-  return matSha256_('visitor:' + visitorId);
+  return matSha256_(visitorId);
 }
 
 function matGetSiteLikes_(p) {
