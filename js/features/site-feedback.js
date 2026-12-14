@@ -79,8 +79,11 @@
         likeToggle.setAttribute('aria-label', (isLiked ? 'Remove like' : 'Like this website') + '. ' + Number(count).toLocaleString() + ' total likes.');
     }
 
-    async function loadLikes() {
-        if (loadingLikes || likeBusy) return;
+    let likeLoadSequence = 0;
+
+    async function loadLikes(force) {
+        if ((loadingLikes && !force) || likeBusy) return;
+        const requestSequence = ++likeLoadSequence;
         loadingLikes = true;
         likeToggle.disabled = true;
         try {
@@ -88,16 +91,16 @@
             if (!endpoint) throw new Error('Shared like-count API is not configured.');
             const credentials = await getLikeCredentials();
             visitorId = credentials.visitorId || '';
-            const url = new URL(endpoint);
-            url.searchParams.set('action', 'siteLikes');
-            Object.entries(credentials).forEach(([key, value]) => url.searchParams.set(key, value));
-            const response = await fetch(url.toString(), {
-                method: 'GET',
+            const response = await fetch(endpoint, {
+                method: 'POST',
                 mode: 'cors',
                 credentials: 'omit',
-                cache: 'no-store'
+                cache: 'no-store',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(Object.assign({ action: 'siteLikes' }, credentials))
             });
             const data = await readJson(response);
+            if (requestSequence !== likeLoadSequence) return;
             if (!Number.isSafeInteger(Number(data.count)) || Number(data.count) < 0 || typeof data.liked !== 'boolean') {
                 throw new Error('Backend returned an invalid shared like count.');
             }
@@ -105,8 +108,10 @@
             renderLikes(Number(data.count), liked);
             likeToggle.disabled = false;
             setStatus(likeStatus, '', false);
+        } catch (error) {
+            if (requestSequence === likeLoadSequence) throw error;
         } finally {
-            loadingLikes = false;
+            if (requestSequence === likeLoadSequence) loadingLikes = false;
         }
     }
 
@@ -272,6 +277,18 @@
             button.disabled = false;
         }
     });
+
+    // A Visitor, Guest, and Firebase account have independent Like identities.
+    // Re-read immediately after every account/session transition so the icon
+    // reflects the active identity while the global count remains unchanged.
+    function refreshLikesForActiveIdentity() {
+        loadLikes(true).catch((error) => {
+            likeToggle.disabled = true;
+            setStatus(likeStatus, error.message || 'Could not load the shared like count.', true);
+        });
+    }
+    window.addEventListener('student-auth-state-resolved', refreshLikesForActiveIdentity);
+    window.addEventListener('student-profile-loaded', refreshLikesForActiveIdentity);
 
     loadLikes().catch((error) => {
         likeToggle.disabled = true;
