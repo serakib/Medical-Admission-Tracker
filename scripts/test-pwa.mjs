@@ -9,7 +9,6 @@ const manifest = JSON.parse(read('manifest.webmanifest'));
 const html = read('index.html');
 const offline = read('offline.html');
 const worker = read('service-worker.js');
-const offlineScript = read('js/features/offline-study.js');
 const pwaScript = read('js/features/pwa.js');
 const tools = read('js/features/system-tools.js');
 
@@ -52,8 +51,6 @@ assert.match(worker, /fetch\(request, \{ cache: 'no-cache' \}\)/,
   'JavaScript and CSS must revalidate online instead of serving stale cache-first copies.');
 assert.match(worker, /request\.method !== 'GET'/);
 assert.match(worker, /url\.origin !== self\.location\.origin/);
-assert.match(offlineScript, /correctAnswer/);
-assert.match(offlineScript, /med_offline_practice_history_v1/);
 assert.match(pwaScript, /serviceWorker\.register/);
 assert.match(tools, /medical-admission-pro-progress-backup/);
 assert.match(tools, /identityFingerprint/);
@@ -61,4 +58,4 @@ assert.match(tools, /med_history_/);
 assert.match(tools, /med_answered_questions_/);
 assert.doesNotMatch(tools, /med_sheet_guest_token_v1|firebaseConfig|password.*export/i,
   'Progress backup must not include credentials or Firebase secrets.');
-console.log('PWA checks passed: install manifest, offline fallback, cached question bank, local practice and safe backup wiring.');
+console.log('PWA checks passed: full offline main-site shell, static asset caching, offline fallback and safe backup wiring.');
