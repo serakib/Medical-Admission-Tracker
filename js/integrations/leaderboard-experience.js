@@ -965,6 +965,17 @@
     if (publicNameElement && window.MedPremiumName && typeof window.MedPremiumName.html === 'function') {
       publicNameElement.innerHTML = window.MedPremiumName.html(name, row.isGoldName === true || row.isAdmin === true, row.showGoldName !== false);
     }
+    if (publicNameElement) {
+      const lastActiveMs = Date.parse(String(row.lastActiveAt || ''));
+      if (Number.isFinite(lastActiveMs) && Date.now() - lastActiveMs <= 120000 && lastActiveMs <= Date.now() + 30000) {
+        const onlineDot = document.createElement('span');
+        onlineDot.className = 'mat-online-indicator';
+        onlineDot.setAttribute('role', 'img');
+        onlineDot.setAttribute('aria-label', 'Active now');
+        onlineDot.title = 'Active now';
+        publicNameElement.appendChild(onlineDot);
+      }
+    }
     const adminBadge = document.getElementById('student-profile-admin-badge');
     if (adminBadge) adminBadge.classList.toggle('hidden', row.isAdmin !== true);
     write('student-profile-college-batch', [
