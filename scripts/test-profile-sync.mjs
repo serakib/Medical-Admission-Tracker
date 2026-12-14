@@ -27,6 +27,13 @@ assert.ok(leaderboard.includes('address: showAddress ? String(s.Address || \'\')
 assert.ok(!leaderboard.includes('bio: String(s.Bio || \'\')'), 'Unfiltered Bio must not be returned by leaderboard.');
 assert.ok(!leaderboard.includes('address: String(s.Address || \'\')'), 'Unfiltered Address must not be returned by leaderboard.');
 
+const updateBackendStart = backend.indexOf('function matUpdateProfile_(p)');
+const updateBackendEnd = backend.indexOf('\nfunction matSendSignupNotification_', updateBackendStart);
+const updateBackend = backend.slice(updateBackendStart, updateBackendEnd);
+for (const field of ["'interests'", "'status'", "'statusExpiresAt'", "'showStudySummary'"]) {
+  assert.ok(updateBackend.includes(field), 'Backend update endpoint must persist ' + field);
+}
+
 const publicProfileStart = backend.indexOf('function matGetPublicProfile_(p)');
 const publicProfileEnd = backend.indexOf('\nfunction matPublishProfileNote_', publicProfileStart);
 const publicProfile = backend.slice(publicProfileStart, publicProfileEnd);
@@ -43,6 +50,9 @@ for (const field of ['profile.bio =', 'profile.address =', 'profile.showBio =', 
   'profile.note =', 'profile.noteExpiresAt =']) {
   assert.ok(applyProfile.includes(field), 'Central account snapshot must synchronize ' + field);
 }
+assert.ok(applyProfile.includes('incomingUpdatedAt < previousUpdatedAt'), 'Older account responses must not overwrite newer profile saves.');
+assert.ok(globalLeague.includes("event.key === 'med_sheet_profile_v1_' + accountKey()"), 'Profile snapshots must propagate across tabs.');
+assert.ok(globalLeague.includes('applyProfile(sharedProfile, { skipStorage: true, skipMirror: true })'), 'Cross-tab sync must not create a storage/mirror loop.');
 
 const updateStart = globalLeague.indexOf('async function updateProfile(fields)');
 const updateEnd = globalLeague.indexOf('\n  // Reuse the exact avatar', updateStart);
