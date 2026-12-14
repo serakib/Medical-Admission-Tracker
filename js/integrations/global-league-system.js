@@ -420,11 +420,19 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     return weeklyProfileRefreshPromise;
   }
 
-  function applyProfile(user) {
+  function applyProfile(user, options) {
     if (!user) return null;
+    options = options || {};
     var incomingUserId = String(user.userId || user.uid || user.playerId || '');
     var previousProfile = app.profile || {};
     var previousUserId = String(previousProfile.userId || previousProfile.uid || '');
+    // A slower read started before a save must never overwrite the newer saved snapshot.
+    if (previousUserId && incomingUserId && previousUserId === incomingUserId) {
+      var previousUpdatedAt = Date.parse(String(previousProfile.updatedAt || ''));
+      var incomingUpdatedAt = Date.parse(String(user.updatedAt || ''));
+      if (Number.isFinite(previousUpdatedAt) && Number.isFinite(incomingUpdatedAt) &&
+          incomingUpdatedAt < previousUpdatedAt) return previousProfile;
+    }
     // Never carry private fields from a different account into a newly active identity.
     var profile = previousUserId && incomingUserId && previousUserId === incomingUserId
       ? Object.assign({}, previousProfile) : {};
@@ -527,7 +535,8 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     }
     // Medical Sheets is the canonical shared profile for name, college, batch and avatar.
     // Keep Firebase Auth/Firestore as a synchronized mirror for every app surface.
-    profileMirrorPromise = app.authUser && typeof app.syncFirebaseStudentProfile === 'function'
+    profileMirrorPromise = options.skipMirror ? Promise.resolve(true)
+      : app.authUser && typeof app.syncFirebaseStudentProfile === 'function'
       ? app.syncFirebaseStudentProfile({
           name: profile.name,
           college: profile.college,
@@ -542,7 +551,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
         })
       : Promise.resolve(true);
     var storageKey = 'med_sheet_profile_v1_' + accountKey();
-    try { localStorage.setItem(storageKey, JSON.stringify(profile)); } catch (_) {}
+    if (!options.skipStorage) {
+      try { localStorage.setItem(storageKey, JSON.stringify(profile)); } catch (_) {}
+    }
     // Keep local profile widgets aligned with the server-authoritative Medical XP/RP.
     // Clear the retired client-side pending-PB queue so it cannot add rewards twice.
     try {
@@ -3805,6 +3816,14 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       loadLeaderboard(true);
     } else if (event.key === GUEST_TOKEN_KEY) {
       loadLeaderboard(true);
+    } else if (event.key === 'med_sheet_profile_v1_' + accountKey() && event.newValue) {
+      // Another tab saved this same account's profile. Apply its confirmed server
+      // snapshot without writing it back or starting another mirror cycle.
+      var sharedProfile = parseJson(event.newValue, null);
+      var sharedUserId = String(sharedProfile && (sharedProfile.userId || sharedProfile.uid) || '');
+      if (sharedProfile && sharedUserId && sharedUserId === currentUserId()) {
+        applyProfile(sharedProfile, { skipStorage: true, skipMirror: true });
+      }
     }
   });
   if (app.authStateResolved) {
