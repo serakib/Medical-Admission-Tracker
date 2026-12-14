@@ -138,7 +138,7 @@ function doGet(e) {
     const action = String((e && e.parameter && e.parameter.action) || 'health');
     if (action === 'health' || action === 'capabilities') return matJson_(matApiHealth_());
     if (action === 'siteLikes') {
-      return matJson_(matGetSiteLikes_(String((e.parameter && e.parameter.visitorId) || '')));
+      return matJson_(matGetSiteLikes_(e.parameter || {}));
     }
     if (action === 'leaderboard' || action === 'getLeaderboard') {
       return matJson_(matGetLeaderboard_(String((e.parameter && e.parameter.period) || 'monthly'), String((e.parameter && e.parameter.ids) || ''), String((e.parameter && e.parameter.includeIds) || '')));
@@ -288,28 +288,41 @@ function matSiteLikesSnapshot_(visitorHash) {
   return { success: true, count: count, liked: liked };
 }
 
-function matGetSiteLikes_(visitorId) {
-  const id = String(visitorId || '').trim();
-  if (id && !/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(id)) {
-    throw new Error('Invalid like identifier.');
+function matSiteLikeIdentityHash_(p) {
+  p = p || {};
+  const hasAccountCredential = !!String(p.idToken || p.firebaseIdToken || p.guestToken || '').trim();
+  if (hasAccountCredential) {
+    const user = matAuthenticate_(p);
+    const accountType = String(user.AccountType || '').toUpperCase();
+    const userId = String(user.UserID || '').trim();
+    if (!userId || (accountType !== 'REGISTERED' && accountType !== 'GUEST')) {
+      throw new Error('A valid Guest or Registered account is required to like.');
+    }
+    return matSha256_('account:' + accountType + ':' + userId);
   }
+
+  const visitorId = String(p.visitorId || '').trim();
+  if (!/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(visitorId)) {
+    throw new Error('A valid visitor identifier is required.');
+  }
+  return matSha256_('visitor:' + visitorId);
+}
+
+function matGetSiteLikes_(p) {
+  const identityHash = matSiteLikeIdentityHash_(p);
   const lock = LockService.getScriptLock();
   lock.waitLock(MAT_LOCK_WAIT_MS);
   try {
-    return matSiteLikesSnapshot_(id ? matSha256_(id) : '');
+    return matSiteLikesSnapshot_(identityHash);
   } finally {
     lock.releaseLock();
   }
 }
 
 function matSetSiteLike_(p) {
-  const visitorId = String(p.visitorId || '').trim();
-  if (!/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(visitorId)) {
-    throw new Error('A valid like identifier is required.');
-  }
+  p = p || {};
   if (typeof p.liked !== 'boolean') throw new Error('Like state must be true or false.');
-
-  const visitorHash = matSha256_(visitorId);
+  const identityHash = matSiteLikeIdentityHash_(p);
   const lock = LockService.getScriptLock();
   lock.waitLock(MAT_LOCK_WAIT_MS);
   try {
@@ -321,7 +334,7 @@ function matSetSiteLike_(p) {
     if (lastRow >= 2) {
       const rows = sheet.getRange(2, 1, lastRow - 1, MAT_SITE_LIKES_HEADERS.length).getValues();
       for (let i = 0; i < rows.length; i += 1) {
-        if (String(rows[i][0]) !== visitorHash) continue;
+        if (String(rows[i][0]) !== identityHash) continue;
         targetRow = i + 2;
         createdAt = rows[i][2] || now;
         break;
@@ -330,9 +343,9 @@ function matSetSiteLike_(p) {
     if (targetRow) {
       sheet.getRange(targetRow, 2, 1, 3).setValues([[p.liked, createdAt, now]]);
     } else if (p.liked) {
-      sheet.appendRow([visitorHash, p.liked, now, now]);
+      sheet.appendRow([identityHash, p.liked, now, now]);
     }
-    const snapshot = matSiteLikesSnapshot_(visitorHash);
+    const snapshot = matSiteLikesSnapshot_(identityHash);
     snapshot.liked = p.liked;
     return snapshot;
   } finally {
