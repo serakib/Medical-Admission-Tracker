@@ -25,7 +25,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.15.5';
+const MAT_API_VERSION = '2026.12.15.6';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -49,6 +49,8 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'leaderboard-last-active-timestamp',
   'public-profile-privacy-and-expiring-notes',
   'messenger-style-live-presence-heartbeat',
+  'public-profile-interests-and-expiring-status',
+  'owner-controlled-public-study-activity-summary',
   'monthly-rp-ledger-and-monthly-leaderboard',
   'monthly-rank-review-main-rank-safe-zone-demotion-no-promotion-zone',
   'student-search-and-friend-requests',
@@ -97,7 +99,7 @@ const MAT_STUDENT_HEADERS = [
   'UserID', 'Name', 'AccountType', 'Email', 'College', 'Batch', 'Avatar',
   'XP', 'RP', 'RankProgressVersion', 'PB', 'PBEntries', 'TotalRP', 'Level', 'Rank', 'CreatedAt', 'UpdatedAt',
   'SignupTelegramSent', 'GuestTokenHash', 'LastSeenAt', 'LastError', 'LastRewardAttemptID',
-  'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'PBExpiryEnabled', 'PBExpiryValue', 'PBExpiryUnit', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'PromoPB', 'ShowGoldName', 'Bio', 'Address', 'ShowBio', 'ShowAddress', 'ProfileNote', 'ProfileNoteExpiresAt'
+  'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'PBExpiryEnabled', 'PBExpiryValue', 'PBExpiryUnit', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'PromoPB', 'ShowGoldName', 'Bio', 'Address', 'ShowBio', 'ShowAddress', 'ProfileNote', 'ProfileNoteExpiresAt', 'Interests', 'ProfileStatus', 'ProfileStatusExpiresAt', 'ShowStudySummary'
 ];
 
 // Exam records and queued activity notifications share this one tab to keep
@@ -939,6 +941,34 @@ function matGetPublicProfile_(p) {
   const expiresAt = String(user.ProfileNoteExpiresAt || '');
   const expiresMs = expiresAt ? new Date(expiresAt).getTime() : 0;
   const note = expiresMs > Date.now() ? String(user.ProfileNote || '') : '';
+  const statusExpiresAt = String(user.ProfileStatusExpiresAt || '');
+  const statusExpiresMs = statusExpiresAt ? new Date(statusExpiresAt).getTime() : 0;
+  const profileStatus = !statusExpiresAt || statusExpiresMs > Date.now() ? String(user.ProfileStatus || '') : '';
+  let interests = [];
+  try {
+    const parsed = JSON.parse(String(user.Interests || '[]'));
+    interests = Array.isArray(parsed) ? parsed.map(function (item) { return matCleanText_(item, 40); }).filter(Boolean).slice(0, 12) : [];
+  } catch (_) {
+    interests = String(user.Interests || '').split(',').map(function (item) { return matCleanText_(item, 40); }).filter(Boolean).slice(0, 12);
+  }
+  const showStudySummary = String(user.ShowStudySummary || '').toUpperCase() === 'TRUE';
+  let studySummary = null;
+  if (showStudySummary) {
+    const attempts = matReadObjects_(matGetExamSheet_()).filter(function (row) {
+      return matIsExamRecord_(row) &&
+        String(row.UserID || '') === String(user.UserID || '') &&
+        String(row.RewardStatus || '').toUpperCase() === 'COMMITTED';
+    });
+    const practiceCount = attempts.filter(function (row) {
+      return /practice|অনুশীলন/i.test(String(row.ExamMode || ''));
+    }).length;
+    const xpPoints = Math.max(0, matFiniteNumber_(user.XP, 0));
+    studySummary = {
+      totalPractice: practiceCount,
+      completedQuizzes: attempts.length,
+      earnedPoints: xpPoints
+    };
+  }
   return {
     success: true,
     profile: {
@@ -954,7 +984,12 @@ function matGetPublicProfile_(p) {
       address: showAddress ? String(user.Address || '') : '',
       showAddress: showAddress,
       note: note,
-      noteExpiresAt: note ? expiresAt : ''
+      noteExpiresAt: note ? expiresAt : '',
+      interests: interests,
+      status: profileStatus,
+      statusExpiresAt: profileStatus ? statusExpiresAt : '',
+      studySummary: studySummary,
+      showStudySummary: showStudySummary
     }
   };
 }
@@ -1129,7 +1164,7 @@ function matSyncStreak_(p) {
 
 function matUpdateProfile_(p) {
   const user = matAuthenticate_(p);
-  const allowed = ['name', 'college', 'batch', 'avatar', 'bio', 'address', 'showBio', 'showAddress'];
+  const allowed = ['name', 'college', 'batch', 'avatar', 'bio', 'address', 'showBio', 'showAddress', 'interests', 'status', 'statusExpiresAt', 'showStudySummary'];
   const update = { UpdatedAt: matNowIso_(), LastSeenAt: matNowIso_() };
   if (Object.prototype.hasOwnProperty.call(p, 'name')) {
     const value = matCleanText_(p.name, 80);
@@ -1142,6 +1177,26 @@ function matUpdateProfile_(p) {
   if (Object.prototype.hasOwnProperty.call(p, 'address')) update.Address = matSheetSafeText_(matCleanText_(p.address, 160));
   if (Object.prototype.hasOwnProperty.call(p, 'showBio')) update.ShowBio = p.showBio === true ? 'TRUE' : 'FALSE';
   if (Object.prototype.hasOwnProperty.call(p, 'showAddress')) update.ShowAddress = p.showAddress === true ? 'TRUE' : 'FALSE';
+  if (Object.prototype.hasOwnProperty.call(p, 'interests')) {
+    let interests = Array.isArray(p.interests) ? p.interests : String(p.interests || '').split(',');
+    interests = Array.from(new Set(interests.map(function (item) { return matCleanText_(item, 40); }).filter(Boolean))).slice(0, 12);
+    update.Interests = JSON.stringify(interests);
+  }
+  if (Object.prototype.hasOwnProperty.call(p, 'status')) {
+    update.ProfileStatus = matSheetSafeText_(matCleanText_(p.status, 160));
+    let expiresAt = String(p.statusExpiresAt || '').trim();
+    if (expiresAt) {
+      const expiresMs = new Date(expiresAt).getTime();
+      if (!Number.isFinite(expiresMs) || expiresMs <= Date.now() || expiresMs > Date.now() + 366 * 24 * 60 * 60 * 1000) {
+        throw new Error('Status expiry অবশ্যই ভবিষ্যতের তারিখ হতে হবে এবং ১ বছরের মধ্যে হতে হবে।');
+      }
+      expiresAt = new Date(expiresMs).toISOString();
+    }
+    update.ProfileStatusExpiresAt = expiresAt;
+  }
+  if (Object.prototype.hasOwnProperty.call(p, 'showStudySummary')) {
+    update.ShowStudySummary = p.showStudySummary === true ? 'TRUE' : 'FALSE';
+  }
   if (Object.prototype.hasOwnProperty.call(p, 'avatar')) {
     const avatar = String(p.avatar == null ? '' : p.avatar).trim();
     if (avatar.length > 20000) throw new Error('Avatar image is too large to sync. Choose a smaller avatar image.');
@@ -3108,6 +3163,13 @@ function matPublicProfile_(r, includeEmail) {
     result.pbExpiryValue = expiry.value;
     result.pbExpiryUnit = expiry.unit;
     result.includePendingFriends = String(s.FriendsIncludePending || '').toLowerCase() === 'true';
+    result.interests = (function () {
+      try { const list = JSON.parse(String(s.Interests || '[]')); return Array.isArray(list) ? list : []; }
+      catch (_) { return String(s.Interests || '').split(',').filter(Boolean); }
+    })();
+    result.status = String(s.ProfileStatus || '');
+    result.statusExpiresAt = String(s.ProfileStatusExpiresAt || '');
+    result.showStudySummary = String(s.ShowStudySummary || '').toUpperCase() === 'TRUE';
     result.updatedAt = String(s.UpdatedAt || '');
   }
   return result;
