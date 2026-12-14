@@ -1002,10 +1002,41 @@ function toggleAppSidebarCollapse(){
 
         <!-- VIEW 1: HOME / DASHBOARD -->
         <section id="view-home" class="view-section space-y-8">
-            <div id="mat-home-offline-link" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900 dark:bg-emerald-950/30">
-                <div><strong class="block text-emerald-900 dark:text-emerald-200">Offline Practice</strong><p class="mt-1 text-sm text-emerald-800 dark:text-emerald-300">আগে cache করা প্রশ্ন দিয়ে internet ছাড়াই MCQ অনুশীলন করুন।</p></div>
-                <a href="./offline.html" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white no-underline">Open Offline Practice</a>
-            </div>
+            <section id="mat-offline-mode-notice" class="overflow-hidden rounded-3xl border border-amber-300 bg-gradient-to-br from-amber-50 via-white to-sky-50 shadow-sm dark:border-amber-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800" aria-labelledby="mat-offline-mode-title">
+                <div class="border-b border-amber-200 bg-amber-100/80 px-5 py-4 dark:border-amber-900 dark:bg-amber-950/40 sm:px-6">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-white px-3 py-1 text-xs font-extrabold tracking-wide text-amber-800 dark:border-amber-700 dark:bg-slate-900 dark:text-amber-200">
+                            <span class="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true"></span> OFFLINE MODE
+                        </span>
+                        <span class="text-sm font-semibold text-amber-900 dark:text-amber-200">আপনি এখন ওয়েবসাইটের অফলাইন সংস্করণ ব্যবহার করছেন</span>
+                    </div>
+                    <h2 id="mat-offline-mode-title" class="mt-3 text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">এটি Live Website নয়</h2>
+                    <p class="mt-2 max-w-3xl text-sm leading-7 text-slate-700 dark:text-slate-300">ইন্টারনেট সংযোগ না থাকায় মূল ওয়েবসাইটের আগে থেকে এই ডিভাইসে সংরক্ষিত অংশগুলো দেখানো হচ্ছে। তাই এখানে সব তথ্য হালনাগাদ নাও থাকতে পারে এবং কিছু অনলাইন সুবিধা সাময়িকভাবে বন্ধ থাকবে।</p>
+                </div>
+                <div class="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+                    <div class="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 dark:border-emerald-900 dark:bg-emerald-950/25">
+                        <h3 class="flex items-center gap-2 font-extrabold text-emerald-800 dark:text-emerald-300"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> এখানে যা করতে পারবেন</h3>
+                        <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                            <li>• আগে এই ডিভাইসে cache হওয়া প্রশ্ন খুলে পড়তে পারবেন।</li>
+                            <li>• সংরক্ষিত প্রশ্ন থেকে MCQ অনুশীলন করতে পারবেন এবং উত্তর নির্বাচন করতে পারবেন।</li>
+                            <li>• যে পৃষ্ঠা ও ফাইল আগে load/cache হয়েছে, সেগুলোর উপলভ্য অংশ ব্যবহার করতে পারবেন।</li>
+                        </ul>
+                    </div>
+                    <div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-4 dark:border-rose-900 dark:bg-rose-950/20">
+                        <h3 class="flex items-center gap-2 font-extrabold text-rose-800 dark:text-rose-300"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> এখানে যা করা যাবে না</h3>
+                        <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                            <li>• নতুন করে Login, account তৈরি বা server-এর সঙ্গে account sync করা যাবে না।</li>
+                            <li>• Live leaderboard, Friends, notifications এবং Admin-এর online কাজ হালনাগাদ হবে না।</li>
+                            <li>• Server-এ জমা দেওয়ার মতো তথ্য পাঠানো বা online account-এর সর্বশেষ তথ্য পাওয়া যাবে না।</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2 border-t border-slate-200 bg-white/70 px-5 py-4 text-sm leading-6 dark:border-slate-700 dark:bg-slate-900/50 sm:px-6">
+                    <p class="font-bold text-slate-800 dark:text-slate-100"><i class="fa-solid fa-circle-info mr-1 text-sky-600" aria-hidden="true"></i> মনে রাখবেন</p>
+                    <p class="text-slate-600 dark:text-slate-300">শুধু আগে cache হওয়া প্রশ্ন ও ফাইলই পাওয়া যাবে—সব প্রশ্ন বা সব পৃষ্ঠা নাও থাকতে পারে। অফলাইনে করা কাজ স্বয়ংক্রিয়ভাবে আপনার online account-এ জমা হয়েছে ধরে নেবেন না।</p>
+                    <p class="font-semibold text-sky-800 dark:text-sky-300">আবার ইন্টারনেট সংযোগ পেলে Live Website খুলুন, যাতে সর্বশেষ তথ্য ও অনলাইন সুবিধাগুলো ব্যবহার করতে পারেন।</p>
+                </div>
+            </section>
             <div class="mat-dashboard-notification-bar">
                 <div class="mat-dashboard-notification-copy">
                     <span class="mat-dashboard-notification-mark"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
