@@ -148,9 +148,9 @@ assert.ok(displayedCount && displayedCount[1].trim() === `${questions.length}+`,
   'Live dashboard question count does not match the published question bank.');
 
 const leaderboardSource = await readFile(new URL('../js/integrations/global-league-system.js', import.meta.url), 'utf8');
-assert.match(leaderboardSource, /function formatLastActive\\(value\\)/, 'Leaderboard must format last-active timestamps.');
-assert.match(leaderboardSource, /lastActiveAt:\\s*safeText\\(/, 'Leaderboard rows must normalize last-active timestamps.');
-assert.match(leaderboardSource, /শেষ সক্রিয়:/, 'Leaderboard must display the last-active date and time.');
+assert.ok(leaderboardSource.includes('function formatLastActive(value)'), 'Leaderboard must format last-active timestamps.');
+assert.ok(leaderboardSource.includes('lastActiveAt: safeText('), 'Leaderboard rows must normalize last-active timestamps.');
+assert.ok(leaderboardSource.includes('শেষ সক্রিয়:'), 'Leaderboard must display the last-active date and time.');
 
 console.log(`OK live question bank: ${questions.length} questions across ${Object.keys(subjectCounts).length} subjects.`);
 
