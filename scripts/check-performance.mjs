@@ -17,6 +17,15 @@ assert.match(html, /rel=["']preconnect["'][^>]+www\.gstatic\.com/i,
   'Firebase SDK origin should be preconnected to reduce connection setup latency.');
 assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/i,
   'Avoid blocking remote font requests; use local/system typography.');
+for (const origin of [
+  'https://identitytoolkit.googleapis.com',
+  'https://firestore.googleapis.com',
+  'https://script.google.com'
+]) {
+  assert.ok(html.includes('<link rel="preconnect" href="' + origin + '" crossorigin>'),
+    'Critical backend origin should be preconnected: ' + origin);
+}
+
 
 const appBundleMarker = 'js/vendor/app.bundle.js';
 const appBundlePreloadPosition = html.indexOf(appBundleMarker);
