@@ -79,7 +79,7 @@ const accountRefreshEnd = globalLeague.indexOf('async function getServerProgress
 const accountRefresh = globalLeague.slice(accountRefreshStart, accountRefreshEnd);
 assert.ok(accountRefresh.includes("action: 'profile'"), 'Background account sync must use the authenticated profile endpoint.');
 assert.ok(accountRefresh.includes('applyProfile(response.user, { skipMirror: true })'), 'Background profile sync must update the UI without unnecessary Firebase mirror writes.');
-assert.ok(accountRefresh.includes('3 * 60 * 1000'), 'Account snapshots must use a three-minute freshness window.');
+assert.ok(globalLeague.includes('var accountSnapshotRefreshInterval = 3 * 60 * 1000;'), 'Account snapshots must use a three-minute freshness window.');
 assert.ok(accountRefresh.includes('window.setInterval(refreshAccountSnapshotIfDue, 60 * 1000)'), 'Account freshness must be checked once per minute.');
 assert.ok(accountRefresh.includes("window.addEventListener('online', refreshAccountSnapshotIfDue)"), 'Account sync must resume when connectivity returns.');
 assert.ok(leagueExportHasRefresh(), 'The account refresh method must be available to app integrations.');
