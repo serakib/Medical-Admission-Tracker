@@ -2759,3 +2759,20 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
   #view-home .mat-faq-item summary:after{right:5px}
   #view-home .mat-faq-item p{padding:0 0 20px;font-size:.9rem}
 }
+
+/* FAQ typography — restore natural reading rhythm */
+#view-home .mat-faq-item summary,
+#view-home .mat-faq-item p{
+  letter-spacing:normal;
+  word-spacing:normal;
+  text-transform:none;
+  font-kerning:normal;
+}
+#view-home .mat-faq-item summary{
+  line-height:1.55;
+  font-weight:650;
+}
+#view-home .mat-faq-item p{
+  line-height:1.75;
+  font-weight:400;
+}
