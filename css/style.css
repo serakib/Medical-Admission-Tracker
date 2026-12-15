@@ -1957,7 +1957,7 @@ html.dark .mat-monthly-countdown-capsule--weekly,body.dark .mat-monthly-countdow
 }
 
 /* Site-wide button feedback: clear hover, press, focus and in-progress states. */
-:where(button,[role="button"],input[type="button],input[type="submit"],input[type="reset"],.btn){
+:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],.btn){
   transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,opacity .16s ease;
   -webkit-tap-highlight-color:transparent;
 }
