@@ -1,0 +1,24 @@
+{
+  "siteUrl": "https://serakib.github.io/Medical-Admission-Tracker/",
+  "siteName": "Medical Admission Pro with Rakib",
+  "language": "bn-BD",
+  "description": "বাংলাদেশের মেডিকেল ভর্তি প্রস্তুতির জন্য Biology, Chemistry, Physics, English ও General Knowledge MCQ practice, model tests, previous year questions এবং শিক্ষার্থীদের প্রস্তুতির অগ্রগতি অনুসরণের প্ল্যাটফর্ম।",
+  "publicPages": [
+    {
+      "path": "index.html",
+      "urlPath": "",
+      "title": "মেডিকেল ভর্তি প্রস্তুতি ও MCQ Practice | Medical Admission Pro",
+      "summary": "মূল ওয়েবসাইট: মেডিকেল ভর্তি প্রস্তুতির MCQ practice, question bank, model tests, previous year questions, results ও learning progress tools।"
+    },
+    {
+      "path": "legal.html",
+      "urlPath": "legal.html",
+      "title": "Privacy, Cookie & Terms | Medical Admission Tracker",
+      "summary": "ওয়েবসাইটের privacy policy, cookie ও browser storage ব্যবহার, account data এবং terms of use সম্পর্কে নীতিমালা।"
+    }
+  ],
+  "excludedPaths": [
+    "404.html",
+    "offline.html"
+  ]
+}
