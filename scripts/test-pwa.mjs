@@ -54,6 +54,7 @@ assert.ok(worker.includes('cache.match(request, { ignoreSearch: true })'));
 assert.match(worker, /cache\.match\(request\) \|\| await cache\.match\(request, \{ ignoreSearch: true \}\)/);
 assert.ok(worker.includes('X-MAT-Background-Refresh'));
 assert.ok(worker.includes('MAT_REFRESH_APP_CACHE'));
+assert.match(worker, /async function refreshAllCachedAssets\(\) \{[\s\S]*const assets = await discoverAppAssets\(\)/);
 assert.ok(worker.includes('@import'));
 assert.ok(worker.includes('url\\('));
 assert.match(worker, /request\.method !== 'GET'/);
