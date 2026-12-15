@@ -200,7 +200,7 @@ class MedicalExamApp {
             el.innerHTML = '<span class="question-data-status-icon"><i class="fa-solid fa-arrows-rotate question-loading-spin"></i></span><span><strong>প্রশ্ন লোড হচ্ছে...</strong><small>সর্বশেষ প্রশ্ন, উত্তর ও ব্যাখ্যা আনা হচ্ছে</small></span><span class="question-loading-dots"><i></i><i></i><i></i></span>';
         } else {
             el.classList.add('is-error');
-            el.innerHTML = `<span class="question-data-status-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span><strong>প্রশ্ন লোড করা যায়নি</strong><small>${this.escapeHtml(message || 'প্রশ্ন ব্যাংক লোড করা যায়নি।')}</small></span>`;
+            el.innerHTML = `<span class="question-data-status-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span><strong>প্রশ্ন লোড করা যায়নি</strong><small>${this.escapeHtml(message || 'প্রশ্ন ব্যাংক লোড করা যায়নি।')}</small></span>${refreshButton}`;
         }
     }
 
@@ -882,7 +882,12 @@ class MedicalExamApp {
                     this.updateSubjectCountsUI(); this.updateSetupUI();
                     this.renderPracticeBrowser(); this.renderQuestionBank();
                 }
-            }).catch(error=>this.setDataStatus('error',error.message||'প্রশ্ন ব্যাংক লোড করা যায়নি।'));
+            }).catch(error=>{
+                this.setDataStatus('error',error.message||'প্রশ্ন ব্যাংক লোড করা যায়নি।');
+                // The startup promise stays rejected after a failed first request.
+                // Retry with a fresh request when the visitor opens Question Bank.
+                if(!this.questionsLoaded) this.refreshQuestionBank();
+            });
             return;
         }
         this.refreshQuestionBank();
