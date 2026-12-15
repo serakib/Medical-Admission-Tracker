@@ -100,6 +100,30 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Versioned static assets are immutable by URL. Cache hits return immediately;
+  // changing the ?v= value on deployment automatically selects the new asset.
+  if (STATIC_FILE_RE.test(url.pathname) && url.searchParams.has('v')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(SHELL_CACHE);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+
+      try {
+        const response = await fetch(request);
+        if (response.ok && response.type !== 'opaque') {
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (_) {
+        return new Response('এই versioned ফাইলটি offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+    })());
+    return;
+  }
+
   // Cache-first for same-origin static assets; never intercept external APIs.
   event.respondWith((async () => {
     const shouldRevalidate =
