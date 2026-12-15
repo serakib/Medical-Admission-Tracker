@@ -68,8 +68,9 @@ self.addEventListener('fetch', event => {
   if (isQuestionData) {
     const cacheKey = new Request(new URL(url.pathname, self.location.origin).href);
     const cachePromise = caches.open(DATA_CACHE);
+    const refreshCacheMode = request.cache === 'reload' ? 'reload' : 'no-cache';
     const refreshPromise = cachePromise.then(cache =>
-      fetch(new Request(request, { cache: 'reload' })).then(async response => {
+      fetch(new Request(request, { cache: refreshCacheMode })).then(async response => {
         if (response.ok) await cache.put(cacheKey, response.clone());
         return response;
       })
