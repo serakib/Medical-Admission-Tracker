@@ -50,7 +50,7 @@ assert.match(worker, /shell-v6/);
 assert.match(worker, /data-v2/);
 assert.ok(worker.includes('STATIC_FILE_RE'));
 assert.ok(worker.includes('discoverAppAssets'));
-assert.ok(worker.includes('cacheFirstWithSilentRefresh'));
+assert.ok(worker.includes('cache.match(request, { ignoreSearch: true })'));
 assert.ok(worker.includes('X-MAT-Background-Refresh'));
 assert.ok(worker.includes('MAT_REFRESH_APP_CACHE'));
 assert.ok(worker.includes('@import'));
