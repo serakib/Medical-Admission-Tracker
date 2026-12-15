@@ -2122,7 +2122,8 @@ class MedicalExamApp {
         const avgScore=attempts?(history.reduce((a,h)=>a+(parseFloat(h.score)||0),0)/attempts):0;
         const set=(id,val)=>{const el=document.getElementById(id);if(el)el.innerText=val;};
         set('dash-total-exams',attempts); set('prog-total-attempts',attempts); set('dash-best-score',best.toFixed(2)); set('prog-best-score',best.toFixed(2)); set('dash-avg-accuracy',`${avgAcc.toFixed(1)}%`); set('prog-avg-accuracy',`${avgAcc.toFixed(1)}%`); set('prog-avg-score',avgScore.toFixed(2));
-        const profileName=this.authUser?(this.profile?.name||this.authUser.displayName||this.authUser.email||'Student'):(hasGuestServerSession?(this.profile?.name||'Guest Student'):'Visitor');
+        const isGoogleLogin=!!(this.authUser?.providerData||[]).some(provider=>provider?.providerId==='google.com');
+        const profileName=this.authUser?String((isGoogleLogin&&this.authUser.displayName)||(!isGoogleLogin&&this.profile?.name)||this.profile?.name||this.authUser.displayName||this.authUser.email?.split('@')[0]||'Student').replace(/\\s+/g,' ').trim():(hasGuestServerSession?(this.profile?.name||'Guest Student'):'Visitor');
         const profileNameElement=document.getElementById('profile-name');
         if(profileNameElement){
             const hasGoldName=this.authUser&&(this.profile?.isGoldName===true||this.profile?.isAdmin===true);
