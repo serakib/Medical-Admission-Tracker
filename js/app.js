@@ -2294,7 +2294,7 @@ class MedicalExamApp {
             profileNameElement.classList.toggle('hidden',!isRegisteredProfile);
             if(isRegisteredProfile){
                 const hasGoldName=this.authUser&&(this.profile?.isGoldName===true||this.profile?.isAdmin===true);
-                const showGoldName=this.profile?.showGoldName!==false;
+                const showGoldName=this.profile?.isAdmin===true||this.profile?.showGoldName!==false;
                 profileNameElement.innerHTML=hasGoldName&&showGoldName&&window.MedPremiumName&&typeof window.MedPremiumName.html==='function'
                     ? window.MedPremiumName.html(profileName,true)
                     : String(profileName).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
