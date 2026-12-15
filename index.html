@@ -2158,7 +2158,7 @@ main > .view-section.hidden { display: none !important; }
     trickleTimer = setInterval(trickle, 160);
     watchdogTimer = setTimeout(function () {
       pending = 0;
-      // Safety fallback for the page progress bar only; button feedback has its own lifecycle.
+      // Safety fallback: a stalled opt-in progress indicator must never remain visible.
       finish();
     }, MAX_ACTIVE_MS);
   }
