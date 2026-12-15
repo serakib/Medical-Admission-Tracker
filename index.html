@@ -2087,6 +2087,27 @@ main > .view-section.hidden { display: none !important; }
     opacity: 0;
     transition: opacity 220ms ease 100ms;
   }
+  /* Show feedback without replacing button markup or event-bound child nodes. */
+  .mat-action-is-busy:not(input) {
+    position: relative !important;
+    font-size: 0 !important;
+  }
+  .mat-action-is-busy:not(input) > * { visibility: hidden !important; }
+  .mat-action-is-busy:not(input)::after {
+    content: attr(data-mat-status);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     #mat-global-loading-bar, #mat-global-loading-bar-fill { transition-duration: 0ms !important; }
   }
@@ -2107,11 +2128,11 @@ main > .view-section.hidden { display: none !important; }
 
   function actionType(button) {
     var label = String(button && (button.getAttribute('data-loading-label') || button.innerText || button.value) || '').trim();
+    var explicit = String(button && button.getAttribute('data-mat-feedback') || '').trim().toLowerCase();
+    if (/^(saving|loading|opening|working)$/.test(explicit)) return explicit;
     if (/(save|saving|update|submit|create|add|delete|remove|clear|redeem|convert|send|upload|import|export|sync|apply|reset|restore|সেভ|সংরক্ষণ|জমা|আপডেট|তৈরি|যোগ|মুছ|পরিবর্তন|পাঠান)/i.test(label)) return 'saving';
-    if (/(load|loading|refresh|reload|fetch|search|খুঁজ|লোড|আনুন|রিফ্রেশ|দেখুন|history|profile|leaderboard)/i.test(label)) return 'loading';
-    if (/(open|view|go|back|next|continue|login|sign\\s*up|guest|start|play|navigate|খুল|যাও|পরবর্তী|চালু)/i.test(label)) return 'opening';
-    if (button && button.closest && button.closest('form')) return 'saving';
-    return 'working';
+    if (/(load|loading|refresh|reload|fetch|search|খুঁজ|লোড|আনুন|রিফ্রেশ|দেখুন|history)/i.test(label)) return 'loading';
+    return null;
   }
 
   function restoreActionRecord(record) {
@@ -2121,7 +2142,7 @@ main > .view-section.hidden { display: none !important; }
     clearTimeout(record.safetyTimer);
     if (record.button && record.button.isConnected) {
       if (record.isInput) record.button.value = record.original;
-      else record.button.innerHTML = record.original;
+      record.button.removeAttribute('data-mat-status');
       record.button.removeAttribute('aria-busy');
       record.button.classList.remove('mat-action-is-busy');
     }
@@ -2152,6 +2173,7 @@ main > .view-section.hidden { display: none !important; }
     var isInput = button.tagName === 'INPUT';
     var original = isInput ? button.value : button.innerHTML;
     var kind = actionType(button);
+    if (!kind) return null;
     var status = kind === 'saving' ? 'Saving' : kind === 'loading' ? 'Loading' : kind === 'opening' ? 'Opening' : 'Working';
     var record = {
       button: button, isInput: isInput, original: original,
@@ -2168,7 +2190,7 @@ main > .view-section.hidden { display: none !important; }
     setTimeout(function () {
       if (record.restored || !button.isConnected) return;
       if (isInput) button.value = status + '...';
-      else button.innerHTML = '<span class="mat-action-feedback-label">' + status + '</span><span class="mat-animated-loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
+      else button.setAttribute('data-mat-status', status + '...');
     }, 0);
     record.fallbackTimer = setTimeout(function () { maybeFinishActionRecord(record); }, LOCAL_ACTION_FALLBACK_MS);
     record.safetyTimer = setTimeout(function () { restoreActionRecord(record); }, ACTION_SAFETY_MS);
@@ -2375,7 +2397,10 @@ main > .view-section.hidden { display: none !important; }
       : null;
     if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
     // PB conversion and promo redeem controls manage their own loading labels.
-    markActionButton(target);
+    // Only real save/load actions (or explicitly opted-in controls) receive feedback.
+    // Local page navigation and ordinary clicks stay untouched.
+    var actionRecord = markActionButton(target);
+    if (!actionRecord) return;
     beginForAction();
     // Notification center is an in-page view. Do not let background Firebase
     // sync/polling keep its navigation progress bar visible indefinitely.
@@ -2398,8 +2423,10 @@ main > .view-section.hidden { display: none !important; }
     var submitter = event.submitter || form.querySelector('button[type="submit"],input[type="submit"]');
     // Promo Code Redeem owns its Redeeming... label and result message.
     // Do not let the generic submit feedback overwrite it with Saving...
-    if (submitter && !form.matches('#mat-promo-redeem-form')) markActionButton(submitter);
-    beginForAction();
+    var actionRecord = submitter && !form.matches('#mat-promo-redeem-form')
+      ? markActionButton(submitter)
+      : null;
+    if (actionRecord) beginForAction();
   }, true);
 })();
 </script>
