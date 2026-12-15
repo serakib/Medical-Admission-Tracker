@@ -919,6 +919,9 @@ class MedicalExamApp {
     openQuestionBank(mode='view'){
         this.bankMode=mode; this.bankSearch=''; this.bankSubject='all'; this.bankYear='all';
         this.bankVisibleCount=this.bankPageSize; this.bankRenderedCount=0; this.__bankFilterSignature=null;
+        const searchInput=document.getElementById('question-bank-search'); if(searchInput)searchInput.value='';
+        const subjectFilter=document.getElementById('question-bank-subject'); if(subjectFilter)subjectFilter.value='all';
+        const yearFilter=document.getElementById('question-bank-year'); if(yearFilter)yearFilter.value='all';
         this.showView(mode==='practice'?'practice':'question-bank');
         if(mode==='practice'){ this.startPractice(); return; }
         // Startup already refreshes the bank globally. Reuse that result instead of
@@ -965,8 +968,8 @@ class MedicalExamApp {
         const count = document.getElementById('question-bank-count');
         if (count) {
             count.textContent = this.t(
-                `Showing ${visibleCount} of ${questions.length} questions`,
-                `${visibleCount} / ${questions.length} questions`
+                `${questions.length} questions found`,
+                `${questions.length} questions found`
             );
         }
 
