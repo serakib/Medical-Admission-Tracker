@@ -2171,3 +2171,10 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
   }
   .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-countdown-trigger strong{font-size:9.5px!important}
 }
+
+/* Hide account actions reliably even when component styles set display:flex. */
+.account-action-card.hidden,
+.account-action-card[hidden],
+#account-danger-zone[hidden],
+#account-danger-zone-heading[hidden],
+#account-danger-zone-description[hidden] { display: none !important; }
