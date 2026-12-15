@@ -251,6 +251,15 @@ function ensureAdminDashboard(){
  if(headerButton)headerButton.hidden=false;
 }
 let adminAccessConfirmed=false;
+window.openMatAdminManagementDashboard=function(){
+ const dashboard=$('mat-admin-dashboard');
+ if(!adminAccessConfirmed||!dashboard)return false;
+ dashboard.classList.remove('hidden');
+ window.dispatchEvent(new CustomEvent('mat:admin-management-open'));
+ if(window.closeAppSidebar)window.closeAppSidebar();
+ if(window.matCloseHeaderMenus)window.matCloseHeaderMenus();
+ return true;
+};
 let memberOverrideCardSequence=0;
 function memberOverrideCardMarkup(member){
  const id='mat-member-override-'+(++memberOverrideCardSequence);
