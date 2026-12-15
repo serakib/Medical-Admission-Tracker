@@ -744,8 +744,8 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <button class="mat-header-link" type="button" data-mat-menu-trigger="community" aria-expanded="false" aria-controls="mat-menu-community"><span class="mat-header-index">03</span><span>Community</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
     <button class="mat-header-link" type="button" data-mat-menu-trigger="more" aria-expanded="false" aria-controls="mat-menu-more"><span>More</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
   </nav>
-  <button class="mat-header-profile" type="button" onclick="if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();else if(window.MedVisitorAccess&&typeof window.MedVisitorAccess.open==='function')window.MedVisitorAccess.open()">
-    <i class="fa-regular fa-user" aria-hidden="true"></i><span>My Profile</span>
+  <button class="mat-header-profile" id="mat-header-profile-button" type="button" onclick="if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();else if(window.MedVisitorAccess&&typeof window.MedVisitorAccess.open==='function')window.MedVisitorAccess.open()">
+    <i class="fa-regular fa-user" aria-hidden="true"></i><span>Log In</span>
   </button>
 
   <section class="mat-header-menu" id="mat-menu-preparation" data-mat-menu-panel="preparation" hidden aria-label="Preparation menu">
@@ -933,6 +933,38 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       </section>
     </div>
     <script>
+function syncMatHeaderProfileButton(){
+  var button=document.getElementById('mat-header-profile-button');
+  if(!button)return;
+  var app=window.app||{};
+  var user=app.authUser||null;
+  var profile=app.profile||{};
+  var profileType=String(profile.accountType||'').toUpperCase();
+  var isRegistered=!!(user&&(profileType==='REGISTERED'||!user.isAnonymous));
+  var label=button.querySelector('span');
+  var icon=button.querySelector('i');
+  if(!isRegistered){
+    if(label)label.textContent='Log In';
+    if(icon)icon.className='fa-regular fa-user';
+    button.title='Log in / Sign up';
+    button.setAttribute('aria-label','Log in / Sign up');
+    button.onclick=function(){
+      if(typeof window.redirectToLogin==='function')window.redirectToLogin();
+      else if(window.MedVisitorAccess&&typeof window.MedVisitorAccess.open==='function')window.MedVisitorAccess.open();
+    };
+    return;
+  }
+  var isGoogle=!!(user.providerData||[]).some(function(provider){return provider&&provider.providerId==='google.com';});
+  var displayName=isGoogle
+    ? (user.displayName||user.email&&user.email.split('@')[0]||'Student')
+    : (profile.name||user.displayName||user.email&&user.email.split('@')[0]||'Student');
+  displayName=String(displayName).replace(/\\s+/g,' ').trim();
+  if(label)label.textContent=displayName;
+  if(icon)icon.className='fa-regular fa-user';
+  button.title='My Profile';
+  button.setAttribute('aria-label','My Profile: '+displayName);
+  button.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();};
+}
 function syncSidebarAuthButton(){
   var button=document.getElementById('sidebar-account-settings-button');
   if(!button)return;
@@ -1050,6 +1082,7 @@ function syncSidebarUserProfile(){
   }
 }
 document.addEventListener('DOMContentLoaded',function(){
+  syncMatHeaderProfileButton();
   syncSidebarUserProfile();
   // Do not observe the account avatar that syncSidebarUserProfile() itself updates.
   // That creates a self-triggering MutationObserver loop and can freeze all UI input.
@@ -1057,11 +1090,15 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 window.addEventListener('storage',function(event){if(event.key&&/med_profile_avatar|med_sheet_profile/.test(event.key))syncSidebarUserProfile();});
 window.addEventListener('student-auth-state-resolved',function(event){
+  syncMatHeaderProfileButton();
   syncSidebarAuthButton(event.detail&&event.detail.user||null);
   syncSidebarUserProfile();
 });
 window.addEventListener('student-progress-updated',syncSidebarUserProfile);
-window.addEventListener('student-profile-loaded',syncSidebarUserProfile);
+window.addEventListener('student-profile-loaded',function(){
+  syncMatHeaderProfileButton();
+  syncSidebarUserProfile();
+});
 document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#sidebar-user-trigger'))syncSidebarUserProfile();});
 function toggleAccountSettings(){
   var content=document.getElementById('account-settings-content'),button=document.getElementById('account-settings-toggle');
