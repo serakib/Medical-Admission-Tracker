@@ -388,7 +388,7 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
   .mat-menu-feature p{margin:9px 0 16px;color:#aab8cc;font-size:11px;line-height:1.7}
   .mat-menu-feature-foot{margin-top:auto;color:#8fa4c1;font-size:9px;font-weight:900;letter-spacing:.15em}
   @keyframes matMenuEnter{from{opacity:0;transform:translate(-50%,-7px) scale(.985)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-  main{padding-top:104px!important}
+  body:not(.exam-active) main{padding-top:104px!important}
   body.exam-active .mat-desktop-header{display:none!important}
 }
 @media(min-width:1024px) and (max-width:1180px){
@@ -406,7 +406,7 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
   .app-sidebar.sidebar-collapsed .sidebar-brand>span:not(.sidebar-brand-icon),.app-sidebar.sidebar-collapsed .sidebar-nav button span,.app-sidebar.sidebar-collapsed .sidebar-user-copy{display:flex}
   .app-sidebar .sidebar-collapse-toggle{display:none!important}
   .sidebar-overlay.overlay-visible{display:block;position:fixed;inset:0;z-index:9998;background:rgba(2,6,23,.62)}
-  main{padding-top:70px!important}
+  body:not(.exam-active) main{padding-top:70px!important}
 }
 @media(prefers-reduced-motion:reduce){
   .mat-header-link,.mat-header-profile,.mat-menu-item,.mat-header-chevron{transition:none!important}
