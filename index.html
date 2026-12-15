@@ -455,48 +455,48 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
  .mat-menu-item small{font-size:11px}
 }
 
-/* Reference-matched desktop mega menus: anchor each panel to its active nav item. */
+/* Reference-matched desktop mega menus: compact sizing with active-item anchoring. */
 @media(min-width:1024px){
   .mat-desktop-header{isolation:isolate}
   .mat-header-menu{
     top:89px;
     left:var(--mat-menu-anchor-x,50%);
-    width:min(795px,calc(100vw - 36px));
-    grid-template-columns:minmax(0,1fr) 288px;
+    width:min(700px,calc(100vw - 36px));
+    grid-template-columns:minmax(0,1fr) 230px;
     align-items:stretch;
-    gap:26px;
-    padding:22px;
-    border-radius:22px;
+    gap:16px;
+    padding:18px;
+    border-radius:20px;
     background:rgba(34,36,51,.95);
     border-color:rgba(203,213,225,.16);
-    box-shadow:0 28px 72px rgba(0,0,0,.42);
+    box-shadow:0 24px 60px rgba(0,0,0,.4);
     transform:translateX(-50%);
     animation:matMenuEnterAnchored .22s cubic-bezier(.2,.8,.2,1) both;
     z-index:10020;
   }
-  .mat-header-menu-compact{width:min(795px,calc(100vw - 36px));grid-template-columns:minmax(0,1fr) 288px}
+  .mat-header-menu-compact{width:min(700px,calc(100vw - 36px));grid-template-columns:minmax(0,1fr) 230px}
   .mat-menu-main{min-width:0}
-  .mat-menu-eyebrow{margin:1px 0 15px;gap:10px;font-size:11px;letter-spacing:.14em}
-  .mat-menu-grid{grid-template-columns:minmax(0,1fr);gap:2px}
-  .mat-menu-item{min-height:70px;padding:9px 10px;gap:13px;border-radius:13px}
-  .mat-menu-icon{flex-basis:38px;width:38px;height:38px;border-radius:11px}
-  .mat-menu-item>span:nth-child(2){gap:4px}
-  .mat-menu-item strong{font-size:15px;line-height:1.35}
-  .mat-menu-item small{font-size:13px;line-height:1.5}
-  .mat-menu-feature{min-height:166px;height:100%;box-sizing:border-box;justify-content:flex-start;padding:28px;border-radius:22px}
-  .mat-menu-feature-icon{width:56px;height:56px;margin:0 0 20px;font-size:20px}
-  .mat-menu-feature strong{font-size:18px;line-height:1.4}
-  .mat-menu-feature p{margin:10px 0 18px;font-size:14px;line-height:1.65}
-  .mat-menu-feature-foot{font-size:13px;letter-spacing:0}
-  #mat-menu-preparation .mat-menu-feature{min-height:314px}
-  #mat-menu-exams .mat-menu-feature,#mat-menu-community .mat-menu-feature{min-height:230px}
-  #mat-menu-more .mat-menu-feature{min-height:166px}
+  .mat-menu-eyebrow{margin:1px 0 11px;gap:9px;font-size:10px;letter-spacing:.13em}
+  .mat-menu-grid{grid-template-columns:minmax(0,1fr);gap:1px}
+  .mat-menu-item{min-height:58px;padding:7px 8px;gap:11px;border-radius:12px}
+  .mat-menu-icon{flex-basis:34px;width:34px;height:34px;border-radius:10px}
+  .mat-menu-item>span:nth-child(2){gap:3px}
+  .mat-menu-item strong{font-size:14px;line-height:1.3}
+  .mat-menu-item small{font-size:12px;line-height:1.4}
+  .mat-menu-feature{min-height:190px;height:100%;box-sizing:border-box;justify-content:flex-start;padding:20px;border-radius:19px}
+  .mat-menu-feature-icon{width:48px;height:48px;margin:0 0 14px;font-size:18px}
+  .mat-menu-feature strong{font-size:16px;line-height:1.35}
+  .mat-menu-feature p{margin:8px 0 14px;font-size:13px;line-height:1.55}
+  .mat-menu-feature-foot{font-size:11px;letter-spacing:0}
+  #mat-menu-preparation .mat-menu-feature{min-height:250px}
+  #mat-menu-exams .mat-menu-feature,#mat-menu-community .mat-menu-feature{min-height:205px}
+  #mat-menu-more .mat-menu-feature{min-height:190px}
   @keyframes matMenuEnterAnchored{from{opacity:0;transform:translate(-50%,-7px) scale(.985)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 }
 @media(min-width:1024px) and (max-width:1180px){
-  .mat-header-menu,.mat-header-menu-compact{width:min(795px,calc(100vw - 36px));grid-template-columns:minmax(0,1fr) 250px;gap:18px;padding:18px}
-  .mat-menu-feature{padding:20px}
-  .mat-menu-item{min-height:64px}
+  .mat-header-menu,.mat-header-menu-compact{width:min(660px,calc(100vw - 36px));grid-template-columns:minmax(0,1fr) 210px;gap:14px;padding:16px}
+  .mat-menu-feature{padding:17px}
+  .mat-menu-item{min-height:54px}
 }
 </style>
 
