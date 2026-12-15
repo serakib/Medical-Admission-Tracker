@@ -61,6 +61,10 @@ assert.ok(serviceWorker.includes("request.cache !== 'reload'"),
   'The service worker must serve cached question data on ordinary startup.');
 assert.ok(serviceWorker.includes('event.waitUntil(refreshPromise'),
   'Cached question data must refresh in the background.');
+assert.ok(serviceWorker.includes("url.searchParams.has('v')"),
+  'Versioned static assets must use immutable URL-based caching.');
+assert.ok(serviceWorker.includes('if (cached) return cached;'),
+  'A cached versioned asset must be returned without waiting for network revalidation.');
 assert.ok(studentAi.includes('function renderAssistantMessage(row, fullText)'),
   'AI answers must render directly after the response arrives.');
 assert.ok(!studentAi.includes('setTimeout(tick, STREAM_CHUNK_MS)'),
