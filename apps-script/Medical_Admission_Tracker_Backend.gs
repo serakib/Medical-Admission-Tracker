@@ -25,7 +25,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.14.1';
+const MAT_API_VERSION = '2026.12.14.8';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -1781,6 +1781,119 @@ function matGetLevel_(xp) {
 
 /* -------------------------- Leaderboard and Top 10 ---------------------------- */
 
+function matGetLeaderboardAggregates_() {
+  const examRows = matReadObjects_(matGetExamSheet_());
+  const weekStart = matWeekStartKey_();
+  const monthStart = matMonthStartKey_();
+  const monthEnd = matOffsetMonthStartKey_(monthStart, 1);
+  const weeklyByUser = Object.create(null);
+  const monthlyByUser = Object.create(null);
+  const totalsByWeek = Object.create(null);
+  const totalsByMonth = Object.create(null);
+  const examStatsByUser = Object.create(null);
+
+  // One pass over the ledger builds the live totals, historical bests and
+  // exam statistics. Reward eligibility and Bangladesh date boundaries match
+  // the existing dedicated aggregation helpers.
+  examRows.forEach(function (record) {
+    const recordType = String(record.RecordType || '').toUpperCase();
+    const isExam = matIsExamRecord_(record);
+    const isRPEvent = recordType === 'RP_EVENT';
+    const isMonthlyStart = recordType === 'MONTHLY_START';
+    if (!isExam && !isRPEvent && !isMonthlyStart) return;
+
+    const rewardStatus = String(record.RewardStatus || '').toUpperCase();
+    if (rewardStatus && rewardStatus !== 'COMMITTED') return;
+
+    const dateKey = matDateKey_(record.SubmittedAt);
+    const userId = String(record.UserID || '');
+    if (!dateKey || !userId) return;
+
+    const earnedRP = Math.max(0, matFiniteNumber_(record.RPEarned, 0));
+
+    if (isExam || isRPEvent) {
+      if (dateKey >= weekStart) {
+        weeklyByUser[userId] = (weeklyByUser[userId] || 0) + earnedRP;
+      }
+
+      const weekKey = matWeekStartKeyForDate_(dateKey);
+      if (weekKey) {
+        if (!totalsByWeek[weekKey]) totalsByWeek[weekKey] = Object.create(null);
+        totalsByWeek[weekKey][userId] = (totalsByWeek[weekKey][userId] || 0) + earnedRP;
+      }
+    }
+
+    if (isExam || isRPEvent || isMonthlyStart) {
+      if (dateKey >= monthStart && dateKey < monthEnd) {
+        monthlyByUser[userId] = (monthlyByUser[userId] || 0) + earnedRP;
+      }
+
+      const monthKey = dateKey.slice(0, 7);
+      if (monthKey) {
+        if (!totalsByMonth[monthKey]) totalsByMonth[monthKey] = Object.create(null);
+        totalsByMonth[monthKey][userId] = (totalsByMonth[monthKey][userId] || 0) + earnedRP;
+      }
+    }
+
+    if (isExam) {
+      if (!examStatsByUser[userId]) {
+        examStatsByUser[userId] = { matches: 0, correct: 0, wrong: 0, accuracy: 0, dates: Object.create(null) };
+      }
+      const stat = examStatsByUser[userId];
+      stat.matches += 1;
+      stat.correct += Math.max(0, matFiniteNumber_(record.Correct, 0));
+      stat.wrong += Math.max(0, matFiniteNumber_(record.Wrong, 0));
+      stat.dates[dateKey] = true;
+    }
+  });
+
+  const highestWeeklyByUser = Object.create(null);
+  Object.keys(totalsByWeek).forEach(function (weekKey) {
+    Object.keys(totalsByWeek[weekKey]).forEach(function (userId) {
+      highestWeeklyByUser[userId] = Math.max(
+        highestWeeklyByUser[userId] || 0,
+        totalsByWeek[weekKey][userId]
+      );
+    });
+  });
+
+  const highestMonthlyByUser = Object.create(null);
+  Object.keys(totalsByMonth).forEach(function (monthKey) {
+    Object.keys(totalsByMonth[monthKey]).forEach(function (userId) {
+      highestMonthlyByUser[userId] = Math.max(
+        highestMonthlyByUser[userId] || 0,
+        totalsByMonth[monthKey][userId]
+      );
+    });
+  });
+
+  const today = matDateKey_(matNowIso_());
+  const yesterday = matOffsetDateKey_(today, -1);
+  Object.keys(examStatsByUser).forEach(function (userId) {
+    const stat = examStatsByUser[userId];
+    const answered = stat.correct + stat.wrong;
+    stat.accuracy = answered ? Math.round((stat.correct / answered) * 1000) / 10 : 0;
+    const dates = stat.dates;
+    const latest = Object.keys(dates).sort().pop() || '';
+    let cursor = latest && (latest === today || latest === yesterday) ? latest : '';
+    let streak = 0;
+    while (cursor && dates[cursor]) {
+      streak += 1;
+      cursor = matOffsetDateKey_(cursor, -1);
+    }
+    stat.streak = streak;
+    delete stat.dates;
+  });
+
+  return {
+    weeklyByUser: weeklyByUser,
+    monthlyByUser: monthlyByUser,
+    highestWeeklyByUser: highestWeeklyByUser,
+    highestMonthlyByUser: highestMonthlyByUser,
+    examStatsByUser: examStatsByUser
+  };
+}
+
 function matGetLeaderboard_(period, userIds, includeUserIds) {
   const requestedPeriod = String(period || 'monthly').toLowerCase();
   const safePeriod = requestedPeriod === 'weekly' ? 'weekly' : 'monthly';
@@ -1794,11 +1907,15 @@ function matGetLeaderboard_(period, userIds, includeUserIds) {
   const includeIdSet = new Set(includeIds);
   const allStudents = matReadObjects_(matGetStudentsSheet_()).map(matReconcileStoredRankProgress_);
   const students = requestedIdSet.size ? allStudents.filter(function (s) { return requestedIdSet.has(s.UserID); }) : allStudents;
-  const weeklyByUser = matGetWeeklyRPByUser_();
-  const monthlyByUser = matGetMonthlyRPByUser_();
-  const historicalHighestByUser = matGetHighestWeeklyRPByUser_();
-  const historicalHighestMonthlyByUser = matGetHighestMonthlyRPByUser_();
-  const examStatsByUser = matGetExamStatsByUser_();
+  // Build all leaderboard aggregates from one ExamAttempts read instead of
+  // scanning the same Google Sheet separately for weekly, monthly, historic
+  // bests and exam statistics.
+  const aggregates = matGetLeaderboardAggregates_();
+  const weeklyByUser = aggregates.weeklyByUser;
+  const monthlyByUser = aggregates.monthlyByUser;
+  const historicalHighestByUser = aggregates.highestWeeklyByUser;
+  const historicalHighestMonthlyByUser = aggregates.highestMonthlyByUser;
+  const examStatsByUser = aggregates.examStatsByUser;
   const rows = students.map(function (s) {
     const weeklyRP = Math.max(0, Number(weeklyByUser[s.UserID] || 0));
     const monthlyRP = Math.max(0, Number(monthlyByUser[s.UserID] || 0));
