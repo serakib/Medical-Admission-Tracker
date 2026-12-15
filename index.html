@@ -2108,100 +2108,7 @@ main > .view-section.hidden { display: none !important; }
   var bar, fill, progress = 0, active = false, pending = 0;
   var trickleTimer = 0, hideTimer = 0, watchdogTimer = 0, idleTimer = 0, notificationFinishTimer = 0;
   var startedAt = 0, generation = 0;
-  // Each button owns an independent feedback state. Never disable a button:
-  // its original click handler and async operation must remain in control.
-  var actionRecords = new Set(), actionRecordByButton = new WeakMap(), activeActionRecord = null;
-  var MIN_ACTION_FEEDBACK_MS = 700, LOCAL_ACTION_FALLBACK_MS = 1800, ACTION_SAFETY_MS = 60000;
-
-  function actionType(button) {
-    var label = String(button && (button.getAttribute('data-loading-label') || button.innerText || button.value) || '').trim();
-    if (/(save|saving|update|submit|create|add|delete|remove|clear|redeem|convert|send|upload|import|export|sync|apply|reset|restore|সেভ|সংরক্ষণ|জমা|আপডেট|তৈরি|যোগ|মুছ|পরিবর্তন|পাঠান)/i.test(label)) return 'saving';
-    if (/(load|loading|refresh|reload|fetch|search|খুঁজ|লোড|আনুন|রিফ্রেশ|দেখুন|history|profile|leaderboard)/i.test(label)) return 'loading';
-    if (/(open|view|go|back|next|continue|login|sign\\s*up|guest|start|play|navigate|খুল|যাও|পরবর্তী|চালু)/i.test(label)) return 'opening';
-    if (button && button.closest && button.closest('form')) return 'saving';
-    return 'working';
-  }
-
-  function restoreActionRecord(record) {
-    if (!record || record.restored) return;
-    record.restored = true;
-    clearTimeout(record.fallbackTimer);
-    clearTimeout(record.safetyTimer);
-    if (record.button && record.button.isConnected) {
-      if (record.isInput) record.button.value = record.original;
-      else record.button.innerHTML = record.original;
-      record.button.removeAttribute('aria-busy');
-      record.button.classList.remove('mat-action-is-busy');
-    }
-    actionRecords.delete(record);
-    actionRecordByButton.delete(record.button);
-    if (activeActionRecord === record) activeActionRecord = null;
-  }
-
-  function maybeFinishActionRecord(record) {
-    if (!record || record.restored || record.pending > 0) return;
-    var remaining = MIN_ACTION_FEEDBACK_MS - (Date.now() - record.startedAt);
-    if (remaining > 0) {
-      clearTimeout(record.fallbackTimer);
-      record.fallbackTimer = setTimeout(function () { maybeFinishActionRecord(record); }, remaining);
-      return;
-    }
-    restoreActionRecord(record);
-  }
-
-  function markActionButton(button) {
-    if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return null;
-    var existing = actionRecordByButton.get(button);
-    if (existing && !existing.restored) {
-      activeActionRecord = existing;
-      setTimeout(function () { if (activeActionRecord === existing && existing.pending === 0) activeActionRecord = null; }, 0);
-      return existing;
-    }
-    var isInput = button.tagName === 'INPUT';
-    var original = isInput ? button.value : button.innerHTML;
-    var kind = actionType(button);
-    var status = kind === 'saving' ? 'Saving' : kind === 'loading' ? 'Loading' : kind === 'opening' ? 'Opening' : 'Working';
-    var record = {
-      button: button, isInput: isInput, original: original,
-      pending: 0, startedAt: Date.now(), restored: false,
-      fallbackTimer: 0, safetyTimer: 0
-    };
-    actionRecords.add(record);
-    actionRecordByButton.set(button, record);
-    activeActionRecord = record;
-    button.setAttribute('aria-busy', 'true');
-    button.classList.add('mat-action-is-busy');
-    // Update the visible label only after the original click/submit handlers have run.
-    // This prevents replacing an icon/span that the button's own handler is listening to.
-    setTimeout(function () {
-      if (record.restored || !button.isConnected) return;
-      if (isInput) button.value = status + '...';
-      else button.innerHTML = '<span class="mat-action-feedback-label">' + status + '</span><span class="mat-animated-loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
-    }, 0);
-    record.fallbackTimer = setTimeout(function () { maybeFinishActionRecord(record); }, LOCAL_ACTION_FALLBACK_MS);
-    record.safetyTimer = setTimeout(function () { restoreActionRecord(record); }, ACTION_SAFETY_MS);
-    setTimeout(function () { if (activeActionRecord === record) activeActionRecord = null; }, 0);
-    return record;
-  }
-
-  function trackActionRequestStart() {
-    var record = activeActionRecord;
-    if (record && !record.restored) {
-      record.pending += 1;
-      clearTimeout(record.fallbackTimer);
-    }
-    return record;
-  }
-
-  function trackActionRequestEnd(record) {
-    if (!record || record.restored) return;
-    record.pending = Math.max(0, record.pending - 1);
-    if (record.pending === 0) maybeFinishActionRecord(record);
-  }
-
-  function restoreActionButton() {
-    Array.from(actionRecords).forEach(restoreActionRecord);
-  }
+  // User-facing loading/confirmation belongs to each feature, not a global button heuristic.
 
   var HIDE_DELAY_MS = 220;
   var MAX_ACTIVE_MS = 15000;
@@ -2340,17 +2247,14 @@ main > .view-section.hidden { display: none !important; }
     var nativeFetch = window.fetch;
     window.fetch = function () {
       requestStart();
-      var actionRequestRecord = trackActionRequestStart();
       var result;
       try { result = nativeFetch.apply(this, arguments); }
-      catch (error) { requestEnd(); trackActionRequestEnd(actionRequestRecord); throw error; }
+      catch (error) { requestEnd(); throw error; }
       return Promise.resolve(result).then(function (response) {
         requestEnd();
-        trackActionRequestEnd(actionRequestRecord);
         return response;
       }, function (error) {
         requestEnd();
-        trackActionRequestEnd(actionRequestRecord);
         throw error;
       });
     };
@@ -2361,12 +2265,10 @@ main > .view-section.hidden { display: none !important; }
     var nativeSend = xhrProto.send;
     xhrProto.send = function () {
       var xhr = this, ended = false;
-      var actionRequestRecord = trackActionRequestStart();
       function endOnce() {
         if (ended) return;
         ended = true;
         requestEnd();
-        trackActionRequestEnd(actionRequestRecord);
       }
       requestStart();
       xhr.addEventListener('loadend', endOnce, { once: true });
@@ -2375,57 +2277,22 @@ main > .view-section.hidden { display: none !important; }
     };
   }
 
-  // These controls are local UI interactions or own their own focused status.
-  // Do not replace their labels with generic "Working..." or show the global bar.
-  function isQuietUiAction(target) {
-    return !!(target && target.closest && target.closest(
-      '#theme-toggle, #profile-avatar-picker, #profile-avatar-modal, ' +
-      '#site-feedback-modal, #site-feedback-form, [data-open-site-feedback], ' +
-      '#sidebar-toggle, #sidebar-collapse-toggle, #sidebar-user-trigger, #sidebar-account-settings-button, ' +
-      '#account-settings-toggle, #question-palette-settings, #palette-settings-overlay, ' +
-      '[data-med-fullscreen-toggle], [data-mat-notification-expand], ' +
-      '[data-streak-fullscreen], [data-week-popup-fullscreen], ' +
-      '.app-sidebar .sidebar-nav button, .app-sidebar .sidebar-action'
-    ));
-  }
-
-  // Start before an in-app action; leave native navigation untouched so auth,
-  // downloads, external links and the existing multi-view app keep working.
+  // Only explicitly opted-in, genuinely long-running actions show the global progress bar.
+  // Feature modules remain responsible for their own precise loading and success messages.
   document.addEventListener('click', function (event) {
     var target = event.target && event.target.closest
-      ? event.target.closest('button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]')
+      ? event.target.closest('[data-mat-progress="true"]')
       : null;
     if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
-    if (isQuietUiAction(target)) return;
-    // PB conversion and promo redeem controls manage their own loading labels.
-    markActionButton(target);
+    if (isExamActive()) return;
     beginForAction();
-    // Notification center is an in-page view. Do not let background Firebase
-    // sync/polling keep its navigation progress bar visible indefinitely.
-    if (target.matches('#mat-notifications-nav, #mat-notification-open-dashboard')) {
-      var notificationGeneration = generation;
-      clearTimeout(notificationFinishTimer);
-      notificationFinishTimer = setTimeout(function () {
-        if (active && generation === notificationGeneration) {
-          pending = 0;
-          finish();
-        }
-      }, 900);
-    }
   }, true);
 
   document.addEventListener('submit', function (event) {
     var form = event.target;
-    if (!form || form.matches('[target="_blank"]')) return;
-    if (isQuietUiAction(form) || form.matches('#site-feedback-form')) return;
-    if (isExamActive()) { hideGlobalBarForExam(); return; }
-    var submitter = event.submitter || form.querySelector('button[type="submit"],input[type="submit"]');
-    // Promo Code Redeem owns its Redeeming... label and result message.
-    // Do not let the generic submit feedback overwrite it with Saving...
-    if (submitter && !form.matches('#mat-promo-redeem-form')) markActionButton(submitter);
-    beginForAction();
+    if (!form || form.matches('[target="_blank"]') || isExamActive()) return;
+    if (form.getAttribute('data-mat-progress') === 'true') beginForAction();
   }, true);
-})();
 </script>
 
 <script src="./js/features/animated-loading-dots.js?v=app-wide-chatgpt-dots-20261030-1" defer></script>
