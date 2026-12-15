@@ -37,6 +37,10 @@ assert.ok(!studentAi.includes('setTimeout(tick, STREAM_CHUNK_MS)'),
   'AI response rendering must not add artificial typing delay.');
 assert.ok(studentAi.includes('signal: controller.signal'),
   'AI requests must have a cancellable timeout.');
+assert.ok(studentAi.includes('}, 45000)'),
+  'AI requests must stop waiting after the bounded 45-second timeout.');
+assert.ok(serviceWorker.includes('new URL(url.pathname, self.location.origin)'),
+  'Question cache keys must ignore per-request refresh query strings.');
 
 console.log('Performance checks passed: CSS ' + (cssBytes / 1024).toFixed(1) +
   ' KB, Firebase compat ' + (stat('js/vendor/firebase-compat.js') / 1024).toFixed(1) +
