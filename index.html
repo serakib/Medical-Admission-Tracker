@@ -334,7 +334,10 @@ box-shadow: none;
             #contact .contact-social-card { min-width: 0; flex: 1 1 90px; padding: 10px 12px; font-size: .9rem; }
             #view-home > footer.site-footer.desktop-canvas { padding-left: 16px; padding-right: 16px; }
         }
-    </style>
+    
+/* Dashboard header item stays visually neutral, including when selected. */
+@media(min-width:1024px){.mat-header-link.is-current{color:inherit;background:transparent;border-color:transparent}}
+</style>
 
 <style id="medical-footer-bottom-gap-fix-20261216">
 main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
@@ -747,7 +750,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <span class="mat-header-brand-copy"><strong>MEDICAL ADMISSION</strong><small>PREPARATION TRACKER</small></span>
   </a>
   <nav class="mat-header-nav" aria-label="Main sections">
-    <button class="mat-header-link is-current" type="button" data-mat-header-home onclick="window.app.showView('home');matCloseHeaderMenus()"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Dashboard</span></button>
+    <button class="mat-header-link" type="button" data-mat-header-home onclick="window.app.showView('home');matCloseHeaderMenus()"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Dashboard</span></button>
     <button class="mat-header-link" type="button" data-mat-menu-trigger="preparation" aria-expanded="false" aria-controls="mat-menu-preparation"><span class="mat-header-index">01</span><span>Preparation</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
     <button class="mat-header-link" type="button" data-mat-menu-trigger="exams" aria-expanded="false" aria-controls="mat-menu-exams"><span class="mat-header-index">02</span><span>Exams</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
     <button class="mat-header-link" type="button" data-mat-menu-trigger="community" aria-expanded="false" aria-controls="mat-menu-community"><span class="mat-header-index">03</span><span>Community</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
@@ -974,7 +977,8 @@ function syncSidebarUserProfile(){
     trigger.setAttribute('aria-label','Open Student Profile');
     trigger.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();if(typeof window.closeAppSidebar==='function')window.closeAppSidebar();};
   }
-  var name=profile.name||(user&&(user.displayName||user.name))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Guest Student';
+  var isGoogleLogin=!!(user&&Array.isArray(user.providerData)&&user.providerData.some(function(provider){return provider&&provider.providerId==='google.com';}));
+  var name=((isGoogleLogin&&user.displayName)||(!isGoogleLogin&&profile.name)||(user&&(user.name||user.displayName))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Guest Student').toString().replace(/\\s+/g,' ').trim();
   if(nameEl){
     var hasGoldName=profile.isGoldName===true||profile.isAdmin===true;
     var showGoldName=profile.showGoldName!==false;
