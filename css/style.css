@@ -2704,3 +2704,58 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
 @media(prefers-reduced-motion:reduce){
   #view-home .mat-info-jump-links a,#view-home .mat-how-card,#view-home .mat-feature-card{transition:none}
 }
+
+
+/* FAQ accordion — single bordered panel, inspired by the supplied reference */
+#view-home .mat-faq-section{max-width:1090px}
+#view-home .mat-faq-list{
+  display:block;
+  padding:12px 56px;
+  border:1px solid rgba(203,213,225,.72);
+  border-radius:22px;
+  background:rgba(9,13,27,.18);
+  overflow:hidden;
+}
+#view-home .mat-faq-item{
+  border:0;
+  border-bottom:1px solid rgba(203,213,225,.62);
+  border-radius:0;
+  background:transparent;
+  overflow:visible;
+}
+#view-home .mat-faq-item:last-child{border-bottom:0}
+#view-home .mat-faq-item summary{
+  min-height:82px;
+  padding:22px 42px 22px 0;
+  color:var(--text-primary,#f8fafc);
+  font-size:1.05rem;
+  font-weight:750;
+}
+#view-home .mat-faq-item summary:after{
+  content:"";
+  right:8px;
+  width:9px;
+  height:9px;
+  border-right:2px solid rgba(203,213,225,.8);
+  border-bottom:2px solid rgba(203,213,225,.8);
+  transform:translateY(-70%) rotate(45deg);
+  color:transparent;
+  font-size:0;
+}
+#view-home .mat-faq-item[open] summary:after{
+  content:"";
+  transform:translateY(-25%) rotate(225deg);
+}
+#view-home .mat-faq-item[open] summary{color:var(--text-primary,#f8fafc)}
+#view-home .mat-faq-item p{
+  padding:0 0 25px;
+  color:var(--text-secondary,#a8b7c8);
+  font-size:1rem;
+  line-height:1.8;
+}
+@media(max-width:700px){
+  #view-home .mat-faq-list{padding:6px 20px;border-radius:17px}
+  #view-home .mat-faq-item summary{min-height:68px;padding:18px 34px 18px 0;font-size:.95rem}
+  #view-home .mat-faq-item summary:after{right:5px}
+  #view-home .mat-faq-item p{padding:0 0 20px;font-size:.9rem}
+}
