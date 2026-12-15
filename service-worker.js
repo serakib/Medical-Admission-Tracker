@@ -43,6 +43,8 @@ function canonicalNavigationRequest(request) {
 async function addDiscoveredAsset(value, baseUrl, assets, cssQueue) {
   try {
     const url = new URL(value, baseUrl);
+    // Fragments identify in-document SVG symbols, not separate network assets.
+    url.hash = '';
     const isAppDocument = /\.html?$/i.test(url.pathname) ||
       url.href === new URL('./', self.registration.scope).href;
     if (url.origin !== self.location.origin || (!STATIC_FILE_RE.test(url.pathname) && !isAppDocument)) return;
@@ -136,17 +138,18 @@ self.addEventListener('install', event => {
     const assets = await discoverAppAssets();
 
     // Pre-cache the interface and its local dependencies before activating this worker.
-    const jobs = assets.map(async asset => {
+    const jobs = assets.map(asset => async () => {
       try {
-        const targetCache = isQuestionData(asset) ? dataCache : shellCache;
-        const cacheKey = isQuestionData(asset) ? canonicalDataRequest(asset) : asset;
+        const isData = isQuestionData(asset);
+        const targetCache = isData ? dataCache : shellCache;
+        const cacheKey = isData ? canonicalDataRequest(asset) : asset;
         const response = await fetch(asset, { cache: 'reload' });
         if (response.ok && response.type !== 'opaque') await targetCache.put(cacheKey, response);
       } catch (_) {}
     });
     const concurrency = 6;
     for (let index = 0; index < jobs.length; index += concurrency) {
-      await Promise.allSettled(jobs.slice(index, index + concurrency));
+      await Promise.allSettled(jobs.slice(index, index + concurrency).map(job => job()));
     }
 
     await self.skipWaiting();
