@@ -258,8 +258,11 @@ class MedicalExamApp {
         const refreshInterval = 5 * 60 * 1000;
 
         const refreshWhenDue = () => {
+            // Keep the shared question dataset fresh across normal browsing views.
+            // Never swap data during an exam or an active practice session.
             if (document.hidden || navigator.onLine === false || this.examActive ||
-                this.currentView !== 'home' || this.__questionRefreshInProgress) return;
+                this.currentView === 'exam' || this.currentView === 'practice' ||
+                this.__questionRefreshInProgress) return;
             if (Date.now() - this.__lastBackgroundQuestionRefresh < refreshInterval) return;
             this.refreshQuestionBankInBackground();
         };
@@ -271,7 +274,8 @@ class MedicalExamApp {
     }
 
     async refreshQuestionBankInBackground() {
-        if (this.__questionRefreshInProgress || this.examActive || navigator.onLine === false) return;
+        if (this.__questionRefreshInProgress || this.examActive || this.currentView === 'exam' ||
+            this.currentView === 'practice' || navigator.onLine === false || document.hidden) return;
         this.__questionRefreshInProgress = true;
         this.__lastBackgroundQuestionRefresh = Date.now();
         try {

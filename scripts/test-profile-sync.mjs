@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
-const [backend, globalLeague, profileUi] = await Promise.all([
+const [backend, globalLeague, profileUi, app] = await Promise.all([
   readFile(new URL('apps-script/Medical_Admission_Tracker_Backend.gs', root), 'utf8'),
   readFile(new URL('js/integrations/global-league-system.js', root), 'utf8'),
-  readFile(new URL('js/integrations/leaderboard-experience.js', root), 'utf8')
+  readFile(new URL('js/integrations/leaderboard-experience.js', root), 'utf8'),
+  readFile(new URL('js/app.js', root), 'utf8')
 ]);
 
 const ownerProfileStart = backend.indexOf('function matPublicProfile_(r, includeEmail)');
@@ -66,4 +67,27 @@ assert.ok(profileUi.includes('applyAccountSnapshot(ownProfile)'), 'Latest owner 
 assert.ok(profileUi.includes('profileApi.updateProfile({'), 'Profile editor must save through the central profile sync pipeline.');
 assert.ok(profileUi.includes('noteForm.elements.note.value = profile.note ||'), 'Profile editor must prefill the current server-side Note.');
 
-console.log('Profile sync regression tests passed: owner data, shared account state, refresh ordering, and privacy-safe public payloads.');
+const questionRefreshStart = app.indexOf('startBackgroundQuestionRefresh()');
+const questionRefreshEnd = app.indexOf('async refreshQuestionBankInBackground()', questionRefreshStart);
+const questionRefresh = app.slice(questionRefreshStart, questionRefreshEnd);
+assert.ok(questionRefresh.includes('5 * 60 * 1000'), 'Question Bank must refresh on a five-minute background cadence.');
+assert.ok(questionRefresh.includes("this.currentView === 'practice'"), 'Question refresh must pause during practice sessions.');
+assert.ok(!questionRefresh.includes("this.currentView !== 'home'"), 'Question refresh must not be restricted to the Home screen.');
+
+const accountRefreshStart = globalLeague.indexOf('async function refreshAccountSnapshotIfDue()');
+const accountRefreshEnd = globalLeague.indexOf('async function getServerProgress()', accountRefreshStart);
+const accountRefresh = globalLeague.slice(accountRefreshStart, accountRefreshEnd);
+assert.ok(accountRefresh.includes("action: 'profile'"), 'Background account sync must use the authenticated profile endpoint.');
+assert.ok(accountRefresh.includes('applyProfile(response.user, { skipMirror: true })'), 'Background profile sync must update the UI without unnecessary Firebase mirror writes.');
+assert.ok(accountRefresh.includes('3 * 60 * 1000'), 'Account snapshots must use a three-minute freshness window.');
+assert.ok(accountRefresh.includes('window.setInterval(refreshAccountSnapshotIfDue, 60 * 1000)'), 'Account freshness must be checked once per minute.');
+assert.ok(accountRefresh.includes("window.addEventListener('online', refreshAccountSnapshotIfDue)"), 'Account sync must resume when connectivity returns.');
+assert.ok(leagueExportHasRefresh(), 'The account refresh method must be available to app integrations.');
+
+function leagueExportHasRefresh() {
+  const exportStart = globalLeague.indexOf('window.MedGlobalLeague = Object.freeze({');
+  const exportEnd = globalLeague.indexOf('});', exportStart);
+  return globalLeague.slice(exportStart, exportEnd).includes('refreshAccountSnapshot: refreshAccountSnapshotIfDue');
+}
+
+console.log('Profile/background refresh regression tests passed: privacy-safe profile snapshots, throttled refresh, exam-safe Question Bank sync, and offline recovery.');

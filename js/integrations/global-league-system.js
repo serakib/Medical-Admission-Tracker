@@ -862,6 +862,41 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     }
     return { guestToken: token };
   }
+
+  // Refresh the signed-in/Guest account snapshot without repeating registration
+  // or writing the same profile back into Firebase on every background cycle.
+  var accountSnapshotRefreshPromise = null;
+  var lastAccountSnapshotRefreshAt = Date.now();
+  var accountSnapshotRefreshInterval = 3 * 60 * 1000;
+  async function refreshAccountSnapshotIfDue() {
+    if (document.hidden || !navigator.onLine || !API_URL() || !currentUserId() ||
+        !app.authStateResolved || app.__medicalRegistrationInProgress) return false;
+    if (accountSnapshotRefreshPromise) return accountSnapshotRefreshPromise;
+    if (Date.now() - lastAccountSnapshotRefreshAt < accountSnapshotRefreshInterval) return false;
+    lastAccountSnapshotRefreshAt = Date.now();
+    accountSnapshotRefreshPromise = (async function () {
+      var credentials = await credentialsForCurrentUser();
+      var response = await request(Object.assign({ action: 'profile' }, credentials), { method: 'POST' });
+      if (!response || !response.user) return false;
+      applyProfile(response.user, { skipMirror: true });
+      return true;
+    })().catch(function (error) {
+      console.warn('[Account] Silent background profile refresh failed:', error);
+      return false;
+    }).finally(function () {
+      accountSnapshotRefreshPromise = null;
+    });
+    return accountSnapshotRefreshPromise;
+  }
+
+  // Check once a minute, but fetch only when the three-minute freshness window expires.
+  window.setInterval(refreshAccountSnapshotIfDue, 60 * 1000);
+  window.addEventListener('focus', refreshAccountSnapshotIfDue);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refreshAccountSnapshotIfDue();
+  });
+  window.addEventListener('online', refreshAccountSnapshotIfDue);
+
   async function getServerProgress() {
     await syncIdentity();
     var creds = await credentialsForCurrentUser();
@@ -3706,6 +3741,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     saveAccountSettings: saveAccountSettings,
     setGoldNameVisibility: setGoldNameVisibility,
     syncIdentity: syncIdentity,
+    refreshAccountSnapshot: refreshAccountSnapshotIfDue,
     registerUser: registerUser,
     createGuestAccount: createNewGuestAccount,
     restoreGuestAccount: restoreSavedGuestAccount,
