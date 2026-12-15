@@ -2518,7 +2518,7 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
 
 
 /* MAT DASHBOARD VISUAL SYSTEM v3 — complete layout repair and presentation refresh. */
-#view-home.mat-live-dashboard{box-sizing:border-box;width:100%;max-width:1320px;margin:0 auto;padding:12px 0 34px;display:flex;flex-direction:column;gap:25px!important;min-width:0}
+#view-home.mat-live-dashboard{box-sizing:border-box;width:100%;max-width:1320px;margin:0 auto;padding:12px 0 0;display:flex;flex-direction:column;gap:25px!important;min-width:0}
 #view-home.mat-live-dashboard>*{min-width:0}
 #view-home .mat-dashboard-topline{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:4px 2px 2px;margin:0}
 #view-home .mat-dashboard-heading{min-width:0;flex:1}
