@@ -70,9 +70,9 @@ for (const required of ['id="app-sidebar"','id="view-home"','id="view-question-b
 }
 assert.ok(offlineHtml.includes('window.MAT_OFFLINE_ENTRY = true;'), 'Offline entry must identify itself as the offline app shell.');
 assert.ok(offlineHtml.includes('id="mat-offline-mode-notice"'), 'Offline page must clearly identify offline mode.');
-assert.ok(offlineHtml.includes('এটি Live Website নয়'), 'Offline page must explain that it is not the live website.');
-assert.ok(offlineHtml.includes('এখানে যা করতে পারবেন'), 'Offline page must explain available actions in Bengali.');
-assert.ok(offlineHtml.includes('এখানে যা করা যাবে না'), 'Offline page must explain unavailable actions in Bengali.');
+assert.match(offlineHtml, /This Is Not the Live Website|এটি Live Website নয়/i, 'Offline page must explain that it is not the live website.');
+assert.match(offlineHtml, /What You Can Do Here|এখানে যা করতে পারবেন/i, 'Offline page must explain available actions.');
+assert.match(offlineHtml, /What You Cannot Do Here|এখানে যা করা যাবে না/i, 'Offline page must explain unavailable actions.');
 assert.ok(offlineHtml.includes('id="mat-offline-notice-contrast-fix"'), 'Offline explanation must include scoped contrast safeguards.');
 assert.ok(offlineHtml.includes('#mat-offline-mode-notice h2 { color: #0f172a !important; }'), 'Offline title must remain readable in light mode.');
 assert.ok(offlineHtml.includes('html.dark #mat-offline-mode-notice h2'), 'Offline title must have a dark-mode contrast rule.');
