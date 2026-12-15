@@ -1058,6 +1058,9 @@
         publicNameElement.appendChild(onlineDot);
       }
     }
+    const registeredBadge = document.getElementById('student-profile-registered-badge');
+    const accountType = String(row.accountType || row.AccountType || '').trim().toUpperCase();
+    if (registeredBadge) registeredBadge.classList.toggle('hidden', accountType !== 'REGISTERED');
     const adminBadge = document.getElementById('student-profile-admin-badge');
     if (adminBadge) adminBadge.classList.toggle('hidden', row.isAdmin !== true);
     write('student-profile-college-batch', [
@@ -1426,6 +1429,7 @@
         college: profile.college || '',
         batch: profile.batch || profile.class || '',
         avatar: profile.avatar || '',
+        accountType: app.authUser ? 'REGISTERED' : 'GUEST',
         isAdmin: profile.isAdmin === true,
         isGoldName: profile.isGoldName === true || profile.isAdmin === true,
         xp: Number(progress.xp ?? progress.totalXP ?? 0) || 0,
@@ -1447,6 +1451,7 @@
         college: profile.college || row.college || '',
         batch: profile.batch || profile.class || row.batch || '',
         avatar: profile.avatar || row.avatar || '',
+        accountType: app.authUser ? 'REGISTERED' : (row.accountType || 'GUEST'),
         isAdmin: profile.isAdmin != null ? profile.isAdmin === true : row.isAdmin === true,
         isGoldName: profile.isGoldName != null ? (profile.isGoldName === true || profile.isAdmin === true) : row.isGoldName === true,
         // Do not let a cached leaderboard row replace the signed-in profile's rank/trophy.
