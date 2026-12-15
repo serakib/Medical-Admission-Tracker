@@ -17,7 +17,11 @@
     '.bank-card',
     '.podium-card',
     '#previous-year-list > button',
-    '#previous-question-list > article'
+    '#previous-question-list > article',
+    '.mat-dashboard-section',
+    '.mat-dashboard-stat',
+    '.mat-dashboard-mode-card',
+    '.mat-dashboard-subject'
   ].join(',');
   var observed = new WeakSet();
   var observer = new IntersectionObserver(function (entries) {
@@ -46,7 +50,9 @@
       }
       Array.prototype.forEach.call(targets, function (element) {
         if (observed.has(element) || element.closest('.hidden, [hidden]')) return;
-        if (element.matches('script, style, template, input, button, a, form, [role="dialog"]')) return;
+        var dashboardAction = view.id === 'view-home' &&
+          element.matches('.mat-dashboard-mode-card, .mat-dashboard-subject');
+        if (element.matches('script, style, template, input, button, a, form, [role="dialog"]') && !dashboardAction) return;
         if (element.closest('#view-exam')) return;
 
         observed.add(element);
