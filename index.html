@@ -38,7 +38,7 @@
           "url": "https://serakib.github.io/Medical-Admission-Tracker/",
           "name": "Medical Admission Pro with Rakib",
           "inLanguage": "bn",
-          "description": "বাংলাদেশের মেডিকেল ভর্তি পরীক্ষার্থীদের জন্য MCQ practice, model test এবং preparation platform."
+          "description": "Medical admission preparation platform with MCQ practice, model tests, and progress tracking for students in Bangladesh."
         },
         {
           "@type": "WebApplication",
@@ -48,7 +48,7 @@
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Any",
           "inLanguage": "bn",
-          "description": "বাংলাদেশের মেডিকেল ভর্তি প্রস্তুতির জন্য Biology, Chemistry, Physics, English ও General Knowledge MCQ practice, model tests এবং previous year questions."
+          "description": "Prepare for medical admission with Biology, Chemistry, Physics, English, and General Knowledge MCQs, model tests, and previous-year questions."
         }
       ]
     }
@@ -66,7 +66,7 @@
     <link rel="stylesheet" href="./css/local-icons.css?v=local-assets-20261111-1">
     <script src="./js/core/local-icons.js?v=local-assets-20261111-1" defer></script>
     <!-- Typography uses locally installed system fonts; no remote font files are requested. -->
-    <link rel="stylesheet" href="./css/style.css?v=dashboard-visual-system-20261216-10">
+    <link rel="stylesheet" href="./css/style.css?v=dashboard-visual-system-20261216-11">
 
 
     <!-- Home-only Contact section styling (inspired by the portfolio Contact UI) -->
@@ -722,7 +722,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         window.addEventListener('error',function(event){
           var source=String(event.filename||event.target&&event.target.src||'');
           if(/app\.bundle\.js|firebase-compat\.js/.test(source)){
-            showStartupError('মূল অ্যাপের ফাইল চালু হয়নি: '+(event.message||'স্ক্রিপ্ট লোডে সমস্যা'));
+            showStartupError('The main application file failed to load: '+(event.message||'script loading error'));
           }
         },true);
         window.addEventListener('unhandledrejection',function(event){
@@ -1160,25 +1160,25 @@ function toggleAppSidebarCollapse(){
       <article class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-white dark:bg-gray-800 p-5 shadow-sm flex flex-col">
         <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 grid place-items-center text-xl"><i class="fa-solid fa-book-open"></i></div>
         <h3 class="mt-4 font-extrabold text-lg">HSC Books &amp; Syllabus</h3>
-        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300 flex-1">বোর্ডের বই, syllabus এবং chapter অনুযায়ী পড়ার উপকরণ খুঁজুন।</p>
+        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300 flex-1">Find study resources organised by board textbooks, syllabus, and chapters.</p>
         <a class="mt-4 inline-flex items-center justify-between gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-3 text-sm font-bold text-white" href="https://nctb.gov.bd/pages/ebooks" target="_blank" rel="noopener noreferrer">NCTB e-Books <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       </article>
       <article class="rounded-2xl border border-sky-200 dark:border-sky-900/70 bg-white dark:bg-gray-800 p-5 shadow-sm flex flex-col">
         <div class="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 grid place-items-center text-xl"><i class="fa-solid fa-stethoscope"></i></div>
         <h3 class="mt-4 font-extrabold text-lg">Medical Admission</h3>
-        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300 flex-1">ভর্তি বিজ্ঞপ্তি, যোগ্যতা, আবেদন ও ফলাফল সম্পর্কিত official তথ্য যাচাই করুন।</p>
+        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300 flex-1">Check official information about admission notices, eligibility, applications, and results.</p>
         <a class="mt-4 inline-flex items-center justify-between gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-4 py-3 text-sm font-bold text-white" href="https://portal.dgme.gov.bd/public" target="_blank" rel="noopener noreferrer">DGME Portal <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       </article>
       <article class="rounded-2xl border border-violet-200 dark:border-violet-900/70 bg-white dark:bg-gray-800 p-5 shadow-sm flex flex-col">
         <div class="w-12 h-12 rounded-xl bg-violet-50 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 grid place-items-center text-xl"><i class="fa-solid fa-building-columns"></i></div>
         <h3 class="mt-4 font-extrabold text-lg">Education Boards</h3>
-        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300 flex-1">বোর্ড-সম্পর্কিত নোটিশ ও শিক্ষা-সংক্রান্ত তথ্য সরকারি উৎসে দেখুন।</p>
+        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300 flex-1">Find board notices and education updates from official sources.</p>
         <a class="mt-4 inline-flex items-center justify-between gap-2 rounded-xl bg-violet-600 hover:bg-violet-700 px-4 py-3 text-sm font-bold text-white" href="https://educationboard.gov.bd/" target="_blank" rel="noopener noreferrer">Board Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       </article>
       <article class="rounded-2xl border border-amber-200 dark:border-amber-900/70 bg-white dark:bg-gray-800 p-5 shadow-sm flex flex-col">
         <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 grid place-items-center text-xl"><i class="fa-solid fa-bell"></i></div>
         <h3 class="mt-4 font-extrabold text-lg">Official Notices</h3>
-        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300 flex-1">সার্কুলার, আবেদনের সময়সীমা ও পরীক্ষার নিয়ম অনুমান না করে মূল বিজ্ঞপ্তি থেকে পড়ুন।</p>
+        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300 flex-1">Read the original notice for admission circulars, application deadlines, and exam rules.</p>
         <a class="mt-4 inline-flex items-center justify-between gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 px-4 py-3 text-sm font-bold text-white" href="https://dgme.gov.bd/" target="_blank" rel="noopener noreferrer">DGME Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       </article>
     </div>
@@ -1186,15 +1186,15 @@ function toggleAppSidebarCollapse(){
     <section class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 sm:p-7 shadow-sm" aria-labelledby="hsc-plan-title">
       <div class="flex items-start gap-3">
         <div class="w-11 h-11 shrink-0 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 grid place-items-center text-lg"><i class="fa-solid fa-list-check"></i></div>
-        <div><h3 id="hsc-plan-title" class="text-xl font-extrabold">HSC + Medical প্রস্তুতির ছোট Checklist</h3><p class="mt-1 text-sm text-gray-600 dark:text-gray-300">প্রতিদিনের কাজ সাজানোর জন্য—নিজের syllabus ও সময় অনুযায়ী বদলে নিন।</p></div>
+        <div><h3 id="hsc-plan-title" class="text-xl font-extrabold">HSC + Medical Study Checklist</h3><p class="mt-1 text-sm text-gray-600 dark:text-gray-300">Organise your daily tasks and adjust them to your syllabus and schedule.</p></div>
       </div>
       <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label class="flex gap-3 items-start rounded-xl bg-gray-50 dark:bg-gray-900/60 p-4"><input class="mt-1 accent-emerald-600" type="checkbox"><span><strong class="block">১. Concept বুঝে পড়া</strong><span class="text-sm text-gray-600 dark:text-gray-300">Biology, Chemistry ও Physics-এর একটি নির্দিষ্ট topic বুঝে নিন।</span></span></label>
-        <label class="flex gap-3 items-start rounded-xl bg-gray-50 dark:bg-gray-900/60 p-4"><input class="mt-1 accent-emerald-600" type="checkbox"><span><strong class="block">২. Active recall</strong><span class="text-sm text-gray-600 dark:text-gray-300">বই বন্ধ করে গুরুত্বপূর্ণ তথ্য নিজেকে প্রশ্ন করুন।</span></span></label>
-        <label class="flex gap-3 items-start rounded-xl bg-gray-50 dark:bg-gray-900/60 p-4"><input class="mt-1 accent-emerald-600" type="checkbox"><span><strong class="block">৩. MCQ practice</strong><span class="text-sm text-gray-600 dark:text-gray-300">প্রশ্ন সমাধানের পর Incorrectের কারণ ও Correct concept লিখুন।</span></span></label>
-        <label class="flex gap-3 items-start rounded-xl bg-gray-50 dark:bg-gray-900/60 p-4"><input class="mt-1 accent-emerald-600" type="checkbox"><span><strong class="block">৪. Weekly revision</strong><span class="text-sm text-gray-600 dark:text-gray-300">সপ্তাহের Incorrect প্রশ্নগুলো পুনরায় সমাধান করুন ও বিশ্রামের সময় রাখুন।</span></span></label>
+        <label class="flex gap-3 items-start rounded-xl bg-gray-50 dark:bg-gray-900/60 p-4"><input class="mt-1 accent-emerald-600" type="checkbox"><span><strong class="block">01. Understand the Concept</strong><span class="text-sm text-gray-600 dark:text-gray-300">Study one focused topic from Biology, Chemistry, or Physics.</span></span></label>
+        <label class="flex gap-3 items-start rounded-xl bg-gray-50 dark:bg-gray-900/60 p-4"><input class="mt-1 accent-emerald-600" type="checkbox"><span><strong class="block">02. Active Recall</strong><span class="text-sm text-gray-600 dark:text-gray-300">Close your book and quiz yourself on key information.</span></span></label>
+        <label class="flex gap-3 items-start rounded-xl bg-gray-50 dark:bg-gray-900/60 p-4"><input class="mt-1 accent-emerald-600" type="checkbox"><span><strong class="block">03. MCQ Practice</strong><span class="text-sm text-gray-600 dark:text-gray-300">প্রশ্ন সমাধানের পর Incorrectের কারণ ও Correct concept লিখুন।</span></span></label>
+        <label class="flex gap-3 items-start rounded-xl bg-gray-50 dark:bg-gray-900/60 p-4"><input class="mt-1 accent-emerald-600" type="checkbox"><span><strong class="block">04. Weekly Review</strong><span class="text-sm text-gray-600 dark:text-gray-300">সপ্তাহের Incorrect প্রশ্নগুলো পুনরায় সমাধান করুন ও বিশ্রামের সময় রাখুন।</span></span></label>
       </div>
-      <p class="mt-4 text-xs leading-5 text-gray-500 dark:text-gray-400"><i class="fa-solid fa-circle-info mr-1"></i> এই পেজ একটি resource hub; এখানে live admission date বা eligibility স্বয়ংক্রিয়ভাবে যাচাই হয় না। সিদ্ধান্ত নেওয়ার আগে official notice মিলিয়ে নিন।</p>
+      <p class="mt-4 text-xs leading-5 text-gray-500 dark:text-gray-400"><i class="fa-solid fa-circle-info mr-1"></i> This page is a resource hub; it does not automatically verify live admission dates or eligibility. Check the latest official notice before making decisions.</p>
     </section>
   </div>
 </section>
@@ -1215,7 +1215,7 @@ function toggleAppSidebarCollapse(){
                 <div>
                     <span class="eyebrow"><i class="fa-solid fa-user-gear"></i> Account Center</span>
                     <h2>Account Settings</h2>
-                    <p>আপনার account, sign-in options ও app preferences এক জায়গায় পরিচালনা করুন।</p>
+                    <p>Manage your account, sign-in options, and app preferences in one place.</p>
                 </div>
             </div>
             <article class="account-action-card website-guide-card">
@@ -1242,16 +1242,16 @@ function toggleAppSidebarCollapse(){
             </div>
             <article class="profile-panel space-y-4" id="medical-profile-editor">
                 <div class="profile-panel-head"><div><span class="eyebrow">Medical Profile</span><h3>Personal Information</h3></div><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Visitor নিজের নাম, College ও Batch শুধু এই browser-এ localভাবে save করতে পারবেন। Guest ও Registered Account-এর profile server-এ save ও sync হবে। Avatar একই profile system থেকেই নিয়ন্ত্রিত হবে।</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Visitors can save their name, college, and batch locally in this browser. Guest and registered account profiles are saved and synced to the server. Your avatar is managed through the same profile system.</p>
                 <form id="medical-profile-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <label class="text-sm font-semibold">নাম (ঐচ্ছিক)
+                    <label class="text-sm font-semibold">Name (Optional)
                         <input id="medical-profile-name" name="name" maxlength="80" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2.5" autocomplete="name">
                     </label>
-                    <label class="text-sm font-semibold">College (ঐচ্ছিক)
+                    <label class="text-sm font-semibold">College (Optional)
                         <input id="medical-profile-college" name="college" maxlength="120" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2.5" autocomplete="organization">
                     </label>
-                    <label class="text-sm font-semibold">Batch / Class (ঐচ্ছিক)
-                        <input id="medical-profile-batch" name="batch" maxlength="40" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2.5" placeholder="যেমন HSC 2027">
+                    <label class="text-sm font-semibold">Batch / Class (Optional)
+                        <input id="medical-profile-batch" name="batch" maxlength="40" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2.5" placeholder="e.g. HSC 2027">
                     </label>
                     <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
                         <button id="medical-profile-save" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">Save Profile</button>
@@ -1262,33 +1262,33 @@ function toggleAppSidebarCollapse(){
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <article class="account-action-card">
                     <span class="account-action-icon"><i class="fa-solid fa-right-left"></i></span>
-                    <div class="flex-1 min-w-0"><h3>Switch account</h3><p>অন্য account দিয়ে sign in করে active account পরিবর্তন করুন।</p></div>
+                    <div class="flex-1 min-w-0"><h3>Switch account</h3><p>Sign in with another account to switch your active account.</p></div>
                     <button class="ghost-btn" type="button" onclick="window.app.openAccountAuth('login')">Switch</button>
                 </article>
                 <article class="account-action-card">
                     <span class="account-action-icon"><i class="fa-solid fa-user-plus"></i></span>
-                    <div class="flex-1 min-w-0"><h3>Add another account</h3><p>আরেকটি account তৈরি করুন অথবা অন্য account দিয়ে sign in করুন।</p></div>
+                    <div class="flex-1 min-w-0"><h3>Add another account</h3><p>Create another account or sign in with a different account.</p></div>
                     <button class="ghost-btn" type="button" onclick="window.app.openAccountAuth('register')">Add account</button>
                 </article>
                 <article class="account-action-card">
                     <span class="account-action-icon"><i class="fa-solid fa-id-card"></i></span>
-                    <div class="flex-1 min-w-0"><h3>Manage your account</h3><p>সমর্থিত account details ও sign-in controls খুলুন।</p></div>
+                    <div class="flex-1 min-w-0"><h3>Manage your account</h3><p>Open supported account details and sign-in controls.</p></div>
                     <button class="ghost-btn" type="button" onclick="window.app.openAccountAuth('account')">Manage</button>
                 </article>
             </div>
             <article class="account-action-card">
                 <span class="account-action-icon"><i class="fa-solid fa-gear"></i></span>
-                <div class="flex-1 min-w-0"><h3>App Settings</h3><p>অ্যাপের সব preference ও support link এখান থেকে পরিচালনা করুন।</p></div>
+                <div class="flex-1 min-w-0"><h3>App Settings</h3><p>Manage all app preferences and support links here.</p></div>
                 <button id="account-settings-toggle" class="ghost-btn" type="button" aria-expanded="false" aria-controls="account-settings-content" onclick="toggleAccountSettings()">Open Settings</button>
             </article>
             <section id="account-settings-content" class="profile-panel space-y-4 hidden" aria-labelledby="account-settings-title">
                 <div class="profile-panel-head"><div><span class="eyebrow">Preferences</span><h3 id="account-settings-title">App Settings</h3></div><i class="fa-solid fa-gear" aria-hidden="true"></i></div>
                 <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div><strong class="block">Question Palette Settings</strong><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">পরীক্ষার question palette-এর display preferences পরিবর্তন করুন।</p></div>
+                    <div><strong class="block">Question Palette Settings</strong><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Customize the exam question palette display preferences.</p></div>
                     <button id="question-palette-settings" class="ghost-btn" type="button" onclick="window.openQuestionPaletteSettings()"><i class="fa-solid fa-sliders"></i> Configure</button>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div><strong class="block">Appearance / Theme</strong><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Light বা dark theme বেছে নিন।</p></div>
+                    <div><strong class="block">Appearance / Theme</strong><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Choose a light or dark theme.</p></div>
                     <button class="ghost-btn" type="button" onclick="window.app.toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Toggle theme</button>
                 </div>
                                 <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
@@ -1312,17 +1312,17 @@ function toggleAppSidebarCollapse(){
                 <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification. Guest account deletion is a separate request that stays pending for 24 hours and can be cancelled during that period.</p>
             <article id="account-logout-card" class="account-action-card hidden border border-red-200 dark:border-red-900/70">
                 <span class="account-action-icon text-red-600 dark:text-red-300"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
-                <div class="flex-1 min-w-0"><h3 class="text-red-700 dark:text-red-300">Log out</h3><p>এই account থেকে নিরাপদে sign out করুন। আপনার account বা saved data delete হবে না।</p></div>
+                <div class="flex-1 min-w-0"><h3 class="text-red-700 dark:text-red-300">Log out</h3><p>Safely sign out of this account. Your account and saved data will not be deleted.</p></div>
                 <button id="account-logout-button" class="ghost-btn border border-red-500/50 bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-950/20 dark:text-red-300 dark:hover:bg-red-950/40" type="button" onclick="window.handleLogout()"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log out</button>
             </article>
             <article id="account-delete-card" hidden class="account-action-card hidden border border-red-200 dark:border-red-900/70">
                 <span class="account-action-icon text-red-600 dark:text-red-300"><i class="fa-solid fa-user-xmark"></i></span>
-                <div class="flex-1 min-w-0"><h3 class="text-red-700 dark:text-red-300">Delete Account</h3><p>Login account, Medical profile, exam records ও Friends data স্থায়ীভাবে মুছে যাবে। Password verification এবং দুইবার confirmation লাগবে।</p></div>
+                <div class="flex-1 min-w-0"><h3 class="text-red-700 dark:text-red-300">Delete Account</h3><p>Your login account, medical profile, exam records, and friends data will be permanently deleted. Password verification and two confirmations are required.</p></div>
                 <button id="account-delete-start" class="ghost-btn border border-red-500/50 text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/30" type="button" onclick="window.handleAccountDeletion()"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete account</button>
             </article>
             <article id="account-guest-delete-card" hidden class="account-action-card hidden border border-amber-200 dark:border-amber-900/70">
                 <span class="account-action-icon text-amber-600 dark:text-amber-300"><i class="fa-solid fa-user-clock" aria-hidden="true"></i></span>
-                <div class="flex-1 min-w-0"><h3 class="text-amber-700 dark:text-amber-300">Delete Guest Account</h3><p>Guest account deletion request ২৪ ঘণ্টা pending থাকবে। এই সময়ে account ব্যবহার করতে পারবেন এবং deletion cancel করতে পারবেন। সময় শেষ হলে deletion স্থায়ী হবে।</p></div>
+                <div class="flex-1 min-w-0"><h3 class="text-amber-700 dark:text-amber-300">Delete Guest Account</h3><p>A guest account deletion request remains pending for 24 hours. You can continue using the account and cancel the request during this period. After that, deletion becomes permanent.</p></div>
                 <button id="account-guest-delete-start" class="ghost-btn border border-amber-500/50 text-amber-700 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-amber-950/30" type="button" onclick="window.handleAccountDeletion()"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete Guest account</button>
             </article>
             </section>
@@ -1430,11 +1430,11 @@ function toggleAppSidebarCollapse(){
             <span class="mat-dashboard-section-note">Start a practice session</span>
         </div>
         <div class="mat-dashboard-subject-grid">
-            <button type="button" class="mat-dashboard-subject mat-subject-biology" onclick="window.app.startSubjectExam('biology')"><span><i class="fa-solid fa-dna"></i></span><strong>Biology</strong><small id="count-subject-biology">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
-            <button type="button" class="mat-dashboard-subject mat-subject-chemistry" onclick="window.app.startSubjectExam('chemistry')"><span><i class="fa-solid fa-flask"></i></span><strong>Chemistry</strong><small id="count-subject-chemistry">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
-            <button type="button" class="mat-dashboard-subject mat-subject-physics" onclick="window.app.startSubjectExam('physics')"><span><i class="fa-solid fa-atom"></i></span><strong>Physics</strong><small id="count-subject-physics">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
-            <button type="button" class="mat-dashboard-subject mat-subject-english" onclick="window.app.startSubjectExam('english')"><span><i class="fa-solid fa-language"></i></span><strong>English</strong><small id="count-subject-english">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
-            <button type="button" class="mat-dashboard-subject mat-subject-gk" onclick="window.app.startSubjectExam('gk')"><span><i class="fa-solid fa-globe"></i></span><strong>General Knowledge</strong><small id="count-subject-gk">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-biology" onclick="window.app.startSubjectExam('biology')"><span><i class="fa-solid fa-dna"></i></span><strong>Biology</strong><small id="count-subject-biology">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-chemistry" onclick="window.app.startSubjectExam('chemistry')"><span><i class="fa-solid fa-flask"></i></span><strong>Chemistry</strong><small id="count-subject-chemistry">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-physics" onclick="window.app.startSubjectExam('physics')"><span><i class="fa-solid fa-atom"></i></span><strong>Physics</strong><small id="count-subject-physics">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-english" onclick="window.app.startSubjectExam('english')"><span><i class="fa-solid fa-language"></i></span><strong>English</strong><small id="count-subject-english">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-gk" onclick="window.app.startSubjectExam('gk')"><span><i class="fa-solid fa-globe"></i></span><strong>General Knowledge</strong><small id="count-subject-gk">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
         </div>
     </section>
 
@@ -1500,7 +1500,7 @@ function toggleAppSidebarCollapse(){
     <div class="profile-home-shortcut mat-dashboard-profile-shortcut">
         <button type="button" onclick="window.app.openProfile()" class="profile-shortcut-card">
             <span class="profile-shortcut-icon"><i class="fa-solid fa-user-graduate"></i></span>
-            <span class="profile-shortcut-copy"><b>আমার Profile</b><small>Progress, Accuracy, Attempt History ও Question Coverage দেখুন</small></span>
+            <span class="profile-shortcut-copy"><b>My Profile</b><small>Progress, Accuracy, Attempt History ও Question Coverage দেখুন</small></span>
             <i class="fa-solid fa-chevron-left profile-shortcut-arrow"></i>
         </button>
     </div>
@@ -1603,11 +1603,11 @@ function toggleAppSidebarCollapse(){
                 </div>
             </div>
             <div class="filter-bar">
-                <div class="filter-field grow"><i class="fa-solid fa-magnifying-glass"></i><input id="question-bank-search" placeholder="Search questions, subjects, years, or sources..." oninput="window.app.bankSearch=this.value;window.app.renderQuestionBank()"></div>
-                <select id="question-bank-subject" onchange="window.app.bankSubject=this.value;window.app.renderQuestionBank()"><option value="all">All Subjects</option><option value="biology">Biology</option><option value="chemistry">Chemistry</option><option value="physics">Physics</option><option value="english">English</option><option value="gk">General Knowledge</option></select>
-                <select id="question-bank-year" onchange="window.app.bankYear=this.value;window.app.renderQuestionBank()"><option value="all">All Years</option><option value="2024-2025">2024-25</option><option value="2023-2024">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option><option value="practice">Practice</option></select>
+                <div class="filter-field grow"><i class="fa-solid fa-magnifying-glass"></i><input id="question-bank-search" aria-label="Search questions" placeholder="Search questions, subjects, years, or sources..." oninput="window.app.bankSearch=this.value;window.app.renderQuestionBank()"></div>
+                <select id="question-bank-subject" aria-label="Filter by subject" onchange="window.app.bankSubject=this.value;window.app.renderQuestionBank()"><option value="all">All Subjects</option><option value="biology">Biology</option><option value="chemistry">Chemistry</option><option value="physics">Physics</option><option value="english">English</option><option value="gk">General Knowledge</option></select>
+                <select id="question-bank-year" aria-label="Filter by year" onchange="window.app.bankYear=this.value;window.app.renderQuestionBank()"><option value="all">All Years</option><option value="2024-2025">2024-25</option><option value="2023-2024">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option><option value="practice">Practice</option></select>
             </div>
-            <div class="section-toolbar"><span id="question-bank-count">0 questions</span><span>Expand a question to view its answer and explanation</span></div>
+            <div class="section-toolbar"><span id="question-bank-count" role="status" aria-live="polite">0 questions found</span><span>Expand a question to view its answer and explanation</span></div>
             <div id="question-bank-list" class="bank-list"></div>
             <div id="question-bank-pagination" class="bank-load-more-wrap" hidden>
                 <span id="question-bank-pagination-label" class="bank-load-more-note" aria-live="polite"></span>
@@ -1692,7 +1692,7 @@ function toggleAppSidebarCollapse(){
                     <select id="setup-subject" class="w-full bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-xl py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-medical-500 focus:outline-none">
                         <option value="all">All Subjects</option>
                         <option value="biology">biology - Biology</option>
-                        <option value="chemistry">chemistry - রসায়ন</option>
+                        <option value="chemistry">Chemistry</option>
                         <option value="physics">physics - Physics</option>
                         <option value="english">english - English</option>
                         <option value="gk">gk - General Knowledge</option>
@@ -1738,9 +1738,9 @@ function toggleAppSidebarCollapse(){
                     <div class="font-bold flex items-center">
                         <i class="fa-solid fa-circle-info ml-1"></i> Negative Marking Rules:
                     </div>
-                    <p>• For each correct answer: <strong class="text-green-600 dark:text-green-400">+১.০০ নম্বর</strong></p>
-                    <p>• For each incorrect answer: <strong class="text-red-600 dark:text-red-400">−০.২৫ নম্বর</strong></p>
-                    <p>• For an unanswered or skipped question: <strong>০.০০ নম্বর</strong></p>
+                    <p>• For each correct answer: <strong class="text-green-600 dark:text-green-400">+1.00 marks</strong></p>
+                    <p>• For each incorrect answer: <strong class="text-red-600 dark:text-red-400">−0.25 marks</strong></p>
+                    <p>• For an unanswered or skipped question: <strong>0.00 marks</strong></p>
                 </div>
 
                 <!-- Start Action Button -->
@@ -1926,7 +1926,7 @@ function toggleAppSidebarCollapse(){
                 <!-- Secondary Meta Stats -->
                 <div class="flex flex-wrap justify-between items-center text-xs text-gray-500 dark:text-gray-400 pt-4 border-t border-gray-100 dark:border-gray-700">
                     <div>Time Taken: <strong id="res-time-used">00:00</strong></div>
-                    <div>আপনার Best Score: <strong id="res-best-score">0.00</strong></div>
+                    <div>Your Best Score: <strong id="res-best-score">0.00</strong></div>
                     <div>Attempt Number: #<strong id="res-attempt-num">1</strong></div>
                 </div>
 
@@ -1956,7 +1956,7 @@ function toggleAppSidebarCollapse(){
             </div>
 
             <div id="answer-review-filters" class="answer-review-filters" role="group" aria-label="Answer review filters">
-                <button type="button" data-review-filter="all" class="active" aria-pressed="true">সব <span data-filter-count="all">0</span></button>
+                <button type="button" data-review-filter="all" class="active" aria-pressed="true">All <span data-filter-count="all">0</span></button>
                 <button type="button" data-review-filter="answered" aria-pressed="false">Answered <span data-filter-count="answered">0</span></button>
                 <button type="button" data-review-filter="correct" aria-pressed="false">Correct Answers <span data-filter-count="correct">0</span></button>
                 <button type="button" data-review-filter="wrong" aria-pressed="false">Incorrect <span data-filter-count="wrong">0</span></button>
@@ -1980,8 +1980,8 @@ function toggleAppSidebarCollapse(){
                 <div class="min-w-0 flex-1">
                     <div class="eyebrow"><i class="fa-solid fa-id-card"></i> Student Profile</div>
                     <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="profile-name" class="profile-name">Guest Student</h2><span id="profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
-                    <p id="profile-email" class="profile-subtitle">Guest mode • আপনার progress এই device-এ সংরক্ষিত</p>
-                    <span class="mat-profile-batch">Batch : এইচএসসি ২০২৭</span>
+                    <p id="profile-email" class="profile-subtitle">Guest mode • Your progress is saved on this device</p>
+                    <span class="mat-profile-batch">Batch: HSC 2027</span>
                 </div>
                
                <!-- Auth Button Container -->
@@ -2005,8 +2005,8 @@ function toggleAppSidebarCollapse(){
                 <div class="profile-stat-card"><span>Average Accuracy</span><strong id="profile-accuracy">0%</strong><small>overall performance</small></div>
             </div>
             <div class="profile-rank-grid">
-              <div class="profile-rank-card"><span>লাইভ র‍্যাংক (সাপ্তাহিক)</span><strong id="profile-live-rank">—</strong></div>
-              <div class="profile-rank-card"><span>বেস্ট র‍্যাংক ( সর্বকালীন )</span><strong id="profile-best-rank">—</strong></div>
+              <div class="profile-rank-card"><span>Current Weekly Rank</span><strong id="profile-live-rank">—</strong></div>
+              <div class="profile-rank-card"><span>Highest Rank (All Time)</span><strong id="profile-best-rank">—</strong></div>
             </div>
             <!-- Account progression + PB conversion: kept inside the original Student Profile view. -->
             <section id="sidebar-student-profile-extras" class="space-y-4">
@@ -2027,7 +2027,7 @@ function toggleAppSidebarCollapse(){
               </div>
               <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 shadow-sm">
                 <h3 class="font-extrabold text-base">PB Conversion</h3>
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">1 PB → 2 XP অথবা 1 PB → 1 RP। PB পাওয়ার ২ ঘণ্টার মধ্যে convert করুন; সময় পার হলে PB স্বয়ংক্রিয়ভাবে RP হবে।</p>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Convert 1 PB into 2 XP or 1 PB into 1 RP. Convert PB within 2 hours of earning it; otherwise, it automatically becomes RP.</p>
                 <div class="mt-3 flex flex-col sm:flex-row gap-2">
                   <label class="flex-1 text-xs font-semibold">PB amount<input id="sidebar-profile-pb-amount" type="number" min="1" step="1" value="1" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"></label>
                   <div class="flex items-end gap-2"><button type="button" data-sidebar-pb-convert="xp" class="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Convert to XP</button><button type="button" data-sidebar-pb-convert="rp" class="rounded-xl border border-emerald-600 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">Convert to RP</button></div>
@@ -2076,7 +2076,7 @@ function toggleAppSidebarCollapse(){
                     <div class="profile-panel">
                         <div class="profile-panel-head"><div><span class="eyebrow">Question Bank</span><h3>Coverage</h3></div><i class="fa-solid fa-layer-group"></i></div>
                         <div class="coverage-number"><strong id="profile-coverage">0%</strong><span>question bank covered</span></div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">একই question পুনরায় না দেখিয়ে unseen question pool থেকে practice করা হবে।</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Practice uses unseen questions instead of repeating previously displayed questions.</p>
                     </div>
                 </div>
 
@@ -2095,7 +2095,7 @@ function toggleAppSidebarCollapse(){
                                     <th class="py-3 px-4 text-emerald-600">Correct</th>
                                     <th class="py-3 px-4 text-rose-600">Incorrect</th>
                                     <th class="py-3 px-4 text-amber-600">Skipped</th>
-                                    <th class="py-3 px-4 rounded-l-xl">পরীক্ষায় ব্যয়িত সময় (মিনিট:সেকেন্ড)</th>
+                                    <th class="py-3 px-4 rounded-l-xl">Time Taken (min:sec)</th>
                                 </tr>
                             </thead>
                             <tbody id="prog-history-tbody" class="divide-y divide-gray-100 dark:divide-gray-700">
@@ -2111,7 +2111,7 @@ function toggleAppSidebarCollapse(){
         <!-- VIEW: PUBLIC STUDENT PROFILE (fixed page, never a popup) -->
         <section id="view-student-profile" class="view-section hidden space-y-6 max-w-5xl mx-auto" aria-hidden="true">
           <div class="flex items-center justify-between gap-3">
-            <button type="button" onclick="window.app.openLeaderboard()" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 text-sm font-bold"><i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i> Leaderboard-এ ফিরুন</button>
+            <button type="button" onclick="window.app.openLeaderboard()" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 text-sm font-bold"><i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i> Back to Leaderboard</button>
             <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-user-graduate ml-1" aria-hidden="true"></i> Student Profile</span>
           </div>
           <section class="mat-student-profile rounded-3xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm overflow-hidden">
@@ -2192,16 +2192,16 @@ function toggleAppSidebarCollapse(){
         <section id="view-syllabus" class="view-section hidden space-y-6 max-w-4xl mx-auto">
             <div class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-3xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-6">
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-700 pb-3">
-                    মেডিকেল ভর্তি পরীক্ষা মান বণ্টন ও নির্দেশনা
+                    Medical Admission Marks Distribution & Guidelines
                 </h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Marks Distribution (Fixed for Dark Mode) -->
                     <div class="p-5 rounded-2xl bg-medical-50 dark:bg-gray-900/80 border border-medical-200 dark:border-gray-700 space-y-3">
-                        <h3 class="font-bold text-medical-800 dark:text-medical-400 text-base">১০০ নম্বরের Subjectভিত্তিক মান বণ্টন</h3>
+                        <h3 class="font-bold text-medical-800 dark:text-medical-400 text-base">Subject-wise Marks Distribution (100 Marks)</h3>
                         <ul class="text-sm space-y-2 text-gray-700 dark:text-gray-200">
                             <li class="flex justify-between"><span>• Biology (Biology):</span> <strong class="text-gray-900 dark:text-white">৩০ নম্বর</strong></li>
-                            <li class="flex justify-between"><span>• রসায়ন (Chemistry):</span> <strong class="text-gray-900 dark:text-white">২৫ নম্বর</strong></li>
+                            <li class="flex justify-between"><span>• Chemistry:</span> <strong class="text-gray-900 dark:text-white">২৫ নম্বর</strong></li>
                             <li class="flex justify-between"><span>• Physics (Physics):</span> <strong class="text-gray-900 dark:text-white">২০ নম্বর</strong></li>
                             <li class="flex justify-between"><span>• English (English):</span> <strong class="text-gray-900 dark:text-white">১৫ নম্বর</strong></li>
                             <li class="flex justify-between"><span>• General Knowledge (GK):</span> <strong class="text-gray-900 dark:text-white">১০ নম্বর</strong></li>
@@ -2210,20 +2210,20 @@ function toggleAppSidebarCollapse(){
 
                     <!-- Exam Rules -->
                     <div class="p-5 rounded-2xl bg-blue-50 dark:bg-gray-900/80 border border-blue-200 dark:border-gray-700 space-y-3">
-                        <h3 class="font-bold text-blue-800 dark:text-blue-400 text-base">পরীক্ষা পদ্ধতি ও নিয়মাবলী</h3>
+                        <h3 class="font-bold text-blue-800 dark:text-blue-400 text-base">Exam Format & Rules</h3>
                         <ul class="text-xs sm:text-sm space-y-2 text-gray-700 dark:text-gray-200 leading-relaxed">
-                            <li>• মোট ১০০টি বহুনির্বাচনী প্রশ্ন (MCQ) থাকবে।</li>
-                            <li>• মোট সময় ১ ঘন্টা (৬০ মিনিট)।</li>
+                            <li>• The exam contains 100 multiple-choice questions (MCQs).</li>
+                            <li>• Total duration: 1 hour (60 minutes).</li>
                             <li>• প্রতি Correct Answersের জন্য পাবেন <strong class="text-medical-600 dark:text-medical-400">+১.০০ নম্বর</strong>।</li>
                             <li>• প্রতি Incorrect Answersের জন্য কাটা যাবে <strong class="text-red-600 dark:text-red-400">−০.২৫ নম্বর</strong>।</li>
-                            <li>• পাস নম্বর: ৪০ নম্বর (সকল ক্যাটাগরি)।</li>
+                            <li>• Pass mark: 40 (all categories).</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl text-xs text-gray-600 dark:text-gray-300 space-y-1 border border-gray-200 dark:border-gray-700">
-                    <p class="font-bold text-gray-800 dark:text-gray-100">তথ্যসূত্র ও নোট:</p>
-                    <p>এই ওয়েব অ্যাপ্লিকেশনটি বাংলাদেশের দ্বাদশ শ্রেণীর (HSC) জাতীয় শিক্ষাক্রম ও মেডিকেল ভর্তি পরীক্ষার প্রশ্ন প্যাটার্ন অনুযায়ী তৈরি। সকল প্রশ্ন নিয়মিত আপডেট ও রিভিশন করা হয়।</p>
+                    <p class="font-bold text-gray-800 dark:text-gray-100">Sources & Notes:</p>
+                    <p>This web application follows the HSC national curriculum and the question format used in Bangladesh medical admission exams. Questions are reviewed and updated regularly.</p>
                 </div>
             </div>
         </section>
@@ -2314,7 +2314,7 @@ function toggleAppSidebarCollapse(){
 <a href="https://serakib.github.io/Ai-Assisstant/" class="ai-float-btn" title="Ask AI Assistant">
     <i class="fa-solid fa-comments" aria-hidden="true"></i>
     <!-- হোভার করলে টেক্সট দেখাবে -->
-    <span class="ai-btn-tooltip">AI অ্যাসিস্ট্যান্টের সাথে কথা বলুন</span>
+    <span class="ai-btn-tooltip">Talk to the AI Assistant</span>
 </a>
 
 <style>
