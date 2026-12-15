@@ -2324,11 +2324,15 @@ window.addEventListener('student-auth-state-resolved', function () {
     appInstance.loadProgressStats();
 });
 
-// Keep the branded entry loader visible until the essential local dataset is ready.
-window.app.__initialQuestionBankPromise.then(
-    () => window.dispatchEvent(new Event('medical-app-ready')),
-    () => window.dispatchEvent(new Event('medical-app-ready'))
-);
+// Wait for both the browser's initial local assets and the essential question dataset.
+// A failed data request still releases the loader into the existing error state.
+const matDocumentAssetsReady = document.readyState === 'complete'
+    ? Promise.resolve()
+    : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+Promise.all([
+    Promise.resolve(window.app.__initialQuestionBankPromise).catch(() => null),
+    matDocumentAssetsReady
+]).then(() => window.dispatchEvent(new Event('medical-app-ready')));
 
 /* Private per-account activity notification state adapter.
  * This reuses the modular Firestore instance already owned by the app.
