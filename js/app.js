@@ -48,6 +48,7 @@ let QUESTION_BANK = [];
 class MedicalExamApp {
     constructor() {
         this.views = ['home', 'question-bank', 'practice', 'exam-intro', 'previous', 'setup', 'exam', 'result', 'review', 'profile', 'account', 'leaderboard', 'student-profile', 'syllabus', 'medical-hsc-info'];
+        this.currentView = 'home';
         this.currentTheme = localStorage.getItem('med_theme') || 'light';
         this.language = 'bn';
         this.previousSelectedYear = null;
@@ -172,6 +173,13 @@ class MedicalExamApp {
             safeRun('practice browser after question error', () => this.renderPracticeBrowser());
             this.setDataStatus('error', loadError?.message || 'questions.json লোড করা যায়নি।');
         });
+
+        // The first screen is ready only after the local question dataset has settled.
+        // Account and server-backed data continue refreshing independently.
+        this.__initialQuestionBankPromise.then(
+            () => this.startBackgroundQuestionRefresh(),
+            () => this.startBackgroundQuestionRefresh()
+        );
     }
 
     setDataStatus(state, message = '') {
@@ -219,7 +227,7 @@ class MedicalExamApp {
         }
         this.setDataStatus('loading');
         try {
-            await this.loadQuestionBank();
+            await this.loadQuestionBank({ forceNetwork: true });
             this.updateSubjectCountsUI();
             this.updateSetupUI();
             this.renderPracticeBrowser();
@@ -239,17 +247,52 @@ class MedicalExamApp {
         }
     }
 
-    async loadQuestionBank() {
-        const cacheBuster = `?v=${Date.now()}`;
+    startBackgroundQuestionRefresh() {
+        if (this.__backgroundQuestionRefreshStarted) return;
+        this.__backgroundQuestionRefreshStarted = true;
+        this.__lastBackgroundQuestionRefresh = Date.now();
+        const refreshInterval = 5 * 60 * 1000;
+
+        const refreshWhenDue = () => {
+            if (document.hidden || navigator.onLine === false || this.examActive ||
+                this.currentView !== 'home' || this.__questionRefreshInProgress) return;
+            if (Date.now() - this.__lastBackgroundQuestionRefresh < refreshInterval) return;
+            this.refreshQuestionBankInBackground();
+        };
+
+        // Check periodically, but only make a request when the page is visible and due.
+        this.__backgroundQuestionRefreshTimer = window.setInterval(refreshWhenDue, 60 * 1000);
+        document.addEventListener('visibilitychange', refreshWhenDue);
+        window.addEventListener('online', refreshWhenDue);
+    }
+
+    async refreshQuestionBankInBackground() {
+        if (this.__questionRefreshInProgress || this.examActive || navigator.onLine === false) return;
+        this.__questionRefreshInProgress = true;
+        this.__lastBackgroundQuestionRefresh = Date.now();
+        try {
+            // Update the in-memory bank quietly. Do not show a loader, replace the
+            // current view, or redraw a list the user may currently be interacting with.
+            await this.loadQuestionBank({ forceNetwork: true });
+        } catch (error) {
+            console.warn('Silent question-bank refresh failed; keeping the current data:', error);
+        } finally {
+            this.__questionRefreshInProgress = false;
+        }
+    }
+
+    async loadQuestionBank({ forceNetwork = false } = {}) {
         const controller = new AbortController();
         // Keep the timeout active through response.json(); fetch() alone only covers
         // receiving the response headers, not necessarily reading the response body.
         const timeoutId = setTimeout(() => controller.abort(), 15000);
 
         try {
-            const response = await fetch(`./data/questions.json${cacheBuster}`, {
-                cache: 'no-store',
-                headers: { 'Accept': 'application/json' },
+            const requestHeaders = { 'Accept': 'application/json' };
+            if (forceNetwork) requestHeaders['X-MAT-Background-Refresh'] = '1';
+            const response = await fetch('./data/questions.json', {
+                cache: forceNetwork ? 'no-store' : 'default',
+                headers: requestHeaders,
                 signal: controller.signal
             });
 
@@ -1301,6 +1344,7 @@ class MedicalExamApp {
             this.confirmSubmitExam('navigation');
             return;
         }
+        this.currentView = viewName;
         if (viewName !== 'practice' && this.practiceTimerInterval) {
             clearInterval(this.practiceTimerInterval);
             this.practiceTimerInterval = null;
@@ -2280,7 +2324,11 @@ window.addEventListener('student-auth-state-resolved', function () {
     appInstance.loadProgressStats();
 });
 
-window.dispatchEvent(new Event('medical-app-ready'));
+// Keep the branded entry loader visible until the essential local dataset is ready.
+window.app.__initialQuestionBankPromise.then(
+    () => window.dispatchEvent(new Event('medical-app-ready')),
+    () => window.dispatchEvent(new Event('medical-app-ready'))
+);
 
 /* Private per-account activity notification state adapter.
  * This reuses the modular Firestore instance already owned by the app.
