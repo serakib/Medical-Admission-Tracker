@@ -1,11 +1,11 @@
 /* Medical Admission Tracker service worker.
- * Pre-cache the main page's same-origin dependencies and keep caching static
- * assets as they are used, so offline.html can run the full website shell.
+ * Cache the complete same-origin app shell once, serve it immediately on return,
+ * and refresh cached files silently while the app is open.
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v5';
-const DATA_CACHE = CACHE_PREFIX + 'data-v1';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v6';
+const DATA_CACHE = CACHE_PREFIX + 'data-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -20,37 +20,146 @@ const CORE_ASSETS = [
   './data/question-bank-info.json'
 ];
 const STATIC_FILE_RE = /\.(?:m?js|css|json|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|otf|avif)$/i;
+const DATA_FILE_RE = /\/data\/(?:questions|question-bank-info)\.json$/i;
+
+function isQuestionData(url) {
+  return DATA_FILE_RE.test(new URL(url, self.registration.scope).pathname);
+}
+
+function canonicalDataRequest(input) {
+  const url = new URL(input.url || input, self.registration.scope);
+  url.search = '';
+  url.hash = '';
+  return new Request(url.href, { method: 'GET', credentials: 'same-origin' });
+}
+
+function canonicalNavigationRequest(request) {
+  const url = new URL(request.url);
+  url.search = '';
+  url.hash = '';
+  return new Request(url.href, { method: 'GET', credentials: 'same-origin' });
+}
+
+async function addDiscoveredAsset(value, baseUrl, assets, cssQueue) {
+  try {
+    const url = new URL(value, baseUrl);
+    if (url.origin !== self.location.origin || !STATIC_FILE_RE.test(url.pathname)) return;
+    if (assets.has(url.href)) return;
+    assets.add(url.href);
+    if (/\.css$/i.test(url.pathname)) cssQueue.push(url.href);
+  } catch (_) {}
+}
 
 async function discoverAppAssets() {
-  const assets = new Set(CORE_ASSETS.map(asset => new URL(asset, self.registration.scope).href));
-  const indexUrl = new URL('./index.html', self.registration.scope).href;
+  const assets = new Set();
+  const cssQueue = [];
+  const scopeUrl = self.registration.scope;
+  const indexUrl = new URL('./index.html', scopeUrl).href;
+
+  for (const asset of CORE_ASSETS) {
+    await addDiscoveredAsset(asset, scopeUrl, assets, cssQueue);
+  }
+
   try {
     const response = await fetch(indexUrl, { cache: 'reload' });
     if (response.ok) {
       const html = await response.text();
       for (const match of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
-        try {
-          const url = new URL(match[1], self.registration.scope);
-          if (url.origin === self.location.origin && STATIC_FILE_RE.test(url.pathname)) {
-            assets.add(url.href);
-          }
-        } catch (_) {}
+        await addDiscoveredAsset(match[1], scopeUrl, assets, cssQueue);
       }
     }
   } catch (_) {}
+
+  // Include local images/fonts imported by CSS as part of the first shell cache.
+  const inspectedCss = new Set();
+  while (cssQueue.length) {
+    const cssUrl = cssQueue.shift();
+    if (inspectedCss.has(cssUrl)) continue;
+    inspectedCss.add(cssUrl);
+    try {
+      const response = await fetch(cssUrl, { cache: 'reload' });
+      if (!response.ok) continue;
+      const css = await response.text();
+      for (const match of css.matchAll(/url\(\s*["']?([^"'\)]+)["']?\s*\)/gi)) {
+        await addDiscoveredAsset(match[1].trim(), cssUrl, assets, cssQueue);
+      }
+      for (const match of css.matchAll(/@import\s+(?:url\()?\s*["']([^"']+)["']\s*\)?/gi)) {
+        await addDiscoveredAsset(match[1].trim(), cssUrl, assets, cssQueue);
+      }
+    } catch (_) {}
+  }
+
   return [...assets];
+}
+
+async function fetchAndStore(cache, request, cacheKey, cacheMode = 'reload') {
+  const response = await fetch(request, { cache: cacheMode });
+  if (response.ok && response.type !== 'opaque') {
+    await cache.put(cacheKey, response.clone());
+  }
+  return response;
+}
+
+async function refreshCachedEntry(cache, request, cacheKey = request) {
+  try {
+    await fetchAndStore(cache, request, cacheKey, 'reload');
+  } catch (_) {
+    // Keep the last known-good cached response when the network is unavailable.
+  }
+}
+
+async function cacheFirstWithSilentRefresh(cache, request, cacheKey = request) {
+  const cached = await cache.match(request, { ignoreSearch: true });
+  if (cached) {
+    refreshCachedEntry(cache, request, cacheKey);
+    return cached;
+  }
+  return fetchAndStore(cache, request, cacheKey, 'no-cache');
+}
+
+async function refreshAllCachedAssets() {
+  const jobs = [];
+  for (const cacheName of [SHELL_CACHE, DATA_CACHE]) {
+    const cache = await caches.open(cacheName);
+    const requests = await cache.keys();
+    for (const request of requests) {
+      const url = new URL(request.url);
+      if (url.origin !== self.location.origin) continue;
+      if (cacheName === SHELL_CACHE && url.pathname !== new URL('./', self.registration.scope).pathname &&
+          url.pathname !== new URL('./index.html', self.registration.scope).pathname &&
+          !STATIC_FILE_RE.test(url.pathname)) continue;
+      const cacheKey = cacheName === DATA_CACHE ? canonicalDataRequest(request) : request;
+      jobs.push(() => refreshCachedEntry(cache, request, cacheKey));
+    }
+  }
+
+  // Keep background network pressure controlled; a failed file keeps its old cache.
+  const concurrency = 4;
+  for (let index = 0; index < jobs.length; index += concurrency) {
+    await Promise.allSettled(jobs.slice(index, index + concurrency).map(job => job()));
+  }
 }
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(SHELL_CACHE);
+    const shellCache = await caches.open(SHELL_CACHE);
+    const dataCache = await caches.open(DATA_CACHE);
     const assets = await discoverAppAssets();
-    await Promise.allSettled(assets.map(async asset => {
+
+    // Pre-cache the interface and its local dependencies before activating this worker.
+    const jobs = assets.map(async asset => {
       try {
+        const targetCache = isQuestionData(asset) ? dataCache : shellCache;
+        const cacheKey = isQuestionData(asset) ? canonicalDataRequest(asset) : asset;
         const response = await fetch(asset, { cache: 'reload' });
-        if (response.ok && response.type !== 'opaque') await cache.put(asset, response);
+        if (response.ok && response.type !== 'opaque') await targetCache.put(cacheKey, response);
       } catch (_) {}
-    }));
+    });
+    const concurrency = 6;
+    for (let index = 0; index < jobs.length; index += concurrency) {
+      await Promise.allSettled(jobs.slice(index, index + concurrency));
+    }
+
     await self.skipWaiting();
   })());
 });
@@ -64,6 +173,12 @@ self.addEventListener('activate', event => {
   })());
 });
 
+self.addEventListener('message', event => {
+  if (event.data?.type === 'MAT_REFRESH_APP_CACHE') {
+    event.waitUntil(refreshAllCachedAssets());
+  }
+});
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -73,17 +188,20 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
+      const cache = await caches.open(SHELL_CACHE);
+      const cacheKey = canonicalNavigationRequest(request);
+      const cached = await cache.match(request, { ignoreSearch: true }) ||
+        await cache.match(new URL('./index.html', self.registration.scope).href);
+      if (cached) {
+        event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
+        return cached;
+      }
       try {
-        const response = await fetch(request);
-        if (response.ok) {
-          const cache = await caches.open(SHELL_CACHE);
-          cache.put(request, response.clone()).catch(() => {});
-        }
-        return response;
+        return await fetchAndStore(cache, request, cacheKey, 'no-cache');
       } catch (_) {
-        return (await caches.match(request)) ||
-          (await caches.match(new URL('./index.html', self.registration.scope).href)) ||
-          (await caches.match(new URL('./offline.html', self.registration.scope).href)) ||
+        return (await cache.match(cacheKey)) ||
+          (await cache.match(new URL('./index.html', self.registration.scope).href)) ||
+          (await cache.match(new URL('./offline.html', self.registration.scope).href)) ||
           new Response('অফলাইন পৃষ্ঠা পাওয়া যায়নি। আগে একবার ইন্টারনেটসহ ওয়েবসাইট খুলুন।', {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
@@ -93,23 +211,36 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const isQuestionData = url.pathname.endsWith('/data/questions.json') ||
-    url.pathname.endsWith('/data/question-bank-info.json');
-
-  if (isQuestionData) {
+  if (isQuestionData(url.href)) {
     event.respondWith((async () => {
       const cache = await caches.open(DATA_CACHE);
+      const cacheKey = canonicalDataRequest(request);
+      const forceRefresh = request.headers.get('X-MAT-Background-Refresh') === '1';
+
+      if (forceRefresh) {
+        try {
+          return await fetchAndStore(cache, request, cacheKey, 'no-store');
+        } catch (_) {
+          return (await cache.match(cacheKey)) || new Response(
+            'প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।',
+            { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
+          );
+        }
+      }
+
+      const cached = await cache.match(cacheKey) || await cache.match(request, { ignoreSearch: true });
+      if (cached) {
+        event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
+        return cached;
+      }
+
       try {
-        const response = await fetch(request);
-        if (response.ok) await cache.put(request, response.clone());
-        return response;
+        return await fetchAndStore(cache, request, cacheKey, 'no-store');
       } catch (_) {
-        const cached = await cache.match(request, { ignoreSearch: true });
-        if (cached) return cached;
-        return new Response('প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।', {
-          status: 503,
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-        });
+        return new Response(
+          'প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।',
+          { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
+        );
       }
     })());
     return;
@@ -119,16 +250,17 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    const isCode = /\.(?:m?js|css)$/i.test(url.pathname);
+    const isNavigationDocument = /\.html?$/i.test(url.pathname);
+    const cacheKey = request;
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) {
+      event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
+      return cached;
+    }
+
     try {
-      const response = await fetch(request, isCode ? { cache: 'no-cache' } : {});
-      if (response.ok && response.type !== 'opaque') {
-        cache.put(request, response.clone()).catch(() => {});
-      }
-      return response;
+      return await fetchAndStore(cache, request, cacheKey, isNavigationDocument ? 'no-cache' : 'default');
     } catch (_) {
-      const cached = await cache.match(request, { ignoreSearch: true });
-      if (cached) return cached;
       return new Response('এই ফাইলটি offline cache-এ নেই। ইন্টারনেট চালু করে মূল ওয়েবসাইটটি একবার খুলুন।', {
         status: 503,
         headers: { 'Content-Type': 'text/plain; charset=utf-8' }
