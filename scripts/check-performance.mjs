@@ -17,6 +17,18 @@ assert.match(html, /rel=["']preconnect["'][^>]+www\.gstatic\.com/i,
   'Firebase SDK origin should be preconnected to reduce connection setup latency.');
 assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/i,
   'Avoid blocking remote font requests; use local/system typography.');
+
+const appBundleTag = html.match(/<script type=["']module["'] src=["']([^"']*\\/js\\/vendor\\/app\\.bundle\\.js[^"']*)["']><\\/script>/i);
+const appBundlePreload = html.match(/<link rel=["']modulepreload["'][^>]+href=["']([^"']*\\/js\\/vendor\\/app\\.bundle\\.js[^"']*)["']/i);
+assert.ok(appBundleTag, 'The main application module must remain included.');
+assert.ok(appBundlePreload, 'The main application module must be preloaded from the document head.');
+assert.equal(appBundlePreload[1], appBundleTag[1],
+  'The modulepreload URL must exactly match the application script URL.');
+assert.match(html, /<script[^>]+firebase-compat\\.js[^>]+\\sdefer(?:\\s|>)/i,
+  'The Firebase compatibility bundle must not block HTML parsing.');
+assert.ok(html.indexOf('firebase-compat.js') < html.indexOf('activity-notifications.js'),
+  'The deferred Firebase compatibility bundle must precede its deferred legacy consumer.');
+
 const appSource = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const studentAi = fs.readFileSync(path.join(root, 'js', 'features', 'student-ai.js'), 'utf8');
