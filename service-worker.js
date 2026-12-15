@@ -183,7 +183,7 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(SHELL_CACHE);
       const cacheKey = canonicalNavigationRequest(request);
-      const cached = await cache.match(request, { ignoreSearch: true }) ||
+      const cached = await cache.match(request) || await cache.match(request, { ignoreSearch: true }) ||
         await cache.match(new URL('./index.html', self.registration.scope).href);
       if (cached) {
         event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
@@ -245,7 +245,7 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(SHELL_CACHE);
     const isNavigationDocument = /\.html?$/i.test(url.pathname);
     const cacheKey = request;
-    const cached = await cache.match(request, { ignoreSearch: true });
+    const cached = await cache.match(request) || await cache.match(request, { ignoreSearch: true });
     if (cached) {
       event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
       return cached;
