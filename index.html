@@ -1001,190 +1001,122 @@ function toggleAppSidebarCollapse(){
         </section>
 
         <!-- VIEW 1: HOME / DASHBOARD -->
-        <section id="view-home" class="view-section space-y-8">
-            <div id="mat-home-offline-link" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900 dark:bg-emerald-950/30">
-                <div><strong class="block text-emerald-900 dark:text-emerald-200">Offline Practice</strong><p class="mt-1 text-sm text-emerald-800 dark:text-emerald-300">আগে cache করা প্রশ্ন দিয়ে internet ছাড়াই MCQ অনুশীলন করুন।</p></div>
-                <a href="./offline.html" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white no-underline">Open Offline Practice</a>
+        <section id="view-home" class="view-section mat-live-dashboard space-y-7">
+    <div class="mat-dashboard-topline">
+        <div class="mat-dashboard-heading">
+            <span class="mat-dashboard-eyebrow"><i class="fa-solid fa-chart-line"></i> YOUR STUDY SPACE</span>
+            <h2>আপনার প্রস্তুতির ড্যাশবোর্ড</h2>
+            <p>আজকের প্রস্তুতি গুছিয়ে নিন, অনুশীলন করুন এবং নিজের অগ্রগতি দেখুন।</p>
+        </div>
+        <button type="button" class="mat-dashboard-profile-link" onclick="window.app.openProfile()">
+            <i class="fa-solid fa-user-graduate"></i><span>আমার প্রোফাইল</span><i class="fa-solid fa-arrow-up-left-from-circle"></i>
+        </button>
+    </div>
+
+    <div id="mat-home-offline-link" class="mat-offline-strip">
+        <span class="mat-offline-icon"><i class="fa-solid fa-wifi"></i></span>
+        <span class="mat-offline-copy"><strong>Offline Practice</strong><small>আগে cache করা প্রশ্ন দিয়ে internet ছাড়াই MCQ অনুশীলন করুন।</small></span>
+        <a href="./offline.html">অনুশীলন খুলুন <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+
+    <div class="mat-dashboard-notification-bar">
+        <div class="mat-dashboard-notification-copy">
+            <span class="mat-dashboard-notification-mark"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
+            <div><strong>Study circle updates</strong><small>বন্ধুদের weekly RP, leaderboard updates ও নতুন trophies দেখুন।</small></div>
+        </div>
+        <button id="mat-notification-open-dashboard" type="button" aria-label="Open notifications">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b><i class="fa-solid fa-arrow-up-right-from-square mat-notification-open-arrow" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="mat-dashboard-hero">
+        <div class="mat-dashboard-hero-content">
+            <span class="mat-dashboard-hero-tag"><i class="fa-solid fa-graduation-cap"></i> MEDICAL ADMISSION PREPARATION</span>
+            <h1>লক্ষ্য মেডিকেল, প্রস্তুতি হোক <span>পরিকল্পিত।</span></h1>
+            <p>নিজের প্রস্তুতি যাচাই করুন নিয়মিত মডেল টেস্ট, বিগত বছরের প্রশ্ন এবং বিষয়ভিত্তিক অনুশীলনের মাধ্যমে।</p>
+            <div class="mat-dashboard-hero-actions">
+                <button type="button" class="mat-dashboard-primary-action" onclick="window.app.openSetupView()"><i class="fa-solid fa-play"></i> পরীক্ষা শুরু করুন</button>
+                <button type="button" class="mat-dashboard-secondary-action" onclick="window.app.setupExamQuick('previous')"><i class="fa-solid fa-clock-rotate-left"></i> বিগত বছরের প্রশ্ন</button>
             </div>
-            <div class="mat-dashboard-notification-bar">
-                <div class="mat-dashboard-notification-copy">
-                    <span class="mat-dashboard-notification-mark"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
-                    <div><strong>Study circle updates</strong><small>Keep track of friends’ weekly RP, leaderboard moves and new trophies.</small></div>
-                </div>
-                <button id="mat-notification-open-dashboard" type="button" aria-label="Open notifications">
-                    <i class="fa-solid fa-bell" aria-hidden="true"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b><i class="fa-solid fa-arrow-up-right-from-square mat-notification-open-arrow" aria-hidden="true"></i>
-                </button>
-            </div>
-            <!-- Hero Banner -->
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-medical-800 via-medical-700 to-accent-700 text-white p-6 sm:p-10 shadow-xl">
-                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
-                    <i class="fa-solid fa-user-doctor"></i>
-                </div>
-                <div class="relative z-10 max-w-2xl space-y-4">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md text-white border border-white/30">
-                        <i class="fa-solid fa-graduation-cap ml-1"></i> Class XI & XII Students,Medical Admission Journey With Rakib
-                    </span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
-                        মেডিকেল ভর্তি পরীক্ষার প্রস্তুতি গ্রহণ করুন ঘরে বসেই!
-                    </h2>
-                    <p class="text-gray-100 text-sm sm:text-base leading-relaxed">
-                        জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, ইংরেজি এবং সাধারণ জ্ঞানের মানসম্মত প্রশ্ন ও রিয়েল-টাইম নেগেটিভ মার্কিং সহ Unlimited মডেল টেস্ট দিন।
-                    </p>
-                    <div class="pt-2 flex flex-wrap gap-3">
-                        <button onclick="window.app.openSetupView()" class="px-6 py-3 rounded-xl bg-white text-medical-800 font-bold hover:bg-medical-50 transition shadow-lg flex items-center">
-                            <i class="fa-solid fa-play ml-2 text-medical-600"></i> পরীক্ষা শুরু করুন
-                        </button>
-                        <button onclick="window.app.setupExamQuick('previous')" class="px-5 py-3 rounded-xl bg-medical-900/50 hover:bg-medical-900/80 text-white font-medium border border-white/20 transition flex items-center">
-                            <i class="fa-solid fa-bookmark ml-2"></i> বিগত বছর (Verified)
-                        </button>
-                    </div>
-                </div>
-            </div>
+        </div>
+        <div class="mat-dashboard-hero-art" aria-hidden="true">
+            <div class="mat-dashboard-orbit mat-orbit-one"></div>
+            <div class="mat-dashboard-orbit mat-orbit-two"></div>
+            <div class="mat-dashboard-hero-emblem"><i class="fa-solid fa-user-doctor"></i></div>
+            <span class="mat-dashboard-float-card mat-float-top"><i class="fa-solid fa-book-open"></i> Learn</span>
+            <span class="mat-dashboard-float-card mat-float-bottom"><i class="fa-solid fa-chart-simple"></i> Improve</span>
+        </div>
+        <div class="mat-dashboard-hero-glow"></div>
+    </div>
 
+    <section class="mat-dashboard-section" aria-labelledby="mat-dashboard-stats-title">
+        <div class="mat-dashboard-section-heading">
+            <div><span class="mat-dashboard-eyebrow">YOUR PERFORMANCE</span><h3 id="mat-dashboard-stats-title">আপনার প্রস্তুতির সারসংক্ষেপ</h3></div>
+            <span class="mat-dashboard-live-label"><i></i> আপনার রেকর্ড</span>
+        </div>
+        <div class="mat-dashboard-stats">
+            <article class="mat-dashboard-stat mat-stat-exams">
+                <span class="mat-stat-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+                <div><strong id="dash-total-exams">0</strong><small>মোট সম্পন্ন পরীক্ষা</small></div>
+                <i class="fa-solid fa-chart-column mat-stat-watermark"></i>
+            </article>
+            <article class="mat-dashboard-stat mat-stat-score">
+                <span class="mat-stat-icon"><i class="fa-solid fa-trophy"></i></span>
+                <div><strong id="dash-best-score">0.00</strong><small>সর্বোচ্চ স্কোর</small></div>
+                <i class="fa-solid fa-medal mat-stat-watermark"></i>
+            </article>
+            <article class="mat-dashboard-stat mat-stat-accuracy">
+                <span class="mat-stat-icon"><i class="fa-solid fa-bullseye"></i></span>
+                <div><strong id="dash-avg-accuracy">0%</strong><small>গড় নির্ভুলতা</small></div>
+                <i class="fa-solid fa-crosshairs mat-stat-watermark"></i>
+            </article>
+            <article class="mat-dashboard-stat mat-stat-questions">
+                <span class="mat-stat-icon"><i class="fa-solid fa-database"></i></span>
+                <div><strong id="dash-total-questions">685+</strong><small>প্রশ্ন ব্যাংকের প্রশ্ন</small></div>
+                <i class="fa-solid fa-layer-group mat-stat-watermark"></i>
+            </article>
+        </div>
+    </section>
 
-
-
-            
-            <!-- Quick Stats Row -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-xl bg-medical-100 dark:bg-medical-900/50 text-medical-600 dark:text-medical-400 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-clipboard-check"></i>
-                    </div>
-                    <div>
-                        <div id="dash-total-exams" class="text-xl font-bold text-gray-900 dark:text-white">0</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">মোট সম্পন্ন পরীক্ষা</div>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
-                    <div>
-                        <div id="dash-best-score" class="text-xl font-bold text-gray-900 dark:text-white">0.00</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">সর্বোচ্চ স্কোর</div>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-bullseye"></i>
-                    </div>
-                    <div>
-                        <div id="dash-avg-accuracy" class="text-xl font-bold text-gray-900 dark:text-white">0%</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">গড় নির্ভুলতা (Accuracy)</div>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-database"></i>
-                    </div>
-                    <div>
-                        <div id="dash-total-questions" class="text-xl font-bold text-gray-900 dark:text-white">685+</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">প্রশ্ন ব্যাংকের মোট প্রশ্ন</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Exam Mode Selection Cards -->
-            <div class="space-y-4">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center">
-                    <i class="fa-solid fa-layer-group text-medical-600 ml-2"></i> পরীক্ষার মোড বেছে নিন
-                </h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Random Mixed -->
-                    <div onclick="window.app.setupExamQuick('random')" class="group cursor-pointer bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md border border-gray-200 dark:border-gray-700 transition hover:border-medical-500">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl font-bold mb-4 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-shuffle"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Random Mixed (যেকোনো বিষয়)</h4>
-                        <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                            সবগুলো বিষয় বা নির্দিষ্ট বিষয়ের এলোমেলো প্রশ্নের মাধ্যমে ঝটপট রিভিশন টেস্ট নিন।
-                        </p>
-                        <span class="inline-flex items-center text-xs font-semibold text-medical-600 dark:text-medical-400 group-hover:underline">
-                            পরীক্ষা সেটআপ করুন <i class="fa-solid fa-arrow-left mr-1"></i>
-                        </span>
-                    </div>
-
-                    <!-- Model Test -->
-                    <div onclick="window.app.setupExamQuick('model')" class="group cursor-pointer bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md border border-gray-200 dark:border-gray-700 transition hover:border-medical-500">
-                        <div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl font-bold mb-4 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-laptop-code"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Full Model Test (মডেল টেস্ট)</h4>
-                        <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                            প্রকৃত মেডিকেল ভর্তি পরীক্ষার স্টাইলে ৫০/৭৫/১০০ প্রশ্নের পূর্ণাঙ্গ সময়াবদ্ধ মডেল টেস্ট।
-                        </p>
-                        <span class="inline-flex items-center text-xs font-semibold text-medical-600 dark:text-medical-400 group-hover:underline">
-                            পরীক্ষা শুরু করুন <i class="fa-solid fa-arrow-left mr-1"></i>
-                        </span>
-                    </div>
-
-                    <!-- Previous Year Practice -->
-                    <div onclick="window.app.showPreviousYears()" class="group cursor-pointer bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md border border-gray-200 dark:border-gray-700 transition hover:border-medical-500">
-                        <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl font-bold mb-4 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-clock-rotate-left"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Previous Year (বিগত বছর)</h4>
-                        <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                            বিগত বছরের যাচাইকৃত (Verified) মেডিকেল ভর্তি পরীক্ষার প্রশ্ন অনুশীলন করুন।
-                        </p>
-                        <span class="inline-flex items-center text-xs font-semibold text-medical-600 dark:text-medical-400 group-hover:underline">
-                            প্রশ্ন ব্যাংক খুলুন <i class="fa-solid fa-arrow-left mr-1"></i>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Subject-wise Breakdown Quick Access -->
-            <div class="space-y-4">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center">
-                    <i class="fa-solid fa-book text-medical-600 ml-2"></i> বিষয়ভিত্তিক প্র্যাকটিস
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-                    <button onclick="window.app.startSubjectExam('biology')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/50 dark:text-emerald-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-dna"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">জীববিজ্ঞান</div>
-                        <div id="count-subject-biology" class="text-xs text-gray-500 dark:text-gray-400 mt-1">০ টি প্রশ্ন</div>
-                    </button>
-                    <button onclick="window.app.startSubjectExam('chemistry')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 dark:bg-purple-900/50 dark:text-purple-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-flask"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">রসায়ন</div>
-                        <div id="count-subject-chemistry" class="text-xs text-gray-500 dark:text-gray-400 mt-1">০ টি প্রশ্ন</div>
-                    </button>
-                    <button onclick="window.app.startSubjectExam('physics')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-atom"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">পদার্থবিজ্ঞান</div>
-                        <div id="count-subject-physics" class="text-xs text-gray-500 dark:text-gray-400 mt-1">০ টি প্রশ্ন</div>
-                    </button>
-                    <button onclick="window.app.startSubjectExam('english')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-900/50 dark:text-amber-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-language"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">ইংরেজি</div>
-                        <div id="count-subject-english" class="text-xs text-gray-500 dark:text-gray-400 mt-1">০ টি প্রশ্ন</div>
-                    </button>
-                    <button onclick="window.app.startSubjectExam('gk')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/50 dark:text-red-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-globe"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">সাধারণ জ্ঞান</div>
-                        <div id="count-subject-gk" class="text-xs text-gray-500 dark:text-gray-400 mt-1">০ টি প্রশ্ন</div>
-                    </button>
-                </div>
-            </div>
-        <div class="profile-home-shortcut mt-6">
-            <button onclick="window.app.openProfile()" class="profile-shortcut-card">
-                <span class="profile-shortcut-icon"><i class="fa-solid fa-user-graduate"></i></span>
-                <span class="profile-shortcut-copy"><b>আমার Profile</b><small>Progress, Accuracy, Attempt History ও Question Coverage দেখুন</small></span>
-                <i class="fa-solid fa-chevron-left profile-shortcut-arrow"></i>
+    <section class="mat-dashboard-section" aria-labelledby="mat-dashboard-actions-title">
+        <div class="mat-dashboard-section-heading">
+            <div><span class="mat-dashboard-eyebrow">CHOOSE YOUR NEXT STEP</span><h3 id="mat-dashboard-actions-title">কী অনুশীলন করতে চান?</h3></div>
+            <span class="mat-dashboard-section-note">একটি মোড বেছে নিন</span>
+        </div>
+        <div class="mat-dashboard-mode-grid">
+            <button type="button" class="mat-dashboard-mode-card mat-mode-random" onclick="window.app.setupExamQuick('random')">
+                <span class="mat-mode-icon"><i class="fa-solid fa-shuffle"></i></span><span class="mat-mode-kicker">QUICK PRACTICE</span><strong>Random Mixed</strong><small>সব বিষয় বা পছন্দের বিষয় থেকে এলোমেলো প্রশ্নে দ্রুত রিভিশন নিন।</small><span class="mat-mode-link">শুরু করুন <i class="fa-solid fa-arrow-left"></i></span>
+            </button>
+            <button type="button" class="mat-dashboard-mode-card mat-mode-model" onclick="window.app.setupExamQuick('model')">
+                <span class="mat-mode-icon"><i class="fa-solid fa-laptop-medical"></i></span><span class="mat-mode-kicker">EXAM SIMULATION</span><strong>Full Model Test</strong><small>৫০/৭৫/১০০ প্রশ্নের সময়াবদ্ধ পরীক্ষায় নিজের প্রস্তুতি যাচাই করুন।</small><span class="mat-mode-link">মডেল টেস্ট দিন <i class="fa-solid fa-arrow-left"></i></span>
+            </button>
+            <button type="button" class="mat-dashboard-mode-card mat-mode-previous" onclick="window.app.showPreviousYears()">
+                <span class="mat-mode-icon"><i class="fa-solid fa-clock-rotate-left"></i></span><span class="mat-mode-kicker">PAST QUESTIONS</span><strong>Previous Year</strong><small>বিগত বছরের যাচাইকৃত মেডিকেল ভর্তি পরীক্ষার প্রশ্ন অনুশীলন করুন।</small><span class="mat-mode-link">প্রশ্ন দেখুন <i class="fa-solid fa-arrow-left"></i></span>
             </button>
         </div>
+    </section>
+
+    <section class="mat-dashboard-section" aria-labelledby="mat-dashboard-subject-title">
+        <div class="mat-dashboard-section-heading">
+            <div><span class="mat-dashboard-eyebrow">FOCUS BY SUBJECT</span><h3 id="mat-dashboard-subject-title">বিষয়ভিত্তিক অনুশীলন</h3></div>
+            <span class="mat-dashboard-section-note">সরাসরি প্রশ্ন শুরু করুন</span>
+        </div>
+        <div class="mat-dashboard-subject-grid">
+            <button type="button" class="mat-dashboard-subject mat-subject-biology" onclick="window.app.startSubjectExam('biology')"><span><i class="fa-solid fa-dna"></i></span><strong>জীববিজ্ঞান</strong><small id="count-subject-biology">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-chemistry" onclick="window.app.startSubjectExam('chemistry')"><span><i class="fa-solid fa-flask"></i></span><strong>রসায়ন</strong><small id="count-subject-chemistry">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-physics" onclick="window.app.startSubjectExam('physics')"><span><i class="fa-solid fa-atom"></i></span><strong>পদার্থবিজ্ঞান</strong><small id="count-subject-physics">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-english" onclick="window.app.startSubjectExam('english')"><span><i class="fa-solid fa-language"></i></span><strong>ইংরেজি</strong><small id="count-subject-english">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-gk" onclick="window.app.startSubjectExam('gk')"><span><i class="fa-solid fa-globe"></i></span><strong>সাধারণ জ্ঞান</strong><small id="count-subject-gk">০ টি প্রশ্ন</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+        </div>
+    </section>
+
+    <div class="profile-home-shortcut mat-dashboard-profile-shortcut">
+        <button type="button" onclick="window.app.openProfile()" class="profile-shortcut-card">
+            <span class="profile-shortcut-icon"><i class="fa-solid fa-user-graduate"></i></span>
+            <span class="profile-shortcut-copy"><b>আমার Profile</b><small>Progress, Accuracy, Attempt History ও Question Coverage দেখুন</small></span>
+            <i class="fa-solid fa-chevron-left profile-shortcut-arrow"></i>
+        </button>
+    </div>
 
             <!-- CONTACT: visible only while the Home view is active -->
             <section id="contact" class="medical-contact-section" aria-labelledby="medical-contact-heading">
