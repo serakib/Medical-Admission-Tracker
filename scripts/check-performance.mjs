@@ -19,10 +19,12 @@ assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/i,
   'Avoid blocking remote font requests; use local/system typography.');
 
 const appBundleMarker = 'js/vendor/app.bundle.js';
-const appBundlePosition = html.indexOf(appBundleMarker);
-assert.ok(appBundlePosition >= 0, 'The main application module must remain included.');
-const appBundleTagStart = html.lastIndexOf('<script', appBundlePosition);
-const appBundleTagEnd = html.indexOf('>', appBundlePosition);
+const appBundlePreloadPosition = html.indexOf(appBundleMarker);
+assert.ok(appBundlePreloadPosition >= 0, 'The main application module must remain included.');
+const appBundleScriptPosition = html.indexOf(appBundleMarker, appBundlePreloadPosition + appBundleMarker.length);
+assert.ok(appBundleScriptPosition >= 0, 'The main application module script must remain included.');
+const appBundleTagStart = html.lastIndexOf('<script', appBundleScriptPosition);
+const appBundleTagEnd = html.indexOf('>', appBundleScriptPosition);
 const appBundleTag = html.slice(appBundleTagStart, appBundleTagEnd + 1);
 assert.ok(appBundleTag.includes('type="module"'), 'The main application bundle must remain a module script.');
 const appBundleUrl = appBundleTag.split('src="')[1]?.split('"')[0];
