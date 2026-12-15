@@ -47,7 +47,7 @@ console.log(`Checking live website: ${baseUrl.href}`);
 const homeResponse = await requestWithRetry(baseUrl);
 const html = await homeResponse.text();
 
-assert.match(html, /<html[^>]+lang=["']bn["']/i, 'The live page should declare Bangla as its language.');
+assert.match(html, /<html[^>]+lang=["']en["']/i, 'The live page defaults to English and should declare its primary language.');
 assert.match(html, /<title>[^<]+<\/title>/i, 'The live page should have a title.');
 assert.match(html, /id=["']view-home["']/i, 'The main home view should exist.');
 assert.match(html, /id=["']dash-total-questions["']/i, 'The question-count dashboard element should exist.');
