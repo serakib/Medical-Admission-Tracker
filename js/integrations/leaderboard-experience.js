@@ -1060,7 +1060,7 @@
     }
     const registeredBadge = document.getElementById('student-profile-registered-badge');
     const accountType = String(row.accountType || row.AccountType || '').trim().toUpperCase();
-    if (registeredBadge) registeredBadge.classList.toggle('hidden', accountType !== 'REGISTERED');
+    if (registeredBadge) registeredBadge.classList.toggle('hidden', accountType !== 'REGISTERED' && row.isAdmin !== true);
     const adminBadge = document.getElementById('student-profile-admin-badge');
     if (adminBadge) adminBadge.classList.toggle('hidden', row.isAdmin !== true);
     write('student-profile-college-batch', [
