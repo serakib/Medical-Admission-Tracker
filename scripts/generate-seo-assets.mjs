@@ -53,7 +53,7 @@ const styles = [
 ].join('\n');
 
 const allGuideLinks = (config.programmaticPages ?? []).map(page =>
-  '<a href="' + escapeHtml(page.urlPath ?? page.path) + '">' + escapeHtml(page.heading) + '</a>'
+  '<a href="' + escapeHtml(new URL(page.urlPath ?? page.path, siteUrl).href) + '">' + escapeHtml(page.heading) + '</a>'
 ).join('\n');
 const renderSections = sections => (sections ?? []).map(section => {
   const paragraphs = (section.paragraphs ?? []).map(text => '<p>' + escapeHtml(text) + '</p>').join('\n');
