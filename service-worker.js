@@ -43,7 +43,9 @@ function canonicalNavigationRequest(request) {
 async function addDiscoveredAsset(value, baseUrl, assets, cssQueue) {
   try {
     const url = new URL(value, baseUrl);
-    if (url.origin !== self.location.origin || !STATIC_FILE_RE.test(url.pathname)) return;
+    const isAppDocument = /\.html?$/i.test(url.pathname) ||
+      url.href === new URL('./', self.registration.scope).href;
+    if (url.origin !== self.location.origin || (!STATIC_FILE_RE.test(url.pathname) && !isAppDocument)) return;
     if (assets.has(url.href)) return;
     assets.add(url.href);
     if (/\.css$/i.test(url.pathname)) cssQueue.push(url.href);
@@ -108,15 +110,6 @@ async function refreshCachedEntry(cache, request, cacheKey = request) {
   }
 }
 
-async function cacheFirstWithSilentRefresh(cache, request, cacheKey = request) {
-  const cached = await cache.match(request, { ignoreSearch: true });
-  if (cached) {
-    refreshCachedEntry(cache, request, cacheKey);
-    return cached;
-  }
-  return fetchAndStore(cache, request, cacheKey, 'no-cache');
-}
-
 async function refreshAllCachedAssets() {
   const jobs = [];
   for (const cacheName of [SHELL_CACHE, DATA_CACHE]) {
@@ -127,7 +120,7 @@ async function refreshAllCachedAssets() {
       if (url.origin !== self.location.origin) continue;
       if (cacheName === SHELL_CACHE && url.pathname !== new URL('./', self.registration.scope).pathname &&
           url.pathname !== new URL('./index.html', self.registration.scope).pathname &&
-          !STATIC_FILE_RE.test(url.pathname)) continue;
+          !STATIC_FILE_RE.test(url.pathname) && !/\.html?$/i.test(url.pathname)) continue;
       const cacheKey = cacheName === DATA_CACHE ? canonicalDataRequest(request) : request;
       jobs.push(() => refreshCachedEntry(cache, request, cacheKey));
     }
