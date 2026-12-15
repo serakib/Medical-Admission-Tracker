@@ -851,7 +851,17 @@ async function refresh(){
   else $('mat-promo-assigned-wrap').classList.add('hidden');
   if(d.isAdmin&&d.adminCode){$('mat-promo-admin-code-wrap').classList.remove('hidden');$('mat-promo-admin-code').textContent=d.adminCode;}
   else $('mat-promo-admin-code-wrap').classList.add('hidden');
-  if(d.isAdmin){adminAccessConfirmed=true;ensureAdminDashboard();await loadAdmin();}else{adminAccessConfirmed=false;const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(headerButton)headerButton.hidden=true;if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
+  if(d.isAdmin){
+   adminAccessConfirmed=true;
+   const app=window.app,profile=app&&app.profile;
+   if(profile){
+    profile.isAdmin=true;profile.isGoldName=true;profile.showGoldName=true;
+    if(typeof app.renderAccountProfile==='function')app.renderAccountProfile();
+    const sidebarName=$('sidebar-user-name');
+    if(sidebarName&&profile.name&&window.MedPremiumName&&typeof window.MedPremiumName.html==='function')sidebarName.innerHTML=window.MedPremiumName.html(profile.name,true,true);
+   }
+   ensureAdminDashboard();await loadAdmin();
+  }else{adminAccessConfirmed=false;const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(headerButton)headerButton.hidden=true;if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
  }catch(e){$('mat-promo-public-code').textContent='Public code load হয়নি';$('mat-promo-message').textContent=e.message;}
  finally{refreshInFlight=false;if(refreshPending){refreshPending=false;Promise.resolve().then(refresh);}}
 }
