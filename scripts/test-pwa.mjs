@@ -10,6 +10,7 @@ const html = read('index.html');
 const offline = read('offline.html');
 const worker = read('service-worker.js');
 const pwaScript = read('js/features/pwa.js');
+const app = read('js/app.js');
 const tools = read('js/features/system-tools.js');
 
 assert.equal(manifest.display, 'standalone');
@@ -32,7 +33,7 @@ for (const required of [
   'js/vendor/app.bundle.js',
   'js/features/site-feedback.js'
 ]) {
-  assert.ok(offline.includes(required), 'offline.html must include main website element ' + required);
+  assert.ok(offline.includes(required), 'offline page must include main website element ' + required);
 }
 assert.ok(offline.includes('window.MAT_OFFLINE_ENTRY = true;'));
 assert.ok(offline.includes('id="mat-initial-entry-loader"'));
@@ -45,18 +46,29 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v5/);
+assert.match(worker, /shell-v6/);
+assert.match(worker, /data-v2/);
 assert.ok(worker.includes('STATIC_FILE_RE'));
 assert.ok(worker.includes('discoverAppAssets'));
-assert.ok(worker.includes('match(request, { ignoreSearch: true })'));
-assert.ok(worker.includes("fetch(request, isCode ? { cache: 'no-cache' } : {})"));
+assert.ok(worker.includes('cacheFirstWithSilentRefresh'));
+assert.ok(worker.includes('X-MAT-Background-Refresh'));
+assert.ok(worker.includes('MAT_REFRESH_APP_CACHE'));
+assert.ok(worker.includes('@import'));
+assert.ok(worker.includes('url\\('));
 assert.match(worker, /request\.method !== 'GET'/);
 assert.match(worker, /url\.origin !== self\.location\.origin/);
 assert.match(pwaScript, /serviceWorker\.register/);
+assert.match(pwaScript, /CACHE_REFRESH_INTERVAL/);
+assert.match(pwaScript, /MAT_REFRESH_APP_CACHE/);
+assert.match(pwaScript, /setInterval/);
+assert.match(app, /startBackgroundQuestionRefresh/);
+assert.match(app, /refreshQuestionBankInBackground/);
+assert.match(app, /X-MAT-Background-Refresh/);
+assert.match(app, /medical-app-ready[\s\S]*__initialQuestionBankPromise/);
 assert.match(tools, /medical-admission-pro-progress-backup/);
 assert.match(tools, /identityFingerprint/);
 assert.match(tools, /med_history_/);
 assert.match(tools, /med_answered_questions_/);
 assert.doesNotMatch(tools, /med_sheet_guest_token_v1|firebaseConfig|password.*export/i,
   'Progress backup must not include credentials or Firebase secrets.');
-console.log('PWA checks passed: full offline main-site shell, static asset caching, offline fallback and safe backup wiring.');
+console.log('PWA checks passed: first-entry precache, instant cached shell, silent refresh and offline fallback.');
