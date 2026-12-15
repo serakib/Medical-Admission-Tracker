@@ -3074,3 +3074,48 @@ body.lang-en :is(.mat-dashboard-subject small,#question-bank-count,#question-ban
 #view-home .mat-dashboard-hero::after{opacity:0!important;transform:none!important;transition:none!important}
 #view-home .mat-dashboard-stat:hover,#view-home .mat-dashboard-mode-card:hover,#view-home .mat-dashboard-subject:hover,#view-home .mat-how-card:hover,#view-home .mat-feature-card:hover,#view-question-bank .bank-card:hover,#view-practice .practice-option:not(:disabled):hover{transform:none!important}
 }
+
+
+/* Natural English typography rhythm — text spacing only; preserve existing layout and component geometry. */
+body.lang-en {
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.6;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+body.lang-en :is(p, li, label, summary, blockquote, .bank-option, .bank-answer, .practice-feedback) {
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.65;
+}
+body.lang-en :is(h1, h2, h3, h4, h5, h6) {
+  word-spacing: normal;
+  line-height: 1.25;
+}
+body.lang-en :is(.mat-dashboard-heading h2, .mat-dashboard-hero h1, .mat-dashboard-section-heading h3, .mat-info-heading h2, .mat-feature-card h3, .mat-how-card h3, .mat-faq-item summary, .section-hero h2) {
+  letter-spacing: -.01em;
+  word-spacing: normal;
+  line-height: 1.3;
+}
+body.lang-en #view-home .mat-faq-section .mat-faq-heading h2 {
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+body.lang-en :is(button, input, select, textarea) {
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.4;
+}
+body.lang-en #view-question-bank .bank-card h3 {
+  line-height: 1.75;
+}
+body.lang-en #view-question-bank .bank-option,
+body.lang-en #view-question-bank .bank-option span {
+  line-height: 1.65;
+}
+@media (max-width: 767px) {
+  body.lang-en :is(p, li, label, summary, blockquote) {
+    line-height: 1.6;
+  }
+}
