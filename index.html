@@ -170,7 +170,7 @@ box-shadow: none;
             width: 100vw;
             max-width: 100vw;
             box-sizing: border-box;
-            margin-top: 3rem;
+            margin-top: 2rem;
             margin-left: calc((100% - 100vw) / 2);
             padding: 0 24px 20px;
             overflow: hidden;
@@ -194,9 +194,9 @@ box-shadow: none;
             max-width: 1280px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(170px, .75fr) minmax(220px, .9fr);
-            gap: 48px;
-            padding: 0 4px 30px;
+            grid-template-columns: minmax(0, 1.3fr) minmax(145px, .78fr) minmax(175px, .9fr) minmax(210px, 1fr);
+            gap: clamp(22px, 3vw, 42px);
+            padding: 0 4px 18px;
         }
         #view-home .medical-footer-brand-mark {
             display: inline-flex;
@@ -284,7 +284,7 @@ box-shadow: none;
             width: 100%;
             max-width: 1280px;
             margin: 0 auto;
-            padding: 18px 4px 0;
+            padding: 14px 4px 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -301,18 +301,18 @@ box-shadow: none;
         #view-home .medical-footer-bottom-note i { color: #34d399; }
         @media (max-width: 900px) {
             #view-home .medical-footer-inner {
-                grid-template-columns: minmax(0, 1fr) minmax(170px, .8fr);
-                gap: 34px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 28px 34px;
             }
             #view-home .medical-footer-brand { grid-column: 1 / -1; }
         }
         @media (max-width: 560px) {
-            #view-home > .medical-home-footer { padding: 0 18px 18px; margin-top: 2rem; }
+            #view-home > .medical-home-footer { padding: 0 18px 12px; margin-top: 1.5rem; }
             #view-home .medical-footer-accent { margin-bottom: 25px; }
             #view-home .medical-footer-inner {
                 grid-template-columns: minmax(0, 1fr);
-                gap: 27px;
-                padding-bottom: 24px;
+                gap: 24px;
+                padding-bottom: 18px;
             }
             #view-home .medical-footer-brand { grid-column: auto; }
             #view-home .medical-footer-heading { margin-bottom: 14px; }
@@ -335,6 +335,14 @@ box-shadow: none;
             #view-home > footer.site-footer.desktop-canvas { padding-left: 16px; padding-right: 16px; }
         }
     </style>
+
+<style id="medical-footer-bottom-gap-fix-20261216">
+main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
+#view-home .medical-footer-inner{align-items:start}
+#view-home .medical-footer-links{gap:13px}
+#view-home .medical-footer-bottom-note strong{color:#dbeafe;font-weight:800}
+@media(prefers-reduced-motion:reduce){#view-home .medical-footer-link,#view-home .medical-footer-contact-link{transition:none}}
+</style>
     <link rel="stylesheet" href="./css/site-feedback.css?v=feedback-realtime-20261214-2">
 
 <style id="responsive-sidebar-and-leaderboard-styles">
@@ -1158,43 +1166,42 @@ function toggleAppSidebarCollapse(){
                             <span class="medical-footer-logo-icon" aria-hidden="true"><i class="fa-solid fa-stethoscope"></i></span>
                             <span>মেডিকেল ভর্তি পরীক্ষা</span>
                         </div>
-                        <p class="medical-footer-description">
-                            মেডিকেল ভর্তি পরীক্ষার প্রস্তুতি, প্রশ্ন অনুশীলন ও নিজের অগ্রগতি যাচাই—সবকিছু এক জায়গায়। নিয়মিত অনুশীলন করুন, আত্মবিশ্বাসের সঙ্গে এগিয়ে যান।
-                        </p>
+                        <p class="medical-footer-description">মেডিকেল ভর্তি পরীক্ষার প্রস্তুতি, প্রশ্ন অনুশীলন ও নিজের অগ্রগতি যাচাই—সবকিছু এক জায়গায়। নিয়মিত অনুশীলন করুন, আত্মবিশ্বাসের সঙ্গে এগিয়ে যান।</p>
                         <div class="medical-footer-credit"><span>পরিকল্পনা ও নির্মাণে</span><strong>MD. Rakib Hasan</strong></div>
                     </div>
-
                     <div class="medical-footer-navigation">
-                        <h3 class="medical-footer-heading">Quick Navigation</h3>
+                        <h3 class="medical-footer-heading">Quick Links</h3>
                         <div class="medical-footer-links">
-                            <button type="button" class="medical-footer-link" onclick="window.app.showView('home'); window.scrollTo({top:0,behavior:'smooth'});"><i class="fa-solid fa-house" aria-hidden="true"></i><span>হোম</span></button>
+                            <button type="button" class="medical-footer-link" onclick="window.app.showView('home');window.scrollTo({top:0,behavior:'smooth'});"><i class="fa-solid fa-house" aria-hidden="true"></i><span>হোম</span></button>
                             <button type="button" class="medical-footer-link" onclick="window.app.openQuestionBank('view')"><i class="fa-solid fa-book-medical" aria-hidden="true"></i><span>প্রশ্ন ব্যাংক</span></button>
                             <button type="button" class="medical-footer-link" onclick="window.app.openQuestionBank('view')"><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span>প্র্যাকটিস</span></button>
                             <button type="button" class="medical-footer-link" onclick="window.app.setupExamQuick('model')"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>মডেল টেস্ট</span></button>
                             <button type="button" class="medical-footer-link" onclick="window.app.showPreviousYears()"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>বিগত বছরের প্রশ্ন</span></button>
                         </div>
                     </div>
-
+                    <div class="medical-footer-legal">
+                        <h3 class="medical-footer-heading">Legal &amp; Support</h3>
+                        <div class="medical-footer-links">
+                            <a href="./legal.html#privacy" class="medical-footer-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Privacy Policy</span></a>
+                            <a href="./legal.html#cookies" class="medical-footer-link"><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i><span>Cookie Policy</span></a>
+                            <a href="./legal.html#terms" class="medical-footer-link"><i class="fa-solid fa-file-contract" aria-hidden="true"></i><span>Terms of Use</span></a>
+                            <a class="medical-footer-link" href="https://t.me/rakibhasandc27" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Help &amp; Support</span></a>
+                            <button type="button" class="medical-footer-link" data-open-site-feedback><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span>Send Feedback</span></button>
+                        </div>
+                    </div>
                     <div class="medical-footer-contact">
-                        <h3 class="medical-footer-heading">Get in Touch</h3>
+                        <h3 class="medical-footer-heading">Contact</h3>
                         <div class="medical-footer-contact-list">
                             <a class="medical-footer-contact-link" href="mailto:mdrakibasfyia@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>mdrakibasfyia@gmail.com</span></a>
                             <a class="medical-footer-contact-link" href="https://www.facebook.com/profile.php?id=61579557960701" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
                             <a class="medical-footer-contact-link" href="https://github.com/serakib" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                            <a class="medical-footer-contact-link" href="https://t.me/rakibhasandc27" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Help & Support · Telegram</span></a>
                             <a class="medical-footer-contact-link" href="https://rakibhasandc27.blogspot.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-blog" aria-hidden="true"></i><span>About me</span></a>
-                            <button type="button" class="medical-footer-link" onclick="var c=document.getElementById('contact'); if(c){c.scrollIntoView({behavior:'smooth',block:'start'});}"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Contact Form</span></button>
                         </div>
                     </div>
                 </div>
-                <div class="medical-footer-legal-links" aria-label="Legal information" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px 20px;border-top:1px solid rgba(148,163,184,.22)">
-                    <a href="./legal.html#privacy" class="medical-footer-link">Privacy Policy</a>
-                    <a href="./legal.html#cookies" class="medical-footer-link">Cookie Policy</a>
-                    <a href="./legal.html#terms" class="medical-footer-link">Terms of Use</a>
-                </div>
                 <div class="medical-footer-bottom">
                     <span>© 2026 MD. Rakib Hasan. সর্বস্বত্ব সংরক্ষিত।</span>
-                    <span class="medical-footer-bottom-note"><i class="fa-solid fa-heart" aria-hidden="true"></i> <span>শেখা, অনুশীলন ও উন্নতির পথে</span></span>
+                    <span class="medical-footer-bottom-note"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>Built with care by <strong>MD. Rakib Hasan</strong></span></span>
                 </div>
             </footer>
 
@@ -2252,5 +2259,6 @@ main > .view-section.hidden { display: none !important; }
     <script src="./js/features/break-reminder.js?v=active-study-break-20261110-1" defer></script>
 <script src="./js/features/pwa.js?v=pwa-offline-20261111-1" defer></script>
 <script type="module" src="./js/features/system-tools.js?v=health-backup-20261111-1"></script>
-    <script src="./js/features/scroll-reveal.js?v=fade-up-stagger-20261216-1" defer></script>\n</body>
+    <script src="./js/features/scroll-reveal.js?v=fade-up-stagger-20261216-1" defer></script>
+</body>
 </html>
