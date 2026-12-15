@@ -2865,3 +2865,38 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
   #view-home .mat-faq-item summary,
   #view-home .mat-faq-item summary:after{transition:none}
 }
+
+/* Reveal FAQ answers inside the same panel; the row divider moves with the content. */
+@supports selector(details::details-content){
+  #view-home .mat-faq-item{
+    interpolate-size:allow-keywords;
+  }
+  #view-home .mat-faq-item::details-content{
+    block-size:0;
+    opacity:0;
+    overflow:clip;
+    transition:
+      block-size .34s cubic-bezier(.22,.61,.36,1),
+      opacity .22s ease,
+      content-visibility .34s allow-discrete;
+  }
+  #view-home .mat-faq-item[open]::details-content{
+    block-size:auto;
+    opacity:1;
+  }
+  #view-home .mat-faq-item p{
+    transform:translateY(-5px);
+    transition:transform .28s ease;
+  }
+  #view-home .mat-faq-item[open] p{
+    transform:translateY(0);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #view-home .mat-faq-item::details-content,
+  #view-home .mat-faq-item p{
+    transition:none!important;
+    transform:none!important;
+  }
+}
+
