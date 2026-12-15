@@ -3024,3 +3024,9 @@ body.lang-en :is(.mat-dashboard-heading h2,.mat-dashboard-hero h1,.mat-dashboard
   #view-question-bank .bank-option{padding:11px 12px}
   #view-question-bank .bank-load-more{width:100%}
 }
+
+body.lang-en :is(.mat-dashboard-subject small,#question-bank-count,#question-bank-pagination-label,.bank-meta,.medical-footer-credit,.mat-faq-item summary,.mat-faq-item p){
+  letter-spacing:normal;
+  word-spacing:normal;
+  font-kerning:normal;
+}
