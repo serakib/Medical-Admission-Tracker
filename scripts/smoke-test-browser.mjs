@@ -123,6 +123,20 @@ try {
   });
 
   console.log('Opening deployed site in Chromium via local proxy: ' + baseUrl.href);
+  const startupStartedAt = Date.now();
+  let questionRequestStartedAt = 0;
+  let questionRequestFinishedAt = 0;
+  await page.route('**/data/questions.json*', async route => {
+    questionRequestStartedAt = questionRequestStartedAt || Date.now();
+    // Deliberately delay the data response to prove the startup screen does not wait for it.
+    await new Promise(resolve => setTimeout(resolve, 7000));
+    await route.continue();
+  });
+  page.on('requestfinished', request => {
+    if (new URL(request.url()).pathname.endsWith('/data/questions.json')) {
+      questionRequestFinishedAt = Date.now();
+    }
+  });
   const response = await withTimeout(
     page.goto(localOrigin + '/', { waitUntil: 'commit', timeout: 15000 }),
     18000,
@@ -133,12 +147,26 @@ try {
   await page.waitForLoadState('domcontentloaded', { timeout: 8000 }).catch(error => {
     errors.push('DOM CONTENT LOADED TIMEOUT: ' + error.message);
   });
+  await page.waitForFunction(
+    () => !document.getElementById('mat-initial-entry-loader'),
+    undefined,
+    { timeout: 15000 }
+  ).catch(error => errors.push('STARTUP SPLASH DID NOT CLOSE: ' + error.message));
+  const splashHiddenAt = Date.now();
+  const splashDurationMs = splashHiddenAt - startupStartedAt;
+  const questionRequestWasPendingAtSplashExit =
+    questionRequestStartedAt > 0 && questionRequestFinishedAt === 0;
 
   await page.waitForFunction(
     () => Boolean(window.app && typeof window.app.showView === 'function'),
     undefined,
     { timeout: 10000 }
   ).catch(() => {});
+  await page.waitForFunction(
+    () => window.app?.questionsLoaded === true,
+    undefined,
+    { timeout: 18000 }
+  ).catch(error => errors.push('QUESTION BANK DID NOT FINISH BACKGROUND LOADING: ' + error.message));
   await page.waitForFunction(
     () => typeof window.MedGlobalLeague?.getRanks === 'function',
     undefined,
@@ -160,6 +188,8 @@ try {
       const el = document.getElementById('mat-initial-entry-loader');
       return Boolean(el && !el.hidden && !el.classList.contains('is-leaving'));
     })(),
+    questionBankLoaded: Boolean(window.app?.questionsLoaded),
+    questionCount: Array.isArray(window.app?.questionBank) ? window.app.questionBank.length : 0,
     title: document.title,
     dashboardNavigationExists: Boolean(document.querySelector('[data-nav-view="home"]'))
     })), 10000, 'Browser state evaluation');
@@ -182,6 +212,13 @@ try {
     'The main application never created window.app. Inspect browser errors and failed requests above.');
   assert.equal(appState.loaderVisible, false,
     'The initial splash overlay remained visible after startup or its recovery timeout.');
+  assert.ok(splashDurationMs >= 2900,
+    'The startup splash must remain visible for approximately three seconds; observed ' + splashDurationMs + 'ms.');
+  assert.equal(questionRequestWasPendingAtSplashExit, true,
+    'The startup splash should close while the deliberately delayed Question Bank request is still pending.');
+  assert.equal(appState.questionBankLoaded, true,
+    'Question Bank should finish loading in the background after the splash closes.');
+  assert.ok(appState.questionCount > 0, 'Question Bank must contain questions after background loading completes.');
   assert.equal(appState.dashboardNavigationExists, true,
     'The page did not render dashboard navigation.');
   assert.equal(appState.globalLeagueReady, true,
