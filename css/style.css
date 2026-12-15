@@ -2644,3 +2644,63 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
 }
 @media(max-width:390px){#view-home .mat-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#view-home .mat-dashboard-stat{align-items:flex-start;flex-direction:column;gap:7px}#view-home .mat-dashboard-subject-grid{gap:7px}#view-home .mat-dashboard-hero-actions{flex-direction:column;align-items:stretch}}
 @media(prefers-reduced-motion:reduce){#view-home .mat-dashboard-stat,#view-home .mat-dashboard-mode-card,#view-home .mat-dashboard-subject,#view-home .mat-dashboard-profile-link,#view-home .mat-dashboard-primary-action,#view-home .mat-dashboard-secondary-action,#view-home .mat-offline-strip>a,#view-home #mat-notification-open-dashboard{transition:none!important}#view-home .mat-dashboard-mode-card:after{transition:none!important}}
+
+
+/* Dashboard information sections: How It Works, Features and FAQ */
+#view-home .mat-info-jump-links{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;
+  margin:4px 0 8px;padding:14px;
+  border:1px solid rgba(148,163,184,.16);border-radius:18px;
+  background:rgba(15,35,52,.34);
+}
+#view-home .mat-info-jump-links a{
+  display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border-radius:999px;
+  color:var(--text-secondary,#cbd5e1);font-size:.88rem;font-weight:750;text-decoration:none;
+  border:1px solid rgba(148,163,184,.18);background:rgba(255,255,255,.035);
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+#view-home .mat-info-jump-links a:hover{color:#fff;background:rgba(13,148,136,.16);border-color:rgba(45,212,191,.42);transform:translateY(-2px)}
+#view-home .mat-info-section{padding:clamp(28px,4vw,48px) 0;scroll-margin-top:100px}
+#view-home .mat-info-heading{max-width:760px;margin:0 auto 26px;text-align:center}
+#view-home .mat-info-eyebrow{display:inline-block;margin-bottom:9px;color:#2dd4bf;font-size:.72rem;font-weight:850;letter-spacing:.16em}
+#view-home .mat-info-heading h2{margin:0;color:var(--text-primary,#f8fafc);font-size:clamp(1.65rem,3vw,2.35rem);font-weight:850;line-height:1.2}
+#view-home .mat-info-heading>p{margin:11px 0 0;color:var(--text-secondary,#94a3b8);font-size:.98rem;line-height:1.75}
+#view-home .mat-how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#view-home .mat-how-card,#view-home .mat-feature-card{
+  position:relative;min-width:0;padding:24px;border:1px solid rgba(148,163,184,.17);border-radius:20px;
+  background:linear-gradient(145deg,rgba(17,49,65,.78),rgba(13,34,51,.72));
+  box-shadow:0 12px 30px rgba(2,8,23,.10);overflow:hidden;
+  transition:transform .22s ease,border-color .22s ease,background .22s ease;
+}
+#view-home .mat-how-card:hover,#view-home .mat-feature-card:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.38);background:linear-gradient(145deg,rgba(18,65,75,.84),rgba(13,39,56,.8))}
+#view-home .mat-how-number{position:absolute;top:17px;right:20px;color:rgba(148,163,184,.28);font-size:2rem;font-weight:900;letter-spacing:-.06em}
+#view-home .mat-info-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:18px;border:1px solid rgba(45,212,191,.2);border-radius:15px;background:rgba(13,148,136,.13);color:#5eead4;font-size:1.15rem}
+#view-home .mat-how-card h3,#view-home .mat-feature-card h3{margin:0 0 9px;color:var(--text-primary,#f8fafc);font-size:1.08rem;font-weight:800}
+#view-home .mat-how-card p,#view-home .mat-feature-card p{margin:0;color:var(--text-secondary,#a8b7c8);font-size:.91rem;line-height:1.8}
+#view-home .mat-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#view-home .mat-feature-card{padding:22px}
+#view-home .mat-feature-card .mat-info-icon{width:43px;height:43px;margin-bottom:15px;border-radius:13px}
+#view-home .mat-faq-section{max-width:1000px;margin:0 auto}
+#view-home .mat-faq-list{display:grid;gap:11px}
+#view-home .mat-faq-item{border:1px solid rgba(148,163,184,.18);border-radius:15px;background:rgba(15,38,55,.62);overflow:hidden}
+#view-home .mat-faq-item summary{position:relative;display:flex;align-items:center;min-height:58px;padding:16px 52px 16px 19px;color:var(--text-primary,#f8fafc);font-size:.96rem;font-weight:750;line-height:1.5;cursor:pointer;list-style:none}
+#view-home .mat-faq-item summary::-webkit-details-marker{display:none}
+#view-home .mat-faq-item summary:after{content:"+";position:absolute;right:19px;top:50%;transform:translateY(-50%);color:#5eead4;font-size:1.45rem;font-weight:500}
+#view-home .mat-faq-item[open] summary:after{content:"−"}
+#view-home .mat-faq-item[open] summary{color:#99f6e4}
+#view-home .mat-faq-item p{margin:0;padding:0 19px 18px;color:var(--text-secondary,#a8b7c8);font-size:.91rem;line-height:1.8}
+@media(max-width:800px){
+  #view-home .mat-how-grid{grid-template-columns:1fr}
+  #view-home .mat-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #view-home .mat-how-card{padding:21px}
+}
+@media(max-width:520px){
+  #view-home .mat-feature-grid{grid-template-columns:1fr}
+  #view-home .mat-info-jump-links{gap:7px;padding:10px}
+  #view-home .mat-info-jump-links a{padding:9px 12px;font-size:.8rem}
+  #view-home .mat-info-heading>p{font-size:.9rem}
+  #view-home .mat-feature-card{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  #view-home .mat-info-jump-links a,#view-home .mat-how-card,#view-home .mat-feature-card{transition:none}
+}
