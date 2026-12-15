@@ -58,8 +58,10 @@
    <meta name="google-site-verification" content="Whw4z2el1VjMHM5cDBFOnm437TtsXUGP404Jw0I-x0w" />
     <!-- Locally built Tailwind CSS; generated during the Pages workflow. -->
     <link rel="stylesheet" href="./css/tailwind.generated.css?v=local-assets-20261111-2">
+    <!-- Preload the main application module while the browser parses the page. -->
+    <link rel="modulepreload" href="./js/vendor/app.bundle.js?v=local-firebase-modular-20261111-1">
     <!-- Firebase compat SDK is bundled locally; Firebase services still require an internet connection. -->
-    <script src="./js/vendor/firebase-compat.js?v=local-assets-20261111-1"></script>
+    <script src="./js/vendor/firebase-compat.js?v=local-assets-20261111-1" defer></script>
     <script src="./js/config/firebase-config.js"></script>
     <script src="./js/config/contact-config.js?v=contact-channel-20261214-1"></script>
     <!-- Local Font Awesome SVG sprite renderer. -->
