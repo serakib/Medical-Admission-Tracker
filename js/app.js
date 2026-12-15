@@ -49,7 +49,7 @@ class MedicalExamApp {
     constructor() {
         this.views = ['home', 'question-bank', 'practice', 'exam-intro', 'previous', 'setup', 'exam', 'result', 'review', 'profile', 'account', 'leaderboard', 'student-profile', 'syllabus', 'medical-hsc-info'];
         this.currentView = 'home';
-        this.currentTheme = localStorage.getItem('med_theme') || 'light';
+        this.currentTheme = localStorage.getItem('med_theme') || 'dark';
         this.language = 'en';
         this.previousSelectedYear = null;
         this.previousShowAnswers = false;
