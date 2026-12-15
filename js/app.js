@@ -2439,10 +2439,9 @@ window.addEventListener('student-auth-state-resolved', function () {
 const matDocumentAssetsReady = document.readyState === 'complete'
     ? Promise.resolve()
     : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
-Promise.all([
-    Promise.resolve(window.app.__initialQuestionBankPromise).catch(() => null),
-    matDocumentAssetsReady
-]).then(() => window.dispatchEvent(new Event('medical-app-ready')));
+// The splash screen waits for the document/app shell, not the question dataset.
+// Question Bank continues loading independently in the background.
+matDocumentAssetsReady.then(() => window.dispatchEvent(new Event('medical-app-ready')));
 
 /* Private per-account activity notification state adapter.
  * This reuses the modular Firestore instance already owned by the app.
