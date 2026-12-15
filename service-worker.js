@@ -194,7 +194,7 @@ self.addEventListener('fetch', event => {
         return (await cache.match(cacheKey)) ||
           (await cache.match(new URL('./index.html', self.registration.scope).href)) ||
           (await cache.match(new URL('./offline.html', self.registration.scope).href)) ||
-          new Response('অফলাইন পৃষ্ঠা পাওয়া যায়নি। আগে একবার ইন্টারনেটসহ ওয়েবসাইট খুলুন।', {
+          new Response('Offline page is unavailable. Open the website once while connected to the internet.', {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
           });
@@ -214,7 +214,7 @@ self.addEventListener('fetch', event => {
           return await fetchAndStore(cache, request, cacheKey, 'no-store');
         } catch (_) {
           return (await cache.match(cacheKey)) || new Response(
-            'প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।',
+            'Question Bank is not available offline yet. Connect to the internet and reopen the website.',
             { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
           );
         }
@@ -253,7 +253,7 @@ self.addEventListener('fetch', event => {
     try {
       return await fetchAndStore(cache, request, cacheKey, isNavigationDocument ? 'no-cache' : 'default');
     } catch (_) {
-      return new Response('এই ফাইলটি offline cache-এ নেই। ইন্টারনেট চালু করে মূল ওয়েবসাইটটি একবার খুলুন।', {
+      return new Response('This file is not available offline yet. Connect to the internet and open the main website once.', {
         status: 503,
         headers: { 'Content-Type': 'text/plain; charset=utf-8' }
       });
