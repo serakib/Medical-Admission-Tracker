@@ -1312,7 +1312,7 @@ html.dark .mat-notification-item:hover,body.dark .mat-notification-item:hover{ba
 .mat-guest-deletion-announcement h3{max-width:none;margin:10px 0 12px;text-align:left;font-size:16px;line-height:1.55}
 .mat-guest-deletion-announcement p{max-width:none;margin:9px 0 0;text-align:left;font-size:12px;line-height:1.85;color:var(--text,#334155)}
 .mat-guest-deletion-announcement p strong{color:var(--text,#0f172a);font-weight:900}
-.mat-guest-deletion-footnote{display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(217,119,6,.2;color:var(--muted,#64748b);font-size:11px;line-height:1.75;font-weight:750}
+.mat-guest-deletion-footnote{display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(217,119,6,.2);color:var(--muted,#64748b);font-size:11px;line-height:1.75;font-weight:750}
 .mat-guest-deletion-footnote i{margin-top:3px;color:#b45309;flex:0 0 auto}
 html.dark .mat-guest-deletion-announcement,body.dark .mat-guest-deletion-announcement{background:linear-gradient(145deg,rgba(217,119,6,.13),rgba(14,165,233,.06));border-color:rgba(251,191,36,.24);border-left-color:#f59e0b}
 html.dark .mat-guest-deletion-label,body.dark .mat-guest-deletion-label,html.dark .mat-guest-deletion-footnote i,body.dark .mat-guest-deletion-footnote i{color:#fbbf24}
