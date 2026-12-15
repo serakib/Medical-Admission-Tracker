@@ -2,44 +2,53 @@
 
 ## Deployment model
 
-The application remains a static GitHub Pages site. SEO assets are generated during the existing Node.js build; no runtime framework, database, Worker, Redis instance, or additional client-side JavaScript is required.
+The application remains a static GitHub Pages site. SEO metadata is delivered in HTML, and public learning guides, sitemap.xml and llms.txt are generated during the existing Node.js build. No runtime metadata request, new frontend framework, database, Worker, Redis instance, or additional client-side JavaScript is required.
 
 ## Source of truth
 
-- `seo/site-config.json` is the allowlist for indexable public pages and their editorial summaries.
-- `scripts/generate-seo-assets.mjs` generates the root `sitemap.xml` and `llms.txt`.
-- `scripts/check-seo.mjs` validates the generated files and the public-page metadata.
-- The homepage and legal page are currently the only allowlisted public pages.
+- `seo/site-config.json` is the allowlist and editorial source for public pages.
+- `scripts/generate-seo-assets.mjs` generates six static learning-guide pages, the root sitemap.xml and llms.txt.
+- `scripts/check-seo.mjs` validates configured URLs, page canonicals, metadata, JSON-LD, sitemap contents, llms.txt references and noindex exclusions.
+- The homepage and legal page are the existing public application pages.
+- The generated subject guides cover Biology, Chemistry, Physics, English and General Knowledge. A general medical-admission preparation guide explains study planning and official-source verification.
+
+## Programmatic page quality
+
+Programmatic generation is used only to produce a small allowlisted set of genuinely distinct editorial pages. Each guide has its own title, description, introduction and subject-specific sections. Topic groupings are explicitly described as general revision aids, not a definitive admission syllabus. Do not generate near-duplicate pages for every chapter, question, year or keyword.
+
+Before adding a new page:
+
+1. Confirm that it answers a distinct public learning need.
+2. Write original explanatory content and add source links for time-sensitive facts.
+3. Add the page to `programmaticPages` in `seo/site-config.json`.
+4. Ensure the page does not contain private student or account-specific information.
+5. Run `npm run build:seo` and `npm run check:seo`.
 
 ## Indexation policy
 
-Index only pages that provide distinct, useful, public information. Keep authenticated dashboards, private student profiles, account pages, internal application states, and device-local offline practice out of the sitemap. The 404 and offline pages must remain `noindex`.
+Only public pages in the configuration allowlist are included in the sitemap and llms.txt. Authenticated dashboards, private student profiles, account pages, personalized application states and device-local Offline Practice are not separate public landing pages. The 404 and offline pages remain noindex.
 
-Do not create large sets of near-duplicate subject, year, or question URLs. Add a programmatic page only after it has unique editorial content, a stable canonical URL, a clear purpose, and a valid indexation decision.
+Do not add private data, account identifiers, API credentials, tokens, backend diagnostics or student leaderboard records to public content.
 
 ## Structured data
 
-The homepage currently contains WebSite and WebApplication JSON-LD. The validation script checks JSON syntax. Add other Schema.org types only when the page visibly supports the claims they express; never add fabricated ratings, reviews, authorship, course accreditation, or admission guarantees.
+The homepage currently contains WebSite and WebApplication JSON-LD. The legal page retains its existing metadata. Generated study pages use WebPage, LearningResource and BreadcrumbList structured data that match the visible HTML. Do not add fabricated ratings, reviews, authorship, accreditation, official endorsement or admission guarantees.
 
 ## GEO content principles
 
-- Use descriptive page titles, concise summaries, semantic headings, and readable HTML.
-- Keep important educational explanations in crawlable page content rather than hiding all meaning behind client-side interactions.
-- Attribute time-sensitive admission facts to official circulars and show when they were last verified.
-- Treat `llms.txt` as a helpful site guide, not a guaranteed AI-search ranking or citation mechanism.
-- Never expose private student data, account details, API credentials, or internal diagnostics in public AI-readable files.
+- Use descriptive titles, concise summaries, semantic HTML, clear headings and source-linked explanations.
+- Keep educational guide content in static HTML so crawlers do not need client-side JavaScript to read it.
+- Attribute time-sensitive admission facts to official circulars and show verification dates when such facts are later added.
+- Treat llms.txt as a plain-text site guide, not a standard that guarantees discovery, ranking or AI citation.
+- No SEO or GEO change can guarantee appearance or citation in Google, ChatGPT, Bing or another search engine.
 
-## Performance principles
+## Performance and hosting
 
-- Generate SEO files at build time; do not add a page-load API request for metadata or sitemap content.
-- Keep the current static delivery path and avoid migrating frameworks solely for SEO.
-- Introduce Cloudflare Workers, edge rendering, or Redis only when measured requirements justify their operational cost and the hosting architecture supports them.
+- Generate static files at build time; do not add page-load API requests for metadata, guides or sitemap content.
+- Each generated guide uses small inline CSS, system fonts and no client-side JavaScript, external images or third-party runtime libraries.
+- Keep GitHub Pages as the current delivery path. Cloudflare Workers, edge rendering or Redis should be introduced only when measured requirements justify the additional infrastructure and the chosen hosting architecture supports them.
+- Add new public pages only through the allowlist; the generator validates that their output paths and canonical URLs remain inside the configured GitHub Pages site.
 
-## Adding a public page
+## Validation and deployment
 
-1. Create a useful page with server-delivered/static HTML content.
-2. Add its relative file path, URL path, title, and accurate summary to `seo/site-config.json`.
-3. Add one matching canonical URL and a unique title/description to the page.
-4. Ensure private or personalized content is not present in the public HTML.
-5. Run `npm run build:seo` and `npm run check:seo`.
-6. Review the generated sitemap and `llms.txt` before merging.
+The existing GitHub Pages workflow runs `npm test`, builds the public SEO assets, checks the allowlist and metadata, and deploys only after validation succeeds. Its existing live-site and real-browser smoke tests remain in place.
