@@ -958,7 +958,7 @@ function syncMatHeaderProfileButton(){
   var displayName=isGoogle
     ? (user.displayName||user.email&&user.email.split('@')[0]||'Student')
     : (profile.name||user.displayName||user.email&&user.email.split('@')[0]||'Student');
-  displayName=String(displayName).replace(/\\s+/g,' ').trim();
+  displayName=String(displayName).replace(/\s+/g,' ').trim();
   if(label)label.textContent=displayName;
   if(icon)icon.className='fa-regular fa-user';
   button.title='My Profile';
