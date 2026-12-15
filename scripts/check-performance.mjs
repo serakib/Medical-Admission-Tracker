@@ -41,6 +41,8 @@ assert.ok(studentAi.includes('}, 45000)'),
   'AI requests must stop waiting after the bounded 45-second timeout.');
 assert.ok(serviceWorker.includes('new URL(url.pathname, self.location.origin)'),
   'Question cache keys must ignore per-request refresh query strings.');
+assert.ok(serviceWorker.includes("request.cache === 'reload' ? 'reload' : 'no-cache'"),
+  'Background question refreshes must use HTTP revalidation instead of forced full downloads.');
 
 console.log('Performance checks passed: CSS ' + (cssBytes / 1024).toFixed(1) +
   ' KB, Firebase compat ' + (stat('js/vendor/firebase-compat.js') / 1024).toFixed(1) +
