@@ -452,9 +452,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     profile.avatar = incomingAvatar || previousAvatar;
     profile.accountType = user.accountType || (app.authUser ? 'REGISTERED' : 'GUEST');
     if (user.isAdmin != null) profile.isAdmin = user.isAdmin === true;
-    if (user.isGoldName != null) profile.isGoldName = user.isGoldName === true || profile.isAdmin === true;
-    else if (profile.isAdmin === true) profile.isGoldName = true;
-    profile.showGoldName = user.showGoldName !== false;
+    if (user.isAdmin === true) profile.isGoldName = true;
+    else if (user.isGoldName != null) profile.isGoldName = user.isGoldName === true;
+    profile.showGoldName = profile.isAdmin === true || user.showGoldName !== false;
     profile.xp = Math.max(0, Number(user.xp) || 0);
     profile.pb = Math.max(0, Number(user.pb != null ? user.pb : user.pendingPB) || 0);
     profile.pendingPB = profile.pb;
@@ -1145,6 +1145,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var boardLevel = Math.max(1, Number(accountLevelProgress && accountLevelProgress.level) ||
       Number(raw.level != null ? raw.level : raw.Level) || 1);
     var boardPoints = (selectedPeriod === 'weekly' || selectedPeriod === 'friends') ? weeklyRP : monthlyRP;
+    var isAdmin = raw.isAdmin === true || raw.IsAdmin === true || (isCurrentAccount && ownProfile.isAdmin === true);
+    var isGoldName = isAdmin || (isCurrentAccount ? ownProfile.isGoldName === true : (raw.isGoldName === true || raw.IsGoldName === true));
+    var showGoldName = isAdmin || (isCurrentAccount ? ownProfile.showGoldName !== false : (raw.showGoldName !== false && raw.ShowGoldName !== false));
     return {
       uid: id, userId: id, playerId: id,
       name: safeText(isCurrentAccount ? (ownProfile.name || ownProfile.displayName || raw.name || raw.username || raw.Name || 'Medical Student') : (raw.name || raw.username || raw.Name || 'Medical Student'), 80),
@@ -1158,13 +1161,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       address: safeText(raw.address || raw.Address || '', 160),
       showBio: raw.showBio === true || String(raw.ShowBio || '').toUpperCase() === 'TRUE',
       showAddress: raw.showAddress === true || String(raw.ShowAddress || '').toUpperCase() === 'TRUE',
-      isAdmin: raw.isAdmin === true || raw.IsAdmin === true,
-      isGoldName: isCurrentAccount
-        ? (ownProfile.isGoldName === true || ownProfile.isAdmin === true)
-        : (raw.isGoldName === true || raw.IsGoldName === true || raw.isAdmin === true || raw.IsAdmin === true),
-      showGoldName: isCurrentAccount
-        ? ownProfile.showGoldName !== false
-        : (raw.showGoldName !== false && raw.ShowGoldName !== false),
+      isAdmin: isAdmin,
+      isGoldName: isGoldName,
+      showGoldName: showGoldName,
       guestAutoDeletionAt: safeText(raw.guestAutoDeletionAt || raw.GuestAutoDeletionAt || '', 40),
       guestDeletionPending: raw.guestDeletionPending === true || raw.GuestDeletionPending === true,
       guestDeletionScheduledAt: safeText(raw.guestDeletionScheduledAt || raw.GuestDeletionScheduledAt || '', 40),
