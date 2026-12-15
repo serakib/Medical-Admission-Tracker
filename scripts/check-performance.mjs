@@ -18,16 +18,32 @@ assert.match(html, /rel=["']preconnect["'][^>]+www\.gstatic\.com/i,
 assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/i,
   'Avoid blocking remote font requests; use local/system typography.');
 
-const appBundleTag = html.match(/<script type=["']module["'] src=["']([^"']*\\/js\\/vendor\\/app\\.bundle\\.js[^"']*)["']><\\/script>/i);
-const appBundlePreload = html.match(/<link rel=["']modulepreload["'][^>]+href=["']([^"']*\\/js\\/vendor\\/app\\.bundle\\.js[^"']*)["']/i);
-assert.ok(appBundleTag, 'The main application module must remain included.');
-assert.ok(appBundlePreload, 'The main application module must be preloaded from the document head.');
-assert.equal(appBundlePreload[1], appBundleTag[1],
+const appBundleMarker = 'js/vendor/app.bundle.js';
+const appBundlePosition = html.indexOf(appBundleMarker);
+assert.ok(appBundlePosition >= 0, 'The main application module must remain included.');
+const appBundleTagStart = html.lastIndexOf('<script', appBundlePosition);
+const appBundleTagEnd = html.indexOf('>', appBundlePosition);
+const appBundleTag = html.slice(appBundleTagStart, appBundleTagEnd + 1);
+assert.ok(appBundleTag.includes('type="module"'), 'The main application bundle must remain a module script.');
+const appBundleUrl = appBundleTag.split('src="')[1]?.split('"')[0];
+assert.ok(appBundleUrl, 'The main application bundle must have a source URL.');
+
+const modulePreloadTag = html.split('\n').find(line =>
+  line.includes('rel="modulepreload"') && line.includes(appBundleMarker));
+assert.ok(modulePreloadTag, 'The main application module must be preloaded from the document head.');
+const preloadUrl = modulePreloadTag.split('href="')[1]?.split('"')[0];
+assert.equal(preloadUrl, appBundleUrl,
   'The modulepreload URL must exactly match the application script URL.');
-assert.match(html, /<script[^>]+firebase-compat\\.js[^>]+\\sdefer(?:\\s|>)/i,
+
+const firebaseCompatPosition = html.indexOf('firebase-compat.js');
+assert.ok(firebaseCompatPosition >= 0, 'The Firebase compatibility bundle must remain included.');
+const firebaseCompatTagStart = html.lastIndexOf('<script', firebaseCompatPosition);
+const firebaseCompatTagEnd = html.indexOf('>', firebaseCompatPosition);
+const firebaseCompatTag = html.slice(firebaseCompatTagStart, firebaseCompatTagEnd + 1);
+assert.ok(firebaseCompatTag.includes(' defer'),
   'The Firebase compatibility bundle must not block HTML parsing.');
-assert.ok(html.indexOf('firebase-compat.js') < html.indexOf('activity-notifications.js'),
-  'The deferred Firebase compatibility bundle must precede its deferred legacy consumer.');
+assert.ok(firebaseCompatPosition < html.indexOf('activity-notifications.js'),
+  'The deferred Firebase compatibility bundle must precede its legacy consumer.');
 
 const appSource = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
