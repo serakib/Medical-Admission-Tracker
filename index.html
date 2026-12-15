@@ -12,7 +12,8 @@
     <link rel="apple-touch-icon" href="./public/assets/favicon.svg?v=medical-mark-20261110-1">
     <title>Medical Admission Preparation &amp; MCQ Practice | Medical Admission Pro</title>
     <!-- Search engine metadata -->
-    <meta name="description" content="Prepare for medical admission with Biology, Chemistry, Physics, English and General Knowledge MCQs, timed model tests, previous-year questions, and progress tracking.">
+    <meta name="author" content="MD. Rakib Hasan">
+    <meta name="description" content="বাংলাদেশের মেডিকেল ভর্তি পরীক্ষার প্রস্তুতিতে Biology, Chemistry, Physics, English ও GK-এর MCQ Question Bank, Model Test এবং Previous Year Questions অনুশীলন করুন।">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://serakib.github.io/Medical-Admission-Tracker/">
 
@@ -21,11 +22,11 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Medical Admission Pro with Rakib">
     <meta property="og:title" content="Medical Admission Preparation &amp; MCQ Practice | Medical Admission Pro">
-    <meta property="og:description" content="Prepare for medical admission with Biology, Chemistry, Physics, English and General Knowledge MCQs, timed model tests, previous-year questions, and progress tracking.">
+    <meta property="og:description" content="বাংলাদেশের মেডিকেল ভর্তি পরীক্ষার প্রস্তুতিতে Biology, Chemistry, Physics, English ও GK-এর MCQ Question Bank, Model Test এবং Previous Year Questions অনুশীলন করুন।">
     <meta property="og:url" content="https://serakib.github.io/Medical-Admission-Tracker/">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Medical Admission Pro | Medical Admission Preparation in Bangladesh">
-    <meta name="twitter:description" content="Prepare for medical admission with Biology, Chemistry, Physics, English and General Knowledge MCQs, timed model tests, previous-year questions, and progress tracking.">
+    <meta name="twitter:description" content="বাংলাদেশের মেডিকেল ভর্তি পরীক্ষার প্রস্তুতিতে Biology, Chemistry, Physics, English ও GK-এর MCQ Question Bank, Model Test এবং Previous Year Questions অনুশীলন করুন।">
 
     <!-- Structured data: public website and educational web application -->
     <script type="application/ld+json">
@@ -33,12 +34,49 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "Person",
+          "@id": "https://serakib.github.io/Medical-Admission-Tracker/#creator",
+          "name": "MD. Rakib Hasan",
+          "url": "https://rakibhasandc27.blogspot.com/",
+          "sameAs": [
+            "https://github.com/serakib",
+            "https://rakibhasandc27.blogspot.com/"
+          ]
+        },
+        {
           "@type": "WebSite",
           "@id": "https://serakib.github.io/Medical-Admission-Tracker/#website",
           "url": "https://serakib.github.io/Medical-Admission-Tracker/",
           "name": "Medical Admission Pro with Rakib",
-          "inLanguage": "bn",
-          "description": "Medical admission preparation platform with MCQ practice, model tests, and progress tracking for students in Bangladesh."
+          "inLanguage": [
+            "bn-BD",
+            "en"
+          ],
+          "description": "বাংলাদেশের মেডিকেল ভর্তি পরীক্ষার্থীদের জন্য MCQ practice, model test এবং preparation platform.",
+          "publisher": {
+            "@id": "https://serakib.github.io/Medical-Admission-Tracker/#creator"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://serakib.github.io/Medical-Admission-Tracker/#webpage",
+          "url": "https://serakib.github.io/Medical-Admission-Tracker/",
+          "name": "Medical Admission Preparation & MCQ Practice | Medical Admission Pro",
+          "description": "বাংলাদেশের মেডিকেল ভর্তি পরীক্ষার প্রস্তুতিতে Biology, Chemistry, Physics, English ও GK-এর MCQ Question Bank, Model Test এবং Previous Year Questions অনুশীলন করুন।",
+          "inLanguage": [
+            "bn-BD",
+            "en"
+          ],
+          "isPartOf": {
+            "@id": "https://serakib.github.io/Medical-Admission-Tracker/#website"
+          },
+          "about": {
+            "@type": "Thing",
+            "name": "Medical admission exam preparation in Bangladesh"
+          },
+          "mainEntity": {
+            "@id": "https://serakib.github.io/Medical-Admission-Tracker/#application"
+          }
         },
         {
           "@type": "WebApplication",
@@ -46,9 +84,29 @@
           "name": "Medical Admission Pro with Rakib",
           "url": "https://serakib.github.io/Medical-Admission-Tracker/",
           "applicationCategory": "EducationalApplication",
-          "operatingSystem": "Any",
-          "inLanguage": "bn",
-          "description": "Prepare for medical admission with Biology, Chemistry, Physics, English, and General Knowledge MCQs, model tests, and previous-year questions."
+          "applicationSubCategory": "Medical admission test preparation",
+          "operatingSystem": "Web browser",
+          "browserRequirements": "JavaScript enabled; internet access is required for online features.",
+          "inLanguage": [
+            "bn-BD",
+            "en"
+          ],
+          "description": "বাংলাদেশের মেডিকেল ভর্তি প্রস্তুতির জন্য Biology, Chemistry, Physics, English ও General Knowledge MCQ practice, question bank, model tests এবং previous year questions.",
+          "featureList": [
+            "Subject-wise MCQ question bank",
+            "Biology, Chemistry, Physics, English and General Knowledge practice",
+            "Timed model tests",
+            "Previous-year question practice",
+            "Learning progress and performance tracking",
+            "Offline practice with previously cached questions"
+          ],
+          "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "student"
+          },
+          "creator": {
+            "@id": "https://serakib.github.io/Medical-Admission-Tracker/#creator"
+          }
         }
       ]
     }
@@ -694,13 +752,36 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         var status=document.getElementById('mat-entry-loader-status-text');
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
+        var minimumDisplayMs=3000;
+        var startedAt=Date.now();
         var finished=false;
+        var finishTimer=0;
+        var progressTimer=0;
+        var pendingMessage='Dashboard is ready...';
+        function updateProgress(){
+          var elapsed=Date.now()-startedAt;
+          var progress=Math.min(88,Math.round(88*(1-Math.exp(-elapsed/1150))));
+          if(fill)fill.style.width=progress+'%';
+          if(percent)percent.textContent=progress+'%';
+        }
+        if(overlay){
+          updateProgress();
+          progressTimer=window.setInterval(updateProgress,120);
+        }
         function finish(message){
           if(finished||!overlay)return;
+          pendingMessage=message||pendingMessage;
+          var remaining=minimumDisplayMs-(Date.now()-startedAt);
+          if(remaining>0){
+            if(!finishTimer)finishTimer=window.setTimeout(function(){finish(pendingMessage);},remaining);
+            return;
+          }
           finished=true;
+          if(progressTimer)window.clearInterval(progressTimer);
+          if(finishTimer)window.clearTimeout(finishTimer);
           if(fill)fill.style.width='100%';
           if(percent)percent.textContent='100%';
-          if(status)status.textContent=message||'Dashboard is ready...';
+          if(status)status.textContent=pendingMessage;
           if(icon)icon.className='fa-solid fa-circle-check';
           overlay.classList.add('is-leaving');
           window.setTimeout(function(){
@@ -712,8 +793,6 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           if(status)status.textContent=message;
           if(icon)icon.className='fa-solid fa-triangle-exclamation';
           console.error('[Medical Admission Tracker] Startup error:',message);
-          // Keep the diagnostic visible. Hiding this overlay after a failed app load
-          // leaves the user with a completely blank page and conceals the real failure.
         }
         window.MATInitialLoader={hide:function(){finish('Dashboard is ready...');}};
         window.addEventListener('medical-app-ready',function(){
@@ -2118,7 +2197,7 @@ function toggleAppSidebarCollapse(){
             <div class="mat-student-profile-hero">
               <div id="student-profile-avatar" class="mat-student-profile-avatar" aria-label="Student avatar"><i class="fa-solid fa-user-graduate"></i></div>
               <div class="min-w-0 flex-1">
-                <div class="min-w-0 flex flex-wrap items-center gap-2"><h1 id="student-profile-name" class="mat-student-profile-title">Student Profile</h1><span id="student-profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
+                <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="student-profile-name" class="mat-student-profile-title">Student Profile</h2><span id="student-profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
                 <p id="student-profile-college-batch" class="mat-student-profile-meta"></p>
                 <p id="student-profile-rank-level" class="mat-student-profile-meta"></p>
                 <p id="student-profile-last-active" class="mat-student-profile-meta" aria-live="polite">Last Active: —</p>
