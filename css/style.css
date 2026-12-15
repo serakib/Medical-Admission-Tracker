@@ -2360,7 +2360,7 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
 
 /* Dashboard usability repair — cache-safe layout, readable Bengali copy, and responsive controls. */
 #view-home.mat-live-dashboard{
-  width:100%;max-width:1240px;margin:0 auto;padding:8px 0 24px;
+  width:100%;max-width:1240px;margin:0 auto;padding:8px 0 0;
   display:flex;flex-direction:column;gap:26px!important;
 }
 #view-home .mat-dashboard-topline{
@@ -2605,7 +2605,7 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
 .dark #view-home .mat-dashboard-stat strong,.dark #view-home .mat-dashboard-mode-card>strong,.dark #view-home .mat-dashboard-subject strong{color:var(--text,#f1f5f9)}
 @media(max-width:1150px){#view-home .mat-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#view-home .mat-dashboard-subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#view-home .mat-dashboard-hero-art{right:1%;opacity:.58}}
 @media(max-width:760px){
-#view-home.mat-live-dashboard{gap:19px!important;padding:5px 0 24px}
+#view-home.mat-live-dashboard{gap:19px!important;padding:5px 0 0}
 #view-home .mat-dashboard-topline{align-items:flex-start;flex-direction:column;gap:13px}
 #view-home .mat-dashboard-heading h2{font-size:clamp(23px,6vw,30px)}
 #view-home .mat-dashboard-heading p{font-size:12px}
