@@ -111,20 +111,16 @@ async function refreshCachedEntry(cache, request, cacheKey = request) {
 }
 
 async function refreshAllCachedAssets() {
-  const jobs = [];
-  for (const cacheName of [SHELL_CACHE, DATA_CACHE]) {
-    const cache = await caches.open(cacheName);
-    const requests = await cache.keys();
-    for (const request of requests) {
-      const url = new URL(request.url);
-      if (url.origin !== self.location.origin) continue;
-      if (cacheName === SHELL_CACHE && url.pathname !== new URL('./', self.registration.scope).pathname &&
-          url.pathname !== new URL('./index.html', self.registration.scope).pathname &&
-          !STATIC_FILE_RE.test(url.pathname) && !/\.html?$/i.test(url.pathname)) continue;
-      const cacheKey = cacheName === DATA_CACHE ? canonicalDataRequest(request) : request;
-      jobs.push(() => refreshCachedEntry(cache, request, cacheKey));
-    }
-  }
+  // Re-read the current HTML/CSS references so newly deployed assets are prefetched too.
+  const assets = await discoverAppAssets();
+  const shellCache = await caches.open(SHELL_CACHE);
+  const dataCache = await caches.open(DATA_CACHE);
+  const jobs = assets.map(asset => async () => {
+    const isData = isQuestionData(asset);
+    const cache = isData ? dataCache : shellCache;
+    const cacheKey = isData ? canonicalDataRequest(asset) : asset;
+    await refreshCachedEntry(cache, asset, cacheKey);
+  });
 
   // Keep background network pressure controlled; a failed file keeps its old cache.
   const concurrency = 4;
