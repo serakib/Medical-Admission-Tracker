@@ -50,7 +50,7 @@ class MedicalExamApp {
         this.views = ['home', 'question-bank', 'practice', 'exam-intro', 'previous', 'setup', 'exam', 'result', 'review', 'profile', 'account', 'leaderboard', 'student-profile', 'syllabus', 'medical-hsc-info'];
         this.currentView = 'home';
         this.currentTheme = localStorage.getItem('med_theme') || 'light';
-        this.language = 'bn';
+        this.language = 'en';
         this.previousSelectedYear = null;
         this.previousShowAnswers = false;
         this.preparedExam = null;
@@ -58,6 +58,10 @@ class MedicalExamApp {
         this.bankSubject = 'all';
         this.bankYear = 'all';
         this.bankSearch = '';
+        this.bankPageSize = 25;
+        this.bankVisibleCount = 25;
+        this.bankRenderedCount = 0;
+        this.__bankFilterSignature = null;
         this.practiceIndex = 0;
         this.practiceSession = null;
         this.practiceTimerInterval = null;
@@ -125,7 +129,7 @@ class MedicalExamApp {
 
         this.__initialQuestionBankPromise.then(
             () => window.dispatchEvent(new CustomEvent('medical-initial-data-ready', { detail: { success: true } })),
-            error => window.dispatchEvent(new CustomEvent('medical-initial-data-ready', { detail: { success: false, message: error?.message || 'প্রশ্ন ব্যাংক লোড করা যায়নি' } }))
+            error => window.dispatchEvent(new CustomEvent('medical-initial-data-ready', { detail: { success: false, message: error?.message || 'Question Bank could not be loaded' } }))
         );
 
         // Keep the site interactive while the question bank and account data refresh.
@@ -171,7 +175,7 @@ class MedicalExamApp {
             safeRun('subject counts after question error', () => this.updateSubjectCountsUI());
             safeRun('exam setup after question error', () => this.updateSetupUI());
             safeRun('practice browser after question error', () => this.renderPracticeBrowser());
-            this.setDataStatus('error', loadError?.message || 'questions.json লোড করা যায়নি।');
+            this.setDataStatus('error', loadError?.message || 'questions.json could not be loaded.');
         });
 
         // The first screen is ready only after the local question dataset has settled.
@@ -191,10 +195,10 @@ class MedicalExamApp {
             this.__dataStatusHideTimer = null;
         }
         el.className = 'question-data-status-banner';
-        const refreshButton = '<button type="button" class="question-data-refresh-btn" onclick="window.app.refreshQuestionBank()" aria-label="সর্বশেষ প্রশ্ন, উত্তর ও ব্যাখ্যা রিফ্রেশ করুন"><i class="fa-solid fa-rotate"></i><span>Refresh Questions</span></button>';
+        const refreshButton = '<button type="button" class="question-data-refresh-btn" onclick="window.app.refreshQuestionBank()" aria-label="Refresh the latest questions, answers, and explanations"><i class="fa-solid fa-rotate"></i><span>Refresh Questions</span></button>';
         if (state === 'ready') {
             el.classList.add('is-success');
-            el.innerHTML = '<span class="question-data-status-icon"><i class="fa-solid fa-circle-check"></i></span><span><strong>প্রশ্ন সফলভাবে লোড হয়েছে!</strong><small>সর্বশেষ প্রশ্ন, উত্তর ও ব্যাখ্যা আপডেট হয়েছে</small></span><span class="question-data-status-check"><i class="fa-solid fa-check"></i></span>';
+            el.innerHTML = '<span class="question-data-status-icon"><i class="fa-solid fa-circle-check"></i></span><span><strong>Questions loaded successfully!</strong><small>Questions, answers, and explanations are up to date.</small></span><span class="question-data-status-check"><i class="fa-solid fa-check"></i></span>';
             el.classList.remove('hidden');
             this.__dataStatusHideTimer = setTimeout(() => {
                 el.classList.add('is-leaving');
@@ -205,10 +209,10 @@ class MedicalExamApp {
         el.classList.remove('hidden', 'is-leaving');
         if (state === 'loading') {
             el.classList.add('is-loading');
-            el.innerHTML = '<span class="question-data-status-icon"><i class="fa-solid fa-arrows-rotate question-loading-spin"></i></span><span><strong>প্রশ্ন লোড হচ্ছে...</strong><small>সর্বশেষ প্রশ্ন, উত্তর ও ব্যাখ্যা আনা হচ্ছে</small></span><span class="question-loading-dots"><i></i><i></i><i></i></span>';
+            el.innerHTML = '<span class="question-data-status-icon"><i class="fa-solid fa-arrows-rotate question-loading-spin"></i></span><span><strong>Loading questions...</strong><small>Fetching the latest questions, answers, and explanations...</small></span><span class="question-loading-dots"><i></i><i></i><i></i></span>';
         } else {
             el.classList.add('is-error');
-            el.innerHTML = `<span class="question-data-status-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span><strong>প্রশ্ন লোড করা যায়নি</strong><small>${this.escapeHtml(message || 'প্রশ্ন ব্যাংক লোড করা যায়নি।')}</small></span>${refreshButton}`;
+            el.innerHTML = `<span class="question-data-status-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span><strong>Could not load questions</strong><small>${this.escapeHtml(message || 'Question Bank could not be loaded।')}</small></span>${refreshButton}`;
         }
     }
 
@@ -235,7 +239,7 @@ class MedicalExamApp {
             this.setDataStatus('ready');
         } catch (error) {
             console.error('Question bank refresh failed:', error);
-            this.setDataStatus('error', error.message || 'সর্বশেষ প্রশ্ন লোড করা যায়নি।');
+            this.setDataStatus('error', error.message || 'সর্বশেষ Could not load questions।');
         } finally {
             this.__questionRefreshInProgress = false;
             const currentButton = document.querySelector('.question-data-refresh-btn');
@@ -302,14 +306,14 @@ class MedicalExamApp {
 
             const raw = await response.json();
             if (!Array.isArray(raw)) {
-                throw new Error('questions.json-এ একটি JSON array থাকতে হবে।');
+                throw new Error('questions.json must contain a JSON array.');
             }
 
             const normalized = raw.map((q, index) => this.normalizeQuestion(q, index))
                 .filter(Boolean);
 
             if (!normalized.length) {
-                throw new Error('questions.json-এ কোনো বৈধ প্রশ্ন পাওয়া যায়নি।');
+                throw new Error('No valid questions were found in questions.json.');
             }
 
             this.questionBank = normalized;
@@ -317,7 +321,7 @@ class MedicalExamApp {
             this.populateYearFilter();
         } catch (error) {
             if (controller.signal.aborted) {
-                throw new Error('প্রশ্ন ব্যাংক লোড হতে ১৫ সেকেন্ডের বেশি সময় লাগছে। সংযোগ বা questions.json-এর response body পরীক্ষা করতে হবে।');
+                throw new Error('Question Bank is taking longer than 15 seconds to load. Check your connection and the questions.json response.');
             }
             throw error;
         } finally {
@@ -732,15 +736,15 @@ class MedicalExamApp {
         return map[code] || error?.message || 'Authentication ব্যর্থ হয়েছে।';
     }
 
-    t(en, bn) { return bn ?? en; }
+    t(en, bn) { return this.language === 'en' ? (en ?? bn) : (bn ?? en); }
     applyLanguage() {
-        document.documentElement.lang = 'bn';
-        document.body.classList.remove('lang-en');
+        document.documentElement.lang = 'en';
+        document.body.classList.add('lang-en');
     }
     localizedSubject(subject) { const m={biology:'Biology',chemistry:'Chemistry',physics:'Physics',english:'English',gk:'General Knowledge'}; return m[subject]||subject; }
     localizedSource(source) { if(/previous|verified/i.test(source)) return 'Previous Year'; if(/model/i.test(source)) return 'Model Test'; return source; }
-    getLocalizedQuestionText(q) { return q.question; }
-    getLocalizedOption(q,i) { const key='ABCD'[i]; return Array.isArray(q.options) ? (q.options[i]||'') : (q.options?.[key]||''); }
+    getLocalizedQuestionText(q) { return this.language === 'en' && q.question_en ? q.question_en : q.question; }
+    getLocalizedOption(q,i) { const key='ABCD'[i]; if(this.language === 'en' && Array.isArray(q.options_en) && q.options_en[i]) return q.options_en[i]; return Array.isArray(q.options) ? (q.options[i]||'') : (q.options?.[key]||''); }
 
     renderQuestionIfCurrent(idx){ if(this.examState.currentIndex===idx && this.examActive) this.renderQuestion(); else if(!document.getElementById('view-previous')?.classList.contains('hidden')) this.renderPreviousQuestions(); }
 
@@ -914,6 +918,7 @@ class MedicalExamApp {
     // Question Bank + Practice
     openQuestionBank(mode='view'){
         this.bankMode=mode; this.bankSearch=''; this.bankSubject='all'; this.bankYear='all';
+        this.bankVisibleCount=this.bankPageSize; this.bankRenderedCount=0; this.__bankFilterSignature=null;
         this.showView(mode==='practice'?'practice':'question-bank');
         if(mode==='practice'){ this.startPractice(); return; }
         // Startup already refreshes the bank globally. Reuse that result instead of
@@ -926,7 +931,7 @@ class MedicalExamApp {
                     this.renderPracticeBrowser(); this.renderQuestionBank();
                 }
             }).catch(error=>{
-                this.setDataStatus('error',error.message||'প্রশ্ন ব্যাংক লোড করা যায়নি।');
+                this.setDataStatus('error',error.message||'Question Bank could not be loaded।');
                 // The startup promise stays rejected after a failed first request.
                 // Retry with a fresh request when the visitor opens Question Bank.
                 if(!this.questionsLoaded) this.refreshQuestionBank();
@@ -942,12 +947,114 @@ class MedicalExamApp {
         if(this.bankSearch.trim()){const s=this.bankSearch.trim().toLowerCase();qs=qs.filter(q=>[q.question,q.question_bn,q.question_en,q.source,q.subject,q.year].join(' ').toLowerCase().includes(s));}
         return qs;
     }
-    renderQuestionBank(){
-        const list=document.getElementById('question-bank-list'); if(!list)return; const qs=this.getFilteredBank();
-        const count=document.getElementById('question-bank-count'); if(count)count.textContent=this.t(`${qs.length} questions`,`মোট ${qs.length}টি প্রশ্ন`);
-        list.innerHTML='';
-        qs.forEach((q,i)=>{const card=document.createElement('article');card.className='bank-card';const opts=q.options.map((o,j)=>`<div class="bank-option"><b>${'ABCD'[j]}</b><span>${this.escapeHtml(this.getLocalizedOption(q,j))}</span></div>`).join('');card.innerHTML=`<div class="bank-meta"><span>${this.escapeHtml(this.localizedSubject(q.subject))}</span><span>${this.escapeHtml(q.year||this.t('practice','Practice'))}</span></div><h3>${i+1}. ${this.escapeHtml(this.getLocalizedQuestionText(q))}</h3><div class="bank-options">${opts}</div><button class="bank-answer-btn" type="button">${this.t('Show Answer','উত্তর দেখুন')}</button><div class="bank-answer hidden"><strong>${this.t('Correct Answer','সঠিক উত্তর')}:</strong> ${q.correctAnswer}<br>${this.escapeHtml(this.language==='en'?(q.explanation_en||q.explanation||''):(q.explanation||''))}</div>`;card.querySelector('.bank-answer-btn').onclick=()=>{const a=card.querySelector('.bank-answer');a.classList.toggle('hidden');card.querySelector('.bank-answer-btn').textContent=a.classList.contains('hidden')?this.t('Show Answer','উত্তর দেখুন'):this.t('Hide Answer','উত্তর লুকান')};list.appendChild(card);});
-        if(!qs.length)list.innerHTML=`<div class="empty-state"><i class="fa-solid fa-magnifying-glass"></i><h3>${this.t('No questions found','কোনো প্রশ্ন পাওয়া যায়নি')}</h3><p>${this.t('Try another filter or search term.','অন্য filter বা search ব্যবহার করুন।')}</p></div>`;
+    renderQuestionBank(append = false){
+        const list = document.getElementById('question-bank-list');
+        if (!list) return;
+
+        const questions = this.getFilteredBank();
+        const filterSignature = [this.bankSubject, this.bankYear, this.bankSearch.trim().toLowerCase()].join('|');
+        if (filterSignature !== this.__bankFilterSignature) {
+            this.__bankFilterSignature = filterSignature;
+            this.bankVisibleCount = this.bankPageSize;
+            this.bankRenderedCount = 0;
+            append = false;
+        }
+
+        const startIndex = append ? this.bankRenderedCount : 0;
+        const visibleCount = Math.min(this.bankVisibleCount, questions.length);
+        const count = document.getElementById('question-bank-count');
+        if (count) {
+            count.textContent = this.t(
+                `Showing ${visibleCount} of ${questions.length} questions`,
+                `${visibleCount} / ${questions.length} questions`
+            );
+        }
+
+        if (!append) list.replaceChildren();
+        const fragment = document.createDocumentFragment();
+
+        for (let index = startIndex; index < visibleCount; index++) {
+            const question = questions[index];
+            const card = document.createElement('article');
+            const answerId = `bank-answer-${index + 1}`;
+            card.className = 'bank-card';
+
+            const options = question.options.map((option, optionIndex) =>
+                `<div class="bank-option"><b>${'ABCD'[optionIndex]}</b><span lang="bn">${this.escapeHtml(this.getLocalizedOption(question, optionIndex))}</span></div>`
+            ).join('');
+
+            const explanation = this.language === 'en'
+                ? (question.explanation_en || question.explanation || '')
+                : (question.explanation_bn || question.explanation || '');
+            const explanationLanguage = this.language === 'en' && question.explanation_en ? 'en' : 'bn';
+
+            card.innerHTML = `
+                <div class="bank-meta">
+                    <span>${this.escapeHtml(this.localizedSubject(question.subject))}</span>
+                    <span>${this.escapeHtml(question.year || this.t('Practice', 'Practice'))}</span>
+                </div>
+                <h3 lang="bn">${index + 1}. ${this.escapeHtml(this.getLocalizedQuestionText(question))}</h3>
+                <div class="bank-options">${options}</div>
+                <button class="bank-answer-btn" type="button" aria-expanded="false" aria-controls="${answerId}">
+                    ${this.t('Show Answer', 'Show Answer')}
+                </button>
+                <div id="${answerId}" class="bank-answer hidden">
+                    <strong>${this.t('Correct Answer', 'Correct Answer')}:</strong> ${question.correctAnswer}
+                    <br><span lang="${explanationLanguage}">${this.escapeHtml(explanation)}</span>
+                </div>`;
+
+            const answerButton = card.querySelector('.bank-answer-btn');
+            const answerPanel = card.querySelector('.bank-answer');
+            answerButton.addEventListener('click', () => {
+                const expanded = answerPanel.classList.toggle('hidden') === false;
+                answerButton.setAttribute('aria-expanded', String(expanded));
+                answerButton.textContent = expanded
+                    ? this.t('Hide Answer', 'Hide Answer')
+                    : this.t('Show Answer', 'Show Answer');
+            });
+            fragment.appendChild(card);
+        }
+
+        if (!questions.length) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>${this.t('No questions found', 'No questions found')}</h3>
+                    <p>${this.t('Try another filter or search term.', 'Try another filter or search term.')}</p>
+                </div>`;
+        } else if (fragment.childNodes.length) {
+            list.appendChild(fragment);
+        }
+
+        this.bankRenderedCount = visibleCount;
+        const pagination = document.getElementById('question-bank-pagination');
+        const paginationLabel = document.getElementById('question-bank-pagination-label');
+        const loadMoreButton = document.getElementById('question-bank-load-more');
+        if (pagination) pagination.hidden = !questions.length || visibleCount >= questions.length;
+        if (paginationLabel) {
+            paginationLabel.textContent = this.t(
+                `Showing ${visibleCount} of ${questions.length} questions`,
+                `Showing ${visibleCount} of ${questions.length} questions`
+            );
+        }
+        if (loadMoreButton) {
+            const remaining = Math.max(0, questions.length - visibleCount);
+            loadMoreButton.textContent = this.t(
+                `Load ${Math.min(this.bankPageSize, remaining)} More Questions`,
+                `Load ${Math.min(this.bankPageSize, remaining)} More Questions`
+            );
+            loadMoreButton.setAttribute('aria-label', this.t(
+                `Load more questions. ${remaining} remaining.`,
+                `Load more questions. ${remaining} remaining.`
+            ));
+        }
+    }
+
+    loadMoreBankQuestions(){
+        const total = this.getFilteredBank().length;
+        if (this.bankVisibleCount >= total) return;
+        this.bankVisibleCount = Math.min(total, this.bankVisibleCount + this.bankPageSize);
+        this.renderQuestionBank(true);
     }
 
     // Browser mode is independent of quiz mode. It never starts a timer or marks answers.
@@ -957,7 +1064,7 @@ class MedicalExamApp {
         const countEl=document.getElementById('practice-browser-count');
         if(!this.questionsLoaded || !this.questionBank.length){
             list.innerHTML=`<div class="empty-state"><i class="fa-solid fa-book-open"></i><h3>${this.t('Questions are loading','প্রশ্ন লোড হচ্ছে')}</h3><p>${this.t('Check that questions.json is available if this message remains.','এই বার্তা থেকে গেলে questions.json ফাইলটি আছে কি না দেখুন।')}</p></div>`;
-            if(countEl)countEl.textContent=this.t('Loading questions…','প্রশ্ন লোড হচ্ছে…');
+            if(countEl)countEl.textContent=this.t('Loading questions…','Loading questions…');
             return;
         }
         const questions=[...this.questionBank];
@@ -994,7 +1101,7 @@ class MedicalExamApp {
 
     startPracticeFromBrowser(){
         if(!this.questionsLoaded || !this.questionBank.length){
-            this.showDataError('প্রশ্ন ব্যাংক এখনো লোড হয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।');
+            this.showDataError('Question Bank has not loaded yet. কিছুক্ষণ পরে আবার চেষ্টা করুন।');
             return;
         }
         this.openQuestionBank('practice');
@@ -1523,7 +1630,7 @@ class MedicalExamApp {
     startExamWithConfig() { this.prepareExamFromSetup(); }
 
     prepareExamFromSetup() {
-        if (!this.questionsLoaded || !this.questionBank.length) { this.showDataError('প্রশ্ন ব্যাংক এখনো লোড হয়নি।'); return; }
+        if (!this.questionsLoaded || !this.questionBank.length) { this.showDataError('Question Bank has not loaded yet.'); return; }
         const selectedYear = this.setup.mode === 'previousQuiz'
             ? this.previousSelectedYear
             : (document.getElementById('setup-year')?.value || 'all');
