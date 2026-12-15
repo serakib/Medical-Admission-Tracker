@@ -32,7 +32,7 @@ for (const page of config.publicPages) {
     if (canonical !== expected) failures.push(`${page.path}: canonical mismatch; expected ${expected}, got ${canonical}`);
   }
   if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) failures.push(`${page.path}: missing title.`);
-  const h1Count = [...html.matchAll(/<h1\\b[^>]*>[\\s\\S]*?<\\/h1>/gi)].length;
+  const h1Count = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)].length;
   if (h1Count !== 1) failures.push(`${page.path}: expected exactly one descriptive H1, found ${h1Count}.`);
   if (!/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']{30,}["'][^>]*>/i.test(html)) failures.push(`${page.path}: missing or too-short meta description.`);
   for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
