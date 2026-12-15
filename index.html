@@ -454,6 +454,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
 
 /* Desktop dropdown: match the supplied two-section reference panel. */
 @media(min-width:1024px){
+  .mat-header-menu-compact{width:min(520px,calc(100vw - 48px));grid-template-columns:minmax(0,1fr)}
   .mat-header-menu{
     width:min(795px,calc(100vw - 48px));
     grid-template-columns:minmax(0,1fr) 288px;
