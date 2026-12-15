@@ -2124,7 +2124,7 @@ class MedicalExamApp {
         set('dash-total-exams',attempts); set('prog-total-attempts',attempts); set('dash-best-score',best.toFixed(2)); set('prog-best-score',best.toFixed(2)); set('dash-avg-accuracy',`${avgAcc.toFixed(1)}%`); set('prog-avg-accuracy',`${avgAcc.toFixed(1)}%`); set('prog-avg-score',avgScore.toFixed(2));
         const isGoogleLogin=!!(this.authUser?.providerData||[]).some(provider=>provider?.providerId==='google.com');
         const profileAccountType=String(this.profile?.accountType||'').toUpperCase();
-        const isRegisteredProfile=!!(this.authUser&&!this.authUser.isAnonymous&&profileAccountType!=='GUEST');
+        const isRegisteredProfile=!!(this.authUser&&(profileAccountType==='REGISTERED'||!this.authUser.isAnonymous));
         const profileName=isRegisteredProfile?String(
             isGoogleLogin
                 ? (this.authUser.displayName||this.authUser.email?.split('@')[0]||'Student')
