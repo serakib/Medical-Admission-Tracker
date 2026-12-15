@@ -17,5 +17,27 @@ assert.match(html, /rel=["']preconnect["'][^>]+www\.gstatic\.com/i,
   'Firebase SDK origin should be preconnected to reduce connection setup latency.');
 assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/i,
   'Avoid blocking remote font requests; use local/system typography.');
-console.log('Performance budgets passed: generated CSS ' + (cssBytes / 1024).toFixed(1) +
-  ' KB, Firebase compat bundle ' + (stat('js/vendor/firebase-compat.js') / 1024).toFixed(1) + ' KB.');
+const appSource = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+const studentAi = fs.readFileSync(path.join(root, 'js', 'features', 'student-ai.js'), 'utf8');
+
+assert.match(appSource, /async loadQuestionBank\\(forceRefresh = false\\)/,
+  'Question Bank startup must use the cache-aware loader.');
+assert.match(appSource, /cache: forceRefresh \\? 'reload' : 'default'/,
+  'Only an explicit Question Bank refresh should bypass the browser cache.');
+assert.match(appSource, /await this\\.loadQuestionBank\\(true\\)/,
+  'The manual Question Bank refresh must request a fresh response.');
+assert.match(serviceWorker, /request\\.cache !== 'reload'/,
+  'The service worker must serve cached question data on ordinary startup.');
+assert.match(serviceWorker, /event\\.waitUntil\\(refreshPromise\\)/,
+  'Cached question data must refresh in the background.');
+assert.match(studentAi, /function renderAssistantMessage\\(row, fullText\\)/,
+  'AI answers must render directly after the response arrives.');
+assert.doesNotMatch(studentAi, /setTimeout\\(tick,\\s*STREAM_CHUNK_MS\\)/,
+  'AI response rendering must not add artificial typing delay.');
+assert.match(studentAi, /signal: controller\\.signal/,
+  'AI requests must have a cancellable timeout.');
+
+console.log('Performance checks passed: CSS ' + (cssBytes / 1024).toFixed(1) +
+  ' KB, Firebase compat ' + (stat('js/vendor/firebase-compat.js') / 1024).toFixed(1) +
+  ' KB, cache-aware Question Bank, and immediate AI response rendering.');

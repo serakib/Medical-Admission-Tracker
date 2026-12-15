@@ -219,7 +219,7 @@ class MedicalExamApp {
         }
         this.setDataStatus('loading');
         try {
-            await this.loadQuestionBank();
+            await this.loadQuestionBank(true);
             this.updateSubjectCountsUI();
             this.updateSetupUI();
             this.renderPracticeBrowser();
@@ -239,16 +239,20 @@ class MedicalExamApp {
         }
     }
 
-    async loadQuestionBank() {
-        const cacheBuster = `?v=${Date.now()}`;
+    async loadQuestionBank(forceRefresh = false) {
+        const requestUrl = forceRefresh
+            ? `./data/questions.json?v=${Date.now()}`
+            : './data/questions.json';
         const controller = new AbortController();
         // Keep the timeout active through response.json(); fetch() alone only covers
         // receiving the response headers, not necessarily reading the response body.
         const timeoutId = setTimeout(() => controller.abort(), 15000);
 
         try {
-            const response = await fetch(`./data/questions.json${cacheBuster}`, {
-                cache: 'no-store',
+            const response = await fetch(requestUrl, {
+                // Startup can use the service-worker cache immediately. The explicit
+                // Refresh action bypasses it and requests the newest published bank.
+                cache: forceRefresh ? 'reload' : 'default',
                 headers: { 'Accept': 'application/json' },
                 signal: controller.signal
             });

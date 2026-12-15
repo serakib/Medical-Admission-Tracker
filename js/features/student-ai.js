@@ -20,7 +20,6 @@
     var WORKER_URL = 'https://medical-admission-tracker.asrafuldcg.workers.dev/chat';
     var MAX_CHARS = 4000;
     var MAX_HISTORY = 12;         // how many past messages we send as context
-    var STREAM_CHUNK_MS = 12;     // typing animation speed
     var MIN_REQUEST_GAP_MS = 800; // rate-limit between sends
 
     /* System prompt — sent on every request so the AI behaves like
@@ -224,33 +223,11 @@
     /* -------------------- STREAMING / TYPING SIMULATION -------------------- */
     /* We simulate typing because the Worker returns the full response at once.
      * This gives users a ChatGPT/DeepSeek-like feel. */
-    function typeOutMessage(row, fullText) {
-        return new Promise(function (resolve) {
-            var body = row.querySelector('.sls-message-body');
-            if (!body) return resolve();
-
-            // Render markdown fully at the end — for the typing phase we
-            // progressively reveal the raw text then swap in markdown.
-            var i = 0;
-            var step = Math.max(2, Math.ceil(fullText.length / 240)); // ~240 frames
-            body.innerHTML = '';
-
-            function tick() {
-                if (i >= fullText.length) {
-                    // Final markdown render
-                    body.innerHTML = renderMarkdown(fullText);
-                    scrollToBottom();
-                    resolve();
-                    return;
-                }
-                var chunk = fullText.slice(i, i + step);
-                i += step;
-                body.textContent += chunk;
-                scrollToBottom();
-                setTimeout(tick, STREAM_CHUNK_MS);
-            }
-            tick();
-        });
+    function renderAssistantMessage(row, fullText) {
+        var body = row && row.querySelector('.sls-message-body');
+        if (!body) return;
+        body.innerHTML = renderMarkdown(fullText);
+        scrollToBottom();
     }
 
     /* -------------------- SEND MESSAGE -------------------- */
@@ -285,10 +262,16 @@
             .concat([{ role: 'user', content: question }]);
 
         var startedAt = Date.now();
+        var controller = new AbortController();
+        var requestTimeout = window.setTimeout(function () {
+            controller.abort();
+        }, 45000);
+
         try {
             var response = await fetch(WORKER_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
+                signal: controller.signal,
                 body: JSON.stringify({
                     messages: requestMessages,
                     max_tokens: 2048,
@@ -318,10 +301,11 @@
                         : '';
             if (!reply) throw new Error('AI কোনো উত্তর ফেরত দেয়নি।');
 
-            // Remove loading placeholder and stream-in
+            // Render the completed response immediately; do not add artificial
+            // client-side typing time after the model has already responded.
             if (waiting) waiting.remove();
             var assistantRow = appendMessage('assistant', '');
-            await typeOutMessage(assistantRow, reply);
+            renderAssistantMessage(assistantRow, reply);
 
             // Save to history
             history.push({ role: 'user', content: question });
@@ -334,13 +318,16 @@
             setStatus('উত্তর পাওয়া গেছে · ' + elapsed + 's');
         } catch (error) {
             if (waiting) waiting.remove();
-            var note = (error && error.message) ? error.message : 'Network error হয়েছে।';
+            var note = error && error.name === 'AbortError'
+                ? '৪৫ সেকেন্ডেও AI response আসেনি। কিছুক্ষণ পরে আবার চেষ্টা করুন।'
+                : ((error && error.message) ? error.message : 'Network error হয়েছে।');
             appendMessage('assistant',
                 '**দুঃখিত, এখন উত্তর পাওয়া যায়নি।**\n\n' + note +
                 '\n\n> পরামর্শ: ইন্টারনেট চেক করুন, অথবা আবার চেষ্টা করুন।');
             setStatus('AI service-এ যোগাযোগ করা যায়নি।', true);
             console.error('[Student Life Support]', error);
         } finally {
+            window.clearTimeout(requestTimeout);
             setBusy(false);
             if (input) input.focus();
         }

@@ -3,8 +3,8 @@
  * Authentication, Firebase, Apps Script and all POST requests always use the network.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v4';
-const DATA_CACHE = CACHE_PREFIX + 'data-v1';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v5';
+const DATA_CACHE = CACHE_PREFIX + 'data-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -68,13 +68,30 @@ self.addEventListener('fetch', event => {
   if (isQuestionData) {
     event.respondWith((async () => {
       const cache = await caches.open(DATA_CACHE);
+      const cacheKey = new Request(new URL(url.pathname, self.location.origin).href);
+      const cached = await cache.match(cacheKey);
+
+      // An explicit Refresh from the app uses cache: 'reload'. All normal
+      // startup reads can return the cached question bank without waiting
+      // for the network; a fresh copy is fetched for the next visit.
+      if (cached && request.cache !== 'reload') {
+        const refreshPromise = fetch(new Request(request, { cache: 'reload' }))
+          .then(async response => {
+            if (response.ok) await cache.put(cacheKey, response.clone());
+          })
+          .catch(() => {});
+        event.waitUntil(refreshPromise);
+        return cached;
+      }
+
       try {
-        const response = await fetch(request);
-        if (response.ok) await cache.put(request, response.clone());
+        const response = await fetch(request, { cache: 'reload' });
+        if (response.ok) await cache.put(cacheKey, response.clone());
         return response;
       } catch (_) {
-        const cached = await cache.match(request);
-        if (cached) return cached;
+        // A manual Refresh must report a real network failure rather than
+        // silently claiming that the cached copy is the newest version.
+        if (cached && request.cache !== 'reload') return cached;
         return new Response('প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।', {
           status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }
