@@ -3030,3 +3030,47 @@ body.lang-en :is(.mat-dashboard-subject small,#question-bank-count,#question-ban
   word-spacing:normal;
   font-kerning:normal;
 }
+
+/* MAT INTERACTION POLISH — VISUAL-ONLY: no content, placement, or dimensions changed. */
+#view-home .mat-dashboard-hero{transform-style:preserve-3d;transition:box-shadow .48s cubic-bezier(.2,.7,.25,1),border-color .35s ease}
+#view-home .mat-dashboard-hero::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.085) 48%,transparent 68%);transform:translate3d(-110%,0,0);transition:transform .95s cubic-bezier(.2,.65,.3,1)}
+#view-home .mat-dashboard-hero-art,#view-home .mat-dashboard-hero-emblem{transform-style:preserve-3d}
+#view-home .mat-dashboard-hero-art{transition:filter .55s ease,transform .65s cubic-bezier(.2,.7,.25,1)}
+#view-home .mat-dashboard-hero-emblem{transition:filter .45s ease,transform .55s cubic-bezier(.2,.7,.25,1)}
+#view-home .mat-dashboard-hero-glow{animation:matInteractionGlow 13s ease-in-out infinite alternate}
+#view-home .mat-dashboard-stat,#view-home .mat-dashboard-mode-card,#view-home .mat-dashboard-subject,#view-home .mat-how-card,#view-home .mat-feature-card,#view-question-bank .bank-card{transform-style:preserve-3d;backface-visibility:hidden;transition:transform .42s cubic-bezier(.2,.7,.25,1),box-shadow .42s ease,border-color .32s ease}
+#view-home .mat-stat-icon,#view-home .mat-mode-icon,#view-home .mat-dashboard-subject>span,#view-home .mat-info-icon{transform-style:preserve-3d;transition:transform .42s cubic-bezier(.2,.7,.25,1),filter .35s ease,box-shadow .35s ease}
+#view-home .mat-dashboard-notification-bar,#view-home .mat-offline-strip,#view-home .mat-dashboard-profile-link,#view-home .mat-dashboard-primary-action,#view-home .mat-dashboard-secondary-action,#view-home #mat-notification-open-dashboard,#view-home .mat-info-jump-links a,#view-home .mat-faq-item summary,#view-question-bank .bank-answer-btn,#view-practice .practice-option{transition:transform .28s cubic-bezier(.2,.7,.25,1),box-shadow .32s ease,border-color .28s ease,background-color .28s ease,color .28s ease}
+#view-home .mat-dashboard-live-label i{animation:matInteractionPulse 2.8s ease-in-out infinite}
+#view-home .mat-faq-item[open]{box-shadow:0 10px 28px rgba(2,8,23,.12)}
+#view-practice .practice-feedback{animation:matInteractionAnswerIn .28s cubic-bezier(.2,.7,.25,1) both}
+@keyframes matInteractionGlow{from{opacity:.72;transform:scale(.96) translate3d(0,0,0)}to{opacity:1;transform:scale(1.055) translate3d(-10px,-8px,0)}}
+@keyframes matInteractionPulse{0%,100%{box-shadow:0 0 0 4px rgba(16,185,129,.12)}50%{box-shadow:0 0 0 7px rgba(16,185,129,.035)}}
+@keyframes matInteractionAnswerIn{from{opacity:.65;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+#view-home .mat-dashboard-hero:hover{border-color:rgba(167,243,208,.48);box-shadow:0 30px 74px rgba(4,78,59,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+#view-home .mat-dashboard-hero:hover::after{transform:translate3d(110%,0,0)}
+#view-home .mat-dashboard-hero:hover .mat-dashboard-hero-art{filter:drop-shadow(0 24px 32px rgba(1,18,35,.23));transform:translateY(-50%) rotateY(-4deg) rotateZ(-1deg)}
+#view-home .mat-dashboard-hero:hover .mat-dashboard-hero-emblem{filter:drop-shadow(0 14px 18px rgba(0,0,0,.2)) brightness(1.08);transform:translateZ(20px) rotateY(-7deg) rotateX(3deg) scale(1.045)}
+#view-home .mat-dashboard-stat:hover{transform:perspective(1100px) translateY(-5px) rotateX(1.5deg) rotateY(-.8deg);box-shadow:0 18px 38px rgba(15,23,42,.12)}
+#view-home .mat-dashboard-stat:hover .mat-stat-icon{transform:translateZ(13px) rotate(-7deg) scale(1.08);box-shadow:0 8px 18px rgba(16,185,129,.14)}
+#view-home .mat-dashboard-mode-card:hover{transform:perspective(1100px) translateY(-6px) rotateX(1.8deg) rotateY(-1deg);box-shadow:0 21px 42px rgba(15,23,42,.13)}
+#view-home .mat-dashboard-mode-card:hover .mat-mode-icon{transform:translateZ(16px) rotate(-7deg) scale(1.08);filter:brightness(1.08)}
+#view-home .mat-dashboard-subject:hover{transform:perspective(950px) translateY(-5px) rotateX(1.7deg) rotateY(-1.1deg);box-shadow:0 17px 34px rgba(15,23,42,.11)}
+#view-home .mat-dashboard-subject:hover>span{transform:translateZ(14px) rotate(-8deg) scale(1.09)}
+#view-home .mat-how-card:hover,#view-home .mat-feature-card:hover{transform:perspective(1050px) translateY(-6px) rotateX(1.5deg);box-shadow:0 20px 42px rgba(2,8,23,.2)}
+#view-home .mat-how-card:hover .mat-info-icon,#view-home .mat-feature-card:hover .mat-info-icon{transform:translateZ(14px) rotate(-6deg) scale(1.08);box-shadow:0 10px 24px rgba(45,212,191,.14)}
+#view-home .mat-dashboard-notification-bar:hover{border-color:rgba(13,148,136,.36);box-shadow:0 10px 26px rgba(15,23,42,.07)}
+#view-home .mat-offline-strip:hover{border-color:rgba(13,148,136,.4);box-shadow:0 10px 24px rgba(13,148,136,.09)}
+#view-home .mat-dashboard-profile-link:hover,#view-home .mat-dashboard-primary-action:hover,#view-home .mat-dashboard-secondary-action:hover,#view-home #mat-notification-open-dashboard:hover,#view-home .mat-info-jump-links a:hover,#view-question-bank .bank-answer-btn:hover{transform:translateY(-3px)}
+#view-home .mat-faq-item summary:hover{color:#a7f3d0}
+#view-question-bank .bank-card:hover{transform:perspective(1300px) translateY(-3px) rotateX(.65deg);box-shadow:0 18px 36px rgba(15,23,42,.10)}
+#view-practice .practice-option:not(:disabled):hover{transform:perspective(900px) translateY(-2px) rotateX(.6deg) scale(1.006);box-shadow:0 8px 20px rgba(15,23,42,.075)}
+}
+#view-home :is(.mat-dashboard-profile-link,.mat-dashboard-primary-action,.mat-dashboard-secondary-action,#mat-notification-open-dashboard,.mat-info-jump-links a):focus-visible,#view-question-bank .bank-answer-btn:focus-visible,#view-practice .practice-option:focus-visible{outline:3px solid rgba(45,212,191,.55);outline-offset:3px}
+@media (hover:none) and (pointer:coarse){#view-home :is(.mat-dashboard-profile-link,.mat-dashboard-primary-action,.mat-dashboard-secondary-action,#mat-notification-open-dashboard,.mat-info-jump-links a):active,#view-question-bank .bank-answer-btn:active,#view-practice .practice-option:not(:disabled):active{transform:scale(.985)}}
+@media (prefers-reduced-motion:reduce){
+#view-home .mat-dashboard-hero-glow,#view-home .mat-dashboard-live-label i,#view-practice .practice-feedback{animation:none!important}
+#view-home .mat-dashboard-hero::after{opacity:0!important;transform:none!important;transition:none!important}
+#view-home .mat-dashboard-stat:hover,#view-home .mat-dashboard-mode-card:hover,#view-home .mat-dashboard-subject:hover,#view-home .mat-how-card:hover,#view-home .mat-feature-card:hover,#view-question-bank .bank-card:hover,#view-practice .practice-option:not(:disabled):hover{transform:none!important}
+}
