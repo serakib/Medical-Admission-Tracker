@@ -2201,6 +2201,13 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
   transform: none;
   will-change: auto;
 }
+
+/* A selected Previous Year paper can be taller than the viewport. */
+#previous-browser.mat-scroll-reveal {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
 @media (prefers-reduced-motion: reduce) {
   .mat-scroll-reveal,
   .mat-scroll-revealed {

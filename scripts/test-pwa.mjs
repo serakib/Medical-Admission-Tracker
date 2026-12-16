@@ -67,7 +67,11 @@ assert.match(scrollReveal, /:scope > div:not\(#question-bank-list\)/,
   'The full-height Question Bank list must not be hidden by scroll-reveal observation.');
 assert.match(styles, /#question-bank-list\.mat-scroll-reveal\s*\{\s*opacity:\s*1;/,
   'The Question Bank list must remain visible if a cached script adds the reveal class.');
-assert.match(html, /scroll-reveal\.js\?v=fade-up-stagger-20261216-2-question-bank-visible/,
+assert.match(scrollReveal, /:scope > div:not\(#question-bank-list\):not\(#previous-browser\)/,
+  'The long Previous Year paper wrapper must not be hidden by scroll-reveal observation.');
+assert.match(styles, /#previous-browser\.mat-scroll-reveal\s*\{\s*opacity:\s*1;/,
+  'The Previous Year paper wrapper must remain visible if a cached script adds the reveal class.');
+assert.match(html, /scroll-reveal\.js\?v=fade-up-stagger-20261216-3-question-bank-and-pyq-visible/,
   'The fixed scroll-reveal script must bypass previously cached versions.');
 assert.match(pwaScript, /serviceWorker\.register/);
 assert.match(pwaScript, /CACHE_REFRESH_INTERVAL/);

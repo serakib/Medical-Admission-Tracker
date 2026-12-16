@@ -9,7 +9,7 @@
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
   var selector = [
-    ':scope > div:not(#question-bank-list)',
+    ':scope > div:not(#question-bank-list):not(#previous-browser)',
     '.section-hero',
     '.profile-hero',
     '.profile-stat-card',
