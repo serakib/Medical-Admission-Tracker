@@ -1,42 +1,18 @@
 {
-  "name": "medical-admission-tracker",
-  "version": "1.0.0",
+  "name": "digital-platform-universe",
   "private": true,
-  "description": "Static GitHub Pages application for the Medical Admission Tracker.",
-  "license": "UNLICENSED",
-  "engines": {
-    "node": ">=20"
-  },
+  "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "build:assets": "node scripts/build-local-assets.mjs",
-    "build:avatar-browser": "node scripts/generate-avatar-browser-definition.mjs",
-    "build:avatar-manifest": "node scripts/generate-avatar-asset-manifest.mjs",
-    "build": "npm run build:assets && npm run build:avatar-browser && npm run build:avatar-manifest && npm run build:seo",
-    "check:svg": "node scripts/generate-avatar-svg-parts.mjs --check",
-    "check:integrity": "node scripts/check-integrity.mjs",
-    "test:navigation": "node scripts/test-navigation.mjs",
-    "validate": "npm run build && npm run audit && npm run check:syntax && npm run check:svg && npm run check:integrity && npm run test:navigation && npm run test:profile-sync && npm run test:pwa && npm run check:performance && npm run check:repo-metadata && npm run check:seo",
-    "test": "npm run validate",
-    "test:profile-sync": "node scripts/test-profile-sync.mjs",
-    "check:syntax": "node scripts/check-syntax.mjs",
-    "audit": "npm audit --audit-level=low",
-    "test:pwa": "node scripts/test-pwa.mjs",
-    "check:performance": "node scripts/check-performance.mjs",
-    "check:repo-metadata": "node scripts/check-repo-metadata.mjs",
-    "build:seo": "node scripts/generate-seo-assets.mjs",
-    "check:seo": "node scripts/check-seo.mjs"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.14.2",
+    "three": "^0.182.0"
   },
   "devDependencies": {
-    "@fortawesome/free-brands-svg-icons": "7.3.1",
-    "@fortawesome/free-regular-svg-icons": "7.3.1",
-    "@fortawesome/free-solid-svg-icons": "6.4.0",
-    "esbuild": "0.28.2",
-    "firebase": "10.14.1",
-    "tailwindcss": "3.4.17",
-    "playwright": "1.65.0"
-  },
-  "overrides": {
-    "undici": "6.29.1",
-    "@grpc/grpc-js": "1.13.7"
+    "vite": "^7.2.2"
   }
 }
