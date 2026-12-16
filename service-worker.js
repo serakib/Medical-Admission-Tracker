@@ -3,8 +3,9 @@
  * Authentication, Firebase, Apps Script and all POST requests always use the network.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v5';
-const DATA_CACHE = CACHE_PREFIX + 'data-v2';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v6';
+const DATA_CACHE = CACHE_PREFIX + 'data-v3';
+const STATIC_FILE_RE = /\.(?:m?js|css|json|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|otf|avif)$/i;
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,7 +13,9 @@ const CORE_ASSETS = [
   './manifest.webmanifest',
   './public/assets/favicon.svg',
   './public/assets/pwa-icon.svg',
-  './js/features/offline-study.js',
+  './js/features/offline-study.js'
+];
+const DATA_ASSETS = [
   './data/questions.json',
   './data/question-bank-info.json'
 ];
@@ -20,7 +23,11 @@ const CORE_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
+    const dataCache = await caches.open(DATA_CACHE);
     await cache.addAll(CORE_ASSETS);
+    // Question data belongs in DATA_CACHE; the fetch handler reads from this cache.
+    // A new cache version also discards any stale or incompatible question payload.
+    await Promise.allSettled(DATA_ASSETS.map(asset => dataCache.add(asset)));
     await self.skipWaiting();
   })());
 });
@@ -91,7 +98,7 @@ self.addEventListener('fetch', event => {
       try {
         return await refreshPromise;
       } catch (_) {
-        return new Response('প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।', {
+        return cached || new Response('প্রশ্নব্যাংক offline cache-এ নেই। ইন্টারনেট চালু করে ওয়েবসাইটটি আবার খুলুন।', {
           status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }
         });

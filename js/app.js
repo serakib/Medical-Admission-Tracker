@@ -240,49 +240,81 @@ class MedicalExamApp {
     }
 
     async loadQuestionBank(forceRefresh = false) {
-        const requestUrl = forceRefresh
-            ? `./data/questions.json?v=${Date.now()}`
-            : './data/questions.json';
-        const controller = new AbortController();
-        // Keep the timeout active through response.json(); fetch() alone only covers
-        // receiving the response headers, not necessarily reading the response body.
-        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        const fetchQuestionData = async (forceNetwork = false) => {
+            const requestUrl = forceNetwork
+                ? `./data/questions.json?v=${Date.now()}`
+                : './data/questions.json';
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
 
+            try {
+                const response = await fetch(requestUrl, {
+                    cache: forceNetwork ? 'reload' : 'default',
+                    headers: { 'Accept': 'application/json' },
+                    signal: controller.signal
+                });
+
+                if (!response.ok) {
+                    throw new Error(`questions.json (${response.status})`);
+                }
+
+                let raw;
+                try {
+                    raw = await response.json();
+                } catch (_) {
+                    const error = new Error('questions.json-এর response সঠিক JSON নয়।');
+                    error.invalidQuestionData = true;
+                    throw error;
+                }
+
+                if (!Array.isArray(raw)) {
+                    const error = new Error('questions.json-এ একটি JSON array থাকতে হবে।');
+                    error.invalidQuestionData = true;
+                    throw error;
+                }
+
+                const normalized = raw.map((q, index) => this.normalizeQuestion(q, index))
+                    .filter(Boolean);
+
+                if (!normalized.length) {
+                    const error = new Error('questions.json-এ কোনো বৈধ প্রশ্ন পাওয়া যায়নি।');
+                    error.invalidQuestionData = true;
+                    throw error;
+                }
+
+                return normalized;
+            } catch (error) {
+                if (controller.signal.aborted) {
+                    throw new Error('প্রশ্ন ব্যাংক লোড হতে ১৫ সেকেন্ডের বেশি সময় লাগছে। সংযোগ বা questions.json-এর response পরীক্ষা করুন।');
+                }
+                throw error;
+            } finally {
+                clearTimeout(timeoutId);
+            }
+        };
+
+        let normalized;
         try {
-            const response = await fetch(requestUrl, {
-                // Startup can use the service-worker cache immediately. The explicit
-                // Refresh action bypasses it and requests the newest published bank.
-                cache: forceRefresh ? 'reload' : 'default',
-                headers: { 'Accept': 'application/json' },
-                signal: controller.signal
-            });
-
-            if (!response.ok) {
-                throw new Error(`questions.json (${response.status})`);
-            }
-
-            const raw = await response.json();
-            if (!Array.isArray(raw)) {
-                throw new Error('questions.json-এ একটি JSON array থাকতে হবে।');
-            }
-
-            const normalized = raw.map((q, index) => this.normalizeQuestion(q, index))
-                .filter(Boolean);
-
-            if (!normalized.length) {
-                throw new Error('questions.json-এ কোনো বৈধ প্রশ্ন পাওয়া যায়নি।');
-            }
-
-            this.questionBank = normalized;
-            this.questionsLoaded = true;
-            this.populateYearFilter();
+            normalized = await fetchQuestionData(forceRefresh);
         } catch (error) {
-            if (controller.signal.aborted) {
-                throw new Error('প্রশ্ন ব্যাংক লোড হতে ১৫ সেকেন্ডের বেশি সময় লাগছে। সংযোগ বা questions.json-এর response body পরীক্ষা করতে হবে।');
-            }
-            throw error;
-        } finally {
-            clearTimeout(timeoutId);
+            // A stale service-worker response can be HTTP 200 but contain invalid
+            // or empty data. Retry that case once with a cache-busting network request.
+            if (forceRefresh || !error?.invalidQuestionData) throw error;
+            console.warn('Cached Question Bank data failed validation; retrying from the network:', error);
+            normalized = await fetchQuestionData(true);
+        }
+
+        this.questionBank = normalized;
+        this.questionsLoaded = true;
+        this.populateYearFilter();
+        if (typeof this.populateQuestionBankYearFilter === 'function') {
+            this.populateQuestionBankYearFilter();
+        }
+
+        const questionBankView = document.getElementById('view-question-bank');
+        if (questionBankView && !questionBankView.classList.contains('hidden') &&
+            typeof this.renderQuestionBank === 'function') {
+            this.renderQuestionBank();
         }
     }
 

@@ -169,6 +169,42 @@ try {
 
   if (appState) console.log('Browser app state: ' + JSON.stringify(appState, null, 2));
   else console.log('Browser app state could not be read; the page main thread may be blocked.');
+  let questionBankUiState = null;
+  try {
+    await page.waitForFunction(
+      () => Boolean(window.app?.questionsLoaded) &&
+        Array.isArray(window.app?.questionBank) && window.app.questionBank.length > 0,
+      undefined,
+      { timeout: 20000 }
+    );
+    await page.evaluate(() => window.app.openQuestionBank('view'));
+    await page.waitForFunction(
+      () => {
+        const view = document.getElementById('view-question-bank');
+        const list = document.getElementById('question-bank-list');
+        return Boolean(view && !view.classList.contains('hidden') &&
+          list?.querySelectorAll('.bank-card').length > 0);
+      },
+      undefined,
+      { timeout: 15000 }
+    );
+    questionBankUiState = await page.evaluate(() => {
+      const view = document.getElementById('view-question-bank');
+      const list = document.getElementById('question-bank-list');
+      const firstCard = list?.querySelector('.bank-card');
+      return {
+        visible: Boolean(view && !view.classList.contains('hidden')),
+        cardCount: list?.querySelectorAll('.bank-card').length || 0,
+        countText: document.getElementById('question-bank-count')?.textContent?.trim() || '',
+        questionCount: Array.isArray(window.app?.questionBank) ? window.app.questionBank.length : 0,
+        firstQuestion: firstCard?.querySelector('h3')?.textContent?.trim() || ''
+      };
+    });
+  } catch (questionBankUiError) {
+    errors.push('QUESTION BANK UI: ' + (questionBankUiError?.message || String(questionBankUiError)));
+  }
+
+  if (questionBankUiState) console.log('Question Bank UI state: ' + JSON.stringify(questionBankUiState, null, 2));
   console.log('Same-origin assets proxied: ' + proxiedRequests);
   console.log('Scripts/assets fetched: ' + proxiedAssets.filter(path => /\.(?:m?js)(?:$|\?)/i.test(path)).join(' | '));
   if (errors.length) console.log('Browser errors:\n' + errors.join('\n'));
@@ -186,6 +222,13 @@ try {
     'The page did not render dashboard navigation.');
   assert.equal(appState.globalLeagueReady, true,
     'The global leaderboard integration did not initialize.');
+  assert.ok(questionBankUiState, 'Question Bank did not render in the browser.');
+  assert.equal(questionBankUiState.visible, true, 'Question Bank view must be visible after navigation.');
+  assert.ok(questionBankUiState.cardCount > 0, 'Question Bank must render at least one visible question card.');
+  assert.equal(questionBankUiState.questionCount, appState.questionCount,
+    'The number of rendered questions must match the loaded Question Bank.');
+  assert.ok(questionBankUiState.firstQuestion, 'The first visible question card must contain question text.');
+
 
   console.log('Chromium browser startup test passed.');
 } catch (error) {
