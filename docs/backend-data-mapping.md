@@ -8,8 +8,8 @@ Supabase project: `fdxyuutghjhnwoyntbmi`
 
 The intended final storage boundary is:
 
-- Google Drive: the single `Students` sheet only, as the canonical identity/profile source.
-- Supabase: every non-profile and operational record, including balances, exam/reward history, PB lifecycle, activity, friends, site likes, presence, ranking, promo configuration/redemptions, admin access, guest-deletion workflow and system snapshots.
+- Google Drive: the canonical `Students` profile/identity sheet plus the small, manually managed `PromoAdmins` and `PremiumNameAccess` control lists.
+- Supabase: transactional and high-write operational records, including balances, exam/reward history, PB lifecycle, activity, friends, site likes, presence, ranking, promo configuration/redemptions, guest-deletion workflow/audit and system snapshots. Supabase also holds server-maintained runtime mirrors of the Drive-managed admin and premium-access lists; those mirrors are not independently editable sources of truth.
 - Firebase remains the registered-user identity provider. Firebase tokens are verified by the Edge Function.
 - Secrets (service-role key, Firebase private credentials, Telegram bot credentials and other API secrets) stay in Supabase Function secrets, never in browser code or ordinary database rows.
 
@@ -26,11 +26,11 @@ The Apps Script source currently configures two spreadsheets and code-defined ta
 | `ExamAttempts` rows with `RecordType=ACTIVITY` | Activity messages, notification queue state, sent/retry/error metadata | `mat_activity_events` |
 | `StudentFriends` | Friend requests, accepted/rejected/cancelled/removed connections | `mat_friend_connections` |
 | `SiteLikes` | Hashed visitor/account like identity and like state | `mat_site_likes` |
-| `PromoAdmins` | Admin role, status, suspension and who added/updated the member | `mat_admin_members` |
+| `PromoAdmins` | Small manually managed admin allowlist/role list, status, suspension and who added/updated the member | **Remain in Drive as source of truth**; sync a protected runtime mirror to `mat_admin_members` for fast server-side authorization. Never authorize from client-provided sheet values; only trusted server-side sync may update the mirror. |
 | `PromoRedemptions` | Promo redemptions and per-period redemption evidence | `mat_promo_redemptions` |
 | `AdminGuestDeletionRequests` | Guest-deletion request/approval queue | `mat_guest_deletion_requests` |
 | `GuestDeletionAudit` | Guest-deletion decision/deadline audit | `mat_guest_deletion_audit` |
-| `PremiumNameAccess` | Premium/Golden Name grants and revocations | `mat_premium_name_access` |
+| `PremiumNameAccess` | Small manually managed Premium/Golden Name grant/revoke list | **Remain in Drive as source of truth**; sync a protected runtime mirror to `mat_premium_name_access` for fast eligibility checks. Drive edits are authoritative; mirror updates are server-only and idempotent. |
 | `PromoGlobalSettings` | Global promo code, PB reward, limit, period, enabled state | `mat_promo_configs` |
 | `PromoMemberSettings` | Member-specific promo and admin-only promo overrides | `mat_member_promos` |
 
@@ -64,8 +64,8 @@ The old `Students` sheet currently mixes profile columns and operational columns
 | `mat_pb_entries` | PB provenance; exam-sourced PB is marked pending and eligible at `earned_at + 2 hours`; non-exam PB is permanent. There is deliberately no expiry column or PB-expiry setting. |
 | `mat_user_presence` | Live heartbeat and presence expiry |
 | `mat_rank_history` | Instant promotions, weekly reset/promotion and monthly demotion history |
-| `mat_admin_members` | Admin/Super Admin membership, status and suspension |
-| `mat_premium_name_access` | Premium Name grant/revoke state |
+| `mat_admin_members` | Server-maintained runtime mirror/cache of Drive `PromoAdmins` (Drive is authoritative); authorization reads this protected mirror after trusted sync |
+| `mat_premium_name_access` | Server-maintained runtime mirror/cache of Drive `PremiumNameAccess` (Drive is authoritative); eligibility reads this protected mirror after trusted sync |
 | `mat_guest_deletion_requests` | Guest deletion request, review decision and schedule |
 | `mat_guest_deletion_audit` | Guest deletion deadline and action audit |
 | `mat_system_state` | Durable replacement for non-secret Apps Script system properties and scheduled-job markers |
@@ -94,8 +94,8 @@ The public Apps Script dispatcher currently defines these action families and al
 | `friendConnections`, `sendFriendRequest`, `acceptFriendRequest`, `rejectFriendRequest`, `cancelFriendRequest`, `removeFriend` | `mat_friend_connections`; public names/colleges are resolved from Students |
 | `requestGuestDeletion`, `cancelGuestDeletion`, `deleteAccount` | `mat_user_state`, `mat_guest_deletion_requests`, `mat_guest_deletion_audit`; deletion cleanup must preserve audit/data-retention rules |
 | `getPromoInfo`, `redeemPromoCode` | `mat_promo_configs`, `mat_member_promos`, `mat_promo_redemptions`, `mat_user_state`, `mat_pb_entries`, `mat_reward_ledger` |
-| `adminBootstrapStatus`, `adminListMembers`, `adminAddMember`, `adminRemoveMember`, `adminSuspendMember`, `adminReactivateMember` | `mat_admin_members`, `mat_admin_audit`; verified Firebase identity required |
-| `adminListPremiumNameAccess`, `adminSetPremiumNameAccess` | `mat_premium_name_access`, `mat_admin_audit` |
+| `adminBootstrapStatus`, `adminListMembers`, `adminAddMember`, `adminRemoveMember`, `adminSuspendMember`, `adminReactivateMember` | Drive `PromoAdmins` is the authoritative admin allowlist; sync changes to `mat_admin_members` for server-side authorization; audit in `mat_admin_audit`; verified Firebase identity required |
+| `adminListPremiumNameAccess`, `adminSetPremiumNameAccess` | Drive `PremiumNameAccess` is authoritative; sync to `mat_premium_name_access` for runtime checks; audit in `mat_admin_audit` |
 | `adminListGuestDeletionTargets`, `adminCreateGuestDeletionRequest`, `adminListGuestDeletionRequests`, `adminResolveGuestDeletionRequest`, `adminCancelGuestDeletion`, `adminExtendGuestDeletion`, `adminListGuestDeletionAudit`, `adminDeleteGuestDeletionAudit` | `mat_guest_deletion_requests`, `mat_guest_deletion_audit`, `mat_user_state`, `mat_admin_audit` |
 | `adminPromoStatus`, `adminSetUnlimitedEnabled`, `adminSaveFixedPromoCode`, `adminGetPromoConfig`, `adminSavePromoConfig`, `adminListPromoTargets`, `adminSaveMemberPromo`, `adminDeleteMemberPromo` | `mat_promo_configs`, `mat_member_promos`, `mat_promo_redemptions`, `mat_admin_audit` |
 
@@ -186,3 +186,19 @@ The existing historical records were not deleted or rewritten by this schema mig
 The checks above are limited smoke/invariant tests. The full requested suite remains **BLOCKED**, including registered/guest login, profile privacy, exam/reward idempotency, live PB maturity, all leaderboard periods (especially friends), friend lifecycle, likes, streaks, presence, account deletion, promo/admin controls, guest deletion, scheduled rank reviews, activity queue processing, and end-to-end browser flows.
 
 No live user data, frontend config, Apps Script deployment, or legacy workbook/tab was changed during these checks. The next safe implementation gate is the canonical Students-sheet bridge plus complete source export and reconciliation; after that, the API handlers and frontend can be migrated and the full regression suite rerun.
+
+
+## Refined Drive-managed control lists (decision confirmed 18 December 2026)
+
+The user approved keeping the following small, admin-maintained lists in Google Drive:
+
+- `PromoAdmins`: authoritative source for admin membership, role, active/suspended status and suspension deadline.
+- `PremiumNameAccess`: authoritative source for Premium/Golden Name grants and revocations.
+
+The matching Supabase tables `mat_admin_members` and `mat_premium_name_access` remain useful as protected runtime mirrors so Edge Functions can authorize quickly without a spreadsheet read on every request. They are **not** independent sources of truth and must not be directly writable by browser roles. A trusted server-side sync must copy Drive changes idempotently, preserve stable user IDs, and fail closed for privileged actions when the mirror is stale or cannot be refreshed. Admin mutations must update the Drive source first and then synchronize the mirror; audit events remain in Supabase.
+
+Guest account deletion is different: `AdminGuestDeletionRequests` and `GuestDeletionAudit` stay Supabase-native because they are transactional workflow and audit records with status transitions, deadlines and processing. They should not be dual-written to Drive. The profile row itself remains in the Drive `Students` sheet until a separately verified account-deletion policy removes it.
+
+Promo redemption remains Supabase-only for all new writes. The old `PromoRedemptions` sheet is migration input only and must never receive new redemption records after cutover.
+
+No live Drive sheet, Supabase row, website configuration or deployed API was modified by this architecture decision. The workbook supplied for review was inspected for its sheet names, headers and sample rows; it is not a verified full live Drive export.
