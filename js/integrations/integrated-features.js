@@ -1740,17 +1740,29 @@
   let pendingAvatarSource = null;
   let pendingAvatarConfig = null;
   let avatarBuilderScrollState = null;
+  let avatarSaveInFlight = false;
+  let avatarRenderQueued = false;
+  let avatarSyncRetryPending = false;
+  let avatarRetryCandidate = '';
+  let avatarRetryConfig = null;
+  let avatarSaveFeedback = { message: '', state: 'success' };
   const avatarConfigKey = () => 'med_profile_avatar_config_v1_' + avatarAccountId();
+  const avatarSyncPendingKey = () => 'med_profile_avatar_sync_pending_v1_' + avatarAccountId();
   const readAvatarConfig = () => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(avatarConfigKey()) || 'null');
-      if (saved && typeof saved === 'object') return window.MedAvatarCreator.normalize(saved);
-    } catch (_) {}
-    const sharedConfig = window.MedAvatarCreator.configFromAvatar(app.profile?.avatar);
+    // The server-confirmed avatar is canonical. Never let an older local config
+    // silently replace its gender/character/background after another sync.
+    const sharedAvatar = String(app.profile?.avatar || '').trim();
+    const sharedConfig = window.MedAvatarCreator.configFromAvatar(sharedAvatar);
     if (sharedConfig) return sharedConfig;
+    if (sharedAvatar) return window.MedAvatarCreator.defaultConfig(avatarAccountId());
     try {
-      const localConfig = window.MedAvatarCreator.configFromAvatar(localStorage.getItem(avatarKey()) || localStorage.getItem(legacyAvatarKey()));
-      if (localConfig) return localConfig;
+      const manual = localStorage.getItem(manualAvatarKey()) === '1';
+      if (manual) {
+        const localConfig = window.MedAvatarCreator.configFromAvatar(localStorage.getItem(avatarKey()) || localStorage.getItem(legacyAvatarKey()));
+        if (localConfig) return localConfig;
+        const saved = JSON.parse(localStorage.getItem(avatarConfigKey()) || 'null');
+        if (saved && typeof saved === 'object') return window.MedAvatarCreator.normalize(saved);
+      }
     } catch (_) {}
     return window.MedAvatarCreator.defaultConfig(avatarAccountId());
   };
@@ -1785,15 +1797,14 @@
       manual = localStorage.getItem(manualAvatarKey()) === '1';
       localValue = localStorage.getItem(avatarKey()) || localStorage.getItem(legacyAvatarKey()) || '';
     } catch (_) {}
-    // An explicitly selected local custom avatar takes precedence while offline
-    // or while its server confirmation is pending.
-    if (manual && isAvatarSource(localValue) && !isLegacyPortraitAvatar(stripAvatarDefaultMarker(localValue))) {
+    // A server-confirmed avatar always wins over a stale local manual selection.
+    // This prevents an old device-only draft from changing the active character.
+    const sharedRaw = String(app.profile?.avatar || '').trim();
+    if (isRenderableAvatarSource(sharedRaw) && !isLegacyPortraitAvatar(stripAvatarDefaultMarker(sharedRaw))) return stripAvatarDefaultMarker(sharedRaw);
+    // Local manual selections remain a fallback only when the account has no avatar.
+    if (!sharedRaw && manual && isAvatarSource(localValue) && !isLegacyPortraitAvatar(stripAvatarDefaultMarker(localValue))) {
       return stripAvatarDefaultMarker(localValue);
     }
-    // The confirmed shared profile is authoritative across devices. A Gmail photo
-    // remains a single image; it is never passed through the character-layer renderer.
-    const sharedRaw = String(app.profile?.avatar || '').trim();
-    if (isRenderableAvatarSource(sharedRaw) && !isStoredDefaultAvatar(sharedRaw) && !isLegacyPortraitAvatar(stripAvatarDefaultMarker(sharedRaw))) return stripAvatarDefaultMarker(sharedRaw);
     const googleAvatar = readGoogleAvatar();
     if (googleAvatar && !manual) return googleAvatar;
     if (isLegacyPortraitAvatar(stripAvatarDefaultMarker(localValue))) return defaultAvatarForUser(id);
@@ -1803,6 +1814,7 @@
   let defaultAvatarSyncInFlight = null;
   let defaultAvatarSyncAttemptedFor = '';
   async function ensureSharedAvatarExists() {
+    if (avatarSaveInFlight) return;
     let accountId = avatarAccountId();
     if (defaultAvatarSyncInFlight || defaultAvatarSyncAttemptedFor === accountId ||
         typeof window.MedGlobalLeague?.updateProfile !== 'function') return;
@@ -1951,12 +1963,40 @@
   }
 
 
+  const escapeAvatarMarkup = value => String(value || '').replace(/[&<>\"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[character]));
   function setAvatarSaveFeedback(message, state) {
+    avatarSaveFeedback = { message: String(message || ''), state: String(state || 'loading') };
     const status = document.getElementById('mat-avatar-save-feedback');
-    if (!status) return;
-    status.textContent = String(message || '');
-    status.dataset.state = String(state || 'loading');
-    status.hidden = !message;
+    if (status) {
+      status.textContent = avatarSaveFeedback.message;
+      status.dataset.state = avatarSaveFeedback.state;
+      status.hidden = !avatarSaveFeedback.message;
+    }
+    const uploadStatus = document.getElementById('profile-avatar-upload-status');
+    if (uploadStatus && !avatarPickerExpanded) uploadStatus.textContent = avatarSaveFeedback.message;
+  }
+  function clearAvatarSyncPending() {
+    avatarSyncRetryPending = false;
+    avatarRetryCandidate = '';
+    avatarRetryConfig = null;
+    try { localStorage.removeItem(avatarSyncPendingKey()); } catch (_) {}
+  }
+  function restoreAvatarSyncPending() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(avatarSyncPendingKey()) || 'null');
+      if (!saved || saved.accountId !== avatarAccountId() || !isAvatarSource(saved.avatar)) return false;
+      avatarRetryCandidate = String(saved.avatar);
+      avatarRetryConfig = saved.config && typeof saved.config === 'object'
+        ? window.MedAvatarCreator.normalize(saved.config) : null;
+      avatarSyncRetryPending = true;
+      pendingAvatarSource = avatarRetryCandidate;
+      pendingAvatarConfig = avatarRetryConfig;
+      return true;
+    } catch (_) { return false; }
+  }
+  function clearAvatarDraftForNewSelection() {
+    clearAvatarSyncPending();
+    avatarSaveFeedback = { message: '', state: 'success' };
   }
   function avatarOptionFieldMarkup(field, config) {
     const options = typeof window.MedAvatarCreator.getOptionsForField === 'function'
@@ -2131,6 +2171,7 @@
   });
 
   function renderAvatarPicker() {
+    if (avatarSaveInFlight) { avatarRenderQueued = true; return; }
     const root = document.getElementById('view-profile');
     if (!root) return;
     let picker = document.getElementById('profile-avatar-picker');
@@ -2220,13 +2261,13 @@
             '<nav class="mat-avatar-category-bar" aria-label="Avatar categories">' +
             groups.map(group => '<button type="button" class="mat-avatar-category' + (group.key === activeGroup.key ? ' is-active' : '') + '" data-avatar-group="' + group.key + '" aria-label="' + group.title + '" aria-pressed="' + String(group.key === activeGroup.key) + '"><i class="' + avatarCategoryIcons[group.icon] + '" aria-hidden="true"></i></button>').join('') +
             '</nav><button type="button" class="mat-avatar-category-arrow" data-avatar-category-scroll="1" aria-label="পরের ক্যাটাগরি" hidden><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><div class="mat-avatar-options-scroll">' + groups.map(group => '<div class="mat-avatar-group-section" id="mat-avatar-group-' + group.key + '" data-avatar-group-section="' + group.key + '">' + group.fields.filter(field => field.key !== 'clothingGraphic' || config.clothingType === 'graphicShirt').map(fieldMarkup).join('') + '</div>').join('') + '</div>' +
-          '<div class="mat-avatar-actions"><button type="button" id="profile-avatar-confirm" class="profile-avatar-confirm-button"' + (pendingAvatarSource === current ? ' disabled' : '') + '>কনফার্ম করো</button><span id="mat-avatar-save-feedback" class="mat-avatar-save-feedback" role="status" aria-live="polite" hidden></span></div></section>' +
+          '<div class="mat-avatar-actions"><button type="button" id="profile-avatar-confirm" class="profile-avatar-confirm-button"' + ((pendingAvatarSource === current && !avatarSyncRetryPending) || !isAvatarSource(pendingAvatarSource) ? ' disabled' : '') + (avatarSyncRetryPending ? ' data-retry-sync="1"' : '') + '>' + (avatarSyncRetryPending ? 'আবার Sync করো' : 'কনফার্ম করো') + '</button><span id="mat-avatar-save-feedback" class="mat-avatar-save-feedback" data-state="' + escapeAvatarMarkup(avatarSaveFeedback.state) + '" role="status" aria-live="polite"' + (avatarSaveFeedback.message ? '' : ' hidden') + '>' + escapeAvatarMarkup(avatarSaveFeedback.message) + '</span></div></section>' +
         '</div>'
       : '';
     const pendingUpload = !avatarPickerExpanded && isAvatarSource(pendingAvatarSource) && pendingAvatarSource !== current;
     picker.innerHTML = builderMarkup +
       (pendingUpload ? '<button type="button" id="profile-avatar-confirm" hidden>Confirm uploaded avatar</button>' : '') +
-      '<span id="profile-avatar-upload-status" class="profile-avatar-upload-status" aria-live="polite"></span>';
+      '<span id="profile-avatar-upload-status" class="profile-avatar-upload-status" aria-live="polite">' + (!avatarPickerExpanded ? escapeAvatarMarkup(avatarSaveFeedback.message) : '') + '</span>';
     if (avatarPickerExpanded) {
       const categoryBar = picker.querySelector('.mat-avatar-category-bar');
       const syncCategoryArrows = () => {
@@ -2444,12 +2485,14 @@
   });
   document.addEventListener('mat-open-avatar-builder', () => {
     avatarPickerExpanded = true;
+    restoreAvatarSyncPending();
     pendingAvatarConfig = pendingAvatarConfig || readAvatarConfig();
     pendingAvatarSource = pendingAvatarSource || window.MedAvatarCreator.render(pendingAvatarConfig);
     activeAvatarGroup = 'character';
     renderAvatarPicker();
   });
   document.addEventListener('click', event => {
+    if (avatarSaveInFlight) return;
     const builderBack = event.target.closest('#profile-avatar-builder-back');
     if (builderBack) {
       avatarPickerExpanded = false;
@@ -2495,6 +2538,7 @@
     }
     const avatarPart = event.target.closest('[data-avatar-part]');
     if (avatarPart) {
+      clearAvatarDraftForNewSelection();
       const part = avatarPart.dataset.avatarPart;
       const value = avatarPart.dataset.avatarValue;
       const next = Object.assign({}, pendingAvatarConfig || readAvatarConfig(), { [part]: value });
@@ -2526,6 +2570,7 @@
     }
     const randomizeButton = event.target.closest('#profile-avatar-randomize');
     if (randomizeButton) {
+      clearAvatarDraftForNewSelection();
       pendingAvatarConfig = window.MedAvatarCreator.randomize(avatarAccountId() + ':' + Date.now());
       pendingAvatarSource = window.MedAvatarCreator.render(pendingAvatarConfig);
       renderAvatarPickerWithTransition();
@@ -2533,6 +2578,7 @@
     }
     const resetButton = event.target.closest('#profile-avatar-reset');
     if (resetButton) {
+      clearAvatarDraftForNewSelection();
       // Reset means return to the latest successfully saved avatar, not the
       // generator's default character and not the previous unsaved preview.
       // The saved config is the authoritative source for composed avatars.
@@ -2544,6 +2590,7 @@
     const togglePicker = event.target.closest('#profile-avatar-toggle-picker');
     if (togglePicker) {
       avatarPickerExpanded = !avatarPickerExpanded;
+      if (avatarPickerExpanded) restoreAvatarSyncPending();
       pendingAvatarConfig = avatarPickerExpanded ? (pendingAvatarConfig || readAvatarConfig()) : null;
       pendingAvatarSource = avatarPickerExpanded ? (pendingAvatarSource || window.MedAvatarCreator.render(pendingAvatarConfig)) : null;
       renderAvatarPicker();
