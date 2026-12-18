@@ -33,6 +33,8 @@
   let cloudRestorePromiseUid = '';
   let cloudRestoreSequence = 0;
   let cloudWriteTimer = null;
+  let friendRequestCheckAt = 0;
+  let friendRequestCheckPromise = null;
 
   function makeEmptyState() {
     return { notifications: [], trash: [], deletedIds: [], restoredIds: [], purgedIds: [], lastSnapshot: null, dayKey: '', dayBaseline: null, trophyEvents: {} };
@@ -325,7 +327,8 @@
       const connection = typeof api.getConnectionData === 'function' ? api.getConnectionData() : {};
       const ids = Array.from(new Set((connection.friendIds || []).map(String).filter(Boolean)));
       const rows = Array.isArray(connection.friends) ? connection.friends : [];
-      return { ids, rows };
+      const incoming = Array.isArray(connection.incoming) ? connection.incoming : [];
+      return { ids, rows, incoming };
     } catch (error) {
       console.warn('[Activity notifications] Friend list refresh failed:', error);
       return { ids: [], rows: [] };
@@ -468,6 +471,49 @@
     state.notifications.sort((a, b) => numeric(b.updatedAt || b.createdAt) - numeric(a.updatedAt || a.createdAt));
     state.notifications = state.notifications.slice(0, 250);
   }
+  function addIncomingFriendRequestNotifications(friendsData) {
+    const incoming = Array.isArray(friendsData && friendsData.incoming) ? friendsData.incoming : [];
+    incoming.forEach(function (request) {
+      const requestId = safeText(request && request.id, 120);
+      const senderId = safeText(request && request.fromUid, 160);
+      if (!requestId || !senderId) return;
+      const senderName = safeText(request.fromName || 'A student', 80) || 'A student';
+      const createdAt = Date.parse(request.createdAt || '') || localTimestamp();
+      upsertNotification({
+        id: 'friend-request:' + requestId,
+        type: 'friend_request',
+        title: 'New friend request',
+        message: senderName + ' sent you a friend request. Open Friends to accept or reject it.',
+        friendId: senderId,
+        friendName: senderName,
+        friendIsGoldName: request.fromIsGoldName === true,
+        friendShowGoldName: request.fromShowGoldName !== false,
+        requestId: requestId,
+        createdAt: createdAt,
+        updatedAt: createdAt,
+        unread: true
+      });
+    });
+  }
+
+  async function refreshFriendRequestNotifications(force) {
+    if (!window.MedStudentFriends) return;
+    if (!force && localTimestamp() - friendRequestCheckAt < 30000) return;
+    if (friendRequestCheckPromise) return friendRequestCheckPromise;
+    friendRequestCheckPromise = (async function () {
+      try {
+        const friendsData = await acceptedFriendData();
+        addIncomingFriendRequestNotifications(friendsData);
+        saveState();
+        friendRequestCheckAt = localTimestamp();
+        if (!document.getElementById('mat-notification-center')?.hidden) renderFeed();
+      } finally {
+        friendRequestCheckPromise = null;
+      }
+    })();
+    return friendRequestCheckPromise;
+  }
+
   function addFriendStatusNotifications(current, baseline, currentDay) {
     if (!baseline || !baseline.own) return;
     const oldOwn = baseline.own || {};
@@ -713,17 +759,31 @@
   }
   async function refreshActivity(force) {
     ensureAccountState();
-    if (!signedInUid()) {
-      lastRefreshAt = localTimestamp();
-      renderFeed();
-      return;
-    }
     if (refreshPromise) return refreshPromise;
     if (!force && localTimestamp() - lastRefreshAt < 30000) return;
+    if (!signedInUid()) {
+      refreshPromise = (async function () {
+        try {
+          const friendsData = await acceptedFriendData();
+          addIncomingFriendRequestNotifications(friendsData);
+          saveState();
+          friendRequestCheckAt = localTimestamp();
+        } catch (error) {
+          console.warn('[Activity notifications] Guest friend-request refresh failed:', error);
+        } finally {
+          lastRefreshAt = localTimestamp();
+          refreshPromise = null;
+          renderFeed();
+        }
+      })();
+      return refreshPromise;
+    }
     refreshPromise = (async function () {
       try {
         await restoreCloudState(true);
         const friendsData = await acceptedFriendData();
+        addIncomingFriendRequestNotifications(friendsData);
+        friendRequestCheckAt = localTimestamp();
         // Keep global competitors separate from accepted friends while tracking each
         // public Monthly/Weekly ranking with its authoritative backend position.
         await refreshPeriodData('monthly', friendsData.ids);
@@ -829,26 +889,28 @@
   function notificationIcon(type) {
     if (type === 'trophy') return '<i class="fa-solid fa-trophy" aria-hidden="true"></i>';
     if (type === 'friend') return '<i class="fa-solid fa-chart-line" aria-hidden="true"></i>';
+    if (type === 'friend_request') return '<i class="fa-solid fa-user-plus" aria-hidden="true"></i>';
     if (type === 'leaderboard') return '<i class="fa-solid fa-ranking-star" aria-hidden="true"></i>';
     return '<i class="fa-solid fa-bell" aria-hidden="true"></i>';
   }
   function unreadCount() { return state.notifications.filter(item => item.unread).length; }
   function renderBadge() {
     const signedIn = !!signedInUid();
-    // Guests always have one mandatory, non-dismissible policy announcement.
-    const count = signedIn ? unreadCount() : 1;
-    const total = signedIn ? state.notifications.length : 1;
+    // Guests retain the mandatory policy announcement and can also see incoming friend requests.
+    const guestRequests = state.notifications.filter(item => item.type === 'friend_request' && !item.archivedAt);
+    const count = signedIn ? unreadCount() : 1 + guestRequests.filter(item => item.unread).length;
+    const total = signedIn ? state.notifications.length : 1 + guestRequests.length;
     document.querySelectorAll('[data-mat-notification-badge]').forEach(function (badge) {
       badge.textContent = count > 99 ? '99+' : String(count);
       badge.hidden = count === 0;
       badge.setAttribute('aria-label', signedIn
         ? (count + ' unread notifications')
-        : '1 important Guest account policy announcement');
+        : (count + ' notifications including the Guest account policy announcement'));
     });
     document.querySelectorAll('[data-mat-notification-count]').forEach(function (label) {
       label.textContent = signedIn
         ? (total.toLocaleString() + ' total · ' + count.toLocaleString() + ' unread')
-        : '1 important Guest announcement · Sign-in required for personal notifications';
+        : (total.toLocaleString() + ' total · ' + count.toLocaleString() + ' unread');
     });
   }
   function emptyState() {
@@ -856,6 +918,30 @@
       '<h3>You are all caught up</h3><p>Updates appear here when a friend changes weekly RP, passes you, unlocks a trophy, or someone moves in the Global Top 10 or your same-rank Top 10.</p>' +
       '<small>Activity is checked when you open the website or return to this tab.</small></div>';
   }
+  function guestFriendRequestMarkup() {
+    const requests = state.notifications
+      .filter(item => item && item.type === 'friend_request' && !item.archivedAt)
+      .sort((a, b) => numeric(b.createdAt) - numeric(a.createdAt));
+    if (!requests.length) return '';
+    return '<section class="mat-notification-guest-state" role="region" aria-label="Incoming friend requests">' +
+      '<h3>Friend requests</h3>' +
+      requests.map(function (item) {
+        const id = escapeHTML(item.id);
+        const title = notificationTextMarkup(item.title || 'New friend request', item);
+        const message = notificationTextMarkup(item.message || 'You received a friend request.', item);
+        const time = escapeHTML(relativeTime(item.createdAt));
+        return '<article class="mat-notification-item ' + (item.unread ? 'is-unread' : '') + '">' +
+          '<span class="mat-notification-item-icon type-friend_request"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span>' +
+          '<div class="mat-notification-item-copy"><div class="mat-notification-item-head"><strong>' + title + '</strong><time>' + time + '</time></div>' +
+          '<p>' + message + '</p><div class="mat-notification-item-meta"><span>FRIEND REQUEST</span>' +
+          (item.unread ? '<b>NEW</b>' : '<span>Read</span>') + '</div></div>' +
+          '<button class="mat-notification-action" type="button" data-mat-toggle-read="' + id + '" data-mat-next-unread="' + (item.unread ? 'false' : 'true') + '" aria-label="' +
+          (item.unread ? 'Mark as read' : 'Mark as unread') + '" title="' + (item.unread ? 'Mark as read' : 'Mark as unread') + '">' +
+          (item.unread ? '<i class="fa-solid fa-check" aria-hidden="true"></i>' : '<i class="fa-solid fa-envelope" aria-hidden="true"></i>') + '</button></article>';
+      }).join('') +
+      '<p class="text-xs">বন্ধু অনুরোধটি গ্রহণ বা বাতিল করতে Friends section খুলুন।</p></section>';
+  }
+
   function guestNotificationState() {
     return '<section class="mat-notification-announcement-view" role="region" aria-labelledby="mat-guest-deletion-title">' +
       '<article class="mat-guest-deletion-announcement" role="note" aria-labelledby="mat-guest-deletion-title">' +
@@ -867,6 +953,7 @@
       '<p><strong>৪. Registered account:</strong> এই Guest deletion policy কোনো registered account-এর জন্য প্রযোজ্য নয়।</p>' +
 
       '</article>' +
+      guestFriendRequestMarkup() +
       '<section class="mat-notification-guest-state mat-notification-guest-signin-recovered" role="region" aria-label="Sign in for personalised notifications">' +
       '<div class="mat-notification-guest-icon"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></div>' +
       '<h3>You have to sign in to see personalised notifications</h3>' +
@@ -958,7 +1045,7 @@
     const allOrdered = state.notifications.slice().sort((a, b) => numeric(b.updatedAt || b.createdAt) - numeric(a.updatedAt || a.createdAt));
     list.innerHTML = items.length ? items.map(function (item, index) {
       const icon = notificationIcon(item.type);
-      const typeLabel = item.type === 'trophy' ? 'TROPHY UNLOCKED' : item.type === 'friend' ? 'FRIEND ACTIVITY' : item.type === 'leaderboard' ? (item.period === 'weekly' ? 'WEEKLY LEADERBOARD' : 'GLOBAL LEADERBOARD') : 'ACTIVITY';
+      const typeLabel = item.type === 'trophy' ? 'TROPHY UNLOCKED' : item.type === 'friend' ? 'FRIEND ACTIVITY' : item.type === 'friend_request' ? 'FRIEND REQUEST' : item.type === 'leaderboard' ? (item.period === 'weekly' ? 'WEEKLY LEADERBOARD' : 'GLOBAL LEADERBOARD') : 'ACTIVITY';
       const id = escapeHTML(item.id);
       const plainLabel = escapeHTML(item.title || 'Notification');
       const label = notificationTextMarkup(item.title || 'Notification', item);
@@ -1281,12 +1368,16 @@
       if (!document.hidden) {
         updateRelativeTimes();
         if (localTimestamp() - lastRefreshAt > 30000) refreshActivity(true);
+        refreshFriendRequestNotifications(true);
       }
     });
     window.addEventListener('focus', function () {
       updateRelativeTimes();
       if (localTimestamp() - lastRefreshAt > 30000) refreshActivity(true);
+      refreshFriendRequestNotifications(true);
     });
+    // Lightweight in-site polling delivers new incoming requests while the recipient is browsing.
+    window.setInterval(function () { refreshFriendRequestNotifications(false); }, 30000);
     window.addEventListener('storage', function (event) {
       if (event.key && event.key === stateKey()) {
         const shared = parseJSON(event.newValue, null);
