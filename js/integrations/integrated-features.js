@@ -2586,7 +2586,7 @@
     const randomizeButton = event.target.closest('#profile-avatar-randomize');
     if (randomizeButton) {
       clearAvatarDraftForNewSelection();
-      pendingAvatarConfig = window.MedAvatarCreator.randomize(avatarAccountId() + ':' + Date.now());
+      pendingAvatarConfig = window.MedAvatarCreator.randomize(avatarAccountId() + ':' + Date.now(), pendingAvatarConfig || readAvatarConfig());
       pendingAvatarSource = window.MedAvatarCreator.render(pendingAvatarConfig);
       renderAvatarPickerWithTransition();
       return;
