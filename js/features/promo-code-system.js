@@ -239,21 +239,28 @@ function ensureAdminDashboard(){
   button.addEventListener('click',()=>{
    // The dashboard opens only while backend-confirmed Admin access is active.
    const d=$('mat-admin-dashboard');
-   if(!d||!adminAccessConfirmed)return;
+   if(!d||!adminAccessConfirmed||!adminPanelReady)return;
    d.classList.remove('hidden');
    window.dispatchEvent(new CustomEvent('mat:admin-management-open'));
    if(window.closeAppSidebar)window.closeAppSidebar();
   });
   nav.parentNode.insertBefore(button,nav.nextSibling);
  }
- button.classList.remove('hidden');
  const headerButton=$('mat-admin-management-header-item');
- if(headerButton)headerButton.hidden=false;
+ if(adminAccessConfirmed&&adminPanelReady){button.classList.remove('hidden');if(headerButton)headerButton.hidden=false;}
+ else{button.classList.add('hidden');if(headerButton)headerButton.hidden=true;}
 }
 let adminAccessConfirmed=false;
+let adminPanelReady=false;
+function revealAdminManagementButtons(){
+ const button=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item');
+ const ready=adminAccessConfirmed&&adminPanelReady;
+ if(button)button.classList.toggle('hidden',!ready);
+ if(headerButton)headerButton.hidden=!ready;
+}
 window.openMatAdminManagementDashboard=function(){
  const dashboard=$('mat-admin-dashboard');
- if(!adminAccessConfirmed||!dashboard)return false;
+ if(!adminAccessConfirmed||!adminPanelReady||!dashboard)return false;
  dashboard.classList.remove('hidden');
  window.dispatchEvent(new CustomEvent('mat:admin-management-open'));
  if(window.closeAppSidebar)window.closeAppSidebar();
@@ -833,6 +840,8 @@ async function loadAdmin(){
   }catch(e){fixedStatus.textContent=e.message||'Admin Code status update failed.';}
   finally{toggle.disabled=false;toggle.removeAttribute('aria-busy');toggle.textContent=enabled?'Disable Admin-only Code':'Enable Admin-only Code';}
  };
+ adminPanelReady=true;
+ revealAdminManagementButtons();
 }
 async function refresh(){
  if(refreshInFlight){refreshPending=true;return;}
@@ -860,8 +869,10 @@ async function refresh(){
     const sidebarName=$('sidebar-user-name');
     if(sidebarName&&profile.name&&window.MedPremiumName&&typeof window.MedPremiumName.html==='function')sidebarName.innerHTML=window.MedPremiumName.html(profile.name,true,true);
    }
-   ensureAdminDashboard();await loadAdmin();
-  }else{adminAccessConfirmed=false;const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(headerButton)headerButton.hidden=true;if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
+   ensureAdminDashboard();
+   if(!adminPanelReady)revealAdminManagementButtons();
+   await loadAdmin();
+  }else{adminAccessConfirmed=false;adminPanelReady=false;revealAdminManagementButtons();const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(headerButton)headerButton.hidden=true;if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
  }catch(e){$('mat-promo-public-code').textContent='Public code load হয়নি';$('mat-promo-message').textContent=e.message;}
  finally{refreshInFlight=false;if(refreshPending){refreshPending=false;Promise.resolve().then(refresh);}}
 }
