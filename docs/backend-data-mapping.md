@@ -159,3 +159,28 @@ The existing historical records were not deleted or rewritten by this schema mig
 - No Edge Function code or website UI was changed.
 - No account/profile data was imported from Drive.
 - No existing `mat_students` table was dropped.
+
+
+## Regression checks (18 December 2026)
+
+### Passed — read-only / rollback-only checks
+
+- Confirmed the deployed `mat-api` Edge Function is active (version 2, JWT gateway verification disabled as previously configured).
+- Confirmed monthly and weekly `mat_get_leaderboard` RPC smoke tests return valid success payloads. Both returned empty result sets because the operational state tables have no migrated users yet; this is a transport/SQL smoke test, not a populated leaderboard test.
+- Confirmed RLS is enabled on all 10 new operational tables. The inspected table grants include only `postgres` and `service_role`; no `anon` or `authenticated` grants appeared.
+- Ran a rollback-only PB constraint test: valid EXAM PB with exactly two hours and valid PROMO PB with no conversion timestamp were accepted; an EXAM PB with a 1-second-short conversion interval was rejected by the database constraint. The transaction was rolled back, leaving no test rows.
+- Rechecked the monthly activity cleanup function: it deletes only rows with non-null `sent_at` older than the current Bangladesh month boundary. Pending/unsent activity is preserved.
+- Rechecked Supabase row counts: 16 exam attempts, 25 reward ledger rows, 11 activity events, 3 friend connections; `mat_user_state`, `mat_pb_entries`, `mat_students`, `mat_site_likes`, `mat_admin_members`, and `mat_guest_deletion_requests` each remain at 0 rows.
+
+### Failed / blocked — do not declare regression suite complete
+
+- **Exam submission is not cutover-ready:** the deployed `mat_submit_exam` SQL function still reads and updates `mat_students`, which currently has 0 rows, and still contains the old configurable PB expiry logic. It does not use the new `mat_user_state` / `mat_pb_entries` lifecycle. Therefore authenticated exam submission, reward idempotency against migrated accounts, and the required fixed two-hour exam-PB settlement are not proven by the live API.
+- **Profile/auth bridge is missing:** the Edge Function authenticates and reads/writes `mat_students`; the canonical Drive `Students` sheet is not yet bridged. Registered/guest login and profile privacy tests cannot safely pass against the intended storage boundary.
+- **Frontend still calls Apps Script directly** via `js/config/leaderboard-config.js`; the website was not switched to the Edge Function.
+- **No live Google Drive export is available** in this session. Complete source row counts, stable IDs, current authoritative balances, and source-to-target checksums cannot be verified.
+
+### Regression suite status
+
+The checks above are limited smoke/invariant tests. The full requested suite remains **BLOCKED**, including registered/guest login, profile privacy, exam/reward idempotency, live PB maturity, all leaderboard periods (especially friends), friend lifecycle, likes, streaks, presence, account deletion, promo/admin controls, guest deletion, scheduled rank reviews, activity queue processing, and end-to-end browser flows.
+
+No live user data, frontend config, Apps Script deployment, or legacy workbook/tab was changed during these checks. The next safe implementation gate is the canonical Students-sheet bridge plus complete source export and reconciliation; after that, the API handlers and frontend can be migrated and the full regression suite rerun.
