@@ -216,7 +216,8 @@
       : '';
     const skinDetails = '<g data-avatar-part="skin-details" pointer-events="none"><ellipse cx="105" cy="145" rx="8" ry="4.2" fill="#e98982" opacity=".13"/><ellipse cx="175" cy="145" rx="8" ry="4.2" fill="#e98982" opacity=".13"/><path d="M111 78c7-4 14-4 20-1" stroke="#fff" stroke-opacity=".16" stroke-width="2.2" stroke-linecap="round"/></g>';
     const body = baseMarkup + skinDetails + clothing + graphic + mouth + nose + eyebrows + top + beard + glasses + eyes;
-    return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '" style="--avatar-skin:' + skin + ';--avatar-hair:' + hair + ';--avatar-clothes:' + clothes + ';--avatar-facialHair:' + facialHair + ';--avatar-accessories:#262e33;--avatar-hat:' + hat + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + body + '</svg>';
+    const backgroundMarkup = '<rect data-avatar-part="background" width="280" height="280" fill="#' + hex(c.background || defaults.background) + '"/>';
+    return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '" style="--avatar-skin:' + skin + ';--avatar-hair:' + hair + ';--avatar-clothes:' + clothes + ';--avatar-facialHair:' + facialHair + ';--avatar-accessories:#262e33;--avatar-hat:' + hat + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + backgroundMarkup + body + '</svg>';
   };
   const buildLocalSvgMarkup = input => {
     const c = normalize(input);
@@ -243,7 +244,8 @@
         : '';
       return '<g data-avatar-part="' + svgEscape(name) + '" data-avatar-variant="' + svgEscape(variant) + '"' + transform + '>' + artwork + graphicMarkup + '</g>';
     }).join('');
-    return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + body + '</svg>';
+    const backgroundMarkup = '<rect data-avatar-part="background" width="280" height="280" fill="#' + hex(c.background || defaults.background) + '"/>';
+    return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + backgroundMarkup + body + '</svg>';
   };
   const buildUrl = input => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildLocalSvgMarkup(input));
   const configFromAvatar = source => {
@@ -278,11 +280,13 @@
       (pet ? '<img class="med-avatar-pet" src="' + escapeAttr(pet) + '" alt="" aria-hidden="true" draggable="false">' : '') +
       '</span>';
   };
-  const randomize = seed => {
+  const randomize = (seed, current) => {
     let h = 2166136261, s = String(seed || 'student-avatar');
     for (let i=0;i<s.length;i++) h = Math.imul(h ^ s.charCodeAt(i),16777619);
-    const preset = characterPresets[(Math.abs(h)>>>0)%characterPresets.length];
-    return normalize({...preset,background:choices.background[(Math.abs(h+17)>>>0)%choices.background.length][0],petType:choices.petType[(Math.abs(h+29)>>>0)%choices.petType.length][0],bodyType:choices.bodyType[(Math.abs(h+41)>>>0)%choices.bodyType.length][0]});
+    const currentConfig = normalize(current || defaults);
+    const eligiblePresets = characterPresets.filter(item => item.gender === currentConfig.gender);
+    const preset = eligiblePresets[(Math.abs(h)>>>0)%Math.max(1,eligiblePresets.length)] || characterPresets[0];
+    return normalize({...preset,gender:currentConfig.gender,background:choices.background[(Math.abs(h+17)>>>0)%choices.background.length][0],petType:choices.petType[(Math.abs(h+29)>>>0)%choices.petType.length][0],bodyType:choices.bodyType[(Math.abs(h+41)>>>0)%choices.bodyType.length][0]});
   };
   const pick = (list, seed, index) => list[(Math.abs(String(seed||'student').split('').reduce((h,ch)=>Math.imul(h^ch.charCodeAt(0),16777619),2166136261)+index)>>>0)%list.length][0];
   choices.characterPreset = characterPresets.map((item,index)=>[item.id,'চরিত্র '+(index+1)]);
@@ -329,9 +333,10 @@
     return (base.choices[fieldKey] || []).slice();
   };
   base.applyCharacterPreset = (id, current) => {
+    const currentConfig = normalize(current || defaults);
     const preset = characterPresets.find(item=>item.id===String(id));
-    if (!preset) return normalize(current || defaults);
-    return normalize({...preset,background:current?.background || preset.background,bodyType:current?.bodyType || preset.bodyType || 'medium'});
+    if (!preset || preset.gender !== currentConfig.gender) return currentConfig;
+    return normalize({...preset,gender:currentConfig.gender,background:currentConfig.background || preset.background,bodyType:currentConfig.bodyType || preset.bodyType || 'medium'});
   };
   base.normalize = normalize;
   base.render = buildUrl;
@@ -630,15 +635,13 @@
         base.choices[fieldKey] = choices[fieldKey].map(([value, label]) => ({value, label}));
       });
 
-      // A newly added hairstyle is available to both character types unless a later
-      // curated gender rule explicitly removes it.
+      // The manifest updates artwork availability only. Keep the curated male/female
+      // hairstyle allowlists separate so the two option sets cannot leak into each other.
       const discoveredHair = Array.isArray(manifest.categories.hair) ? manifest.categories.hair : [];
       discoveredHair.forEach(asset => {
         const filename = String(asset.path || '').split('/').pop() || '';
         const value = filename.replace(/\.svg$/i, '');
         if (!/^[a-zA-Z0-9_-]+$/.test(value)) return;
-        if (!maleHair.includes(value)) maleHair.push(value);
-        if (!femaleHair.includes(value)) femaleHair.push(value);
       });
       const headwearAssets = Array.isArray(manifest.categories.headwear) ? manifest.categories.headwear : [];
       if (headwearAssets.some(asset => String(asset.path || '').toLowerCase().endsWith('/hijab.svg'))) {
