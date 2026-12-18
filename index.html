@@ -670,34 +670,17 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     </style>
 
     <style id="mat-mobile-community-more-styles">
-      .mat-mobile-menu-heading{display:flex;align-items:center;gap:10px;margin:13px 8px 3px;padding:9px 5px 5px;border-top:1px solid rgba(148,163,184,.14);color:#94a3b8;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-      .mat-mobile-menu-heading i{width:19px;text-align:center;color:#6ee7b7;font-size:13px}
       .mat-mobile-menu-item{position:relative!important;display:flex!important;align-items:center!important;gap:13px!important;min-height:44px!important;padding:10px 13px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#cbd5e1!important;text-align:left!important;font-size:13px!important;font-weight:650!important;cursor:pointer}
       .mat-mobile-menu-item>i{width:19px;text-align:center;color:#6ee7b7;font-size:15px}
       .mat-mobile-menu-item>span{flex:1;min-width:0}
       .mat-mobile-menu-item>small{margin-left:auto;padding:3px 7px;border:1px solid rgba(52,211,153,.2);border-radius:999px;background:rgba(16,185,129,.09);color:#a7f3d0;font-size:8px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
       .mat-mobile-menu-item:hover{color:#fff!important;background:rgba(148,163,184,.12)!important;border-color:rgba(148,163,184,.16)!important}
-      html[data-theme="light"] .mat-mobile-menu-heading{color:#64748b;border-top-color:#e2e8f0}
-      html[data-theme="light"] .mat-mobile-menu-heading i,html[data-theme="light"] .mat-mobile-menu-item>i{color:#059669}
+      html[data-theme="light"] .mat-mobile-menu-item>i{color:#059669}
       html[data-theme="light"] .mat-mobile-menu-item{color:#475569!important}
       html[data-theme="light"] .mat-mobile-menu-item:hover{color:#0f172a!important;background:#f1f5f9!important;border-color:#e2e8f0!important}
       @media(prefers-reduced-motion:reduce){.mat-mobile-menu-item{transition:none!important}}
     </style>
 
-    <style id="mat-mobile-sidebar-groups">
-      .mat-sidebar-group-trigger{display:flex;align-items:center;gap:13px;width:100%;min-height:44px;padding:11px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#cbd5e1;text-align:left;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-      .mat-sidebar-group-trigger>i:first-child{width:19px;text-align:center;color:#6ee7b7;font-size:15px}
-      .mat-sidebar-group-trigger>span{flex:1}
-      .mat-sidebar-group-trigger:hover,.mat-sidebar-group-trigger[aria-expanded="true"]{color:#fff;background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.16)}
-      .mat-sidebar-group-chevron{font-size:11px;color:#94a3b8;transition:transform .2s}
-      .mat-sidebar-group-trigger[aria-expanded="true"] .mat-sidebar-group-chevron{transform:rotate(180deg)}
-      .mat-sidebar-submenu{display:flex;flex-direction:column;gap:4px;padding-left:12px;margin:0 0 5px 8px;border-left:1px solid rgba(110,231,183,.25)}
-      .mat-sidebar-submenu[hidden]{display:none!important}
-      html[data-theme="light"] .mat-sidebar-group-trigger{color:#475569}
-      html[data-theme="light"] .mat-sidebar-group-trigger>i:first-child{color:#059669}
-      html[data-theme="light"] .mat-sidebar-group-trigger:hover,html[data-theme="light"] .mat-sidebar-group-trigger[aria-expanded="true"]{color:#0f172a;background:#f1f5f9;border-color:#e2e8f0}
-    </style>
-    <script>window.matToggleSidebarGroup=function(name){var panel=document.getElementById('mat-mobile-'+name+'-submenu');var trigger=document.querySelector('[aria-controls="mat-mobile-'+name+'-submenu"]');if(!panel||!trigger)return;var open=panel.hidden;panel.hidden=!open;trigger.setAttribute('aria-expanded',open?'true':'false');};</script>
     <style id="mat-sidebar-profile-card-final">
       .sidebar-bottom{
         gap:0!important;align-items:center!important;justify-content:space-between!important;
@@ -1034,22 +1017,16 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button data-nav-view="practice" onclick="window.app.openPracticeBrowser();closeAppSidebar()" type="button"><i class="fa-solid fa-bullseye"></i><span>Practice</span></button>
         <button data-nav-view="setup" onclick="window.app.setupExamQuick('model');closeAppSidebar()" type="button"><i class="fa-solid fa-clipboard-check"></i><span>Model Test</span></button>
         <button data-nav-view="previous" onclick="window.app.showPreviousYears();closeAppSidebar()" type="button"><i class="fa-solid fa-clock-rotate-left"></i><span>Previous Year</span></button>
-        <button class="mat-sidebar-group-trigger" type="button" aria-expanded="false" aria-controls="mat-mobile-community-submenu" onclick="matToggleSidebarGroup('community')"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Community</span><i class="fa-solid fa-chevron-down mat-sidebar-group-chevron" aria-hidden="true"></i></button>
-        <div id="mat-mobile-community-submenu" class="mat-sidebar-submenu" hidden>
-          <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Discussions')"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Discussions</span><small>Coming Soon</small></button>
-          <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Refer &amp; Earn')"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Refer &amp; Earn</span><small>Coming Soon</small></button>
-          <button data-nav-view="leaderboard" onclick="window.app.openLeaderboard();closeAppSidebar()" type="button"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></button>
-          <button id="mat-notifications-nav" class="mat-notifications-nav" type="button" aria-label="Open notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b></button>
-        </div>
-        <button class="mat-sidebar-group-trigger" type="button" aria-expanded="false" aria-controls="mat-mobile-more-submenu" onclick="matToggleSidebarGroup('more')"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>More</span><i class="fa-solid fa-chevron-down mat-sidebar-group-chevron" aria-hidden="true"></i></button>
-        <div id="mat-mobile-more-submenu" class="mat-sidebar-submenu" hidden>
-          <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Exchange')"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i><span>Exchange</span><small>Coming Soon</small></button>
-          <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Rewards')"><i class="fa-solid fa-award" aria-hidden="true"></i><span>Rewards</span><small>Coming Soon</small></button>
-          <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Redemption Center')"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Redemption Center</span><small>Coming Soon</small></button>
-          <button id="mat-admin-management-mobile-item" class="mat-mobile-menu-item" type="button" hidden onclick="closeAppSidebar();if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard()"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Admin Management Panel</span></button>
-          <button data-open-site-feedback type="button" class="mat-mobile-menu-item"><i class="fa-solid fa-comment-dots"></i><span>Feedback</span></button>
-          <button type="button" class="mat-mobile-menu-item" onclick="closeAppSidebar();window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
-        </div>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Discussions')"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Discussions</span><small>Coming Soon</small></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Refer &amp; Earn')"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Refer &amp; Earn</span><small>Coming Soon</small></button>
+        <button data-nav-view="leaderboard" class="mat-mobile-menu-item" onclick="window.app.openLeaderboard();closeAppSidebar()" type="button"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></button>
+        <button id="mat-notifications-nav" class="mat-notifications-nav mat-mobile-menu-item" type="button" aria-label="Open notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Exchange')"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i><span>Exchange</span><small>Coming Soon</small></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Rewards')"><i class="fa-solid fa-award" aria-hidden="true"></i><span>Rewards</span><small>Coming Soon</small></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Redemption Center')"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Redemption Center</span><small>Coming Soon</small></button>
+        <button id="mat-admin-management-mobile-item" class="mat-mobile-menu-item" type="button" hidden onclick="closeAppSidebar();if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard()"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Admin Management Panel</span></button>
+        <button data-open-site-feedback type="button" class="mat-mobile-menu-item"><i class="fa-solid fa-comment-dots"></i><span>Feedback</span></button>
+        <button type="button" class="mat-mobile-menu-item" onclick="closeAppSidebar();window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
         <button data-nav-view="syllabus" onclick="window.app.showView('syllabus');closeAppSidebar()" type="button"><i class="fa-solid fa-book-open"></i><span>Syllabus</span></button>
         <button data-feature-view="medical-hsc-info" data-nav-view="medical-hsc-info" type="button" aria-controls="view-medical-hsc-info" onclick="window.app.showView('medical-hsc-info');closeAppSidebar()"><i class="fa-solid fa-hospital"></i><span>Medical Info</span></button>
         
