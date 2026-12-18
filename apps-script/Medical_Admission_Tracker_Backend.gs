@@ -25,7 +25,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.15.7';
+const MAT_API_VERSION = '2026.12.18.1';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -43,7 +43,9 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'final-score-5-rp-8-xp-all-modes-including-practice',
   'weighted-pb-for-30-plus-question-exams',
   'pb-only-above-40-percent-no-extra-multiplier',
-  'account-configurable-pb-expiry',
+  'exam-pb-auto-converts-to-rp-after-two-hours',
+  'permanent-pb-from-non-exam-sources',
+  'monthly-activity-log-cleanup-preserves-user-and-exam-data',
   'account-configurable-pending-friends-leaderboard',
   'monthly-weekly-and-friends-leaderboards',
   'leaderboard-last-active-timestamp',
@@ -426,6 +428,15 @@ function setupBackend() {
     .atHour(MAT_CONFIG.MONTHLY_REVIEW_HOUR)
     .inTimezone(MAT_CONFIG.TIME_ZONE)
     .create();
+  triggers.forEach(function (t) {
+    if (t.getHandlerFunction() === 'cleanupMonthlyActivityLogs') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('cleanupMonthlyActivityLogs')
+    .timeBased()
+    .onMonthDay(1)
+    .atHour(2)
+    .inTimezone(MAT_CONFIG.TIME_ZONE)
+    .create();
 
   const result = {
     success: true,
@@ -439,10 +450,35 @@ function setupBackend() {
     notificationLimit: MAT_CONFIG.ACTIVITY_DAILY_LIMIT,
     activityQueue: 'Persistent FIFO queue stored in ExamAttempts rows',
     weeklyRankReview: 'Sunday-Friday daily Promotion Zone review using current-week RP; Saturday about 01:00 Asia/Dhaka unconditionally resets every existing account to Bronze V and 0 current RP, regardless of Safe Zone; lifetime XP, TotalRP, PB, streaks and history are preserved',
-    monthlyRankReview: 'Runs on the first day of each month at about 01:00 Asia/Dhaka; checks the previous month Safe Zone for the whole Main Rank and demotes at most one Main Rank; no Promotion Zone'
+    monthlyRankReview: 'Runs on the first day of each month at about 01:00 Asia/Dhaka; checks the previous month Safe Zone for the whole Main Rank and demotes at most one Main Rank; no Promotion Zone',
+    monthlyActivityCleanup: 'Runs on the first day of each month at about 02:00 Asia/Dhaka; deletes only ACTIVITY log/notification rows from prior months. Student profiles, balances, exam history, friendships, and RP ledgers are preserved.'
   };
   Logger.log(JSON.stringify(result, null, 2));
   return result;
+}
+
+/**
+ * Monthly retention cleanup: remove only transient leaderboard ACTIVITY rows
+ * from months before the current Asia/Dhaka calendar month. Never touch EXAM
+ * rows, Students, friend records, RP ledgers, or permanent account data.
+ */
+function cleanupMonthlyActivityLogs() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(MAT_LOCK_WAIT_MS);
+  try {
+    const sheet = matGetExamSheet_();
+    const rows = matReadObjects_(sheet);
+    const monthStart = new Date(Utilities.formatDate(new Date(), MAT_CONFIG.TIME_ZONE, 'yyyy-MM-01') + 'T00:00:00+06:00').getTime();
+    const oldActivityRows = rows.filter(function (row) {
+      if (String(row.RecordType || '').toUpperCase() !== 'ACTIVITY') return false;
+      const stamp = Date.parse(String(row.ActivityCreatedAt || row.SentAt || ''));
+      return Number.isFinite(stamp) && stamp < monthStart;
+    }).map(function (row) { return row._rowNumber; });
+    const deleted = matDeleteRows_(sheet, oldActivityRows);
+    return { success: true, deletedActivityRows: deleted, preservedExamRows: true, preservedUserData: true };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /** Time-driven trigger target. Do not rename without updating setupBackend(). */
@@ -1335,7 +1371,9 @@ function matParsePBEntries_(value) {
       return {
         amount: Math.max(0, Math.floor(matFiniteNumber_(entry.amount, 0))),
         earnedAt: Math.max(0, matFiniteNumber_(entry.earnedAt, 0)),
-        convertsAt: Math.max(0, matFiniteNumber_(entry.convertsAt, 0))
+        // Every PB entry in this ledger is exam-earned; fixed two-hour conversion.
+        // Promo/reward PB lives separately in PromoPB and never expires.
+        convertsAt: Math.max(0, matFiniteNumber_(entry.earnedAt, 0)) + 2 * 60 * 60 * 1000
       };
     }).filter(function (entry) { return entry.amount > 0; });
   } catch (_) { return []; }
@@ -1395,80 +1433,32 @@ function matSettleExpiredPBs_() {
   }
 }
 
-/** Convert PB using authoritative Sheets balances. 1 PB -> 2 XP or 1 PB -> 1 RP. */
-function matGetPBExpirySettings_(student) {
-  const enabledRaw = student && student.PBExpiryEnabled;
-  const enabled = enabledRaw == null || String(enabledRaw).trim() === '' ? true :
-    !(['false', '0', 'off', 'no'].indexOf(String(enabledRaw).toLowerCase()) >= 0);
-  const value = Math.max(1, Math.min(999, Math.floor(matFiniteNumber_(student && student.PBExpiryValue, 2))));
-  const unitRaw = String(student && student.PBExpiryUnit || 'hour').toLowerCase();
-  const unit = ['hour', 'day', 'month', 'year'].indexOf(unitRaw) >= 0 ? unitRaw : 'hour';
-  return { enabled: enabled, value: value, unit: unit };
-}
-function matPBExpiryAt_(earnedAt, value, unit) {
-  const date = new Date(Math.max(0, Number(earnedAt) || Date.now()));
-  const amount = Math.max(1, Math.min(999, Math.floor(Number(value) || 2)));
-  if (unit === 'year' || unit === 'month') {
-    const originalDay = date.getDate();
-    date.setDate(1);
-    if (unit === 'year') date.setFullYear(date.getFullYear() + amount);
-    else date.setMonth(date.getMonth() + amount);
-    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
-    date.setDate(Math.min(originalDay, lastDay));
-  } else if (unit === 'day') date.setDate(date.getDate() + amount);
-  else date.setHours(date.getHours() + amount);
-  return date.getTime();
-}
+/** Account preferences unrelated to PB reward handling. */
 function matGetAccountSettings_(p) {
   const user = matAuthenticate_(p);
   const student = matFindStudentById_(user.UserID);
   if (!student) throw new Error('Student profile not found.');
   const superAdminEmail = String(matScriptProperty_('MAT_SUPER_ADMIN_EMAIL') || '').trim().toLowerCase();
   const authenticatedEmail = String(user.Email || '').trim().toLowerCase();
-  return { success: true, isSuperAdmin: !!(superAdminEmail && authenticatedEmail === superAdminEmail), settings: Object.assign(matGetPBExpirySettings_(student), {
+  return { success: true, isSuperAdmin: !!(superAdminEmail && authenticatedEmail === superAdminEmail), settings: {
     includePendingFriends: String(student.FriendsIncludePending || '').toLowerCase() === 'true'
-  }) };
+  } };
 }
 function matSaveAccountSettings_(p) {
   const user = matAuthenticate_(p);
-  const enabled = p.pbExpiryEnabled !== false && String(p.pbExpiryEnabled).toLowerCase() !== 'false';
-  const value = Math.max(1, Math.min(999, Math.floor(Number(p.pbExpiryValue) || 2)));
-  const unit = String(p.pbExpiryUnit || 'hour').toLowerCase();
-  if (['hour', 'day', 'month', 'year'].indexOf(unit) < 0) throw new Error('Invalid PB expiry unit.');
   const includePending = p.includePendingFriends === true || String(p.includePendingFriends).toLowerCase() === 'true';
   const lock = LockService.getScriptLock();
   lock.waitLock(MAT_LOCK_WAIT_MS);
   try {
     const sheet = matGetStudentsSheet_();
-    let student = matFindStudentById_(user.UserID);
+    const student = matFindStudentById_(user.UserID);
     if (!student) throw new Error('Student profile not found.');
-    const nowMs = Date.now();
-    const oldSnapshot = matGetTop10Snapshot_();
-    const entries = matParsePBEntries_(student.PBEntries).map(function (entry) {
-      return { amount: entry.amount, earnedAt: entry.earnedAt, convertsAt: enabled ? matPBExpiryAt_(entry.earnedAt, value, unit) : 0 };
-    });
     matUpdateObjectRow_(sheet, student._rowNumber, {
-      PBExpiryEnabled: enabled ? 'TRUE' : 'FALSE',
-      PBExpiryValue: value,
-      PBExpiryUnit: unit,
       FriendsIncludePending: includePending ? 'TRUE' : 'FALSE',
-      PBEntries: JSON.stringify(entries),
       UpdatedAt: matNowIso_()
     });
-    student = matFindStudentById_(user.UserID);
-    // Apply the new expiry immediately if the chosen duration is shorter than the
-    // age of existing PB; never-expire entries use convertsAt=0.
-    const expired = matSettlePBForStudent_(student, nowMs, sheet);
-    if (expired > 0) {
-      const snapshot = matBuildTop10_();
-      matEnqueueTop10Changes_(oldSnapshot, snapshot, matNowIso_(), 'PB-EXPIRY-SETTINGS-' + user.UserID + '-' + nowMs);
-      matSaveTop10Snapshot_(snapshot);
-    }
     const latest = matFindStudentById_(user.UserID);
-    return { success: true, expiredPBToRP: expired, settings: {
-      pbExpiryEnabled: enabled, pbExpiryValue: value, pbExpiryUnit: unit,
-      includePendingFriends: includePending
-    }, user: matApiUser_(latest) };
+    return { success: true, settings: { includePendingFriends: includePending }, user: matApiUser_(latest) };
   } finally {
     lock.releaseLock();
   }
@@ -1502,7 +1492,7 @@ function matConvertPB_(p) {
         matEnqueueTop10Changes_(oldSnapshot, updatedSnapshot, matNowIso_(), 'PB-EXPIRY-' + user.UserID + '-' + nowMs);
         matSaveTop10Snapshot_(updatedSnapshot);
       }
-      throw new Error('Not enough convertible PB. PB may have expired according to your account PB expiry setting.');
+      throw new Error('Not enough PB available. Exam-earned PB converts to RP after two hours; other PB remains permanent.');
     }
 
     let remainingToUse = Math.max(0, amount - promoAvailable);
@@ -1686,8 +1676,7 @@ function matFinalizeProcessingExam_(attempt) {
     const nowMs = Date.now();
     const pbEntries = matParsePBEntries_(current.PBEntries);
     if (pbEarned > 0) {
-      const expiry = matGetPBExpirySettings_(current);
-      const convertsAt = expiry.enabled ? matPBExpiryAt_(nowMs, expiry.value, expiry.unit) : 0;
+      const convertsAt = nowMs + 2 * 60 * 60 * 1000;
       pbEntries.push({ amount: pbEarned, earnedAt: nowMs, convertsAt: convertsAt });
     }
     matUpdateObjectRow_(matGetStudentsSheet_(), current._rowNumber, {
