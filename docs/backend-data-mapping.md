@@ -1,0 +1,141 @@
+# Medical Admission Tracker — backend data map
+
+Checked: 18 December 2026  
+Repository: `serakib/Medical-Admission-Tracker`  
+Supabase project: `fdxyuutghjhnwoyntbmi`
+
+## Scope and ownership rule
+
+The intended final storage boundary is:
+
+- Google Drive: the single `Students` sheet only, as the canonical identity/profile source.
+- Supabase: every non-profile and operational record, including balances, exam/reward history, PB lifecycle, activity, friends, site likes, presence, ranking, promo configuration/redemptions, admin access, guest-deletion workflow and system snapshots.
+- Firebase remains the registered-user identity provider. Firebase tokens are verified by the Edge Function.
+- Secrets (service-role key, Firebase private credentials, Telegram bot credentials and other API secrets) stay in Supabase Function secrets, never in browser code or ordinary database rows.
+
+The Apps Script source currently configures two spreadsheets and code-defined tabs. These are code-defined storage surfaces; access to the live Drive files was not available for direct inspection in this mapping pass.
+
+## Current Google Sheets storage surfaces
+
+| Existing surface | Current purpose / record content | Target |
+|---|---|---|
+| `Students` | User ID, name, account type, email, college, batch, avatar, bio/address, profile note/status/interests and privacy/display preferences | **Remain in Drive** as profile/identity source |
+| `Students` non-profile columns | XP/RP/TotalRP/PB/PromoPB, rank/level, streaks, PB entries, guest token, guest lifecycle, review markers, last seen and account preferences | `mat_user_state`, `mat_pb_entries`, `mat_user_presence`, `mat_rank_history` |
+| `ExamAttempts` rows with `RecordType=EXAM` | Exam history, score, question IDs, time, XP/RP/PB earned, rank before/after and reward status | `mat_exam_attempts`; reward deltas in `mat_reward_ledger`; PB source lifecycle in `mat_pb_entries` |
+| `ExamAttempts` rows with RP/reward event types | RP/XP/PB adjustment history and rank transitions | `mat_reward_ledger`, `mat_rank_history` |
+| `ExamAttempts` rows with `RecordType=ACTIVITY` | Activity messages, notification queue state, sent/retry/error metadata | `mat_activity_events` |
+| `StudentFriends` | Friend requests, accepted/rejected/cancelled/removed connections | `mat_friend_connections` |
+| `SiteLikes` | Hashed visitor/account like identity and like state | `mat_site_likes` |
+| `PromoAdmins` | Admin role, status, suspension and who added/updated the member | `mat_admin_members` |
+| `PromoRedemptions` | Promo redemptions and per-period redemption evidence | `mat_promo_redemptions` |
+| `AdminGuestDeletionRequests` | Guest-deletion request/approval queue | `mat_guest_deletion_requests` |
+| `GuestDeletionAudit` | Guest-deletion decision/deadline audit | `mat_guest_deletion_audit` |
+| `PremiumNameAccess` | Premium/Golden Name grants and revocations | `mat_premium_name_access` |
+| `PromoGlobalSettings` | Global promo code, PB reward, limit, period, enabled state | `mat_promo_configs` |
+| `PromoMemberSettings` | Member-specific promo and admin-only promo overrides | `mat_member_promos` |
+
+The old `Students` sheet currently mixes profile columns and operational columns. The later cutover must leave the profile columns there and move the operational columns to the target tables. This schema migration does not yet move or delete any Google Sheets rows.
+
+## Supabase data model
+
+### Existing tables retained
+
+| Table | Responsibility |
+|---|---|
+| `mat_exam_attempts` | Durable exam attempt history and reward-processing status |
+| `mat_reward_ledger` | Idempotent XP/RP/TotalRP/PB delta ledger |
+| `mat_activity_events` | Activity feed plus notification queue/retry/sent state |
+| `mat_friend_connections` | Friend requests and connection state |
+| `mat_site_likes` | Privacy-preserving like identity and state |
+| `mat_promo_configs` | Global promo configuration records |
+| `mat_member_promos` | Member/admin promo overrides (extended with promo kind and target metadata) |
+| `mat_promo_redemptions` | Promo redemption ledger (extended with type/window/reward columns) |
+| `mat_admin_audit` | Administrative action audit |
+| `mat_idempotency_keys` | Request-level idempotency |
+| `mat_students` | **Legacy compatibility table only**; not the future profile authority. It was empty during this check and is intentionally not dropped while the deployed Edge Function still references it. |
+
+### Tables added by `20261218095038_complete_operational_data_schema`
+
+| Table | Responsibility |
+|---|---|
+| `mat_user_state` | Operational balances, XP/level, RP/rank, TotalRP, streaks, guest token/lifecycle, review markers and account/PB settings. No FK to `mat_students`. |
+| `mat_pb_entries` | PB provenance; exam-sourced PB is marked pending and eligible at `earned_at + 2 hours`; non-exam PB is permanent. There is deliberately no expiry column or PB-expiry setting. |
+| `mat_user_presence` | Live heartbeat and presence expiry |
+| `mat_rank_history` | Instant promotions, weekly reset/promotion and monthly demotion history |
+| `mat_admin_members` | Admin/Super Admin membership, status and suspension |
+| `mat_premium_name_access` | Premium Name grant/revoke state |
+| `mat_guest_deletion_requests` | Guest deletion request, review decision and schedule |
+| `mat_guest_deletion_audit` | Guest deletion deadline and action audit |
+| `mat_system_state` | Durable replacement for non-secret Apps Script system properties and scheduled-job markers |
+| `mat_leaderboard_snapshots` | Durable Top-10 / leaderboard snapshot cache |
+
+All newly added tables have RLS enabled. Browser roles `anon` and `authenticated` receive no direct table privileges; only the server-side `service_role` is granted access. The Edge Function must authenticate/authorize each request before using service-role access.
+
+## API action map
+
+The public Apps Script dispatcher currently defines these action families and aliases:
+
+| Action(s) | Data responsibility / target |
+|---|---|
+| `health`, `capabilities` | API health/capability metadata; no user table |
+| `siteLikes`, `setSiteLike` | `mat_site_likes` |
+| `createGuest`, `guestCreate`; `registerUser`, `signup`, `login` | Profile row in Drive `Students`; guest token and operational state in `mat_user_state` |
+| `profile`, `getProfile`, `getPublicProfile`, `updateProfile`, `saveProfile`, `publishProfileNote`, `setGoldNameVisibility` | Profile fields remain in `Students`; balances/state are joined from Supabase; eligibility uses `mat_premium_name_access` and `mat_admin_members` |
+| `presenceHeartbeat` | `mat_user_presence` and last-seen state |
+| `progress`, `getProgress` | `mat_exam_attempts` + `mat_user_state` |
+| `syncStreak` | `mat_user_state` |
+| `convertPB` | `mat_pb_entries`, `mat_reward_ledger`, `mat_user_state`; only exam PB after two hours converts; all non-exam PB is permanent |
+| `submitExam`, `recordExam`, `gameEnd` | `mat_exam_attempts`, `mat_reward_ledger`, `mat_pb_entries`, `mat_user_state`, `mat_rank_history`, `mat_activity_events` |
+| `leaderboard`, `getLeaderboard` | `mat_user_state`, `mat_reward_ledger`, `mat_exam_attempts`, `mat_leaderboard_snapshots`; display names/profile snippets resolved from Students |
+| `getAccountSettings`, `saveAccountSettings` | Operational settings in `mat_user_state.account_settings`; profile/privacy fields remain in Students when they are profile attributes |
+| `searchStudents` | Search the canonical Drive Students profile source; do not duplicate the profile directory as the authority |
+| `friendConnections`, `sendFriendRequest`, `acceptFriendRequest`, `rejectFriendRequest`, `cancelFriendRequest`, `removeFriend` | `mat_friend_connections`; public names/colleges are resolved from Students |
+| `requestGuestDeletion`, `cancelGuestDeletion`, `deleteAccount` | `mat_user_state`, `mat_guest_deletion_requests`, `mat_guest_deletion_audit`; deletion cleanup must preserve audit/data-retention rules |
+| `getPromoInfo`, `redeemPromoCode` | `mat_promo_configs`, `mat_member_promos`, `mat_promo_redemptions`, `mat_user_state`, `mat_pb_entries`, `mat_reward_ledger` |
+| `adminBootstrapStatus`, `adminListMembers`, `adminAddMember`, `adminRemoveMember`, `adminSuspendMember`, `adminReactivateMember` | `mat_admin_members`, `mat_admin_audit`; verified Firebase identity required |
+| `adminListPremiumNameAccess`, `adminSetPremiumNameAccess` | `mat_premium_name_access`, `mat_admin_audit` |
+| `adminListGuestDeletionTargets`, `adminCreateGuestDeletionRequest`, `adminListGuestDeletionRequests`, `adminResolveGuestDeletionRequest`, `adminCancelGuestDeletion`, `adminExtendGuestDeletion`, `adminListGuestDeletionAudit`, `adminDeleteGuestDeletionAudit` | `mat_guest_deletion_requests`, `mat_guest_deletion_audit`, `mat_user_state`, `mat_admin_audit` |
+| `adminPromoStatus`, `adminSetUnlimitedEnabled`, `adminSaveFixedPromoCode`, `adminGetPromoConfig`, `adminSavePromoConfig`, `adminListPromoTargets`, `adminSaveMemberPromo`, `adminDeleteMemberPromo` | `mat_promo_configs`, `mat_member_promos`, `mat_promo_redemptions`, `mat_admin_audit` |
+
+Trigger-only / scheduled Apps Script responsibilities to move to Supabase scheduling:
+
+| Existing function | Future backing store / behavior |
+|---|---|
+| `processPendingActivityNotifications` / `matDrainActivityQueue_` | Claim and retry pending `mat_activity_events`; preserve sent/retry/error metadata |
+| `processMaturedExamPBs` / `matSettleMaturedExamPBs_` | Process due `mat_pb_entries`; create idempotent RP ledger event after two hours |
+| `processDailyWeeklyPromotionReview` | Read/update `mat_user_state`, write `mat_rank_history`; Saturday hard reset only current RP/rank while preserving lifetime TotalRP |
+| `processMonthlyRankReview` | Read `mat_reward_ledger`, update `mat_user_state`, write `mat_rank_history` |
+| `cleanupExpiredGuestAccounts` | Use `mat_user_state` and approved deletion requests; never delete registered users |
+| `cleanupMonthlyActivityLogs` | Existing Supabase monthly cleanup removes only sent old activity events; unsent queue rows and all profiles/balances/exams/friends/ledgers remain |
+| `matBuildTop10_`, `matSaveTop10Snapshot_`, `matEnqueueTop10Changes_` | `mat_leaderboard_snapshots` and `mat_activity_events` |
+
+Apps Script properties that must be moved are configuration/state only. Super Admin membership moves to `mat_admin_members`; promo settings move to the promo tables; top-10/weekly-processing markers move to `mat_leaderboard_snapshots` / `mat_system_state`. Secrets must instead be Supabase Function secrets.
+
+## Existing Edge Function gap
+
+The deployed `mat-api` currently has direct Supabase handling for health/capabilities, registration/login/guest creation, basic profile/progress, leaderboard and exam submission. Other requests still use the legacy Apps Script fallback. This pass does **not** claim that the API cutover is complete; the action map above is the target contract for the next implementation phase.
+
+The deployed Edge Function currently references `mat_students`. That table remains intact for compatibility until authentication/profile reads and writes are migrated to the Students-sheet bridge plus `mat_user_state`. Do not drop `mat_students` before that code is replaced and verified.
+
+## Verification snapshot
+
+Exact row counts checked after the schema migration:
+
+| Table | Rows |
+|---|---:|
+| `mat_exam_attempts` | 16 |
+| `mat_reward_ledger` | 25 |
+| `mat_activity_events` | 11 |
+| `mat_friend_connections` | 3 |
+| `mat_students` | 0 |
+| `mat_site_likes`, promo, admin audit/idempotency and all new tables | 0 |
+
+The existing historical records were not deleted or rewritten by this schema migration. The historical counts above establish the state of Supabase only; Drive sheet rows were not readable in this pass and must be reconciled during the data-backfill/cutover phase.
+
+## Not part of this pass
+
+- No Google Drive sheet rows or workbook files were deleted.
+- No Apps Script deployment was changed.
+- No Edge Function code or website UI was changed.
+- No account/profile data was imported from Drive.
+- No existing `mat_students` table was dropped.
