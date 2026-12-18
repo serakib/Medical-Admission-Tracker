@@ -1064,8 +1064,8 @@
         '<div class="mat-notification-item-copy"><div class="mat-notification-item-head"><strong>' + label + '</strong><time datetime="' +
         escapeHTML(validDatetime) + '" data-mat-notification-time="' + numeric(item.updatedAt || item.createdAt) + '">' +
         escapeHTML(relativeTime(item.updatedAt || item.createdAt)) + '</time></div>' +
-        '<p>' + notificationTextMarkup(item.message, item) + '</p><div class="mat-notification-item-meta"><span>' + (isTrash ? 'RECENTLY DELETED' : isArchived ? 'ARCHIVED' : typeLabel) + '</span>' +
-        (item.unread ? '<b>NEW</b>' : '<span>Read</span>') + (isTrash ? '<span class="mat-notification-expiry">Recover within 10 days</span>' : isArchived ? '<span class="mat-notification-expiry">Auto-delete in 10 days</span>' : '') + (isStarred ? '<span>STARRED</span>' : '') + '</div></div>' +
+        '<p>' + notificationTextMarkup(item.message, item) + '</p><div class="mat-notification-item-meta"><span>' + (isTrash ? '<span class="mat-notification-delete-term">RECENTLY DELETED</span>' : isArchived ? 'ARCHIVED' : typeLabel) + '</span>' +
+        (item.unread ? '<b>NEW</b>' : '<span>Read</span>') + (isTrash ? '<span class="mat-notification-expiry">Recover within 10 days</span>' : isArchived ? '<span class="mat-notification-expiry mat-notification-delete-term">Auto-delete in 10 days</span>' : '') + (isStarred ? '<span>STARRED</span>' : '') + '</div></div>' +
         '<div class="mat-notification-item-actions">' +
         (isTrash ? '<button class="mat-notification-action" type="button" data-mat-restore-one="' + id + '" aria-label="Restore notification" title="Restore notification"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>' +
         '<button class="mat-notification-action is-danger" type="button" data-mat-purge-one="' + id + '" aria-label="Delete permanently" title="Delete permanently"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>' :
@@ -1112,6 +1112,26 @@
       '<footer class="mat-notification-footer">' +
       '<button type="button" data-mat-open-leaderboard>Open leaderboard <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></footer></section>';
     document.body.appendChild(overlay);
+    // Make destructive notification actions and deletion labels clearly red.
+    if (!document.getElementById('mat-notification-delete-colors')) {
+      const deleteStyles = document.createElement('style');
+      deleteStyles.id = 'mat-notification-delete-colors';
+      deleteStyles.textContent = [
+        '#mat-notification-center .mat-notification-panel .is-danger,',
+        '#mat-notification-center .mat-notification-panel [data-mat-delete-selected],',
+        '#mat-notification-center .mat-notification-panel .mat-notification-delete-term {',
+        '  color: #dc2626 !important;',
+        '}',
+        '#mat-notification-center .mat-notification-panel .mat-notification-action.is-danger {',
+        '  border-color: rgba(220, 38, 38, .28) !important;',
+        '}',
+        '#mat-notification-center .mat-notification-panel .mat-notification-action.is-danger:hover,',
+        '#mat-notification-center .mat-notification-panel .mat-notification-bulk-actions .is-danger:hover {',
+        '  background: rgba(220, 38, 38, .10) !important;',
+        '}'
+      ].join('\\n');
+      document.head.appendChild(deleteStyles);
+    }
     // Keep every selection action in the same button group so styling stays identical.
     // Archive is deliberately immediately before the destructive Trash action.
     const bulkActions = overlay.querySelector('.mat-notification-bulk-actions');
