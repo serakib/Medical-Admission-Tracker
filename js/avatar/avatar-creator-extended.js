@@ -188,6 +188,7 @@
     const clothes = svgEscape(colors.clothes || '#2563eb');
     const facialHair = svgEscape(colors.facialHair || '#2c1b18');
     const hat = svgEscape(colors.hat || '#dc2626');
+    const backgroundMarkup = '<rect data-avatar-part="background" width="280" height="280" fill="#' + hex(c.background || defaults.background) + '"/>';
     const baseMarkup = '<g data-avatar-part="base">' + requiredBase + '</g>';
     const part = (category, variant, name, transform, instanceKey) => {
       if (!variant || variant === 'none') return '';
@@ -212,7 +213,7 @@
     const glasses = c.glasses !== 'none'
       ? part('accessories', c.glasses, 'accessories', 'translate(75.77 46)', 'mat-accessories')
       : '';
-    const body = baseMarkup + clothing + graphic + mouth + nose + eyebrows + top + beard + glasses + eyes;
+    const body = backgroundMarkup + baseMarkup + clothing + graphic + mouth + nose + eyebrows + top + beard + glasses + eyes;
     return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '" style="--avatar-skin:' + skin + ';--avatar-hair:' + hair + ';--avatar-clothes:' + clothes + ';--avatar-facialHair:' + facialHair + ';--avatar-accessories:#262e33;--avatar-hat:' + hat + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + body + '</svg>';
   };
   const buildLocalSvgMarkup = input => {
@@ -240,7 +241,8 @@
         : '';
       return '<g data-avatar-part="' + svgEscape(name) + '" data-avatar-variant="' + svgEscape(variant) + '"' + transform + '>' + artwork + graphicMarkup + '</g>';
     }).join('');
-    return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + body + '</svg>';
+    const backgroundMarkup = '<rect data-avatar-part="background" width="280" height="280" fill="#' + hex(c.background || defaults.background) + '"/>';
+    return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + backgroundMarkup + body + '</svg>';
   };
   const buildUrl = input => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildLocalSvgMarkup(input));
   const configFromAvatar = source => {
@@ -325,9 +327,10 @@
     return (base.choices[fieldKey] || []).slice();
   };
   base.applyCharacterPreset = (id, current) => {
+    const currentConfig = normalize(current || defaults);
     const preset = characterPresets.find(item=>item.id===String(id));
-    if (!preset) return normalize(current || defaults);
-    return normalize({...preset,background:current?.background || preset.background});
+    if (!preset || preset.gender !== currentConfig.gender) return currentConfig;
+    return normalize({...preset,gender:currentConfig.gender,background:currentConfig.background || preset.background});
   };
   base.normalize = normalize;
   base.render = buildUrl;
