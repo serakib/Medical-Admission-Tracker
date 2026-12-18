@@ -54,11 +54,11 @@ The old `Students` sheet currently mixes profile columns and operational columns
 | `mat_idempotency_keys` | Request-level idempotency |
 | `mat_students` | **Legacy compatibility table only**; not the future profile authority. It was empty during this check and is intentionally not dropped while the deployed Edge Function still references it. |
 
-### Tables added by `20261218095038_complete_operational_data_schema` (with PB timing enforcement in `20261218095241_enforce_exam_pb_two_hour_conversion`)
+### Tables added by `20261218095038_complete_operational_data_schema` (with PB timing enforcement in `20261218095241_enforce_exam_pb_two_hour_conversion` and state/promo constraints in `20261218095324_complete_state_and_promo_constraints`)
 
 | Table | Responsibility |
 |---|---|
-| `mat_user_state` | Operational balances, XP/level, RP/rank, TotalRP, streaks, guest token/lifecycle, review markers and account/PB settings. No FK to `mat_students`. |
+| `mat_user_state` | Operational balances, XP/level, RP/rank, TotalRP, streaks, guest token/lifecycle, review markers, account/PB settings and last processing error. No FK to `mat_students`. |
 | `mat_pb_entries` | PB provenance; exam-sourced PB is marked pending and eligible at `earned_at + 2 hours`; non-exam PB is permanent. There is deliberately no expiry column or PB-expiry setting. |
 | `mat_user_presence` | Live heartbeat and presence expiry |
 | `mat_rank_history` | Instant promotions, weekly reset/promotion and monthly demotion history |
