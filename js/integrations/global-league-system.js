@@ -505,9 +505,6 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       if (user.streak != null && Number.isFinite(Number(user.streak))) profile.streak = Math.max(0, Number(user.streak) || 0);
     }
     profile.rank = RANKS.indexOf(user.rank) >= 0 ? user.rank : RANKS[0];
-    profile.pbExpiryEnabled = user.pbExpiryEnabled !== false;
-    profile.pbExpiryValue = Math.max(1, Number(user.pbExpiryValue) || 2);
-    profile.pbExpiryUnit = ['hour','day','month','year'].indexOf(String(user.pbExpiryUnit || 'hour')) >= 0 ? String(user.pbExpiryUnit || 'hour') : 'hour';
     profile.includePendingFriends = user.includePendingFriends === true;
     // Profile fields come from the authenticated Medical Sheets profile response.
     // Keep an explicit empty string/false/empty array when the server returns it so
@@ -925,18 +922,8 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var creds = await credentialsForCurrentUser();
     var response = await request(Object.assign({ action: 'getAccountSettings' }, creds));
     var settings = response.settings || {};
-    if (app.profile) {
-      app.profile.pbExpiryEnabled = settings.enabled !== false;
-      app.profile.pbExpiryValue = Math.max(1, Number(settings.value) || 2);
-      app.profile.pbExpiryUnit = String(settings.unit || 'hour');
-      app.profile.includePendingFriends = settings.includePendingFriends === true;
-    }
-    return {
-      pbExpiryEnabled: settings.enabled !== false,
-      pbExpiryValue: Math.max(1, Number(settings.value) || 2),
-      pbExpiryUnit: String(settings.unit || 'hour'),
-      includePendingFriends: settings.includePendingFriends === true
-    };
+    if (app.profile) app.profile.includePendingFriends = settings.includePendingFriends === true;
+    return { includePendingFriends: settings.includePendingFriends === true };
   }
   async function saveAccountSettings(settings) {
     await syncIdentity();
@@ -944,9 +931,6 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var value = settings || {};
     var response = await request(Object.assign({
       action: 'saveAccountSettings',
-      pbExpiryEnabled: value.pbExpiryEnabled !== false,
-      pbExpiryValue: Math.max(1, Math.min(999, Math.floor(Number(value.pbExpiryValue) || 2))),
-      pbExpiryUnit: String(value.pbExpiryUnit || 'hour'),
       includePendingFriends: value.includePendingFriends === true
     }, creds));
     if (response.user) applyProfile(response.user);
