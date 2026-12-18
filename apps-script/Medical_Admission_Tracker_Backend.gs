@@ -95,7 +95,10 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'admin-only-fixed-promo-code',
   'super-admin-master-promo-reward-limit-period-editing',
   'server-side-promo-redemption-limits-and-ledger',
-  'daily-promo-one-redemption-per-dhaka-calendar-day'
+  'daily-promo-one-redemption-per-dhaka-calendar-day',
+  'drive-students-profile-sync-to-supabase',
+  'drive-admin-and-premium-access-mirror-sync',
+  'supabase-monthly-sent-activity-cleanup-preserves-legacy-sheet-data'
 ]);
 
 const MAT_STUDENT_HEADERS = [
@@ -470,22 +473,24 @@ function setupBackend() {
  * rows, Students, friend records, RP ledgers, or permanent account data.
  */
 function cleanupMonthlyActivityLogs() {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(MAT_LOCK_WAIT_MS);
-  try {
-    const sheet = matGetExamSheet_();
-    const rows = matReadObjects_(sheet);
-    const monthStart = new Date(Utilities.formatDate(new Date(), MAT_CONFIG.TIME_ZONE, 'yyyy-MM-01') + 'T00:00:00+06:00').getTime();
-    const oldActivityRows = rows.filter(function (row) {
-      if (String(row.RecordType || '').toUpperCase() !== 'ACTIVITY') return false;
-      const stamp = Date.parse(String(row.ActivityCreatedAt || row.SentAt || ''));
-      return Number.isFinite(stamp) && stamp < monthStart;
-    }).map(function (row) { return row._rowNumber; });
-    const deleted = matDeleteRows_(sheet, oldActivityRows);
-    return { success: true, deletedActivityRows: deleted, preservedExamRows: true, preservedUserData: true };
-  } finally {
-    lock.releaseLock();
+  const props = PropertiesService.getScriptProperties();
+  const baseUrl = String(props.getProperty('MAT_DRIVE_SUPABASE_URL') || '').trim().replace(/\/$/, '');
+  const serviceKey = String(props.getProperty('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY') || '').trim();
+  if (!baseUrl || !serviceKey) {
+    throw new Error('Supabase cleanup is not configured. Set MAT_DRIVE_SUPABASE_URL and MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY. Legacy sheet activity rows are preserved.');
   }
+  // Supabase removes only sent activity events older than the Bangladesh
+  // month boundary. Pending events, profiles, balances, exams and ledgers stay.
+  const deleted = MAT_driveSyncRequest_(baseUrl, serviceKey,
+    '/rest/v1/rpc/mat_cleanup_monthly_activity_events', 'post', {});
+  return {
+    success: true,
+    storage: 'Supabase',
+    deletedActivityEvents: Number(deleted || 0),
+    legacySheetRowsDeleted: 0,
+    preservedPendingEvents: true,
+    preservedUserAndExamData: true
+  };
 }
 
 /** Time-driven trigger target. Do not rename without updating setupBackend(). */
@@ -4159,4 +4164,274 @@ function matPromoValidateCustomCode_(code) {
       /^WEEK \d{2} [A-Z]{3} - \d{2} [A-Z]{3}$/.test(code)) {
     throw new Error('এই code-টি reserved. অন্য Promo Code ব্যবহার করুন।');
   }
+}
+
+
+/* ---------------- Drive -> Supabase identity/access bridge ---------------- */
+
+/**
+ * Medical Admission Tracker — safe, one-way Drive -> Supabase bridge.
+ *
+ * Drive is authoritative for Students, PromoAdmins and PremiumNameAccess.
+ * This script mirrors those three sources to protected Supabase tables only.
+ * It never deletes Drive rows, never writes to ExamAttempts/PromoRedemptions,
+ * and never modifies XP/RP/PB balances or operational ledgers.
+ *
+ * Required Script Properties:
+ *   MAT_DRIVE_SUPABASE_URL = https://fdxyuutghjhnwoyntbmi.supabase.co
+ *   MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY = Supabase service-role key (secret)
+ *   MAT_SUPER_ADMIN_EMAIL = existing root-admin email property
+ *
+ * Optional:
+ *   MAT_DRIVE_PROFILE_SPREADSHEET_ID = canonical Students workbook ID
+ *
+ * Run MAT_driveSyncPreview() first, then MAT_driveSyncNow().
+ */
+const MAT_DRIVE_SYNC_CONFIG = Object.freeze({
+  DEFAULT_SPREADSHEET_ID: '19tbpEbzHO-iO8cmG-Ad_tcPvx3c0W3Mw_3UjyyLc3GE',
+  STUDENTS_SHEET: 'Students',
+  ADMINS_SHEET: 'PromoAdmins',
+  PREMIUM_SHEET: 'PremiumNameAccess',
+  PROFILE_BATCH_SIZE: 100
+});
+
+function MAT_driveSyncPreview() {
+  const ss = MAT_driveSyncOpenSpreadsheet_();
+  const students = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.STUDENTS_SHEET, [
+    'UserID','Name','AccountType','Email','College','Batch','Avatar',
+    'Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt',
+    'Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary','ShowGoldName'
+  ]);
+  const admins = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.ADMINS_SHEET,
+    ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy']);
+  const premium = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET,
+    ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy']);
+
+  const invalidStudents = students.rows.filter(function(r) {
+    return !String(r.UserID || '').trim() ||
+      !['REGISTERED','GUEST'].includes(String(r.AccountType || '').trim().toUpperCase());
+  }).length;
+  const invalidAdmins = admins.rows.filter(function(r) { return !String(r.Email || '').trim(); }).length;
+  const invalidPremium = premium.rows.filter(function(r) { return !String(r.UserID || '').trim(); }).length;
+  const warnings = [];
+  if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
+  if (!premium.rows.length) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
+
+  return {
+    success: true, readOnly: true, spreadsheetId: ss.getId(),
+    counts: { students: students.rows.length, promoAdmins: admins.rows.length, premiumNameAccess: premium.rows.length },
+    invalidRows: { students: invalidStudents, promoAdmins: invalidAdmins, premiumNameAccess: invalidPremium },
+    warnings: warnings,
+    writesPerformed: 0,
+    nextStep: invalidStudents || invalidAdmins || invalidPremium
+      ? 'Fix invalid rows before running MAT_driveSyncNow().'
+      : 'Preview passed. Run MAT_driveSyncNow() to sync.'
+  };
+}
+
+function MAT_driveSyncNow() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const baseUrl = String(props.getProperty('MAT_DRIVE_SUPABASE_URL') || '').trim().replace(/\/$/, '');
+    const serviceKey = String(props.getProperty('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY') || '').trim();
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(baseUrl)) {
+      throw new Error('Set MAT_DRIVE_SUPABASE_URL in Script Properties.');
+    }
+    if (!serviceKey || serviceKey.length < 40) {
+      throw new Error('Set MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY in Script Properties. Never put the key in source code.');
+    }
+
+    const ss = MAT_driveSyncOpenSpreadsheet_();
+    const students = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.STUDENTS_SHEET, [
+      'UserID','Name','AccountType','Email','College','Batch','Avatar',
+      'Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt',
+      'Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary','ShowGoldName'
+    ]).rows;
+    const admins = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.ADMINS_SHEET,
+      ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy']).rows;
+    const premium = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET,
+      ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy']).rows;
+
+    const profiles = students.map(MAT_driveSyncProfile_);
+    profiles.forEach(function(p) {
+      if (!p.user_id) throw new Error('Students contains a row without UserID. No sync was started.');
+      if (!['REGISTERED','GUEST'].includes(p.account_type)) {
+        throw new Error('Students contains an invalid AccountType for UserID ' + p.user_id + '. No sync was started.');
+      }
+    });
+    const adminSnapshot = MAT_driveSyncLatestBy_(admins, function(r) {
+      return String(r.Email || '').trim().toLowerCase();
+    }).map(MAT_driveSyncAdmin_);
+    const premiumSnapshot = MAT_driveSyncLatestBy_(premium, function(r) {
+      return String(r.UserID || '').trim();
+    }).map(MAT_driveSyncPremium_);
+    const rootEmail = String(props.getProperty('MAT_SUPER_ADMIN_EMAIL') || '').trim().toLowerCase();
+    if (!profiles.length) throw new Error('Students sheet is empty. No data was synced.');
+    if (!rootEmail || rootEmail.indexOf('@') < 1) throw new Error('MAT_SUPER_ADMIN_EMAIL is required. No data was synced.');
+    if (!premiumSnapshot.length && String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC') || '') !== 'YES') {
+      throw new Error('PremiumNameAccess is empty. Set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if all existing Premium Name access should be revoked. No data was synced.');
+    }
+
+    adminSnapshot.forEach(function(r) {
+      if (!r.email) throw new Error('PromoAdmins has a row without Email. No access snapshot was sent.');
+    });
+    premiumSnapshot.forEach(function(r) {
+      if (!r.user_id) throw new Error('PremiumNameAccess has a row without UserID. No access snapshot was sent.');
+    });
+
+    // Each batch merges only Drive-owned profile fields; unknown JSON keys and
+    // every operational balance/ledger column remain untouched.
+    let profileBatches = 0;
+    for (let i = 0; i < profiles.length; i += MAT_DRIVE_SYNC_CONFIG.PROFILE_BATCH_SIZE) {
+      const batch = profiles.slice(i, i + MAT_DRIVE_SYNC_CONFIG.PROFILE_BATCH_SIZE);
+      MAT_driveSyncRequest_(baseUrl, serviceKey, '/rest/v1/rpc/mat_sync_drive_profiles',
+        'post', { p_profiles: batch });
+      profileBatches += 1;
+    }
+
+    // One transaction reconciles both access mirrors. Missing Drive rows become
+    // REMOVED/REVOKED; database rows are never physically deleted.
+    const accessResult = MAT_driveSyncRequest_(baseUrl, serviceKey,
+      '/rest/v1/rpc/mat_sync_drive_access_snapshot', 'post', {
+        p_admins: adminSnapshot,
+        p_premium: premiumSnapshot,
+        p_super_admin_email: rootEmail || null,
+        p_source_updated_at: new Date().toISOString()
+      });
+
+    return {
+      success: true, source: 'Google Drive',
+      studentsUpserted: profiles.length, profileBatches: profileBatches,
+      promoAdminsMirrored: adminSnapshot.length,
+      premiumNameAccessMirrored: premiumSnapshot.length,
+      accessSnapshot: accessResult,
+      driveRowsDeleted: 0, supabaseRowsPhysicallyDeleted: 0,
+      operationalBalancesModified: 0
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function MAT_driveSyncOpenSpreadsheet_() {
+  const id = String(PropertiesService.getScriptProperties()
+    .getProperty('MAT_DRIVE_PROFILE_SPREADSHEET_ID') ||
+    MAT_DRIVE_SYNC_CONFIG.DEFAULT_SPREADSHEET_ID).trim();
+  if (!id) throw new Error('Canonical Students spreadsheet ID is not configured.');
+  return SpreadsheetApp.openById(id);
+}
+
+function MAT_driveSyncReadSheet_(ss, name, requiredHeaders) {
+  const sheet = ss.getSheetByName(name);
+  if (!sheet) throw new Error('Required Drive sheet is missing: ' + name + '. No sheet will be created automatically.');
+  const values = sheet.getDataRange().getValues();
+  if (!values.length) throw new Error('Required Drive sheet has no header: ' + name);
+  const headers = values[0].map(function(v) { return String(v || '').trim(); });
+  const missing = requiredHeaders.filter(function(h) { return headers.indexOf(h) < 0; });
+  if (missing.length) throw new Error(name + ' is missing columns: ' + missing.join(', '));
+  const rows = [];
+  for (let i = 1; i < values.length; i += 1) {
+    const raw = values[i];
+    if (raw.every(function(v) { return v === '' || v === null; })) continue;
+    const row = { _rowNumber: i + 1 };
+    headers.forEach(function(h, j) { if (h) row[h] = raw[j]; });
+    rows.push(row);
+  }
+  return { rows: rows, headers: headers };
+}
+
+function MAT_driveSyncLatestBy_(rows, keyFn) {
+  const latest = Object.create(null);
+  rows.forEach(function(row) {
+    const key = String(keyFn(row) || '').trim();
+    if (!key) return;
+    if (!latest[key] || Number(row._rowNumber || 0) > Number(latest[key]._rowNumber || 0)) latest[key] = row;
+  });
+  return Object.keys(latest).map(function(key) { return latest[key]; });
+}
+
+function MAT_driveSyncProfile_(r) {
+  const rawInterests = String(r.Interests || '').trim();
+  let interests = [];
+  if (rawInterests) {
+    try {
+      const parsed = JSON.parse(rawInterests);
+      interests = Array.isArray(parsed) ? parsed : [rawInterests];
+    } catch (e) {
+      interests = rawInterests.split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+    }
+  }
+  return {
+    user_id: String(r.UserID || '').trim(),
+    account_type: String(r.AccountType || '').trim().toUpperCase(),
+    email: String(r.Email || '').trim().toLowerCase() || null,
+    name: String(r.Name || '').trim(),
+    college: String(r.College || '').trim(),
+    batch: String(r.Batch || '').trim(),
+    avatar: String(r.Avatar || '').trim(),
+    public_profile: {
+      bio: String(r.Bio || ''), address: String(r.Address || ''),
+      showBio: MAT_driveSyncBool_(r.ShowBio), showAddress: MAT_driveSyncBool_(r.ShowAddress),
+      note: String(r.ProfileNote || ''), noteExpiresAt: MAT_driveSyncIso_(r.ProfileNoteExpiresAt),
+      interests: interests, status: String(r.ProfileStatus || ''),
+      statusExpiresAt: MAT_driveSyncIso_(r.ProfileStatusExpiresAt),
+      showStudySummary: MAT_driveSyncBool_(r.ShowStudySummary),
+      showGoldName: MAT_driveSyncBool_(r.ShowGoldName)
+    }
+  };
+}
+
+function MAT_driveSyncAdmin_(r) {
+  const status = String(r.Status || 'ACTIVE').trim().toUpperCase();
+  const role = String(r.Role || 'ADMIN').trim().toUpperCase();
+  if (!['ACTIVE','SUSPENDED','REMOVED'].includes(status)) throw new Error('Invalid PromoAdmins Status.');
+  if (!['ADMIN','SUPER_ADMIN'].includes(role)) throw new Error('Invalid PromoAdmins Role.');
+  return {
+    email: String(r.Email || '').trim().toLowerCase(), role: role, status: status,
+    added_at: MAT_driveSyncIso_(r.AddedAt), added_by: String(r.AddedBy || '').trim() || null,
+    suspended_until: MAT_driveSyncIso_(r.SuspendedUntil)
+  };
+}
+
+function MAT_driveSyncPremium_(r) {
+  const status = String(r.Status || 'ACTIVE').trim().toUpperCase();
+  if (!['ACTIVE','REVOKED'].includes(status)) throw new Error('Invalid PremiumNameAccess Status.');
+  return {
+    user_id: String(r.UserID || '').trim(),
+    email: String(r.Email || '').trim().toLowerCase() || null,
+    name: String(r.Name || '').trim(), status: status,
+    granted_at: MAT_driveSyncIso_(r.GrantedAt),
+    granted_by: String(r.GrantedBy || '').trim() || null
+  };
+}
+
+function MAT_driveSyncBool_(value) {
+  return value === true || String(value || '').trim().toLowerCase() === 'true';
+}
+
+function MAT_driveSyncIso_(value) {
+  if (!value) return null;
+  const date = value instanceof Date ? value : new Date(value);
+  if (isNaN(date.getTime())) throw new Error('A Drive date field could not be parsed. Correct it before syncing.');
+  return date.toISOString();
+}
+
+function MAT_driveSyncRequest_(baseUrl, serviceKey, path, method, body) {
+  const response = UrlFetchApp.fetch(baseUrl + path, {
+    method: method, contentType: 'application/json',
+    headers: {
+      apikey: serviceKey, Authorization: 'Bearer ' + serviceKey,
+      'Content-Type': 'application/json', Accept: 'application/json'
+    },
+    payload: JSON.stringify(body), muteHttpExceptions: true
+  });
+  const code = response.getResponseCode();
+  const text = response.getContentText();
+  if (code < 200 || code >= 300) {
+    throw new Error('Supabase sync failed (' + code + '): ' + text.slice(0, 900));
+  }
+  if (!text) return { success: true };
+  try { return JSON.parse(text); } catch (e) { return { success: true, response: text.slice(0, 300) }; }
 }
