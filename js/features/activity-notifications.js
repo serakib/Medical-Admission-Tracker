@@ -791,6 +791,7 @@
         const weeklyRows = rankRows('weekly');
         const monthlyRows = rankRows('monthly');
         if (!weeklyRows.length && !monthlyRows.length) {
+          saveState();
           lastRefreshAt = localTimestamp();
           renderBadge();
           return;
