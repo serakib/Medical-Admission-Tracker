@@ -202,3 +202,34 @@ Guest account deletion is different: `AdminGuestDeletionRequests` and `GuestDele
 Promo redemption remains Supabase-only for all new writes. The old `PromoRedemptions` sheet is migration input only and must never receive new redemption records after cutover.
 
 No live Drive sheet, Supabase row, website configuration or deployed API was modified by this architecture decision. The workbook supplied for review was inspected for its sheet names, headers and sample rows; it is not a verified full live Drive export.
+
+
+## Drive bridge implementation update (18 December 2026)
+
+A separate, non-destructive Apps Script bridge has now been added at `apps-script/Drive_Supabase_Sync.gs`. It is intentionally separate from the legacy 210 KB backend so the old API can remain available while migration proceeds.
+
+- `MAT_driveSyncPreview()` reads and validates the three Drive tabs without writing anything.
+- `MAT_driveSyncNow()` syncs Students identity/profile fields through `mat_sync_drive_profiles` in batches of 100, then reconciles `PromoAdmins` and `PremiumNameAccess` through `mat_sync_drive_access_snapshot`.
+- Profile sync merges the JSON profile object and updates only identity/profile columns. It does not include XP, RP, TotalRP, PB, PromoPB, PB entries, exam history or reward ledgers in its payload.
+- Access reconciliation marks missing admin rows `REMOVED` and missing premium rows `REVOKED`; it does not physically delete records.
+- Empty Students sync is blocked. Empty PremiumNameAccess sync is blocked unless `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES` is explicitly set. `MAT_SUPER_ADMIN_EMAIL` is required.
+- Both Supabase RPCs are executable by `service_role` only; grants to `anon` and `authenticated` are revoked.
+
+### Script Properties required before running
+
+Set these in the Apps Script project's **Project Settings → Script Properties**:
+
+| Property | Value |
+|---|---|
+| `MAT_DRIVE_SUPABASE_URL` | `https://fdxyuutghjhnwoyntbmi.supabase.co` |
+| `MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key; keep it only in Script Properties, never in source code |
+| `MAT_SUPER_ADMIN_EMAIL` | Existing configured Super Admin email |
+| `MAT_DRIVE_PROFILE_SPREADSHEET_ID` | Optional override; default reuses the existing backend's profile workbook ID |
+
+Run `MAT_driveSyncPreview()` first and inspect the counts/errors. Only after the preview is correct should `MAT_driveSyncNow()` be run. If the PremiumNameAccess tab is intentionally empty and all existing grants should be revoked, set `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES` for that run.
+
+### Current limitation
+
+The Apps Script bridge source and both Supabase RPC migrations are committed, and the RPCs were applied and smoke-tested with empty snapshots. The RPC permission check confirms service_role can execute while anon/authenticated cannot. No live Drive rows were imported because the Drive connector is unavailable in this session; the user must configure the Script Properties and run the preview/sync from the Apps Script project.
+
+This is **not** the final API cutover. The legacy Apps Script backend remains unchanged and may still write operational data to Sheets; the frontend still has legacy Apps Script dependencies and the Edge Function still has legacy fallback actions. Do not delete old tabs or replace the old backend until all operational actions are migrated, the live Drive export is reconciled, and end-to-end tests pass.
