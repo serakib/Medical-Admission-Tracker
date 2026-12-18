@@ -29,6 +29,12 @@ assert.match(renderer, /preset\.gender !== currentConfig\.gender/);
 assert.match(renderer, /characterPresets\.filter\(item=>item\.gender===config\.gender\)/);
 assert.match(renderer, /const allowedHair = hairChoicesFor\(result\.gender\)/);
 
+const randomizer = section(renderer, 'const randomize =', 'const pick =', 'gender-aware randomizer');
+assert.match(randomizer, /eligiblePresets = characterPresets\.filter\(item => item\.gender === currentConfig\.gender\)/);
+const manifestLoader = section(renderer, 'base.loadAssetManifest = async function () {', 'window.MedAvatarCreator = base;', 'avatar manifest loader');
+assert.doesNotMatch(manifestLoader, /maleHair\.push\(value\)|femaleHair\.push\(value\)/);
+assert.match(manifestLoader, /femaleHair\.push\('hijab'\)/);
+
 // Server-confirmed avatar metadata wins over an older device-side config.
 const readConfig = section(integration, 'const readAvatarConfig =', 'const isUploadedAvatarSource =', 'readAvatarConfig');
 assert.ok(readConfig.indexOf('configFromAvatar(sharedAvatar)') < readConfig.indexOf('localStorage.getItem(avatarConfigKey())'));
@@ -46,6 +52,10 @@ assert.match(integration, /if \(avatarSaveInFlight\) return;\s+let accountId = a
 assert.match(integration, /const accountIdAtSave = avatarAccountId\(\)/);
 assert.match(integration, /const configSnapshot = pendingAvatarConfig/);
 assert.match(integration, /await defaultAvatarSyncInFlight/);
+
+assert.match(integration, /randomize\(avatarAccountId\(\) \+ ':' \+ Date\.now\(\), pendingAvatarConfig \|\| readAvatarConfig\(\)\)/);
+assert.match(integration, /const pendingKeyAtSave = 'med_profile_avatar_sync_pending_v1_' \+ accountIdAtSave/);
+assert.match(integration, /avatarPickerExpanded = true;\s+activeAvatarGroup = 'character';/);
 assert.match(integration, /avatarSaveInFlight = true/);
 assert.match(integration, /if \(avatarSaveInFlight\) return;\s+const builderBack/);
 
