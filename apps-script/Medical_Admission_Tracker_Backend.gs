@@ -487,7 +487,7 @@ function processPendingActivityNotifications() {
   try { result = matDrainActivityQueue_(); }
   catch (err) { Logger.log('Activity queue will retry: ' + matErrorText_(err)); }
   try { matSettleExpiredPBs_(); }
-  catch (err) { Logger.log('PB expiry settlement will retry: ' + matErrorText_(err)); }
+  catch (err) { Logger.log('Exam PB-to-RP settlement will retry: ' + matErrorText_(err)); }
   return result;
 }
 
@@ -3151,10 +3151,6 @@ function matPublicProfile_(r, includeEmail) {
     result.guestAutoDeletionAt = guestAutoDeletionAt;
     result.streakActivityDates = matParseStreakDates_(s.StreakActivityDates, matDateKey_(matNowIso_()));
     result.lastStreakActivityDate = String(s.LastStreakActivityDate || '');
-    const expiry = matGetPBExpirySettings_(s);
-    result.pbExpiryEnabled = expiry.enabled;
-    result.pbExpiryValue = expiry.value;
-    result.pbExpiryUnit = expiry.unit;
     result.includePendingFriends = String(s.FriendsIncludePending || '').toLowerCase() === 'true';
     // The authenticated owner needs the complete saved values to edit private
     // fields without losing them. This block is never returned by public leaderboard
