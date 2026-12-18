@@ -683,21 +683,6 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       html[data-theme="light"] .mat-mobile-menu-item:hover{color:#0f172a!important;background:#f1f5f9!important;border-color:#e2e8f0!important}
       @media(prefers-reduced-motion:reduce){.mat-mobile-menu-item{transition:none!important}}
     </style>
-    <script>
-      (function(){
-        var desktopItem=document.getElementById('mat-admin-management-header-item');
-        var mobileItem=document.getElementById('mat-admin-management-mobile-item');
-        if(!desktopItem||!mobileItem)return;
-        function syncAdminVisibility(){
-          mobileItem.hidden=desktopItem.hidden;
-          mobileItem.setAttribute('aria-hidden',desktopItem.hidden?'true':'false');
-        }
-        syncAdminVisibility();
-        if(window.MutationObserver){
-          new MutationObserver(syncAdminVisibility).observe(desktopItem,{attributes:true,attributeFilter:['hidden','style','class']});
-        }
-      })();
-    </script>
     <style id="mat-sidebar-profile-card-final">
       .sidebar-bottom{
         gap:0!important;align-items:center!important;justify-content:space-between!important;
@@ -1057,6 +1042,21 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button id="sidebar-account-settings-button" class="sidebar-settings-button" onclick="window.app && window.app.openAccountProfile ? window.app.openAccountProfile() : null;closeAppSidebar()" type="button" aria-label="Account settings" title="Account settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
       </div>
     </aside>
+    <script>
+      (function(){
+        var desktopItem=document.getElementById('mat-admin-management-header-item');
+        var mobileItem=document.getElementById('mat-admin-management-mobile-item');
+        if(!desktopItem||!mobileItem)return;
+        function syncAdminVisibility(){
+          mobileItem.hidden=desktopItem.hidden;
+          mobileItem.setAttribute('aria-hidden',desktopItem.hidden?'true':'false');
+        }
+        syncAdminVisibility();
+        if(window.MutationObserver){
+          new MutationObserver(syncAdminVisibility).observe(desktopItem,{attributes:true,attributeFilter:['hidden','style','class']});
+        }
+      })();
+    </script>
         <div id="site-feedback-modal" class="site-feedback-backdrop" hidden>
       <section class="site-feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="site-feedback-title">
         <div class="site-feedback-header">
