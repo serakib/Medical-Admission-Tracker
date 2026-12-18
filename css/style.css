@@ -3133,3 +3133,54 @@ body.lang-en #view-question-bank .bank-option span {
     line-height: 1.6;
   }
 }
+
+
+/* Natural reading rhythm — shared across English and Bengali; text-only polish. */
+body {
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.58;
+  font-kerning: normal;
+}
+body :is(p, li, label, summary, blockquote, dd, dt, figcaption) {
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.62;
+}
+body :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: -.012em;
+  word-spacing: normal;
+  line-height: 1.28;
+}
+body :is(small, .text-xs, .text-sm, [class*="text-[11px]"], [class*="text-[12px]"]) {
+  line-height: 1.48;
+}
+body :is(button, input, select, textarea) {
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.4;
+}
+/* Keep related copy together without changing card or section geometry. */
+.view-section :is(h1, h2, h3, h4) + :is(p, small),
+.view-section :is(p, li) + :is(p, li) {
+  margin-top: .42em;
+}
+.view-section :is(p, li, label, summary, blockquote) {
+  text-wrap: pretty;
+}
+body.lang-en {
+  line-height: 1.56;
+}
+body.lang-en :is(p, li, label, summary, blockquote, dd, dt, figcaption) {
+  line-height: 1.58;
+}
+body:not(.lang-en) {
+  line-height: 1.68;
+}
+body:not(.lang-en) :is(p, li, label, summary, blockquote, dd, dt, figcaption) {
+  line-height: 1.72;
+}
+@media (max-width: 767px) {
+  body :is(p, li, label, summary, blockquote) { line-height: 1.62; }
+  body:not(.lang-en) :is(p, li, label, summary, blockquote) { line-height: 1.7; }
+}
