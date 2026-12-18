@@ -855,6 +855,8 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <div class="mat-menu-main">
       <div class="mat-menu-eyebrow"><i class="fa-solid fa-users" aria-hidden="true"></i> STUDENT COMMUNITY</div>
       <div class="mat-menu-grid">
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Discussions')"><span class="mat-menu-icon"><i class="fa-solid fa-comments"></i></span><span><strong>Discussions</strong><small>Connect, ask questions and learn together</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Refer &amp; Earn')"><span class="mat-menu-icon"><i class="fa-solid fa-gift"></i></span><span><strong>Refer &amp; Earn</strong><small>Invite friends and earn platform rewards</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.openLeaderboard()"><span class="mat-menu-icon"><i class="fa-solid fa-trophy"></i></span><span><strong>Leaderboard</strong><small>See student rankings and achievements</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" class="mat-menu-item" data-mat-menu-item onclick="document.getElementById('mat-notifications-nav').click()"><span class="mat-menu-icon"><i class="fa-solid fa-bell"></i></span><span><strong>Notifications</strong><small>Stay updated with important activity</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
       </div>
@@ -866,6 +868,9 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <div class="mat-menu-main">
       <div class="mat-menu-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> MORE FROM THE PLATFORM</div>
       <div class="mat-menu-grid">
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Exchange')"><span class="mat-menu-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span><span><strong>Exchange</strong><small>Explore student-to-student exchanges</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Rewards')"><span class="mat-menu-icon"><i class="fa-solid fa-award"></i></span><span><strong>Rewards</strong><small>View your points and achievements</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Redemption Center')"><span class="mat-menu-icon"><i class="fa-solid fa-gift"></i></span><span><strong>Redemption Center</strong><small>Use your points to unlock rewards</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" class="mat-menu-item" data-mat-menu-item data-open-site-feedback><span class="mat-menu-icon"><i class="fa-solid fa-comment-dots"></i></span><span><strong>Feedback</strong><small>Share suggestions to improve the platform</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" id="mat-admin-management-header-item" class="mat-menu-item" data-mat-menu-item hidden onclick="if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard();"><span class="mat-menu-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span><strong>Admin Management Panel</strong><small>Manage administrator access and platform settings</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)"><span class="mat-menu-icon"><i class="fa-solid fa-envelope"></i></span><span><strong>Contact</strong><small>Find ways to get in touch</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
@@ -927,6 +932,65 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
   });
   document.addEventListener('keydown',function(event){if(event.key==='Escape')window.matCloseHeaderMenus();});
   window.addEventListener('resize',function(){if(window.innerWidth<1024)window.matCloseHeaderMenus();});
+})();
+</script>
+
+<style id="mat-coming-soon-modal-styles">
+  #mat-coming-soon-modal{position:fixed;inset:0;z-index:20000;display:none;place-items:center;padding:22px;background:rgba(3,9,20,.68);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  #mat-coming-soon-modal.is-visible{display:grid;animation:matComingOverlayIn .2s ease both}
+  #mat-coming-soon-modal .mat-coming-card{position:relative;width:min(440px,100%);overflow:hidden;padding:34px 30px 28px;border:1px solid rgba(148,163,184,.24);border-radius:26px;background:radial-gradient(circle at 50% -10%,rgba(16,185,129,.18),transparent 48%),linear-gradient(145deg,#172235,#101827 72%);color:#eaf2fb;text-align:center;box-shadow:0 30px 100px rgba(0,0,0,.48);animation:matComingCardIn .28s cubic-bezier(.2,.8,.2,1) both}
+  #mat-coming-soon-modal .mat-coming-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(148,163,184,.2);border-radius:50%;background:rgba(148,163,184,.08);color:#cbd5e1;cursor:pointer}
+  #mat-coming-soon-modal .mat-coming-art{display:grid;place-items:center;width:76px;height:76px;margin:5px auto 21px;border:1px solid rgba(52,211,153,.28);border-radius:24px;background:linear-gradient(145deg,rgba(16,185,129,.2),rgba(14,165,233,.16));color:#6ee7b7;font-size:29px;box-shadow:0 12px 34px rgba(16,185,129,.12)}
+  #mat-coming-soon-modal .mat-coming-kicker{margin:0 0 9px;color:#6ee7b7;font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
+  #mat-coming-soon-modal h2{margin:0;color:#f8fafc;font-size:clamp(24px,4vw,30px);font-weight:900;letter-spacing:-.04em}
+  #mat-coming-soon-modal .mat-coming-description{max-width:330px;margin:12px auto 22px;color:#aab8ca;font-size:13px;line-height:1.75}
+  #mat-coming-soon-modal .mat-coming-status{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(52,211,153,.2);border-radius:999px;background:rgba(16,185,129,.09);color:#a7f3d0;font-size:11px;font-weight:800;letter-spacing:.04em}
+  #mat-coming-soon-modal .mat-coming-status i{font-size:10px}
+  #mat-coming-soon-modal .mat-coming-dismiss{display:block;width:100%;min-height:46px;margin-top:24px;border:0;border-radius:14px;background:linear-gradient(110deg,#059669,#0284c7);color:white;font:inherit;font-size:13px;font-weight:850;cursor:pointer;box-shadow:0 10px 24px rgba(5,150,105,.2);transition:transform .2s,filter .2s}
+  #mat-coming-soon-modal .mat-coming-dismiss:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  @keyframes matComingOverlayIn{from{opacity:0}to{opacity:1}}
+  @keyframes matComingCardIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @media(prefers-reduced-motion:reduce){#mat-coming-soon-modal.is-visible,#mat-coming-soon-modal .mat-coming-card{animation:none}#mat-coming-soon-modal .mat-coming-dismiss{transition:none}}
+</style>
+<div id="mat-coming-soon-modal" aria-hidden="true" onclick="if(event.target===this)matCloseComingSoon()">
+  <section class="mat-coming-card" role="dialog" aria-modal="true" aria-labelledby="mat-coming-title" aria-describedby="mat-coming-description">
+    <button class="mat-coming-close" type="button" aria-label="Close" onclick="matCloseComingSoon()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="mat-coming-art"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div>
+    <p class="mat-coming-kicker">Something exciting is on the way</p>
+    <h2 id="mat-coming-title">Coming Soon</h2>
+    <p class="mat-coming-description" id="mat-coming-description">We’re preparing something useful for your medical admission journey. This space will be available soon.</p>
+    <span class="mat-coming-status"><i class="fa-solid fa-sparkles" aria-hidden="true"></i><span id="mat-coming-feature">A new experience is in progress</span></span>
+    <button class="mat-coming-dismiss" type="button" onclick="matCloseComingSoon()">Got it</button>
+  </section>
+</div>
+<script>
+(function(){
+  if(window.__matComingSoonReady)return;
+  window.__matComingSoonReady=true;
+  window.matShowComingSoon=function(feature){
+    var modal=document.getElementById('mat-coming-soon-modal');
+    if(!modal)return;
+    var label=document.getElementById('mat-coming-feature');
+    if(label)label.textContent=feature+' is in progress';
+    modal.classList.add('is-visible');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    var close=modal.querySelector('.mat-coming-close');
+    if(close)close.focus();
+  };
+  window.matCloseComingSoon=function(){
+    var modal=document.getElementById('mat-coming-soon-modal');
+    if(!modal)return;
+    modal.classList.remove('is-visible');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  };
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'){
+      var modal=document.getElementById('mat-coming-soon-modal');
+      if(modal&&modal.classList.contains('is-visible'))window.matCloseComingSoon();
+    }
+  });
 })();
 </script>
 
