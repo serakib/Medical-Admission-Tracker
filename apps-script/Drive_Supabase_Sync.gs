@@ -42,11 +42,15 @@ function MAT_driveSyncPreview() {
   }).length;
   const invalidAdmins = admins.rows.filter(function(r) { return !String(r.Email || '').trim(); }).length;
   const invalidPremium = premium.rows.filter(function(r) { return !String(r.UserID || '').trim(); }).length;
+  const warnings = [];
+  if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
+  if (!premium.rows.length) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
 
   return {
     success: true, readOnly: true, spreadsheetId: ss.getId(),
     counts: { students: students.rows.length, promoAdmins: admins.rows.length, premiumNameAccess: premium.rows.length },
     invalidRows: { students: invalidStudents, promoAdmins: invalidAdmins, premiumNameAccess: invalidPremium },
+    warnings: warnings,
     writesPerformed: 0,
     nextStep: invalidStudents || invalidAdmins || invalidPremium
       ? 'Fix invalid rows before running MAT_driveSyncNow().'
@@ -92,6 +96,12 @@ function MAT_driveSyncNow() {
     const premiumSnapshot = MAT_driveSyncLatestBy_(premium, function(r) {
       return String(r.UserID || '').trim();
     }).map(MAT_driveSyncPremium_);
+    const rootEmail = String(props.getProperty('MAT_SUPER_ADMIN_EMAIL') || '').trim().toLowerCase();
+    if (!profiles.length) throw new Error('Students sheet is empty. No data was synced.');
+    if (!rootEmail || rootEmail.indexOf('@') < 1) throw new Error('MAT_SUPER_ADMIN_EMAIL is required. No data was synced.');
+    if (!premiumSnapshot.length && String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC') || '') !== 'YES') {
+      throw new Error('PremiumNameAccess is empty. Set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if all existing Premium Name access should be revoked. No data was synced.');
+    }
 
     adminSnapshot.forEach(function(r) {
       if (!r.email) throw new Error('PromoAdmins has a row without Email. No access snapshot was sent.');
@@ -112,7 +122,6 @@ function MAT_driveSyncNow() {
 
     // One transaction reconciles both access mirrors. Missing Drive rows become
     // REMOVED/REVOKED; database rows are never physically deleted.
-    const rootEmail = String(props.getProperty('MAT_SUPER_ADMIN_EMAIL') || '').trim().toLowerCase();
     const accessResult = MAT_driveSyncRequest_(baseUrl, serviceKey,
       '/rest/v1/rpc/mat_sync_drive_access_snapshot', 'post', {
         p_admins: adminSnapshot,
