@@ -36,6 +36,8 @@ The Apps Script source currently configures two spreadsheets and code-defined ta
 
 The old `Students` sheet currently mixes profile columns and operational columns. The later cutover must leave the profile columns there and move the operational columns to the target tables. This schema migration does not yet move or delete any Google Sheets rows.
 
+**Promo redemption storage rule (confirmed):** all new promo redemption records must be written directly to Supabase `mat_promo_redemptions`; do not write new redemption rows to Google Drive / Google Sheets. The legacy `PromoRedemptions` tab is read-only migration input solely for one-time export, backfill and reconciliation. After reconciliation and API cutover, it can be retired with the other operational tabs. Each successful redemption must persist its idempotency key, user, hashed promo code, reward snapshot, redemption timestamp and applicable promo/period/limit metadata in Supabase. The redemption write and its reward/balance/PB ledger updates must be atomic and idempotent; a failed redemption must not leave a partial reward or redemption record.
+
 ## Supabase data model
 
 ### Existing tables retained
