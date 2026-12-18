@@ -3184,3 +3184,162 @@ body:not(.lang-en) :is(p, li, label, summary, blockquote, dd, dt, figcaption) {
   body :is(p, li, label, summary, blockquote) { line-height: 1.62; }
   body:not(.lang-en) :is(p, li, label, summary, blockquote) { line-height: 1.7; }
 }
+
+
+/* Exchange and Redemption Center — responsive layout for phones, tablets and desktops. */
+#view-exchange,
+#view-redemption-center {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 64rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: clamp(0px, 1.5vw, 14px);
+}
+#view-exchange > *,
+#view-redemption-center > *,
+#mat-pb-exchange-section,
+#mat-redemption-center-content,
+#mat-promo-card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#view-exchange .section-hero,
+#view-redemption-center .section-hero {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#mat-pb-exchange-section > div {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(14px, 2.4vw, 24px);
+}
+#mat-pb-exchange-section h3,
+#mat-promo-card h3 {
+  overflow-wrap: anywhere;
+}
+#mat-pb-exchange-section p,
+#mat-promo-card p {
+  overflow-wrap: anywhere;
+}
+#mat-pb-exchange-section label {
+  display: block;
+  min-width: 0;
+}
+#mat-pb-exchange-section input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+#mat-pb-exchange-section [data-sidebar-pb-convert] {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#mat-pb-exchange-section #sidebar-profile-pb-balance,
+#mat-pb-exchange-section #sidebar-profile-pb-status {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#mat-promo-card {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+#mat-promo-card > :first-child,
+#mat-promo-card > .border-t {
+  flex-wrap: wrap;
+}
+#mat-promo-card #mat-promo-public-code,
+#mat-promo-card #mat-promo-assigned-code,
+#mat-promo-card #mat-promo-admin-code,
+#mat-promo-card #mat-promo-balance {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#mat-promo-card #mat-promo-redeem-form {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+}
+#mat-promo-card #mat-promo-input {
+  flex: 1 1 14rem;
+  width: 100%;
+  min-width: min(100%, 12rem);
+  min-height: 44px;
+  box-sizing: border-box;
+}
+#mat-promo-card #mat-promo-redeem-form button {
+  flex: 0 1 auto;
+  min-height: 44px;
+  white-space: normal;
+}
+#mat-promo-card #mat-admin-panel,
+#mat-promo-card #mat-admin-panel > * {
+  min-width: 0;
+  max-width: 100%;
+}
+#mat-promo-card :is(input, select, textarea, button) {
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  #view-exchange,
+  #view-redemption-center {
+    padding-inline: 0;
+  }
+  #view-exchange .section-hero,
+  #view-redemption-center .section-hero {
+    padding-inline: 16px;
+  }
+  #mat-pb-exchange-section > div,
+  #mat-promo-card {
+    border-radius: 16px;
+  }
+  #mat-pb-exchange-section > div {
+    padding: 15px;
+  }
+  #mat-pb-exchange-section > div > .mt-3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #mat-pb-exchange-section > div > .mt-3 > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+  }
+  #mat-pb-exchange-section [data-sidebar-pb-convert] {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: .78rem;
+  }
+  #mat-promo-card #mat-promo-redeem-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #mat-promo-card #mat-promo-redeem-form button {
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  #mat-pb-exchange-section > div > .mt-3 > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #mat-pb-exchange-section [data-sidebar-pb-convert] {
+    width: 100%;
+  }
+  #mat-promo-card {
+    padding: 13px;
+  }
+}
+@media (min-width: 641px) {
+  #mat-pb-exchange-section > div > .mt-3 {
+    align-items: end;
+  }
+}
