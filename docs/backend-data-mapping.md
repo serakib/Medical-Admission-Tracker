@@ -54,7 +54,7 @@ The old `Students` sheet currently mixes profile columns and operational columns
 | `mat_idempotency_keys` | Request-level idempotency |
 | `mat_students` | **Legacy compatibility table only**; not the future profile authority. It was empty during this check and is intentionally not dropped while the deployed Edge Function still references it. |
 
-### Tables added by `20261218095038_complete_operational_data_schema`
+### Tables added by `20261218095038_complete_operational_data_schema` (with PB timing enforcement in `20261218095241_enforce_exam_pb_two_hour_conversion`)
 
 | Table | Responsibility |
 |---|---|
