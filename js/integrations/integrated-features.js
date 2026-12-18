@@ -2673,6 +2673,7 @@
 
       // Snapshot the exact selection before any network request or profile refresh.
       const accountIdAtSave = avatarAccountId();
+      const pendingKeyAtSave = 'med_profile_avatar_sync_pending_v1_' + accountIdAtSave;
       const configSnapshot = pendingAvatarConfig
         ? window.MedAvatarCreator.normalize(JSON.parse(JSON.stringify(pendingAvatarConfig)))
         : (window.MedAvatarCreator.configFromAvatar(candidate) || null);
@@ -2689,7 +2690,7 @@
         try {
           // Keep a recoverable draft without making it the active/saved avatar.
           try {
-            localStorage.setItem(avatarSyncPendingKey(), JSON.stringify({
+            localStorage.setItem(pendingKeyAtSave, JSON.stringify({
               accountId: accountIdAtSave,
               avatar: candidate,
               config: configSnapshot,
@@ -2729,7 +2730,7 @@
             } catch (storageError) {
               console.warn('[Profile avatar] Visitor avatar was saved by the app but could not be cached locally:', storageError);
             }
-            try { localStorage.removeItem(avatarSyncPendingKey()); } catch (_) {}
+            try { localStorage.removeItem(pendingKeyAtSave); } catch (_) {}
             app.profile = Object.assign({}, app.profile || {}, updated || {}, {
               avatar: candidate, accountType: 'VISITOR', localOnly: true
             });
@@ -2757,7 +2758,7 @@
             localStorage.setItem(manualAvatarKey(), '1');
             if (configSnapshot) localStorage.setItem(avatarConfigKey(), JSON.stringify(configSnapshot));
             else localStorage.removeItem(avatarConfigKey());
-            localStorage.removeItem(avatarSyncPendingKey());
+            localStorage.removeItem(pendingKeyAtSave);
           } catch (storageError) {
             // The server has already confirmed the avatar; a failed browser cache
             // write must not turn a successful account save into a false sync error.
@@ -2828,25 +2829,38 @@
           window.MedAvatarProfileModal?.close();
         } catch (error) {
           const message = String(error?.message || error || 'Unknown sync error').slice(0, 260);
-          avatarSyncRetryPending = true;
-          avatarRetryCandidate = candidate;
-          avatarRetryConfig = configSnapshot;
-          pendingAvatarSource = candidate;
-          pendingAvatarConfig = configSnapshot;
-          try {
-            localStorage.setItem(avatarSyncPendingKey(), JSON.stringify({
-              accountId: accountIdAtSave,
-              avatar: candidate,
-              config: configSnapshot,
-              createdAt: Date.now()
-            }));
-          } catch (storageError) {
-            console.warn('[Profile avatar] Could not persist retry state:', storageError);
+          if (avatarAccountId() === accountIdAtSave) {
+            avatarSyncRetryPending = true;
+            avatarRetryCandidate = candidate;
+            avatarRetryConfig = configSnapshot;
+            pendingAvatarSource = candidate;
+            pendingAvatarConfig = configSnapshot;
+            avatarPickerExpanded = true;
+            activeAvatarGroup = 'character';
+            try {
+              localStorage.setItem(pendingKeyAtSave, JSON.stringify({
+                accountId: accountIdAtSave,
+                avatar: candidate,
+                config: configSnapshot,
+                createdAt: Date.now()
+              }));
+            } catch (storageError) {
+              console.warn('[Profile avatar] Could not persist retry state:', storageError);
+            }
+            confirmButton.disabled = false;
+            confirmButton.dataset.retrySync = '1';
+            confirmButton.textContent = 'আবার Sync করো';
+            setAvatarSaveFeedback('Account Sync নিশ্চিত হয়নি। নির্বাচিত Avatar রাখা হয়েছে—নিচের “আবার Sync করো” চাপো। ' + message, 'error');
+          } else {
+            try { localStorage.removeItem(pendingKeyAtSave); } catch (_) {}
+            clearAvatarSyncPending();
+            pendingAvatarSource = null;
+            pendingAvatarConfig = null;
+            avatarPickerExpanded = false;
+            confirmButton.disabled = true;
+            setAvatarSaveFeedback('Save চলার সময় account বদলে গেছে। নতুন account-এ আবার Avatar নির্বাচন করো।', 'error');
           }
-          setAvatarSaveFeedback('Account Sync নিশ্চিত হয়নি। নির্বাচিত Avatar রাখা হয়েছে—নিচের “আবার Sync করো” চাপো। ' + message, 'error');
-          confirmButton.disabled = false;
-          confirmButton.dataset.retrySync = '1';
-          confirmButton.textContent = 'আবার Sync করো';
+          avatarRenderQueued = true;
           console.warn('[Profile avatar] Avatar save/sync failed:', error);
         } finally {
           confirmButton.removeAttribute('aria-busy');
