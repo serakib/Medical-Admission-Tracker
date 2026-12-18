@@ -2649,52 +2649,103 @@
     }
     const confirmButton = event.target.closest('#profile-avatar-confirm');
     if (confirmButton) {
+      if (avatarSaveInFlight) return;
+      const retrySync = avatarSyncRetryPending || confirmButton.dataset.retrySync === '1';
+      const candidateSource = retrySync && avatarRetryCandidate ? avatarRetryCandidate : pendingAvatarSource;
+      const candidate = isAvatarSource(candidateSource) ? candidateSource : null;
       const current = readAvatar();
-      const candidate = isAvatarSource(pendingAvatarSource) ? pendingAvatarSource : null;
-      const retrySync = confirmButton.dataset.retrySync === '1';
       if (!candidate || (!retrySync && candidate === current) || confirmButton.disabled) return;
 
+      // Snapshot the exact selection before any network request or profile refresh.
+      const accountIdAtSave = avatarAccountId();
+      const configSnapshot = pendingAvatarConfig
+        ? window.MedAvatarCreator.normalize(JSON.parse(JSON.stringify(pendingAvatarConfig)))
+        : (window.MedAvatarCreator.configFromAvatar(candidate) || null);
+      avatarSaveInFlight = true;
+      avatarRenderQueued = false;
+
       void (async () => {
-        let localSaved = retrySync;
         confirmButton.disabled = true;
         confirmButton.setAttribute('aria-busy', 'true');
         confirmButton.classList.remove('is-success');
         confirmButton.innerHTML = 'সংরক্ষণ হচ্ছে<span class="mat-avatar-button-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
-        setAvatarSaveFeedback('তোমার আভাটার অ্যাকাউন্টে সংরক্ষণ করা হচ্ছে', 'loading');
+        setAvatarSaveFeedback('নির্বাচিত Avatar account-এ পাঠানো হচ্ছে', 'loading');
 
         try {
-          if (!retrySync) {
-            try {
-              localStorage.setItem(avatarKey(), candidate);
-              localStorage.setItem(manualAvatarKey(), '1');
-              if (pendingAvatarConfig) {
-                localStorage.setItem(avatarConfigKey(), JSON.stringify(window.MedAvatarCreator.normalize(pendingAvatarConfig)));
-              } else {
-                localStorage.removeItem(avatarConfigKey());
-              }
-              localSaved = true;
-            } catch (storageError) {
-              throw new Error('এই ডিভাইসে Avatar সংরক্ষণ করা যায়নি। Browser storage পরীক্ষা করে আবার চেষ্টা করো।');
-            }
+          // Keep a recoverable draft without making it the active/saved avatar.
+          try {
+            localStorage.setItem(avatarSyncPendingKey(), JSON.stringify({
+              accountId: accountIdAtSave,
+              avatar: candidate,
+              config: configSnapshot,
+              createdAt: Date.now()
+            }));
+          } catch (storageError) {
+            console.warn('[Profile avatar] Pending draft could not be cached:', storageError);
           }
 
-          app.profile = Object.assign({}, app.profile || {}, { avatar: candidate });
           if (!window.MedGlobalLeague || typeof window.MedGlobalLeague.updateProfile !== 'function') {
             throw new Error('Account sync service এখনো প্রস্তুত নয়। Internet connection ঠিক করে আবার চেষ্টা করো।');
           }
 
           const updated = await window.MedGlobalLeague.updateProfile({ avatar: candidate });
-          const serverAvatar = String(updated?.avatar || '').trim();
-          if (serverAvatar !== candidate) {
-            throw new Error('Server থেকে নতুন Avatar নিশ্চিত করা যায়নি। Apps Script backend-এর latest version deploy করা আছে কি না পরীক্ষা করো।');
+          if (avatarAccountId() !== accountIdAtSave) {
+            throw new Error('Save চলার সময় account বদলে গেছে। বর্তমান account নির্বাচন করে আবার চেষ্টা করো।');
           }
 
-          app.profile = Object.assign({}, app.profile || {}, updated || {}, { avatar: serverAvatar });
-          try { localStorage.setItem(avatarKey(), candidate); } catch (_) {}
+          // Visitors have no shared account to update. Be explicit instead of
+          // presenting a browser-only save as a successful account sync.
+          const localOnly = updated?.localOnly === true ||
+            String(updated?.accountType || '').toUpperCase() === 'VISITOR';
+          if (localOnly) {
+            try {
+              localStorage.setItem(avatarKey(), candidate);
+              localStorage.setItem(manualAvatarKey(), '1');
+              if (configSnapshot) localStorage.setItem(avatarConfigKey(), JSON.stringify(configSnapshot));
+              else localStorage.removeItem(avatarConfigKey());
+            } catch (storageError) {
+              console.warn('[Profile avatar] Visitor avatar was saved by the app but could not be cached locally:', storageError);
+            }
+            try { localStorage.removeItem(avatarSyncPendingKey()); } catch (_) {}
+            app.profile = Object.assign({}, app.profile || {}, updated || {}, {
+              avatar: candidate, accountType: 'VISITOR', localOnly: true
+            });
+            clearAvatarSyncPending();
+            pendingAvatarSource = null;
+            pendingAvatarConfig = null;
+            avatarPickerExpanded = false;
+            setAvatarSaveFeedback('এই Visitor session-এ Avatar এই browser-এ সংরক্ষিত হয়েছে। অন্য device-এ sync করতে Guest বা registered account ব্যবহার করতে হবে।', 'warning');
+            refreshAvatarViews();
+            window.MedAvatarProfileModal?.close();
+            return;
+          }
 
-          setAvatarSaveFeedback('অ্যাকাউন্টে সংরক্ষিত হয়েছে। Public Profile যাচাই করা হচ্ছে', 'loading');
+          const serverAvatar = String(updated?.avatar || '').trim();
+          if (serverAvatar !== candidate) {
+            throw new Error('Server response-এ নির্বাচিত Avatar নিশ্চিত হয়নি। Pending selection রাখা হয়েছে; আবার Sync করা যাবে।');
+          }
+
+          // Only an exact server acknowledgement makes this the active avatar.
+          app.profile = Object.assign({}, app.profile || {}, updated || {}, {
+            avatar: serverAvatar, localOnly: false
+          });
+          try {
+            localStorage.setItem(avatarKey(), serverAvatar);
+            localStorage.setItem(manualAvatarKey(), '1');
+            if (configSnapshot) localStorage.setItem(avatarConfigKey(), JSON.stringify(configSnapshot));
+            else localStorage.removeItem(avatarConfigKey());
+            localStorage.removeItem(avatarSyncPendingKey());
+          } catch (storageError) {
+            // The server has already confirmed the avatar; a failed browser cache
+            // write must not turn a successful account save into a false sync error.
+            console.warn('[Profile avatar] Server confirmed avatar, but local cache update failed:', storageError);
+          }
+          clearAvatarSyncPending();
+
+          setAvatarSaveFeedback('অ্যাকাউন্টে Avatar সংরক্ষিত হয়েছে। Public Profile যাচাই করা হচ্ছে', 'loading');
           let publicState = 'success';
-          let finalMessage = 'আভাটার সফলভাবে সংরক্ষিত হয়েছে।';
+          let finalMessage = 'Avatar সফলভাবে account-এ সংরক্ষিত হয়েছে।';
+
           try {
             if (typeof window.MedGlobalLeague.reload === 'function') {
               await window.MedGlobalLeague.reload();
@@ -2704,7 +2755,7 @@
           } catch (refreshError) {
             console.warn('[Profile avatar] Account save succeeded, but leaderboard refresh failed:', refreshError);
             publicState = 'warning';
-            finalMessage = 'আভাটার অ্যাকাউন্টে সংরক্ষিত হয়েছে; Leaderboard refresh আবার চেষ্টা করবে।';
+            finalMessage = 'Account save নিশ্চিত হয়েছে; Public Leaderboard refresh এখনো সম্পন্ন হয়নি। আবার Sync করার প্রয়োজন নেই।';
           }
 
           const stripMarker = value => String(value || '').replace(/#mat-(?:default|custom)-avatar$/i, '');
@@ -2717,7 +2768,7 @@
             } catch (verifyError) {
               console.warn('[Profile avatar] Could not verify public leaderboard copy:', verifyError);
               publicState = 'warning';
-              finalMessage = 'আভাটার অ্যাকাউন্টে সংরক্ষিত হয়েছে; Public Profile যাচাই করা যায়নি।';
+              finalMessage = 'Account save নিশ্চিত হয়েছে; Public Profile যাচাই এখনো শেষ হয়নি। আবার Sync করার প্রয়োজন নেই।';
             }
           } else if (ownId && typeof window.MedGlobalLeague?.getCachedRows === 'function') {
             ['monthly', 'weekly', 'friends'].some(period => {
@@ -2734,38 +2785,53 @@
             const publicAvatar = stripMarker(raw.avatar || raw.Avatar || '');
             if (publicAvatar !== expectedAvatar) {
               publicState = 'warning';
-              finalMessage = 'আভাটার অ্যাকাউন্টে সংরক্ষিত হয়েছে, তবে Public Leaderboard এখনো পুরোনো Avatar দেখাচ্ছে।';
+              finalMessage = 'Account save নিশ্চিত হয়েছে; Public Leaderboard পুরোনো তথ্য দেখাচ্ছে। এটি refresh হলে নতুন Avatar দেখাবে—আবার Sync করার প্রয়োজন নেই।';
             }
-          } else if (!ownId || publicState === 'warning') {
+          } else if (ownId && publicState === 'success') {
             publicState = 'warning';
-            if (!ownId) finalMessage = 'আভাটার সংরক্ষিত হয়েছে; Public Profile যাচাই করা যায়নি।';
+            finalMessage = 'Account save নিশ্চিত হয়েছে; Public Leaderboard-এর update এখনো যাচাই করা যায়নি। আবার Sync করার প্রয়োজন নেই।';
+          } else if (!ownId) {
+            publicState = 'warning';
+            finalMessage = 'Avatar account-এ সংরক্ষিত হয়েছে; Public Profile verification-এর জন্য account ID পাওয়া যায়নি।';
           }
 
-          confirmButton.classList.add('is-success');
-          confirmButton.textContent = 'সফলভাবে সংরক্ষিত ✓';
           setAvatarSaveFeedback(finalMessage, publicState);
-          await new Promise(resolve => window.setTimeout(resolve, 1000));
+          await new Promise(resolve => window.setTimeout(resolve, 700));
 
           pendingAvatarSource = null;
           pendingAvatarConfig = null;
           avatarPickerExpanded = false;
           refreshAvatarViews();
           window.MedAvatarProfileModal?.close();
-          // Success remains visible in the Builder footer; no extra floating notification.
         } catch (error) {
           const message = String(error?.message || error || 'Unknown sync error').slice(0, 260);
-          setAvatarSaveFeedback(
-            localSaved
-              ? 'ডিভাইসে সংরক্ষিত হয়েছে, কিন্তু Account Sync হয়নি: ' + message
-              : message,
-            'error'
-          );
+          avatarSyncRetryPending = true;
+          avatarRetryCandidate = candidate;
+          avatarRetryConfig = configSnapshot;
+          pendingAvatarSource = candidate;
+          pendingAvatarConfig = configSnapshot;
+          try {
+            localStorage.setItem(avatarSyncPendingKey(), JSON.stringify({
+              accountId: accountIdAtSave,
+              avatar: candidate,
+              config: configSnapshot,
+              createdAt: Date.now()
+            }));
+          } catch (storageError) {
+            console.warn('[Profile avatar] Could not persist retry state:', storageError);
+          }
+          setAvatarSaveFeedback('Account Sync নিশ্চিত হয়নি। নির্বাচিত Avatar রাখা হয়েছে—নিচের “আবার Sync করো” চাপো। ' + message, 'error');
           confirmButton.disabled = false;
-          confirmButton.dataset.retrySync = localSaved ? '1' : '0';
-          confirmButton.textContent = localSaved ? 'আবার Sync করো' : 'আবার চেষ্টা করো';
+          confirmButton.dataset.retrySync = '1';
+          confirmButton.textContent = 'আবার Sync করো';
           console.warn('[Profile avatar] Avatar save/sync failed:', error);
         } finally {
           confirmButton.removeAttribute('aria-busy');
+          avatarSaveInFlight = false;
+          if (avatarRenderQueued) {
+            avatarRenderQueued = false;
+            renderAvatarPicker();
+          }
         }
       })();
       return;
