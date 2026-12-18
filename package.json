@@ -15,7 +15,7 @@
     "check:svg": "node scripts/generate-avatar-svg-parts.mjs --check",
     "check:integrity": "node scripts/check-integrity.mjs",
     "test:navigation": "node scripts/test-navigation.mjs",
-    "validate": "npm run build && npm run audit && npm run check:syntax && npm run check:svg && npm run check:integrity && npm run test:navigation && npm run test:profile-sync && npm run test:pwa && npm run check:performance && npm run check:repo-metadata && npm run check:seo",
+    "validate": "npm run build && npm run audit && npm run check:syntax && npm run check:svg && npm run check:integrity && npm run test:navigation && npm run test:profile-sync && npm run test:avatar && npm run test:pwa && npm run check:performance && npm run check:repo-metadata && npm run check:seo",
     "test": "npm run validate",
     "test:profile-sync": "node scripts/test-profile-sync.mjs",
     "check:syntax": "node scripts/check-syntax.mjs",
@@ -24,7 +24,8 @@
     "check:performance": "node scripts/check-performance.mjs",
     "check:repo-metadata": "node scripts/check-repo-metadata.mjs",
     "build:seo": "node scripts/generate-seo-assets.mjs",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "test:avatar": "node scripts/test-avatar-flow.mjs"
   },
   "devDependencies": {
     "@fortawesome/free-brands-svg-icons": "7.3.1",
