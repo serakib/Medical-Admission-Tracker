@@ -132,6 +132,26 @@ Exact row counts checked after the schema migration:
 
 The existing historical records were not deleted or rewritten by this schema migration. The historical counts above establish the state of Supabase only; Drive sheet rows were not readable in this pass and must be reconciled during the data-backfill/cutover phase.
 
+
+## Cutover status (verified 18 December 2026)
+
+- The deployed Edge Function source is now tracked at `supabase/functions/mat-api/index.ts`.
+- The website's `js/config/leaderboard-config.js` still points directly to the legacy Apps Script Web App. The frontend has **not** been switched to Supabase.
+- The deployed `mat-api` still contains `legacyFallback`; unimplemented actions still reach the full legacy Apps Script API. Therefore the no-fallback cutover is **not complete**.
+- `mat_students` has 0 rows and `mat_user_state` has 0 rows at this verification. The existing Supabase operational history remains: 16 committed exam attempts, 25 reward ledger rows, 11 sent activity events, and 3 pending friend requests. The 25 ledger rows include historical `PB-EXPIRY` entries; do not reinterpret or duplicate those as new PB credits.
+- The live Google Drive sheets could not be read through the available connector in this session. Consequently, no complete sheet-to-Supabase backfill or reconciliation was performed. Do not delete `ExamAttempts.xlsx`, `ExamAttempts`, `StudentFriends`, or any other legacy data until the complete export/import counts and checksums reconcile.
+- No website config, UI, live Apps Script deployment, or live Google Drive data was changed in this pass.
+
+### Required gates before declaring 100% complete
+
+1. Obtain a current, complete read/export of all legacy operational tabs and the operational columns in `Students`, including exact row counts and stable record IDs.
+2. Backfill into Supabase idempotently; reconcile every source record against its target table. Preserve existing records and avoid double-crediting historical RP/PB conversions.
+3. Seed `mat_user_state` from authoritative current balances and account state, not merely by summing ledger deltas. The ledger may not include opening balances.
+4. Finish the Edge Function action contract so only profile/identity reads and writes use the Students-sheet bridge; every operational action must use Supabase. Remove the generic legacy fallback only after all frontend actions and scheduled jobs are implemented.
+5. Switch `js/config/leaderboard-config.js` to the Supabase Edge Function only after the profile bridge, auth, CORS, all action handlers, and data backfill are verified.
+6. Run regression tests for registered and guest login, profile privacy, exams/reward idempotency, PB maturity and permanent PB, all leaderboard periods, friend lifecycle, site likes, streaks, presence, account deletion, promo limits/admin controls, guest deletion, scheduled rank reviews, activity queue, and monthly cleanup.
+7. Only after all gates pass may the non-Students legacy tabs and workbook be retired. Keep the Students sheet as the sole Google Sheets source.
+
 ## Not part of this pass
 
 - No Google Drive sheet rows or workbook files were deleted.
