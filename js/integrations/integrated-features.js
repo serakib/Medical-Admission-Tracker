@@ -1996,7 +1996,7 @@
   }
   function clearAvatarDraftForNewSelection() {
     clearAvatarSyncPending();
-    avatarSaveFeedback = { message: '', state: 'success' };
+    setAvatarSaveFeedback('', 'success');
   }
   function avatarOptionFieldMarkup(field, config) {
     const options = typeof window.MedAvatarCreator.getOptionsForField === 'function'
@@ -2100,6 +2100,21 @@
       button.classList.toggle('is-selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
+    // Most controls update the SVG in place (without rebuilding the panel).
+    // Keep Confirm enabled/disabled in sync with that latest rendered selection.
+    const confirmButton = picker.querySelector('#profile-avatar-confirm');
+    if (confirmButton) {
+      const hasSelection = isAvatarSource(pendingAvatarSource);
+      const canConfirm = hasSelection && (pendingAvatarSource !== readAvatar() || avatarSyncRetryPending);
+      confirmButton.disabled = !canConfirm;
+      if (avatarSyncRetryPending) {
+        confirmButton.dataset.retrySync = '1';
+        confirmButton.textContent = 'আবার Sync করো';
+      } else {
+        delete confirmButton.dataset.retrySync;
+        confirmButton.textContent = 'কনফার্ম করো';
+      }
+    }
     hydrateLivingAvatarFaces(picker);
   }
 
@@ -2687,6 +2702,14 @@
           if (!window.MedGlobalLeague || typeof window.MedGlobalLeague.updateProfile !== 'function') {
             throw new Error('Account sync service এখনো প্রস্তুত নয়। Internet connection ঠিক করে আবার চেষ্টা করো।');
           }
+          // An automatic default-avatar sync that started before this click must
+          // finish first; otherwise its late response could overwrite this choice.
+          if (defaultAvatarSyncInFlight) {
+            try { await defaultAvatarSyncInFlight; } catch (_) {}
+          }
+          if (avatarAccountId() !== accountIdAtSave) {
+            throw new Error('Save চলার সময় account বদলে গেছে। বর্তমান account নির্বাচন করে আবার চেষ্টা করো।');
+          }
 
           const updated = await window.MedGlobalLeague.updateProfile({ avatar: candidate });
           if (avatarAccountId() !== accountIdAtSave) {
@@ -2838,6 +2861,7 @@
     }
     const avatarChoice = event.target.closest('[data-avatar-source]');
     if (!avatarChoice) return;
+    clearAvatarDraftForNewSelection();
     const source = avatarChoice.dataset.avatarSource;
     const index = Number(avatarChoice.dataset.avatarIndex);
     let value = null;
