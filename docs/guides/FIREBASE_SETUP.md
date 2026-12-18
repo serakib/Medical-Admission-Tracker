@@ -35,6 +35,6 @@ After updating the backend source in the existing Apps Script project:
 2. Run `setupBackend()` once and inspect the execution log.
 3. Deploy a new version under **Deploy → Manage deployments → Edit → New version** with the same Web App access settings.
 4. Open the existing Web App URL with `?action=health` and `?action=capabilities`; verify that a version and capability list are returned.
-5. Test guest creation, registered signup/profile editing, idempotent exam reward sync, PB conversion and expiry, All Time/Weekly/Friends leaderboards, friend requests, streak sync, account deletion, and scheduled jobs.
+5. Test guest creation, registered signup/profile editing, idempotent exam reward sync, PB conversion, All Time/Weekly/Friends leaderboards, friend requests, streak sync, account deletion, and scheduled jobs.
 
 Apps Script redirects/CORS can depend on deployment settings; confirm requests from the actual website rather than assuming they work because the code exists in GitHub.
