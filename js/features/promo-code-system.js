@@ -877,7 +877,13 @@ async function refresh(){
  finally{refreshInFlight=false;if(refreshPending){refreshPending=false;Promise.resolve().then(refresh);}}
 }
 window.addEventListener('student-progress-updated',event=>{const p=event.detail||{};const appProfile=window.app&&window.app.profile||{};const currentId=String(appProfile.userId||appProfile.uid||'');const eventId=String(p.userId||p.uid||p.playerId||'');if(currentId&&eventId===currentId&&p.promoPB!=null&&$('mat-promo-balance'))$('mat-promo-balance').textContent=Number(p.promoPB||0).toLocaleString()+' PB';});
-function mount(){card();if(adminAccessConfirmed)ensureAdminDashboard();}
+function mount(){
+  card();
+  if(adminAccessConfirmed)ensureAdminDashboard();
+  // Auth events can fire before this deferred script mounts the promo card.
+  // Run the initial status check after the card exists; later auth events still refresh it.
+  Promise.resolve().then(refresh);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 window.addEventListener('mat:firebase-auth-ready',()=>{if($('mat-promo-card'))refresh();});
 window.addEventListener('student-auth-state-resolved',()=>{if($('mat-promo-card'))refresh();});
