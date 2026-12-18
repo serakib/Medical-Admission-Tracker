@@ -50,7 +50,7 @@ The two main spreadsheets and tabs are configured in the backend:
 - `ExamAttempts`: attempts, committed rewards, and the persistent FIFO leaderboard-activity notification queue.
 - `StudentFriends`: friend requests and accepted links.
 
-`setupBackend()` ensures the five-minute notification/PB-expiry trigger, hourly Guest cleanup trigger, daily ~01:00 Asia/Dhaka weekly review, and monthly ~01:00 Asia/Dhaka Main Rank Safe Zone review exist. Sunday-Friday checks the current week's Promotion Zone. Saturday records the completed week's HighestWeeklyRP and unconditionally resets every existing account to Bronze V / 0 current RP, even if the student was in a Safe Zone. Monthly Safe Zone review remains separate. The reset preserves lifetime TotalRP, XP, PB, streaks, profile data, and exam history. Activity Telegram notifications have a daily cap of 20 and unsent activity remains queued. Signup alerts are separate from that cap.
+`setupBackend()` ensures the five-minute notification and PB settlement trigger, hourly Guest cleanup trigger, daily ~01:00 Asia/Dhaka weekly review, and monthly ~01:00 Asia/Dhaka Main Rank Safe Zone review exist. Sunday-Friday checks the current week's Promotion Zone. Saturday records the completed week's HighestWeeklyRP and unconditionally resets every existing account to Bronze V / 0 current RP, even if the student was in a Safe Zone. Monthly Safe Zone review remains separate. The reset preserves lifetime TotalRP, XP, PB, streaks, profile data, and exam history. Activity Telegram notifications have a daily cap of 20 and unsent activity remains queued until the monthly cleanup. On the first day of each month, prior-month ACTIVITY rows are deleted; EXAM history and user records are retained. Signup alerts are separate from that cap.
 
 ## In-site Notifications are separate from Apps Script
 
@@ -63,7 +63,7 @@ The bell/notification center builds activity and trophy notifications in the bro
 3. Keep its existing Script Properties, private Google Sheets permissions, and deployment identity.
 4. Run `setupBackend()` once and verify the execution log.
 5. Deploy **Manage deployments → Edit → New version** using the same Web App access settings.
-6. Test the deployed `?action=health` and `?action=capabilities` endpoints before checking profile, rewards, PB conversion/expiry, leaderboards, friends, streaks, and scheduled jobs.
+6. Test the deployed `?action=health` and `?action=capabilities` endpoints before checking profile, rewards, PB conversion, leaderboards, friends, streaks, and scheduled jobs.
 
 Apps Script deployment and Firebase Firestore Security Rules are separate operations; neither is updated by a GitHub commit.
 
