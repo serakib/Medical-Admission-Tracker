@@ -880,9 +880,9 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <div class="mat-menu-main">
       <div class="mat-menu-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> MORE FROM THE PLATFORM</div>
       <div class="mat-menu-grid">
-        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Exchange')"><span class="mat-menu-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span><span><strong>Exchange</strong><small>Explore student-to-student exchanges</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('exchange')"><span class="mat-menu-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span><span><strong>Exchange</strong><small>Explore student-to-student exchanges</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Rewards')"><span class="mat-menu-icon"><i class="fa-solid fa-award"></i></span><span><strong>Rewards</strong><small>View your points and achievements</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
-        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Redemption Center')"><span class="mat-menu-icon"><i class="fa-solid fa-gift"></i></span><span><strong>Redemption Center</strong><small>Use your points to unlock rewards</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('redemption-center')"><span class="mat-menu-icon"><i class="fa-solid fa-gift"></i></span><span><strong>Redemption Center</strong><small>Use your points to unlock rewards</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" class="mat-menu-item" data-mat-menu-item data-open-site-feedback><span class="mat-menu-icon"><i class="fa-solid fa-comment-dots"></i></span><span><strong>Feedback</strong><small>Share suggestions to improve the platform</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" id="mat-admin-management-header-item" class="mat-menu-item" data-mat-menu-item hidden onclick="if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard();"><span class="mat-menu-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span><strong>Admin Management Panel</strong><small>Manage administrator access and platform settings</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)"><span class="mat-menu-icon"><i class="fa-solid fa-envelope"></i></span><span><strong>Contact</strong><small>Find ways to get in touch</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
@@ -1021,9 +1021,9 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Refer &amp; Earn')"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Refer &amp; Earn</span><small>Coming Soon</small></button>
         <button data-nav-view="leaderboard" class="mat-mobile-menu-item" onclick="window.app.openLeaderboard();closeAppSidebar()" type="button"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></button>
         <button id="mat-notifications-nav" class="mat-notifications-nav mat-mobile-menu-item" type="button" aria-label="Open notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b></button>
-        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Exchange')"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i><span>Exchange</span><small>Coming Soon</small></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="window.app.showView('exchange');closeAppSidebar()"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i><span>Exchange</span><small>Coming Soon</small></button>
         <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Rewards')"><i class="fa-solid fa-award" aria-hidden="true"></i><span>Rewards</span><small>Coming Soon</small></button>
-        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Redemption Center')"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Redemption Center</span><small>Coming Soon</small></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="window.app.showView('redemption-center');closeAppSidebar()"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Redemption Center</span><small>Coming Soon</small></button>
         <button id="mat-admin-management-mobile-item" class="mat-mobile-menu-item" type="button" hidden onclick="closeAppSidebar();if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard()"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Admin Management Panel</span></button>
         <button data-open-site-feedback type="button" class="mat-mobile-menu-item"><i class="fa-solid fa-comment-dots"></i><span>Feedback</span></button>
         <button type="button" class="mat-mobile-menu-item" onclick="closeAppSidebar();window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
@@ -1382,6 +1382,33 @@ function toggleAppSidebarCollapse(){
 
 
 
+
+        <!-- Exchange view: the existing Profile PB Conversion controls live here. -->
+        <section id="view-exchange" class="view-section hidden space-y-6 max-w-5xl mx-auto" aria-hidden="true">
+          <div class="section-hero">
+            <div><span class="eyebrow"><i class="fa-solid fa-arrow-right-arrow-left"></i> Exchange</span><h2>PB Exchange</h2><p>Convert your available PB into Medical XP or RP.</p></div>
+          </div>
+          <section id="mat-pb-exchange-section" class="space-y-4">
+            <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 shadow-sm">
+                <h3 class="font-extrabold text-base">PB Conversion</h3>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Convert 1 PB into 2 XP or 1 PB into 1 RP. Convert PB within 2 hours of earning it; otherwise, it automatically becomes RP.</p>
+                <div class="mt-3 flex flex-col sm:flex-row gap-2">
+                  <label class="flex-1 text-xs font-semibold">PB amount<input id="sidebar-profile-pb-amount" type="number" min="1" step="1" value="1" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"></label>
+                  <div class="flex items-end gap-2"><button type="button" data-sidebar-pb-convert="xp" class="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Convert to XP</button><button type="button" data-sidebar-pb-convert="rp" class="rounded-xl border border-emerald-600 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">Convert to RP</button></div>
+                </div>
+                <p id="sidebar-profile-pb-balance" class="mt-2 text-xs font-bold text-gray-700 dark:text-gray-200" aria-live="polite"></p>
+                <p id="sidebar-profile-pb-status" class="mt-2 text-sm" role="status" aria-live="polite"></p>
+              </div>
+          </section>
+        </section>
+
+        <!-- Redemption Center view: the existing Promo Code / Redeem section is mounted here. -->
+        <section id="view-redemption-center" class="view-section hidden space-y-6 max-w-5xl mx-auto" aria-hidden="true">
+          <div class="section-hero">
+            <div><span class="eyebrow"><i class="fa-solid fa-gift"></i> Rewards</span><h2>Redemption Center</h2><p>Redeem your available promo codes and manage reward access.</p></div>
+          </div>
+          <div id="mat-redemption-center-content" class="space-y-4"></div>
+        </section>
 
         <!-- ACCOUNT VIEW: account controls remain separate from Student Performance. -->
         <section id="view-account" class="view-section hidden space-y-6 max-w-5xl mx-auto" aria-hidden="true">
@@ -2203,16 +2230,7 @@ function toggleAppSidebarCollapse(){
                 <div class="flex items-center justify-between mt-2 text-xs text-gray-500 dark:text-gray-400"><span id="sidebar-profile-xp-progress">0 / 500 XP</span><strong id="sidebar-profile-level-percent">0%</strong></div>
                 <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Total Medical XP: <strong id="sidebar-profile-total-xp">0</strong> · Lifetime RP: <strong id="sidebar-profile-total-rp">0</strong></p>
               </div>
-              <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 shadow-sm">
-                <h3 class="font-extrabold text-base">PB Conversion</h3>
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Convert 1 PB into 2 XP or 1 PB into 1 RP. Convert PB within 2 hours of earning it; otherwise, it automatically becomes RP.</p>
-                <div class="mt-3 flex flex-col sm:flex-row gap-2">
-                  <label class="flex-1 text-xs font-semibold">PB amount<input id="sidebar-profile-pb-amount" type="number" min="1" step="1" value="1" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"></label>
-                  <div class="flex items-end gap-2"><button type="button" data-sidebar-pb-convert="xp" class="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Convert to XP</button><button type="button" data-sidebar-pb-convert="rp" class="rounded-xl border border-emerald-600 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">Convert to RP</button></div>
-                </div>
-                <p id="sidebar-profile-pb-balance" class="mt-2 text-xs font-bold text-gray-700 dark:text-gray-200" aria-live="polite"></p>
-                <p id="sidebar-profile-pb-status" class="mt-2 text-sm" role="status" aria-live="polite"></p>
-              </div>
+              
             </section>
             <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-6">
                 <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-4">
