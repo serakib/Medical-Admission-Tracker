@@ -1987,7 +1987,7 @@
       : (window.MedAvatarCreator.choices[field.key] || []);
     const assetFolders = {
       hairStyle:'hair', eyeShape:'eyes', eyebrowShape:'eyebrows',
-      expression:'mouths', nose:'nose', facialHair:'facial-hair',
+      expression:'mouths', facialHair:'facial-hair',
       glasses:'accessories', hat:'headwear', clothingType:'clothing', clothingGraphic:'clothing-graphics', petType:'pets', characterPreset:'characters'
     };
     const manifest = window.MedAvatarCreator.assetManifest?.categories || {};
@@ -2202,7 +2202,6 @@
       skin:'fa-solid fa-droplet',
       eyes:'fa-solid fa-eye',
       eyebrows:'fa-solid fa-eye-low-vision',
-      nose:'fa-solid fa-circle-dot',
       mouth:'fa-solid fa-face-smile',
       hair:'fa-solid fa-spa',
       glasses:'fa-solid fa-glasses',
@@ -2215,7 +2214,7 @@
       {key:'face',title:'মুখ ও ত্বক',icon:'skin',fields:[{key:'skinTone',title:'ত্বকের রঙ'}]},
       {key:'eyes',title:'চোখ',icon:'eyes',fields:[{key:'eyeShape',title:'চোখের ধরন'}]},
       {key:'eyebrows',title:'ভ্রু',icon:'eyebrows',fields:[{key:'eyebrowShape',title:'ভ্রুর ধরন'}]},
-      {key:'nose',title:'নাক',icon:'nose',fields:[{key:'nose',title:'নাকের ধরন'}]},
+      {key:'body-type',title:'শরীরের ধরন',icon:'body',fields:[{key:'bodyType',title:'শরীরের গঠন'}]},
       {key:'mouth',title:'মুখ',icon:'mouth',fields:[{key:'expression',title:'মুখের অভিব্যক্তি'}]},
       {key:'hair',title:'চুল',icon:'hair',fields:[{key:'hairStyle',title:'চুলের ধরন'},{key:'hairColor',title:'চুলের রঙ'}]},
       {key:'glasses-hat',title:'চশমা ও টুপি',icon:'glasses',fields:[{key:'glasses',title:'চশমা'},{key:'hat',title:'টুপি'},{key:'hatColor',title:'টুপি রঙ'}]},

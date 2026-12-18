@@ -9,7 +9,7 @@
     eyeShape: [['default','স্বাভাবিক'],['cry','কান্নাভেজা'],['happy','হাসিখুশি'],['closed','বন্ধ'],['side','পাশে তাকানো'],['wink','চোখ টেপা'],['hearts','হার্ট'],['squint','চোখ ছোট'],['eyeRoll','চোখ ঘোরানো']],
     eyebrowShape: [['defaultNatural','স্বাভাবিক'],['default','সাধারণ'],['raisedExcited','উঁচু'],['angry','গম্ভীর'],['sadConcerned','চিন্তিত'],['flatNatural','সমান']],
     expression: [['smile','হাসি'],['default','স্বাভাবিক'],['serious','গম্ভীর'],['sad','মন খারাপ'],['screamOpen','অবাক'],['twinkle','উজ্জ্বল'],['concerned','চিন্তিত'],['disbelief','অবিশ্বাস'],['eating','খাচ্ছে'],['grimace','বিব্রত'],['tongue','জিহ্বা'],['vomit','বমি']],
-    nose: [['default','স্বাভাবিক']],
+    bodyType: [['slim','চিকন'],['light','হালকা'],['medium','মাঝারি'],['slightlyFull','হালকা ভারী'],['full','ভারী'],['gym','জিম-বিল্ট']],
     clothingGraphic: [['none','নেই']],
     gender: [['male','পুরুষ'],['female','নারী']],
     hairStyle: [
@@ -36,7 +36,7 @@
     background: [['a5a8ff','ল্যাভেন্ডার'],['f3d8e8','পিঙ্ক'],['bde0fe','আকাশি'],['caffbf','মিন্ট'],['ffe8a3','হালকা হলুদ'],['121218','ডার্ক']]
   };
   const defaults = {
-    gender:'male', skinTone:'#edb98a', eyeShape:'cry', eyebrowShape:'defaultNatural', expression:'smile', nose:'default',
+    gender:'male', skinTone:'#edb98a', eyeShape:'default', eyebrowShape:'defaultNatural', expression:'smile', bodyType:'medium',
     hairStyle:'shortFlat', hairColor:'2c1b18', facialHair:'none', facialHairColor:'2c1b18',
     glasses:'none', hat:'none', hatColor:'dc2626', clothingType:'blazerAndShirt', clothingColor:'333344', clothingGraphic:'none',
     petType:'none', headphones:'none', characterPreset:'m01', background:'a5a8ff'
@@ -188,19 +188,20 @@
     const clothes = svgEscape(colors.clothes || '#2563eb');
     const facialHair = svgEscape(colors.facialHair || '#2c1b18');
     const hat = svgEscape(colors.hat || '#dc2626');
-    const baseMarkup = '<g data-avatar-part="base">' + requiredBase + '</g>';
+    const bodyScale = ({slim:0.88,light:0.95,medium:1,slightlyFull:1.08,full:1.16,gym:1.13})[c.bodyType] || 1;
+    const baseMarkup = '<defs><clipPath id="mat-body-upper"><rect x="0" y="0" width="280" height="180"/></clipPath><clipPath id="mat-body-lower"><rect x="0" y="176" width="280" height="104"/></clipPath></defs><g data-avatar-part="base"><g clip-path="url(#mat-body-upper)">' + requiredBase + '</g><g clip-path="url(#mat-body-lower)" transform="translate(140 0) scale(' + bodyScale + ' 1) translate(-140 0)">' + requiredBase + '</g></g>';
     const part = (category, variant, name, transform, instanceKey) => {
       if (!variant || variant === 'none') return '';
       const artwork = svgAssetMarkup(category, variant, instanceKey || ('mat-' + name));
       if (!artwork) return '';
       return '<g data-avatar-part="' + svgEscape(name) + '" data-avatar-variant="' + svgEscape(variant) + '" transform="' + svgEscape(transform) + '">' + artwork + '</g>';
     };
-    const clothing = part('clothing', c.clothingType, 'clothes', 'translate(40 184.7)', 'mat-clothes');
+    const bodyTransform = 'translate(140 0) scale(' + bodyScale + ' 1) translate(-140 0) translate(40 184.7)';
+    const clothing = part('clothing', c.clothingType, 'clothes', bodyTransform, 'mat-clothes');
     const graphic = c.clothingType === 'graphicShirt' && c.clothingGraphic !== 'none'
-      ? part('clothing-graphics', c.clothingGraphic, 'clothesGraphic', 'translate(85 229)', 'mat-clothes-graphic')
+      ? part('clothing-graphics', c.clothingGraphic, 'clothesGraphic', 'translate(140 0) scale(' + bodyScale + ' 1) translate(-140 0) translate(85 229)', 'mat-clothes-graphic')
       : '';
     const mouth = part('mouths', c.expression, 'mouth', 'translate(94 140)', 'mat-mouth');
-    const nose = part('nose', c.nose || 'default', 'nose', 'translate(128 130)', 'mat-nose');
     const eyes = part('eyes', c.eyeShape, 'eyes', 'translate(98 98)', 'mat-eyes');
     const eyebrows = part('eyebrows', c.eyebrowShape, 'eyebrows', 'translate(91.86 82)', 'mat-eyebrows');
     const topVariant = c.hat !== 'none' ? c.hat : c.hairStyle;
@@ -212,7 +213,7 @@
     const glasses = c.glasses !== 'none'
       ? part('accessories', c.glasses, 'accessories', 'translate(75.77 46)', 'mat-accessories')
       : '';
-    const body = baseMarkup + clothing + graphic + mouth + nose + eyebrows + top + beard + glasses + eyes;
+    const body = baseMarkup + clothing + graphic + mouth + eyebrows + top + beard + glasses + eyes;
     return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '" style="--avatar-skin:' + skin + ';--avatar-hair:' + hair + ';--avatar-clothes:' + clothes + ';--avatar-facialHair:' + facialHair + ';--avatar-accessories:#262e33;--avatar-hat:' + hat + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + body + '</svg>';
   };
   const buildLocalSvgMarkup = input => {
@@ -223,7 +224,7 @@
     if (manifestMarkup) return manifestMarkup;
     if (!svgDefinition || !svgDefinition.canvas || !svgDefinition.components) throw new Error('Local Avataaars definition is not loaded.');
     const colors = svgColorMap(c);
-    const variants = {clothes:c.clothingType,mouth:c.expression,nose:c.nose,eyes:c.eyeShape,eyebrows:c.eyebrowShape,top:c.hat !== 'none' ? c.hat : c.hairStyle};
+    const variants = {clothes:c.clothingType,mouth:c.expression,eyes:c.eyeShape,eyebrows:c.eyebrowShape,top:c.hat !== 'none' ? c.hat : c.hairStyle};
     if (c.facialHair !== 'none') variants.facialHair = c.facialHair;
     if (c.glasses !== 'none') variants.accessories = c.glasses;
     const body = svgDefinition.canvas.elements.map(element => {
@@ -254,7 +255,7 @@
       if (!/^https:\/\/api\.dicebear\.com\/10\.x\/avataaars\/svg\?/i.test(raw)) return null;
       const p = new URL(raw).searchParams, top = p.get('topVariant') || defaults.hat;
       const meta = Object.fromEntries(String(p.get('seed') || '').split('|').slice(1).map(part => { const pair = part.split('='); return [pair[0], pair[1] || '']; }));
-      return normalize({skinTone:'#'+(p.get('skinColor') || hex(defaults.skinTone)),eyeShape:p.get('eyesVariant') || defaults.eyeShape,eyebrowShape:p.get('eyebrowsVariant') || defaults.eyebrowShape,expression:p.get('mouthVariant') || defaults.expression,nose:p.get('noseVariant') || defaults.nose,gender:meta.gender || inferGenderFromHair(meta.hair || top),characterPreset:meta.character || (meta.gender === 'female' ? 'f01' : 'm01'),headphones:meta.headphones || 'none',hairStyle:meta.hair || (['hat','winterHat1','winterHat02','winterHat03','winterHat04','turban','hijab'].includes(top) ? defaults.hairStyle : top),hairColor:p.get('hairColor') || defaults.hairColor,facialHair:p.get('facialHairProbability') === '0' ? 'none' : (p.get('facialHairVariant') || 'beardLight'),facialHairColor:p.get('facialHairColor') || defaults.facialHairColor,glasses:p.get('accessoriesProbability') === '0' ? 'none' : (p.get('accessoriesVariant') || 'round'),hat:meta.hat || (['hat','winterHat1','winterHat02','winterHat03','winterHat04','turban'].includes(top) ? top : 'none'),hatColor:p.get('hatColor') || defaults.hatColor,clothingType:p.get('clothesVariant') || defaults.clothingType,clothingColor:p.get('clothesColor') || defaults.clothingColor,clothingGraphic:p.get('clothesGraphicProbability') === '0' ? 'none' : (p.get('clothesGraphic') || 'none'),petType:meta.pet || defaults.petType,background:meta.bg || p.get('backgroundColor') || defaults.background});
+      return normalize({skinTone:'#'+(p.get('skinColor') || hex(defaults.skinTone)),eyeShape:p.get('eyesVariant') || defaults.eyeShape,eyebrowShape:p.get('eyebrowsVariant') || defaults.eyebrowShape,expression:p.get('mouthVariant') || defaults.expression,gender:meta.gender || inferGenderFromHair(meta.hair || top),characterPreset:meta.character || (meta.gender === 'female' ? 'f01' : 'm01'),headphones:meta.headphones || 'none',hairStyle:meta.hair || (['hat','winterHat1','winterHat02','winterHat03','winterHat04','turban','hijab'].includes(top) ? defaults.hairStyle : top),hairColor:p.get('hairColor') || defaults.hairColor,facialHair:p.get('facialHairProbability') === '0' ? 'none' : (p.get('facialHairVariant') || 'beardLight'),facialHairColor:p.get('facialHairColor') || defaults.facialHairColor,glasses:p.get('accessoriesProbability') === '0' ? 'none' : (p.get('accessoriesVariant') || 'round'),hat:meta.hat || (['hat','winterHat1','winterHat02','winterHat03','winterHat04','turban'].includes(top) ? top : 'none'),hatColor:p.get('hatColor') || defaults.hatColor,clothingType:p.get('clothesVariant') || defaults.clothingType,clothingColor:p.get('clothesColor') || defaults.clothingColor,clothingGraphic:p.get('clothesGraphicProbability') === '0' ? 'none' : (p.get('clothesGraphic') || 'none'),petType:meta.pet || defaults.petType,background:meta.bg || p.get('backgroundColor') || defaults.background});
     } catch (_) { return null; }
   };
   const escapeAttr = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -279,7 +280,7 @@
     let h = 2166136261, s = String(seed || 'student-avatar');
     for (let i=0;i<s.length;i++) h = Math.imul(h ^ s.charCodeAt(i),16777619);
     const preset = characterPresets[(Math.abs(h)>>>0)%characterPresets.length];
-    return normalize({...preset,background:choices.background[(Math.abs(h+17)>>>0)%choices.background.length][0],petType:choices.petType[(Math.abs(h+29)>>>0)%choices.petType.length][0]});
+    return normalize({...preset,background:choices.background[(Math.abs(h+17)>>>0)%choices.background.length][0],petType:choices.petType[(Math.abs(h+29)>>>0)%choices.petType.length][0],bodyType:choices.bodyType[(Math.abs(h+41)>>>0)%choices.bodyType.length][0]});
   };
   const pick = (list, seed, index) => list[(Math.abs(String(seed||'student').split('').reduce((h,ch)=>Math.imul(h^ch.charCodeAt(0),16777619),2166136261)+index)>>>0)%list.length][0];
   choices.characterPreset = characterPresets.map((item,index)=>[item.id,'চরিত্র '+(index+1)]);
@@ -294,7 +295,8 @@
     const identity = String(seed || 'student-default');
     let h = 2166136261; for(let i=0;i<identity.length;i++) h=Math.imul(h^identity.charCodeAt(i),16777619);
     const preset = characterPresets[(Math.abs(h)>>>0)%characterPresets.length];
-    return normalize({...preset,characterPreset:preset.id,eyeShape:'cry',background:choices.background[(Math.abs(h+12)>>>0)%choices.background.length][0]});
+    const bestFace = characterPresets.find(item => item.id === 'm01') || characterPresets[0];
+    return normalize({...bestFace,characterPreset:bestFace.id,eyeShape:'default',eyebrowShape:'defaultNatural',expression:'smile',bodyType:'medium',background:'a5a8ff'});
   };
   /* Legacy defaultConfig implementation retained below only as unreachable compatibility text. */
   const legacyDefaultConfig = seed => {
@@ -327,7 +329,7 @@
   base.applyCharacterPreset = (id, current) => {
     const preset = characterPresets.find(item=>item.id===String(id));
     if (!preset) return normalize(current || defaults);
-    return normalize({...preset,background:current?.background || preset.background});
+    return normalize({...preset,background:current?.background || preset.background,bodyType:current?.bodyType || preset.bodyType || 'medium'});
   };
   base.normalize = normalize;
   base.render = buildUrl;
