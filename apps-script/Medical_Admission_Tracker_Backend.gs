@@ -102,7 +102,7 @@ const MAT_STUDENT_HEADERS = [
   'UserID', 'Name', 'AccountType', 'Email', 'College', 'Batch', 'Avatar',
   'XP', 'RP', 'RankProgressVersion', 'PB', 'PBEntries', 'TotalRP', 'Level', 'Rank', 'CreatedAt', 'UpdatedAt',
   'SignupTelegramSent', 'GuestTokenHash', 'LastSeenAt', 'LastError', 'LastRewardAttemptID',
-  'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'PBExpiryEnabled', 'PBExpiryValue', 'PBExpiryUnit', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'PromoPB', 'ShowGoldName', 'Bio', 'Address', 'ShowBio', 'ShowAddress', 'ProfileNote', 'ProfileNoteExpiresAt', 'Interests', 'ProfileStatus', 'ProfileStatusExpiresAt', 'ShowStudySummary'
+  'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'PromoPB', 'ShowGoldName', 'Bio', 'Address', 'ShowBio', 'ShowAddress', 'ProfileNote', 'ProfileNoteExpiresAt', 'Interests', 'ProfileStatus', 'ProfileStatusExpiresAt', 'ShowStudySummary'
 ];
 
 // Exam records and queued activity notifications share this one tab to keep
@@ -396,6 +396,13 @@ function setupBackend() {
       .everyMinutes(MAT_CONFIG.TRIGGER_MINUTES)
       .create();
   }
+  triggers.forEach(function (t) {
+    if (t.getHandlerFunction() === 'processMaturedExamPBs') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('processMaturedExamPBs')
+    .timeBased()
+    .everyMinutes(1)
+    .create();
   const hasGuestCleanupTrigger = triggers.some(function (t) {
     return t.getHandlerFunction() === 'cleanupExpiredGuestAccounts';
   });
@@ -486,9 +493,16 @@ function processPendingActivityNotifications() {
   let result = null;
   try { result = matDrainActivityQueue_(); }
   catch (err) { Logger.log('Activity queue will retry: ' + matErrorText_(err)); }
-  try { matSettleExpiredPBs_(); }
-  catch (err) { Logger.log('Exam PB-to-RP settlement will retry: ' + matErrorText_(err)); }
   return result;
+}
+
+/** One-minute time-driven trigger: move matured exam PB into RP. */
+function processMaturedExamPBs() {
+  try { return matSettleMaturedExamPBs_(); }
+  catch (err) {
+    Logger.log('Exam PB-to-RP settlement will retry: ' + matErrorText_(err));
+    throw err;
+  }
 }
 
 /**
@@ -1379,8 +1393,8 @@ function matParsePBEntries_(value) {
   } catch (_) { return []; }
 }
 
-/** Move expired PB to server-side RP once; callers must hold the script lock. */
-function matSettlePBForStudent_(student, nowMs, sheet) {
+/** Move exam-earned PB to server-side RP once its two-hour holding period ends. */
+function matConvertMaturedExamPBToRP_(student, nowMs, sheet) {
   if (!student || !student._rowNumber) return 0;
   const entries = matParsePBEntries_(student.PBEntries);
   const remaining = [];
@@ -1402,13 +1416,13 @@ function matSettlePBForStudent_(student, nowMs, sheet) {
     PBEntries: JSON.stringify(remaining),
     UpdatedAt: matNowIso_()
   });
-  matAppendRPEvent_(student.UserID, expired, 'PB-EXPIRY-' + String(student.UserID || '') + '-' + String(student._rowNumber) + '-' + String(Math.floor(nowMs / 1000)), matNowIso_());
-  if (rankResult.bonusRP > 0) matAppendRPEvent_(student.UserID, rankResult.bonusRP, 'RANK-BONUS-PB-EXPIRY-' + String(student.UserID || '') + '-' + String(Math.floor(nowMs / 1000)), matNowIso_());
+  matAppendRPEvent_(student.UserID, expired, 'EXAM-PB-TO-RP-' + String(student.UserID || '') + '-' + String(student._rowNumber) + '-' + String(Math.floor(nowMs / 1000)), matNowIso_());
+  if (rankResult.bonusRP > 0) matAppendRPEvent_(student.UserID, rankResult.bonusRP, 'RANK-BONUS-EXAM-PB-TO-RP-' + String(student.UserID || '') + '-' + String(Math.floor(nowMs / 1000)), matNowIso_());
   return expired;
 }
 
-/** Five-minute trigger: expire PB server-side and sync leaderboard/top-ten changes. */
-function matSettleExpiredPBs_() {
+/** Settle matured exam PB and sync leaderboard/top-ten changes. */
+function matSettleMaturedExamPBs_() {
   const lock = LockService.getScriptLock();
   lock.waitLock(MAT_LOCK_WAIT_MS);
   try {
@@ -1418,13 +1432,13 @@ function matSettleExpiredPBs_() {
     const nowMs = Date.now();
     let totalExpired = 0;
     students.forEach(function (student) {
-      totalExpired += matSettlePBForStudent_(student, nowMs, sheet);
+      totalExpired += matConvertMaturedExamPBToRP_(student, nowMs, sheet);
     });
     if (totalExpired > 0) {
       const eventTime = matNowIso_();
       const newSnapshot = matBuildTop10_();
       const timeKey = Utilities.formatDate(new Date(nowMs), MAT_CONFIG.TIME_ZONE, 'yyyyMMdd-HHmm');
-      matEnqueueTop10Changes_(oldSnapshot, newSnapshot, eventTime, 'PB-EXPIRY-' + timeKey);
+      matEnqueueTop10Changes_(oldSnapshot, newSnapshot, eventTime, 'EXAM-PB-TO-RP-' + timeKey);
       matSaveTop10Snapshot_(newSnapshot);
     }
     return totalExpired;
@@ -1480,7 +1494,7 @@ function matConvertPB_(p) {
     current = matPrepareRankProgress_(current, sheet);
     const oldSnapshot = matGetTop10Snapshot_();
     const nowMs = Date.now();
-    const expired = matSettlePBForStudent_(current, nowMs, sheet);
+    const expired = matConvertMaturedExamPBToRP_(current, nowMs, sheet);
     current = matFindStudentById_(user.UserID);
     const entries = matParsePBEntries_(current.PBEntries);
     const promoAvailable = Math.max(0, matFiniteNumber_(current.PromoPB, 0));
@@ -1489,7 +1503,7 @@ function matConvertPB_(p) {
     if (amount > available) {
       if (expired > 0) {
         const updatedSnapshot = matBuildTop10_();
-        matEnqueueTop10Changes_(oldSnapshot, updatedSnapshot, matNowIso_(), 'PB-EXPIRY-' + user.UserID + '-' + nowMs);
+        matEnqueueTop10Changes_(oldSnapshot, updatedSnapshot, matNowIso_(), 'EXAM-PB-TO-RP-' + user.UserID + '-' + nowMs);
         matSaveTop10Snapshot_(updatedSnapshot);
       }
       throw new Error('Not enough PB available. Exam-earned PB converts to RP after two hours; other PB remains permanent.');
