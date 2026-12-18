@@ -277,11 +277,13 @@
       (pet ? '<img class="med-avatar-pet" src="' + escapeAttr(pet) + '" alt="" aria-hidden="true" draggable="false">' : '') +
       '</span>';
   };
-  const randomize = seed => {
+  const randomize = (seed, current) => {
     let h = 2166136261, s = String(seed || 'student-avatar');
     for (let i=0;i<s.length;i++) h = Math.imul(h ^ s.charCodeAt(i),16777619);
-    const preset = characterPresets[(Math.abs(h)>>>0)%characterPresets.length];
-    return normalize({...preset,background:choices.background[(Math.abs(h+17)>>>0)%choices.background.length][0],petType:choices.petType[(Math.abs(h+29)>>>0)%choices.petType.length][0]});
+    const currentConfig = normalize(current || defaults);
+    const eligiblePresets = characterPresets.filter(item => item.gender === currentConfig.gender);
+    const preset = eligiblePresets[(Math.abs(h)>>>0)%Math.max(1,eligiblePresets.length)] || characterPresets[0];
+    return normalize({...preset,gender:currentConfig.gender,background:choices.background[(Math.abs(h+17)>>>0)%choices.background.length][0],petType:choices.petType[(Math.abs(h+29)>>>0)%choices.petType.length][0]});
   };
   const pick = (list, seed, index) => list[(Math.abs(String(seed||'student').split('').reduce((h,ch)=>Math.imul(h^ch.charCodeAt(0),16777619),2166136261)+index)>>>0)%list.length][0];
   choices.characterPreset = characterPresets.map((item,index)=>[item.id,'চরিত্র '+(index+1)]);
@@ -629,16 +631,8 @@
         base.choices[fieldKey] = choices[fieldKey].map(([value, label]) => ({value, label}));
       });
 
-      // A newly added hairstyle is available to both character types unless a later
-      // curated gender rule explicitly removes it.
-      const discoveredHair = Array.isArray(manifest.categories.hair) ? manifest.categories.hair : [];
-      discoveredHair.forEach(asset => {
-        const filename = String(asset.path || '').split('/').pop() || '';
-        const value = filename.replace(/\.svg$/i, '');
-        if (!/^[a-zA-Z0-9_-]+$/.test(value)) return;
-        if (!maleHair.includes(value)) maleHair.push(value);
-        if (!femaleHair.includes(value)) femaleHair.push(value);
-      });
+      // Keep the curated male/female hairstyle allowlists separate. The manifest
+      // updates available artwork only; it must never add every hairstyle to both genders.
       const headwearAssets = Array.isArray(manifest.categories.headwear) ? manifest.categories.headwear : [];
       if (headwearAssets.some(asset => String(asset.path || '').toLowerCase().endsWith('/hijab.svg'))) {
         if (!femaleHair.includes('hijab')) femaleHair.push('hijab');
