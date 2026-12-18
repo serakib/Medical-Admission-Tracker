@@ -198,6 +198,7 @@
     };
     const bodyTransform = 'translate(140 0) scale(' + bodyScale + ' 1) translate(-140 0) translate(40 184.7)';
     const clothing = part('clothing', c.clothingType, 'clothes', bodyTransform, 'mat-clothes');
+    const nose = part('nose', 'default', 'nose', 'translate(128 130)', 'mat-nose');
     const graphic = c.clothingType === 'graphicShirt' && c.clothingGraphic !== 'none'
       ? part('clothing-graphics', c.clothingGraphic, 'clothesGraphic', 'translate(140 0) scale(' + bodyScale + ' 1) translate(-140 0) translate(85 229)', 'mat-clothes-graphic')
       : '';
@@ -213,7 +214,8 @@
     const glasses = c.glasses !== 'none'
       ? part('accessories', c.glasses, 'accessories', 'translate(75.77 46)', 'mat-accessories')
       : '';
-    const body = baseMarkup + clothing + graphic + mouth + eyebrows + top + beard + glasses + eyes;
+    const skinDetails = '<g data-avatar-part="skin-details" pointer-events="none"><ellipse cx="105" cy="145" rx="8" ry="4.2" fill="#e98982" opacity=".13"/><ellipse cx="175" cy="145" rx="8" ry="4.2" fill="#e98982" opacity=".13"/><path d="M111 78c7-4 14-4 20-1" stroke="#fff" stroke-opacity=".16" stroke-width="2.2" stroke-linecap="round"/></g>';
+    const body = baseMarkup + skinDetails + clothing + graphic + mouth + nose + eyebrows + top + beard + glasses + eyes;
     return '<?xml version="1.0" encoding="UTF-8"?><!--MAT-AVATAR:' + btoa(JSON.stringify(c)) + '--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="Editable local student avatar" data-mat-living="true" data-avatar-eyes="' + svgEscape(c.eyeShape) + '" style="--avatar-skin:' + skin + ';--avatar-hair:' + hair + ';--avatar-clothes:' + clothes + ';--avatar-facialHair:' + facialHair + ';--avatar-accessories:#262e33;--avatar-hat:' + hat + '">' + "<style>@keyframes mat-avatar-breathe{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}22%{transform:translateY(-1.2px) rotate(-.18deg) scale(1.004)}50%{transform:translateY(-2.6px) rotate(0deg) scale(1.012)}78%{transform:translateY(-1px) rotate(.18deg) scale(1.005)}}@keyframes mat-avatar-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}svg[data-mat-living=\"true\"]{transform-box:view-box;transform-origin:50% 72%;animation:mat-avatar-breathe 4.8s ease-in-out infinite}svg[data-mat-living=\"true\"][data-avatar-eyes=\"default\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"happy\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"side\"] [data-avatar-part=\"eyes\"],svg[data-mat-living=\"true\"][data-avatar-eyes=\"squint\"] [data-avatar-part=\"eyes\"] > *{transform-box:fill-box;transform-origin:center;animation:mat-avatar-blink 5.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){svg[data-mat-living=\"true\"],svg[data-mat-living=\"true\"] [data-avatar-part=\"eyes\"] > *{animation:none!important}}</style>" + body + '</svg>';
   };
   const buildLocalSvgMarkup = input => {
@@ -224,7 +226,7 @@
     if (manifestMarkup) return manifestMarkup;
     if (!svgDefinition || !svgDefinition.canvas || !svgDefinition.components) throw new Error('Local Avataaars definition is not loaded.');
     const colors = svgColorMap(c);
-    const variants = {clothes:c.clothingType,mouth:c.expression,eyes:c.eyeShape,eyebrows:c.eyebrowShape,top:c.hat !== 'none' ? c.hat : c.hairStyle};
+    const variants = {clothes:c.clothingType,mouth:c.expression,nose:'default',eyes:c.eyeShape,eyebrows:c.eyebrowShape,top:c.hat !== 'none' ? c.hat : c.hairStyle};
     if (c.facialHair !== 'none') variants.facialHair = c.facialHair;
     if (c.glasses !== 'none') variants.accessories = c.glasses;
     const body = svgDefinition.canvas.elements.map(element => {
