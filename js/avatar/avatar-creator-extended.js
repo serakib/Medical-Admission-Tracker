@@ -6,7 +6,7 @@
 
   const choices = {
     skinTone: [['#f2d2b4','হালকা বেইজ'],['#edb98a','হালকা গম-রঙ'],['#dfb38e','গম-রঙ'],['#c9916b','মাঝারি শ্যামলা'],['#a96f4e','শ্যামলা'],['#80543e','গাঢ় বাদামি'],['#5e4034','গভীর বাদামি']],
-    eyeShape: [['default','স্বাভাবিক'],['cry','কান্নাভেজা'],['happy','হাসিখুশি'],['closed','বন্ধ'],['side','পাশে তাকানো'],['wink','চোখ টেপা'],['hearts','হার্ট'],['squint','চোখ ছোট'],['eyeRoll','চোখ ঘোরানো']],
+    eyeShape: [['default','স্বাভাবিক'],['surprised','অবাক'],['cry','কান্নাভেজা'],['happy','হাসিখুশি'],['side','পাশে তাকানো'],['wink','চোখ টেপা'],['hearts','হার্ট'],['squint','চোখ ছোট'],['eyeRoll','চোখ ঘোরানো']],
     eyebrowShape: [['defaultNatural','স্বাভাবিক'],['default','সাধারণ'],['raisedExcited','উঁচু'],['angry','গম্ভীর'],['sadConcerned','চিন্তিত'],['flatNatural','সমান']],
     expression: [['smile','হাসি'],['default','স্বাভাবিক'],['serious','গম্ভীর'],['sad','মন খারাপ'],['screamOpen','অবাক'],['twinkle','উজ্জ্বল'],['concerned','চিন্তিত'],['disbelief','অবিশ্বাস'],['eating','খাচ্ছে'],['grimace','বিব্রত'],['tongue','জিহ্বা'],['vomit','বমি']],
     bodyType: [['slim','চিকন'],['light','হালকা'],['medium','মাঝারি'],['slightlyFull','হালকা ভারী'],['full','ভারী'],['gym','জিম-বিল্ট']],
@@ -92,6 +92,8 @@
     result.characterPreset = requestedPreset ? requestedPreset.id : (result.gender === 'female' ? 'f01' : 'm01');
     const allowedHair = hairChoicesFor(result.gender).map(([value]) => value);
     if (!allowedHair.includes(result.hairStyle)) result.hairStyle = allowedHair[0] || defaults.hairStyle;
+    if (!visibleEyeChoices().some(([value]) => value === result.eyeShape)) result.eyeShape = 'default';
+    if (['sunglasses','eyepatch'].includes(result.glasses)) result.glasses = 'none';
     if (result.gender === 'female') result.facialHair = 'none';
     const selectedPreset = characterPresets.find(item => item.id === result.characterPreset);
     if (!selectedPreset || selectedPreset.gender !== result.gender) {
@@ -203,7 +205,7 @@
       ? part('clothing-graphics', c.clothingGraphic, 'clothesGraphic', 'translate(140 0) scale(' + bodyScale + ' 1) translate(-140 0) translate(85 229)', 'mat-clothes-graphic')
       : '';
     const mouth = part('mouths', c.expression, 'mouth', 'translate(94 140)', 'mat-mouth');
-    const eyes = part('eyes', c.eyeShape, 'eyes', 'translate(98 98)', 'mat-eyes');
+    const eyes = part('eyes', c.eyeShape, 'eyes', 'translate(98 98)', 'mat-eyes') || part('eyes', 'default', 'eyes', 'translate(98 98)', 'mat-eyes-fallback');
     const eyebrows = part('eyebrows', c.eyebrowShape, 'eyebrows', 'translate(91.86 82)', 'mat-eyebrows');
     const topVariant = c.hat !== 'none' ? c.hat : c.hairStyle;
     const topCategory = findManifestAsset('hair', topVariant) ? 'hair' : 'headwear';
@@ -280,13 +282,26 @@
       (pet ? '<img class="med-avatar-pet" src="' + escapeAttr(pet) + '" alt="" aria-hidden="true" draggable="false">' : '') +
       '</span>';
   };
+  const visibleEyeChoices = () => choices.eyeShape.filter(([value]) => value !== 'closed');
+  const visibleGlassesChoices = () => choices.glasses.filter(([value]) => !['sunglasses','eyepatch'].includes(value));
   const randomize = (seed, current) => {
     let h = 2166136261, s = String(seed || 'student-avatar');
     for (let i=0;i<s.length;i++) h = Math.imul(h ^ s.charCodeAt(i),16777619);
     const currentConfig = normalize(current || defaults);
     const eligiblePresets = characterPresets.filter(item => item.gender === currentConfig.gender);
     const preset = eligiblePresets[(Math.abs(h)>>>0)%Math.max(1,eligiblePresets.length)] || characterPresets[0];
-    return normalize({...preset,gender:currentConfig.gender,background:choices.background[(Math.abs(h+17)>>>0)%choices.background.length][0],petType:choices.petType[(Math.abs(h+29)>>>0)%choices.petType.length][0],bodyType:choices.bodyType[(Math.abs(h+41)>>>0)%choices.bodyType.length][0]});
+    const pickValue = (list, offset) => list[(Math.abs(h + offset) >>> 0) % list.length][0];
+    return normalize({
+      ...preset,
+      gender:currentConfig.gender,
+      eyeShape:pickValue(visibleEyeChoices(), 7),
+      glasses:pickValue(visibleGlassesChoices(), 11),
+      eyebrowShape:pickValue(choices.eyebrowShape, 13),
+      expression:pickValue(choices.expression.filter(([value]) => value !== 'vomit'), 15),
+      background:pickValue(choices.background, 17),
+      petType:pickValue(choices.petType, 29),
+      bodyType:pickValue(choices.bodyType, 41)
+    });
   };
   const pick = (list, seed, index) => list[(Math.abs(String(seed||'student').split('').reduce((h,ch)=>Math.imul(h^ch.charCodeAt(0),16777619),2166136261)+index)>>>0)%list.length][0];
   choices.characterPreset = characterPresets.map((item,index)=>[item.id,'চরিত্র '+(index+1)]);
@@ -300,9 +315,22 @@
   base.defaultConfig = seed => {
     const identity = String(seed || 'student-default');
     let h = 2166136261; for(let i=0;i<identity.length;i++) h=Math.imul(h^identity.charCodeAt(i),16777619);
-    const preset = characterPresets[(Math.abs(h)>>>0)%characterPresets.length];
-    const bestFace = characterPresets.find(item => item.id === 'm01') || characterPresets[0];
-    return normalize({...bestFace,characterPreset:bestFace.id,eyeShape:'default',eyebrowShape:'defaultNatural',expression:'smile',bodyType:'medium',background:'a5a8ff'});
+    const gender = pick(choices.gender, identity, 13);
+    const eligiblePresets = characterPresets.filter(item => item.gender === gender);
+    const preset = eligiblePresets[(Math.abs(h)>>>0)%Math.max(1,eligiblePresets.length)] || characterPresets[0];
+    const pickValue = (list, offset) => list[(Math.abs(h + offset) >>> 0) % list.length][0];
+    return normalize({
+      ...preset,
+      gender,
+      characterPreset:preset.id,
+      eyeShape:pickValue(visibleEyeChoices(), 7),
+      glasses:pickValue(visibleGlassesChoices(), 11),
+      eyebrowShape:pickValue(choices.eyebrowShape, 13),
+      expression:pickValue(choices.expression.filter(([value]) => value !== 'vomit'), 15),
+      background:pickValue(choices.background, 17),
+      petType:pickValue(choices.petType, 29),
+      bodyType:pickValue(choices.bodyType, 41)
+    });
   };
   /* Legacy defaultConfig implementation retained below only as unreachable compatibility text. */
   const legacyDefaultConfig = seed => {
