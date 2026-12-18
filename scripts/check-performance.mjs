@@ -62,8 +62,10 @@ const studentAi = fs.readFileSync(path.join(root, 'js', 'features', 'student-ai.
 
 assert.ok(appSource.includes('async loadQuestionBank(forceRefresh = false)'),
   'Question Bank startup must use the cache-aware loader.');
-assert.ok(appSource.includes("cache: forceRefresh ? 'reload' : 'default'"),
+assert.ok(appSource.includes("cache: forceNetwork ? 'reload' : 'default'"),
   'Only an explicit Question Bank refresh should bypass the browser cache.');
+assert.ok(appSource.includes('normalized = await fetchQuestionData(forceRefresh)'),
+  'The explicit Question Bank refresh flag must reach the cache policy helper.');
 assert.ok(appSource.includes('await this.loadQuestionBank(true)'),
   'The manual Question Bank refresh must request a fresh response.');
 assert.ok(serviceWorker.includes("request.cache !== 'reload'"),
