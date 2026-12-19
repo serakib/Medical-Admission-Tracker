@@ -3386,3 +3386,39 @@ body:not(.lang-en) :is(p, li, label, summary, blockquote, dd, dt, figcaption) {
     padding-inline: 4px;
   }
 }
+
+
+/* Promo-code copy controls and final mobile layout polish. */
+#mat-promo-card .mat-promo-code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+#mat-promo-card .mat-promo-code-row>div{flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+#mat-promo-card .mat-promo-copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-width:78px;min-height:38px;padding:8px 13px;border:1px solid rgba(217,119,6,.35);border-radius:11px;background:rgba(245,158,11,.12);color:#92400e;font-size:12px;font-weight:800;line-height:1.2;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#mat-promo-card .mat-promo-copy-btn:hover{background:rgba(245,158,11,.2);border-color:rgba(217,119,6,.6)}
+#mat-promo-card .mat-promo-copy-btn:active{transform:scale(.97)}
+#mat-promo-card .mat-promo-copy-btn.is-copied{background:#059669;border-color:#059669;color:#fff}
+html.dark #mat-promo-card .mat-promo-copy-btn{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.3);color:#fcd34d}
+html.dark #mat-promo-card .mat-promo-copy-btn.is-copied{background:#059669;border-color:#059669;color:#fff}
+#mat-promo-card .mat-promo-copy-btn:focus-visible{outline:3px solid rgba(16,185,129,.38);outline-offset:2px}
+@media(max-width:767px){
+  main .view-section{padding-bottom:clamp(18px,4vw,30px)}
+  main .view-section .section-hero{margin-bottom:14px}
+  main .view-section :is(h1,h2,h3,h4){max-width:100%;line-height:1.3;overflow-wrap:anywhere}
+  main .view-section :is(p,li,label,small){line-height:1.65}
+  #view-exchange,#view-redemption-center{padding-inline:14px}
+  #view-exchange .section-hero,#view-redemption-center .section-hero{padding-inline:2px}
+  #mat-pb-exchange-section>div{padding:16px;gap:12px}
+  #mat-pb-exchange-section>div>.mt-3>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mat-pb-exchange-section [data-sidebar-pb-convert]{min-height:46px;font-size:.8rem;line-height:1.35}
+  #mat-promo-card{padding:16px;gap:14px}
+  #mat-promo-card .mat-promo-code-row{align-items:center}
+  #mat-promo-card .mat-promo-code-row>div{font-size:clamp(1rem,4.2vw,1.2rem);letter-spacing:.02em}
+  #mat-promo-card .mat-promo-copy-btn{min-width:74px}
+  #mat-promo-card #mat-promo-redeem-form{gap:9px}
+  #mat-promo-card #mat-promo-redeem-form input,#mat-promo-card #mat-promo-redeem-form button{min-height:46px}
+  #mat-promo-card #mat-admin-panel{overflow-wrap:anywhere}
+  #mat-promo-card #mat-admin-panel details,#mat-promo-card #mat-admin-panel section{max-width:100%;min-width:0}
+}
+@media(max-width:380px){
+  #mat-promo-card .mat-promo-code-row{align-items:flex-start;flex-direction:column}
+  #mat-promo-card .mat-promo-copy-btn{width:100%}
+  #mat-pb-exchange-section>div>.mt-3>div{grid-template-columns:minmax(0,1fr)}
+}
