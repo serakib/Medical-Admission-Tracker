@@ -13,11 +13,11 @@
 
 **Practice smarter. Track your progress. Prepare with confidence.**
 
-🌐 **Live Website:** [Medical Admission Pro](https://serakib.github.io/Medical-Admission-Tracker/)
+🌐 **Live Website:** [Medical Admission Pro](https://medical-admission-tracker.pages.dev/)
 
 ### 🛟 Live Website Backup Status
 
-The latest verified GitHub Pages website source is preserved on the repository's single dedicated backup branch. The existing branch is reused in place; no additional backup branch is created.
+The latest verified Cloudflare Pages production website source is preserved on the repository's single dedicated backup branch. The existing branch is reused in place; no additional backup branch is created.
 
 - **Backup branch:** [`latest-live-website-backup-2026-12-15-1251-am`](https://github.com/serakib/Medical-Admission-Tracker/tree/latest-live-website-backup-2026-12-15-1251-am)
 - **Latest website source commit:** [`95bf9a8`](https://github.com/serakib/Medical-Admission-Tracker/commit/95bf9a809a647934a8fc60088ce7810094142563)
@@ -163,7 +163,7 @@ Medical Admission preparation-এর জন্য পাঁচটি Subject:
 
 ## 🚀 Getting Started
 
-1. [Medical Admission Pro Website](https://serakib.github.io/Medical-Admission-Tracker/) খুলে নাও।
+1. [Medical Admission Pro Website](https://medical-admission-tracker.pages.dev/) খুলে নাও।
 2. Question Bank, Practice অথবা পছন্দের Exam Mode নির্বাচন করো।
 3. Subject, Question Count বা Exam Year নির্বাচন করো—যেখানে option available।
 4. সময়ের মধ্যে প্রশ্ন solve করে Exam Submit করো।
@@ -295,7 +295,7 @@ Third-party materials remain subject to their respective licenses. See the repos
 
 **Rakib Hasan** · [Visit Portfolio](https://rakibhasandc27.blogspot.com/)
 
-🌐 **[Open Medical Admission Pro](https://serakib.github.io/Medical-Admission-Tracker/)**
+🌐 **[Open Medical Admission Pro](https://medical-admission-tracker.pages.dev/)**
 
 ---
 
