@@ -53,7 +53,7 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v10/);
+assert.match(worker, /shell-v11/);
 assert.match(worker, /data-v2/);
 assert.ok(worker.includes('STATIC_FILE_RE'));
 assert.ok(worker.includes('discoverAppAssets'));
@@ -99,6 +99,18 @@ assert.match(tools, /med_answered_questions_/);
 assert.doesNotMatch(tools, /med_sheet_guest_token_v1|firebaseConfig|password.*export/i,
   'Progress backup must not include credentials or Firebase secrets.');
 
+assert.match(globalLeague, /var showWeeklyTimers = selectedPeriod === 'weekly'/,
+  'Weekly and Monthly views must explicitly select the Weekly timer group.');
+assert.match(globalLeague, /var showMonthlyTimers = selectedPeriod === 'monthly'/,
+  'Weekly and Monthly views must explicitly select the Monthly timer group.');
+assert.match(globalLeague, /note\.hidden = !showWeeklyTimers[\s\S]*?note\.style\.setProperty\('display', showWeeklyTimers \? 'flex' : 'none', 'important'\)/,
+  'Non-weekly views must hide Weekly timers at both semantic and visual levels.');
+assert.match(globalLeague, /monthlyNote\.hidden = !showMonthlyTimers[\s\S]*?monthlyNote\.style\.setProperty\('display', showMonthlyTimers \? 'flex' : 'none', 'important'\)/,
+  'Non-monthly views must hide Monthly timers at both semantic and visual levels.');
+assert.match(globalLeague, /data-open-daily-review-popup[\s\S]*?data-open-week-popup/,
+  'Weekly view must contain Daily Review and Weekly Hard Reset.');
+assert.match(globalLeague, /data-open-month-reset-popup[\s\S]*?data-open-month-weekly-popup/,
+  'Monthly view must contain Monthly Hard Reset and Weekly Review only.');
 assert.match(globalLeague, /requestController\.abort\(\);\s*\}, 25000\)/,
   'Leaderboard requests must have a bounded 25-second timeout.');
 assert.doesNotMatch(globalLeague, /setTimeout\(function\s*\(\)\s*\{[\s\S]{0,120}?\}, 60000\)/,
