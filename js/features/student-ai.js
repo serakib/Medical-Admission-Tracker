@@ -20,7 +20,6 @@
     var WORKER_URL = 'https://medical-admission-tracker.asrafuldcg.workers.dev/chat';
     var MAX_CHARS = 4000;
     var MAX_HISTORY = 12;         // how many past messages we send as context
-    var STREAM_CHUNK_MS = 12;     // typing animation speed
     var MIN_REQUEST_GAP_MS = 800; // rate-limit between sends
 
     /* System prompt — sent on every request so the AI behaves like
@@ -225,32 +224,12 @@
     /* We simulate typing because the Worker returns the full response at once.
      * This gives users a ChatGPT/DeepSeek-like feel. */
     function typeOutMessage(row, fullText) {
-        return new Promise(function (resolve) {
-            var body = row.querySelector('.sls-message-body');
-            if (!body) return resolve();
-
-            // Render markdown fully at the end — for the typing phase we
-            // progressively reveal the raw text then swap in markdown.
-            var i = 0;
-            var step = Math.max(2, Math.ceil(fullText.length / 240)); // ~240 frames
-            body.innerHTML = '';
-
-            function tick() {
-                if (i >= fullText.length) {
-                    // Final markdown render
-                    body.innerHTML = renderMarkdown(fullText);
-                    scrollToBottom();
-                    resolve();
-                    return;
-                }
-                var chunk = fullText.slice(i, i + step);
-                i += step;
-                body.textContent += chunk;
-                scrollToBottom();
-                setTimeout(tick, STREAM_CHUNK_MS);
-            }
-            tick();
-        });
+        var body = row && row.querySelector('.sls-message-body');
+        if (body) {
+            body.innerHTML = renderMarkdown(fullText);
+            scrollToBottom();
+        }
+        return Promise.resolve();
     }
 
     /* -------------------- SEND MESSAGE -------------------- */
