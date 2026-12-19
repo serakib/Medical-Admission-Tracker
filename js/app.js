@@ -2884,7 +2884,7 @@ window.redirectToLogin = function() {
     // Preserve a Guest session when the student explicitly chooses to switch
     // to a registered account. The Guest account itself is never sent to Login.
     try { window.MedGlobalLeague?.preserveActiveGuestForRegisteredLogin?.(); } catch (error) { console.warn("Guest preservation before login navigation failed:", error); }
-    window.location.href = "https://serakib.github.io/Medical-Admission-Tracker-login/?mode=login";
+    window.location.href = new URL("./login/?mode=login", window.location.origin).href;
 };
 
 window.handleLogout = function() {
