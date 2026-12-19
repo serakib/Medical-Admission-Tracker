@@ -4,6 +4,31 @@
 if(window.__matPromoUIInstalled)return;window.__matPromoUIInstalled=true;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function copyPromoCode(targetId,button){
+ const target=$(targetId),code=String(target&&target.textContent||'').trim();
+ if(!code)return;
+ const original=button.dataset.copyLabel||'Copy';
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(code);
+  else{
+   const field=document.createElement('textarea');field.value=code;field.setAttribute('readonly','');
+   field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';
+   document.body.appendChild(field);field.select();field.setSelectionRange(0,field.value.length);
+   const copied=document.execCommand('copy');field.remove();
+   if(!copied)throw new Error('Clipboard unavailable');
+  }
+  button.textContent='Copied!';
+  button.classList.add('is-copied');
+  button.setAttribute('aria-label','Promo code copied. Copy again');
+  clearTimeout(button.__copyResetTimer);
+  button.__copyResetTimer=setTimeout(()=>{button.textContent=original;button.classList.remove('is-copied');button.setAttribute('aria-label','Copy promo code');},1500);
+ }catch(error){
+  button.textContent='Try Copy';
+  button.setAttribute('aria-label','Copy was unavailable; try again');
+  clearTimeout(button.__copyResetTimer);
+  button.__copyResetTimer=setTimeout(()=>{button.textContent=original;button.setAttribute('aria-label','Copy promo code');},1800);
+ }
+}
 async function credentials(action){
  // Reuse the app's existing Firebase v11 modular auth session.
  // Do not call firebase.auth(): the site does not initialize the compat default app.
@@ -72,9 +97,9 @@ function card(){
  const section=document.createElement('section');section.id='mat-promo-card';section.className='rounded-2xl border border-amber-200 dark:border-amber-900 bg-white dark:bg-gray-800 p-4 sm:p-5 shadow-sm space-y-4';
  section.innerHTML=`
  <div class="flex items-center justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-amber-600">Rewards</p><h3 class="text-base font-extrabold text-gray-900 dark:text-white">Promo Code</h3></div><span class="rounded-full px-3 py-1 text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">Permanent PB</span></div>
- <div class="rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-200 dark:border-gray-700 p-3"><p class="text-xs text-gray-500 dark:text-gray-400">আজকের Public Promo Code</p><div id="mat-promo-public-code" class="mt-1 text-lg font-black tracking-wide text-gray-900 dark:text-white">লোড হচ্ছে…</div><p id="mat-promo-public-meta" class="text-xs text-gray-500 dark:text-gray-400 mt-1">Bangladesh Time (UTC+6)</p></div>
- <div id="mat-promo-assigned-wrap" class="hidden rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3"><p class="text-xs font-bold text-amber-700 dark:text-amber-300">আপনার Promo Code</p><div id="mat-promo-assigned-code" class="mt-1 text-lg font-black tracking-wide text-gray-900 dark:text-white"></div><p id="mat-promo-assigned-meta" class="text-xs text-gray-600 dark:text-gray-300 mt-1"></p></div>
- <div id="mat-promo-admin-code-wrap" class="hidden rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 p-3"><p class="text-xs font-bold text-rose-700 dark:text-rose-300">Admin Member Promo Code</p><div id="mat-promo-admin-code" class="mt-1 text-lg font-black tracking-wide text-gray-900 dark:text-white"></div><p class="text-xs text-gray-600 dark:text-gray-300 mt-1">Admin members only · persistent until disabled</p></div>
+ <div class="rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-200 dark:border-gray-700 p-3"><p class="text-xs text-gray-500 dark:text-gray-400">আজকের Public Promo Code</p><div class="mat-promo-code-row"><div id="mat-promo-public-code" class="mt-1 text-lg font-black tracking-wide text-gray-900 dark:text-white">লোড হচ্ছে…</div><button type="button" class="mat-promo-copy-btn" data-mat-copy-code="mat-promo-public-code" aria-label="Copy promo code">Copy</button></div><p id="mat-promo-public-meta" class="text-xs text-gray-500 dark:text-gray-400 mt-1">Bangladesh Time (UTC+6)</p></div>
+ <div id="mat-promo-assigned-wrap" class="hidden rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3"><p class="text-xs font-bold text-amber-700 dark:text-amber-300">আপনার Promo Code</p><div class="mat-promo-code-row"><div id="mat-promo-assigned-code" class="mt-1 text-lg font-black tracking-wide text-gray-900 dark:text-white"></div><button type="button" class="mat-promo-copy-btn" data-mat-copy-code="mat-promo-assigned-code" aria-label="Copy promo code">Copy</button></div><p id="mat-promo-assigned-meta" class="text-xs text-gray-600 dark:text-gray-300 mt-1"></p></div>
+ <div id="mat-promo-admin-code-wrap" class="hidden rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 p-3"><p class="text-xs font-bold text-rose-700 dark:text-rose-300">Admin Member Promo Code</p><div class="mat-promo-code-row"><div id="mat-promo-admin-code" class="mt-1 text-lg font-black tracking-wide text-gray-900 dark:text-white"></div><button type="button" class="mat-promo-copy-btn" data-mat-copy-code="mat-promo-admin-code" aria-label="Copy promo code">Copy</button></div><p class="text-xs text-gray-600 dark:text-gray-300 mt-1">Admin members only · persistent until disabled</p></div>
  <form id="mat-promo-redeem-form" class="flex flex-col sm:flex-row gap-2"><input id="mat-promo-input" autocomplete="off" spellcheck="false" placeholder="Promo Code লিখুন" class="flex-1 min-w-0 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2.5 text-sm text-gray-900 dark:text-white"><button class="rounded-xl px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">Redeem</button></form>
  <p id="mat-promo-message" class="text-sm text-gray-600 dark:text-gray-300" aria-live="polite"></p>
  <div class="flex items-center justify-between gap-2 border-t border-gray-100 dark:border-gray-700 pt-3"><span class="text-xs text-gray-500 dark:text-gray-400">Permanent Promo PB Balance</span><strong id="mat-promo-balance" class="text-base text-amber-600">— PB</strong></div>
@@ -145,6 +170,11 @@ function card(){
   <p id="mat-admin-message" class="text-sm" aria-live="polite"></p>
  </div>`;
  host.insertBefore(section,host.firstElementChild);
+ section.addEventListener('click',event=>{
+  const button=event.target.closest('[data-mat-copy-code]');
+  if(!button||!section.contains(button))return;
+  copyPromoCode(button.getAttribute('data-mat-copy-code'),button);
+ });
  let redeemInFlight=false;
  $('mat-promo-redeem-form').addEventListener('submit',async e=>{
   e.preventDefault();
