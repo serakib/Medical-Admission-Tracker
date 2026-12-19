@@ -144,6 +144,7 @@ assert.ok(app.includes('mat-option-analysis__prep'), 'Option analysis must rende
 assert.ok(styles.includes('.mat-option-analysis__prep'), 'Topic revision notes must have dedicated readable styles.');
 
 assert.ok(styles.includes('.mat-subscriber-frame'), 'Subscriber avatars must use a gold frame.');
+assert.ok(styles.includes('.mat-subscriber-profile-badge.hidden{display:none!important}'), 'Subscriber stars must stay hidden for non-subscribers.');
 assert.ok(styles.includes('.mat-admin-frame'), 'Admin avatars must use a distinct sapphire frame.');
 assert.ok(styles.includes('.mat-subscriber-profile-badge'), 'Subscriber profile badge must use compact icon styling.');
 assert.ok(globalLeague.includes("row.isAdmin === true ? ' mat-admin-frame'"), 'Leaderboard admin avatars must use the admin frame.');
