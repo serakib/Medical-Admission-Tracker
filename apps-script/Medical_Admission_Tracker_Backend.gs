@@ -1887,14 +1887,24 @@ function processMonthlyRankHardReset() {
     let reset=0,alreadyReset=0;
     students.forEach(function(s){
       if(!s.UserID||!s._rowNumber) return;
-      if(String(s.MonthlyRankPeriodStart||'')===monthStart &&
-         String(s.LastMonthlyRankResetMonth||'')===monthStart){alreadyReset++;return;}
-      matUpdateObjectRow_(sheet,s._rowNumber,{
-        MonthlyRank:MAT_RANKS[0],MonthlyRankRP:0,MonthlyRankPeriodStart:monthStart,
-        LastMonthlyRankResetMonth:monthStart,LastMonthlyRankReviewWeek:'',
+      if(String(s.LastMonthlyRankResetMonth||'')===monthStart){alreadyReset++;return;}
+      // A current-month RP event may arrive between 00:00 and the scheduled
+      // 01:00 reset. Its immediate promotion must not be erased by this trigger.
+      const alreadyInCurrentMonth = String(s.MonthlyRankPeriodStart||'')===monthStart;
+      const update = {
+        MonthlyRankPeriodStart:monthStart,
+        LastMonthlyRankResetMonth:monthStart,
+        LastMonthlyRankReviewWeek:'',
         UpdatedAt:now
-      });
-      reset++;
+      };
+      if(!alreadyInCurrentMonth){
+        update.MonthlyRank=MAT_RANKS[0];
+        update.MonthlyRankRP=0;
+        reset++;
+      } else {
+        alreadyReset++;
+      }
+      matUpdateObjectRow_(sheet,s._rowNumber,update);
     });
     return {success:true,monthStart:monthStart,reset:reset,alreadyReset:alreadyReset,
       message:'Monthly RP and Monthly Rank progression reset. Weekly progression and lifetime RP were preserved.'};
