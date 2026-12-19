@@ -674,6 +674,20 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           </div>
 
           <form id="site-feedback-form" class="site-feedback-form" novalidate>
+            <div class="site-feedback-contact-fields">
+              <div class="site-feedback-field">
+                <label class="site-feedback-message-label" for="site-feedback-name">Name <span>(optional)</span></label>
+                <input id="site-feedback-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Your name">
+              </div>
+              <div class="site-feedback-field">
+                <label class="site-feedback-message-label" for="site-feedback-email">Email <span>(optional)</span></label>
+                <input id="site-feedback-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div class="site-feedback-field">
+                <label class="site-feedback-message-label" for="site-feedback-phone">Phone <span>(optional)</span></label>
+                <input id="site-feedback-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="Your phone number">
+              </div>
+            </div>
             <label class="site-feedback-message-label" for="site-feedback-message">Message</label>
             <textarea id="site-feedback-message" name="message" maxlength="5000" placeholder="Tell us what you liked or what could be better" required></textarea>
             <p class="site-feedback-privacy-note">Please don’t include sensitive, confidential, or personal data. Your feedback helps us improve our services in line with our <a href="./legal.html#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
