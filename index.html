@@ -672,7 +672,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <style id="mat-mobile-community-more-styles">
       .mat-mobile-menu-item{position:relative!important;display:flex!important;align-items:center!important;gap:13px!important;min-height:44px!important;padding:10px 13px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#cbd5e1!important;text-align:left!important;font-size:13px!important;font-weight:650!important;cursor:pointer}
       .mat-mobile-menu-item>i{width:19px;text-align:center;color:#6ee7b7;font-size:15px}
-      .mat-mobile-menu-item>span{flex:1;min-width:0}
+      .mat-mobile-menu-item>span{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45}.mat-mobile-menu-item>small{flex:0 0 auto}
       .mat-mobile-menu-item>small{margin-left:auto;padding:3px 7px;border:1px solid rgba(52,211,153,.2);border-radius:999px;background:rgba(16,185,129,.09);color:#a7f3d0;font-size:8px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
       .mat-mobile-menu-item:hover{color:#fff!important;background:rgba(148,163,184,.12)!important;border-color:rgba(148,163,184,.16)!important}
       html[data-theme="light"] .mat-mobile-menu-item>i{color:#059669}
@@ -1022,8 +1022,8 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button data-nav-view="leaderboard" class="mat-mobile-menu-item" onclick="window.app.openLeaderboard();closeAppSidebar()" type="button"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></button>
         <button id="mat-notifications-nav" class="mat-notifications-nav mat-mobile-menu-item" type="button" aria-label="Open notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b></button>
         <button class="mat-mobile-menu-item" type="button" onclick="window.app.showView('exchange');closeAppSidebar()"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i><span>Exchange</span></button>
-        <button data-nav-view="redemption-center" class="mat-mobile-menu-item" type="button" onclick="window.app.showView('redemption-center');closeAppSidebar()"><i class="fa-solid fa-award" aria-hidden="true"></i><span>Rewards</span></button>
-        <button class="mat-mobile-menu-item" type="button" onclick="window.app.showView('redemption-center');closeAppSidebar()"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Redemption Center</span></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Rewards')"><i class="fa-solid fa-award" aria-hidden="true"></i><span>Rewards</span><small>Coming Soon</small></button>
+        <button data-nav-view="redemption-center" class="mat-mobile-menu-item" type="button" onclick="window.app.showView('redemption-center');closeAppSidebar()"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Redemption Center</span></button>
         <button id="mat-admin-management-mobile-item" class="mat-mobile-menu-item" type="button" hidden onclick="closeAppSidebar();if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard()"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Admin Management Panel</span></button>
         <button data-open-site-feedback type="button" class="mat-mobile-menu-item"><i class="fa-solid fa-comment-dots"></i><span>Feedback</span></button>
         <button type="button" class="mat-mobile-menu-item" onclick="closeAppSidebar();window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
