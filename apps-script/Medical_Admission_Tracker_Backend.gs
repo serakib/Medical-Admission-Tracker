@@ -105,7 +105,7 @@ const MAT_STUDENT_HEADERS = [
   'UserID', 'Name', 'AccountType', 'Email', 'College', 'Batch', 'Avatar',
   'XP', 'RP', 'RankProgressVersion', 'PB', 'PBEntries', 'TotalRP', 'Level', 'Rank', 'CreatedAt', 'UpdatedAt',
   'SignupTelegramSent', 'GuestTokenHash', 'LastSeenAt', 'LastError', 'LastRewardAttemptID',
-  'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'PromoPB', 'ShowGoldName', 'Bio', 'Address', 'ShowBio', 'ShowAddress', 'ProfileNote', 'ProfileNoteExpiresAt', 'Interests', 'ProfileStatus', 'ProfileStatusExpiresAt', 'ShowStudySummary'
+  'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'LastMonthlyRankReviewWeek', 'PromoPB', 'ShowGoldName', 'Bio', 'Address', 'ShowBio', 'ShowAddress', 'ProfileNote', 'ProfileNoteExpiresAt', 'Interests', 'ProfileStatus', 'ProfileStatusExpiresAt', 'ShowStudySummary'
 ];
 
 // Exam records and queued activity notifications share this one tab to keep
@@ -429,13 +429,16 @@ function setupBackend() {
     .atHour(MAT_CONFIG.WEEKLY_DEMOTION_HOUR)
     .inTimezone(MAT_CONFIG.TIME_ZONE)
     .create();
+  // Review the Monthly leaderboard Safe Zone weekly, after the Saturday
+  // Weekly Hard Reset. Monthly RP naturally rolls over at the month boundary.
   triggers.forEach(function (t) {
     if (t.getHandlerFunction() === 'processMonthlyRankReview') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('processMonthlyRankReview')
     .timeBased()
-    .onMonthDay(1)
-    .atHour(MAT_CONFIG.MONTHLY_REVIEW_HOUR)
+    .everyWeeks(1)
+    .onWeekDay(ScriptApp.WeekDay.SATURDAY)
+    .atHour(2)
     .inTimezone(MAT_CONFIG.TIME_ZONE)
     .create();
   triggers.forEach(function (t) {
@@ -640,8 +643,9 @@ function processMonthlyRankReview() {
   try {
     const studentsSheet = matGetStudentsSheet_();
     const monthStart = matMonthStartKey_();
-    const previousMonthStart = matOffsetMonthStartKey_(monthStart, -1);
-    const monthlyRPByUser = matGetMonthlyRPByUser_(previousMonthStart, monthStart);
+    const reviewWeek = matWeekStartKey_();
+    // Evaluate month-to-date RP on every weekly review.
+    const monthlyRPByUser = matGetMonthlyRPByUser_(monthStart, '');
     const students = matReadObjects_(studentsSheet);
     const now = matNowIso_();
     let processed = 0, demoted = 0, unchanged = 0, alreadyProcessed = 0;
@@ -649,7 +653,7 @@ function processMonthlyRankReview() {
     students.forEach(function (source) {
       const userId = String(source.UserID || '').trim();
       if (!userId || !source._rowNumber) return;
-      if (String(source.LastMonthlyRankReviewMonth || '') === monthStart) {
+      if (String(source.LastMonthlyRankReviewWeek || '') === reviewWeek) {
         alreadyProcessed += 1;
         return;
       }
@@ -657,13 +661,13 @@ function processMonthlyRankReview() {
       let rankIndex = MAT_RANKS.indexOf(String(student.Rank || MAT_RANKS[0]));
       if (rankIndex < 0) rankIndex = 0;
       const mainRankStartIndex = Math.floor(rankIndex / 5) * 5;
-      const previousMonthRP = Math.max(0, matFiniteNumber_(monthlyRPByUser[userId], 0));
+      const monthToDateRP = Math.max(0, matFiniteNumber_(monthlyRPByUser[userId], 0));
       const safeZoneThreshold = matMainRankSafeZoneThreshold_(mainRankStartIndex);
       let nextRankIndex = mainRankStartIndex;
       let outcome = 'unchanged';
 
-      // Monthly Safe Zone covers the entire Main Rank. There is no Monthly Promotion Zone.
-      if (mainRankStartIndex > 0 && previousMonthRP < safeZoneThreshold) {
+      // Weekly review: demote one Main Rank when its monthly Safe Zone is not met.
+      if (mainRankStartIndex > 0 && monthToDateRP < safeZoneThreshold) {
         nextRankIndex = mainRankStartIndex - 5;
         outcome = 'demoted';
       }
@@ -674,7 +678,7 @@ function processMonthlyRankReview() {
       matUpdateObjectRow_(studentsSheet, student._rowNumber, {
         Rank: MAT_RANKS[finalRankIndex],
         RP: finalRP,
-        LastMonthlyRankReviewMonth: monthStart,
+        LastMonthlyRankReviewWeek: reviewWeek,
         RankProgressVersion: MAT_RANK_PROGRESS_VERSION,
         UpdatedAt: now
       });
@@ -683,16 +687,15 @@ function processMonthlyRankReview() {
       else unchanged += 1;
     });
     return {
-      success: true, monthReviewed: previousMonthStart, newMonthStart: monthStart,
+      success: true, monthReviewed: monthStart, reviewWeek: reviewWeek,
       processed: processed, demoted: demoted, unchanged: unchanged,
       alreadyProcessed: alreadyProcessed,
-      message: 'Monthly Safe Zone review completed. Demotion sets the demoted Main Rank Basic RP; no bonus is added.'
+      message: 'Weekly Monthly Safe Zone review completed using current-month RP.'
     };
   } finally {
     lock.releaseLock();
   }
 }
-
 /**
  * Scheduled server-side cleanup. Inactive Guests with zero Weekly RP are
  * removed after 21 days; Guests with non-zero Weekly RP are removed after
