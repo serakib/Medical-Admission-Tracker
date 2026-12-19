@@ -1906,7 +1906,7 @@ function matGetLeaderboard_(period, userIds, includeUserIds) {
     ? includeUserIds.map(function (id) { return String(id || '').trim(); }).filter(Boolean)
     : String(includeUserIds || '').split(',').map(function (id) { return String(id || '').trim(); }).filter(Boolean);
   const includeIdSet = new Set(includeIds);
-  const allStudents = matReadObjects_(matGetStudentsSheet_);
+  const allStudents = matReadObjects_(matGetStudentsSheet_());
   const students = requestedIdSet.size ? allStudents.filter(function (s) { return requestedIdSet.has(s.UserID); }) : allStudents;
   const weeklyByUser = matGetWeeklyRPByUser_();
   const monthlyByUser = matGetMonthlyRPByUser_();
