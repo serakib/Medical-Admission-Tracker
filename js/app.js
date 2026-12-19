@@ -405,6 +405,7 @@ class MedicalExamApp {
             explanation: String(q.explanation || '').trim(),
             explanation_bn: String(q.explanation_bn || '').trim() || null,
             explanation_en: String(q.explanation_en || '').trim() || null,
+            preparationNote: String(q.preparationNote || '').trim(),
             optionExplanations: q.optionExplanations && typeof q.optionExplanations === 'object'
                 ? Object.fromEntries(['A','B','C','D'].map(letter => [letter, String(q.optionExplanations[letter] || '').trim()]).filter(([, value]) => value))
                 : null,
@@ -784,15 +785,20 @@ class MedicalExamApp {
                 <p class="mat-option-analysis__explanation">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
             </article>`;
         }).join('');
-        return `<section class="mat-option-analysis" aria-label="প্রতিটি Option-এর ব্যাখ্যা">
+        const preparationNote = String(q.preparationNote || '').trim();
+        return `<section class="mat-option-analysis" aria-label="প্রতিটি Option-এর ব্যাখ্যা ও টপিক রিভিশন">
             <div class="mat-option-analysis__heading">
                 <div>
                     <span class="mat-option-analysis__eyebrow">OPTION ANALYSIS</span>
-                    <h4>প্রতিটি Option-এর ব্যাখ্যা</h4>
+                    <h4>প্রতিটি Option-এর বিস্তারিত ব্যাখ্যা</h4>
                 </div>
-                <p>প্রতিটি উত্তর কেন সঠিক বা ভুল, তা বুঝে মনে রাখুন।</p>
+                <p>কেন সঠিক বা ভুল—সঙ্গে একই topic-এর গুরুত্বপূর্ণ related facts।</p>
             </div>
             <div class="mat-option-analysis__list">${rows}</div>
+            ${preparationNote ? `<aside class="mat-option-analysis__prep">
+                <span class="mat-option-analysis__prep-label">আরও প্রস্তুতি · QUICK REVISION</span>
+                <p>${this.escapeHtml(preparationNote)}</p>
+            </aside>` : ''}
         </section>`;
     }
 

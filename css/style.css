@@ -3582,3 +3582,36 @@ html.dark .mat-option-analysis__item.is-correct .mat-option-analysis__letter {
   .mat-option-analysis__badge { padding: 4px 7px; font-size: 9px; }
   .mat-option-analysis__explanation { margin-left: 38px; font-size: 14px; line-height: 1.78; }
 }
+
+
+/* Topic-level quick revision notes paired with each option analysis. */
+.mat-option-analysis__prep {
+  margin-top: 14px;
+  padding: 14px 15px;
+  background: #eaf0f7;
+  border: 1px solid #ccd8e5;
+  border-left: 3px solid #647f9d;
+  border-radius: 12px;
+}
+.mat-option-analysis__prep-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #405b78;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.mat-option-analysis__prep p {
+  margin: 0;
+  color: #2c4056;
+  font-size: 14px;
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+html.dark .mat-option-analysis__prep {
+  background: #1d2c3d;
+  border-color: #3a4e65;
+  border-left-color: #8ca9ca;
+}
+html.dark .mat-option-analysis__prep-label { color: #b5c9df; }
+html.dark .mat-option-analysis__prep p { color: #d7e2ee; }

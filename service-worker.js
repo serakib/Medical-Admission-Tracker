@@ -4,8 +4,8 @@
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v16';
-const DATA_CACHE = CACHE_PREFIX + 'data-v4';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v17';
+const DATA_CACHE = CACHE_PREFIX + 'data-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
