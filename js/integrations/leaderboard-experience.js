@@ -1096,7 +1096,7 @@
     write('student-profile-name', name);
     const publicNameElement = document.getElementById('student-profile-name');
     if (publicNameElement && window.MedPremiumName && typeof window.MedPremiumName.html === 'function') {
-      publicNameElement.innerHTML = window.MedPremiumName.html(name, row.isGoldName === true || row.isAdmin === true, row.showGoldName !== false);
+      publicNameElement.innerHTML = window.MedPremiumName.html(name, row.isGoldName === true || row.isAdmin === true, row.showGoldName !== false) + (row.isAdmin === true ? '<span class="mat-role-name-badge mat-role-admin" title="Administrator" aria-label="Administrator"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>' : (row.isSubscriber === true ? '<span class="mat-role-name-badge mat-role-subscriber" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span>' : ''));
     }
     if (publicNameElement) {
       const lastActiveMs = Date.parse(String(row.lastActiveAt || ''));
@@ -1113,9 +1113,9 @@
     const accountType = String(row.accountType || row.AccountType || '').trim().toUpperCase();
     if (registeredBadge) registeredBadge.classList.toggle('hidden', accountType !== 'REGISTERED' && row.isAdmin !== true);
     const subscriberBadge = document.getElementById('student-profile-subscriber-badge');
-    if (subscriberBadge) subscriberBadge.classList.toggle('hidden', row.isSubscriber !== true || row.isAdmin === true);
+    if (subscriberBadge) subscriberBadge.classList.add('hidden');
     const adminBadge = document.getElementById('student-profile-admin-badge');
-    if (adminBadge) adminBadge.classList.toggle('hidden', row.isAdmin !== true);
+    if (adminBadge) adminBadge.classList.add('hidden');
     write('student-profile-college-batch', [
       college ? 'College: ' + college : '',
       batch ? 'Class/Batch: ' + batch : ''
