@@ -1088,7 +1088,8 @@
     const avatarMarkupHTML = avatarMarkup(row);
     if (avatar) {
       avatar.innerHTML = avatarMarkupHTML;
-      avatar.classList.toggle('has-image', /^\s*<img/i.test(avatarMarkupHTML));
+      avatar.classList.toggle('has-image', /<img/i.test(avatarMarkupHTML));
+      avatar.classList.toggle('mat-subscriber-frame', row.isSubscriber === true && row.isAdmin !== true);
     }
     const write = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
     write('student-profile-name', name);
@@ -1110,6 +1111,8 @@
     const registeredBadge = document.getElementById('student-profile-registered-badge');
     const accountType = String(row.accountType || row.AccountType || '').trim().toUpperCase();
     if (registeredBadge) registeredBadge.classList.toggle('hidden', accountType !== 'REGISTERED' && row.isAdmin !== true);
+    const subscriberBadge = document.getElementById('student-profile-subscriber-badge');
+    if (subscriberBadge) subscriberBadge.classList.toggle('hidden', row.isSubscriber !== true || row.isAdmin === true);
     const adminBadge = document.getElementById('student-profile-admin-badge');
     if (adminBadge) adminBadge.classList.toggle('hidden', row.isAdmin !== true);
     write('student-profile-college-batch', [

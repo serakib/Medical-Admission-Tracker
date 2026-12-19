@@ -66,7 +66,7 @@
     <link rel="stylesheet" href="./css/local-icons.css?v=local-assets-20261111-1">
     <script src="./js/core/local-icons.js?v=local-assets-20261111-1" defer></script>
     <!-- Typography uses locally installed system fonts; no remote font files are requested. -->
-    <link rel="stylesheet" href="./css/style.css?v=complete-option-preparation-20261219-1">
+    <link rel="stylesheet" href="./css/style.css?v=gold-subscriber-avatar-frame-20261219-1">
 
 
     <!-- Home-only Contact section styling (inspired by the portfolio Contact UI) -->
@@ -904,7 +904,7 @@ function toggleAppSidebarCollapse(){
                 <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
                 <div class="min-w-0 flex-1">
                     <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Current Account</div>
-                    <h2 id="account-profile-name" class="profile-name">Guest Student</h2>
+                    <h2 id="account-profile-name" class="profile-name">Guest Student</h2><span id="account-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                     <p id="account-profile-email" class="profile-subtitle">Guest mode · Profile is stored on this device session</p>
                     <span id="account-profile-status" class="inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-100">Guest account</span>
                 </div>
@@ -1771,7 +1771,7 @@ function toggleAppSidebarCollapse(){
                 <div class="profile-avatar"><i class="fa-solid fa-user-graduate"></i></div>
                 <div class="min-w-0 flex-1">
                     <div class="eyebrow"><i class="fa-solid fa-id-card"></i> Student Profile</div>
-                    <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="profile-name" class="profile-name">Guest Student</h2><span id="profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
+                    <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="profile-name" class="profile-name">Guest Student</h2><span id="profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span id="profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
                     <p id="profile-email" class="profile-subtitle">Guest mode • Your progress is saved on this device</p>
                     <span class="mat-profile-batch">Batch: HSC 2027</span>
                 </div>
@@ -1910,7 +1910,7 @@ function toggleAppSidebarCollapse(){
             <div class="mat-student-profile-hero">
               <div id="student-profile-avatar" class="mat-student-profile-avatar" aria-label="Student avatar"><i class="fa-solid fa-user-graduate"></i></div>
               <div class="min-w-0 flex-1">
-                <div class="min-w-0 flex flex-wrap items-center gap-2"><h1 id="student-profile-name" class="mat-student-profile-title">Student Profile</h1><span id="student-profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
+                <div class="min-w-0 flex flex-wrap items-center gap-2"><h1 id="student-profile-name" class="mat-student-profile-title">Student Profile</h1><span id="student-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span id="student-profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
                 <p id="student-profile-college-batch" class="mat-student-profile-meta"></p>
                 <p id="student-profile-rank-level" class="mat-student-profile-meta"></p>
               </div>
@@ -2546,8 +2546,8 @@ main > .view-section.hidden { display: none !important; }
 <script src="./js/avatar/avatar-profile-modal.js?v=single-source-ui-icons-20261111-1" defer></script>
 <script src="./js/features/final-trophy-practice.js?v=immortal-single-rank-20261101-1" defer></script>
 <script src="./js/features/final-exam-type-lifetime.js?v=visitor-history-scope-20261111-1" defer></script>
-<script type="module" src="./js/integrations/global-league-system.js?v=leaderboard-context-info-20261219-2"></script>
-<script type="module" src="./js/integrations/leaderboard-experience.js?v=instant-server-ui-20261219-1"></script>
+<script type="module" src="./js/integrations/global-league-system.js?v=gold-subscriber-avatar-frame-20261219-1"></script>
+<script type="module" src="./js/integrations/leaderboard-experience.js?v=gold-subscriber-avatar-frame-20261219-1"></script>
 <script type="module" src="./js/features/study-command-center.js?v=personal-study-command-center-20261216-1"></script>
 <script src="./js/features/dashboard-rp-streak-shortcuts.js?v=visitor-history-scope-20261111-1" defer></script>
     <script src="./js/features/practice-history.js?v=visitor-history-scope-20261111-1" defer></script>

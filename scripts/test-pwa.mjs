@@ -53,7 +53,7 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v17/);
+assert.match(worker, /shell-v18/);
 assert.match(worker, /data-v5/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -142,3 +142,7 @@ console.log('PWA checks passed: first-entry precache, instant cached shell, sile
 
 assert.ok(app.includes('mat-option-analysis__prep'), 'Option analysis must render topic-level preparation notes.');
 assert.ok(styles.includes('.mat-option-analysis__prep'), 'Topic revision notes must have dedicated readable styles.');
+
+assert.ok(styles.includes('.mat-subscriber-frame'), 'Subscriber avatars must use a gold frame.');
+assert.ok(styles.includes('.mat-subscriber-profile-badge'), 'Subscriber profile badge must use compact icon styling.');
+assert.ok(!league.includes('> Subscriber</span>'), 'Subscriber must not be shown as a large text label.');

@@ -112,9 +112,6 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[ch];
     });
   }
-  if (!document.getElementById('mat-subscriber-badge-style')) {
-    document.head.insertAdjacentHTML('beforeend', '<style id="mat-subscriber-badge-style">.mat-subscriber-badge{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:5px;padding:2px 6px;border:1px solid rgba(139,92,246,.35);border-radius:999px;background:rgba(139,92,246,.12);color:#8b5cf6;font:700 9px/1.35 Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}.mat-subscriber-badge i{font-size:8px}.dark .mat-subscriber-badge{color:#c4b5fd;border-color:rgba(167,139,250,.35);background:rgba(139,92,246,.18)}</style>');
-  }
   function premiumNameMarkup(name, enabled, showPreference) {
     var value = String(name == null ? 'Medical Student' : name);
     if (!enabled || showPreference === false) return escapeHtml(value);
@@ -128,7 +125,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
   function subscriberNameMarkup(name, enabled, showPreference, isSubscriber) {
     var markup = premiumNameMarkup(name, enabled, showPreference);
     if (!isSubscriber) return markup;
-    return markup + ' <span class="mat-subscriber-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i> Subscriber</span>';
+    return markup;
   }
   window.MedPremiumName = window.MedPremiumName || {};
   window.MedPremiumName.html = premiumNameMarkup;
@@ -591,10 +588,19 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       localProgress.rewarded = Array.isArray(localProgress.rewarded) ? localProgress.rewarded : [];
       localStorage.setItem(progressKey, JSON.stringify(localProgress));
     } catch (_) {}
+    var isSubscriberProfile = profile.isSubscriber === true && profile.isAdmin !== true;
     var ownProfileName = document.getElementById('profile-name');
-    if (ownProfileName) ownProfileName.innerHTML = subscriberNameMarkup(profile.name, profile.isGoldName === true, profile.showGoldName !== false, profile.isSubscriber === true);
+    if (ownProfileName) ownProfileName.innerHTML = premiumNameMarkup(profile.name, profile.isGoldName === true || profile.isAdmin === true, profile.showGoldName !== false);
     var accountProfileName = document.getElementById('account-profile-name');
-    if (accountProfileName) accountProfileName.innerHTML = premiumNameMarkup(profile.name, profile.isGoldName === true, profile.showGoldName !== false);
+    if (accountProfileName) accountProfileName.innerHTML = premiumNameMarkup(profile.name, profile.isGoldName === true || profile.isAdmin === true, profile.showGoldName !== false);
+    ['#view-profile .profile-avatar', '#view-account .profile-avatar'].forEach(function (selector) {
+      var avatarNode = document.querySelector(selector);
+      if (avatarNode) avatarNode.classList.toggle('mat-subscriber-frame', isSubscriberProfile);
+    });
+    ['profile-subscriber-badge', 'account-profile-subscriber-badge'].forEach(function (id) {
+      var badge = document.getElementById(id);
+      if (badge) badge.classList.toggle('hidden', !isSubscriberProfile);
+    });
     var profileAdminBadge = document.getElementById('profile-admin-badge');
     if (profileAdminBadge) profileAdminBadge.classList.toggle('hidden', profile.isAdmin !== true);
     var accountNameNode = document.getElementById('account-profile-name');
@@ -1904,7 +1910,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       if (podium) {
         podium.innerHTML = displayRows.slice(0, 3).map(function (row, index) {
           return '<article class="podium-card podium-' + (index + 1) + '" data-med-player="' + escapeHtml(row.userId) + '" data-total-rp="' + Number(row.totalRP || 0) + '" data-monthly-rp="' + Number(row.monthlyRP || row.monthlyRankPoints || 0) + '" data-rank="' + escapeHtml(row.rank) + '" tabindex="0" role="button" aria-label="Open ' + escapeHtml(row.name) + ' student profile">' +
-            '<div class="podium-place-label">#' + (index + 1) + '</div><div class="podium-avatar">' + avatarMarkup(row) + '</div>' +
+            '<div class="podium-place-label">#' + (index + 1) + '</div><div class="podium-avatar' + (row.isSubscriber === true ? ' mat-subscriber-frame' : '') + '">' + avatarMarkup(row) + '</div>' +
             '<strong>' + subscriberNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false, row.isSubscriber === true) + onlineIndicatorMarkup(row) + '</strong><span>' + Number(row.boardPoints || 0).toLocaleString() + ' ' + ((selectedPeriod === 'weekly' || selectedPeriod === 'friends') ? 'Weekly RP' : 'Monthly RP') + '</span>' +
             '<small>' + escapeHtml(selectedPeriod === 'monthly' && RANKS.indexOf(String(row.rank || '')) >= 0 ? RANKS[Math.floor(RANKS.indexOf(String(row.rank)) / 5) * 5].split(' ')[0] : row.rank) + ' · Lv.' + Number(row.level || 1) + '</small></article>';
         }).join('');
@@ -1952,7 +1958,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
             : isInWeeklyPromotionZone(row)
               ? '<small class="leader-safe-status" title="Promotion Zone অর্জিত"><i class="fa-solid fa-arrow-trend-up"></i> Promotion Zone Reached</small>'
               : '<small class="leader-risk-status" title="Promotion Zone-এ যেতে আরও ' + Math.max(0, promotionThreshold - weeklyRP).toLocaleString() + ' RP প্রয়োজন"><i class="fa-solid fa-arrow-trend-up"></i> +' + Math.max(0, promotionThreshold - weeklyRP).toLocaleString() + ' RP to promote</small>';
-        tr.innerHTML = '<td class="leader-row-cell" colspan="2"><div class="leader-row-layout"><div class="leader-person"><span class="leader-avatar">' + avatarMarkup(row) + '</span><span class="leader-name-wrap"><b>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + '</b>' + onlineIndicatorMarkup(row) + (row.isMine ? '<em>YOU</em>' : '') + '</span></div><div class="leader-rank-stack"><strong class="leader-rank-number">' + (index + 1) + '</strong><small class="leader-points-label"><i class="fa-solid fa-star leader-rp-star" aria-hidden="true"></i>' + Number(row.boardPoints || 0).toLocaleString() + ' RP</small>' + (selectedPeriod === 'friends' ? '<small class="leader-friend-subrank" style="display:block;color:#a5b4fc;font-size:11px;font-weight:700;line-height:1.2">' + escapeHtml(row.rank || 'Bronze V') + '</small>' : '') + safeStatus + '</div></div></td>';
+        tr.innerHTML = '<td class="leader-row-cell" colspan="2"><div class="leader-row-layout"><div class="leader-person"><span class="leader-avatar' + (row.isSubscriber === true ? ' mat-subscriber-frame' : '') + '">' + avatarMarkup(row) + '</span><span class="leader-name-wrap"><b>' + premiumNameMarkup(row.name || 'Medical Student', row.isGoldName === true, row.showGoldName !== false) + '</b>' + onlineIndicatorMarkup(row) + (row.isMine ? '<em>YOU</em>' : '') + '</span></div><div class="leader-rank-stack"><strong class="leader-rank-number">' + (index + 1) + '</strong><small class="leader-points-label"><i class="fa-solid fa-star leader-rp-star" aria-hidden="true"></i>' + Number(row.boardPoints || 0).toLocaleString() + ' RP</small>' + (selectedPeriod === 'friends' ? '<small class="leader-friend-subrank" style="display:block;color:#a5b4fc;font-size:11px;font-weight:700;line-height:1.2">' + escapeHtml(row.rank || 'Bronze V') + '</small>' : '') + safeStatus + '</div></div></td>';
         body.appendChild(tr);
       });
       if (selectedPeriod === 'weekly' && !promotionDividerInserted) {
@@ -3055,7 +3061,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         row.rank ? 'Rank: ' + row.rank + ' · Level ' + Math.max(1, Number(row.level) || 1) : ''
       ].filter(Boolean);
       return '<article class="mat-friend-search-result" data-med-friend-open-profile="' + escapeHtml(uid) + '" role="button" tabindex="0" aria-label="Open ' + escapeHtml(row.name || 'Student') + ' profile">' +
-        '<span class="mat-friend-search-avatar">' + avatarMarkup(row) + '</span>' +
+        '<span class="mat-friend-search-avatar' + (row.isSubscriber === true ? ' mat-subscriber-frame' : '') + '">' + avatarMarkup(row) + '</span>' +
         '<div class="mat-friend-search-copy"><strong>' + subscriberNameMarkup(row.name || 'Student', row.isGoldName === true || row.isAdmin === true, row.showGoldName !== false, row.isSubscriber === true) + '</strong><small>' +
         escapeHtml(details.join(' | ') || 'Medical student') +
         '</small></div><div class="mat-friend-search-action">' + relationLabel + '</div></article>';
