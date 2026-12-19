@@ -148,5 +148,5 @@ assert.ok(styles.includes('.mat-subscriber-profile-badge.hidden{display:none!imp
 assert.ok(styles.includes('.mat-admin-frame'), 'Admin avatars must use a distinct sapphire frame.');
 assert.ok(styles.includes('.mat-subscriber-profile-badge'), 'Subscriber profile badge must use compact icon styling.');
 assert.ok(globalLeague.includes("row.isAdmin === true ? ' mat-admin-frame'"), 'Leaderboard admin avatars must use the admin frame.');
-assert.ok(leaderboard.includes("avatar.classList.toggle('mat-admin-frame', row.isAdmin === true)"), 'Public admin profiles must use the admin frame.');
+assert.ok(profileUi.includes("avatar.classList.toggle('mat-admin-frame', row.isAdmin === true)"), 'Public admin profiles must use the admin frame.');
 assert.ok(!globalLeague.includes('> Subscriber</span>'), 'Subscriber must not be shown as a large text label.');
