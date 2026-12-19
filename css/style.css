@@ -3422,3 +3422,163 @@ html.dark #mat-promo-card .mat-promo-copy-btn.is-copied{background:#059669;borde
   #mat-promo-card .mat-promo-copy-btn{width:100%}
   #mat-pb-exchange-section>div>.mt-3>div{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Readable, low-glare option-by-option explanations. */
+.mat-option-analysis {
+  margin-top: 18px;
+  padding: 17px;
+  color: #1e2b3b;
+  background: #f3f6fa;
+  border: 1px solid #d8e1eb;
+  border-radius: 18px;
+}
+.mat-option-analysis__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-bottom: 14px;
+}
+.mat-option-analysis__eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.mat-option-analysis__heading h4 {
+  margin: 0;
+  color: #172638;
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.45;
+}
+.mat-option-analysis__heading p {
+  max-width: 280px;
+  margin: 0;
+  color: #596a7e;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
+}
+.mat-option-analysis__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.mat-option-analysis__item {
+  min-width: 0;
+  padding: 14px 15px;
+  background: #fff;
+  border: 1px solid #dce4ed;
+  border-left: 3px solid #bdc9d6;
+  border-radius: 13px;
+}
+.mat-option-analysis__item.is-correct {
+  background: #f0f7f2;
+  border-color: #c9dfd0;
+  border-left-color: #258451;
+}
+.mat-option-analysis__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.mat-option-analysis__letter {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #334155;
+  background: #edf2f7;
+  border: 1px solid #dce4ed;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 850;
+}
+.mat-option-analysis__choice {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 3px;
+  color: #1e2b3b;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.mat-option-analysis__badge {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 5px 9px;
+  color: #17633d;
+  background: #dcefe3;
+  border: 1px solid #c3e2ce;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.mat-option-analysis__item.is-correct .mat-option-analysis__letter {
+  color: #17633d;
+  background: #e1f1e7;
+  border-color: #c3e2ce;
+}
+.mat-option-analysis__explanation {
+  margin: 9px 0 0 40px;
+  color: #435469;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+html.dark .mat-option-analysis {
+  color: #edf3f9;
+  background: #121d2b;
+  border-color: #2c3b4e;
+}
+html.dark .mat-option-analysis__eyebrow { color: #9aabc0; }
+html.dark .mat-option-analysis__heading h4 { color: #f2f6fb; }
+html.dark .mat-option-analysis__heading p { color: #b0bfd0; }
+html.dark .mat-option-analysis__item {
+  background: #1b293a;
+  border-color: #35465b;
+  border-left-color: #64778e;
+}
+html.dark .mat-option-analysis__item.is-correct {
+  background: #172d27;
+  border-color: #365e4d;
+  border-left-color: #45a575;
+}
+html.dark .mat-option-analysis__letter {
+  color: #e2eaf3;
+  background: #29394d;
+  border-color: #3a4c62;
+}
+html.dark .mat-option-analysis__choice { color: #f0f5fb; }
+html.dark .mat-option-analysis__explanation { color: #c5d1df; }
+html.dark .mat-option-analysis__badge {
+  color: #e1f8e9;
+  background: #20573d;
+  border-color: #32714f;
+}
+html.dark .mat-option-analysis__item.is-correct .mat-option-analysis__letter {
+  color: #def6e6;
+  background: #24523b;
+  border-color: #3a7655;
+}
+@media (max-width: 640px) {
+  .mat-option-analysis { padding: 13px; }
+  .mat-option-analysis__heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .mat-option-analysis__heading p { max-width: none; text-align: left; }
+  .mat-option-analysis__item { padding: 12px; }
+  .mat-option-analysis__top { gap: 8px; }
+  .mat-option-analysis__choice { font-size: 14.5px; }
+  .mat-option-analysis__badge { padding: 4px 7px; font-size: 9px; }
+  .mat-option-analysis__explanation { margin-left: 38px; font-size: 14px; line-height: 1.78; }
+}

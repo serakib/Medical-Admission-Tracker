@@ -775,18 +775,24 @@ class MedicalExamApp {
         const rows = (q.options || []).map((option, index) => {
             const letter = letters[index];
             const isCorrect = index === q.answer || letter === q.correctAnswer;
-            return `<article class="rounded-xl border ${isCorrect ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/20' : 'border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-900/20'} p-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <strong class="text-sm">${letter}.</strong>
-                    <span class="text-sm font-semibold">${this.escapeHtml(this.getLocalizedOption(q,index))}</span>
-                    ${isCorrect ? '<span class="rounded-full bg-emerald-100 dark:bg-emerald-900/50 px-2 py-1 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">সঠিক উত্তর</span>' : ''}
+            return `<article class="mat-option-analysis__item${isCorrect ? ' is-correct' : ''}">
+                <div class="mat-option-analysis__top">
+                    <span class="mat-option-analysis__letter">${letter}</span>
+                    <span class="mat-option-analysis__choice">${this.escapeHtml(this.getLocalizedOption(q,index))}</span>
+                    ${isCorrect ? '<span class="mat-option-analysis__badge">সঠিক উত্তর</span>' : ''}
                 </div>
-                <p class="mt-2 text-xs sm:text-sm leading-6 text-gray-700 dark:text-gray-300">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
+                <p class="mat-option-analysis__explanation">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
             </article>`;
         }).join('');
-        return `<section class="mt-4 rounded-2xl border border-medical-200 dark:border-medical-800 bg-medical-50/50 dark:bg-medical-950/10 p-3 sm:p-4">
-            <h4 class="mb-3 text-sm font-extrabold text-gray-900 dark:text-white">প্রতিটি Option-এর ব্যাখ্যা</h4>
-            <div class="grid gap-2">${rows}</div>
+        return `<section class="mat-option-analysis" aria-label="প্রতিটি Option-এর ব্যাখ্যা">
+            <div class="mat-option-analysis__heading">
+                <div>
+                    <span class="mat-option-analysis__eyebrow">OPTION ANALYSIS</span>
+                    <h4>প্রতিটি Option-এর ব্যাখ্যা</h4>
+                </div>
+                <p>প্রতিটি উত্তর কেন সঠিক বা ভুল, তা বুঝে মনে রাখুন।</p>
+            </div>
+            <div class="mat-option-analysis__list">${rows}</div>
         </section>`;
     }
 
