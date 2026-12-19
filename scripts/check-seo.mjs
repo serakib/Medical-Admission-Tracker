@@ -80,6 +80,14 @@ for (const page of allPages) {
     if (!html.includes('rel="canonical"')) failures.push(page.path + ': missing canonical metadata.');
   }
 }
+const homepage = await read('index.html');
+for (const page of config.programmaticPages ?? []) {
+  const relativeHref = './' + (page.urlPath ?? page.path);
+  if (!homepage.includes('href="' + relativeHref + '"')) {
+    failures.push('index.html: missing crawlable internal link to ' + relativeHref);
+  }
+}
+
 for (const excluded of config.excludedPaths ?? []) {
   const html = await read(excluded);
   if (html && !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
