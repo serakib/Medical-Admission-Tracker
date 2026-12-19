@@ -1825,7 +1825,9 @@ function matApplyPeriodRankPromotion_(student, weeklyRP, monthlyRP) {
 function matPeriodRankPromotion_(rank, currentRP, periodEarnedRP) {
   let index=MAT_RANKS.indexOf(String(rank||MAT_RANKS[0]));
   if(index<0) index=0;
-  let rp=Math.max(0,matFiniteNumber_(currentRP,0))+Math.max(0,matFiniteNumber_(periodEarnedRP,0));
+  // periodEarnedRP is the authoritative time-window total, not an increment.
+  // Re-evaluating a daily review therefore never adds the same events twice.
+  let rp=Math.max(0,matFiniteNumber_(periodEarnedRP,0));
   let promoted=0;
   while(index<MAT_RANKS.length-1) {
     const target=Math.min(MAT_RANKS.length-1,matRankTierStartIndex_(index)+5);
