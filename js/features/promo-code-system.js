@@ -246,17 +246,20 @@ function ensureAdminDashboard(){
   });
   nav.parentNode.insertBefore(button,nav.nextSibling);
  }
- const headerButton=$('mat-admin-management-header-item');
- if(adminAccessConfirmed&&adminPanelReady){button.classList.remove('hidden');if(headerButton)headerButton.hidden=false;}
- else{button.classList.add('hidden');if(headerButton)headerButton.hidden=true;}
+ const headerButton=$('mat-admin-management-header-item'),mobileButton=$('mat-admin-management-mobile-item');
+ const ready=adminAccessConfirmed===true&&adminPanelReady===true;
+ button.classList.toggle('hidden',!ready);
+ if(headerButton)headerButton.hidden=!ready;
+ if(mobileButton){mobileButton.hidden=!ready;mobileButton.setAttribute('aria-hidden',ready?'false':'true');}
 }
 let adminAccessConfirmed=false;
 let adminPanelReady=false;
 function revealAdminManagementButtons(){
- const button=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item');
- const ready=adminAccessConfirmed&&adminPanelReady;
+ const button=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),mobileButton=$('mat-admin-management-mobile-item');
+ const ready=adminAccessConfirmed===true&&adminPanelReady===true;
  if(button)button.classList.toggle('hidden',!ready);
  if(headerButton)headerButton.hidden=!ready;
+ if(mobileButton){mobileButton.hidden=!ready;mobileButton.setAttribute('aria-hidden',ready?'false':'true');}
 }
 window.openMatAdminManagementDashboard=function(){
  const dashboard=$('mat-admin-dashboard');
@@ -872,7 +875,7 @@ async function refresh(){
    ensureAdminDashboard();
    if(!adminPanelReady)revealAdminManagementButtons();
    await loadAdmin();
-  }else{adminAccessConfirmed=false;adminPanelReady=false;revealAdminManagementButtons();const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(headerButton)headerButton.hidden=true;if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
+  }else{adminAccessConfirmed=false;adminPanelReady=false;revealAdminManagementButtons();const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),mobileButton=$('mat-admin-management-mobile-item'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(headerButton)headerButton.hidden=true;if(mobileButton){mobileButton.hidden=true;mobileButton.setAttribute('aria-hidden','true');}if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
  }catch(e){$('mat-promo-public-code').textContent='Public code load হয়নি';$('mat-promo-message').textContent=e.message;}
  finally{refreshInFlight=false;if(refreshPending){refreshPending=false;Promise.resolve().then(refresh);}}
 }
