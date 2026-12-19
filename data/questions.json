@@ -10965,5 +10965,805 @@
     "explanation": "রাইবোজোম নিউক্লিওলাসে তৈরি হয়; গলগি বডি রাইবোজোম সংশ্লেষ করে না।",
     "source": "Medical Admission Test 2020-21",
     "difficulty": "medium"
+  },
+  {
+    "id": "bio_171",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "পরিবেশ থেকে খাদ্য শোষণকারী হাইফা হলো-",
+    "options": {
+      "A": "কনিডিয়াম",
+      "B": "রাইজোমর্ফ",
+      "C": "রাইজয়েড",
+      "D": "মাইসেলিয়াম"
+    },
+    "correctAnswer": "C",
+    "explanation": "রাইজয়েড হাইফা খাদ্য শোষণ ও ভিত্তির সঙ্গে সংযুক্ত থাকতে সাহায্য করে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_143",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "পানির অণুতে O-H বন্ধনের গড় বন্ধনশক্তি হলো-",
+    "options": {
+      "A": "480.0 KJ mol⁻¹",
+      "B": "462.5 KJ mol⁻¹",
+      "C": "422.0 KJ mol⁻¹",
+      "D": "503.0 KJ mol⁻¹"
+    },
+    "correctAnswer": "B",
+    "explanation": "পানির O-H বন্ধনের গড় বন্ধনশক্তি প্রায় ৪৬২.৫ kJ mol⁻¹।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_144",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "মেঘ হলো এক ধরনের-",
+    "options": {
+      "A": "ফোম",
+      "B": "জেল",
+      "C": "ইমালশন",
+      "D": "অ্যারোসল"
+    },
+    "correctAnswer": "D",
+    "explanation": "মেঘে গ্যাসীয় মাধ্যমে ক্ষুদ্র তরল জলকণা বা বরফকণা বিচ্ছুরিত থাকে; এটি অ্যারোসল।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_172",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "একটি নির্দিষ্ট অঞ্চলে একই সময়ে বসবাসকারী একই প্রজাতির জীবসমূহকে বলে-",
+    "options": {
+      "A": "ecotype",
+      "B": "genera",
+      "C": "population",
+      "D": "community"
+    },
+    "correctAnswer": "C",
+    "explanation": "একই সময়ে একই অঞ্চলে বসবাসকারী একই প্রজাতির জীবসমষ্টিকে population বলে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_173",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "ভ্রূণের যে অংশ থেকে প্লাসেন্টা গঠিত হয় তার নাম-",
+    "options": {
+      "A": "অ্যামনিয়ন",
+      "B": "অ্যালানটয়েস",
+      "C": "কুসুমথলি",
+      "D": "কোরিয়ন"
+    },
+    "correctAnswer": "D",
+    "explanation": "ভ্রূণের কোরিয়ন মাতৃজরায়ুর টিস্যুর সঙ্গে মিলে প্লাসেন্টার ভ্রূণীয় অংশ গঠন করে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "phy_120",
+    "year": "2026-2027",
+    "subject": "phy",
+    "question": "কোনো স্থানে একই সাথে তড়িৎ ও চুম্বক ক্ষেত্র বিদ্যমান থাকলে তথায় উপস্থিত একটি গতিশীল আধান যে বল লাভ করে তা হলো-",
+    "options": {
+      "A": "চৌম্বক বল",
+      "B": "তড়িৎ বল",
+      "C": "লরেঞ্জ বল",
+      "D": "তড়িৎ চুম্বক বল"
+    },
+    "correctAnswer": "C",
+    "explanation": "তড়িৎ ও চুম্বক ক্ষেত্রের কারণে গতিশীল আধানের ওপর ক্রিয়াশীল সম্মিলিত বলকে লরেঞ্জ বল বলে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_174",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "মানবদেহে তাপমাত্রা নিয়ন্ত্রণ করে-",
+    "options": {
+      "A": "সেরেবেলাম",
+      "B": "সেরেব্রাম",
+      "C": "থ্যালামাস",
+      "D": "হাইপোথ্যালামাস"
+    },
+    "correctAnswer": "D",
+    "explanation": "হাইপোথ্যালামাস দেহের তাপমাত্রা নিয়ন্ত্রণে গুরুত্বপূর্ণ ভূমিকা পালন করে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "eng_129",
+    "year": "2026-2027",
+    "subject": "eng",
+    "question": "The antonym of the word 'arrogant' is-",
+    "options": {
+      "A": "undisciplined",
+      "B": "modest",
+      "C": "silent",
+      "D": "proud"
+    },
+    "correctAnswer": "B",
+    "explanation": "'Modest' means humble, which is the opposite of 'arrogant'.",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_175",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "যে ধাতুর উপস্থিতির আধিক্যে রক্তের হিমোগ্লোবিনের উৎপাদন বাধাগ্রস্ত হয় তা হলো-",
+    "options": {
+      "A": "আর্সেনিক",
+      "B": "সীসা",
+      "C": "ক্যাডমিয়াম",
+      "D": "ক্রোমিয়াম"
+    },
+    "correctAnswer": "B",
+    "explanation": "সীসা (Lead) হিমোগ্লোবিন সংশ্লেষে বাধা সৃষ্টি করতে পারে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "phy_121",
+    "year": "2026-2027",
+    "subject": "phy",
+    "question": "কম জায়গায় বেশী তড়িৎ সঞ্চয়ের জন্য যে ধারক ব্যবহৃত হয় তা হলো-",
+    "options": {
+      "A": "ইলেক্ট্রোলাইটিক ধারক",
+      "B": "পরিবর্তনীয় বায়ু ধারক",
+      "C": "সিরামিক ধারক",
+      "D": "অভ্র ধারক"
+    },
+    "correctAnswer": "A",
+    "explanation": "ইলেক্ট্রোলাইটিক ধারক তুলনামূলক ছোট আয়তনে বেশি ধারকত্ব দিতে পারে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_176",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "Probiotic হলো-",
+    "options": {
+      "A": "দুধে উৎপাদিত এক ধরনের রাসায়নিক",
+      "B": "ইস্ট থেকে প্রাপ্ত এনজাইম",
+      "C": "এক ধরনের উপকারী অণুজীব",
+      "D": "এক ধরনের পরজীবী"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রোবায়োটিক হলো জীবিত উপকারী অণুজীব, যা উপযুক্ত পরিমাণে স্বাস্থ্যে উপকার করে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_177",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "রাইবোজোমের একটি রাসায়নিক উপাদান হলো-",
+    "options": {
+      "A": "ADP",
+      "B": "ATP",
+      "C": "DNA",
+      "D": "RNA"
+    },
+    "correctAnswer": "D",
+    "explanation": "রাইবোজোম রাইবোজোমাল RNA (rRNA) ও প্রোটিন দিয়ে গঠিত।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "phy_122",
+    "year": "2026-2027",
+    "subject": "phy",
+    "question": "দোলক পিন্ডের ব্যাস কমানো হলে দোলক-",
+    "options": {
+      "A": "ধীরে চলে",
+      "B": "দ্রুত চলে",
+      "C": "এর দোলনকাল বাড়ে",
+      "D": "অপরিবর্তনশীল গতিতে চলে"
+    },
+    "correctAnswer": "B",
+    "explanation": "ব্যাস কমলে পিন্ডের কেন্দ্র ভর ঝোলানোর বিন্দুর কাছাকাছি আসে; কার্যকর দৈর্ঘ্য কমে এবং দোলন দ্রুত হয়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_178",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "জীবকোষে কৃত্রিমভাবে পছন্দের জিনগত উপাদান প্রবেশ করানোর প্রক্রিয়ার নাম-",
+    "options": {
+      "A": "ট্রান্সফেকশন",
+      "B": "ট্রান্সফরমেশন",
+      "C": "ট্রান্সক্রিপশন",
+      "D": "ট্রান্সলেশন"
+    },
+    "correctAnswer": "A",
+    "explanation": "কোষে কৃত্রিমভাবে নিউক্লিক অ্যাসিড প্রবেশ করানোর প্রক্রিয়াকে ট্রান্সফেকশন বলে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "eng_130",
+    "year": "2026-2027",
+    "subject": "eng",
+    "question": "The enemy is ___ us to create chaos. Fill in the gap by the appropriate word.",
+    "options": {
+      "A": "from",
+      "B": "amidst",
+      "C": "with",
+      "D": "beside"
+    },
+    "correctAnswer": "B",
+    "explanation": "'Amidst us' means among us; it best fits the sentence.",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_179",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "যে রোগের গবেষণার জন্য স্যার রোনাল্ড রস নোবেল পুরস্কার লাভ করেন তা হলো-",
+    "options": {
+      "A": "টাইফয়েড",
+      "B": "ম্যালেরিয়া",
+      "C": "গুটি বসন্ত",
+      "D": "cholera"
+    },
+    "correctAnswer": "B",
+    "explanation": "ম্যালেরিয়ার সংক্রমণ ও জীবনচক্রে মশার ভূমিকা আবিষ্কারের জন্য রোনাল্ড রস ১৯০২ সালে নোবেল পুরস্কার পান।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_180",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "মানব মুখমন্ডলের অস্থির সংখ্যা হলো-",
+    "options": {
+      "A": "২০ টি",
+      "B": "১৪ টি",
+      "C": "২২ টি",
+      "D": "৮ টি"
+    },
+    "correctAnswer": "B",
+    "explanation": "মানব মুখমণ্ডলে ১৪টি অস্থি থাকে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "phy_123",
+    "year": "2026-2027",
+    "subject": "phy",
+    "question": "একটি উত্তল লেন্সের ফোকাস দূরত্ব ২৫ সেঃ মিঃ হলে লেন্স থেকে ২৫ সেঃ মিঃ দূরে স্থাপিত বস্তুর বিম্বের দূরত্ব হয়-",
+    "options": {
+      "A": "৬২৬ সেঃ মিঃ",
+      "B": "অসীম",
+      "C": "১ সেঃ মিঃ",
+      "D": "২৫ সেঃ মিঃ"
+    },
+    "correctAnswer": "B",
+    "explanation": "বস্তু ফোকাসে থাকলে উত্তল লেন্সে প্রতিসরিত রশ্মি সমান্তরাল হয়; বিম্ব অসীমে গঠিত হয়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_181",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "অ্যান্টিবডি প্রস্তুতকারী রক্ত কণিকার নাম-",
+    "options": {
+      "A": "বি-লিম্ফোসাইট",
+      "B": "মনোসাইট",
+      "C": "নিউট্রোফিল",
+      "D": "টি-লিম্ফোসাইট"
+    },
+    "correctAnswer": "A",
+    "explanation": "বি-লিম্ফোসাইট থেকে উৎপন্ন প্লাজমা কোষ অ্যান্টিবডি তৈরি করে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_182",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "রুই মাছের হৃদপিন্ডকে যে কারণে 'ভেনাস হার্ট' বলা হয় তা হলো-",
+    "options": {
+      "A": "এটি বেশী মাত্রায় কার্বন ডাইঅক্সাইডযুক্ত রক্ত পরিবহন করে",
+      "B": "এটি দেহের অঙ্কীয় দিকে অবস্থিত",
+      "C": "এর মাধ্যমে কেবলমাত্র একমুখী রক্ত প্রবাহিত হয়",
+      "D": "এটি শুধুমাত্র অক্সিজেনযুক্ত রক্ত গ্রহণ করে"
+    },
+    "correctAnswer": "A",
+    "explanation": "মাছের হৃদপিণ্ডে মূলত দেহ থেকে ফিরে আসা অক্সিজেন-স্বল্প, কার্বন ডাইঅক্সাইড-সমৃদ্ধ রক্ত প্রবাহিত হয়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_183",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "FIR রশ্মি যে রোগের চিকিৎসায় ব্যবহৃত হয় তা হলো-",
+    "options": {
+      "A": "গ্লুকোমা",
+      "B": "অস্থিসন্ধির প্রদাহ",
+      "C": "রক্তক্ষরণ",
+      "D": "ক্যান্সার"
+    },
+    "correctAnswer": "B",
+    "explanation": "দূর-অবলোহিত (FIR) রশ্মি ফিজিওথেরাপিতে অস্থিসন্ধির প্রদাহজনিত ব্যথা উপশমে ব্যবহৃত হয়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "gk_066",
+    "year": "2026-2027",
+    "subject": "gk",
+    "question": "দিল্লির আধিপত্যের বিরুদ্ধে বাংলার হয়ে সংগ্রাম করা ঈসা খাঁর শাসন ব্যবস্থার কেন্দ্র ছিল যেখানে তা হলো-",
+    "options": {
+      "A": "মুর্শিদাবাদ",
+      "B": "গৌড়",
+      "C": "সোনারগাঁও",
+      "D": "জাহাঙ্গীর নগর"
+    },
+    "correctAnswer": "C",
+    "explanation": "বারো ভূঁইয়াদের নেতা ঈসা খাঁর ক্ষমতার কেন্দ্র ছিল সোনারগাঁও।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_184",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "একটি ডিম্বাণুর সাথে দুইটি পুংগ্যামেটের একটি সেকেন্ডারী নিউক্লিয়াসের নিষিক্ত হওয়ার ঘটনাকে বলে-",
+    "options": {
+      "A": "দ্বিনিষেক",
+      "B": "সিনগ্যামি",
+      "C": "ত্রিমিলন",
+      "D": "অতিগর্ভধারণ"
+    },
+    "correctAnswer": "C",
+    "explanation": "দ্বিনিষেকের দ্বিতীয় ধাপে একটি পুংগ্যামেট দুটি মেরুনিউক্লিয়াসের সঙ্গে মিলিত হয়ে ত্রিমিলন ঘটায়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "gk_067",
+    "year": "2026-2027",
+    "subject": "gk",
+    "question": "বাংলাদেশে সর্বোচ্চ পরিমাণে মাছ উৎপাদনকারী জেলা হলো-",
+    "options": {
+      "A": "ময়মনসিংহ",
+      "B": "যশোর",
+      "C": "সাতক্ষীরা",
+      "D": "কুমিল্লা"
+    },
+    "correctAnswer": "A",
+    "explanation": "ময়মনসিংহ জেলা দেশের অন্যতম প্রধান মাছ উৎপাদনকারী জেলা এবং সাধারণ জ্ঞানভিত্তিক প্রশ্নে উত্তর হিসেবে ব্যবহৃত হয়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_185",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "ক্যান্সার চিকিৎসায় ব্যবহৃত ডাইডেমনিনসমূহ (didemnins) যে শ্রেণীর প্রাণীদেহে পাওয়া যায় তা হলো-",
+    "options": {
+      "A": "ইকাইনোডার্মাটা (echinodermata)",
+      "B": "সেফালোকর্ডাটা (cephalochordata)",
+      "C": "ইউরোকর্ডাটা (urochordata)",
+      "D": "ভার্টিব্রাটা (vertebrata)"
+    },
+    "correctAnswer": "C",
+    "explanation": "ডাইডেমনিন সামুদ্রিক টিউনিকেট বা অ্যাসিডিয়ান থেকে পাওয়া যায়; এগুলো ইউরোকর্ডাটা পর্বের অন্তর্গত।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_186",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "মিথোজীবী পদ্ধতিতে নাইট্রোজেন সংবন্ধন করে-",
+    "options": {
+      "A": "rhizobium",
+      "B": "azotobacter",
+      "C": "Xanthomonas",
+      "D": "Nitrobacter"
+    },
+    "correctAnswer": "A",
+    "explanation": "Rhizobium ডালজাতীয় উদ্ভিদের মূলগ্রন্থিতে মিথোজীবীভাবে নাইট্রোজেন সংবন্ধন করে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "eng_131",
+    "year": "2026-2027",
+    "subject": "eng",
+    "question": "The adjective of the word 'tax' is-",
+    "options": {
+      "A": "taxing",
+      "B": "taxability",
+      "C": "taxable",
+      "D": "taxation"
+    },
+    "correctAnswer": "C",
+    "explanation": "'Taxable' is the adjective meaning subject to tax.",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_187",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "যে টিস্যুর মাধ্যমে খাদ্য গাছের সকল অংশে পৌঁছায় তা হলো-",
+    "options": {
+      "A": "ক্লোরেনকাইমা",
+      "B": "কোলেনকাইমা",
+      "C": "ফ্লোয়েম",
+      "D": "জাইলেম"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফ্লোয়েম পাতায় প্রস্তুত খাদ্য উদ্ভিদের অন্যান্য অংশে পরিবহন করে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "eng_132",
+    "year": "2026-2027",
+    "subject": "eng",
+    "question": "The passive form of the sentence: 'His sudden death shocked the family.' is-",
+    "options": {
+      "A": "The family were shocked by his sudden death.",
+      "B": "The family were shocked in his sudden death.",
+      "C": "The family were shocked from his sudden death.",
+      "D": "The family was shocked at his sudden death."
+    },
+    "correctAnswer": "D",
+    "explanation": "The correct passive construction is 'The family was shocked at his sudden death.'",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "eng_133",
+    "year": "2026-2027",
+    "subject": "eng",
+    "question": "There has been a sea change in the social life of Bangladesh since the independence- the underlined phrase means-",
+    "options": {
+      "A": "dynamic change",
+      "B": "desirable change",
+      "C": "substantial change",
+      "D": "good change"
+    },
+    "correctAnswer": "C",
+    "explanation": "'Sea change' means a very significant or substantial transformation.",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_145",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "ভিনেগারের গড় pH হলো-",
+    "options": {
+      "A": "২.৫",
+      "B": "৪.০",
+      "C": "২.০",
+      "D": "০.৭"
+    },
+    "correctAnswer": "A",
+    "explanation": "ভিনেগারের pH সাধারণত প্রায় ২–৩; প্রচলিত গড় মান প্রায় ২.৫।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_188",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "প্লাজমায় দ্রবণ হিসেবে পরিবাহিত অক্সিজেনের শতকরা পরিমাণ হলো-",
+    "options": {
+      "A": "০.৫%",
+      "B": "২%",
+      "C": "০.২%",
+      "D": "৫%"
+    },
+    "correctAnswer": "C",
+    "explanation": "রক্তের অক্সিজেনের অতি সামান্য অংশ, প্রায় ০.২–০.৩%, প্লাজমায় দ্রবীভূত অবস্থায় পরিবাহিত হয়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "gk_068",
+    "year": "2026-2027",
+    "subject": "gk",
+    "question": "একজন তরুণ চিকিৎসক তার এলাকায় দীর্ঘদিন ধরে বিরাজমান নাগরিক সমস্যা দূরীকরণে দলগত উদ্যোগ নিলে তা প্রশংসিত হয় এবং ধনবান ব্যক্তিগণ আর্থিক সাহায্য নিয়ে এগিয়ে আসেন তিনি তা বিনয়ের সাথে প্রত্যাখ্যান করেন। ব্যক্তি হিসাবে তিনি হলেন-",
+    "options": {
+      "A": "কৃতিত্বে ভাগ দিতে অসম্মত",
+      "B": "আত্মবিশ্বাসী",
+      "C": "দাম্ভিক",
+      "D": "পরনির্ভরতা বিমুখ"
+    },
+    "correctAnswer": "D",
+    "explanation": "নিজ উদ্যোগে কাজ করে আর্থিক সহায়তা বিনয়ের সঙ্গে প্রত্যাখ্যান করার বর্ণনাটি পরনির্ভরতা বিমুখতার সঙ্গে মেলে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_189",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "মানবদেহে যে অঙ্গে অ্যানজিওটেনসিন I থেকে অ্যানজিওটেনসিন II এর রূপান্তর ঘটে তা হলো-",
+    "options": {
+      "A": "যকৃত",
+      "B": "ফুসফুস",
+      "C": "অগ্ন্যাশয়",
+      "D": "কিডনী"
+    },
+    "correctAnswer": "B",
+    "explanation": "ফুসফুসের কৈশিক নালিতে থাকা ACE এনজাইম অ্যানজিওটেনসিন I-কে অ্যানজিওটেনসিন II-তে রূপান্তর করে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "eng_134",
+    "year": "2026-2027",
+    "subject": "eng",
+    "question": "'The man has kicked the bucket'- the correct translation in Bengali is-",
+    "options": {
+      "A": "লোকটি রাগান্বিত হয়েছে",
+      "B": "লোকটি সফল হয়েছে",
+      "C": "লোকটি ভাগ্যবান",
+      "D": "লোকটি মারা গেছে"
+    },
+    "correctAnswer": "D",
+    "explanation": "'Kick the bucket' is an idiom meaning to die.",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_190",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "রক্তের হিমোগ্লোবিন বিনষ্টকারী রাসায়নিক পদার্থের অন্তর্গত হলো-",
+    "options": {
+      "A": "ঘনমাত্রা সোডিয়াম ক্লোরাইড",
+      "B": "উচ্চ মাত্রায় অক্সিজেন",
+      "C": "নাইট্রাইট",
+      "D": "উচ্চ মাত্রায় কার্বন ডাইঅক্সাইড"
+    },
+    "correctAnswer": "C",
+    "explanation": "নাইট্রাইট হিমোগ্লোবিনের লৌহকে অক্সিডাইজ করে মেথহিমোগ্লোবিন তৈরি করতে পারে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_146",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "100°C তাপমাত্রায় পানির আয়নিক গুণফল (Kw) হলো-",
+    "options": {
+      "A": "56 × 10⁻¹⁴ M²",
+      "B": "10⁻¹⁴ M²",
+      "C": "5 × 10⁻¹⁴ M²",
+      "D": "6 × 10⁻¹⁴ M²"
+    },
+    "correctAnswer": "A",
+    "explanation": "১০০°C-এ পানির Kw প্রায় ৫.৬×১০⁻¹³ M², অর্থাৎ ৫৬×১০⁻¹⁴ M²।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "gk_069",
+    "year": "2026-2027",
+    "subject": "gk",
+    "question": "একজন বিক্রেতা সর্বদা জেনে শুনে ও না জানিয়ে দরিদ্র ক্রেতাদের কাছে কম দামে মেয়াদোত্তীর্ণ দ্রব্যাদি বিক্রয় করেন। তিনি হলেন একজন-",
+    "options": {
+      "A": "উদাসীন ব্যক্তি",
+      "B": "দরিদ্রদের প্রতি দয়াশীল মানুষ",
+      "C": "অসাধু ব্যক্তি",
+      "D": "কৌশলী ব্যবসায়ী"
+    },
+    "correctAnswer": "C",
+    "explanation": "জেনে-বুঝে মেয়াদোত্তীর্ণ পণ্য বিক্রি করা অসাধু ব্যবসায়িক আচরণ।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "phy_124",
+    "year": "2026-2027",
+    "subject": "phy",
+    "question": "তেজস্ক্রিয় মৌল হতে বিকিরিত আলফা কণা হলো-",
+    "options": {
+      "A": "হিলিয়াম নিউক্লিয়াস",
+      "B": "হাইড্রোজেন নিউক্লিয়াস",
+      "C": "লিথিয়াম নিউক্লিয়াস",
+      "D": "বোরন নিউক্লিয়াস"
+    },
+    "correctAnswer": "A",
+    "explanation": "আলফা কণা দুটি প্রোটন ও দুটি নিউট্রনবিশিষ্ট হিলিয়াম নিউক্লিয়াস।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "phy_125",
+    "year": "2026-2027",
+    "subject": "phy",
+    "question": "সূর্য থেকে পৃথিবীর গড় দূরত্ব বেড়ে গেলে সৌর বছরের দৈর্ঘ্য-",
+    "options": {
+      "A": "একই থাকবে",
+      "B": "অসীম হবে",
+      "C": "বৃদ্ধি পাবে",
+      "D": "হ্রাস পাবে"
+    },
+    "correctAnswer": "C",
+    "explanation": "কেপলারের তৃতীয় সূত্র অনুযায়ী কক্ষপথের গড় ব্যাসার্ধ বাড়লে আবর্তনকাল বৃদ্ধি পায়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_147",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "6% NaOH দ্রবণের ঘনমাত্রা মোলারিটিতে হয়-",
+    "options": {
+      "A": "0.1 M",
+      "B": "1.5 M",
+      "C": "1.0 M",
+      "D": "1.2 M"
+    },
+    "correctAnswer": "B",
+    "explanation": "৬% (w/v) দ্রবণে প্রতি লিটারে ৬০ g NaOH থাকে; ৬০/৪০ = ১.৫ mol L⁻¹।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_191",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "টমেটো ও আলু গাছের প্রোটোপ্লাস্টের ফিউশন থেকে যে নতুন গাছ তৈরী হয় তা হলো-",
+    "options": {
+      "A": "পটোমাটো",
+      "B": "পোমাটো",
+      "C": "আমাটো",
+      "D": "মামাটো"
+    },
+    "correctAnswer": "B",
+    "explanation": "টমেটো ও আলুর প্রোটোপ্লাস্ট সংযোজনে উৎপন্ন সংকর উদ্ভিদকে পোমাটো বলা হয়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "gk_070",
+    "year": "2026-2027",
+    "subject": "gk",
+    "question": "সৈয়দ মুজতবা আলী রচিত গ্রন্থসমূহের অন্তর্গত হলো-",
+    "options": {
+      "A": "বিষাদ সিন্ধু",
+      "B": "বুড়ো শালিকের ঘাড়ে রোঁ",
+      "C": "বাঙ্গালীর হাসির গল্প",
+      "D": "শবনম"
+    },
+    "correctAnswer": "D",
+    "explanation": "'শবনম' সৈয়দ মুজতবা আলী রচিত উপন্যাস।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "gk_071",
+    "year": "2026-2027",
+    "subject": "gk",
+    "question": "চলতি বছর বাংলাদেশে যে কয়টি নতুন সরকারি মেডিকেল কলেজ শিক্ষার্থী ভর্তির অনুমোদন পেয়েছে তা হলো-",
+    "options": {
+      "A": "৩ টি",
+      "B": "২ টি",
+      "C": "৪ টি",
+      "D": "৫ টি"
+    },
+    "correctAnswer": "A",
+    "explanation": "২০২৬–২৭ শিক্ষাবর্ষে তিনটি নতুন সরকারি মেডিকেল কলেজে শিক্ষার্থী ভর্তির অনুমোদন দেওয়া হয়েছে।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_192",
+    "year": "2026-2027",
+    "subject": "bio",
+    "question": "একজন সুস্থ পূর্ণবয়স্ক মানুষের দুইটি বৃক্কের সবগুলি নেফ্রন পর পর যুক্ত হলে তার দৈর্ঘ্য হয় প্রায়-",
+    "options": {
+      "A": "৩.৬ কিলোমিটার",
+      "B": "৩৬ কিলোমিটার",
+      "C": "৬৩ কিলোমিটার",
+      "D": "৬.৩ কিলোমিটার"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রচলিত শিক্ষাগত আনুমানিক হিসাবে দুই বৃক্কের নেফ্রনগুলো পরপর যুক্ত করলে দৈর্ঘ্য প্রায় ৩৬ কিলোমিটার।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_148",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "যার উপর সাম্য ধ্রুবকের মান নির্ভর করে তা হলো-",
+    "options": {
+      "A": "তাপমাত্রা",
+      "B": "ঘনমাত্রা",
+      "C": "প্রভাবক",
+      "D": "চাপ"
+    },
+    "correctAnswer": "A",
+    "explanation": "নির্দিষ্ট বিক্রিয়ার সাম্য ধ্রুবকের মান কেবল তাপমাত্রার ওপর নির্ভরশীল।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_149",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "যার উপর নির্ভর করে তরল পদার্থের রাসায়নিক গণনা করা হয় তা হলো-",
+    "options": {
+      "A": "ভর",
+      "B": "চাপ",
+      "C": "তাপমাত্রা",
+      "D": "পৃষ্ঠটান"
+    },
+    "correctAnswer": "C",
+    "explanation": "তরলের আয়তন ও ঘনমাত্রা তাপমাত্রার সঙ্গে পরিবর্তিত হয়; তাই আয়তনভিত্তিক রাসায়নিক গণনায় তাপমাত্রা গুরুত্বপূর্ণ।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_150",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "কক্ষ তাপমাত্রায় ৬০ গ্রাম ভরের একটি সম্পৃক্ত দ্রবণে ১৫ গ্রাম সোডিয়াম ক্লোরাইড দ্রবীভূত থাকলে সোডিয়াম ক্লোরাইডের দ্রাব্যতা হয়-",
+    "options": {
+      "A": "৩৩.৩৩%",
+      "B": "৩৬.৩৬%",
+      "C": "৬৩.৬৩%",
+      "D": "৩৬.৬৩%"
+    },
+    "correctAnswer": "A",
+    "explanation": "দ্রাবকের ভর = ৬০−১৫ = ৪৫ g; ১০০ g দ্রাবকে দ্রবের ভর = (১৫/৪৫)×১০০ = ৩৩.৩৩ g।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "gk_072",
+    "year": "2026-2027",
+    "subject": "gk",
+    "question": "সর্বশেষ জাতিসংঘ জলবায়ু সম্মেলন অনুষ্ঠিত হয় যে শহরে তা হলো-",
+    "options": {
+      "A": "আঙ্কারা",
+      "B": "আনতালিয়া",
+      "C": "বেলেম",
+      "D": "ইস্তানবুল"
+    },
+    "correctAnswer": "B",
+    "explanation": "২০২৬ সালের COP31 জাতিসংঘ জলবায়ু সম্মেলন তুরস্কের আনতালিয়ায় অনুষ্ঠিত হয়।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chem_151",
+    "year": "2026-2027",
+    "subject": "chem",
+    "question": "যে জৈব যৌগের মধ্যে হাইড্রোজেন নেই তা হলো-",
+    "options": {
+      "A": "সাইক্লোহেক্সেন",
+      "B": "হেক্সাক্লোরোবেনজিন",
+      "C": "ডাইক্লোরোমিথেন",
+      "D": "আয়োডোফর্ম"
+    },
+    "correctAnswer": "B",
+    "explanation": "হেক্সাক্লোরোবেনজিনের সংকেত C₆Cl₆; এতে হাইড্রোজেন নেই।",
+    "source": "User-provided (2026-2027)",
+    "difficulty": "medium"
   }
 ]
