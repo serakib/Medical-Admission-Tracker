@@ -112,9 +112,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[ch];
     });
   }
-  .mat-subscriber-badge{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:5px;padding:2px 6px;border:1px solid rgba(139,92,246,.35);border-radius:999px;background:rgba(139,92,246,.12);color:#8b5cf6;font:700 9px/1.35 Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
-  .mat-subscriber-badge i{font-size:8px}
-  .dark .mat-subscriber-badge{color:#c4b5fd;border-color:rgba(167,139,250,.35);background:rgba(139,92,246,.18)}
+  if (!document.getElementById('mat-subscriber-badge-style')) {
+    document.head.insertAdjacentHTML('beforeend', '<style id="mat-subscriber-badge-style">.mat-subscriber-badge{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:5px;padding:2px 6px;border:1px solid rgba(139,92,246,.35);border-radius:999px;background:rgba(139,92,246,.12);color:#8b5cf6;font:700 9px/1.35 Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}.mat-subscriber-badge i{font-size:8px}.dark .mat-subscriber-badge{color:#c4b5fd;border-color:rgba(167,139,250,.35);background:rgba(139,92,246,.18)}</style>');
+  }
   function premiumNameMarkup(name, enabled, showPreference) {
     var value = String(name == null ? 'Medical Student' : name);
     if (!enabled || showPreference === false) return escapeHtml(value);
