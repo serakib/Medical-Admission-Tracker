@@ -2261,6 +2261,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     }
     monthlyNote.classList.toggle('hidden', selectedPeriod !== 'monthly');
     if (selectedPeriod === 'monthly') renderMonthlyCountdown();
+
     var toolbarActions = document.querySelector('#view-leaderboard .leaderboard-toolbar-actions');
     var refreshButton = document.querySelector('#view-leaderboard #leaderboard-refresh-button') || document.querySelector('#view-leaderboard button[onclick*="loadLeaderboard"]');
     if (selectedPeriod !== 'weekly') {
@@ -2271,12 +2272,22 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       if (toolbarActions && refreshButton && refreshButton.parentNode !== toolbarActions) toolbarActions.appendChild(refreshButton);
       return;
     }
+
     var now = new Date();
-    var dailyReview = matNextDhakaDailyReview_();
-    var weeklyReset = matNextDhakaWeeklyReview_();
-    var dailyText = matCountdownText_((dailyReview.timestamp - now.getTime()) / 1000);
-    var resetText = matCountdownText_((weeklyReset - now.getTime()) / 1000);
-    var weekRange = { start:displayDateKey(weekStartKey), end:displayDateKey(weekEndKey) };
+    var today = dhakaDateParts(now);
+    var todayUtc = new Date(Date.UTC(today.year, today.month - 1, today.day));
+    var weekday = todayUtc.getUTCDay();
+    var daysSinceSaturday = (weekday + 1) % 7;
+    var weekStartDate = new Date(todayUtc);
+    weekStartDate.setUTCDate(weekStartDate.getUTCDate() - daysSinceSaturday);
+    var weekEndDate = new Date(weekStartDate);
+    weekEndDate.setUTCDate(weekEndDate.getUTCDate() + 6);
+    var weekRange = {
+      start: displayDateKey(dateKeyFromParts({ year:weekStartDate.getUTCFullYear(), month:weekStartDate.getUTCMonth() + 1, day:weekStartDate.getUTCDate() })),
+      end: displayDateKey(dateKeyFromParts({ year:weekEndDate.getUTCFullYear(), month:weekEndDate.getUTCMonth() + 1, day:weekEndDate.getUTCDate() }))
+    };
+    var dailyText = matCountdownText_((matNextDhakaDailyReview_().timestamp - now.getTime()) / 1000);
+    var resetText = matCountdownText_((matNextDhakaWeeklyReview_() - now.getTime()) / 1000);
     note.className = 'leaderboard-week-countdown mat-weekly-countdown-row';
     note.setAttribute('role', 'group');
     note.innerHTML =
@@ -2315,65 +2326,10 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     var dailyButton = note.querySelector('[data-open-daily-review-popup]');
     if (dailyButton) dailyButton.addEventListener('click', function () {
       var currentReview = matNextDhakaDailyReview_();
-      var currentValue = matCountdownText_((currentReview.timestamp - Date.now()) / 1000);
       openLeaderboardCountdownPopup('🔁 Daily Review — countdown',
         createLeaderboardCountdownPopupContent([
-          { label:'🔁 পরবর্তী Daily Review ', value:currentValue, attribute:'data-promotion-review-countdown-popup', className:'leaderboard-week-popup-review' }
+          { label:'🔁 পরবর্তী Daily Review ', value:matCountdownText_((currentReview.timestamp - Date.now()) / 1000), attribute:'data-promotion-review-countdown-popup', className:'leaderboard-week-popup-review' }
         ], 'প্রতিদিন বাংলাদেশ সময় রাত ১টায় Daily Review সম্পন্ন হয়; শনিবার Weekly Hard Reset-এর জন্য আলাদা।'));
-    });
-    var weekRange = { start:displayDateKey(weekStartKey), end:displayDateKey(weekEndKey) };
-    note.className = 'leaderboard-week-countdown mat-weekly-countdown-row';
-    note.setAttribute('role', 'status');
-    var dailyReview = matNextDhakaDailyReview_();
-    var dailyLabel = dailyReview.weekday === 6 ? 'Weekly Hard Reset' : 'Daily Review';
-    note.innerHTML =
-      '<button type="button" class="leaderboard-week-details mat-weekly-countdown-capsule mat-weekly-countdown-capsule--week" data-open-week-popup aria-haspopup="dialog"><span>⏳ নতুন সপ্তাহ</span><strong data-weekly-countdown>' + countdown + '</strong><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>' +
-      '<button type="button" class="leaderboard-week-details mat-weekly-countdown-capsule mat-weekly-countdown-capsule--review" data-promotion-review-countdown data-open-daily-review-popup aria-haspopup="dialog"><span data-review-label>🔁 ' + dailyLabel + '</span><strong>' + matCountdownText_((dailyReview.timestamp - Date.now()) / 1000) + '</strong><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
-    var popup = ensureLeaderboardWeekPopup();
-    var popupTools = popup.querySelector('[data-week-popup-tools]');
-    if (popupTools) {
-      var rpBadge = document.querySelector('#view-leaderboard .mat-top-rp');
-      var friendsButton = document.getElementById('leaderboard-manage-friends');
-      if (rpBadge && rpBadge.parentNode !== popupTools) popupTools.appendChild(rpBadge);
-      // Keep the Friends & Requests control out of the weekly countdown popup.
-      // Its normal Friends leaderboard functionality remains unchanged.
-      if (friendsButton && popupTools.contains(friendsButton)) {
-        if (toolbarActions) toolbarActions.insertBefore(friendsButton, refreshButton || null);
-        else friendsButton.remove();
-      }
-    }
-    if (refreshButton && refreshButton.parentNode !== note) note.appendChild(refreshButton);
-    var popupContent = popup.querySelector('[data-week-popup-content]');
-    if (popupContent) popupContent.replaceChildren(createLeaderboardCountdownPopupContent([
-      { label:'⏳ নতুন সপ্তাহ ', value:countdown, attribute:'data-weekly-countdown-popup' },
-      { label:'🔁 ' + dailyLabel + ' ', value:matCountdownText_((dailyReview.timestamp - Date.now()) / 1000), attribute:'data-promotion-review-countdown-popup', className:'leaderboard-week-popup-review' }
-    ], 'Daily Review প্রতিদিন হয়; শনিবার রাত ১টায় Weekly Hard Reset হয়।', weekRange));
-    var popupToolsForWeekly = popup.querySelector('[data-week-popup-tools]');
-    if (popupToolsForWeekly) popupToolsForWeekly.hidden = false;
-    var openButton = note.querySelector('[data-open-week-popup]');
-    if (openButton) openButton.addEventListener('click', function () {
-      var popupBody = popup.querySelector('[data-week-popup-content]');
-      var liveWeekValue = note.querySelector('[data-weekly-countdown]');
-      var liveDailyButton = note.querySelector('[data-promotion-review-countdown]');
-      var liveDailyLabel = liveDailyButton && liveDailyButton.querySelector('[data-review-label]');
-      var liveDailyValue = liveDailyButton && liveDailyButton.querySelector('strong');
-      var popupReview = matNextDhakaDailyReview_();
-      var popupReviewLabel = popupReview.weekday === 6 ? 'Weekly Hard Reset' : 'Daily Review';
-      if (popupBody) popupBody.replaceChildren(createLeaderboardCountdownPopupContent([
-        { label:'⏳ নতুন সপ্তাহ ', value:liveWeekValue ? liveWeekValue.textContent : countdown, attribute:'data-weekly-countdown-popup' },
-        { label:'🔁 ' + (liveDailyLabel ? liveDailyLabel.textContent.replace(/^🔁\\s*/, '') : popupReviewLabel) + ' ', value:liveDailyValue ? liveDailyValue.textContent : matCountdownText_((popupReview.timestamp - Date.now()) / 1000), attribute:'data-promotion-review-countdown-popup', className:'leaderboard-week-popup-review' }
-      ], 'Daily Review প্রতিদিন হয়; শনিবার রাত ১টায় Weekly Hard Reset হয়।', weekRange));
-      showLeaderboardCountdownPopup('⏳ Weekly Ranking — নতুন সপ্তাহের countdown', true);
-    });
-    var dailyButton = note.querySelector('[data-open-daily-review-popup]');
-    if (dailyButton) dailyButton.addEventListener('click', function () {
-      var currentReview = matNextDhakaDailyReview_();
-      var currentLabel = currentReview.weekday === 6 ? 'Weekly Hard Reset' : 'Daily Review';
-      var currentValue = matCountdownText_((currentReview.timestamp - Date.now()) / 1000);
-      openLeaderboardCountdownPopup('🔁 ' + currentLabel + ' — countdown',
-        createLeaderboardCountdownPopupContent([
-          { label:'🔁 ' + currentLabel + ' ', value:currentValue, attribute:'data-promotion-review-countdown-popup', className:'leaderboard-week-popup-review' }
-        ], currentReview.weekday === 6 ? 'শনিবার রাত ১টায় Weekly Hard Reset হয়।' : 'প্রতিদিন বাংলাদেশ সময় রাত ১টায় Daily Review সম্পন্ন হয়.'));
     });
   }
   function renderWeeklyCountdown() {
