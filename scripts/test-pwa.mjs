@@ -150,3 +150,10 @@ assert.ok(styles.includes('.mat-subscriber-profile-badge'), 'Subscriber profile 
 assert.ok(globalLeague.includes("row.isAdmin === true ? ' mat-admin-frame'"), 'Leaderboard admin avatars must use the admin frame.');
 assert.ok(profileUi.includes("avatar.classList.toggle('mat-admin-frame', row.isAdmin === true)"), 'Public admin profiles must use the admin frame.');
 assert.ok(!globalLeague.includes('> Subscriber</span>'), 'Subscriber must not be shown as a large text label.');
+
+assert.match(styles, /#leaderboard-podium \.podium-avatar[\s\S]*?overflow:hidden!important[\s\S]*?border-radius:50%!important/,
+  'Leaderboard avatar frames must clip portraits inside a circular frame.');
+assert.match(styles, /#leaderboard-list \.leader-avatar img[\s\S]*?object-fit:cover!important[\s\S]*?border-radius:50%!important/,
+  'Leaderboard row portraits must be cropped to the avatar frame, never square.');
+assert.match(styles, /#student-profile-avatar img[\s\S]*?clip-path:circle\(50% at 50% 50%\)/,
+  'Public profile portraits must remain circular and inside their frame.');
