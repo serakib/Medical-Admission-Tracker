@@ -53,7 +53,7 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v20/);
+assert.match(worker, /shell-v21/);
 assert.match(worker, /data-v6/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
