@@ -63,6 +63,7 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'weekly-hard-reset-bronze-v-zero-rp-asia-dhaka',
   'weekly-only-rank-promotion-ledger',
   'immediate-rank-promotion',
+  'immediate-weekly-and-monthly-rank-promotion-on-committed-rp-event',
   'weekly-full-tier-immediate-promotion',
   'expired-guest-cleanup',
   'guest-account-72-hour-pending-deletion-and-cancellation',
@@ -1812,14 +1813,50 @@ function matApplyRankProgress_(rank, currentRP, earnedRP) {
 }
 
 function matApplyPeriodRankPromotion_(student, weeklyRP, monthlyRP) {
-  if (!student) return {promoted:0,rank:MAT_RANKS[0],rp:0};
-  const result = matPeriodRankPromotion_(student.WeeklyRank || MAT_RANKS[0],
-    student.WeeklyRankRP, Math.max(0,matFiniteNumber_(weeklyRP,0)));
-  if(student._rowNumber) matUpdateObjectRow_(matGetStudentsSheet_(),student._rowNumber,{
-    WeeklyRank:result.rank,WeeklyRankRP:result.rp,WeeklyRankPeriodStart:matWeekStartKey_(),UpdatedAt:matNowIso_()
-  });
-  student.WeeklyRank=result.rank; student.WeeklyRankRP=result.rp;
-  return result;
+  if (!student) return {weekly:{promoted:0,rank:MAT_RANKS[0],rp:0},monthly:{promoted:0,rank:MAT_RANKS[0],rp:0}};
+  const weekStart = matWeekStartKey_();
+  const monthStart = matMonthStartKey_();
+  const weeklyCurrentRank = String(student.WeeklyRankPeriodStart || '') === weekStart
+    ? String(student.WeeklyRank || MAT_RANKS[0]) : MAT_RANKS[0];
+  const weeklyCurrentRP = String(student.WeeklyRankPeriodStart || '') === weekStart
+    ? Math.max(0,matFiniteNumber_(student.WeeklyRankRP,0)) : 0;
+  const weekly = matPeriodRankPromotion_(weeklyCurrentRank, weeklyCurrentRP,
+    Math.max(0,matFiniteNumber_(weeklyRP,0)));
+
+  let monthlyIndex = String(student.MonthlyRankPeriodStart || '') === monthStart
+    ? MAT_RANKS.indexOf(String(student.MonthlyRank || MAT_RANKS[0])) : 0;
+  if (monthlyIndex < 0) monthlyIndex = 0;
+  let monthlyRank = MAT_RANKS[monthlyIndex];
+  const monthlyEarned = Math.max(0,matFiniteNumber_(monthlyRP,0));
+  let monthlyPromoted = 0;
+  // Monthly promotion is immediate when the current Main Rank Promotion Zone
+  // is reached. The weekly review remains responsible only for Safe Zone review.
+  while (monthlyIndex < MAT_RANKS.length - 1) {
+    const mainStart = Math.floor(monthlyIndex / 5) * 5;
+    const promotionThreshold = matRankPromotionZoneThreshold_(mainStart);
+    if (promotionThreshold <= 0 || monthlyEarned < promotionThreshold) break;
+    const nextMainStart = Math.min(MAT_RANKS.length - 1, mainStart + 5);
+    if (nextMainStart <= monthlyIndex) break;
+    monthlyIndex = nextMainStart;
+    monthlyRank = MAT_RANKS[monthlyIndex];
+    monthlyPromoted++;
+  }
+  const monthly = {
+    rank: monthlyRank,
+    rp: monthlyPromoted ? matRankMilestoneCap_(monthlyIndex) : monthlyEarned,
+    promoted: monthlyPromoted
+  };
+
+  if (student._rowNumber) {
+    matUpdateObjectRow_(matGetStudentsSheet_(),student._rowNumber,{
+      WeeklyRank:weekly.rank,WeeklyRankRP:weekly.rp,WeeklyRankPeriodStart:weekStart,
+      MonthlyRank:monthly.rank,MonthlyRankRP:monthly.rp,MonthlyRankPeriodStart:monthStart,
+      UpdatedAt:matNowIso_()
+    });
+  }
+  student.WeeklyRank=weekly.rank; student.WeeklyRankRP=weekly.rp; student.WeeklyRankPeriodStart=weekStart;
+  student.MonthlyRank=monthly.rank; student.MonthlyRankRP=monthly.rp; student.MonthlyRankPeriodStart=monthStart;
+  return {weekly:weekly,monthly:monthly};
 }
 
 function matPeriodRankPromotion_(rank, currentRP, periodEarnedRP) {
