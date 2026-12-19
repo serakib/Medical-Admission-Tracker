@@ -890,12 +890,15 @@
     const noteHost = document.getElementById('student-profile-public-note');
     const detailsHost = document.getElementById('student-profile-public-bio-address');
     const editorHost = document.getElementById('student-profile-own-editor');
+    const publicDetailsHost = document.getElementById('student-profile-public-details');
     if (!endpoint || !targetId || !lastActive || !noteHost || !detailsHost || !editorHost) return;
+    const editorOpen = editorHost.dataset.editorOpen === 'true';
+    if (publicDetailsHost) publicDetailsHost.hidden = editorOpen;
+    editorHost.hidden = !editorOpen;
+    if (!editorOpen) editorHost.innerHTML = '';
     lastActive.textContent = 'Last Active: তথ্য আনা হচ্ছে…';
     noteHost.innerHTML = '<p class="text-sm text-sky-600 dark:text-sky-300" role="status" aria-live="polite"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Public Profile loading…</p>';
     detailsHost.innerHTML = '<p class="text-sm text-sky-600 dark:text-sky-300" role="status" aria-live="polite"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Profile information loading…</p>';
-    editorHost.innerHTML = '';
-
     const response = await fetch(endpoint, {
       method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'follow',
       headers: { 'Accept': 'application/json,text/plain,*/*', 'Content-Type': 'text/plain;charset=utf-8' },
@@ -941,6 +944,8 @@
       if (!detailsHost.childElementCount) detailsHost.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">এই user কোনো অতিরিক্ত Profile তথ্য প্রকাশ করেননি।</p>';
       return;
     }
+    if (!editorOpen) return;
+    editorHost.hidden = false;
     let ownProfile = null;
     if (isLatestLoad()) editorHost.innerHTML = '<p class="text-sm text-sky-600 dark:text-sky-300" role="status" aria-live="polite"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Profile & Privacy settings loading…</p>';
     try {
@@ -962,7 +967,7 @@
     }
     editorHost.innerHTML = '<div class="rounded-xl border border-emerald-200 dark:border-emerald-900 p-3 space-y-3"><h3 class="font-extrabold">আপনার Profile ও Privacy</h3><form id="student-profile-privacy-form" class="space-y-2"><label class="block text-sm font-semibold">Interests & Subjects <small class="font-normal text-gray-500">(কমা দিয়ে আলাদা করুন, সর্বোচ্চ ১২টি)</small><input name="interests" maxlength="500" placeholder="Biology, Chemistry, Physics, Medical Preparation" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><label class="block text-sm font-semibold">Profile Status <small class="font-normal text-gray-500">(Note থেকে আলাদা)</small><input name="status" maxlength="160" placeholder="Preparing for Medical Admission 2027" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><label class="block text-sm font-semibold">Status Expire Date & Time <small class="font-normal text-gray-500">(ঐচ্ছিক; নিজের সময় নির্ধারণ করুন)</small><input name="statusExpiresAt" type="datetime-local" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><p class="text-xs text-gray-500">সময় না দিলে Status নিজে মুছে না ফেলা পর্যন্ত থাকবে।</p><label class="block text-sm font-semibold">Bio<textarea name="bio" maxlength="500" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea></label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showBio"> অন্যরা Bio দেখতে পারবে</label><label class="block text-sm font-semibold">Address / এলাকা<input name="address" maxlength="160" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></label><small class="block text-xs text-gray-500">নিরাপত্তার জন্য বাসার পূর্ণ ঠিকানা না দিয়ে শুধু শহর/এলাকা লিখুন।</small><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="showAddress"> অন্যরা Address দেখতে পারবে</label><label class="flex items-center gap-2 text-sm border-t border-gray-200 dark:border-gray-700 pt-3"><input type="checkbox" name="showStudySummary"> আমার Study Activity Summary অন্যরা দেখতে পারবে</label><button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white">Save Profile & Privacy</button><p class="privacy-status text-xs" role="status"></p></form><form id="student-profile-note-form" class="border-t border-gray-200 dark:border-gray-700 pt-3 space-y-2"><h3 class="font-extrabold">২৪ ঘণ্টার Note Share</h3><textarea name="note" maxlength="500" placeholder="সবার সঙ্গে একটি Note share করুন…" class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-2.5"></textarea><button type="submit" class="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white">Share Note</button><p class="note-status text-xs" role="status"></p></form></div>';
     const editorPanel = editorHost.firstElementChild;
-    if (editorPanel) editorPanel.hidden = editorHost.dataset.editorOpen !== 'true';
+    if (editorPanel) editorPanel.hidden = false;
     const privacyForm = editorHost.querySelector('#student-profile-privacy-form');
     privacyForm.elements.bio.value = ownProfile.bio || '';
     privacyForm.elements.address.value = ownProfile.address || '';
@@ -1049,7 +1054,9 @@
     activePublicProfile = row;
     window.__matActivePublicStudentProfile = row;
     const profileEditorHost = document.getElementById('student-profile-own-editor');
-    if (profileEditorHost) { profileEditorHost.dataset.editorOpen = 'false'; profileEditorHost.innerHTML = ''; }
+    if (profileEditorHost) { profileEditorHost.dataset.editorOpen = 'false'; profileEditorHost.hidden = true; profileEditorHost.innerHTML = ''; }
+    const publicDetailsHost = document.getElementById('student-profile-public-details');
+    if (publicDetailsHost) publicDetailsHost.hidden = false;
     const view = document.getElementById('view-student-profile');
     const name = safeText(row.name || 'Medical Student', 80);
     const college = safeText(row.college || '', 120);
