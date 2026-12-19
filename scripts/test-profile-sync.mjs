@@ -40,7 +40,7 @@ const publicProfileEnd = backend.indexOf('\nfunction matPublishProfileNote_', pu
 const publicProfile = backend.slice(publicProfileStart, publicProfileEnd);
 assert.ok(publicProfile.includes("bio: showBio ? String(user.Bio || '') : ''"), 'Public Bio must obey its visibility setting.');
 assert.ok(publicProfile.includes("address: showAddress ? String(user.Address || '') : ''"), 'Public Address must obey its visibility setting.');
-assert.match(backend, /MAT_API_VERSION = '2026\.12\.15\.7'/, 'Profile sync changes must bump backend API version.');
+assert.match(backend, /MAT_API_VERSION = '2026\.12\.18\.1'/, 'Profile sync changes must bump backend API version.');
 assert.ok(backend.includes("'owner-profile-data-sync-and-privacy-safe-leaderboard'"), 'Backend must advertise the profile sync/privacy capability.');
 
 const applyStart = globalLeague.indexOf('function applyProfile(user, options)');
