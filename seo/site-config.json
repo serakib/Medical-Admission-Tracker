@@ -19,7 +19,8 @@
   ],
   "excludedPaths": [
     "404.html",
-    "offline.html"
+    "offline.html",
+    "login/index.html"
   ],
   "programmaticPages": [
     {
