@@ -164,3 +164,14 @@ assert.ok(styles.includes('.mat-role-name-badge.mat-role-admin'), 'Admin identit
 assert.ok(styles.includes('.mat-role-name-badge.mat-role-subscriber'), 'Subscriber identity must have a badge beside the profile name.');
 assert.ok(globalLeague.includes('roleIdentityBadgeMarkup(row)'), 'Leaderboard names must show role badges after the name.');
 assert.ok(profileUi.includes('mat-role-name-badge mat-role-admin'), 'Public profile role badges must be rendered beside the name.');
+
+
+const loginPage = read('login/index.html');
+assert.ok(app.includes('new URL("./login/?mode=login", window.location.origin).href'),
+  'Main MAT sign-in must open the same-origin login page.');
+assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)'),
+  'The same-origin login page must explicitly use Firebase LOCAL persistence.');
+assert.ok(loginPage.includes('window.location.replace(new URL("../", window.location.href).href)'),
+  'Successful login must return to the main MAT origin.');
+assert.ok(loginPage.includes('firebasejs/10.14.1/'),
+  'The login page must use the same Firebase SDK version as the main MAT bundle.');
