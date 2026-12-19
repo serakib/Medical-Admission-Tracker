@@ -42,6 +42,22 @@ assert.ok(publicProfile.includes("bio: showBio ? String(user.Bio || '') : ''"), 
 assert.ok(publicProfile.includes("address: showAddress ? String(user.Address || '') : ''"), 'Public Address must obey its visibility setting.');
 assert.match(backend, /MAT_API_VERSION = '2026\.12\.18\.1'/, 'Profile sync changes must bump backend API version.');
 assert.ok(backend.includes("'owner-profile-data-sync-and-privacy-safe-leaderboard'"), 'Backend must advertise the profile sync/privacy capability.');
+for (const field of ['WeeklyRank','WeeklyRankRP','WeeklyRankPeriodStart','MonthlyRank','MonthlyRankRP','MonthlyRankPeriodStart']) {
+  assert.ok(backend.includes("'" + field + "'"), 'Students schema must include independent period field ' + field);
+}
+assert.match(backend, /function matPeriodRankPromotion_\(rank, currentRP, periodEarnedRP\)/,
+  'Weekly rank progression must use the current period ledger total.');
+assert.match(backend, /periodEarnedRP is the authoritative time-window total/,
+  'Repeated daily reviews must not double-count weekly RP.');
+assert.match(backend, /function processMonthlyRankHardReset\(\)/,
+  'Monthly rank progression must have its own hard reset.');
+assert.match(backend, /function matGetWeeklyRPByUser_[\s\S]*?dateKey < weekStart/,
+  'Weekly RP must be calculated from event timestamps.');
+assert.match(backend, /function matGetMonthlyRPByUser_[\s\S]*?dateKey < monthStart/,
+  'Monthly RP must be calculated from event timestamps.');
+assert.match(leaderboard, /WeeklyRankPeriodStart[\s\S]*MonthlyRankPeriodStart/,
+  'Leaderboard rank state must be selected independently by period.');
+
 
 const applyStart = globalLeague.indexOf('function applyProfile(user, options)');
 const applyEnd = globalLeague.indexOf('\n  function ', applyStart + 20);
