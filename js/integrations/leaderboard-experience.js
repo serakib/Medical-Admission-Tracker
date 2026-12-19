@@ -899,12 +899,25 @@
     lastActive.textContent = 'Last Active: তথ্য আনা হচ্ছে…';
     noteHost.innerHTML = '<p class="text-sm text-sky-600 dark:text-sky-300" role="status" aria-live="polite"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Public Profile loading…</p>';
     detailsHost.innerHTML = '<p class="text-sm text-sky-600 dark:text-sky-300" role="status" aria-live="polite"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Profile information loading…</p>';
-    const response = await fetch(endpoint, {
-      method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'follow',
-      headers: { 'Accept': 'application/json,text/plain,*/*', 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'getPublicProfile', userId: targetId })
-    });
-    const raw = await response.text();
+    const profileController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const profileTimeout = profileController ? window.setTimeout(() => profileController.abort(), 15000) : 0;
+    let response, raw;
+    try {
+      response = await fetch(endpoint, {
+        method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'follow',
+        headers: { 'Accept': 'application/json,text/plain,*/*', 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'getPublicProfile', userId: targetId }),
+        ...(profileController ? { signal: profileController.signal } : {})
+      });
+      raw = await response.text();
+    } catch (error) {
+      if (profileController && profileController.signal.aborted) {
+        throw new Error('Public Profile response পেতে ১৫ সেকেন্ডের বেশি সময় লাগছে। আবার চেষ্টা করুন।');
+      }
+      throw error;
+    } finally {
+      if (profileTimeout) window.clearTimeout(profileTimeout);
+    }
     let data;
     try { data = JSON.parse(raw); } catch (_) { throw new Error('Public Profile API JSON response দেয়নি।'); }
     if (!response.ok || data.success === false) throw new Error(data.error || 'Public Profile load করা যায়নি।');
@@ -1221,7 +1234,6 @@
         }
         setStatus(successMessage, false);
         setFriendPanelStatus(successMessage, false);
-        await new Promise(resolve => setTimeout(resolve, 1800));
       } else if (action === 'edit-profile') {
         // Refresh from the backend before opening the editor so every field is
         // prefilled with the latest saved profile/privacy values.
