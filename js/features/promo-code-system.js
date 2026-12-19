@@ -360,7 +360,6 @@ function renderMemberAdminRoleControl(card){
    button.textContent=isAdmin?'Revoked':'Added';
    status.textContent=isAdmin?'ADMIN ACCESS REVOKED':'ADMIN MEMBER ACCESS GRANTED';
    $('mat-admin-message').textContent=isAdmin?'Admin access revoked.':'Admin Member access granted.';
-   await new Promise(resolve=>setTimeout(resolve,900));
    await loadAdmin();
   }catch(error){
    $('mat-admin-message').textContent=(error&&error.message)||(isAdmin?'Admin access revoke failed.':'Admin access grant failed.');
@@ -469,9 +468,9 @@ async function loadPremiumNameAccess(members){
    await api('adminSetPremiumNameAccess',{userId:userId,enabled:true});
    $('mat-admin-message').textContent='Granted Access successfully.';
    await loadPremiumNameAccess(members);
-   grant.textContent='Granted Access Successfully';
-   await new Promise(resolve=>setTimeout(resolve,1200));
+   activeIds.add(userId);
    grant.textContent=defaultLabel;
+   updateGrantState();
   }catch(error){
    $('mat-admin-message').textContent=error.message||'Access grant failed.';
    grant.textContent=defaultLabel;
