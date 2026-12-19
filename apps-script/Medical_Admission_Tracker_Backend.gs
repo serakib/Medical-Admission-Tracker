@@ -1,9 +1,10 @@
 /**
  * Medical Admission Tracker — standalone Google Apps Script backend.
  *
- * Uses two existing Google spreadsheets:
- *   1) Students: account/profile + current Medical XP/RP/rank
- *   2) ExamAttempts: exam history + persistent leaderboard-activity queue
+ * Storage: Google Drive Students is the canonical identity/profile source.
+ * Supabase stores account state, exams, reward/RP ledgers, friends, likes,
+ * promo records, notifications and other operational data. Legacy Sheets are
+ * copied once through MAT_supabaseMigrateLegacyData() and retained as backup.
  *
  * Deployment: configure the required Script Properties, run setupBackend(), then
  * deploy a new Web App version. The site uses Firebase ID tokens for registered
@@ -25,7 +26,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.19.2';
+const MAT_API_VERSION = '2026.12.19.3';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -99,7 +100,10 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'daily-promo-one-redemption-per-dhaka-calendar-day',
   'drive-students-profile-sync-to-supabase',
   'drive-admin-and-premium-access-mirror-sync',
-  'supabase-monthly-sent-activity-cleanup-preserves-legacy-sheet-data'
+  'supabase-monthly-sent-activity-cleanup-preserves-legacy-sheet-data',
+  'supabase-operational-storage-drive-students-profile-only',
+  'supabase-exams-rewards-friends-notifications-likes-and-promo-ledgers',
+  'supabase-copy-only-legacy-migration-with-verification'
 ]);
 
 const MAT_STUDENT_HEADERS = [
@@ -1063,7 +1067,7 @@ function matGetProgress_(p) {
     user: matPublicProfile_(matFindStudentById_(userId) || user, true),
     attempts: attempts,
     completedExams: attempts.length,
-    source: 'Medical Sheets API'
+    source: 'Supabase operational storage + Google Drive Students profile'
   };
 }
 
@@ -2806,6 +2810,7 @@ function matDeleteAccount_(p) {
 
     let deletedProfile = false;
     if (student && student._rowNumber) {
+      matSupabaseDeleteUserOperationalData_(userId);
       studentsSheet.deleteRow(student._rowNumber);
       deletedProfile = true;
     }
@@ -4406,4 +4411,1008 @@ function MAT_driveSyncRequest_(baseUrl, serviceKey, path, method, body) {
   }
   if (!text) return { success: true };
   try { return JSON.parse(text); } catch (e) { return { success: true, response: text.slice(0, 300) }; }
+}
+
+
+
+/* =============================================================================
+ * SUPABASE OPERATIONAL STORAGE — 2026.12.19.3
+ *
+ * Google Drive: canonical Students identity/profile fields only.
+ * Supabase: operational account state, exam attempts, RP/reward events,
+ * friends, likes, promo configuration/redemptions, activity and audit queues.
+ *
+ * Legacy operational Sheets are read-only compatibility sources until the
+ * copy-only migration has verified every source key. They are never cleared
+ * by migration. Admin member and Premium Name access lists may remain in Drive.
+ * ============================================================================= */
+
+var MAT_SUPABASE_CACHE_ = Object.create(null);
+var MAT_SUPABASE_PROFILE_FIELDS_ = Object.freeze([
+  'UserID','Name','AccountType','Email','College','Batch','Avatar',
+  'Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt',
+  'Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary',
+  'ShowGoldName','CreatedAt'
+]);
+var MAT_SUPABASE_STATE_FIELDS_ = Object.freeze({
+  XP:'xp',RP:'rp',TotalRP:'total_rp',PB:'pb',PromoPB:'promo_pb',
+  RankProgressVersion:'rank_progress_version',Level:'level',Rank:'rank',
+  HighestWeeklyRP:'highest_weekly_rp',HighestMonthlyRP:'highest_monthly_rp',
+  Streak:'streak',HighestStreak:'highest_streak',
+  LastStreakActivityDate:'last_streak_activity_date',
+  StreakActivityDates:'streak_activity_dates',
+  GuestTokenHash:'guest_token_hash',GuestZeroRPAt:'guest_zero_rp_at',
+  GuestDeletionRequestedAt:'guest_deletion_requested_at',
+  GuestDeletionScheduledAt:'guest_deletion_scheduled_at',
+  GuestDeletionReason:'guest_deletion_reason',
+  LastRewardAttemptID:'last_reward_attempt_id',
+  LastWeeklyDemotionWeek:'last_weekly_demotion_week',
+  LastMonthlyRankReviewMonth:'last_monthly_rank_review_month',
+  LastWeeklyPromotionReviewDate:'last_weekly_promotion_review_date',
+  LastWeeklyRankResetWeek:'last_weekly_rank_reset_week',
+  LastSeenAt:'last_seen_at',LastError:'last_error',
+  FriendsIncludePending:'friends_include_pending'
+});
+var MAT_SUPABASE_STATE_EXTRA_FIELDS_ = Object.freeze([
+  'WeeklyRank','WeeklyRankRP','WeeklyRankPeriodStart',
+  'MonthlyRank','MonthlyRankRP','MonthlyRankPeriodStart',
+  'LastMonthlyRankResetMonth','LastMonthlyRankReviewWeek'
+]);
+
+function matSupabaseConfig_() {
+  var props=PropertiesService.getScriptProperties();
+  var url=String(props.getProperty('MAT_DRIVE_SUPABASE_URL')||
+    props.getProperty('MAT_SUPABASE_URL')||
+    'https://fdxyuutghjhnwoyntbmi.supabase.co').trim().replace(/\/+$/,'');
+  var key=String(props.getProperty('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY')||
+    props.getProperty('MAT_SUPABASE_SERVICE_ROLE_KEY')||'').trim();
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url))
+    throw new Error('Supabase URL is invalid. Check MAT_DRIVE_SUPABASE_URL in Script Properties.');
+  if(!key||key.length<40)
+    throw new Error('Supabase service-role key is missing. Set MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY in Script Properties.');
+  return {url:url,key:key};
+}
+
+function matSupabaseRequest_(method,resource,query,payload,prefer) {
+  var cfg=matSupabaseConfig_(),url=cfg.url+'/rest/v1/'+resource+(query?'?'+query:'');
+  var headers={apikey:cfg.key,Authorization:'Bearer '+cfg.key,Accept:'application/json'};
+  if(payload!==undefined&&payload!==null)headers['Content-Type']='application/json';
+  if(prefer)headers.Prefer=prefer;
+  var options={method:String(method||'get').toLowerCase(),headers:headers,muteHttpExceptions:true};
+  if(payload!==undefined&&payload!==null)options.payload=JSON.stringify(payload);
+  var response=UrlFetchApp.fetch(url,options),code=response.getResponseCode(),body=response.getContentText()||'';
+  if(code<200||code>=300)throw new Error('Supabase '+method+' '+resource+' failed ('+code+'): '+body.slice(0,1200));
+  if(!body)return null;
+  try{return JSON.parse(body);}catch(_){return {response:body.slice(0,500)};}
+}
+
+function matSupabaseSelectAll_(table) {
+  if(Object.prototype.hasOwnProperty.call(MAT_SUPABASE_CACHE_,table))return MAT_SUPABASE_CACHE_[table].slice();
+  var rows=[],offset=0,page;
+  do{
+    page=matSupabaseRequest_('get',table,'select=*&limit=1000&offset='+offset,null,null)||[];
+    if(!Array.isArray(page))throw new Error('Supabase returned an invalid row set for '+table+'.');
+    rows=rows.concat(page);offset+=page.length;
+    if(page.length<1000)break;
+    if(offset>=100000)throw new Error('Supabase read safety limit reached for '+table+'.');
+  }while(true);
+  MAT_SUPABASE_CACHE_[table]=rows;
+  return rows.slice();
+}
+function matSupabaseFindOne_(table,column,value) {
+  var wanted=String(value==null?'':value);
+  return matSupabaseSelectAll_(table).find(function(row){return String(row[column]==null?'':row[column])===wanted;})||null;
+}
+function matSupabaseUpsertBatch_(table,rows,conflictColumn,ignoreDuplicates) {
+  rows=Array.isArray(rows)?rows.filter(Boolean):[];
+  if(!rows.length)return [];
+  var query=conflictColumn?'on_conflict='+encodeURIComponent(conflictColumn):'';
+  var resolution=ignoreDuplicates?'resolution=ignore-duplicates':'resolution=merge-duplicates';
+  var result=matSupabaseRequest_('post',table,query,rows,resolution+',return=representation');
+  delete MAT_SUPABASE_CACHE_[table];
+  return Array.isArray(result)?result:(result?[result]:[]);
+}
+function matSupabaseUpsert_(table,row,conflictColumn,ignoreDuplicates) {
+  return matSupabaseUpsertBatch_(table,[row],conflictColumn,ignoreDuplicates)[0]||null;
+}
+function matSupabasePatch_(table,column,value,patch) {
+  var query=encodeURIComponent(column)+'=eq.'+encodeURIComponent(String(value));
+  var result=matSupabaseRequest_('patch',table,query,patch,'return=representation');
+  delete MAT_SUPABASE_CACHE_[table];
+  return Array.isArray(result)?result[0]||null:result;
+}
+function matSupabaseDelete_(table,column,value) {
+  var query=encodeURIComponent(column)+'=eq.'+encodeURIComponent(String(value));
+  matSupabaseRequest_('delete',table,query,null,'return=minimal');
+  delete MAT_SUPABASE_CACHE_[table];
+}
+function matSupabaseParseJson_(value,fallback) {
+  if(value&&typeof value==='object')return value;
+  try{return JSON.parse(String(value||''));}catch(_){return fallback;}
+}
+function matSupabaseIso_(value) {
+  if(!value)return null;
+  var date=value instanceof Date?value:new Date(value);
+  return isNaN(date.getTime())?null:date.toISOString();
+}
+function matSupabaseDate_(value) {
+  if(!value)return null;
+  if(value instanceof Date)return Utilities.formatDate(value,MAT_CONFIG.TIME_ZONE,'yyyy-MM-dd');
+  var text=String(value).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(text))return text;
+  var date=new Date(text);
+  return isNaN(date.getTime())?null:Utilities.formatDate(date,MAT_CONFIG.TIME_ZONE,'yyyy-MM-dd');
+}
+function matSupabaseNumber_(value,fallback) {
+  var number=Number(value);
+  return Number.isFinite(number)?number:(fallback==null?0:fallback);
+}
+function matSupabaseBool_(value) {
+  return value===true||String(value||'').trim().toLowerCase()==='true';
+}
+
+function matSupabaseStateFromLegacy_(student,existing) {
+  student=student||{};existing=existing||{};
+  var state=Object.assign({},existing);
+  state.user_id=String(student.UserID||existing.user_id||'').trim();
+  if(!state.user_id)throw new Error('Cannot save account state without UserID.');
+  state.account_type=String(student.AccountType||existing.account_type||'REGISTERED').toUpperCase();
+  Object.keys(MAT_SUPABASE_STATE_FIELDS_).forEach(function(legacyKey){
+    if(!Object.prototype.hasOwnProperty.call(student,legacyKey))return;
+    var column=MAT_SUPABASE_STATE_FIELDS_[legacyKey],value=student[legacyKey];
+    if(column==='friends_include_pending')value=matSupabaseBool_(value);
+    if(column==='streak_activity_dates'){
+      value=matSupabaseParseJson_(value,[]);if(!Array.isArray(value))value=[];
+    }
+    if(['xp','rp','total_rp','pb','promo_pb','level','rank_progress_version',
+      'highest_weekly_rp','highest_monthly_rp','streak','highest_streak'].indexOf(column)>=0)
+      value=matSupabaseNumber_(value,existing[column]==null?0:existing[column]);
+    if(['last_streak_activity_date','last_weekly_promotion_review_date','last_weekly_rank_reset_week'].indexOf(column)>=0)
+      value=matSupabaseDate_(value);
+    else if(['last_seen_at','guest_zero_rp_at','guest_deletion_requested_at','guest_deletion_scheduled_at'].indexOf(column)>=0)
+      value=matSupabaseIso_(value);
+    if(value==='')value=null;
+    state[column]=value;
+  });
+  var settings=matSupabaseParseJson_(existing.account_settings,{});
+  MAT_SUPABASE_STATE_EXTRA_FIELDS_.forEach(function(key){
+    if(Object.prototype.hasOwnProperty.call(student,key))settings[key]=student[key];
+  });
+  if(Object.prototype.hasOwnProperty.call(student,'SignupTelegramSent')){
+    settings.SignupTelegramSentStatus=String(student.SignupTelegramSent||'');
+    state.signup_telegram_sent=String(student.SignupTelegramSent||'').toUpperCase()==='SENT';
+  }
+  state.account_settings=settings;
+  var pbSettings=matSupabaseParseJson_(existing.pb_settings,{});
+  if(Object.prototype.hasOwnProperty.call(student,'PBEntries'))
+    pbSettings.entries=matSupabaseParseJson_(student.PBEntries,[]);
+  if(!Array.isArray(pbSettings.entries))pbSettings.entries=[];
+  state.pb_settings=pbSettings;
+  state.created_at=existing.created_at||matSupabaseIso_(student.CreatedAt)||new Date().toISOString();
+  state.updated_at=matSupabaseIso_(student.UpdatedAt)||new Date().toISOString();
+  return state;
+}
+
+function matSupabaseStateToLegacy_(state,profileRow) {
+  var result=Object.assign({},profileRow||{});
+  if(!state)return result;
+  Object.keys(MAT_SUPABASE_STATE_FIELDS_).forEach(function(legacyKey){
+    var column=MAT_SUPABASE_STATE_FIELDS_[legacyKey];
+    if(!Object.prototype.hasOwnProperty.call(state,column))return;
+    var value=state[column];
+    if(legacyKey==='FriendsIncludePending')value=value?'TRUE':'FALSE';
+    if(legacyKey==='StreakActivityDates')value=JSON.stringify(matSupabaseParseJson_(value,[]));
+    if(value==null)value='';
+    result[legacyKey]=value;
+  });
+  var settings=matSupabaseParseJson_(state.account_settings,{});
+  MAT_SUPABASE_STATE_EXTRA_FIELDS_.forEach(function(key){
+    if(Object.prototype.hasOwnProperty.call(settings,key))result[key]=settings[key];
+  });
+  result.SignupTelegramSent=settings.SignupTelegramSentStatus!=null
+    ?String(settings.SignupTelegramSentStatus):(state.signup_telegram_sent?'SENT':'PENDING');
+  var pbSettings=matSupabaseParseJson_(state.pb_settings,{});
+  result.PBEntries=JSON.stringify(Array.isArray(pbSettings.entries)?pbSettings.entries:[]);
+  result.UpdatedAt=state.updated_at||result.UpdatedAt||'';
+  result.LastSeenAt=state.last_seen_at||result.LastSeenAt||'';
+  result._matStateExists=true;
+  return result;
+}
+function matSupabasePersistStudent_(current,patch) {
+  current=current||{};patch=patch||{};
+  var userId=String(current.UserID||patch.UserID||'').trim();
+  if(!userId)throw new Error('Student state write requires UserID.');
+  var existing=matSupabaseFindOne_('mat_user_state','user_id',userId);
+  var state=matSupabaseStateFromLegacy_(Object.assign({},current,patch,{UserID:userId}),existing);
+  matSupabaseUpsert_('mat_user_state',state,'user_id',false);
+}
+
+function matDriveReadObjects_(sheet) {
+  var lastRow=sheet.getLastRow(),width=sheet.getLastColumn();
+  if(lastRow<2||!width)return [];
+  var headers=sheet.getRange(1,1,1,width).getDisplayValues()[0].map(function(h){return String(h).trim();});
+  var values=sheet.getRange(2,1,lastRow-1,headers.length).getValues();
+  return values.map(function(row,index){
+    var object={_rowNumber:index+2};
+    headers.forEach(function(header,col){if(header)object[header]=row[col];});
+    return object;
+  }).filter(function(object){
+    return headers.some(function(header){return header&&object[header]!==''&&object[header]!=null;});
+  });
+}
+function matLegacyReadSheet_(spreadsheetId,sheetName) {
+  if(!spreadsheetId||!sheetName)return [];
+  var spreadsheet;
+  try{spreadsheet=SpreadsheetApp.openById(spreadsheetId);}catch(_){return [];}
+  var sheet=spreadsheet.getSheetByName(sheetName);
+  if(!sheet||sheet.getLastRow()<2||sheet.getLastColumn()<1)return [];
+  var headers=sheet.getRange(1,1,1,sheet.getLastColumn()).getDisplayValues()[0].map(function(h){return String(h||'').trim();});
+  var values=sheet.getRange(2,1,sheet.getLastRow()-1,headers.length).getValues();
+  return values.map(function(row,index){
+    var object={_legacyRowNumber:index+2,_legacySheetName:sheetName,_legacySpreadsheetId:spreadsheetId};
+    headers.forEach(function(header,col){if(header)object[header]=row[col];});
+    return object;
+  }).filter(function(object){return headers.some(function(header){return header&&object[header]!==''&&object[header]!=null;});});
+}
+function matLegacyDeleteRow_(row) {
+  if(!row||!row._legacyRowNumber||!row._legacySheetName||!row._legacySpreadsheetId)return;
+  var spreadsheet=SpreadsheetApp.openById(row._legacySpreadsheetId),sheet=spreadsheet.getSheetByName(row._legacySheetName);
+  if(sheet&&row._legacyRowNumber<=sheet.getLastRow())sheet.deleteRow(row._legacyRowNumber);
+}
+function matSupabaseMigrationComplete_() {
+  var row=matSupabaseFindOne_('mat_system_state','state_key','mat_storage_migration_v1');
+  var value=row?matSupabaseParseJson_(row.state_value,{}):{};
+  return value.completed===true;
+}
+function matSupabaseLegacyAllowed_(){return !matSupabaseMigrationComplete_();}
+
+function matSupabaseExamFromDb_(row) {
+  var payload=matSupabaseParseJson_(row.source_payload,{});
+  var seconds=Math.max(0,matSupabaseNumber_(row.time_used_seconds,0));
+  return {
+    RecordType:'EXAM',AttemptID:String(row.attempt_id||''),UserID:String(row.user_id||''),
+    ExamMode:String(row.exam_mode||'Exam'),Subject:String(row.subject||''),ExamYear:String(row.exam_year||''),
+    TimeUsed:Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'),
+    TotalQuestions:Number(row.total_questions||0),Correct:Number(row.correct||0),Wrong:Number(row.wrong||0),
+    Score:Number(row.score||0),XPEarned:Number(row.xp_earned||0),RPEarned:Number(row.rp_earned||0),
+    PBEarned:Number(row.pb_earned||0),RankBefore:String(row.rank_before||''),RankAfter:String(row.rank_after||''),
+    SubmittedAt:row.submitted_at||row.created_at||'',
+    RewardStatus:String(row.reward_status||'pending').toUpperCase(),
+    QuestionIDs:JSON.stringify(Array.isArray(row.question_ids)?row.question_ids:[]),
+    LastError:String(payload.lastError||''),_matSource:'supabase',_matPk:String(row.attempt_id||'')
+  };
+}
+function matSupabaseActivityFromDb_(row) {
+  var metadata=matSupabaseParseJson_(row.metadata,{}),id=String(row.event_id||'');
+  var userId=String(row.user_id||metadata.userId||'');
+  if(userId==='system')userId='';
+  if(!userId){var match=id.match(/:TOP10:([^:]+)$/);if(match)userId=match[1];}
+  return {
+    RecordType:'ACTIVITY',ActivityID:id,UserID:userId,
+    ActivityCreatedAt:row.created_at||'',ActivityMessage:String(row.message||''),
+    NotificationStatus:String(row.notification_status||'pending').toUpperCase(),
+    SentAt:row.sent_at||'',RetryCount:Number(row.retry_count||0),LastError:String(row.last_error||''),
+    RecipientUserID:String(row.recipient_user_id||''),_matSource:'supabase',_matPk:id
+  };
+}
+function matSupabaseLedgerFromDb_(row) {
+  var metadata=matSupabaseParseJson_(row.metadata,{}),type=String(row.event_type||'RP_EVENT');
+  return {
+    RecordType:String(metadata.recordType||(type.toUpperCase()==='MONTHLY_START'?'MONTHLY_START':'RP_EVENT')).toUpperCase(),
+    AttemptID:String(row.event_key||''),UserID:String(row.user_id||''),
+    RPEarned:Number(row.rp_delta||0),XPEarned:Number(row.xp_delta||0),PBEarned:Number(row.pb_delta||0),
+    SubmittedAt:row.created_at||'',RewardStatus:'COMMITTED',EventType:type,_matSource:'supabase'
+  };
+}
+function matSupabaseFriendFromDb_(row) {
+  var meta=matSupabaseParseJson_(row.metadata,{});
+  return {
+    RecordID:String(row.record_id||''),
+    RecordType:String(meta.RecordType||meta.recordType||(row.status==='accepted'?'FRIENDSHIP':'REQUEST')).toUpperCase(),
+    UserA:String(row.user_a||''),UserB:String(row.user_b||''),
+    FromUserID:String(row.from_user_id||''),ToUserID:String(row.to_user_id||''),
+    FromName:String(meta.FromName||''),FromCollege:String(meta.FromCollege||''),
+    FromBatch:String(meta.FromBatch||''),ToName:String(meta.ToName||''),
+    Status:String(row.status||'').toLowerCase(),CreatedAt:row.created_at||'',UpdatedAt:row.updated_at||'',
+    _matSource:'supabase'
+  };
+}
+function matSupabaseLikeFromDb_(row) {
+  return {VisitorHash:String(row.visitor_hash||''),Liked:row.liked===true,
+    CreatedAt:row.created_at||'',UpdatedAt:row.updated_at||'',_matSource:'supabase'};
+}
+function matSupabaseRedemptionFromDb_(row) {
+  var reward=matSupabaseParseJson_(row.reward,{});
+  return {
+    RedemptionID:String(row.redemption_key||''),UserID:String(row.user_id||''),Code:'',
+    CodeHash:String(row.promo_code_hash||''),Type:String(row.promo_type||''),
+    PeriodKey:String(row.period_key||''),RewardPB:Number(row.reward_pb==null?reward.rewardPB||0:row.reward_pb),
+    RedeemedAt:row.redeemed_at||'',LimitPeriod:String(row.limit_period||'UNLIMITED'),
+    LimitWindow:String(row.limit_window||'ALL'),_matSource:'supabase'
+  };
+}
+function matSupabaseGuestRequestFromDb_(row) {
+  return {
+    RequestID:String(row.request_id||''),TargetUserID:String(row.target_user_id||''),
+    Status:String(row.status||'PENDING').toUpperCase(),RequestedBy:String(row.requested_by||''),
+    RequestedAt:row.requested_at||'',Reason:String(row.reason||''),ReviewedBy:String(row.reviewed_by||''),
+    ReviewedAt:row.reviewed_at||'',Decision:String(row.decision||''),ScheduledAt:row.scheduled_at||'',
+    _matSource:'supabase'
+  };
+}
+function matSupabaseGuestAuditFromDb_(row) {
+  return {
+    EventID:String(row.event_id||''),TargetUserID:String(row.target_user_id||''),
+    Event:String(row.event||''),ActorEmail:String(row.actor_email||''),ActorRole:String(row.actor_role||''),
+    EventAt:row.event_at||'',PreviousDeadline:row.previous_deadline||'',
+    NewDeadline:row.new_deadline||'',Notes:String(row.notes||''),_matSource:'supabase'
+  };
+}
+function matSupabasePromoGlobalFromDb_(row) {
+  return Object.assign({Key:String(row.config_key||'GLOBAL')},matSupabaseParseJson_(row.config,{}),{_matSource:'supabase'});
+}
+function matSupabasePromoMemberFromDb_(row) {
+  var config=matSupabaseParseJson_(row.config,{});
+  var admin=String(row.promo_kind||'MEMBER').toUpperCase()==='ADMIN';
+  var output={UserID:String(row.user_id||''),Name:String(config.Name||''),
+    Email:String(row.target_email||config.Email||''),UpdatedAt:row.updated_at||'',UpdatedBy:String(row.updated_by||'')};
+  if(admin)Object.assign(output,{AdminCode:String(config.AdminCode||''),
+    AdminRewardPB:config.AdminRewardPB==null?'':config.AdminRewardPB,
+    AdminLimitCount:config.AdminLimitCount==null?'':config.AdminLimitCount,
+    AdminLimitPeriod:String(config.AdminLimitPeriod||''),
+    AdminEnabled:config.AdminEnabled==null?'':String(config.AdminEnabled)});
+  else Object.assign(output,{Code:String(config.Code||''),
+    RewardPB:config.RewardPB==null?'':config.RewardPB,
+    LimitCount:config.LimitCount==null?'':config.LimitCount,
+    LimitPeriod:String(config.LimitPeriod||''),
+    Enabled:config.Enabled==null?'':String(config.Enabled)});
+  output._promoKind=admin?'ADMIN':'MEMBER';output._matSource='supabase';output._matPk=String(row.id||'');
+  return output;
+}
+function matSupabaseRedemptionKey_(row) {
+  var type=String(row.Type||row.promo_type||'').toLowerCase();
+  var id=String(row.RedemptionID||row.redemption_key||'');
+  if(type==='unlimited'||type==='global-custom')return id;
+  var uid=String(row.UserID||row.user_id||''),period=String(row.PeriodKey||row.period_key||'');
+  var hash=String(row.CodeHash||row.promo_code_hash||'');
+  if(!hash&&row.Code)hash=matSha256_(String(row.Code).trim().toUpperCase());
+  return uid&&type&&period&&hash?'promo:'+uid+':'+type+':'+period+':'+hash:id;
+}
+function matSupabaseLegacyLogicalRows_(kind) {
+  if(!matSupabaseLegacyAllowed_())return [];
+  var profile=MAT_CONFIG.PROFILE_SPREADSHEET_ID;
+  if(kind==='exam')return matLegacyReadSheet_(MAT_CONFIG.EXAM_SPREADSHEET_ID,MAT_CONFIG.EXAM_TAB);
+  if(kind==='friends')return matLegacyReadSheet_(profile,MAT_FRIENDS_TAB);
+  if(kind==='likes')return matLegacyReadSheet_(profile,MAT_SITE_LIKES_TAB);
+  if(kind==='redemptions')return matLegacyReadSheet_(profile,'PromoRedemptions');
+  if(kind==='guestRequests')return matLegacyReadSheet_(profile,'AdminGuestDeletionRequests');
+  if(kind==='guestAudit')return matLegacyReadSheet_(profile,'GuestDeletionAudit');
+  if(kind==='promoGlobal')return matLegacyReadSheet_(profile,'PromoGlobalSettings');
+  if(kind==='promoMembers')return matLegacyReadSheet_(profile,'PromoMemberSettings');
+  return [];
+}
+function matSupabaseLogicalRows_(kind) {
+  var rows=[],legacy,seen=Object.create(null),key;
+  if(kind==='exam') {
+    matSupabaseSelectAll_('mat_exam_attempts').forEach(function(row){rows.push(matSupabaseExamFromDb_(row));});
+    matSupabaseSelectAll_('mat_activity_events').forEach(function(row){rows.push(matSupabaseActivityFromDb_(row));});
+    matSupabaseSelectAll_('mat_reward_ledger').forEach(function(row){
+      if(Number(row.rp_delta||0)!==0||String(row.event_type||'').toUpperCase()==='MONTHLY_START')rows.push(matSupabaseLedgerFromDb_(row));
+    });
+    function identity(row){
+      var type=String(row.RecordType||'').toUpperCase();
+      return (type==='ACTIVITY'?'A:':(type==='RP_EVENT'||type==='MONTHLY_START'?'R:':'E:'))+
+        String(type==='ACTIVITY'?row.ActivityID:row.AttemptID||'');
+    }
+    rows.forEach(function(row){seen[identity(row)]=true;});
+    legacy=matSupabaseLegacyLogicalRows_(kind);
+    legacy.forEach(function(row){key=identity(row);if(!key.endsWith(':')&&!seen[key]){seen[key]=true;row._matSource='legacy';rows.push(row);}});
+    rows.sort(function(a,b){return String(a.SubmittedAt||a.ActivityCreatedAt||'').localeCompare(String(b.SubmittedAt||b.ActivityCreatedAt||''));});
+  } else if(kind==='friends') {
+    matSupabaseSelectAll_('mat_friend_connections').forEach(function(row){rows.push(matSupabaseFriendFromDb_(row));});
+    rows.forEach(function(row){seen[String(row.RecordID||'')]=true;});
+    matSupabaseLegacyLogicalRows_(kind).forEach(function(row){key=String(row.RecordID||'');if(key&&!seen[key]){seen[key]=true;row._matSource='legacy';rows.push(row);}});
+  } else if(kind==='likes') {
+    matSupabaseSelectAll_('mat_site_likes').forEach(function(row){rows.push(matSupabaseLikeFromDb_(row));});
+    rows.forEach(function(row){seen[String(row.VisitorHash||'')]=true;});
+    matSupabaseLegacyLogicalRows_(kind).forEach(function(row){key=String(row.VisitorHash||'');if(key&&!seen[key]){seen[key]=true;row._matSource='legacy';rows.push(row);}});
+  } else if(kind==='redemptions') {
+    matSupabaseSelectAll_('mat_promo_redemptions').forEach(function(row){rows.push(matSupabaseRedemptionFromDb_(row));});
+    rows.forEach(function(row){seen[matSupabaseRedemptionKey_(row)]=true;});
+    matSupabaseLegacyLogicalRows_(kind).forEach(function(row){
+      row.CodeHash=matSha256_(String(row.Code||'').trim().toUpperCase());
+      key=matSupabaseRedemptionKey_(row);
+      if(key&&!seen[key]){seen[key]=true;row._matSource='legacy';rows.push(row);}
+    });
+  } else if(kind==='guestRequests') {
+    matSupabaseSelectAll_('mat_guest_deletion_requests').forEach(function(row){rows.push(matSupabaseGuestRequestFromDb_(row));});
+    rows.forEach(function(row){seen[String(row.RequestID||'')]=true;});
+    matSupabaseLegacyLogicalRows_(kind).forEach(function(row){key=String(row.RequestID||'');if(key&&!seen[key]){seen[key]=true;row._matSource='legacy';rows.push(row);}});
+  } else if(kind==='guestAudit') {
+    matSupabaseSelectAll_('mat_guest_deletion_audit').forEach(function(row){rows.push(matSupabaseGuestAuditFromDb_(row));});
+    rows.forEach(function(row){seen[String(row.EventID||'')]=true;});
+    matSupabaseLegacyLogicalRows_(kind).forEach(function(row){key=String(row.EventID||'');if(key&&!seen[key]){seen[key]=true;row._matSource='legacy';rows.push(row);}});
+  } else if(kind==='promoGlobal') {
+    matSupabaseSelectAll_('mat_promo_configs').forEach(function(row){rows.push(matSupabasePromoGlobalFromDb_(row));});
+    rows.forEach(function(row){seen[String(row.Key||'')]=true;});
+    matSupabaseLegacyLogicalRows_(kind).forEach(function(row){key=String(row.Key||'');if(key&&!seen[key]){seen[key]=true;row._matSource='legacy';rows.push(row);}});
+  } else if(kind==='promoMembers') {
+    matSupabaseSelectAll_('mat_member_promos').forEach(function(row){rows.push(matSupabasePromoMemberFromDb_(row));});
+    rows.forEach(function(row){seen[String(row.UserID||'')+':'+String(row._promoKind||'MEMBER')]=true;});
+    matSupabaseLegacyLogicalRows_(kind).forEach(function(row){
+      var admin=!!String(row.AdminCode||'').trim()||(row.AdminRewardPB!==''&&row.AdminRewardPB!=null)||
+        (row.AdminLimitCount!==''&&row.AdminLimitCount!=null)||!!String(row.AdminLimitPeriod||'').trim()||
+        (row.AdminEnabled!==''&&row.AdminEnabled!=null);
+      row._promoKind=admin?'ADMIN':'MEMBER';key=String(row.UserID||'')+':'+row._promoKind;
+      if(row.UserID&&!seen[key]){seen[key]=true;row._matSource='legacy';rows.push(row);}
+    });
+  }
+  return rows.map(function(row,index){return Object.assign({},row,{_rowNumber:index+2});});
+}
+
+function matSupabaseMapExamToDb_(object) {
+  var ids=matSupabaseParseJson_(object.QuestionIDs,[]);
+  if(!Array.isArray(ids))ids=[];
+  var id=String(object.AttemptID||'');
+  if(!id)throw new Error('Exam row is missing AttemptID.');
+  return {
+    attempt_id:id,user_id:String(object.UserID||''),exam_mode:String(object.ExamMode||'Exam'),
+    subject:String(object.Subject||''),exam_year:String(object.ExamYear||'')||null,
+    time_used_seconds:matSupabaseTimeSeconds_(object.TimeUsed),
+    total_questions:Math.max(0,Number(object.TotalQuestions||0)),
+    correct:Math.max(0,Number(object.Correct||0)),wrong:Math.max(0,Number(object.Wrong||0)),
+    score:Number(object.Score||0),xp_earned:Number(object.XPEarned||0),rp_earned:Number(object.RPEarned||0),
+    pb_earned:Number(object.PBEarned||0),rank_before:String(object.RankBefore||'')||null,
+    rank_after:String(object.RankAfter||'')||null,question_ids:ids,
+    reward_status:String(object.RewardStatus||'PROCESSING').toLowerCase(),
+    submitted_at:matSupabaseIso_(object.SubmittedAt)||new Date().toISOString(),
+    source_payload:{lastError:String(object.LastError||'')}
+  };
+}
+function matSupabaseTimeSeconds_(value) {
+  if(typeof value==='number')return Math.max(0,Math.round(value));
+  var raw=String(value==null?'':value).trim();if(!raw)return 0;
+  if(/^\d+(?:\.\d+)?$/.test(raw))return Math.max(0,Math.round(Number(raw)));
+  var parts=raw.split(':').map(Number);
+  if(parts.length===2&&parts.every(Number.isFinite))return Math.max(0,Math.round(parts[0]*60+parts[1]));
+  if(parts.length===3&&parts.every(Number.isFinite))return Math.max(0,Math.round(parts[0]*3600+parts[1]*60+parts[2]));
+  return 0;
+}
+function matSupabaseMapActivityToDb_(object) {
+  var id=String(object.ActivityID||Utilities.getUuid()),uid=String(object.UserID||'');
+  if(!uid){var m=id.match(/:TOP10:([^:]+)$/);if(m)uid=m[1];}
+  if(!uid)uid='system';
+  return {
+    event_id:id,user_id:uid,event_type:'ACTIVITY',message:String(object.ActivityMessage||''),
+    notification_status:String(object.NotificationStatus||'PENDING').toLowerCase(),
+    retry_count:Math.max(0,Number(object.RetryCount||0)),last_error:String(object.LastError||'')||null,
+    metadata:{legacyRecordType:'ACTIVITY',userId:uid},
+    created_at:matSupabaseIso_(object.ActivityCreatedAt||object.CreatedAt)||new Date().toISOString(),
+    sent_at:matSupabaseIso_(object.SentAt),recipient_user_id:String(object.RecipientUserID||'')||null,
+    source_event_key:id.split(':TOP10:')[0]||null
+  };
+}
+function matSupabaseMapLedgerToDb_(object) {
+  var key=String(object.AttemptID||object.EventKey||''),type=String(object.RecordType||'RP_EVENT').toUpperCase();
+  if(!key)throw new Error('Reward event is missing its unique event key.');
+  var uid=String(object.UserID||'');if(!uid)throw new Error('Reward event is missing UserID.');
+  return {
+    user_id:uid,event_key:key,event_type:String(object.EventType||type),
+    xp_delta:Number(object.XPEarned||0),rp_delta:Number(object.RPEarned||0),total_rp_delta:0,
+    pb_delta:Number(object.PBEarned||0),rank_before:String(object.RankBefore||'')||null,
+    rank_after:String(object.RankAfter||'')||null,metadata:{recordType:type},
+    created_at:matSupabaseIso_(object.SubmittedAt)||new Date().toISOString()
+  };
+}
+function matSupabaseMapFriendToDb_(object) {
+  var type=String(object.RecordType||'REQUEST').toUpperCase();
+  var from=String(object.FromUserID||''),to=String(object.ToUserID||'');
+  var a=String(object.UserA||''),b=String(object.UserB||'');
+  if(!a&&from&&to){var pair=[from,to].sort();a=pair[0];b=pair[1];}
+  if(!a)a=from||to;if(!b)b=to||from;
+  var id=String(object.RecordID||'');if(!id)throw new Error('Friend record is missing RecordID.');
+  return {
+    record_id:id,user_a:a,user_b:b,from_user_id:from||(type==='FRIENDSHIP'?a:null),
+    to_user_id:to||(type==='FRIENDSHIP'?b:null),status:String(object.Status||'pending').toLowerCase(),
+    metadata:{RecordType:type,FromName:String(object.FromName||''),FromCollege:String(object.FromCollege||''),
+      FromBatch:String(object.FromBatch||''),ToName:String(object.ToName||'')},
+    created_at:matSupabaseIso_(object.CreatedAt)||new Date().toISOString(),
+    updated_at:matSupabaseIso_(object.UpdatedAt)||new Date().toISOString()
+  };
+}
+function matSupabaseMapRedemptionToDb_(object) {
+  var uid=String(object.UserID||''),type=String(object.Type||'unlimited').toLowerCase();
+  var period=String(object.PeriodKey||''),hash=String(object.CodeHash||'')||matSha256_(String(object.Code||'').trim().toUpperCase());
+  var id=String(object.RedemptionID||Utilities.getUuid());
+  var key=(type==='unlimited'||type==='global-custom')?id:'promo:'+uid+':'+type+':'+period+':'+hash;
+  return {
+    user_id:uid,promo_code_hash:hash,redemption_key:key,reward:{rewardPB:Number(object.RewardPB||0)},
+    redeemed_at:matSupabaseIso_(object.RedeemedAt)||new Date().toISOString(),
+    promo_type:type,period_key:period||null,limit_period:String(object.LimitPeriod||'UNLIMITED'),
+    limit_window:String(object.LimitWindow||'ALL'),reward_pb:Number(object.RewardPB||0)
+  };
+}
+function matSupabaseMapGuestRequestToDb_(object) {
+  return {
+    request_id:String(object.RequestID||Utilities.getUuid()),target_user_id:String(object.TargetUserID||''),
+    status:String(object.Status||'PENDING').toUpperCase(),requested_by:String(object.RequestedBy||''),
+    requested_at:matSupabaseIso_(object.RequestedAt)||new Date().toISOString(),
+    reason:String(object.Reason||''),reviewed_by:String(object.ReviewedBy||'')||null,
+    reviewed_at:matSupabaseIso_(object.ReviewedAt),decision:String(object.Decision||'')||null,
+    scheduled_at:matSupabaseIso_(object.ScheduledAt),metadata:object._metadata||{}
+  };
+}
+function matSupabaseMapGuestAuditToDb_(object) {
+  return {
+    event_id:String(object.EventID||Utilities.getUuid()),target_user_id:String(object.TargetUserID||''),
+    event:String(object.Event||''),actor_email:String(object.ActorEmail||'')||null,
+    actor_role:String(object.ActorRole||'')||null,event_at:matSupabaseIso_(object.EventAt)||new Date().toISOString(),
+    previous_deadline:matSupabaseIso_(object.PreviousDeadline),new_deadline:matSupabaseIso_(object.NewDeadline),
+    notes:String(object.Notes||''),metadata:object._metadata||{}
+  };
+}
+function matSupabaseMapPromoGlobalToDb_(object) {
+  var config={Code:String(object.Code||''),RewardPB:object.RewardPB==null?'':object.RewardPB,
+    LimitCount:object.LimitCount==null?'':object.LimitCount,LimitPeriod:String(object.LimitPeriod||'DAILY'),
+    Enabled:String(object.Enabled||'TRUE'),UpdatedAt:String(object.UpdatedAt||''),UpdatedBy:String(object.UpdatedBy||'')};
+  return {config_key:String(object.Key||'GLOBAL'),config:config,updated_by:String(object.UpdatedBy||'')||null};
+}
+function matSupabaseMapPromoMemberToDb_(object) {
+  var admin=String(object._promoKind||'').toUpperCase()==='ADMIN'||!!String(object.AdminCode||'').trim()||
+    (object.AdminRewardPB!==''&&object.AdminRewardPB!=null)||(object.AdminLimitCount!==''&&object.AdminLimitCount!=null)||
+    !!String(object.AdminLimitPeriod||'').trim()||(object.AdminEnabled!==''&&object.AdminEnabled!=null);
+  var kind=admin?'ADMIN':'MEMBER';
+  var config=admin
+    ?{Name:String(object.Name||''),Email:String(object.Email||''),AdminCode:String(object.AdminCode||''),
+      AdminRewardPB:object.AdminRewardPB==null?'':object.AdminRewardPB,
+      AdminLimitCount:object.AdminLimitCount==null?'':object.AdminLimitCount,
+      AdminLimitPeriod:String(object.AdminLimitPeriod||''),AdminEnabled:object.AdminEnabled==null?'':String(object.AdminEnabled)}
+    :{Name:String(object.Name||''),Email:String(object.Email||''),Code:String(object.Code||''),
+      RewardPB:object.RewardPB==null?'':object.RewardPB,LimitCount:object.LimitCount==null?'':object.LimitCount,
+      LimitPeriod:String(object.LimitPeriod||''),Enabled:object.Enabled==null?'':String(object.Enabled)};
+  var code=admin?config.AdminCode:config.Code;
+  return {user_id:String(object.UserID||''),promo_code_hash:matSha256_(String(code||'').trim().toUpperCase()),
+    config:config,active:true,promo_kind:kind,target_email:String(object.Email||'')||null,
+    updated_by:String(object.UpdatedBy||'')||null};
+}
+
+function matSupabaseVirtualSheet_(kind,name,headers) {
+  return {
+    _matSupabase:true,_matKind:kind,_headers:headers.slice(),
+    getName:function(){return name;},getLastRow:function(){return matReadObjects_(this).length+1;},
+    getLastColumn:function(){return this._headers.length;},setFrozenRows:function(){return this;},
+    getParent:function(){return {getSpreadsheetTimeZone:function(){return MAT_CONFIG.TIME_ZONE;}};},
+    getDataRange:function(){return this.getRange(1,1,this.getLastRow(),this.getLastColumn());},
+    getRange:function(row,column,numRows,numColumns){
+      var self=this,r=Math.max(1,Number(row)||1),c=Math.max(1,Number(column)||1);
+      var nr=Math.max(1,Number(numRows)||1),nc=Math.max(1,Number(numColumns)||1);
+      return {
+        getValues:function(){return matVirtualRangeValues_(self,r,c,nr,nc,false);},
+        getDisplayValues:function(){return matVirtualRangeValues_(self,r,c,nr,nc,true);},
+        setValues:function(values){matVirtualRangeWrite_(self,r,c,values);return this;},
+        setNumberFormat:function(){return this;}
+      };
+    },
+    appendRow:function(values){var obj={};this._headers.forEach(function(h,i){obj[h]=values[i];});return matAppendObject_(this,obj);},
+    deleteRow:function(row){matSupabaseDeleteVirtualRow_(this,Number(row));return this;}
+  };
+}
+function matVirtualRangeValues_(sheet,startRow,startCol,numRows,numCols,display) {
+  var matrix=[sheet._headers].concat(matReadObjects_(sheet).map(function(row){
+    return sheet._headers.map(function(header){return row[header]==null?'':row[header];});
+  })),result=[];
+  for(var r=0;r<numRows;r++){
+    var source=matrix[startRow-1+r]||[],line=[];
+    for(var c=0;c<numCols;c++){var value=source[startCol-1+c];if(value==null)value='';line.push(display?String(value instanceof Date?value.toISOString():value):value);}
+    result.push(line);
+  }
+  return result;
+}
+function matVirtualRangeWrite_(sheet,startRow,startCol,values) {
+  if(!Array.isArray(values)||startRow===1)throw new Error('Invalid Supabase virtual range write.');
+  values.forEach(function(line,index){
+    var row=matReadObjects_(sheet)[startRow+index-2];
+    if(!row)throw new Error('Supabase virtual row does not exist.');
+    var patch={};
+    line.forEach(function(value,col){var header=sheet._headers[startCol+col-1];if(header)patch[header]=value;});
+    matUpdateObjectRow_(sheet,startRow+index-1,patch);
+  });
+}
+
+/* Replace all operational Sheet accessors with Supabase-backed virtual sheets. */
+function matGetSiteLikesSheet_(){return matSupabaseVirtualSheet_('likes','SiteLikes',MAT_SITE_LIKES_HEADERS);}
+function matGetExamSheet_(){return matSupabaseVirtualSheet_('exam','ExamAttempts',MAT_EXAM_HEADERS);}
+function matGetFriendsSheet_(){return matSupabaseVirtualSheet_('friends','StudentFriends',MAT_FRIEND_HEADERS);}
+function matPromoSheets_(){
+  return {
+    admins:matEnsureSheet_(MAT_CONFIG.PROFILE_SPREADSHEET_ID,'PromoAdmins',
+      ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy'],['Email']),
+    redemptions:matSupabaseVirtualSheet_('redemptions','PromoRedemptions',
+      ['RedemptionID','UserID','Code','CodeHash','Type','PeriodKey','RewardPB','RedeemedAt','LimitPeriod','LimitWindow']),
+    guestDeletionRequests:matSupabaseVirtualSheet_('guestRequests','AdminGuestDeletionRequests',
+      ['RequestID','TargetUserID','Status','RequestedBy','RequestedAt','Reason','ReviewedBy','ReviewedAt','Decision','ScheduledAt']),
+    guestDeletionAudit:matSupabaseVirtualSheet_('guestAudit','GuestDeletionAudit',
+      ['EventID','TargetUserID','Event','ActorEmail','ActorRole','EventAt','PreviousDeadline','NewDeadline','Notes'])
+  };
+}
+function matPromoConfigSheets_(){
+  return {
+    global:matSupabaseVirtualSheet_('promoGlobal','PromoGlobalSettings',
+      ['Key','Code','RewardPB','LimitCount','LimitPeriod','Enabled','UpdatedAt','UpdatedBy']),
+    members:matSupabaseVirtualSheet_('promoMembers','PromoMemberSettings',
+      ['UserID','Name','Email','Code','RewardPB','LimitCount','LimitPeriod','Enabled',
+       'UpdatedAt','UpdatedBy','AdminCode','AdminRewardPB','AdminLimitCount','AdminLimitPeriod','AdminEnabled'])
+  };
+}
+
+function matHeaders_(sheet) {
+  if(sheet&&sheet._matSupabase)return sheet._headers.slice();
+  var width=sheet.getLastColumn();if(!width)throw new Error('Missing header row in sheet '+sheet.getName());
+  return sheet.getRange(1,1,1,width).getDisplayValues()[0].map(function(h){return String(h).trim();});
+}
+function matReadObjects_(sheet) {
+  if(sheet&&sheet._matSupabase)return matSupabaseLogicalRows_(sheet._matKind);
+  var rows=matDriveReadObjects_(sheet);
+  if(sheet&&sheet.getName&&sheet.getName()==='Students'){
+    var states=matSupabaseSelectAll_('mat_user_state'),byId=Object.create(null);
+    states.forEach(function(state){byId[String(state.user_id||'')]=state;});
+    var complete=matSupabaseMigrationComplete_();
+    return rows.map(function(row){
+      var state=byId[String(row.UserID||'')];
+      if(state)return matSupabaseStateToLegacy_(state,row);
+      if(complete&&String(row.UserID||''))throw new Error('Supabase state missing for '+row.UserID+'. Run migration repair before continuing.');
+      return row;
+    });
+  }
+  return rows;
+}
+function matAppendObject_(sheet,object) {
+  object=object||{};
+  if(sheet&&sheet._matSupabase){
+    var kind=sheet._matKind,type,record,table,key;
+    if(kind==='exam'){
+      type=String(object.RecordType||'EXAM').toUpperCase();
+      if(type==='ACTIVITY'){record=matSupabaseMapActivityToDb_(object);table='mat_activity_events';key='event_id';}
+      else if(type==='RP_EVENT'||type==='MONTHLY_START'){record=matSupabaseMapLedgerToDb_(object);table='mat_reward_ledger';key='event_key';}
+      else{record=matSupabaseMapExamToDb_(object);table='mat_exam_attempts';key='attempt_id';}
+      matSupabaseUpsert_(table,record,key,true);
+    }else if(kind==='friends')matSupabaseUpsert_('mat_friend_connections',matSupabaseMapFriendToDb_(object),'record_id',true);
+    else if(kind==='likes')matSupabaseUpsert_('mat_site_likes',{
+      visitor_hash:String(object.VisitorHash||''),liked:matSupabaseBool_(object.Liked),
+      created_at:matSupabaseIso_(object.CreatedAt)||new Date().toISOString(),
+      updated_at:matSupabaseIso_(object.UpdatedAt)||new Date().toISOString()},'visitor_hash',false);
+    else if(kind==='redemptions')matSupabaseUpsert_('mat_promo_redemptions',matSupabaseMapRedemptionToDb_(object),'redemption_key',true);
+    else if(kind==='guestRequests')matSupabaseUpsert_('mat_guest_deletion_requests',matSupabaseMapGuestRequestToDb_(object),'request_id',false);
+    else if(kind==='guestAudit')matSupabaseUpsert_('mat_guest_deletion_audit',matSupabaseMapGuestAuditToDb_(object),'event_id',true);
+    else if(kind==='promoGlobal')matSupabaseUpsert_('mat_promo_configs',matSupabaseMapPromoGlobalToDb_(object),'config_key',false);
+    else if(kind==='promoMembers'){
+      record=matSupabaseMapPromoMemberToDb_(object);
+      var old=matSupabaseFindPromoMember_(String(object.UserID||''),record.promo_kind);
+      if(old)matSupabasePatch_('mat_member_promos','id',old.id,record);
+      else matSupabaseUpsert_('mat_member_promos',record,null,false);
+    }
+    return sheet.getLastRow();
+  }
+  if(sheet&&sheet.getName&&sheet.getName()==='Students'){
+    var headers=matHeaders_(sheet);
+    var values=headers.map(function(header){return MAT_SUPABASE_PROFILE_FIELDS_.indexOf(header)>=0&&
+      Object.prototype.hasOwnProperty.call(object,header)?object[header]:'';});
+    var row=sheet.getLastRow()+1;sheet.getRange(row,1,1,headers.length).setValues([values]);
+    matSupabasePersistStudent_(object,object);delete MAT_SUPABASE_CACHE_.mat_user_state;return row;
+  }
+  var realHeaders=matHeaders_(sheet),line=realHeaders.map(function(header){return Object.prototype.hasOwnProperty.call(object,header)?object[header]:'';});
+  var target=sheet.getLastRow()+1;sheet.getRange(target,1,1,realHeaders.length).setValues([line]);return target;
+}
+function matSupabaseFindPromoMember_(userId,kind) {
+  return matSupabaseSelectAll_('mat_member_promos').filter(function(row){
+    return String(row.user_id||'')===String(userId)&&String(row.promo_kind||'MEMBER').toUpperCase()===String(kind||'MEMBER').toUpperCase();
+  }).sort(function(a,b){return String(b.updated_at||'').localeCompare(String(a.updated_at||''));})[0]||null;
+}
+function matSupabaseUpdateVirtualRow_(sheet,row,patch) {
+  var merged=Object.assign({},row,patch||{}),kind=sheet._matKind,record,existing;
+  if(kind==='exam'){
+    var type=String(merged.RecordType||'').toUpperCase();
+    if(type==='ACTIVITY')matSupabaseUpsert_('mat_activity_events',matSupabaseMapActivityToDb_(merged),'event_id',false);
+    else if(type==='RP_EVENT'||type==='MONTHLY_START')matSupabaseUpsert_('mat_reward_ledger',matSupabaseMapLedgerToDb_(merged),'event_key',false);
+    else matSupabaseUpsert_('mat_exam_attempts',matSupabaseMapExamToDb_(merged),'attempt_id',false);
+  }else if(kind==='friends')matSupabaseUpsert_('mat_friend_connections',matSupabaseMapFriendToDb_(merged),'record_id',false);
+  else if(kind==='likes')matSupabaseUpsert_('mat_site_likes',{
+    visitor_hash:String(merged.VisitorHash||''),liked:matSupabaseBool_(merged.Liked),
+    created_at:matSupabaseIso_(merged.CreatedAt)||new Date().toISOString(),
+    updated_at:matSupabaseIso_(merged.UpdatedAt)||new Date().toISOString()},'visitor_hash',false);
+  else if(kind==='redemptions')matSupabaseUpsert_('mat_promo_redemptions',matSupabaseMapRedemptionToDb_(merged),'redemption_key',false);
+  else if(kind==='guestRequests')matSupabaseUpsert_('mat_guest_deletion_requests',matSupabaseMapGuestRequestToDb_(merged),'request_id',false);
+  else if(kind==='guestAudit')matSupabaseUpsert_('mat_guest_deletion_audit',matSupabaseMapGuestAuditToDb_(merged),'event_id',false);
+  else if(kind==='promoGlobal')matSupabaseUpsert_('mat_promo_configs',matSupabaseMapPromoGlobalToDb_(merged),'config_key',false);
+  else if(kind==='promoMembers'){
+    record=matSupabaseMapPromoMemberToDb_(merged);existing=matSupabaseFindPromoMember_(String(merged.UserID||''),record.promo_kind);
+    if(existing)matSupabasePatch_('mat_member_promos','id',existing.id,record);
+    else matSupabaseUpsert_('mat_member_promos',record,null,false);
+  }
+}
+function matUpdateObjectRow_(sheet,rowNumber,patch) {
+  if(!rowNumber||rowNumber<2)throw new Error('Invalid storage row.');
+  patch=patch||{};
+  if(sheet&&sheet._matSupabase){
+    var row=matReadObjects_(sheet)[rowNumber-2];if(!row)throw new Error('Supabase record no longer exists.');
+    if(row._matSource==='legacy'){
+      // First write of a legacy row copies it to Supabase; the source backup remains untouched.
+      if(sheet._matKind==='exam')matAppendObject_(sheet,Object.assign({},row,patch));
+      else if(sheet._matKind==='friends')matAppendObject_(sheet,Object.assign({},row,patch));
+      else if(sheet._matKind==='likes')matAppendObject_(sheet,Object.assign({},row,patch));
+      else if(sheet._matKind==='redemptions')matAppendObject_(sheet,Object.assign({},row,patch));
+      else if(sheet._matKind==='guestRequests')matAppendObject_(sheet,Object.assign({},row,patch));
+      else if(sheet._matKind==='guestAudit')matAppendObject_(sheet,Object.assign({},row,patch));
+      else if(sheet._matKind==='promoGlobal')matAppendObject_(sheet,Object.assign({},row,patch));
+      else if(sheet._matKind==='promoMembers')matAppendObject_(sheet,Object.assign({},row,patch));
+      return;
+    }
+    matSupabaseUpdateVirtualRow_(sheet,row,patch);return;
+  }
+  if(sheet&&sheet.getName&&sheet.getName()==='Students'){
+    var current=matReadObjects_(sheet).find(function(item){return Number(item._rowNumber)===Number(rowNumber);});
+    if(!current)throw new Error('Student profile row not found.');
+    var statePatch={},profilePatch={};
+    Object.keys(patch).forEach(function(key){
+      if(MAT_SUPABASE_PROFILE_FIELDS_.indexOf(key)>=0)profilePatch[key]=patch[key];
+      else if(key!=='CreatedAt')statePatch[key]=patch[key];
+    });
+    if(Object.keys(statePatch).length)matSupabasePersistStudent_(current,statePatch);
+    if(Object.keys(profilePatch).length){
+      var headers=matHeaders_(sheet),range=sheet.getRange(rowNumber,1,1,headers.length),values=range.getValues()[0];
+      headers.forEach(function(header,index){if(Object.prototype.hasOwnProperty.call(profilePatch,header))values[index]=profilePatch[header];});
+      range.setValues([values]);
+    }
+    delete MAT_SUPABASE_CACHE_.mat_user_state;return;
+  }
+  var headers2=matHeaders_(sheet),range2=sheet.getRange(rowNumber,1,1,headers2.length),values2=range2.getValues()[0];
+  headers2.forEach(function(header,index){if(header&&Object.prototype.hasOwnProperty.call(patch,header))values2[index]=patch[header];});
+  range2.setValues([values2]);
+}
+function matDeleteRows_(sheet,rowNumbers) {
+  var rows=Array.from(new Set((rowNumbers||[]).map(Number).filter(function(row){return Number.isInteger(row)&&row>=2;}))).sort(function(a,b){return b-a;});
+  if(sheet&&sheet._matSupabase){rows.forEach(function(row){sheet.deleteRow(row);});return rows.length;}
+  if(sheet&&sheet.getName&&sheet.getName()==='Students'){
+    var objects=matReadObjects_(sheet);
+    var ids=rows.map(function(number){var student=objects.find(function(item){return Number(item._rowNumber)===number;});return student&&String(student.UserID||'');}).filter(Boolean);
+    ids.forEach(matSupabaseDeleteUserOperationalData_);
+  }
+  rows.forEach(function(row){sheet.deleteRow(row);});return rows.length;
+}
+function matSupabaseDeleteVirtualRow_(sheet,rowNumber) {
+  var row=matReadObjects_(sheet)[rowNumber-2];if(!row)return;
+  if(row._matSource==='legacy'){matLegacyDeleteRow_(row);return;}
+  var kind=sheet._matKind;
+  if(kind==='exam'){
+    var type=String(row.RecordType||'').toUpperCase();
+    if(type==='ACTIVITY')matSupabaseDelete_('mat_activity_events','event_id',row.ActivityID);
+    else if(type==='RP_EVENT'||type==='MONTHLY_START')matSupabaseDelete_('mat_reward_ledger','event_key',row.AttemptID);
+    else matSupabaseDelete_('mat_exam_attempts','attempt_id',row.AttemptID);
+  }else if(kind==='friends')matSupabaseDelete_('mat_friend_connections','record_id',row.RecordID);
+  else if(kind==='likes')matSupabaseDelete_('mat_site_likes','visitor_hash',row.VisitorHash);
+  else if(kind==='redemptions')matSupabaseDelete_('mat_promo_redemptions','redemption_key',row.RedemptionID);
+  else if(kind==='guestRequests')matSupabaseDelete_('mat_guest_deletion_requests','request_id',row.RequestID);
+  else if(kind==='guestAudit')matSupabaseDelete_('mat_guest_deletion_audit','event_id',row.EventID);
+  else if(kind==='promoGlobal')matSupabaseDelete_('mat_promo_configs','config_key',row.Key);
+  else if(kind==='promoMembers'){
+    var member=matSupabaseFindPromoMember_(String(row.UserID||''),row._promoKind);
+    if(member)matSupabaseDelete_('mat_member_promos','id',member.id);
+  }
+}
+function matSupabaseDeleteUserOperationalData_(userId) {
+  var uid=String(userId||'').trim();if(!uid)return;
+  var tables=[
+    ['mat_exam_attempts','attempt_id','user_id'],['mat_reward_ledger','event_key','user_id'],
+    ['mat_activity_events','event_id','user_id'],['mat_pb_entries','source_event_key','user_id'],
+    ['mat_user_presence','user_id','user_id'],['mat_rank_history','id','user_id'],
+    ['mat_promo_redemptions','redemption_key','user_id'],['mat_member_promos','id','user_id'],
+    ['mat_idempotency_keys','idempotency_key','user_id'],['mat_guest_deletion_requests','request_id','target_user_id']
+  ];
+  tables.forEach(function(spec){
+    matSupabaseSelectAll_(spec[0]).filter(function(row){return String(row[spec[2]]||'')===uid;})
+      .forEach(function(row){matSupabaseDelete_(spec[0],spec[1],row[spec[1]]);});
+  });
+  ['user_a','user_b','from_user_id','to_user_id'].forEach(function(column){
+    matSupabaseSelectAll_('mat_friend_connections').filter(function(row){return String(row[column]||'')===uid;})
+      .forEach(function(row){matSupabaseDelete_('mat_friend_connections','record_id',row.record_id);});
+  });
+  matSupabaseSelectAll_('mat_activity_events').filter(function(row){return String(row.recipient_user_id||'')===uid;})
+    .forEach(function(row){matSupabaseDelete_('mat_activity_events','event_id',row.event_id);});
+  matSupabaseSelectAll_('mat_guest_deletion_audit').filter(function(row){return String(row.target_user_id||'')===uid;})
+    .forEach(function(row){matSupabaseDelete_('mat_guest_deletion_audit','event_id',row.event_id);});
+  matSupabaseSelectAll_('mat_admin_audit').filter(function(row){return String(row.actor_user_id||'')===uid||String(row.target_user_id||'')===uid;})
+    .forEach(function(row){matSupabaseDelete_('mat_admin_audit','id',row.id);});
+  matSupabaseDelete_('mat_user_state','user_id',uid);
+  matSupabaseDelete_('mat_students','user_id',uid);
+}
+
+function matGetSiteLikesSnapshot_(visitorHash) {
+  var rows=matSupabaseLogicalRows_('likes'),count=0,liked=false;
+  rows.forEach(function(row){if(row.Liked===true||String(row.Liked).toLowerCase()==='true'){count++;if(visitorHash&&String(row.VisitorHash)===String(visitorHash))liked=true;}});
+  return {success:true,count:count,liked:liked};
+}
+function matSiteLikesSnapshot_(visitorHash){return matGetSiteLikesSnapshot_(visitorHash);}
+function matGetSiteLikes_(p){return matGetSiteLikesSnapshot_(matSiteLikeIdentityHash_(p||{}));}
+function matSetSiteLike_(p) {
+  p=p||{};if(typeof p.liked!=='boolean')throw new Error('Like state must be true or false.');
+  var identity=matSiteLikeIdentityHash_(p),current=matSupabaseFindOne_('mat_site_likes','visitor_hash',identity);
+  var legacy=!current?matSupabaseLegacyLogicalRows_('likes').find(function(row){return String(row.VisitorHash)===identity;}):null;
+  if(p.liked||current||legacy){
+    matSupabaseUpsert_('mat_site_likes',{visitor_hash:identity,liked:p.liked,
+      created_at:(current&&current.created_at)||(legacy&&matSupabaseIso_(legacy.CreatedAt))||new Date().toISOString(),
+      updated_at:new Date().toISOString()},'visitor_hash',false);
+  }
+  return matGetSiteLikesSnapshot_(identity);
+}
+function matPromoCountForLimit_(rows,userId,code,period,windowKey) {
+  var hash=matSha256_(String(code||'').trim().toUpperCase());
+  return (rows||[]).filter(function(row){
+    if(String(row.UserID||'').trim()!==String(userId||'').trim())return false;
+    var rowHash=String(row.CodeHash||'').trim();
+    if(rowHash?rowHash!==hash:String(row.Code||'').trim().toUpperCase()!==String(code||'').trim().toUpperCase())return false;
+    var date=row.RedeemedAt?new Date(row.RedeemedAt):null;
+    if(date&&!isNaN(date.getTime()))return matPromoWindowKey_(period,date)===windowKey;
+    return String(row.LimitPeriod||'UNLIMITED').toUpperCase()===period&&String(row.LimitWindow||'ALL')===windowKey;
+  }).length;
+}
+
+function matSupabaseLegacyCounts_() {
+  var profile=MAT_CONFIG.PROFILE_SPREADSHEET_ID,exam=matLegacyReadSheet_(MAT_CONFIG.EXAM_SPREADSHEET_ID,MAT_CONFIG.EXAM_TAB);
+  return {
+    students:matDriveReadObjects_(matGetStudentsSheet_()).length,
+    examAttempts:exam.filter(function(row){return matIsExamRecord_(row);}).length,
+    rewardEvents:exam.filter(function(row){return ['RP_EVENT','MONTHLY_START'].indexOf(String(row.RecordType||'').toUpperCase())>=0;}).length,
+    activityEvents:exam.filter(function(row){return String(row.RecordType||'').toUpperCase()==='ACTIVITY';}).length,
+    friends:matLegacyReadSheet_(profile,MAT_FRIENDS_TAB).length,
+    siteLikes:matLegacyReadSheet_(profile,MAT_SITE_LIKES_TAB).length,
+    promoRedemptions:matLegacyReadSheet_(profile,'PromoRedemptions').length,
+    promoConfigs:matLegacyReadSheet_(profile,'PromoGlobalSettings').length,
+    memberPromos:matLegacyReadSheet_(profile,'PromoMemberSettings').length,
+    guestDeletionRequests:matLegacyReadSheet_(profile,'AdminGuestDeletionRequests').length,
+    guestDeletionAudit:matLegacyReadSheet_(profile,'GuestDeletionAudit').length
+  };
+}
+function MAT_supabaseMigrationPreview() {
+  matSupabaseConfig_();
+  var legacy=matSupabaseLegacyCounts_(),tables=['mat_user_state','mat_exam_attempts','mat_reward_ledger',
+    'mat_activity_events','mat_friend_connections','mat_site_likes','mat_promo_redemptions',
+    'mat_promo_configs','mat_member_promos','mat_guest_deletion_requests','mat_guest_deletion_audit','mat_pb_entries'];
+  var current={};tables.forEach(function(table){current[table]=matSupabaseSelectAll_(table).length;});
+  return {success:true,readOnly:true,legacyDriveRows:legacy,supabaseRows:current,
+    migrationComplete:matSupabaseMigrationComplete_(),driveRowsDeleted:0,
+    nextStep:'Run MAT_supabaseMigrateLegacyData() to copy missing rows and verify; this preview does not write or delete anything.'};
+}
+function matSupabaseMigrationBatch_(table,rows,conflict) {
+  var count=0;
+  for(var i=0;i<rows.length;i+=100)count+=matSupabaseUpsertBatch_(table,rows.slice(i,i+100),conflict,true).length;
+  return count;
+}
+function matSupabaseAssertKeys_(table,column,keys) {
+  var found=Object.create(null);
+  matSupabaseSelectAll_(table).forEach(function(row){found[String(row[column]||'')]=true;});
+  var missing=keys.filter(function(key){return key&&!found[String(key)];});
+  if(missing.length)throw new Error('Migration verification failed for '+table+': '+missing.length+' keys missing; examples '+missing.slice(0,5).join(', '));
+  return {expected:keys.length,verified:keys.length-missing.length,missing:0};
+}
+function MAT_supabaseMigrateLegacyData() {
+  var lock=LockService.getScriptLock();lock.waitLock(30000);
+  try{
+    matSupabaseConfig_();
+    if(matSupabaseMigrationComplete_())return {success:true,alreadyComplete:true,driveRowsDeleted:0};
+    var profile=MAT_CONFIG.PROFILE_SPREADSHEET_ID;
+    var students=matDriveReadObjects_(matGetStudentsSheet_());
+    var legacyExam=matLegacyReadSheet_(MAT_CONFIG.EXAM_SPREADSHEET_ID,MAT_CONFIG.EXAM_TAB);
+    var friends=matLegacyReadSheet_(profile,MAT_FRIENDS_TAB),likes=matLegacyReadSheet_(profile,MAT_SITE_LIKES_TAB);
+    var redemptions=matLegacyReadSheet_(profile,'PromoRedemptions'),global=matLegacyReadSheet_(profile,'PromoGlobalSettings');
+    var members=matLegacyReadSheet_(profile,'PromoMemberSettings'),requests=matLegacyReadSheet_(profile,'AdminGuestDeletionRequests');
+    var audit=matLegacyReadSheet_(profile,'GuestDeletionAudit');
+    var report={success:false,existingSupabaseRowsKept:true,driveRowsDeleted:0,inserted:{},verified:{}};
+
+    var existingStates=matSupabaseSelectAll_('mat_user_state'),stateIds=Object.create(null);
+    existingStates.forEach(function(row){stateIds[String(row.user_id||'')]=true;});
+    var states=students.filter(function(row){return row.UserID&&!stateIds[String(row.UserID)];})
+      .map(function(row){return matSupabaseStateFromLegacy_(row,null);});
+    report.inserted.userState=matSupabaseMigrationBatch_('mat_user_state',states,'user_id');
+
+    var pbRows=[];
+    students.forEach(function(student){
+      var entries=matSupabaseParseJson_(student.PBEntries,[]);
+      if(!Array.isArray(entries))return;
+      entries.forEach(function(entry,index){
+        var amount=Number(entry.amount||entry.value||0);if(!(amount>0))return;
+        var earned=Number(entry.earnedAt||entry.earned_at||Date.now());if(earned<1e12)earned*=1000;
+        var due=Number(entry.convertsAt||entry.converts_at||(earned+2*60*60*1000));if(due<1e12)due*=1000;
+        pbRows.push({user_id:String(student.UserID||''),
+          source_event_key:'LEGACY-PB-'+String(student.UserID||'')+'-'+String(earned)+'-'+index,
+          source_type:'EXAM',source_reference:'legacy-students-pb-entries',amount:amount,
+          lifecycle_status:'PENDING_CONVERSION',earned_at:new Date(earned).toISOString(),
+          converts_at:new Date(due).toISOString(),metadata:{migratedFrom:'Students.PBEntries'}});
+      });
+    });
+    pbRows=pbRows.filter(function(row){return row.user_id;});
+    report.inserted.pbEntries=matSupabaseMigrationBatch_('mat_pb_entries',pbRows,'source_event_key');
+
+    var exams=[],rewardRows=[],activityRows=[];
+    legacyExam.forEach(function(row){
+      var type=String(row.RecordType||'').toUpperCase();
+      if(matIsExamRecord_(row))exams.push(matSupabaseMapExamToDb_(row));
+      else if(type==='RP_EVENT'||type==='MONTHLY_START')rewardRows.push(matSupabaseMapLedgerToDb_(row));
+      else if(type==='ACTIVITY')activityRows.push(matSupabaseMapActivityToDb_(row));
+    });
+    report.inserted.examAttempts=matSupabaseMigrationBatch_('mat_exam_attempts',exams,'attempt_id');
+    report.inserted.rewardEvents=matSupabaseMigrationBatch_('mat_reward_ledger',rewardRows,'event_key');
+    report.inserted.activityEvents=matSupabaseMigrationBatch_('mat_activity_events',activityRows,'event_id');
+    report.inserted.friends=matSupabaseMigrationBatch_('mat_friend_connections',friends.filter(function(row){return row.RecordID;}).map(matSupabaseMapFriendToDb_),'record_id');
+
+    var likeRows=likes.map(function(row){return {
+      visitor_hash:String(row.VisitorHash||''),liked:matSupabaseBool_(row.Liked),
+      created_at:matSupabaseIso_(row.CreatedAt)||new Date().toISOString(),
+      updated_at:matSupabaseIso_(row.UpdatedAt)||new Date().toISOString()
+    };}).filter(function(row){return row.visitor_hash;});
+    report.inserted.siteLikes=matSupabaseMigrationBatch_('mat_site_likes',likeRows,'visitor_hash');
+    report.inserted.promoRedemptions=matSupabaseMigrationBatch_('mat_promo_redemptions',redemptions.map(matSupabaseMapRedemptionToDb_),'redemption_key');
+    report.inserted.promoConfigs=matSupabaseMigrationBatch_('mat_promo_configs',global.map(matSupabaseMapPromoGlobalToDb_),'config_key');
+
+    var present=Object.create(null);
+    matSupabaseSelectAll_('mat_member_promos').forEach(function(row){present[String(row.user_id||'')+':'+String(row.promo_kind||'MEMBER').toUpperCase()]=true;});
+    report.inserted.memberPromos=0;
+    members.forEach(function(row){
+      if(!row.UserID)return;
+      var admin=!!String(row.AdminCode||'').trim()||(row.AdminRewardPB!==''&&row.AdminRewardPB!=null)||
+        (row.AdminLimitCount!==''&&row.AdminLimitCount!=null)||!!String(row.AdminLimitPeriod||'').trim()||
+        (row.AdminEnabled!==''&&row.AdminEnabled!=null);
+      row._promoKind=admin?'ADMIN':'MEMBER';
+      var id=String(row.UserID)+':'+row._promoKind;
+      if(present[id])return;
+      var record=matSupabaseMapPromoMemberToDb_(row);
+      matSupabaseUpsert_('mat_member_promos',record,null,false);
+      present[id]=true;report.inserted.memberPromos++;
+    });
+    report.inserted.guestDeletionRequests=matSupabaseMigrationBatch_('mat_guest_deletion_requests',requests.filter(function(row){return row.RequestID;}).map(matSupabaseMapGuestRequestToDb_),'request_id');
+    report.inserted.guestDeletionAudit=matSupabaseMigrationBatch_('mat_guest_deletion_audit',audit.filter(function(row){return row.EventID;}).map(matSupabaseMapGuestAuditToDb_),'event_id');
+
+    report.verified.userState=matSupabaseAssertKeys_('mat_user_state','user_id',students.map(function(row){return String(row.UserID||'');}).filter(Boolean));
+    report.verified.examAttempts=matSupabaseAssertKeys_('mat_exam_attempts','attempt_id',exams.map(function(row){return row.attempt_id;}));
+    report.verified.rewardEvents=matSupabaseAssertKeys_('mat_reward_ledger','event_key',rewardRows.map(function(row){return row.event_key;}));
+    report.verified.activityEvents=matSupabaseAssertKeys_('mat_activity_events','event_id',activityRows.map(function(row){return row.event_id;}));
+    report.verified.friends=matSupabaseAssertKeys_('mat_friend_connections','record_id',friends.map(function(row){return String(row.RecordID||'');}).filter(Boolean));
+    report.verified.siteLikes=matSupabaseAssertKeys_('mat_site_likes','visitor_hash',likeRows.map(function(row){return row.visitor_hash;}));
+    report.verified.promoRedemptions=matSupabaseAssertKeys_('mat_promo_redemptions','redemption_key',redemptions.map(matSupabaseMapRedemptionToDb_).map(function(row){return row.redemption_key;}));
+    report.verified.promoConfigs=matSupabaseAssertKeys_('mat_promo_configs','config_key',global.map(function(row){return String(row.Key||'GLOBAL');}));
+    report.verified.guestDeletionRequests=matSupabaseAssertKeys_('mat_guest_deletion_requests','request_id',requests.map(function(row){return String(row.RequestID||'');}).filter(Boolean));
+    report.verified.guestDeletionAudit=matSupabaseAssertKeys_('mat_guest_deletion_audit','event_id',audit.map(function(row){return String(row.EventID||'');}).filter(Boolean));
+    var memberKeys=members.filter(function(row){return row.UserID;}).map(function(row){
+      var admin=!!String(row.AdminCode||'').trim()||(row.AdminRewardPB!==''&&row.AdminRewardPB!=null)||
+        (row.AdminLimitCount!==''&&row.AdminLimitCount!=null)||!!String(row.AdminLimitPeriod||'').trim()||
+        (row.AdminEnabled!==''&&row.AdminEnabled!=null);
+      return String(row.UserID)+':'+(admin?'ADMIN':'MEMBER');
+    });
+    var memberPresent=Object.create(null);
+    matSupabaseSelectAll_('mat_member_promos').forEach(function(row){memberPresent[String(row.user_id||'')+':'+String(row.promo_kind||'MEMBER').toUpperCase()]=true;});
+    var missingMember=memberKeys.filter(function(key){return !memberPresent[key];});
+    if(missingMember.length)throw new Error('Promo member migration verification failed: '+missingMember.length+' entries missing.');
+
+    // Completion marker is set only after all source keys pass verification.
+    var marker={state_key:'mat_storage_migration_v1',state_value:{
+      completed:true,completed_at:new Date().toISOString(),source:'Google Drive legacy operational sheets',
+      version:'2026.12.19.3',drive_rows_deleted:0,inserted:report.inserted,verified:report.verified
+    },updated_at:new Date().toISOString(),updated_by:'Apps Script migration'};
+    matSupabaseUpsert_('mat_system_state',marker,'state_key',false);
+    delete MAT_SUPABASE_CACHE_.mat_system_state;
+    report.success=true;report.migrationComplete=true;
+    report.message='Legacy operational rows copied and verified. No Drive rows were deleted.';
+    return report;
+  }finally{lock.releaseLock();}
+}
+
+/** Optional read-only diagnostic after migration or deploy. */
+function MAT_supabaseStorageHealth() {
+  var preview=MAT_supabaseMigrationPreview();
+  var required=['mat_user_state','mat_exam_attempts','mat_reward_ledger','mat_activity_events',
+    'mat_friend_connections','mat_site_likes','mat_promo_redemptions','mat_promo_configs',
+    'mat_member_promos','mat_guest_deletion_requests','mat_guest_deletion_audit'];
+  var missing=required.filter(function(table){return !Object.prototype.hasOwnProperty.call(preview.supabaseRows,table);});
+  return {success:!missing.length,apiVersion:MAT_API_VERSION,migrationComplete:preview.migrationComplete,
+    requiredTables:required.length,missingTables:missing,driveOperationalDataDeleted:0,
+    storage:{students:'Google Drive Students profile/identity only',operational:'Supabase'}};
 }
