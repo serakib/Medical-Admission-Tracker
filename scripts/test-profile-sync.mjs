@@ -57,6 +57,8 @@ assert.match(backend, /matRankPromotionZoneThreshold_\(mainStart\)/,
   'Immediate Monthly Rank promotion must use the configured Promotion Zone threshold.');
 assert.match(backend, /matApplyPeriodRankPromotion_\(student, weeklyRPByUser\[uid\], monthlyRPByUser\[uid\]\)/,
   'Committed RP ledger events must trigger immediate Weekly and Monthly promotions.');
+assert.match(backend, /const alreadyInCurrentMonth = String\(s\.MonthlyRankPeriodStart\|\|'\'\)===monthStart/,
+  'The scheduled monthly reset must preserve promotions already earned after the month boundary.');
 assert.match(backend, /function processMonthlyRankHardReset\(\)/,
   'Monthly rank progression must have its own hard reset.');
 assert.match(backend, /function matGetWeeklyRPByUser_[\s\S]*?dateKey < weekStart/,
