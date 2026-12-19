@@ -3611,7 +3611,11 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
           }
           return;
         }
-        if (action.dataset.medAction === 'rules') {\n          var activeLeaderboard = document.getElementById('view-leaderboard');\n          if (activeLeaderboard && !activeLeaderboard.classList.contains('hidden')) renderLeaderboardSpecificInfo_();\n          showOverlay('med-rules-modal');\n        }
+        if (action.dataset.medAction === 'rules') {
+          var activeLeaderboard = document.getElementById('view-leaderboard');
+          if (activeLeaderboard && !activeLeaderboard.classList.contains('hidden')) renderLeaderboardSpecificInfo_();
+          showOverlay('med-rules-modal');
+        }
         else if (action.dataset.medAction === 'streak') {
           var progress = {};
           try { progress = typeof app.getAccountProgress === 'function' ? app.getAccountProgress() : {}; } catch (_) {}
