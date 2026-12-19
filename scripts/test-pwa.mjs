@@ -48,7 +48,7 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v9/);
+assert.match(worker, /shell-v10/);
 assert.match(worker, /data-v2/);
 assert.ok(worker.includes('STATIC_FILE_RE'));
 assert.ok(worker.includes('discoverAppAssets'));
