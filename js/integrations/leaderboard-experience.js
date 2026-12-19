@@ -1089,6 +1089,7 @@
     if (avatar) {
       avatar.innerHTML = avatarMarkupHTML;
       avatar.classList.toggle('has-image', /<img/i.test(avatarMarkupHTML));
+      avatar.classList.toggle('mat-admin-frame', row.isAdmin === true);
       avatar.classList.toggle('mat-subscriber-frame', row.isSubscriber === true && row.isAdmin !== true);
     }
     const write = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
