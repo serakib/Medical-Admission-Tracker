@@ -53,7 +53,7 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v11/);
+assert.match(worker, /shell-v12/);
 assert.match(worker, /data-v2/);
 assert.ok(worker.includes('STATIC_FILE_RE'));
 assert.ok(worker.includes('discoverAppAssets'));
@@ -99,6 +99,12 @@ assert.match(tools, /med_answered_questions_/);
 assert.doesNotMatch(tools, /med_sheet_guest_token_v1|firebaseConfig|password.*export/i,
   'Progress backup must not include credentials or Firebase secrets.');
 
+assert.match(globalLeague, /function renderLeaderboardSpecificInfo_\(\)/,
+  'Leaderboard info must render content for the currently selected leaderboard.');
+assert.match(globalLeague, /monthly: \{[\s\S]*?weekly: \{[\s\S]*?friends: \{/,
+  'Leaderboard info must have separate Monthly, Weekly and Friends content.');
+assert.match(globalLeague, /activeLeaderboard && !activeLeaderboard\.classList\.contains\('hidden'\)\) renderLeaderboardSpecificInfo_\(\)/,
+  'The info button must load context-specific content when Leaderboard is active.');
 assert.match(globalLeague, /var showWeeklyTimers = selectedPeriod === 'weekly'/,
   'Weekly and Monthly views must explicitly select the Weekly timer group.');
 assert.match(globalLeague, /var showMonthlyTimers = selectedPeriod === 'monthly'/,
