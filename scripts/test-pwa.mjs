@@ -80,7 +80,7 @@ assert.match(pwaScript, /setInterval/);
 assert.match(app, /startBackgroundQuestionRefresh/);
 assert.match(app, /refreshQuestionBankInBackground/);
 assert.match(app, /X-MAT-Background-Refresh/);
-assert.match(html, /minimumDisplayMs\s*=\s*3000/);
+assert.match(html, /minimumDisplayMs\s*=\s*0/, 'Startup splash must close immediately after app readiness.');
 assert.match(html, /setInterval\(updateProgress,\s*120\)/);
 assert.match(app, /this\.__initialQuestionBankPromise\s*=\s*this\.loadQuestionBank\(\)/);
 assert.match(app, /matDocumentAssetsReady\.then\(\(\) => window\.dispatchEvent\(new Event\('medical-app-ready'\)\)\)/);
