@@ -168,7 +168,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     else if (typeof AbortController !== 'undefined') {
       requestController = new AbortController();
       init.signal = requestController.signal;
-      requestTimeout = setTimeout(function () { requestController.abort(); }, 60000);
+      requestTimeout = setTimeout(function () { requestController.abort(); }, 25000);
     }
     if (method === 'GET') {
       var params = new URLSearchParams();
@@ -2601,7 +2601,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       );
       setLeaderboardRefreshBusy(false);
       setBackgroundSyncIndicator(false, false);
-    }, 60000);
+    }, 25000);
     try {
       // Public leaderboard fetch does not wait for Firebase or Guest identity sync.
       if (app.authStateResolved && (app.authUser || getGuestToken())) {
@@ -2643,7 +2643,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         requestTimeoutId = setTimeout(function () {
           requestTimedOut = true;
           if (requestController) requestController.abort();
-          reject(new Error('Leaderboard request timed out after 60 seconds.'));
+          reject(new Error('Leaderboard request timed out after 25 seconds.'));
         }, 60000);
       });
       var response;
@@ -3486,7 +3486,6 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
             friendActionButton.classList.add('is-success');
             friendActionButton.setAttribute('aria-label', 'Friend request cancelled successfully');
             setFriendActionStatus(successText, false);
-            await new Promise(function (resolve) { setTimeout(resolve, 1800); });
           }
           // Friend mutations already apply the backend's authoritative connection snapshot.
           // Reuse it instead of forcing a second read that can race and revert the new state.
