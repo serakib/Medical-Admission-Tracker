@@ -68,6 +68,14 @@
 @keyframes site-feedback-heart-enlarge { 0% { transform: scale(.5); } 100% { transform: scale(1.2); } }
 .site-feedback-message-label { margin: 0 0 8px; color: #1e293b; font-size: 1rem; font-weight: 750; }
 .site-feedback-form { display: flex; flex-direction: column; min-height: 0; }
+.site-feedback-contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.site-feedback-field { display: flex; flex-direction: column; min-width: 0; gap: 7px; }
+.site-feedback-field:last-child { grid-column: 1 / -1; }
+.site-feedback-field .site-feedback-message-label { margin: 0; }
+.site-feedback-field .site-feedback-message-label span { color: #64748b; font-size: .78em; font-weight: 500; }
+.site-feedback-field input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 10px 13px; border: 1px solid #cbd5e1; border-radius: 10px; outline: none; background: #f8fafc; color: #172033; font: inherit; font-size: .95rem; }
+.site-feedback-field input::placeholder { color: #64748b; }
+.site-feedback-field input:focus { border-color: #64748b; box-shadow: 0 0 0 2px rgba(100,116,139,.18); }
 .site-feedback-form textarea {
   width: 100%; min-width: 0; min-height: 188px; box-sizing: border-box; padding: 16px 18px;
   border: 1px solid #cbd5e1; border-radius: 10px; outline: none; resize: vertical; background: #f8fafc;
@@ -113,6 +121,12 @@ html.dark .site-feedback-rating-option[aria-checked="true"], body.dark .site-fee
 html[data-theme="dark"] .site-feedback-rating-option[aria-checked="true"], body[data-theme="dark"] .site-feedback-rating-option[aria-checked="true"] { background: #064e3b; color: #a7f3d0; }
 html.dark .site-feedback-message-label, body.dark .site-feedback-message-label,
 html[data-theme="dark"] .site-feedback-message-label, body[data-theme="dark"] .site-feedback-message-label { color: #e2e8f0; }
+html.dark .site-feedback-field input, body.dark .site-feedback-field input,
+html[data-theme="dark"] .site-feedback-field input, body[data-theme="dark"] .site-feedback-field input { border-color: #475569; background: #0b0f16; color: #f8fafc; }
+html.dark .site-feedback-field input::placeholder, body.dark .site-feedback-field input::placeholder,
+html[data-theme="dark"] .site-feedback-field input::placeholder, body[data-theme="dark"] .site-feedback-field input::placeholder { color: #94a3b8; }
+html.dark .site-feedback-field .site-feedback-message-label span, body.dark .site-feedback-field .site-feedback-message-label span,
+html[data-theme="dark"] .site-feedback-field .site-feedback-message-label span, body[data-theme="dark"] .site-feedback-field .site-feedback-message-label span { color: #94a3b8; }
 html.dark .site-feedback-form textarea, body.dark .site-feedback-form textarea,
 html[data-theme="dark"] .site-feedback-form textarea, body[data-theme="dark"] .site-feedback-form textarea {
   border-color: #475569; background: #0b0f16; color: #f8fafc;
@@ -138,6 +152,8 @@ html[data-theme="dark"] .site-feedback-like-status.is-error, body[data-theme="da
   .site-feedback-dialog { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 18px; }
   .site-feedback-header { min-height: 64px; padding: 12px 16px; }
   .site-feedback-body { padding: 18px 16px; }
+  .site-feedback-contact-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .site-feedback-field:last-child { grid-column: auto; }
   .site-feedback-rating { margin-bottom: 18px; }
   .site-feedback-rating-option { gap: 7px; padding: 7px 2px; font-size: .76rem; }
   .site-feedback-rating-option svg { width: 24px; height: 24px; }
