@@ -3687,3 +3687,17 @@ html.dark .mat-option-analysis__prep p { color: #d7e2ee; }
 #student-profile-avatar.mat-subscriber-frame{
   overflow:hidden!important;
 }
+
+
+/* Role markers belong after the profile name, never on top of the avatar. */
+.mat-subscriber-frame::after,
+.mat-admin-frame::after,
+#student-profile-avatar.mat-subscriber-frame::after,
+#student-profile-avatar.mat-admin-frame::after{content:none!important;display:none!important}
+.mat-role-name-badge{display:inline-flex!important;align-items:center;justify-content:center;vertical-align:middle;flex:0 0 auto;width:17px;height:17px;margin-inline-start:5px;border-radius:50%;font-size:9px;line-height:1;box-sizing:border-box}
+.mat-role-name-badge.mat-role-admin{color:#dbeafe;background:linear-gradient(145deg,#1d4ed8,#0f2c66);border:1px solid #93c5fd;box-shadow:0 1px 5px rgba(37,99,235,.28)}
+.mat-role-name-badge.mat-role-subscriber{color:#68420c;background:linear-gradient(145deg,#fff2bd,#d5a13a);border:1px solid #e6c36d;box-shadow:0 1px 5px rgba(174,124,28,.24)}
+#profile-name,#account-profile-name,#student-profile-name{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 2px}
+#leaderboard-body .leader-person b{display:inline-flex!important;align-items:center;flex-wrap:wrap;gap:0 2px}
+.podium-card strong{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 2px}
+.mat-friend-search-copy>strong{display:flex;align-items:center;flex-wrap:wrap;gap:0 2px}
