@@ -10,9 +10,10 @@ const supabase = createClient(
   { auth: { persistSession: false, autoRefreshToken: false } }
 );
 const firebaseJwks = createRemoteJWKSet(new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"));
-const allowedOrigin = (origin: string) => origin === "https://serakib.github.io" || /^https:\/\/localhost(?::\d+)?$/.test(origin);
+const PRIMARY_ORIGIN = "https://medical-admission-tracker.pages.dev";
+const allowedOrigin = (origin: string) => origin === PRIMARY_ORIGIN || origin === "https://serakib.github.io" || /^https:\/\/localhost(?::\d+)?$/.test(origin);
 const cors = (origin: string) => ({
-  "Access-Control-Allow-Origin": allowedOrigin(origin) ? origin : "https://serakib.github.io",
+  "Access-Control-Allow-Origin": allowedOrigin(origin) ? origin : PRIMARY_ORIGIN,
   "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
   "Access-Control-Allow-Headers": "authorization,content-type,apikey,x-client-info",
   "Access-Control-Max-Age": "86400",
