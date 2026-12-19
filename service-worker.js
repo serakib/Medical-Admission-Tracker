@@ -5,7 +5,7 @@
  */
 const CACHE_PREFIX = 'mat-pwa-';
 const SHELL_CACHE = CACHE_PREFIX + 'shell-v18';
-const DATA_CACHE = CACHE_PREFIX + 'data-v5';
+const DATA_CACHE = CACHE_PREFIX + 'data-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
