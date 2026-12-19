@@ -212,8 +212,8 @@ try {
     'The main application never created window.app. Inspect browser errors and failed requests above.');
   assert.equal(appState.loaderVisible, false,
     'The initial splash overlay remained visible after startup or its recovery timeout.');
-  assert.ok(splashDurationMs >= 2900,
-    'The startup splash must remain visible for approximately three seconds; observed ' + splashDurationMs + 'ms.');
+  assert.ok(splashDurationMs < 2900,
+    'The startup splash should close without an artificial three-second delay; observed ' + splashDurationMs + 'ms.');
   assert.equal(questionRequestWasPendingAtSplashExit, true,
     'The startup splash should close while the deliberately delayed Question Bank request is still pending.');
   assert.equal(appState.questionBankLoaded, true,
