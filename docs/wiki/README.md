@@ -33,7 +33,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/addin
 
 ## 🔗 Project links
 
-- [Live Website](https://serakib.github.io/Medical-Admission-Tracker/)
+- [Live Website](https://medical-admission-tracker.pages.dev/)
 - [GitHub Repository](https://github.com/serakib/Medical-Admission-Tracker)
 - [Issues & Feedback](https://github.com/serakib/Medical-Admission-Tracker/issues)
 - [Security Policy](../../.github/SECURITY.md)
