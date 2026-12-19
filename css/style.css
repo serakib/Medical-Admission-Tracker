@@ -3636,3 +3636,54 @@ html.dark .mat-option-analysis__prep p { color: #d7e2ee; }
 
 /* Keep subscriber-only star badges hidden for non-subscribers. */
 .mat-subscriber-profile-badge.hidden{display:none!important}
+
+
+/* Leaderboard avatar frame containment: the portrait must never escape its frame. */
+#leaderboard-podium .podium-avatar,
+#leaderboard-list .leader-avatar,
+#leaderboard-friend-search-results .mat-friend-search-avatar,
+#student-profile-avatar,
+#view-profile .profile-avatar,
+#view-account .profile-avatar{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden!important;
+  border-radius:50%!important;
+  box-sizing:border-box;
+}
+#leaderboard-podium .podium-avatar img,
+#leaderboard-list .leader-avatar img,
+#leaderboard-friend-search-results .mat-friend-search-avatar img,
+#student-profile-avatar img,
+#view-profile .profile-avatar img,
+#view-account .profile-avatar img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%);
+}
+#leaderboard-podium .podium-avatar.mat-admin-frame::after,
+#leaderboard-podium .podium-avatar.mat-subscriber-frame::after,
+#leaderboard-list .leader-avatar.mat-admin-frame::after,
+#leaderboard-list .leader-avatar.mat-subscriber-frame::after,
+#leaderboard-friend-search-results .mat-friend-search-avatar.mat-admin-frame::after,
+#leaderboard-friend-search-results .mat-friend-search-avatar.mat-subscriber-frame::after,
+#student-profile-avatar.mat-admin-frame::after,
+#student-profile-avatar.mat-subscriber-frame::after{
+  right:1px!important;
+  top:1px!important;
+}
+#leaderboard-podium .podium-avatar.mat-admin-frame,
+#leaderboard-podium .podium-avatar.mat-subscriber-frame,
+#leaderboard-list .leader-avatar.mat-admin-frame,
+#leaderboard-list .leader-avatar.mat-subscriber-frame,
+#leaderboard-friend-search-results .mat-friend-search-avatar.mat-admin-frame,
+#leaderboard-friend-search-results .mat-friend-search-avatar.mat-subscriber-frame,
+#student-profile-avatar.mat-admin-frame,
+#student-profile-avatar.mat-subscriber-frame{
+  overflow:hidden!important;
+}
