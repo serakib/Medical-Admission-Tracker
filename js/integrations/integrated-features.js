@@ -2761,7 +2761,6 @@
           }
 
           setAvatarSaveFeedback(finalMessage, publicState);
-          await new Promise(resolve => window.setTimeout(resolve, 700));
           pendingAvatarSource = null;
           pendingAvatarConfig = null;
           avatarPickerExpanded = false;
