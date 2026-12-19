@@ -463,7 +463,7 @@ function setupBackend() {
     notificationLimit: MAT_CONFIG.ACTIVITY_DAILY_LIMIT,
     activityQueue: 'Persistent FIFO queue stored in ExamAttempts rows',
     weeklyRankReview: 'Sunday-Friday daily Promotion Zone review using current-week RP; Saturday about 01:00 Asia/Dhaka unconditionally resets every existing account to Bronze V and 0 current RP, regardless of Safe Zone; lifetime XP, TotalRP, PB, streaks and history are preserved',
-    monthlyRankReview: 'Runs on the first day of each month at about 01:00 Asia/Dhaka; checks the previous month Safe Zone for the whole Main Rank and demotes at most one Main Rank; no Promotion Zone',
+    monthlyRankReview: 'Runs every Saturday at about 02:00 Asia/Dhaka; checks current-month RP against the Monthly Safe Zone and demotes at most one Main Rank when below threshold; no Promotion Zone. Monthly leaderboard data hard-resets at the month boundary.',
     monthlyActivityCleanup: 'Runs on the first day of each month at about 02:00 Asia/Dhaka; deletes only ACTIVITY log/notification rows from prior months. Student profiles, balances, exam history, friendships, and RP ledgers are preserved.'
   };
   Logger.log(JSON.stringify(result, null, 2));
