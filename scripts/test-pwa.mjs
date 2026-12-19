@@ -145,4 +145,4 @@ assert.ok(styles.includes('.mat-option-analysis__prep'), 'Topic revision notes m
 
 assert.ok(styles.includes('.mat-subscriber-frame'), 'Subscriber avatars must use a gold frame.');
 assert.ok(styles.includes('.mat-subscriber-profile-badge'), 'Subscriber profile badge must use compact icon styling.');
-assert.ok(!league.includes('> Subscriber</span>'), 'Subscriber must not be shown as a large text label.');
+assert.ok(!globalLeague.includes('> Subscriber</span>'), 'Subscriber must not be shown as a large text label.');
