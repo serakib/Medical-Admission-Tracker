@@ -3343,3 +3343,46 @@ body:not(.lang-en) :is(p, li, label, summary, blockquote, dd, dt, figcaption) {
     align-items: end;
   }
 }
+
+
+/* Mobile readability: let real content wrap instead of clipping into a single line. */
+@media (max-width: 767px) {
+  main .view-section,
+  main .view-section > *,
+  main .view-section :is(section, article, div, form, fieldset, label) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  main .view-section :is(h1, h2, h3, h4, p, li, label, small, strong, span, a, button, summary, dd, dt) {
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-wrap: pretty;
+  }
+  main .view-section :is(button, a) {
+    white-space: normal;
+  }
+  #mat-notification-center .mat-notification-item-head {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 4px 8px !important;
+  }
+  #mat-notification-center .mat-notification-item-head strong {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+  }
+  #mat-notification-center .mat-notification-item-head time {
+    white-space: normal !important;
+    margin-left: 0 !important;
+  }
+  #view-exchange,
+  #view-redemption-center {
+    padding-inline: 12px;
+  }
+  #view-exchange .section-hero,
+  #view-redemption-center .section-hero {
+    padding-inline: 4px;
+  }
+}
