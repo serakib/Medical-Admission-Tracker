@@ -5372,6 +5372,7 @@ function MAT_supabaseMigrateLegacyData() {
     report.inserted.guestDeletionAudit=matSupabaseMigrationBatch_('mat_guest_deletion_audit',audit.filter(function(row){return row.EventID;}).map(matSupabaseMapGuestAuditToDb_),'event_id');
 
     report.verified.userState=matSupabaseAssertKeys_('mat_user_state','user_id',students.map(function(row){return String(row.UserID||'');}).filter(Boolean));
+    report.verified.pbEntries=matSupabaseAssertKeys_('mat_pb_entries','source_event_key',pbRows.map(function(row){return row.source_event_key;}));
     report.verified.examAttempts=matSupabaseAssertKeys_('mat_exam_attempts','attempt_id',exams.map(function(row){return row.attempt_id;}));
     report.verified.rewardEvents=matSupabaseAssertKeys_('mat_reward_ledger','event_key',rewardRows.map(function(row){return row.event_key;}));
     report.verified.activityEvents=matSupabaseAssertKeys_('mat_activity_events','event_id',activityRows.map(function(row){return row.event_id;}));
@@ -5415,4 +5416,19 @@ function MAT_supabaseStorageHealth() {
   return {success:!missing.length,apiVersion:MAT_API_VERSION,migrationComplete:preview.migrationComplete,
     requiredTables:required.length,missingTables:missing,driveOperationalDataDeleted:0,
     storage:{students:'Google Drive Students profile/identity only',operational:'Supabase'}};
+}
+
+
+/* Keep monthly activity cleanup on the same Supabase credential/config path. */
+function matSupabaseRpc_(name,args) {
+  return matSupabaseRequest_('post','rpc/'+name,'',args||{},'return=representation');
+}
+function cleanupMonthlyActivityLogs() {
+  var deleted=matSupabaseRpc_('mat_cleanup_monthly_activity_events',{});
+  if(Array.isArray(deleted))deleted=deleted.length?deleted[0]:0;
+  if(deleted&&typeof deleted==='object')deleted=deleted.mat_cleanup_monthly_activity_events||deleted.result||0;
+  return {
+    success:true,storage:'Supabase',deletedActivityEvents:Number(deleted||0),
+    legacySheetRowsDeleted:0,preservedPendingEvents:true,preservedUserAndExamData:true
+  };
 }
