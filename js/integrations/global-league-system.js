@@ -2211,15 +2211,6 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (target <= now.getTime()) target += 7 * 86400000;
     return target;
   }
-  function matNextDhakaMonthlyWeeklyReview_() {
-    var now = new Date();
-    var today = dhakaDateParts(now);
-    var todayUtc = new Date(Date.UTC(today.year, today.month - 1, today.day));
-    var daysUntilSaturday = (6 - todayUtc.getUTCDay() + 7) % 7;
-    var target = Date.UTC(today.year, today.month - 1, today.day + daysUntilSaturday, -4, 0, 0); // Saturday 02:00 Asia/Dhaka
-    if (target <= now.getTime()) target += 7 * 86400000;
-    return target;
-  }
   function renderMonthlyCountdown() {
     var monthlyNote = document.getElementById('leaderboard-month-countdown');
     if (!monthlyNote) return;
@@ -2260,7 +2251,11 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     startLeaderboardNoteClock();
     var note = document.getElementById('leaderboard-period-note');
     if (!note) return;
-    note.classList.toggle('hidden', selectedPeriod !== 'weekly');
+    var showWeeklyTimers = selectedPeriod === 'weekly';
+    note.classList.toggle('hidden', !showWeeklyTimers);
+    note.hidden = !showWeeklyTimers;
+    note.setAttribute('aria-hidden', showWeeklyTimers ? 'false' : 'true');
+    note.style.setProperty('display', showWeeklyTimers ? 'flex' : 'none', 'important');
     var monthlyNote = document.getElementById('leaderboard-month-countdown');
     if (!monthlyNote) {
       monthlyNote = document.createElement('div');
@@ -2268,8 +2263,12 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       monthlyNote.className = 'leaderboard-week-countdown';
       note.parentNode.insertBefore(monthlyNote, note.nextSibling);
     }
-    monthlyNote.classList.toggle('hidden', selectedPeriod !== 'monthly');
-    if (selectedPeriod === 'monthly') renderMonthlyCountdown();
+    var showMonthlyTimers = selectedPeriod === 'monthly';
+    monthlyNote.classList.toggle('hidden', !showMonthlyTimers);
+    monthlyNote.hidden = !showMonthlyTimers;
+    monthlyNote.setAttribute('aria-hidden', showMonthlyTimers ? 'false' : 'true');
+    monthlyNote.style.setProperty('display', showMonthlyTimers ? 'flex' : 'none', 'important');
+    if (showMonthlyTimers) renderMonthlyCountdown();
 
     var toolbarActions = document.querySelector('#view-leaderboard .leaderboard-toolbar-actions');
     var refreshButton = document.querySelector('#view-leaderboard #leaderboard-refresh-button') || document.querySelector('#view-leaderboard button[onclick*="loadLeaderboard"]');
