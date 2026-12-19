@@ -254,10 +254,13 @@
         };
 
         let app, db, auth;
+        let authPersistenceReady = Promise.resolve();
         try {
             app = initializeApp(firebaseConfig);
             db = getFirestore(app);
             auth = getAuth(app);
+            // Same-origin LOCAL persistence lets the main MAT app read this exact session.
+            authPersistenceReady = setPersistence(auth, browserLocalPersistence);
         } catch (e) {
             console.error("Firebase initialization error:", e);
         }
@@ -420,11 +423,8 @@
             document.getElementById('redirectStatus').classList.remove('hidden');
 
             setTimeout(() => {
-                if (window.parent && window.parent !== window) {
-                    window.parent.postMessage({ type: 'MEDICAL_AUTH_SUCCESS', status: 'authenticated' }, '*');
-                } else {
-                    window.location.href = "https://medical-admission-tracker.pages.dev/";
-                }
+                // /login/ shares this origin's Firebase LOCAL session with the MAT app.
+                window.location.replace(new URL("../", window.location.href).href);
             }, 1800);
         }
 
