@@ -892,9 +892,10 @@
     const editorHost = document.getElementById('student-profile-own-editor');
     if (!endpoint || !targetId || !lastActive || !noteHost || !detailsHost || !editorHost) return;
     lastActive.textContent = 'Last Active: তথ্য আনা হচ্ছে…';
-    noteHost.innerHTML = '';
-    detailsHost.innerHTML = '';
+    noteHost.innerHTML = '<p class="text-sm text-sky-600 dark:text-sky-300" role="status" aria-live="polite"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Public Profile loading…</p>';
+    detailsHost.innerHTML = '<p class="text-sm text-sky-600 dark:text-sky-300" role="status" aria-live="polite"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Profile information loading…</p>';
     editorHost.innerHTML = '';
+
     const response = await fetch(endpoint, {
       method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'follow',
       headers: { 'Accept': 'application/json,text/plain,*/*', 'Content-Type': 'text/plain;charset=utf-8' },
@@ -941,6 +942,7 @@
       return;
     }
     let ownProfile = null;
+    if (isLatestLoad()) editorHost.innerHTML = '<p class="text-sm text-sky-600 dark:text-sky-300" role="status" aria-live="polite"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Profile & Privacy settings loading…</p>';
     try {
       const ownResponse = await friendApi('getProfile');
       ownProfile = ownResponse.user || null;
@@ -976,7 +978,13 @@
       event.preventDefault();
       const button = privacyForm.querySelector('button');
       const status = privacyForm.querySelector('.privacy-status');
+      const originalLabel = button.dataset.originalLabel || button.textContent.trim() || 'Save Profile & Privacy';
+      button.dataset.originalLabel = originalLabel;
       button.disabled = true;
+      button.setAttribute('aria-busy','true');
+      button.innerHTML = 'Saving… <i class="fa-solid fa-spinner fa-spin ml-1" aria-hidden="true"></i>';
+      status.className = 'privacy-status text-xs text-sky-600 dark:text-sky-300';
+      status.textContent = 'Profile & Privacy settings save হচ্ছে…';
       try {
         const profileApi = window.MedGlobalLeague;
         if (!profileApi || typeof profileApi.updateProfile !== 'function') {
@@ -992,11 +1000,18 @@
           statusExpiresAt: privacyForm.elements.statusExpiresAt.value ? new Date(privacyForm.elements.statusExpiresAt.value).toISOString() : '',
           showStudySummary: privacyForm.elements.showStudySummary.checked
         });
-        status.textContent = 'আপনার Profile ও Privacy settings সংরক্ষিত হয়েছে।';
+        status.className = 'privacy-status text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+        status.textContent = 'Profile ও Privacy settings সংরক্ষিত হয়েছে ✓';
         editorHost.dataset.editorOpen = 'false';
         await loadStudentPublicDetails(row);
-      } catch (error) { status.textContent = error.message || 'Save করা যায়নি।'; }
-      finally { button.disabled = false; }
+      } catch (error) {
+        status.className = 'privacy-status text-xs font-semibold text-red-600 dark:text-red-400';
+        status.textContent = error.message || 'Save করা যায়নি।';
+      } finally {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+        button.textContent = originalLabel;
+      }
     });
     const noteForm = editorHost.querySelector('#student-profile-note-form');
     noteForm.elements.note.value = profile.note || '';
@@ -1006,12 +1021,26 @@
       const status = noteForm.querySelector('.note-status');
       const note = noteForm.elements.note.value.trim();
       if (!note) { status.textContent = 'Note লিখুন।'; return; }
+      const originalLabel = button.dataset.originalLabel || button.textContent.trim() || 'Share Note';
+      button.dataset.originalLabel = originalLabel;
       button.disabled = true;
+      button.setAttribute('aria-busy','true');
+      button.innerHTML = 'Sharing… <i class="fa-solid fa-spinner fa-spin ml-1" aria-hidden="true"></i>';
+      status.className = 'note-status text-xs text-sky-600 dark:text-sky-300';
+      status.textContent = 'আপনার Note share হচ্ছে…';
       try {
         await friendApi('publishProfileNote', { note });
+        status.className = 'note-status text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+        status.textContent = 'Note share হয়েছে ✓';
         await loadStudentPublicDetails(row);
-      } catch (error) { status.textContent = error.message || 'Note share করা যায়নি।'; }
-      finally { button.disabled = false; }
+      } catch (error) {
+        status.className = 'note-status text-xs font-semibold text-red-600 dark:text-red-400';
+        status.textContent = error.message || 'Note share করা যায়নি।';
+      } finally {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+        button.textContent = originalLabel;
+      }
     });
   }
 
