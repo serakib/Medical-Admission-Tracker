@@ -4,7 +4,7 @@
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v20';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v21';
 const DATA_CACHE = CACHE_PREFIX + 'data-v6';
 const CORE_ASSETS = [
   './',
@@ -182,8 +182,13 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(SHELL_CACHE);
       const cacheKey = canonicalNavigationRequest(request);
-      const cached = await cache.match(request) || await cache.match(request, { ignoreSearch: true }) ||
-        await cache.match(new URL('./index.html', self.registration.scope).href);
+      const appRootUrl = new URL('./', self.registration.scope);
+      const requestedUrl = new URL(request.url);
+      const isAppRoot = requestedUrl.pathname === appRootUrl.pathname ||
+        requestedUrl.pathname === new URL('./index.html', self.registration.scope).pathname;
+      // Never substitute the main app shell for a real route such as /login/.
+      // Doing so prevents same-origin Firebase login pages from loading for PWA users.
+      const cached = await cache.match(request) || await cache.match(request, { ignoreSearch: true });
       if (cached) {
         event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
         return cached;
@@ -191,10 +196,12 @@ self.addEventListener('fetch', event => {
       try {
         return await fetchAndStore(cache, request, cacheKey, 'no-cache');
       } catch (_) {
-        return (await cache.match(cacheKey)) ||
-          (await cache.match(new URL('./index.html', self.registration.scope).href)) ||
+        const appShell = isAppRoot
+          ? await cache.match(new URL('./index.html', self.registration.scope).href)
+          : null;
+        return appShell ||
           (await cache.match(new URL('./offline.html', self.registration.scope).href)) ||
-          new Response('Offline page is unavailable. Open the website once while connected to the internet.', {
+          new Response('This page is not available offline. Connect to the internet and try again.', {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
           });
