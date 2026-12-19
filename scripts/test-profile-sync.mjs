@@ -49,6 +49,14 @@ assert.match(backend, /function matPeriodRankPromotion_\(rank, currentRP, period
   'Weekly rank progression must use the current period ledger total.');
 assert.match(backend, /periodEarnedRP is the authoritative time-window total/,
   'Repeated daily reviews must not double-count weekly RP.');
+assert.match(backend, /function matApplyPeriodRankPromotion_\(student, weeklyRP, monthlyRP\)/,
+  'A committed RP event must evaluate both independent rank progressions immediately.');
+assert.match(backend, /MonthlyRank:monthly\.rank,MonthlyRankRP:monthly\.rp,MonthlyRankPeriodStart:monthStart/,
+  'Monthly Rank must be saved immediately when its Promotion Zone is reached.');
+assert.match(backend, /matRankPromotionZoneThreshold_\(mainStart\)/,
+  'Immediate Monthly Rank promotion must use the configured Promotion Zone threshold.');
+assert.match(backend, /matApplyPeriodRankPromotion_\(student, weeklyRPByUser\[uid\], monthlyRPByUser\[uid\]\)/,
+  'Committed RP ledger events must trigger immediate Weekly and Monthly promotions.');
 assert.match(backend, /function processMonthlyRankHardReset\(\)/,
   'Monthly rank progression must have its own hard reset.');
 assert.match(backend, /function matGetWeeklyRPByUser_[\s\S]*?dateKey < weekStart/,
