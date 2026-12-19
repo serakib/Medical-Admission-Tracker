@@ -2202,6 +2202,15 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (target <= now.getTime()) target += 7 * 86400000;
     return target;
   }
+  function matNextDhakaMonthlyWeeklyReview_() {
+    var now = new Date();
+    var today = dhakaDateParts(now);
+    var todayUtc = new Date(Date.UTC(today.year, today.month - 1, today.day));
+    var daysUntilSaturday = (6 - todayUtc.getUTCDay() + 7) % 7;
+    var target = Date.UTC(today.year, today.month - 1, today.day + daysUntilSaturday, -4, 0, 0); // Saturday 02:00 Asia/Dhaka
+    if (target <= now.getTime()) target += 7 * 86400000;
+    return target;
+  }
   function renderMonthlyCountdown() {
     var monthlyNote = document.getElementById('leaderboard-month-countdown');
     if (!monthlyNote) return;
@@ -2210,7 +2219,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     // Monthly Hard Reset: first day of the next month, 01:00 Asia/Dhaka.
     var monthlyResetUtc = Date.UTC(dhakaNow.year, dhakaNow.month, 1, -5, 0, 0);
     var monthlyResetSeconds = Math.max(0, Math.floor((monthlyResetUtc - now.getTime()) / 1000));
-    var weeklyReviewSeconds = Math.max(0, Math.floor((matNextDhakaWeeklyReview_() - now.getTime()) / 1000));
+    var weeklyReviewSeconds = Math.max(0, Math.floor((matNextDhakaMonthlyWeeklyReview_() - now.getTime()) / 1000));
     var monthlyResetText = matCountdownText_(monthlyResetSeconds);
     var weeklyReviewText = matCountdownText_(weeklyReviewSeconds);
     monthlyNote.className = 'leaderboard-week-countdown mat-monthly-countdown-row';
