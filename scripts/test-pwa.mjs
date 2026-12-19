@@ -14,6 +14,11 @@ const app = read('js/app.js');
 const tools = read('js/features/system-tools.js');
 const scrollReveal = read('js/features/scroll-reveal.js');
 const styles = read('css/style.css');
+const globalLeague = read('js/integrations/global-league-system.js');
+const profileUi = read('js/integrations/leaderboard-experience.js');
+const promoUi = read('js/features/promo-code-system.js');
+const studentAi = read('js/features/student-ai.js');
+const integratedFeatures = read('js/integrations/integrated-features.js');
 
 assert.equal(manifest.display, 'standalone');
 assert.equal(manifest.start_url, './index.html');
@@ -93,4 +98,24 @@ assert.match(tools, /med_history_/);
 assert.match(tools, /med_answered_questions_/);
 assert.doesNotMatch(tools, /med_sheet_guest_token_v1|firebaseConfig|password.*export/i,
   'Progress backup must not include credentials or Firebase secrets.');
+
+assert.match(globalLeague, /requestController\.abort\(\);\s*\}, 25000\)/,
+  'Leaderboard requests must have a bounded 25-second timeout.');
+assert.doesNotMatch(globalLeague, /setTimeout\(function\s*\(\)\s*\{[\s\S]{0,120}?\}, 60000\)/,
+  'Leaderboard must not retain a 60-second loading wait.');
+assert.doesNotMatch(globalLeague, /await new Promise\(function \(resolve\) \{ setTimeout\(resolve, 1800\)/,
+  'Friend actions must continue immediately after the server confirms the action.');
+assert.match(profileUi, /profileController\.abort\(\), 15000/,
+  'Public Profile requests must time out instead of leaving an endless spinner.');
+assert.doesNotMatch(profileUi, /await new Promise\(resolve => setTimeout\(resolve, 1800\)/,
+  'Profile friend actions must not wait after a successful server response.');
+assert.doesNotMatch(promoUi, /await new Promise\(resolve=>setTimeout\(resolve,(?:900|1200)\)\)/,
+  'Promo admin panels must refresh immediately after server confirmation.');
+assert.doesNotMatch(studentAi, /STREAM_CHUNK_MS|setTimeout\(tick/,
+  'AI responses must render immediately when the complete server response arrives.');
+assert.match(studentAi, /body\.innerHTML = renderMarkdown\(fullText\)/,
+  'AI response renderer must display the complete returned text immediately.');
+assert.doesNotMatch(integratedFeatures, /await new Promise\(resolve => window\.setTimeout\(resolve, 700\)\)/,
+  'Avatar UI must not pause after a successful save response.');
+
 console.log('PWA checks passed: first-entry precache, instant cached shell, silent refresh and offline fallback.');
