@@ -4,7 +4,7 @@
 
 **Practice smarter. Track your progress. Prepare with confidence.**
 
-[🌐 Website](https://serakib.github.io/Medical-Admission-Tracker/) · [📦 Source Code](https://github.com/serakib/Medical-Admission-Tracker) · [🛠️ Report a Bug](https://github.com/serakib/Medical-Admission-Tracker/issues/new/choose) · [🔐 Security Policy](https://github.com/serakib/Medical-Admission-Tracker/blob/main/.github/SECURITY.md)
+[🌐 Website](https://medical-admission-tracker.pages.dev/) · [📦 Source Code](https://github.com/serakib/Medical-Admission-Tracker) · [🛠️ Report a Bug](https://github.com/serakib/Medical-Admission-Tracker/issues/new/choose) · [🔐 Security Policy](https://github.com/serakib/Medical-Admission-Tracker/blob/main/.github/SECURITY.md)
 
 ---
 
@@ -16,7 +16,7 @@ Medical Admission Pro বাংলাদেশের HSC একাদশ–দ�
 
 ## 🚀 দ্রুত শুরু
 
-1. [Medical Admission Pro Website](https://serakib.github.io/Medical-Admission-Tracker/) খুলে নাও।
+1. [Medical Admission Pro Website](https://medical-admission-tracker.pages.dev/) খুলে নাও।
 2. Question Bank, Practice অথবা available Exam Mode নির্বাচন করো।
 3. প্রয়োজন অনুযায়ী Subject, Year বা Question Count বেছে নাও।
 4. পরীক্ষা শেষে Result ও ভুল উত্তর review করো।
