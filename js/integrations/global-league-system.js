@@ -1318,6 +1318,59 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       document.body.appendChild(rules);
     }
   }
+  function renderLeaderboardSpecificInfo_() {
+    var modal = document.getElementById('med-rules-modal');
+    var dialog = modal && modal.querySelector('.mat-rules-dialog');
+    if (!dialog) return false;
+    var period = selectedPeriod === 'weekly' || selectedPeriod === 'friends' ? selectedPeriod : 'monthly';
+    var configs = {
+      monthly: {
+        title: 'Monthly Leaderboard — তথ্য ও নিয়ম',
+        subtitle: 'চলতি বাংলাদেশি মাসের RP, Monthly Rank এবং review সম্পর্কে জানুন।',
+        sections: [
+          ['📊 Monthly RP কীভাবে গণনা হয়?', 'চলতি বাংলাদেশি মাসের শুরু থেকে এখন পর্যন্ত অর্জিত RP এখানে গণনা হয়। সপ্তাহ শেষ হলেও Monthly RP reset হয় না; নতুন মাসের প্রথম দিন নতুন মাসের হিসাব শুরু হয়।'],
+          ['🏆 Monthly Rank', 'Monthly Rank শুধু Monthly RP progression অনুসরণ করে। প্রয়োজনীয় Promotion Zone RP অর্জন করলে promotion সঙ্গে সঙ্গে কার্যকর হয়।'],
+          ['🛡️ Weekly Review', 'প্রতি শনিবার বাংলাদেশ সময় রাত ২টায় Monthly Rank-এর Safe Zone review হয়। এই review Monthly Rank-এর অবস্থান যাচাই করে।'],
+          ['⏳ Monthly Hard Reset', 'প্রতি মাসের ১ তারিখ বাংলাদেশ সময় রাত ১টায় Monthly Rank-এর নতুন মাসের progression শুরু হয়। Weekly Rank এতে পরিবর্তিত হয় না।']
+        ]
+      },
+      weekly: {
+        title: 'Weekly Leaderboard — তথ্য ও নিয়ম',
+        subtitle: 'চলতি শনিবার–শুক্রবারের RP, Weekly Rank এবং review সম্পর্কে জানুন।',
+        sections: [
+          ['📊 Weekly RP কীভাবে গণনা হয়?', 'চলতি সপ্তাহের শনিবার থেকে শুক্রবার পর্যন্ত অর্জিত RP এখানে গণনা হয়। শনিবার Weekly Hard Reset-এর পর Weekly RP শূন্য থেকে শুরু হয়; Monthly RP অপরিবর্তিত থাকে।'],
+          ['🏆 Weekly Rank', 'Weekly Rank শুধু চলতি সপ্তাহের RP progression অনুসরণ করে। প্রয়োজনীয় RP অর্জন করলে promotion সঙ্গে সঙ্গে কার্যকর হয়।'],
+          ['🔁 Daily Review', 'শনিবার ছাড়া প্রতিদিন বাংলাদেশ সময় রাত ১টায় Weekly Rank-এর promotion review হয়। Daily Review-তে demotion হয় না।'],
+          ['⏳ Weekly Hard Reset', 'প্রতি শনিবার বাংলাদেশ সময় রাত ১টায় Weekly Rank ও Weekly RP reset হয়ে নতুন সপ্তাহ শুরু হয়। Monthly Rank বা Monthly RP reset হয় না।']
+        ]
+      },
+      friends: {
+        title: 'Friends Leaderboard — তথ্য ও নিয়ম',
+        subtitle: 'আপনার accepted friends-দের অবস্থান ও RP তুলনা দেখুন।',
+        sections: [
+          ['👥 কারা এখানে দেখা যায়?', 'আপনি এবং আপনার accepted friends-দের leaderboard এখানে দেখানো হয়। Pending বা rejected friend request accepted friends-এর তালিকায় গণ্য হয় না।'],
+          ['📊 RP ও Rank', 'Friends view-তে দেখানো RP ও Rank আপনার নির্বাচিত সময়ভিত্তিক leaderboard-এর সঙ্গে সামঞ্জস্য রেখে প্রদর্শিত হয়। Friends view আলাদা কোনো RP wallet বা reset চালায় না।'],
+          ['🔔 Friend Request', 'নতুন request, acceptance বা প্রাসঙ্গিক update Notifications section-এ দেখতে পারবেন।'],
+          ['⏱️ Countdown', 'Friends Leaderboard-এ Weekly বা Monthly review/reset countdown দেখানো হয় না। সংশ্লিষ্ট timer দেখতে Weekly অথবা Monthly tab নির্বাচন করুন।']
+        ]
+      }
+    };
+    var config = configs[period];
+    var heading = dialog.querySelector('#med-rules-title');
+    var note = dialog.querySelector('.mat-rules-heading .mat-dialog-note');
+    var list = dialog.querySelector('.mat-rule-list');
+    var kicker = dialog.querySelector('.mat-rules-kicker');
+    var foot = dialog.querySelector('.mat-rules-foot');
+    if (!heading || !note || !list) return false;
+    heading.textContent = config.title;
+    note.textContent = config.subtitle;
+    if (kicker) kicker.innerHTML = '<i class="fa-solid fa-circle-info" aria-hidden="true"></i> নির্বাচিত Leaderboard-এর নির্দেশিকা';
+    list.innerHTML = config.sections.map(function (section, index) {
+      return '<details' + (index === 0 ? ' open' : '') + '><summary><span class="mat-rule-icon board"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i></span><span><strong>' + section[0] + '</strong><small>' + (index === 0 ? 'এই Leaderboard-এর মূল নিয়ম' : 'আরও বিস্তারিত জানুন') + '</small></span><i class="fa-solid fa-chevron-down mat-rule-chevron" aria-hidden="true"></i></summary><div><p>' + section[1] + '</p></div></details>';
+    }).join('');
+    if (foot) foot.innerHTML = '<i class="fa-solid fa-circle-info" aria-hidden="true"></i> এই তথ্য শুধু নির্বাচিত Leaderboard-এর জন্য প্রযোজ্য।';
+    return true;
+  }
   function ensureRankBanner() {
     var view = document.getElementById('view-leaderboard');
     if (!view) return;
@@ -3558,7 +3611,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
           }
           return;
         }
-        if (action.dataset.medAction === 'rules') showOverlay('med-rules-modal');
+        if (action.dataset.medAction === 'rules') {\n          var activeLeaderboard = document.getElementById('view-leaderboard');\n          if (activeLeaderboard && !activeLeaderboard.classList.contains('hidden')) renderLeaderboardSpecificInfo_();\n          showOverlay('med-rules-modal');\n        }
         else if (action.dataset.medAction === 'streak') {
           var progress = {};
           try { progress = typeof app.getAccountProgress === 'function' ? app.getAccountProgress() : {}; } catch (_) {}
