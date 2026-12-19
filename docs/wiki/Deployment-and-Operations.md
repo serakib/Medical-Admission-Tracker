@@ -6,7 +6,7 @@
 
 Frontend-এর HTML, CSS, JavaScript ও public assets repository-তে থাকে। Default branch-এর configured GitHub Pages workflow অনুযায়ী website update হয়।
 
-Live site: https://serakib.github.io/Medical-Admission-Tracker/
+Live site: https://medical-admission-tracker.pages.dev/
 
 ## 2. Google Apps Script backend
 
