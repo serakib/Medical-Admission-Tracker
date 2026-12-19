@@ -157,3 +157,10 @@ assert.match(styles, /#leaderboard-list \.leader-avatar img[\s\S]*?object-fit:co
   'Leaderboard row portraits must be cropped to the avatar frame, never square.');
 assert.match(styles, /#student-profile-avatar img[\s\S]*?clip-path:circle\(50% at 50% 50%\)/,
   'Public profile portraits must remain circular and inside their frame.');
+
+assert.match(styles, /\.mat-subscriber-frame::after,[\s\S]*?\.mat-admin-frame::after,[\s\S]*?content:none!important/,
+  'Admin/subscriber role icons must not overlay avatar frames.');
+assert.ok(styles.includes('.mat-role-name-badge.mat-role-admin'), 'Admin identity must have a badge beside the profile name.');
+assert.ok(styles.includes('.mat-role-name-badge.mat-role-subscriber'), 'Subscriber identity must have a badge beside the profile name.');
+assert.ok(globalLeague.includes('roleIdentityBadgeMarkup(row)'), 'Leaderboard names must show role badges after the name.');
+assert.ok(profileUi.includes('mat-role-name-badge mat-role-admin'), 'Public profile role badges must be rendered beside the name.');
