@@ -2699,7 +2699,7 @@ window.handleSubmit = async function() {
   try {
     const userCredential = await signInWithEmailAndPassword(auth, email, pass);
     alert('Login Successful!');
-    window.location.href = "https://serakib.github.io/Medical-Admission-Tracker/";
+    window.location.href = new URL('./', window.location.href).href;
   } catch (error) {
     alert('Error: ' + error.message);
   }
