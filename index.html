@@ -1810,7 +1810,7 @@ function toggleAppSidebarCollapse(){
             <div class="section-hero">
                 <div class="question-bank-title-area">
                     <div class="question-bank-title-row"><span class="eyebrow">Study Library</span><button type="button" class="question-data-refresh-btn" onclick="window.app.refreshQuestionBank()" aria-label="Refresh the latest questions, answers, and explanations"><i class="fa-solid fa-rotate"></i><span>Refresh</span></button></div>
-                    <h2>Question Bank</h2><p>Browse questions, reveal answers and explanations, and filter the library without starting an exam.</p>
+                    <div class="flex flex-wrap items-center gap-3"><h2>Question Bank</h2><span class="inline-flex items-center gap-2 rounded-full border border-emerald-300/50 bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-700 dark:border-emerald-700/50 dark:bg-emerald-950/40 dark:text-emerald-300"><i class="fa-solid fa-calendar-check"></i> 2026–27 Admission Session</span></div><p>Explore the latest 2026–27 admission questions, or switch to previous years whenever you need.</p>
                 </div>
                 <div class="question-bank-hero-actions">
                     <button onclick="window.app.showView('home')" class="ghost-btn"><i class="fa-solid fa-arrow-right"></i> Dashboard</button>
@@ -1824,7 +1824,7 @@ function toggleAppSidebarCollapse(){
             <div class="filter-bar">
                 <div class="filter-field grow"><i class="fa-solid fa-magnifying-glass"></i><input id="question-bank-search" aria-label="Search questions" placeholder="Search questions, subjects, years, or sources..." oninput="window.app.bankSearch=this.value;window.app.renderQuestionBank()"></div>
                 <select id="question-bank-subject" aria-label="Filter by subject" onchange="window.app.bankSubject=this.value;window.app.renderQuestionBank()"><option value="all">All Subjects</option><option value="biology">Biology</option><option value="chemistry">Chemistry</option><option value="physics">Physics</option><option value="english">English</option><option value="gk">General Knowledge</option></select>
-                <select id="question-bank-year" aria-label="Filter by year" onchange="window.app.bankYear=this.value;window.app.renderQuestionBank()"><option value="all">All Years</option><option value="2024-2025">2024-25</option><option value="2023-2024">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option><option value="practice">Practice</option></select>
+                <select id="question-bank-year" aria-label="Filter by year" onchange="window.app.bankYear=this.value;window.app.renderQuestionBank()"><option value="all">All Years</option><option value="2026-2027" selected>2026–27 (Current Session)</option><option value="practice">Practice</option></select>
             </div>
             <div class="section-toolbar"><span id="question-bank-count" role="status" aria-live="polite">0 questions found</span><span>Expand a question to view its answer and explanation</span></div>
             <div id="question-bank-list" class="bank-list"></div>
