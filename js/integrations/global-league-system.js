@@ -2211,6 +2211,15 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (target <= now.getTime()) target += 7 * 86400000;
     return target;
   }
+  function matNextDhakaMonthlyWeeklyReview_() {
+    var now = new Date();
+    var today = dhakaDateParts(now);
+    var todayUtc = new Date(Date.UTC(today.year, today.month - 1, today.day));
+    var daysUntilSaturday = (6 - todayUtc.getUTCDay() + 7) % 7;
+    var target = Date.UTC(today.year, today.month - 1, today.day + daysUntilSaturday, -4, 0, 0); // Saturday 02:00 Asia/Dhaka
+    if (target <= now.getTime()) target += 7 * 86400000;
+    return target;
+  }
   function renderMonthlyCountdown() {
     var monthlyNote = document.getElementById('leaderboard-month-countdown');
     if (!monthlyNote) return;
@@ -2240,7 +2249,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       openLeaderboardCountdownPopup('🛡️ Weekly Review — countdown',
         createLeaderboardCountdownPopupContent([
           { label:'🛡️ পরবর্তী Weekly Review ', value:weeklyReviewText, attribute:'data-monthly-weekly-review-popup', className:'leaderboard-week-popup-review' }
-        ], 'প্রতি শনিবার বাংলাদেশ সময় রাত ১টায় Weekly Review সম্পন্ন হয় এবং Weekly Ranking-এর নতুন সময়সীমা শুরু হয়।'));
+        ], 'প্রতি শনিবার বাংলাদেশ সময় রাত ২টায় Monthly Safe Zone Weekly Review সম্পন্ন হয়।'));
     });
     var resetPopup = document.querySelector('[data-monthly-reset-popup]');
     var weeklyPopup = document.querySelector('[data-monthly-weekly-review-popup]');
