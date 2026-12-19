@@ -25,7 +25,7 @@ const MAT_CONFIG = Object.freeze({
 });
 
 // Public, non-secret version/capability metadata for deployment verification.
-const MAT_API_VERSION = '2026.12.18.1';
+const MAT_API_VERSION = '2026.12.19.1';
 const MAT_API_CAPABILITIES = Object.freeze([
   'firebase-token-auth',
   'shared-site-like-count',
@@ -55,7 +55,7 @@ const MAT_API_CAPABILITIES = Object.freeze([
   'owner-controlled-public-study-activity-summary',
   'owner-profile-data-sync-and-privacy-safe-leaderboard',
   'monthly-rp-ledger-and-monthly-leaderboard',
-  'monthly-rank-review-main-rank-safe-zone-demotion-no-promotion-zone',
+  'independent-weekly-monthly-rank-progression','date-window-weekly-monthly-rp-ledgers','monthly-rank-review-safe-zone-promotion-and-demotion',
   'student-search-and-friend-requests',
   'daily-streak-sync',
   'top-ten-activity-telegram-queue',
@@ -103,7 +103,7 @@ const MAT_API_CAPABILITIES = Object.freeze([
 
 const MAT_STUDENT_HEADERS = [
   'UserID', 'Name', 'AccountType', 'Email', 'College', 'Batch', 'Avatar',
-  'XP', 'RP', 'RankProgressVersion', 'PB', 'PBEntries', 'TotalRP', 'Level', 'Rank', 'CreatedAt', 'UpdatedAt',
+  'XP', 'RP', 'RankProgressVersion', 'WeeklyRank', 'WeeklyRankRP', 'WeeklyRankPeriodStart', 'MonthlyRank', 'MonthlyRankRP', 'MonthlyRankPeriodStart', 'LastMonthlyRankResetMonth', 'PB', 'PBEntries', 'TotalRP', 'Level', 'Rank', 'CreatedAt', 'UpdatedAt',
   'SignupTelegramSent', 'GuestTokenHash', 'LastSeenAt', 'LastError', 'LastRewardAttemptID',
   'LastWeeklyDemotionWeek', 'LastMonthlyRankReviewMonth', 'HighestWeeklyRP', 'HighestMonthlyRP', 'Streak', 'HighestStreak', 'LastStreakActivityDate', 'StreakActivityDates', 'GuestZeroRPAt', 'FriendsIncludePending', 'GuestDeletionRequestedAt', 'GuestDeletionScheduledAt', 'GuestDeletionReason', 'LastWeeklyPromotionReviewDate', 'LastWeeklyRankResetWeek', 'LastMonthlyRankReviewWeek', 'PromoPB', 'ShowGoldName', 'Bio', 'Address', 'ShowBio', 'ShowAddress', 'ProfileNote', 'ProfileNoteExpiresAt', 'Interests', 'ProfileStatus', 'ProfileStatusExpiresAt', 'ShowStudySummary'
 ];
@@ -429,8 +429,7 @@ function setupBackend() {
     .atHour(MAT_CONFIG.WEEKLY_DEMOTION_HOUR)
     .inTimezone(MAT_CONFIG.TIME_ZONE)
     .create();
-  // Review the Monthly leaderboard Safe Zone weekly, after the Saturday
-  // Weekly Hard Reset. Monthly RP naturally rolls over at the month boundary.
+  // Review the Monthly leaderboard Safe Zone weekly, after the Saturday Weekly Hard Reset.
   triggers.forEach(function (t) {
     if (t.getHandlerFunction() === 'processMonthlyRankReview') ScriptApp.deleteTrigger(t);
   });
@@ -439,6 +438,15 @@ function setupBackend() {
     .everyWeeks(1)
     .onWeekDay(ScriptApp.WeekDay.SATURDAY)
     .atHour(2)
+    .inTimezone(MAT_CONFIG.TIME_ZONE)
+    .create();
+  triggers.forEach(function (t) {
+    if (t.getHandlerFunction() === 'processMonthlyRankHardReset') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('processMonthlyRankHardReset')
+    .timeBased()
+    .onMonthDay(1)
+    .atHour(1)
     .inTimezone(MAT_CONFIG.TIME_ZONE)
     .create();
   triggers.forEach(function (t) {
@@ -525,176 +533,90 @@ function processDailyWeeklyPromotionReview() {
   const lock = LockService.getScriptLock();
   lock.waitLock(MAT_LOCK_WAIT_MS);
   try {
-    const studentsSheet = matGetStudentsSheet_();
+    const sheet = matGetStudentsSheet_();
     const today = matDateKey_(matNowIso_());
     const weekStart = matWeekStartKey_();
     const isSaturday = Utilities.formatDate(new Date(), MAT_CONFIG.TIME_ZONE, 'u') === '6';
     const reviewWeekStart = isSaturday ? matOffsetDateKey_(weekStart, -7) : weekStart;
     const reviewWeekEnd = isSaturday ? weekStart : '';
-    const weeklyRPByUser = matGetWeeklyRPByUser_(reviewWeekStart, reviewWeekEnd);
-    const students = matReadObjects_(studentsSheet);
+    const weeklyByUser = matGetWeeklyRPByUser_(reviewWeekStart, reviewWeekEnd);
+    const students = matReadObjects_(sheet);
     const now = matNowIso_();
-    let processed = 0, promoted = 0, unchanged = 0, alreadyChecked = 0;
-    let reset = 0, alreadyReset = 0;
-
-    students.forEach(function (source) {
-      const userId = String(source.UserID || '').trim();
-      if (!userId || !source._rowNumber) return;
-
-      // The reset is keyed to the new Saturday week-start date, making retries
-      // idempotent while ensuring Safe Zone status cannot preserve the old rank.
+    let processed = 0, promoted = 0, reset = 0, alreadyReset = 0, alreadyChecked = 0, unchanged = 0;
+    students.forEach(function (s) {
+      const uid = String(s.UserID || '').trim();
+      if (!uid || !s._rowNumber) return;
       if (isSaturday) {
-        if (String(source.LastWeeklyRankResetWeek || '') === weekStart) {
-          alreadyReset += 1;
-          return;
-        }
-        const completedWeekRP = Math.max(0, matFiniteNumber_(weeklyRPByUser[userId], 0));
-        const highestWeeklyRP = Math.max(
-          0,
-          matFiniteNumber_(source.HighestWeeklyRP, 0),
-          completedWeekRP
-        );
-        matUpdateObjectRow_(studentsSheet, source._rowNumber, {
-          Rank: MAT_RANKS[0],
-          RP: 0,
-          RankProgressVersion: MAT_RANK_PROGRESS_VERSION,
-          HighestWeeklyRP: highestWeeklyRP,
-          LastWeeklyPromotionReviewDate: today,
-          LastWeeklyRankResetWeek: weekStart,
-          UpdatedAt: now
+        if (String(s.LastWeeklyRankResetWeek || '') === weekStart) { alreadyReset++; return; }
+        const completedRP = Math.max(0, matFiniteNumber_(weeklyByUser[uid], 0));
+        const high = Math.max(0, matFiniteNumber_(s.HighestWeeklyRP, 0), completedRP);
+        matUpdateObjectRow_(sheet, s._rowNumber, {
+          WeeklyRank: MAT_RANKS[0], WeeklyRankRP: 0, WeeklyRankPeriodStart: weekStart,
+          HighestWeeklyRP: high, LastWeeklyPromotionReviewDate: today,
+          LastWeeklyRankResetWeek: weekStart, UpdatedAt: now
         });
-        processed += 1;
-        reset += 1;
-        return;
+        reset++; processed++; return;
       }
-
-      if (String(source.LastWeeklyPromotionReviewDate || '') === today) {
-        alreadyChecked += 1;
-        return;
-      }
-
-      const student = matReconcileStoredRankProgress_(source);
-      const weeklyEarnedRP = Math.max(0, matFiniteNumber_(weeklyRPByUser[userId], 0));
-      const highestWeeklyRP = Math.max(0, matFiniteNumber_(student.HighestWeeklyRP, 0), weeklyEarnedRP);
-
-      // Rank promotion is based only on this Saturday-Friday week's earned RP.
-      // Month-to-date RP must not re-promote a student after the weekly reset.
-      // Zero weekly RP must never trigger any weekly promotion, regardless of
-      // stored RP, rank milestone state, or a stale Promotion Zone calculation.
-      const periodPromotion = weeklyEarnedRP > 0
-        ? matApplyPeriodRankPromotion_(student, weeklyEarnedRP, 0)
-        : { promoted: 0, rank: String(student.Rank || MAT_RANKS[0]) };
-      let rankIndex = MAT_RANKS.indexOf(String(student.Rank || MAT_RANKS[0]));
-      if (rankIndex < 0) rankIndex = 0;
-      const promotionZoneThreshold = matRankPromotionZoneThreshold_(rankIndex);
-
-      if (periodPromotion.promoted > 0) {
-        matUpdateObjectRow_(studentsSheet, student._rowNumber, {
-          HighestWeeklyRP: highestWeeklyRP,
-          LastWeeklyPromotionReviewDate: today
-        });
-        promoted += periodPromotion.promoted;
-      } else if (weeklyEarnedRP > 0 &&
-          rankIndex < MAT_RANKS.length - 1 &&
-          promotionZoneThreshold > 0 &&
-          weeklyEarnedRP >= promotionZoneThreshold) {
-        const nextRankIndex = rankIndex + 1;
-        matUpdateObjectRow_(studentsSheet, student._rowNumber, {
-          Rank: MAT_RANKS[nextRankIndex],
-          RP: matRankMilestoneCap_(nextRankIndex),
-          HighestWeeklyRP: highestWeeklyRP,
-          LastWeeklyPromotionReviewDate: today,
-          RankProgressVersion: MAT_RANK_PROGRESS_VERSION,
-          UpdatedAt: now
-        });
-        promoted += 1;
-      } else {
-        matUpdateObjectRow_(studentsSheet, student._rowNumber, {
-          HighestWeeklyRP: highestWeeklyRP,
-          LastWeeklyPromotionReviewDate: today
-        });
-        unchanged += 1;
-      }
-      processed += 1;
+      if (String(s.LastWeeklyPromotionReviewDate || '') === today) { alreadyChecked++; return; }
+      const periodStart = String(s.WeeklyRankPeriodStart || '');
+      let rank = periodStart === weekStart ? String(s.WeeklyRank || MAT_RANKS[0]) : MAT_RANKS[0];
+      let rankRP = periodStart === weekStart ? Math.max(0, matFiniteNumber_(s.WeeklyRankRP, 0)) : 0;
+      const earned = Math.max(0, matFiniteNumber_(weeklyByUser[uid], 0));
+      const result = matPeriodRankPromotion_(rank, rankRP, earned);
+      rank = result.rank; rankRP = result.rp;
+      const high = Math.max(0, matFiniteNumber_(s.HighestWeeklyRP, 0), earned);
+      matUpdateObjectRow_(sheet, s._rowNumber, {
+        WeeklyRank: rank, WeeklyRankRP: rankRP, WeeklyRankPeriodStart: weekStart,
+        HighestWeeklyRP: high, LastWeeklyPromotionReviewDate: today, UpdatedAt: now
+      });
+      promoted += result.promoted; unchanged += result.promoted ? 0 : 1; processed++;
     });
-
-    return {
-      success: true,
-      reviewDate: today,
-      weekStart: reviewWeekStart,
-      currentWeekStart: weekStart,
-      processed: processed,
-      promoted: promoted,
-      unchanged: unchanged,
-      reset: reset,
-      alreadyReset: alreadyReset,
-      alreadyChecked: alreadyChecked,
-      message: isSaturday
-        ? 'Weekly hard reset completed: every existing account starts the new week at Bronze V with 0 RP. Lifetime records are preserved.'
-        : 'Daily Weekly Promotion Zone review completed using current-week RP only.'
-    };
-  } finally {
-    lock.releaseLock();
-  }
+    return {success:true,reviewDate:today,weekStart:reviewWeekStart,currentWeekStart:weekStart,
+      processed:processed,promoted:promoted,unchanged:unchanged,reset:reset,alreadyReset:alreadyReset,
+      alreadyChecked:alreadyChecked,
+      message:isSaturday?'Weekly hard reset completed. Weekly RP and Weekly Rank restarted at zero; Monthly progression was preserved.':'Daily Weekly Promotion Zone review completed using current-week RP only.'};
+  } finally { lock.releaseLock(); }
 }
 function processMonthlyRankReview() {
   const lock = LockService.getScriptLock();
   lock.waitLock(MAT_LOCK_WAIT_MS);
   try {
-    const studentsSheet = matGetStudentsSheet_();
+    const sheet = matGetStudentsSheet_();
     const monthStart = matMonthStartKey_();
     const reviewWeek = matWeekStartKey_();
-    // Evaluate month-to-date RP on every weekly review.
-    const monthlyRPByUser = matGetMonthlyRPByUser_(monthStart, '');
-    const students = matReadObjects_(studentsSheet);
+    const monthlyByUser = matGetMonthlyRPByUser_(monthStart, '');
+    const students = matReadObjects_(sheet);
     const now = matNowIso_();
-    let processed = 0, demoted = 0, unchanged = 0, alreadyProcessed = 0;
-
-    students.forEach(function (source) {
-      const userId = String(source.UserID || '').trim();
-      if (!userId || !source._rowNumber) return;
-      if (String(source.LastMonthlyRankReviewWeek || '') === reviewWeek) {
-        alreadyProcessed += 1;
-        return;
-      }
-      const student = matReconcileStoredRankProgress_(source);
-      let rankIndex = MAT_RANKS.indexOf(String(student.Rank || MAT_RANKS[0]));
-      if (rankIndex < 0) rankIndex = 0;
-      const mainRankStartIndex = Math.floor(rankIndex / 5) * 5;
-      const monthToDateRP = Math.max(0, matFiniteNumber_(monthlyRPByUser[userId], 0));
-      const safeZoneThreshold = matMainRankSafeZoneThreshold_(mainRankStartIndex);
-      let nextRankIndex = mainRankStartIndex;
-      let outcome = 'unchanged';
-
-      // Weekly review: demote one Main Rank when its monthly Safe Zone is not met.
-      if (mainRankStartIndex > 0 && monthToDateRP < safeZoneThreshold) {
-        nextRankIndex = mainRankStartIndex - 5;
-        outcome = 'demoted';
-      }
-      const finalRankIndex = outcome === 'demoted' ? nextRankIndex : rankIndex;
-      const finalRP = outcome === 'demoted'
-        ? matRankMilestoneCap_(finalRankIndex)
-        : Math.max(0, matFiniteNumber_(student.RP, 0));
-      matUpdateObjectRow_(studentsSheet, student._rowNumber, {
-        Rank: MAT_RANKS[finalRankIndex],
-        RP: finalRP,
-        LastMonthlyRankReviewWeek: reviewWeek,
-        RankProgressVersion: MAT_RANK_PROGRESS_VERSION,
-        UpdatedAt: now
+    let processed=0,promoted=0,demoted=0,unchanged=0,alreadyProcessed=0;
+    students.forEach(function(s) {
+      const uid=String(s.UserID||'').trim();
+      if(!uid||!s._rowNumber) return;
+      if(String(s.LastMonthlyRankReviewWeek||'')===reviewWeek){alreadyProcessed++;return;}
+      let rank=String(s.MonthlyRankPeriodStart||'')===monthStart?String(s.MonthlyRank||MAT_RANKS[0]):MAT_RANKS[0];
+      let rankRP=String(s.MonthlyRankPeriodStart||'')===monthStart?Math.max(0,matFiniteNumber_(s.MonthlyRankRP,0)):0;
+      const earned=Math.max(0,matFiniteNumber_(monthlyByUser[uid],0));
+      const index=Math.max(0,MAT_RANKS.indexOf(rank));
+      const mainStart=Math.floor(index/5)*5;
+      const safe=matMainRankSafeZoneThreshold_(mainStart);
+      const promotion=matRankPromotionZoneThreshold_(mainStart);
+      let outcome='unchanged';
+      if(mainStart>0 && earned<safe){
+        const target=Math.max(0,mainStart-5);
+        rank=MAT_RANKS[target]; rankRP=matRankMilestoneCap_(target); outcome='demoted'; demoted++;
+      } else if(mainStart<MAT_RANKS.length-1 && promotion>0 && earned>=promotion){
+        const target=Math.min(MAT_RANKS.length-1,mainStart+5);
+        rank=MAT_RANKS[target]; rankRP=matRankMilestoneCap_(target); outcome='promoted'; promoted++;
+      } else { rankRP=Math.max(rankRP,earned); unchanged++; }
+      matUpdateObjectRow_(sheet,s._rowNumber,{
+        MonthlyRank:rank,MonthlyRankRP:rankRP,MonthlyRankPeriodStart:monthStart,
+        LastMonthlyRankReviewWeek:reviewWeek,UpdatedAt:now
       });
-      processed += 1;
-      if (outcome === 'demoted') demoted += 1;
-      else unchanged += 1;
+      processed++;
     });
-    return {
-      success: true, monthReviewed: monthStart, reviewWeek: reviewWeek,
-      processed: processed, demoted: demoted, unchanged: unchanged,
-      alreadyProcessed: alreadyProcessed,
-      message: 'Weekly Monthly Safe Zone review completed using current-month RP.'
-    };
-  } finally {
-    lock.releaseLock();
-  }
+    return {success:true,monthReviewed:monthStart,reviewWeek:reviewWeek,processed:processed,
+      promoted:promoted,demoted:demoted,unchanged:unchanged,alreadyProcessed:alreadyProcessed,
+      message:'Monthly Safe Zone and Promotion Zone review completed using current-month RP only.'};
+  } finally {lock.releaseLock();}
 }
 /**
  * Scheduled server-side cleanup. Inactive Guests with zero Weekly RP are
@@ -1890,63 +1812,54 @@ function matApplyRankProgress_(rank, currentRP, earnedRP) {
 }
 
 function matApplyPeriodRankPromotion_(student, weeklyRP, monthlyRP) {
-  if (!student || !student._rowNumber || !student.UserID) {
-    return { promoted: 0, rank: String(student && student.Rank || MAT_RANKS[0]) };
+  if (!student) return {promoted:0,rank:MAT_RANKS[0],rp:0};
+  const result = matPeriodRankPromotion_(student.WeeklyRank || MAT_RANKS[0],
+    student.WeeklyRankRP, Math.max(0,matFiniteNumber_(weeklyRP,0)));
+  if(student._rowNumber) matUpdateObjectRow_(matGetStudentsSheet_(),student._rowNumber,{
+    WeeklyRank:result.rank,WeeklyRankRP:result.rp,WeeklyRankPeriodStart:matWeekStartKey_(),UpdatedAt:matNowIso_()
+  });
+  student.WeeklyRank=result.rank; student.WeeklyRankRP=result.rp;
+  return result;
+}
+
+function matPeriodRankPromotion_(rank, currentRP, periodEarnedRP) {
+  let index=MAT_RANKS.indexOf(String(rank||MAT_RANKS[0]));
+  if(index<0) index=0;
+  let rp=Math.max(0,matFiniteNumber_(currentRP,0))+Math.max(0,matFiniteNumber_(periodEarnedRP,0));
+  let promoted=0;
+  while(index<MAT_RANKS.length-1) {
+    const target=Math.min(MAT_RANKS.length-1,matRankTierStartIndex_(index)+5);
+    const required=matRankTierCumulativeCap_(index);
+    if(required<=0||rp<required) break;
+    index=target; promoted++;
+    rp=matRankMilestoneCap_(index);
   }
+  return {rank:MAT_RANKS[index],rp:rp,promoted:promoted};
+}
 
-  // Rank progression belongs to the Saturday-Friday weekly cycle only.
-  // Ignore month-to-date RP so it cannot restore an old rank after Saturday's hard reset.
-  const periodRP = Math.max(0, matFiniteNumber_(weeklyRP, 0));
-  function promotionTarget(startRank) {
-    let index = MAT_RANKS.indexOf(String(startRank || MAT_RANKS[0]));
-    if (index < 0) index = 0;
-    const before = MAT_RANKS[index];
-    let promoted = 0;
-    while (index < MAT_RANKS.length - 1) {
-      const requiredRP = matRankTierCumulativeCap_(index);
-      if (requiredRP <= 0 || periodRP < requiredRP) break;
-      const nextRankIndex = Math.min(matRankTierStartIndex_(index) + 5, MAT_RANKS.length - 1);
-      if (nextRankIndex <= index) break;
-      index = nextRankIndex;
-      promoted += 1;
-    }
-    return { index: index, promoted: promoted, before: before };
-  }
-
-  const preview = promotionTarget(student.Rank);
-  if (!preview.promoted) return { promoted: 0, rank: String(student.Rank || MAT_RANKS[0]) };
-
-  // Reads and reward writes can overlap. Re-read the canonical row under the
-  // script lock before updating it, unless the caller already owns that lock.
-  const lock = LockService.getScriptLock();
-  const alreadyLocked = lock.hasLock();
-  if (!alreadyLocked) lock.waitLock(MAT_LOCK_WAIT_MS);
+function processMonthlyRankHardReset() {
+  const lock=LockService.getScriptLock();
+  lock.waitLock(MAT_LOCK_WAIT_MS);
   try {
-    const latest = matFindStudentById_(student.UserID) || student;
-    const target = promotionTarget(latest.Rank);
-    if (!target.promoted) {
-      student.Rank = latest.Rank;
-      student.RP = latest.RP;
-      return { promoted: 0, rank: String(latest.Rank || MAT_RANKS[0]) };
-    }
-
-    const nextRank = MAT_RANKS[target.index];
-    const nextRP = matRankMilestoneCap_(target.index);
-    const updatedAt = matNowIso_();
-    matUpdateObjectRow_(matGetStudentsSheet_(), latest._rowNumber, {
-      Rank: nextRank,
-      RP: nextRP,
-      RankProgressVersion: MAT_RANK_PROGRESS_VERSION,
-      UpdatedAt: updatedAt
+    const sheet=matGetStudentsSheet_();
+    const monthStart=matMonthStartKey_();
+    const now=matNowIso_();
+    const students=matReadObjects_(sheet);
+    let reset=0,alreadyReset=0;
+    students.forEach(function(s){
+      if(!s.UserID||!s._rowNumber) return;
+      if(String(s.MonthlyRankPeriodStart||'')===monthStart &&
+         String(s.LastMonthlyRankResetMonth||'')===monthStart){alreadyReset++;return;}
+      matUpdateObjectRow_(sheet,s._rowNumber,{
+        MonthlyRank:MAT_RANKS[0],MonthlyRankRP:0,MonthlyRankPeriodStart:monthStart,
+        LastMonthlyRankResetMonth:monthStart,LastMonthlyRankReviewWeek:'',
+        UpdatedAt:now
+      });
+      reset++;
     });
-    student.Rank = nextRank;
-    student.RP = nextRP;
-    student.RankProgressVersion = MAT_RANK_PROGRESS_VERSION;
-    student.UpdatedAt = updatedAt;
-    return { promoted: target.promoted, before: target.before, rank: nextRank, rp: nextRP };
-  } finally {
-    if (!alreadyLocked) lock.releaseLock();
-  }
+    return {success:true,monthStart:monthStart,reset:reset,alreadyReset:alreadyReset,
+      message:'Monthly RP and Monthly Rank progression reset. Weekly progression and lifetime RP were preserved.'};
+  } finally {lock.releaseLock();}
 }
 
 function matLevelRequiredXP_(level) {
@@ -1991,7 +1904,7 @@ function matGetLeaderboard_(period, userIds, includeUserIds) {
     ? includeUserIds.map(function (id) { return String(id || '').trim(); }).filter(Boolean)
     : String(includeUserIds || '').split(',').map(function (id) { return String(id || '').trim(); }).filter(Boolean);
   const includeIdSet = new Set(includeIds);
-  const allStudents = matReadObjects_(matGetStudentsSheet_()).map(matReconcileStoredRankProgress_);
+  const allStudents = matReadObjects_(matGetStudentsSheet_);
   const students = requestedIdSet.size ? allStudents.filter(function (s) { return requestedIdSet.has(s.UserID); }) : allStudents;
   const weeklyByUser = matGetWeeklyRPByUser_();
   const monthlyByUser = matGetMonthlyRPByUser_();
@@ -2034,14 +1947,21 @@ function matGetLeaderboard_(period, userIds, includeUserIds) {
     showBio: showBio,
     showAddress: showAddress, Avatar: String(s.Avatar || ''),
       xp: Number(s.XP || 0), level: Number(s.Level || 1),
-      // Weekly leaderboard must never display a higher rank for a zero-Weekly-RP account.
-      rank: safePeriod === 'weekly' && weeklyRP <= 0 ? MAT_RANKS[0] : (s.Rank || MAT_RANKS[0]),
-      rankPoints: Number(s.RP || 0), rp: Number(s.RP || 0),
+      // Weekly and Monthly rank progression are independent period states.
+      rank: safePeriod === 'weekly'
+        ? (String(s.WeeklyRankPeriodStart || '') === matWeekStartKey_() ? (s.WeeklyRank || MAT_RANKS[0]) : MAT_RANKS[0])
+        : (String(s.MonthlyRankPeriodStart || '') === matMonthStartKey_() ? (s.MonthlyRank || MAT_RANKS[0]) : MAT_RANKS[0]),
+      rankPoints: safePeriod === 'weekly'
+        ? (String(s.WeeklyRankPeriodStart || '') === matWeekStartKey_() ? Math.max(0,matFiniteNumber_(s.WeeklyRankRP,0)) : 0)
+        : (String(s.MonthlyRankPeriodStart || '') === matMonthStartKey_() ? Math.max(0,matFiniteNumber_(s.MonthlyRankRP,0)) : 0),
+      rp: safePeriod === 'weekly'
+        ? (String(s.WeeklyRankPeriodStart || '') === matWeekStartKey_() ? Math.max(0,matFiniteNumber_(s.WeeklyRankRP,0)) : 0)
+        : (String(s.MonthlyRankPeriodStart || '') === matMonthStartKey_() ? Math.max(0,matFiniteNumber_(s.MonthlyRankRP,0)) : 0),
       // Lifetime RP is cumulative across all time; never substitute weekly/monthly RP.
       totalRP: Math.max(0, matFiniteNumber_(s.TotalRP, 0), matFiniteNumber_(s.RP, 0)),
       lifetimeRP: Math.max(0, matFiniteNumber_(s.TotalRP, 0), matFiniteNumber_(s.RP, 0)),
       TotalRP: Math.max(0, matFiniteNumber_(s.TotalRP, 0), matFiniteNumber_(s.RP, 0)),
-      rankProgress: matGetRankProgress_(s.Rank, s.RP),
+      rankProgress: matGetRankProgress_(safePeriod === 'weekly' ? (String(s.WeeklyRankPeriodStart || '') === matWeekStartKey_() ? s.WeeklyRank : MAT_RANKS[0]) : (String(s.MonthlyRankPeriodStart || '') === matMonthStartKey_() ? s.MonthlyRank : MAT_RANKS[0]), safePeriod === 'weekly' ? (String(s.WeeklyRankPeriodStart || '') === matWeekStartKey_() ? s.WeeklyRankRP : 0) : (String(s.MonthlyRankPeriodStart || '') === matMonthStartKey_() ? s.MonthlyRankRP : 0)),
       leaderboardRequiredRPMultiplier: safePeriod === 'monthly' ? 5 : 1,
       levelProgress: matGetLevelProgress_(s.XP),
       monthlyRP: monthlyRP,
