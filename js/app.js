@@ -373,12 +373,16 @@ class MedicalExamApp {
 
         const rawSubject = String(q.subject || 'general').trim().toLowerCase();
         const subjectAliases = {
+            'bio': 'biology',
             'biology - zoology': 'biology',
             'biology - botany': 'biology',
+            'chem': 'chemistry',
             'chemistry 1st paper': 'chemistry',
             'chemistry 2nd paper': 'chemistry',
+            'phy': 'physics',
             'physics 1st paper': 'physics',
             'physics 2nd paper': 'physics',
+            'eng': 'english',
             'general knowledge': 'gk',
             'general knowledge / current affairs': 'gk'
         };
