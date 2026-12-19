@@ -3,7 +3,7 @@
 এই guide নতুন শিক্ষার্থীদের Medical Admission Pro ব্যবহার শুরু করতে সাহায্য করবে।
 
 ## 1. Website খোলো
-[Medical Admission Pro](https://serakib.github.io/Medical-Admission-Tracker/) website-এ প্রবেশ করো। Mobile ও desktop—দুই ধরনের screen থেকেই ব্যবহার করার জন্য interface তৈরি করা হয়েছে।
+[Medical Admission Pro](https://medical-admission-tracker.pages.dev/) website-এ প্রবেশ করো। Mobile ও desktop—দুই ধরনের screen থেকেই ব্যবহার করার জন্য interface তৈরি করা হয়েছে।
 
 ## 2. Account নির্বাচন
 - **Guest Account:** দ্রুত practice শুরু করার জন্য।
