@@ -405,6 +405,9 @@ class MedicalExamApp {
             explanation: String(q.explanation || '').trim(),
             explanation_bn: String(q.explanation_bn || '').trim() || null,
             explanation_en: String(q.explanation_en || '').trim() || null,
+            optionExplanations: q.optionExplanations && typeof q.optionExplanations === 'object'
+                ? Object.fromEntries(['A','B','C','D'].map(letter => [letter, String(q.optionExplanations[letter] || '').trim()]).filter(([, value]) => value))
+                : null,
             isPreviousYear: Boolean(year) && !/^practice$/i.test(year) || /previous\s*year|বিগত|past\s*year|verified previous/i.test(source)
         };
     }
@@ -758,6 +761,35 @@ class MedicalExamApp {
     getLocalizedQuestionText(q) { return this.language === 'en' && q.question_en ? q.question_en : q.question; }
     getLocalizedOption(q,i) { const key='ABCD'[i]; if(this.language === 'en' && Array.isArray(q.options_en) && q.options_en[i]) return q.options_en[i]; return Array.isArray(q.options) ? (q.options[i]||'') : (q.options?.[key]||''); }
 
+    getQuestionOptionExplanation(q, index) {
+        const letter = 'ABCD'[index];
+        const stored = q?.optionExplanations && q.optionExplanations[letter];
+        if (stored) return String(stored);
+        if (index === q?.answer) return String(q?.explanation_bn || q?.explanation_en || q?.explanation || '');
+        return '';
+    }
+
+    getQuestionOptionAnalysisHTML(q) {
+        const letters = ['A','B','C','D'];
+        if (!q?.optionExplanations || !letters.every(letter => String(q.optionExplanations[letter] || '').trim())) return '';
+        const rows = (q.options || []).map((option, index) => {
+            const letter = letters[index];
+            const isCorrect = index === q.answer || letter === q.correctAnswer;
+            return `<article class="rounded-xl border ${isCorrect ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/20' : 'border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-900/20'} p-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <strong class="text-sm">${letter}.</strong>
+                    <span class="text-sm font-semibold">${this.escapeHtml(this.getLocalizedOption(q,index))}</span>
+                    ${isCorrect ? '<span class="rounded-full bg-emerald-100 dark:bg-emerald-900/50 px-2 py-1 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">সঠিক উত্তর</span>' : ''}
+                </div>
+                <p class="mt-2 text-xs sm:text-sm leading-6 text-gray-700 dark:text-gray-300">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
+            </article>`;
+        }).join('');
+        return `<section class="mt-4 rounded-2xl border border-medical-200 dark:border-medical-800 bg-medical-50/50 dark:bg-medical-950/10 p-3 sm:p-4">
+            <h4 class="mb-3 text-sm font-extrabold text-gray-900 dark:text-white">প্রতিটি Option-এর ব্যাখ্যা</h4>
+            <div class="grid gap-2">${rows}</div>
+        </section>`;
+    }
+
     renderQuestionIfCurrent(idx){ if(this.examState.currentIndex===idx && this.examActive) this.renderQuestion(); else if(!document.getElementById('view-previous')?.classList.contains('hidden')) this.renderPreviousQuestions(); }
 
     showPreviousYears() { this.showView('previous'); this.renderPreviousYearList(); }
@@ -795,8 +827,22 @@ class MedicalExamApp {
     selectPreviousYear(year) { this.previousSelectedYear=year; this.previousShowAnswers=false; document.getElementById('previous-browser')?.classList.remove('hidden'); this.renderPreviousQuestions(); }
     togglePreviousAnswers(){ this.previousShowAnswers=!this.previousShowAnswers; this.renderPreviousQuestions(); }
     renderPreviousQuestions(){
-        if(!this.previousSelectedYear) return; const qs=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear); document.getElementById('previous-selected-year').textContent=this.t(`Previous Year ${this.previousSelectedYear}`,`বিগত বছর ${this.previousSelectedYear}`); document.getElementById('previous-count').textContent=this.t(`${qs.length} questions — read-only mode`,`${qs.length}টি প্রশ্ন — শুধু দেখার জন্য`); document.getElementById('previous-answer-toggle').textContent=this.previousShowAnswers?this.t('Hide Answers','উত্তর লুকান'):this.t('Show Answers','উত্তর দেখুন');
-        const box=document.getElementById('previous-question-list'); box.innerHTML=''; qs.forEach((q,i)=>{ const card=document.createElement('article'); card.className='bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700'; const opts=q.options.map((o,j)=>`<div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50 text-sm"><b>${'ABCD'[j]}.</b> ${this.escapeHtml(this.getLocalizedOption(q,j))}</div>`).join(''); card.innerHTML=`<div class="flex justify-between gap-3 mb-3"><span class="text-xs font-bold text-medical-600">${this.escapeHtml(q.subject)}</span><span class="text-xs text-gray-500">${this.escapeHtml(q.year)} • ${this.t('Previous Year','পূর্ববর্তী বছর')}</span></div><h3 class="font-bold text-gray-900 dark:text-white leading-relaxed">${i+1}. ${this.escapeHtml(this.getLocalizedQuestionText(q))}</h3><div class="grid gap-2 mt-4">${opts}</div>${this.previousShowAnswers?`<div class="mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-sm text-emerald-800 dark:text-emerald-300"><b>${this.t('Correct Answer','সঠিক উত্তর')}:</b> ${q.correctAnswer}<br>${this.escapeHtml(q.explanation||'')}</div>`:''}`; box.appendChild(card); });
+        if(!this.previousSelectedYear) return;
+        const qs=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear);
+        document.getElementById('previous-selected-year').textContent=this.t(`Previous Year ${this.previousSelectedYear}`,`বিগত বছর ${this.previousSelectedYear}`);
+        document.getElementById('previous-count').textContent=this.t(`${qs.length} questions — read-only mode`,`${qs.length}টি প্রশ্ন — শুধু দেখার জন্য`);
+        document.getElementById('previous-answer-toggle').textContent=this.previousShowAnswers?this.t('Hide Answers','উত্তর লুকান'):this.t('Show Answers','উত্তর দেখুন');
+        const box=document.getElementById('previous-question-list');
+        box.innerHTML='';
+        qs.forEach((q,i)=>{
+            const card=document.createElement('article');
+            card.className='bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700';
+            const opts=q.options.map((o,j)=>`<div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50 text-sm"><b>${'ABCD'[j]}.</b> ${this.escapeHtml(this.getLocalizedOption(q,j))}</div>`).join('');
+            const optionAnalysis=this.getQuestionOptionAnalysisHTML(q);
+            const explanation=this.escapeHtml(q.explanation_bn||q.explanation_en||q.explanation||'');
+            card.innerHTML=`<div class="flex justify-between gap-3 mb-3"><span class="text-xs font-bold text-medical-600">${this.escapeHtml(this.localizedSubject(q.subject))}</span><span class="text-xs text-gray-500">${this.escapeHtml(q.year)} • ${this.t('Previous Year','পূর্ববর্তী বছর')}</span></div><h3 class="font-bold text-gray-900 dark:text-white leading-relaxed">${i+1}. ${this.escapeHtml(this.getLocalizedQuestionText(q))}</h3><div class="grid gap-2 mt-4">${opts}</div>${this.previousShowAnswers?`<div class="mt-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 p-3 text-sm text-emerald-800 dark:text-emerald-300"><b>${this.t('Correct Answer','সঠিক উত্তর')}:</b> ${q.correctAnswer}${optionAnalysis||`<br>${explanation}`}</div>`:''}`;
+            box.appendChild(card);
+        });
     }
     startPreviousYearQuiz(){ if(!this.previousSelectedYear) return; this.setup.mode='previousQuiz'; this.setup.subject='all'; this.setup.questionsCount=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear).length; this.setup.durationMins=Math.max(1,Math.ceil(this.setup.questionsCount*0.6)); const ss=document.getElementById('setup-subject'); if(ss) ss.value='all'; const ys=document.getElementById('setup-year'); if(ys) ys.value=this.previousSelectedYear; this.prepareExamFromSetup(); }
 
@@ -1015,7 +1061,7 @@ class MedicalExamApp {
                 </button>
                 <div id="${answerId}" class="bank-answer hidden">
                     <strong>${this.t('Correct Answer', 'Correct Answer')}:</strong> ${question.correctAnswer}
-                    <br><span lang="${explanationLanguage}">${this.escapeHtml(explanation)}</span>
+                    ${this.getQuestionOptionAnalysisHTML(question) || `<br><span lang="${explanationLanguage}">${this.escapeHtml(explanation)}</span>`}
                 </div>`;
 
             const answerButton = card.querySelector('.bank-answer-btn');
@@ -1090,7 +1136,8 @@ class MedicalExamApp {
             card.className='bank-card';
             const options=q.options.map((_,j)=>`<div class="bank-option"><b>${'ABCD'[j]}</b><span>${this.escapeHtml(this.getLocalizedOption(q,j))}</span></div>`).join('');
             const explanation=this.language==='en'?(q.explanation_en||q.explanation||''):(q.explanation_bn||q.explanation||'');
-            card.innerHTML=`<div class="bank-meta"><span>${this.escapeHtml(this.localizedSubject(q.subject))}</span><span>${this.escapeHtml(q.year||this.t('Practice','প্র্যাকটিস'))}</span></div><h3>${i+1}. ${this.escapeHtml(this.getLocalizedQuestionText(q))}</h3><div class="bank-options">${options}</div><button class="bank-answer-btn" type="button">${this.t('Show Answer','উত্তর দেখুন')}</button><div class="bank-answer hidden"><strong>${this.t('Correct Answer','সঠিক উত্তর')}:</strong> ${this.escapeHtml(q.correctAnswer)}${explanation?`<br>${this.escapeHtml(explanation)}`:''}</div>`;
+            const optionAnalysis=this.getQuestionOptionAnalysisHTML(q);
+            card.innerHTML=`<div class="bank-meta"><span>${this.escapeHtml(this.localizedSubject(q.subject))}</span><span>${this.escapeHtml(q.year||this.t('Practice','প্র্যাকটিস'))}</span></div><h3>${i+1}. ${this.escapeHtml(this.getLocalizedQuestionText(q))}</h3><div class="bank-options">${options}</div><button class="bank-answer-btn" type="button">${this.t('Show Answer','উত্তর দেখুন')}</button><div class="bank-answer hidden"><strong>${this.t('Correct Answer','সঠিক উত্তর')}:</strong> ${this.escapeHtml(q.correctAnswer)}${optionAnalysis|| (explanation?`<br>${this.escapeHtml(explanation)}`: '')}</div>`;
             const answer=card.querySelector('.bank-answer');
             const button=card.querySelector('.bank-answer-btn');
             button.addEventListener('click',()=>{
@@ -2103,16 +2150,17 @@ class MedicalExamApp {
                 `;
             }).join('');
 
+            const optionAnalysis=this.getQuestionOptionAnalysisHTML(q);
             card.innerHTML = `
                 <div class="flex justify-between items-center">
-                    <span class="text-xs font-bold text-medical-600 uppercase">${this.escapeHtml(q.subject)}</span>
+                    <span class="text-xs font-bold text-medical-600 uppercase">${this.escapeHtml(this.localizedSubject(q.subject))}</span>
                     ${statusBadge}
                 </div>
                 <h4 class="font-bold text-gray-900 dark:text-white text-base">${idx + 1}. ${this.escapeHtml(q.question)}</h4>
                 <div class="space-y-2">${optionsHTML}</div>
-                <div class="p-3 bg-medical-50 dark:bg-medical-900/30 rounded-xl text-xs text-medical-800 dark:text-medical-300 border border-medical-100 dark:border-medical-800">
+                ${optionAnalysis || `<div class="p-3 bg-medical-50 dark:bg-medical-900/30 rounded-xl text-xs text-medical-800 dark:text-medical-300 border border-medical-100 dark:border-medical-800">
                     <strong>${this.t('Explanation:','ব্যাখ্যা:')}</strong> ${this.escapeHtml(q.explanation || 'এই প্রশ্নের কোনো ব্যাখ্যা দেওয়া হয়নি।')}
-                </div>
+                </div>`}
             `;
             container.appendChild(card);
         });
