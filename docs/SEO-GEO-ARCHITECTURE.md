@@ -1,16 +1,22 @@
 # SEO and GEO Architecture
 
-## Deployment model
+## Production deployment
 
-The application remains a static GitHub Pages site. SEO metadata is delivered in HTML, and public learning guides, sitemap.xml and llms.txt are generated during the existing Node.js build. No runtime metadata request, new frontend framework, database, Worker, Redis instance, or additional client-side JavaScript is required.
+- Production frontend: Cloudflare Pages at https://medical-admission-tracker.pages.dev/.
+- Cloudflare Pages is connected to `serakib/Medical-Admission-Tracker`, deploys `main`, runs `npm run build`, and publishes the repository root (`.`).
+- GitHub Pages remains a separate legacy mirror while the URL migration is being handled. Its workflow does not control the Cloudflare Pages production deployment.
+- Keep the old GitHub Pages URL available until the migration and any suitable old-URL routing strategy are reviewed. Do not assume a static GitHub Pages site can issue a true HTTP 301 redirect.
+
+The SEO assets are generated at build time. No runtime metadata request, new frontend framework, database, Worker, Redis instance, or additional client-side JavaScript is required.
 
 ## Source of truth
 
 - `seo/site-config.json` is the allowlist and editorial source for public pages.
-- `scripts/generate-seo-assets.mjs` generates six static learning-guide pages, the root sitemap.xml and llms.txt.
-- `scripts/check-seo.mjs` validates configured URLs, page canonicals, metadata, JSON-LD, sitemap contents, llms.txt references and noindex exclusions.
+- `scripts/generate-seo-assets.mjs` generates six static learning-guide pages, the root `sitemap.xml` and `llms.txt`.
+- `scripts/check-seo.mjs` validates configured URLs, page canonicals, metadata, JSON-LD, sitemap contents, `llms.txt` references, crawlable homepage links and noindex exclusions.
 - The homepage and legal page are the existing public application pages.
 - The generated subject guides cover Biology, Chemistry, Physics, English and General Knowledge. A general medical-admission preparation guide explains study planning and official-source verification.
+- The sitemap source committed to the repository must always list only canonical Cloudflare URLs; the build generator also rewrites it from the allowlist before deployment.
 
 ## Programmatic page quality
 
@@ -22,33 +28,40 @@ Before adding a new page:
 2. Write original explanatory content and add source links for time-sensitive facts.
 3. Add the page to `programmaticPages` in `seo/site-config.json`.
 4. Ensure the page does not contain private student or account-specific information.
-5. Run `npm run build:seo` and `npm run check:seo`.
+5. Link to it from a relevant public page.
+6. Run `npm run build:seo` and `npm run check:seo`.
 
 ## Indexation policy
 
-Only public pages in the configuration allowlist are included in the sitemap and llms.txt. Authenticated dashboards, private student profiles, account pages, personalized application states and device-local Offline Practice are not separate public landing pages. The 404 and offline pages remain noindex.
+Only public pages in the configuration allowlist are included in the sitemap and `llms.txt`. Authenticated dashboards, login, private student profiles, account pages, personalized application states and device-local Offline Practice are not separate public landing pages. The login, 404 and offline pages declare `noindex`; they remain crawlable so search engines can read that directive.
 
 Do not add private data, account identifiers, API credentials, tokens, backend diagnostics or student leaderboard records to public content.
 
 ## Structured data
 
-The homepage currently contains WebSite and WebApplication JSON-LD. The legal page retains its existing metadata. Generated study pages use WebPage, LearningResource and BreadcrumbList structured data that match the visible HTML. Do not add fabricated ratings, reviews, authorship, accreditation, official endorsement or admission guarantees.
+The homepage currently contains Person, WebSite, WebPage and WebApplication JSON-LD. The legal page retains its WebPage metadata. Generated study pages use WebPage, LearningResource and BreadcrumbList structured data that match the visible HTML. Do not add fabricated ratings, reviews, authorship, accreditation, official endorsement or admission guarantees.
 
-## GEO content principles
+## GEO and answer-engine content principles
 
 - Use descriptive titles, concise summaries, semantic HTML, clear headings and source-linked explanations.
 - Keep educational guide content in static HTML so crawlers do not need client-side JavaScript to read it.
 - Attribute time-sensitive admission facts to official circulars and show verification dates when such facts are later added.
-- Treat llms.txt as a plain-text site guide, not a standard that guarantees discovery, ranking or AI citation.
-- No SEO or GEO change can guarantee appearance or citation in Google, ChatGPT, Bing or another search engine.
+- Keep the homepage internally linked to each public guide so crawlers and learners can discover the resources without relying only on the sitemap.
+- The `llms.txt` file is a supplementary plain-text site guide, not a ranking signal or a guarantee of AI citation.
+- The wildcard `robots.txt` policy allows crawlers to access public content; private pages are kept out of the sitemap and marked noindex.
+- No SEO or GEO change can guarantee appearance or citation in Google, ChatGPT, Bing, Perplexity or another search engine.
 
-## Performance and hosting
+## Performance and SEO
 
 - Generate static files at build time; do not add page-load API requests for metadata, guides or sitemap content.
 - Each generated guide uses small inline CSS, system fonts and no client-side JavaScript, external images or third-party runtime libraries.
-- Keep GitHub Pages as the current delivery path. Cloudflare Workers, edge rendering or Redis should be introduced only when measured requirements justify the additional infrastructure and the chosen hosting architecture supports them.
-- Add new public pages only through the allowlist; the generator validates that their output paths and canonical URLs remain inside the configured GitHub Pages site.
+- Keep canonical URLs, Open Graph URLs, JSON-LD URLs, robots.txt and sitemap URLs aligned to the Cloudflare production origin.
+- Avoid adding unnecessary client-side scripts or third-party resources to SEO landing pages.
+- Add new public pages only through the allowlist; the generator validates that their output paths and canonical URLs remain inside the configured Cloudflare site.
 
-## Validation and deployment
+## Validation and migration
 
-The existing GitHub Pages workflow runs `npm test`, builds the public SEO assets, checks the allowlist and metadata, and deploys only after validation succeeds. Its existing live-site and real-browser smoke tests remain in place.
+- Run `npm test` before production deployment; it runs the SEO asset generator and the repository's other validation suites.
+- Verify the live Cloudflare homepage, all allowlisted guide pages, `/robots.txt`, `/sitemap.xml` and `/llms.txt` after deployment.
+- Verify the Cloudflare domain in Google Search Console and Bing Webmaster Tools, then submit the Cloudflare sitemap there. Search Console ownership and performance data must be confirmed in those accounts; repository metadata alone cannot establish indexing status.
+- Keep GitHub Pages published as a legacy URL until a reviewed migration plan is ready. Search Console and search-engine indexing changes cannot be performed by a repository commit alone.
