@@ -2644,7 +2644,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
           requestTimedOut = true;
           if (requestController) requestController.abort();
           reject(new Error('Leaderboard request timed out after 25 seconds.'));
-        }, 60000);
+        }, 25000);
       });
       var response;
       try {
