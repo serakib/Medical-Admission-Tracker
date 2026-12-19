@@ -385,7 +385,7 @@
     let pool = this.questionBank.slice();
     const year = document.getElementById('setup-year')?.value || 'all';
     if (!isModelTest && this.setup.subject && this.setup.subject !== 'all') pool = pool.filter(q => q.subject === this.setup.subject);
-    if (!isModelTest && year !== 'all' && (this.setup.mode === 'previous' || this.setup.mode === 'previousQuiz')) pool = pool.filter(q => q.year === year || q.isPreviousYear);
+    if (!isModelTest && year !== 'all' && (this.setup.mode === 'previous' || this.setup.mode === 'previousQuiz')) pool = pool.filter(q => String(q.year ?? '').trim() === String(year).trim() && Boolean(q.isPreviousYear) && q.year && !/^practice$/i.test(String(q.year)));
     if (!pool.length) { this.showDataError('এই নির্বাচন অনুযায়ী Question Bank-এ প্রশ্ন পাওয়া যায়নি।'); return; }
     const questions = isModelTest || this.setup.subject === 'all'
       ? chooseMedicalDistribution(pool, Math.min(count, pool.length))
