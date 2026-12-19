@@ -264,9 +264,10 @@
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
-                    name: 'Website Feedback',
-                    email: '',
-                    message: '[Website Feedback]' + (feedbackRating ? '\nRating: ' + feedbackRating + '/4 — ' + ratingLabels[feedbackRating - 1] : '') + '\n\n' + message
+                    name: $('site-feedback-name').value.trim() || 'Website Feedback',
+                    email: $('site-feedback-email').value.trim(),
+                    message: '[Website Feedback]' + (feedbackRating ? '\nRating: ' + feedbackRating + '/4 — ' + ratingLabels[feedbackRating - 1] : '') +
+                        '\nPhone: ' + ($('site-feedback-phone').value.trim() || 'Not provided') + '\n\n' + message
                 })
             });
             clearFeedback();
