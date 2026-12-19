@@ -56,7 +56,7 @@ class MedicalExamApp {
         this.preparedExam = null;
         this.bankMode = 'view';
         this.bankSubject = 'all';
-        this.bankYear = 'all';
+        this.bankYear = '2026-2027';
         this.bankSearch = '';
         this.bankPageSize = 25;
         this.bankVisibleCount = 25;
@@ -323,6 +323,7 @@ class MedicalExamApp {
             this.questionBank = normalized;
             this.questionsLoaded = true;
             this.populateYearFilter();
+            this.populateQuestionBankYearFilter();
         } catch (error) {
             if (controller.signal.aborted) {
                 throw new Error('Question Bank is taking longer than 15 seconds to load. Check your connection and the questions.json response.');
@@ -407,7 +408,10 @@ class MedicalExamApp {
     populateQuestionBankYearFilter(){
         const select=document.getElementById('question-bank-year'); if(!select)return;
         const years=[...new Set(this.questionBank.map(q=>q.year).filter(y=>y && !/^practice$/i.test(y)))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
-        select.innerHTML=`<option value="all">${this.t('All Years','সব বছর')}</option>`+years.map(y=>`<option value="${this.escapeHtml(y)}">${this.escapeHtml(y)}</option>`).join('');
+        const preferred=this.bankYear && years.includes(this.bankYear) ? this.bankYear : (years.includes('2026-2027') ? '2026-2027' : 'all');
+        select.innerHTML=`<option value="all">${this.t('All Years','সব বছর')}</option>`+years.map(y=>`<option value="${this.escapeHtml(y)}">${this.escapeHtml(y)}${y==='2026-2027'?' — '+this.t('Current Session','চলতি সেশন'):''}</option>`).join('')+`<option value="practice">${this.t('Practice','অনুশীলন')}</option>`;
+        this.bankYear=preferred;
+        select.value=preferred;
     }
 
     populateYearFilter() {
@@ -921,7 +925,7 @@ class MedicalExamApp {
 
     // Question Bank + Practice
     openQuestionBank(mode='view'){
-        this.bankMode=mode; this.bankSearch=''; this.bankSubject='all'; this.bankYear='all';
+        this.bankMode=mode; this.bankSearch=''; this.bankSubject='all'; this.bankYear=this.questionBank.some(q=>q.year==='2026-2027')?'2026-2027':'all';
         this.bankVisibleCount=this.bankPageSize; this.bankRenderedCount=0; this.__bankFilterSignature=null;
         const searchInput=document.getElementById('question-bank-search'); if(searchInput)searchInput.value='';
         const subjectFilter=document.getElementById('question-bank-subject'); if(subjectFilter)subjectFilter.value='all';
