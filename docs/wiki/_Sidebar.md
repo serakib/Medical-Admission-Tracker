@@ -26,4 +26,4 @@
 
 ---
 
-[🌐 Open Website](https://serakib.github.io/Medical-Admission-Tracker/)
+[🌐 Open Website](https://medical-admission-tracker.pages.dev/)
