@@ -2,11 +2,17 @@
 
 এই project-এর deployment এক জায়গায় হয় না। তিনটি আলাদা অংশ মনে রাখতে হবে।
 
-## 1. GitHub Pages frontend
+## 1. Cloudflare Pages frontend
 
-Frontend-এর HTML, CSS, JavaScript ও public assets repository-তে থাকে। Default branch-এর configured GitHub Pages workflow অনুযায়ী website update হয়।
+Frontend-এর HTML, CSS, JavaScript ও public assets repository-তে থাকে। Production website Cloudflare Pages-এ host করা হয়।
 
-Live site: https://medical-admission-tracker.pages.dev/
+- Live site: https://medical-admission-tracker.pages.dev/
+- Production source: `serakib/Medical-Admission-Tracker` repository-এর `main` branch।
+- Build command: `npm run build`
+- Output directory: repository root (`.`)।
+- Cloudflare Pages GitHub integration `main)-এর নতুন commit থেকে production deployment তৈরি করে।
+
+GitHub Pages আলাদা legacy mirror হিসেবে রাখা হয়েছে। GitHub Pages workflow সফল/ব্যর্থ হওয়া Cloudflare Pages production deployment-এর ফল নির্ধারণ করে না। URL migration ও old-link strategy review না হওয়া পর্যন্ত legacy site বন্ধ কোরো না।
 
 ## 2. Google Apps Script backend
 
