@@ -12,4 +12,4 @@
 - শুধু browser-এ প্রকাশযোগ্য file এখানে রাখবে।
 - Password, private key, API secret, access token বা ব্যক্তিগত user data এখানে রাখবে না।
 - নতুন asset যোগ করার আগে source ও license যাচাই করবে এবং প্রয়োজন হলে asset credit update করবে।
-- HTML/CSS/JavaScript-এ asset path ব্যবহার করার সময় GitHub Pages-এর relative path ঠিক আছে কি না পরীক্ষা করবে।
+- HTML/CSS/JavaScript-এ asset path ব্যবহার করার সময় Cloudflare Pages production root ও subpath routing অনুযায়ী relative path ঠিক আছে কি না পরীক্ষা করবে।
