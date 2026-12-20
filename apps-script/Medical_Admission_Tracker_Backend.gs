@@ -4166,7 +4166,7 @@ function matPromoValidateCustomCode_(code) {
  */
 const MAT_DRIVE_SYNC_CONFIG = Object.freeze({
   DEFAULT_SPREADSHEET_ID: '19tbpEbzHO-iO8cmG-Ad_tcPvx3c0W3Mw_3UjyyLc3GE',
-  STUDENTS_SHEET: 'Students',
+  STUDENTS_SHEET: 'Sheet1', // Canonical profile tab in the configured workbook
   ADMINS_SHEET: 'PromoAdmins',
   PREMIUM_SHEET: 'PremiumNameAccess',
   PROFILE_BATCH_SIZE: 100
@@ -4328,7 +4328,7 @@ function MAT_driveSyncErrorDetails_(err) {
 function MAT_driveSyncDiagnoseError_(err) {
   const message = String(err && (err.message || err) || '');
   if (/Required Drive sheet is missing:\s*Students/i.test(message)) {
-    return 'The configured spreadsheet opened successfully, but it has no tab named Students. Check the spreadsheet ID and the exact tab name. The diagnostic report lists all tabs. No tab was created and no data was changed.';
+    return 'The configured spreadsheet opened successfully, but the configured student profile tab was not found. Check MAT_DRIVE_SYNC_CONFIG.STUDENTS_SHEET against the workbook tab names. No tab was created and no data was changed.';
   }
   if (/Service invoked too many times|quota/i.test(message)) {
     return 'Google Apps Script service quota was exceeded. Wait for the quota window to reset, then rerun the read-only diagnostic.';
