@@ -130,7 +130,7 @@ class MedicalExamApp {
                 '/more/contact': { action: 'contact' },
                 '/more/admin-management': { action: 'admin-management' }
             };
-            const previousRouteMatch = currentPath.match(/^\\/exams\\/previous-year-questions\\/(medical|dhaka-university)(?:\\/(\\d{4}-\\d{4}))?$/);
+            const previousRouteMatch = currentPath.match(/^\/exams\/previous-year-questions\/(medical|dhaka-university)(?:\/(\d{4}-\d{4}))?$/);
             if (previousRouteMatch) {
                 const previousCategory = previousRouteMatch[1] === 'medical' ? 'medical' : 'du-ka';
                 this.showPreviousYears();
@@ -243,7 +243,7 @@ class MedicalExamApp {
             '/more/contact': { action: 'contact' },
             '/more/admin-management': { action: 'admin-management' }
         };
-        const previousYearPathMatch = preparationPath.match(/^\\/exams\\/previous-year-questions\\/(medical|dhaka-university)(?:\\/(\\d{4}-\\d{4}))?$/);
+        const previousYearPathMatch = preparationPath.match(/^\/exams\/previous-year-questions\/(medical|dhaka-university)(?:\/(\d{4}-\d{4}))?$/);
         const previousYearPathRoute = previousYearPathMatch ? {
             action: 'previous',
             category: previousYearPathMatch[1] === 'medical' ? 'medical' : 'du-ka',
