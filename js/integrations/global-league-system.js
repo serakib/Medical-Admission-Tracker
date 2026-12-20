@@ -2770,9 +2770,11 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       setStatus('Medical leaderboard synced' + weekLabel + '.', false);
       refreshSucceeded = true;
     } catch (error) {
-      if (requestId !== loadSequence) return;
-      if (!getCache(periodForRequest).length) renderRows([]);
-      setStatus('Medical leaderboard sync হয়নি; available cached data দেখানো হচ্ছে। ' + apiErrorMessage(error), true);
+      if (requestId !== loadSequence) return false;
+      // Never present an old leaderboard snapshot as current data after a failed initial sync.
+      rawRows = [];
+      renderRows([]);
+      setStatus('Medical leaderboard data could not be verified. ' + apiErrorMessage(error), true);
     } finally {
       window.clearTimeout(leaderboardFallbackTimer);
       // A newer silent/background/tab refresh must also stop an animation started by a manual refresh.
@@ -2781,6 +2783,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         setBackgroundSyncIndicator(false, false);
       }
     }
+    return refreshSucceeded;
   }
   function queueResult(item) {
     var queue = getQueue();
