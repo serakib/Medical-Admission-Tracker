@@ -1,3 +1,8 @@
 # Serve the existing MAT app shell for its two Preparation category URLs.
 /preparation/admission/medical/ /index.html 200
 /preparation/admission/dhaka-university/a-unit/ /index.html 200
+/preparation/ /index.html 200
+/preparation/question-bank/ /index.html 200
+/preparation/practice/ /index.html 200
+/preparation/syllabus/ /index.html 200
+/preparation/medical-information/ /index.html 200
