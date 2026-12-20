@@ -238,12 +238,15 @@ for (const routeFile of preparationRouteFiles) {
   assert.ok(routeFile.includes('document.write(appHtml)'), 'Every Preparation menu route must preserve its requested URL.');
 }
 const appSectionRoutes = [
+  ['/exams/', "action: 'menu'"],
   ['/exams/model-tests/', "action: 'model-test'"],
   ['/exams/previous-year-questions/', "action: 'previous'"],
+  ['/community/', "action: 'menu'"],
   ['/community/discussions/', "feature: 'Discussions'"],
   ['/community/refer-earn/', "feature: 'Refer & Earn'"],
   ['/community/leaderboard/', "action: 'leaderboard'"],
   ['/community/notifications/', "action: 'notifications'"],
+  ['/more/', "action: 'menu'"],
   ['/more/exchange/', "view: 'exchange'"],
   ['/more/rewards/', "feature: 'Rewards'"],
   ['/more/redemption-center/', "view: 'redemption-center'"],
@@ -257,7 +260,12 @@ for (const [route, behavior] of appSectionRoutes) {
   assert.ok(worker.includes("'" + '.' + route + "'"), 'Section route must be precached: ' + route);
   assert.ok(app.includes(behavior), 'Section route must restore the correct destination: ' + route);
 }
-assert.match(app, /navigateAppRoute\(path, route\)/, 'Section navigation must share seamless route refresh behavior.');
+assert.match(app, /navigateAppRoute\\(path, route\\)/, 'Section navigation must share seamless route refresh behavior.');
+assert.match(html, /menuPaths=\\{exams:'\\/exams\\/',community:'\\/community\\/',more:'\\/more\\/'\\}/,
+  'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
+assert.match(html, /initialMenuPaths=\\{'\\/exams\\/':'exams','\\/community\\/':'community','\\/more\\/':'more'\\}/,
+  'Direct section URLs must reopen the matching desktop dropdown.');
+assert.match(worker, /shell-v36/, 'Top-level section URLs must be available in a fresh PWA shell cache.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
 assert.match(app, /triggerAppControl\(selector\)/, 'Routed notifications and feedback must trigger their existing controls without recursive route handling.');
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
