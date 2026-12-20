@@ -105,7 +105,40 @@ class MedicalExamApp {
         this.examActive = false;
         this.beforeUnloadHandler = (event) => { if (this.examActive && !this.examState.submitted) { event.preventDefault(); event.returnValue = ''; } };
         window.addEventListener('beforeunload', this.beforeUnloadHandler);
-        window.addEventListener('popstate', () => { if (this.examActive && !this.examState.submitted) { history.pushState({ exam: true }, '', window.location.href); this.confirmSubmitExam('navigation'); } });
+        window.addEventListener('popstate', event => {
+            if (this.examActive && !this.examState.submitted) {
+                history.pushState({ exam: true }, '', window.location.href);
+                this.confirmSubmitExam('navigation');
+                return;
+            }
+            const state = event.state && typeof event.state === 'object' ? event.state : {};
+            const snapshot = state.matAppSnapshot;
+            const category = state.matStudyRoute && ['medical', 'du-ka'].includes(state.category)
+                ? state.category
+                : snapshot && ['medical', 'du-ka'].includes(snapshot.bankCategory) ? snapshot.bankCategory : null;
+            if (state.matStudyRoute || snapshot?.view === 'question-bank') {
+                this.openQuestionBank('view');
+                const restore = () => {
+                    if (!this.questionsLoaded) return;
+                    if (category) {
+                        this.bankCategory = category;
+                        this.bankSubject = snapshot?.bankSubject || 'all';
+                        this.bankYear = snapshot?.bankYear || 'all';
+                        this.updateQuestionBankFilters();
+                        document.getElementById('question-bank-category-picker')?.classList.add('hidden');
+                        document.getElementById('question-bank-content')?.classList.remove('hidden');
+                        this.renderQuestionBank();
+                    } else {
+                        this.renderQuestionBankCategoryPicker();
+                    }
+                };
+                if (this.questionsLoaded) restore();
+                else this.__initialQuestionBankPromise?.then(restore).catch(error => console.error('Question Bank history restore failed:', error));
+                return;
+            }
+            if (snapshot?.view) this.showView(snapshot.view);
+            else this.showView('home');
+        });
 
         this.init();
     }
@@ -1146,7 +1179,23 @@ class MedicalExamApp {
             const count=this.questionBank.filter(q=>this.getQuestionCategory(q)===item.id).length;
             const button=document.createElement('button'); button.type='button';
             button.className='p-3 sm:p-4 text-left rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm transition-colors';
-            if(count===0){button.disabled=true;button.classList.add('opacity-60','cursor-not-allowed');}else{button.addEventListener('click',()=>{this.bankCategory=item.id;this.bankSubject='all';this.bankYear='all';this.updateQuestionBankFilters();picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();});}
+            if(count===0){button.disabled=true;button.classList.add('opacity-60','cursor-not-allowed');}else{button.addEventListener('click',()=>{
+                const previousState = history.state && typeof history.state === 'object' ? history.state : {};
+                history.replaceState({
+                    ...previousState,
+                    matAppSnapshot: {
+                        view: this.currentView,
+                        bankCategory: this.bankCategory,
+                        bankSubject: this.bankSubject,
+                        bankYear: this.bankYear
+                    }
+                }, '', window.location.href);
+                const route = item.id === 'medical'
+                    ? '/study/admission/medical/'
+                    : '/study/admission/dhaka-university/a-unit/';
+                history.pushState({ app: true, matStudyRoute: true, view: 'question-bank', category: item.id }, '', route);
+                this.bankCategory=item.id;this.bankSubject='all';this.bankYear='all';this.updateQuestionBankFilters();picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();
+            });}
             const heading=document.createElement('div'); heading.className='text-base sm:text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
             const countLabel=document.createElement('div'); countLabel.className='text-xs text-medical-600 mt-1'; countLabel.textContent=`${count}টি প্রশ্ন`;
             button.append(heading,countLabel); return button;
