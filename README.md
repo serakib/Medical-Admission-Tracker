@@ -134,7 +134,7 @@ Medical Admission Pro হলো বাংলাদেশের HSC একাদ�
 
 ### 🛡️ 12. Reliability, Offline & Data Tools
 
-- **Live System Health:** Account Settings থেকে Question Bank, Firebase Auth, signed-in student's Firestore profile read এবং Apps Script API পরীক্ষা করা যাবে।
+- **Live System Health:** Account Settings থেকে public Question Bank resources, Firebase Auth এবং Supabase API health/version পরীক্ষা করা যাবে। Core Medical API Apps Script-এ fallback করে না।
 - **Automatic Error Detection:** Browser-এর সাম্প্রতিক JavaScript errors এই device-এ locally রাখা ও download করা যাবে; কোনো remote error telemetry চালু করা হয়নি।
 - **Installable PWA:** সমর্থিত browser-এ app install করা যাবে।
 - **Offline Practice:** আগে cache করা question bank দিয়ে আলাদা offline MCQ practice করা যাবে। Offline result শুধু এই device-এ থাকে; Firebase, leaderboard ও server reward sync-এর জন্য internet প্রয়োজন।
