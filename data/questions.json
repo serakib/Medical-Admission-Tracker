@@ -14282,9 +14282,15 @@
       "D": "SO₃"
     },
     "correctAnswer": "B",
-    "explanation": "অক্সিজেনের স্বল্পতায় বা অসম্পূর্ণ দহনে বিষাক্ত কার্বন মনোক্সাইড (CO) গ্যাস তৈরি হয়।",
+    "explanation": "অক্সিজেনের ঘাটতিতে কার্বনযুক্ত জ্বালানি অসম্পূর্ণভাবে জ্বললে CO (কার্বন মনোক্সাইড) তৈরি হয়। এটি বর্ণহীন, গন্ধহীন ও বিষাক্ত গ্যাস; হিমোগ্লোবিনের সঙ্গে দৃঢ়ভাবে যুক্ত হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "SO₂ মূলত সালফারযুক্ত জ্বালানির দহনে তৈরি হয়; হাইড্রোকার্বন/কয়লার অসম্পূর্ণ দহনের সাধারণ উৎপাদ নয়।",
+      "B": "অসম্পূর্ণ দহনের প্রধান বিষাক্ত গ্যাস CO; CO₂ সম্পূর্ণ দহনে বেশি উৎপন্ন হয়।",
+      "C": "CO₂ হলো সম্পূর্ণ দহনের প্রধান উৎপাদ; অক্সিজেনের স্বল্পতায় CO তৈরি হয়।",
+      "D": "SO₃ সাধারণত SO₂-এর পরবর্তী জারণে তৈরি হয়; অসম্পূর্ণ কার্বন দহনের গ্যাস নয়।"
+    }
   },
   {
     "id": "chem_119",
@@ -14298,9 +14304,15 @@
       "D": "Maltose"
     },
     "correctAnswer": "C",
-    "explanation": "ল্যাকটোজ (Lactose) হলো দুধে প্রাপ্ত প্রধান ডাইস্যাকারাইড শর্করা।",
+    "explanation": "দুধে lactose থাকে, যা glucose ও galactose দিয়ে গঠিত disaccharide; lactase এনজাইম এটি ভাঙে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Sucrose হলো glucose+fructose; দুধের প্রধান disaccharide নয়।",
+      "B": "Cellulose হলো উদ্ভিদের গঠনকারী polysaccharide, দুধের disaccharide নয়।",
+      "C": "Lactose দুধের স্বাভাবিক শর্করা; এটি glucose ও galactose দিয়ে গঠিত।",
+      "D": "Maltose হলো glucose-এর দুটি একক দিয়ে গঠিত; দুধে প্রধানত lactose থাকে।"
+    }
   },
   {
     "id": "chem_120",
@@ -14314,9 +14326,15 @@
       "D": "108.25 kPa"
     },
     "correctAnswer": "B",
-    "explanation": "আদর্শ বায়ুমণ্ডলীয় চাপে শুষ্ক H₂ গ্যাসের চাপ 1 atm = 101.325 kPa।",
+    "explanation": "শুষ্ক গ্যাসের চাপ নির্ভর করে গ্যাসটি কোন পরিবেশে রাখা/সংগ্রহ করা হয়েছে তার ওপর। ১ atm চাপ ধরে নিলে ১০১.৩২৫ kPa; কিন্তু প্রশ্নে শর্ত না থাকায় B উত্তরটি standard atmospheric pressure ধরে নেওয়া।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "১০৫ kPa প্রায় ১ atm-এর চেয়ে বেশি; প্রশ্নে এমন চাপের শর্ত নেই।",
+      "B": "১ atm-এর মান ১০১.৩২৫ kPa; standard pressure হিসেবে B।",
+      "C": "১০১.৭৫ kPa standard atmospheric pressure নয়।",
+      "D": "১০৮.২৫ kPa-ও ১ atm-এর মান নয়।"
+    }
   },
   {
     "id": "chem_121",
@@ -14330,9 +14348,15 @@
       "D": "CO₂"
     },
     "correctAnswer": "C",
-    "explanation": "P₂O₅ পানির সাথে বিক্রিয়া করে তীব্র ফসফোরিক এসিড (H₃PO₄) তৈরি করে।",
+    "explanation": "P₂O₅ (আণবিক রূপ P₄O₁₀) পানির সঙ্গে বিক্রিয়া করে phosphoric acid তৈরি করে; প্রদত্ত অক্সাইডগুলোর মধ্যে এটি সবচেয়ে শক্তিশালী অম্লীয় দ্রবণ তৈরির প্রত্যাশিত উত্তর।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "CO একটি neutral oxide; পানিতে উল্লেখযোগ্য অম্লীয় দ্রবণ তৈরি করে না।",
+      "B": "SiO₂ অম্লীয় অক্সাইড হলেও পানিতে খুব কম দ্রবীভূত/প্রতিক্রিয়াশীল; সরাসরি শক্তিশালী অ্যাসিড দ্রবণ তৈরি করে না।",
+      "C": "P₂O₅ পানির সঙ্গে বিক্রিয়া করে H₃PO₄ তৈরি করে; তাই সবচেয়ে অম্লীয় দ্রবণ।",
+      "D": "CO₂ পানিতে দুর্বল carbonic acid তৈরি করে; P₂O₅ থেকে phosphoric acid হয়।"
+    }
   },
   {
     "id": "chem_122",
@@ -14346,9 +14370,15 @@
       "D": "3.6 × 10²⁴"
     },
     "correctAnswer": "D",
-    "explanation": "১ অণু CH₃OH-এ ৬টি পরমাণু বিদ্যমান। সুতরাং ১ মোল-এ মোট পরমাণু = 6 × 6.023 × 10²³ ≈ 3.614 × 10²⁴।",
+    "explanation": "CH₃OH অণুতে ১টি C, ৪টি H ও ১টি O—মোট ৬টি পরমাণু। এক মোল অণুতে Avogadro সংখ্যক অণু থাকে, তাই মোট পরমাণু=৬×৬.০২২×১০²³≈৩.৬১×১০²⁴।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "১ mol-এ ১২.০×১০²³ পরমাণু পেতে প্রতি অণুতে প্রায় ২টি পরমাণু হতে হতো; methanol-এ ৬টি।",
+      "B": "CH₃OH-এ ৬টি পরমাণু, তাই ১ mol-এ ৬NA পরমাণু।",
+      "C": "৬.০×১০²³ হলো অণুর সংখ্যা (এক মোল), মোট পরমাণুর সংখ্যা নয়।",
+      "D": "৬×NA≈৩.৬১×১০²⁴; methanol-এর প্রতি অণুতে ৬টি পরমাণু।"
+    }
   },
   {
     "id": "chem_123",
@@ -14362,9 +14392,15 @@
       "D": "Na₂HPO₄ and H₃PO₄"
     },
     "correctAnswer": "A",
-    "explanation": "মানবদেহের রক্তের প্রধান বাফার সিস্টেম হলো বাইকার্বোনেট বাফার (NaHCO₃ এবং H₂CO₃)।",
+    "explanation": "রক্তের প্রধান extracellular buffer হলো carbonic acid–bicarbonate system: H₂CO₃/HCO₃⁻। এটি ফুসফুসের CO₂ নিয়ন্ত্রণ ও বৃক্কের bicarbonate নিয়ন্ত্রণের মাধ্যমে pH স্থিতিশীল রাখে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "NaHCO₃ ও H₂CO₃ যথাক্রমে conjugate base ও weak acid; রক্তের প্রধান buffer pair।",
+      "B": "NH₄OH/NH₄Cl একটি basic buffer উদাহরণ; রক্তের প্রধান buffer নয়।",
+      "C": "CH₃COOH/CH₃COONa একটি acidic buffer উদাহরণ; রক্তের প্রধান ব্যবস্থা নয়।",
+      "D": "Phosphate buffer কোষীয় তরল ও বৃক্কের নালিতে গুরুত্বপূর্ণ, কিন্তু রক্তের প্রধান extracellular buffer bicarbonate।"
+    }
   },
   {
     "id": "chem_124",
@@ -14378,9 +14414,15 @@
       "D": "AgI"
     },
     "correctAnswer": "D",
-    "explanation": "ফাজানের নীতি অনুযায়ী, অ্যানায়নের আকার বৃদ্ধির কারণে AgI-এ সমযোজী বৈশিষ্ট্য সর্বাধিক, তাই এর গলনাঙ্ক সর্বনিম্ন।",
+    "explanation": "Ag⁺ ছোট ও polarizing cation; halide ion-এর আকার F⁻ থেকে I⁻-এ বাড়লে polarizability বাড়ে এবং AgI-তে covalent character বেশি হয়। ফলে AgI-এর lattice শক্তি তুলনামূলক কমে ও গলনাঙ্ক সর্বনিম্ন।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "optionExplanations": {
+      "A": "AgCl-এর গলনাঙ্ক AgI-এর চেয়ে বেশি; chloride আয়ন iodide-এর তুলনায় ছোট ও কম polarizable।",
+      "B": "AgF-এ F⁻ খুব ছোট ও কম polarizable; বন্ধনে ionic character বেশি এবং গলনাঙ্ক তুলনামূলক বেশি।",
+      "C": "AgBr-এর গলনাঙ্ক AgI-এর চেয়ে বেশি; Br⁻ আয়ন I⁻-এর চেয়ে ছোট।",
+      "D": "AgI-তে I⁻ বড় ও সহজে polarize হয়; সমযোজী বৈশিষ্ট্য বেশি হওয়ায় গলনাঙ্ক সবচেয়ে কম।"
+    }
   },
   {
     "id": "chem_125",
@@ -14394,9 +14436,15 @@
       "D": "Hydrogen bond"
     },
     "correctAnswer": "C",
-    "explanation": "পরমাণুসমূহের মধ্যে সমান সংখ্যক ইলেকট্রন শেয়ারের মাধ্যমে সমযোজী বন্ধন (Covalent bond) গঠিত হয়।",
+    "explanation": "সমযোজী বন্ধনে দুই পরমাণু এক বা একাধিক ইলেকট্রন জোড় ভাগাভাগি করে। ভাগাভাগি সমান বা অসমান হতে পারে; অসমান হলে polar covalent bond হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Ionic bond-এ সাধারণত ইলেকট্রন স্থানান্তর হয়ে বিপরীত চার্জযুক্ত আয়নের আকর্ষণ তৈরি হয়।",
+      "B": "Metallic bond-এ ধাতব ক্যাটায়ন ও delocalized electron-এর সমষ্টিগত আকর্ষণ থাকে।",
+      "C": "Covalent bond-এ পরমাণুগুলো ইলেকট্রন জোড় share করে; এটিই সঠিক।",
+      "D": "Hydrogen bond হলো আংশিক ধনাত্মক H ও electronegative atom-এর lone pair-এর মধ্যকার আকর্ষণ; সাধারণ electron-sharing bond নয়।"
+    }
   },
   {
     "id": "chem_126",
@@ -14410,9 +14458,15 @@
       "D": "3.01"
     },
     "correctAnswer": "C",
-    "explanation": "খাদ্য সংরক্ষক সাইট্রিক এসিডের সাধারণ pH মাত্রা প্রায় 3.14।",
+    "explanation": "Citric acid-এর নির্দিষ্ট pH একক কোনো ধ্রুবক নয়; ঘনমাত্রা, দ্রবণের আয়তন ও তাপমাত্রার ওপর pH নির্ভর করে। ৩.১৪ কোনো নির্দিষ্ট প্রস্তুতির আনুমানিক মান হতে পারে, কিন্তু প্রশ্নে ঘনমাত্রা নেই—তাই একক বৈজ্ঞানিক উত্তর নির্ধারণ করা যায় না।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "৪.৭৪ একটি নির্দিষ্ট buffer/অন্য দ্রবণের pH হতে পারে; citric acid-এর সার্বজনীন pH নয়।",
+      "B": "Citric acid-এর pH ঘনমাত্রা-নির্ভর; ৩.১৪ কেবল নির্দিষ্ট দ্রবণের সম্ভাব্য মান, প্রশ্নে শর্ত অনুপস্থিত।",
+      "C": "৪.৫০-ও ঘনমাত্রা ছাড়া নির্দিষ্ট করা যায় না।",
+      "D": "৩.০১-ও ঘনমাত্রা ও প্রস্তুতি না জানলে নিশ্চিত নয়; প্রশ্নটি সংশোধন প্রয়োজন।"
+    }
   },
   {
     "id": "chem_127",
@@ -14426,9 +14480,15 @@
       "D": "Nitrobenzene"
     },
     "correctAnswer": "B",
-    "explanation": "আলফ্রেড নোবেল গ্লিসারিল ট্রাইনাইট্রেট বা নাইট্রোগ্লিসারিন ব্যবহার করে ডাইনামাইট আবিষ্কার করেন।",
+    "explanation": "নাইট্রোগ্লিসারিন (glyceryl trinitrate) ঐতিহাসিকভাবে ডিনামাইটের সঙ্গে যুক্ত একটি বিস্ফোরক পদার্থ। নিরাপত্তার কারণে এর প্রস্তুতপ্রণালি বা ব্যবহারবিধি এখানে দেওয়া হচ্ছে না।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Nitrotoluene একটি aromatic nitro compound; প্রশ্নের ঐতিহাসিক ডিনামাইট-সম্পর্কিত পদার্থ নয়।",
+      "B": "Nitroglycerine হলো ডিনামাইটের সঙ্গে ঐতিহাসিকভাবে যুক্ত উপাদান; এটি অত্যন্ত বিপজ্জনক বিস্ফোরক—শুধু নাম শনাক্তকরণের তথ্য।",
+      "C": "Nitrophenol হলো nitro-substituted phenol; ডিনামাইটের ঐতিহাসিক উপাদান নয়।",
+      "D": "Nitrobenzene একটি aromatic nitro compound; ডিনামাইটের ঐতিহাসিক উপাদান নয়।"
+    }
   },
   {
     "id": "chem_128",
@@ -14442,9 +14502,15 @@
       "D": "2000 ml"
     },
     "correctAnswer": "B",
-    "explanation": "লঘুকরণ সূত্র V₁S₁ = V₂S₂ থেকে: V₂ = (500 × 0.5) / 0.1 = 2500 ml।",
+    "explanation": "Dilution-এ দ্রবের মোল অপরিবর্তিত: C₁V₁=C₂V₂। V₂=(০.৫×৫০০)/০.১=২৫০০ mL; অর্থাৎ মোট চূড়ান্ত দ্রবণের আয়তন ২৫০০ mL।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "৫০০০ mL হলে ঘনমাত্রা ০.০৫ M হতো, ০.১ M নয়।",
+      "B": "২৫০০ mL হলো সঠিক final volume; ০.৫ M stock-এর ৫০০ mL-এ থাকা NaOH-কে এই আয়তনে dilute করতে হয়।",
+      "C": "১৩৫০ mL-এ চূড়ান্ত ঘনমাত্রা ০.১ M হবে না।",
+      "D": "২০০০ mL-এ ০.১২৫ M হবে; প্রয়োজনীয় final volume ২৫০০ mL।"
+    }
   },
   {
     "id": "chem_129",
@@ -14458,9 +14524,15 @@
       "D": "Carbon"
     },
     "correctAnswer": "C",
-    "explanation": "সালফার কয়লা দহনে SO₂ গ্যাস উৎপন্ন করে, যা পরিবেশের মারাত্মক ক্ষতি ও এসিড বৃষ্টির জন্য দায়ী।",
+    "explanation": "কয়লায় সালফার থাকলে দহনে SO₂ তৈরি হয়; এটি বায়ুদূষণ ও acid rain-এর অন্যতম কারণ। তাই সালফার পরিবেশগতভাবে ক্ষতিকর অমিশ্রণ।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Nitrogen-এর কিছু অংশ NOₓ তৈরি করতে পারে, তবে কয়লার ক্ষতিকর অমিশ্রণ হিসেবে সালফার বিশেষভাবে গুরুত্বপূর্ণ।",
+      "B": "Silicon সাধারণত mineral ash/silicate আকারে থাকে; SO₂-জনিত অম্লবৃষ্টির মতো প্রধান দূষণ সমস্যা নয়।",
+      "C": "Sulphur দহনে SO₂/SO₃ তৈরি করে, যা অম্লবৃষ্টি ও শ্বাসতন্ত্রের সমস্যার সঙ্গে যুক্ত।",
+      "D": "Carbon কয়লার মূল উপাদান ও জ্বালানি; প্রশ্নের ক্ষতিকর অমিশ্রণ হিসেবে সালফার বোঝানো হয়েছে।"
+    }
   },
   {
     "id": "chem_130",
@@ -14474,9 +14546,15 @@
       "D": "As"
     },
     "correctAnswer": "C",
-    "explanation": "প্রদত্ত মৌলগুলোর মধ্যে ব্রোমিন (Br)-এর তড়িৎ ঋণাত্মকতা সবচেয়ে বেশি, ফলে এটি ইলেকট্রন জোড়কে বেশি আকর্ষণ করে।",
+    "explanation": "তড়িৎঋণাত্মকতা হলো সমযোজী বন্ধনে যৌথ ইলেকট্রন জোড়কে আকর্ষণের প্রবণতা। প্রদত্ত মৌলগুলোর মধ্যে Br-এর electronegativity সবচেয়ে বেশি।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Ge একটি metalloid; এর electronegativity Br-এর চেয়ে কম।",
+      "B": "Se-এর electronegativity Br-এর চেয়ে কম; একই পর্যায়ে ডানদিকে গেলে সাধারণত বৃদ্ধি পায়।",
+      "C": "Br-এর Pauling electronegativity প্রদত্ত বিকল্পগুলোর মধ্যে সর্বোচ্চ।",
+      "D": "As-এর electronegativity Br-এর চেয়ে কম।"
+    }
   },
   {
     "id": "chem_131",
@@ -14490,9 +14568,15 @@
       "D": "K"
     },
     "correctAnswer": "B",
-    "explanation": "স্ক্যান্ডিয়াম (Sc - 21) এর ইলেকট্রন বিন্যাস হলো [Ar] 3d¹ 4s², অর্থাৎ এর d অরবিটালে ১টি ইলেকট্রন বিদ্যমান।",
+    "explanation": "Sc-এর পারমাণবিক সংখ্যা ২১; ground-state electron configuration [Ar] 3d¹4s², তাই d orbital-এ একটি ইলেকট্রন আছে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Ca-এর configuration [Ar]4s²; d orbital পূরণ শুরু হয়নি।",
+      "B": "Sc-এর 3d¹ ইলেকট্রন রয়েছে; সঠিক উত্তর।",
+      "C": "Ar-এর বাইরের shell পূর্ণ; occupied 3d electron নেই।",
+      "D": "K-এর configuration [Ar]4s¹; d orbital-এ ইলেকট্রন নেই।"
+    }
   },
   {
     "id": "chem_132",
@@ -14506,9 +14590,15 @@
       "D": "1 × 10⁻⁸ cm"
     },
     "correctAnswer": "D",
-    "explanation": "পরমাণুর ব্যাসার্ধ প্রায় 1 Å (10⁻¹⁰ m = 10⁻⁸ cm)।",
+    "explanation": "পরমাণুর সাধারণ ব্যাসের মান প্রায় ১ Å = ১০⁻¹⁰ m = ১০⁻⁸ cm; প্রশ্নে ব্যাসার্ধ নয়, ব্যাসের কাছাকাছি মান চাওয়া হয়েছে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "১০⁻⁵ cm = ১০⁻⁷ m, পরমাণুর চেয়ে বহু গুণ বড়।",
+      "B": "১০⁻¹⁰ cm অত্যন্ত ছোট; নিউক্লিয়াসের মাত্রারও নিচে।",
+      "C": "১০⁻¹³ cm আরও ছোট, পরমাণুর মাপ নয়।",
+      "D": "১০⁻⁸ cm = ১০⁻¹⁰ m, পরমাণুর ব্যাসের কাছাকাছি।"
+    }
   },
   {
     "id": "chem_133",
@@ -14522,9 +14612,15 @@
       "D": "Ca²⁺"
     },
     "correctAnswer": "A",
-    "explanation": "Be²⁺ আয়নে চার্জ ঘনত্ব অনেক বেশি এবং এর ক্যাটায়নিক ব্যাসার্ধ দেওয়া অপশনগুলোর মধ্যে সর্বনিম্ন।",
+    "explanation": "Be²⁺-এর মাত্র দুটি ইলেকট্রন (1s²) এবং ছোট নিউক্লীয় শেল; প্রদত্ত আয়নগুলোর মধ্যে এর ionic radius সবচেয়ে ছোট।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Be²⁺ ছোটতম আয়ন; উচ্চ charge density ও ছোট electron shell।",
+      "B": "Na⁺-এ ১০টি ইলেকট্রন এবং তৃতীয় শক্তিস্তর অনুপস্থিত হলেও এর ব্যাসার্ধ Be²⁺-এর চেয়ে বড়।",
+      "C": "Mg²⁺-ও ১০-ইলেকট্রনবিশিষ্ট; Na⁺-এর চেয়ে ছোট, তবে Be²⁺-এর চেয়ে বড়।",
+      "D": "Ca²⁺-এ ১৮টি ইলেকট্রন স্তরবিন্যাস; প্রদত্তগুলোর মধ্যে ব্যাসার্ধ বড়।"
+    }
   },
   {
     "id": "chem_134",
@@ -14538,9 +14634,15 @@
       "D": "Na"
     },
     "correctAnswer": "B",
-    "explanation": "গ্লিসারিন হাইড্রোজেন পারঅক্সাইডের বিয়োজন ধীর করে দেয়, তাই এটি ঋণাত্মক প্রভাবক।",
+    "explanation": "গ্লিসারিন H₂O₂-এর স্বতঃবিয়োজন ধীর করতে পারে; যে পদার্থ বিক্রিয়ার গতি কমায় তাকে negative catalyst বা inhibitor বলা হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "SO₃ সাধারণত এ উদাহরণের negative catalyst নয়।",
+      "B": "Glycerine হাইড্রোজেন পারঅক্সাইডের বিয়োজন ধীর করে; পাঠ্যবইয়ে negative catalyst-এর উদাহরণ।",
+      "C": "SO₂ এখানে প্রচলিত negative catalyst নয়।",
+      "D": "Na একটি সক্রিয় ধাতু; negative catalyst হিসেবে ব্যবহৃত হয় না।"
+    }
   },
   {
     "id": "chem_135",
@@ -14554,9 +14656,15 @@
       "D": "CFC"
     },
     "correctAnswer": "D",
-    "explanation": "CFC প্রধানত ওজন স্তর ক্ষয়ের জন্য দায়ী, ফটোক্যামিক্যাল স্মোগ গঠনে প্রত্যক্ষ ভূমিকা রাখে না।",
+    "explanation": "Photochemical smog মূলত NOₓ ও volatile organic compounds (hydrocarbons)-এর সূর্যালোকনির্ভর বিক্রিয়ায় তৈরি; O₃ এর গুরুত্বপূর্ণ secondary component। CFC সাধারণত সরাসরি precursor নয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Hydrocarbon/VOC NOₓ-এর সঙ্গে photochemical smog তৈরিতে অংশ নেয়।",
+      "B": "O₃ photochemical smog-এর একটি প্রধান উপাদান/secondary pollutant।",
+      "C": "NO₂ সূর্যালোকের উপস্থিতিতে photochemical smog chemistry-তে অংশ নেয়।",
+      "D": "CFC প্রধানত stratospheric ozone depletion-এর সঙ্গে যুক্ত; photochemical smog-এর প্রত্যক্ষ প্রধান precursor নয়।"
+    }
   },
   {
     "id": "chem_136",
@@ -14570,9 +14678,15 @@
       "D": "Al"
     },
     "correctAnswer": "D",
-    "explanation": "পৃথিবীর ভূত্বকে তৃতীয় প্রাচুর্যময় উপাদান এবং সর্বাধিক প্রাপ্ত ধাতু হলো অ্যালুমিনিয়াম (Al)।",
+    "explanation": "পৃথিবীর ভূত্বকে অক্সিজেন ও সিলিকনের পরিমাণ সবচেয়ে বেশি; ধাতুগুলোর মধ্যে aluminium সবচেয়ে বেশি প্রাচুর্যপূর্ণ।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Cu ভূত্বকে অ্যালুমিনিয়ামের তুলনায় অনেক কম।",
+      "B": "Fe প্রচুর থাকলেও ধাতু হিসেবে Al-এর পরিমাণ বেশি।",
+      "C": "Na ভূত্বকে পাওয়া যায়, কিন্তু Al-এর চেয়ে কম।",
+      "D": "Al পৃথিবীর ভূত্বকের সবচেয়ে প্রাচুর্যপূর্ণ ধাতু।"
+    }
   },
   {
     "id": "chem_137",
@@ -14586,9 +14700,15 @@
       "D": "Gold"
     },
     "correctAnswer": "D",
-    "explanation": "প্রদত্ত অপশনগুলোর মধ্যে সোনা (Gold - Au) সবচেয়ে নিষ্ক্রিয় বা কম বিক্রিয়াশীল নোবেল মেটাল।",
+    "explanation": "Gold একটি noble metal; সাধারণ পরিবেশে oxidation/corrosion-এর প্রতি খুব কম প্রবণতা দেখায়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Chromium তুলনামূলক সক্রিয়, যদিও passivation-এর কারণে corrosion resistance আছে।",
+      "B": "Silver noble metal হলেও সালফারযুক্ত পরিবেশে tarnish করে; gold-এর চেয়ে বেশি প্রতিক্রিয়াশীল।",
+      "C": "Platinum খুব কম বিক্রিয়াশীল, কিন্তু প্রদত্ত বিকল্পে gold-কে সাধারণত সবচেয়ে noble ধরা হয়; বাস্তব noble-metal reactivity পরিবেশভেদে তুলনামূলক হতে পারে।",
+      "D": "Gold (Au) অত্যন্ত কম বিক্রিয়াশীল noble metal; প্রচলিত পরীক্ষার উত্তর।"
+    }
   },
   {
     "id": "chem_138",
@@ -14601,10 +14721,16 @@
       "C": "Volumetric flask",
       "D": "Pipette"
     },
-    "correctAnswer": "B",
-    "explanation": "ল্যাবরেটরিতে ঘন এসিড আয়তন মেপে দ্রবণ বানানোর সময় প্রাথমিক মাপের জন্য মেজারিং সিলিন্ডার ব্যবহৃত হয়।",
+    "correctAnswer": "D",
+    "explanation": "ঘন HCl থেকে নির্দিষ্ট aliquot নির্ভুলভাবে নিতে volumetric pipette ব্যবহার করা হয়; পরে volumetric flask-এ চূড়ান্ত আয়তন পর্যন্ত dilute করা হয়। তাই উত্তর B নয়, D হওয়া উচিত।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Wash bottle দিয়ে পানি ধোয়া/যোগ করা হয়; নির্ভুল acid volume মাপা হয় না।",
+      "B": "Measuring cylinder আনুমানিক আয়তন মাপে; standard solution প্রস্তুতে বেশি নির্ভুল pipette উত্তম।",
+      "C": "Volumetric flask চূড়ান্ত দ্রবণের নির্দিষ্ট আয়তন তৈরি করতে ব্যবহৃত হয়, concentrated acid aliquot মাপতে নয়।",
+      "D": "Pipette নির্দিষ্ট ঘন HCl-এর আয়তন নির্ভুলভাবে মাপে; তাই সঠিক উত্তর D।"
+    }
   },
   {
     "id": "chem_139",
@@ -14618,9 +14744,15 @@
       "D": "Infrared ray"
     },
     "correctAnswer": "C",
-    "explanation": "টিভি ওয়েভ (রেডিও ওয়েভের অন্তর্ভুক্ত) এর তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি।",
+    "explanation": "TV broadcast তরঙ্গ সাধারণত VHF/UHF radio-frequency অঞ্চলে; UV, X-ray ও infrared-এর তুলনায় এর তরঙ্গদৈর্ঘ্য অনেক বেশি।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "UV-এর তরঙ্গদৈর্ঘ্য দৃশ্যমান আলোর চেয়ে কম।",
+      "B": "X-ray-এর তরঙ্গদৈর্ঘ্য অত্যন্ত ছোট।",
+      "C": "TV waves radio spectrum-এর অংশ; প্রদত্ত বিকল্পে এদের তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি।",
+      "D": "Infrared-এর তরঙ্গদৈর্ঘ্য TV radio waves-এর চেয়ে কম।"
+    }
   },
   {
     "id": "chem_140",
@@ -14634,9 +14766,15 @@
       "D": "0.01 M H₂CO₃"
     },
     "correctAnswer": "D",
-    "explanation": "H₂CO₃ মৃদু এসিড হওয়ায় এটি আংশিক বিয়োজিত হয় এবং এতে [H⁺] কম থাকায় pH এর মান বেশি হয়।",
+    "explanation": "HCl ও HNO₃ শক্তিশালী একপ্রোটিক অ্যাসিড; H₂SO₄ প্রথম ধাপে প্রায় সম্পূর্ণ বিয়োজিত হয়। H₂CO₃ দুর্বল diprotic acid, তাই একই formal concentration-এ [H⁺] কম ও pH বেশি।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "0.01 M HCl শক্তিশালী অ্যাসিড; pH প্রায় 2।",
+      "B": "0.01 M HNO₃ শক্তিশালী অ্যাসিড; pH প্রায় 2।",
+      "C": "0.01 M H₂SO₄ প্রথম প্রোটন প্রায় সম্পূর্ণ দেয়; তাই pH দুর্বল H₂CO₃-এর চেয়ে কম।",
+      "D": "H₂CO₃ দুর্বল অ্যাসিড; একই concentration-এ তুলনামূলক কম H⁺ দেয়, তাই pH সর্বাধিক।"
+    }
   },
   {
     "id": "chem_141",
@@ -14650,9 +14788,15 @@
       "D": "Benzene"
     },
     "correctAnswer": "D",
-    "explanation": "লোহা নলে ৪৫০°C তাপমাত্রায় অ্যাসিটিলিন (C₂H₂) পলিমারকরণ হয়ে বেঞ্জিন (C₆H₆) উৎপন্ন করে।",
+    "explanation": "অ্যাসিটিলিন উত্তপ্ত লোহার নলের উপস্থিতিতে cyclotrimerization হয়ে benzene তৈরি করতে পারে; তিনটি C₂H₂ অণু মিলিয়ে C₆H₆ হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Neoprene হলো chloroprene-এর polymer; acetylene-এর এই বিক্রিয়ার সরাসরি উৎপাদ নয়।",
+      "B": "Ethane হলো hydrogenation-এ acetylene থেকে পাওয়া যেতে পারে; উত্তপ্ত লোহার নলে trimerization-এর উৎপাদ নয়।",
+      "C": "Cyclohexane benzene-এর hydrogenation-এ তৈরি হয়; acetylene-এর সরাসরি trimerization product নয়।",
+      "D": "Benzene হলো acetylene-এর cyclotrimerization-এর উৎপাদ; সঠিক উত্তর।"
+    }
   },
   {
     "id": "chem_142",
@@ -14666,9 +14810,15 @@
       "D": "Collision rate"
     },
     "correctAnswer": "C",
-    "explanation": "আরহেনিয়াস সমীকরণ অনুসারে তাপমাত্রা (Temperature) পরিবর্তনের মাধ্যমে সক্রিয়ণ শক্তি (Activation energy) হিসাব করা যায়।",
+    "explanation": "Arrhenius সমীকরণ k=Ae^(−Ea/RT)। বিভিন্ন তাপমাত্রায় rate constant মেপে ln k বনাম 1/T গ্রাফের slope থেকে activation energy নির্ণয় করা যায়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Reactant concentration বিক্রিয়ার হারকে প্রভাবিত করতে পারে, কিন্তু একা activation energy নির্ণয় করে না।",
+      "B": "তাপমাত্রা পরিবর্তনে rate constant কীভাবে বদলায় তা মেপে Arrhenius plot থেকে Ea নির্ণয় করা যায়।",
+      "C": "Nature of reactant Ea-কে প্রভাবিত করে, কিন্তু পরিমাপ/নির্ণয়ের জন্য একা যথেষ্ট নয়।",
+      "D": "Collision rate reaction rate-এর সঙ্গে সম্পর্কিত; activation energy নির্ণয়ের মানক পদ্ধতি Arrhenius temperature dependence।"
+    }
   },
   {
     "id": "bio_141",
