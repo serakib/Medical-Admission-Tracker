@@ -265,7 +265,7 @@ assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
-assert.match(worker, /shell-v36/, 'Top-level section URLs must be available in a fresh PWA shell cache.');
+assert.match(worker, /shell-v37/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
 assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
 assert.match(app, /history\\.pushState\\(\\{[\\s\\S]*matPreparationRoute: true/,
   'App route changes must create browser history entries.');
@@ -284,7 +284,8 @@ assert.ok(redirects.includes('/exams/previous-year-questions/* /index.html 200')
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
 assert.match(app, /triggerAppControl\(selector\)/, 'Routed notifications and feedback must trigger their existing controls without recursive route handling.');
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
-assert.match(app, /sessionStorage\.setItem\('mat-silent-route-refresh', '1'\)[\s\S]*?window\.location\.reload\(\)/, 'Every real Preparation URL change must refresh once without replaying the entry loader.');
+assert.match(app, /refreshQuestionBankInBackground\\(\\)/, 'Route changes must refresh shared data quietly in the background.');
+assert.ok(!app.includes('window.location.reload();'), 'Route navigation must not reload the whole website.');
 assert.match(html, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the main page.');
 assert.match(offline, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the offline page.');
 assert.ok(app.includes("'/preparation/practice/'"), 'Practice must use its Preparation URL.');
