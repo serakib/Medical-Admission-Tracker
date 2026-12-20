@@ -798,6 +798,8 @@ class MedicalExamApp {
         this.__serverProgressFetchedAt = 0;
         this.__serverProgressLoading = false;
         this.__serverProgressRequestOwner = '';
+        this.__serverProgressPromise = null;
+        this.__serverProgressPromiseOwner = '';
         this.__serverProgressRequestSequence = (Number(this.__serverProgressRequestSequence) || 0) + 1;
         const profileId = String(this.profile?.uid || this.profile?.userId || '').trim();
         if (this.profile && profileId !== identity) this.profile = null;
@@ -2901,7 +2903,11 @@ class MedicalExamApp {
         const avgAcc=attempts?(history.reduce((a,h)=>a+(parseFloat(h.accuracy)||0),0)/attempts):0;
         const avgScore=attempts?(history.reduce((a,h)=>a+(parseFloat(h.score)||0),0)/attempts):0;
         const set=(id,val)=>{const el=document.getElementById(id);if(el)el.innerText=val;};
-        set('dash-total-exams',attempts); set('prog-total-attempts',attempts); set('dash-best-score',best.toFixed(2)); set('prog-best-score',best.toFixed(2)); set('dash-avg-accuracy',`${avgAcc.toFixed(1)}%`); set('prog-avg-accuracy',`${avgAcc.toFixed(1)}%`); set('prog-avg-score',avgScore.toFixed(2));
+        // An empty local cache is not proof that an account has zero activity.
+        const progressVerified = !hasServerIdentity || hasCurrentServerHistory;
+        const metric = value => progressVerified ? value : '—';
+        const accuracyText = avgAcc.toFixed(1) + '%';
+        set('dash-total-exams',metric(attempts)); set('prog-total-attempts',metric(attempts)); set('dash-best-score',metric(best.toFixed(2))); set('prog-best-score',metric(best.toFixed(2))); set('dash-avg-accuracy',metric(accuracyText)); set('prog-avg-accuracy',metric(accuracyText)); set('prog-avg-score',metric(avgScore.toFixed(2)));
         const isGoogleLogin=!!(this.authUser?.providerData||[]).some(provider=>provider?.providerId==='google.com');
         const profileAccountType=String(this.profile?.accountType||'').toUpperCase();
         const isRegisteredProfile=!!(this.authUser&&(profileAccountType==='REGISTERED'||!this.authUser.isAnonymous));
@@ -2928,12 +2934,12 @@ class MedicalExamApp {
         const adminBadge=document.getElementById('profile-admin-badge');
         if(adminBadge) adminBadge.classList.toggle('hidden',!(this.authUser&&this.profile?.isAdmin===true));
         set('profile-email',this.authUser?(this.profile?.email||this.authUser.email||'Signed in'):(hasGuestServerSession?'Guest account · server-side profile active':'Visitor mode · progress শুধু এই device-এ localভাবে সংরক্ষিত'));
-        set('profile-seen-count',practiced.size); set('profile-attempt-count',attempts); set('profile-best-score',best.toFixed(2)); set('profile-accuracy',`${avgAcc.toFixed(1)}%`);
-        set('profile-highest-weekly-rp',Math.max(0,Number(this.profile?.highestWeeklyRP)||0).toLocaleString());
-        set('profile-weekly-rp',Math.max(0,Number(this.profile?.weeklyRP ?? this.profile?.weeklyRankPoints)||0).toLocaleString());
-        set('profile-lifetime-rp',Math.max(0,Number(this.profile?.totalRP ?? this.profile?.TotalRP ?? this.profile?.lifetimeRP ?? this.profile?.LifetimeRP)||0).toLocaleString());
-        set('profile-monthly-rp',Math.max(0,Number(this.profile?.monthlyRP)||0).toLocaleString());
-        set('profile-highest-monthly-rp',Math.max(0,Number(this.profile?.highestMonthlyRP)||Number(this.profile?.monthlyRP)||0).toLocaleString());
+        set('profile-seen-count',metric(practiced.size)); set('profile-attempt-count',metric(attempts)); set('profile-best-score',metric(best.toFixed(2))); set('profile-accuracy',metric(accuracyText));
+        set('profile-highest-weekly-rp',metric(Math.max(0,Number(this.profile?.highestWeeklyRP)||0).toLocaleString()));
+        set('profile-weekly-rp',metric(Math.max(0,Number(this.profile?.weeklyRP ?? this.profile?.weeklyRankPoints)||0).toLocaleString()));
+        set('profile-lifetime-rp',metric(Math.max(0,Number(this.profile?.totalRP ?? this.profile?.TotalRP ?? this.profile?.lifetimeRP ?? this.profile?.LifetimeRP)||0).toLocaleString()));
+        set('profile-monthly-rp',metric(Math.max(0,Number(this.profile?.monthlyRP)||0).toLocaleString()));
+        set('profile-highest-monthly-rp',metric(Math.max(0,Number(this.profile?.highestMonthlyRP)||Number(this.profile?.monthlyRP)||0).toLocaleString()));
         let accountProgress = {};
         try { accountProgress = typeof this.getAccountProgress === 'function' ? this.getAccountProgress() || {} : {}; } catch (_) {}
         // Streak is shown only in the dashboard's top-right control. Keep the
@@ -2941,7 +2947,7 @@ class MedicalExamApp {
         // when the server is offline or returns an older snapshot.
         const coverage=total?Math.min(100,(answered.size/total)*100):0; set('profile-coverage',`${coverage.toFixed(0)}%`);
         const bar=document.getElementById('profile-progress-bar');if(bar)bar.style.width=`${coverage}%`;
-        const note=document.getElementById('profile-performance-note');if(note) note.textContent=attempts?`আপনার গড় Accuracy ${avgAcc.toFixed(1)}% এবং Best Score ${best.toFixed(2)}। ধারাবাহিক practice করলে এই trend আরও উন্নত হবে।`:'এখনও কোনো exam attempt নেই। Practice বা Model Test শুরু করুন—আপনার progress এখানে automatically তৈরি হবে।';
+        const note=document.getElementById('profile-performance-note');if(note) note.textContent=!progressVerified?'আপনার performance data এখনো verify করা যায়নি।':attempts?('আপনার গড় Accuracy '+accuracyText+' এবং Best Score '+best.toFixed(2)+'। ধারাবাহিক practice করলে এই trend আরও উন্নত হবে।'):'এখনও কোনো exam attempt নেই। Practice বা Model Test শুরু করুন—আপনার progress এখানে automatically তৈরি হবে।';
         const action=document.getElementById('profile-auth-action');if(action)action.textContent=(this.authUser||hasGuestServerSession)?'Account':'Create Account';
         const formatExamDate = item => {
             // Prefer the actual exam start timestamp. Older date-only values cannot
