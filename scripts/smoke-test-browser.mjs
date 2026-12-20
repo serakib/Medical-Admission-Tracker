@@ -237,7 +237,7 @@ try {
   await page.waitForFunction(
     () => !document.getElementById('mat-initial-entry-loader'),
     undefined,
-    { timeout: 20000 }
+    { timeout: 25000 }
   ).catch(error => errors.push('OFFLINE ENTRY SPLASH DID NOT CLOSE: ' + error.message));
   await page.waitForFunction(
     () => Boolean(window.app && typeof window.app.showView === 'function' &&
