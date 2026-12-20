@@ -57,7 +57,7 @@
 
    <meta name="google-site-verification" content="Whw4z2el1VjMHM5cDBFOnm437TtsXUGP404Jw0I-x0w" />
     <!-- Locally built Tailwind CSS; generated during the Pages workflow. -->
-    <link rel="stylesheet" href="./css/tailwind.generated.css?v=local-assets-20261111-2">
+    <link rel="stylesheet" href="./css/tailwind.generated.css?v=dashboard-visual-system-20261216-5">
     <!-- Firebase compat SDK is bundled locally; Firebase services still require an internet connection. -->
     <script src="./js/vendor/firebase-compat.js?v=local-assets-20261111-1"></script>
     <script src="./js/config/firebase-config.js"></script>
@@ -523,13 +523,36 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         var status=document.getElementById('mat-entry-loader-status-text');
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
+        var minimumDisplayMs=0;
+        var startedAt=Date.now();
         var finished=false;
+        var finishTimer=0;
+        var progressTimer=0;
+        var pendingMessage='Dashboard is ready...';
+        function updateProgress(){
+          var elapsed=Date.now()-startedAt;
+          var progress=Math.min(88,Math.round(88*(1-Math.exp(-elapsed/1150))));
+          if(fill)fill.style.width=progress+'%';
+          if(percent)percent.textContent=progress+'%';
+        }
+        if(overlay){
+          updateProgress();
+          progressTimer=window.setInterval(updateProgress,120);
+        }
         function finish(message){
           if(finished||!overlay)return;
+          pendingMessage=message||pendingMessage;
+          var remaining=minimumDisplayMs-(Date.now()-startedAt);
+          if(remaining>0){
+            if(!finishTimer)finishTimer=window.setTimeout(function(){finish(pendingMessage);},remaining);
+            return;
+          }
           finished=true;
+          if(progressTimer)window.clearInterval(progressTimer);
+          if(finishTimer)window.clearTimeout(finishTimer);
           if(fill)fill.style.width='100%';
           if(percent)percent.textContent='100%';
-          if(status)status.textContent=message||'Dashboard is ready...';
+          if(status)status.textContent=pendingMessage;
           if(icon)icon.className='fa-solid fa-circle-check';
           overlay.classList.add('is-leaving');
           window.setTimeout(function(){
@@ -541,8 +564,6 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           if(status)status.textContent=message;
           if(icon)icon.className='fa-solid fa-triangle-exclamation';
           console.error('[Medical Admission Tracker] Startup error:',message);
-          // Keep the diagnostic visible. Hiding this overlay after a failed app load
-          // leaves the user with a completely blank page and conceals the real failure.
         }
         window.MATInitialLoader={hide:function(){finish('Dashboard is ready...');}};
         window.addEventListener('medical-app-ready',function(){
@@ -560,7 +581,191 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       })();
     </script>
 
-    <!-- Fixed responsive sidebar navigation -->
+    <!-- Desktop navigation inspired by the supplied centered-header reference. -->
+<header class="mat-desktop-header" id="mat-desktop-header" aria-label="Main navigation">
+  <a class="mat-header-brand" href="#" onclick="window.app.showView('home');return false" aria-label="Medical Admission Tracker home">
+    <span class="mat-header-brand-mark"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+    <span class="mat-header-brand-copy"><strong>MEDICAL ADMISSION</strong><small>PREPARATION TRACKER</small></span>
+  </a>
+  <nav class="mat-header-nav" aria-label="Main sections">
+    <button class="mat-header-link" type="button" data-mat-header-home onclick="window.app.showView('home');matCloseHeaderMenus()"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Dashboard</span></button>
+    <button class="mat-header-link" type="button" data-mat-menu-trigger="preparation" aria-expanded="false" aria-controls="mat-menu-preparation"><span class="mat-header-index">01</span><span>Preparation</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
+    <button class="mat-header-link" type="button" data-mat-menu-trigger="exams" aria-expanded="false" aria-controls="mat-menu-exams"><span class="mat-header-index">02</span><span>Exams</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
+    <button class="mat-header-link" type="button" data-mat-menu-trigger="community" aria-expanded="false" aria-controls="mat-menu-community"><span class="mat-header-index">03</span><span>Community</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
+    <button class="mat-header-link" type="button" data-mat-menu-trigger="more" aria-expanded="false" aria-controls="mat-menu-more"><span>More</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
+  </nav>
+  <button class="mat-header-profile" id="mat-header-profile-button" type="button" onclick="if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();else if(window.MedVisitorAccess&&typeof window.MedVisitorAccess.open==='function')window.MedVisitorAccess.open()">
+    <i class="fa-regular fa-user" aria-hidden="true"></i><span>Log In</span>
+  </button>
+
+  <section class="mat-header-menu" id="mat-menu-preparation" data-mat-menu-panel="preparation" hidden aria-label="Preparation menu">
+    <div class="mat-menu-main">
+      <div class="mat-menu-eyebrow"><i class="fa-solid fa-book-open" aria-hidden="true"></i> PREPARATION CENTER</div>
+      <div class="mat-menu-grid">
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.openQuestionBank('view')"><span class="mat-menu-icon"><i class="fa-solid fa-book-medical"></i></span><span><strong>Question Bank</strong><small>Explore subject-wise admission MCQs</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.openPracticeBrowser()"><span class="mat-menu-icon"><i class="fa-solid fa-bullseye"></i></span><span><strong>Practice</strong><small>Build confidence through focused practice</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('syllabus')"><span class="mat-menu-icon"><i class="fa-solid fa-list-check"></i></span><span><strong>Syllabus</strong><small>Review your admission preparation topics</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('medical-hsc-info')"><span class="mat-menu-icon"><i class="fa-solid fa-hospital"></i></span><span><strong>Medical Information</strong><small>HSC and medical admission resources</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+      </div>
+    </div>
+    <aside class="mat-menu-feature"><span class="mat-menu-feature-icon"><i class="fa-solid fa-graduation-cap"></i></span><strong>Your preparation, in one place.</strong><p>Choose a subject, practise consistently, and keep your admission goals in focus.</p><span class="mat-menu-feature-foot">LEARN · PRACTISE · IMPROVE</span></aside>
+  </section>
+
+  <section class="mat-header-menu" id="mat-menu-exams" data-mat-menu-panel="exams" hidden aria-label="Exams menu">
+    <div class="mat-menu-main">
+      <div class="mat-menu-eyebrow"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> EXAMINATION CENTER</div>
+      <div class="mat-menu-grid">
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.setupExamQuick('model')"><span class="mat-menu-icon"><i class="fa-solid fa-file-circle-check"></i></span><span><strong>Model Tests</strong><small>Test your readiness with exam-style MCQs</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showPreviousYears()"><span class="mat-menu-icon"><i class="fa-solid fa-clock-rotate-left"></i></span><span><strong>Previous Year Questions</strong><small>Practise questions from past admission exams</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+      </div>
+    </div>
+    <aside class="mat-menu-feature mat-menu-feature-blue"><span class="mat-menu-feature-icon"><i class="fa-solid fa-stopwatch"></i></span><strong>Ready for a challenge?</strong><p>Take a model test and review your performance after completing it.</p><span class="mat-menu-feature-foot">PREPARE · ATTEMPT · REVIEW</span></aside>
+  </section>
+
+  <section class="mat-header-menu" id="mat-menu-community" data-mat-menu-panel="community" hidden aria-label="Community menu">
+    <div class="mat-menu-main">
+      <div class="mat-menu-eyebrow"><i class="fa-solid fa-users" aria-hidden="true"></i> STUDENT COMMUNITY</div>
+      <div class="mat-menu-grid">
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Discussions')"><span class="mat-menu-icon"><i class="fa-solid fa-comments"></i></span><span><strong>Discussions</strong><small>Connect, ask questions and learn together</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Refer &amp; Earn')"><span class="mat-menu-icon"><i class="fa-solid fa-gift"></i></span><span><strong>Refer &amp; Earn</strong><small>Invite friends and earn platform rewards</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.openLeaderboard()"><span class="mat-menu-icon"><i class="fa-solid fa-trophy"></i></span><span><strong>Leaderboard</strong><small>See student rankings and achievements</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="document.getElementById('mat-notifications-nav').click()"><span class="mat-menu-icon"><i class="fa-solid fa-bell"></i></span><span><strong>Notifications</strong><small>Stay updated with important activity</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+      </div>
+    </div>
+    <aside class="mat-menu-feature mat-menu-feature-violet"><span class="mat-menu-feature-icon"><i class="fa-solid fa-chart-line"></i></span><strong>Progress together.</strong><p>Follow your progress and stay connected with the student community.</p><span class="mat-menu-feature-foot">CONNECT · COMPARE · GROW</span></aside>
+  </section>
+
+  <section class="mat-header-menu mat-header-menu-compact" id="mat-menu-more" data-mat-menu-panel="more" hidden aria-label="More menu">
+    <div class="mat-menu-main">
+      <div class="mat-menu-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> MORE FROM THE PLATFORM</div>
+      <div class="mat-menu-grid">
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('exchange')"><span class="mat-menu-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span><span><strong>Exchange</strong><small>Convert PB into Medical XP or RP</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="matShowComingSoon('Rewards')"><span class="mat-menu-icon"><i class="fa-solid fa-award"></i></span><span><strong>Rewards</strong><small>View your points and achievements</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('redemption-center')"><span class="mat-menu-icon"><i class="fa-solid fa-gift"></i></span><span><strong>Redemption Center</strong><small>Redeem promo codes for Permanent PB</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item data-open-site-feedback><span class="mat-menu-icon"><i class="fa-solid fa-comment-dots"></i></span><span><strong>Feedback</strong><small>Share suggestions to improve the platform</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" id="mat-admin-management-header-item" class="mat-menu-item" data-mat-menu-item hidden onclick="if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard();"><span class="mat-menu-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span><strong>Admin Management Panel</strong><small>Manage administrator access and platform settings</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)"><span class="mat-menu-icon"><i class="fa-solid fa-envelope"></i></span><span><strong>Contact</strong><small>Find ways to get in touch</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+      </div>
+    </div>
+    <aside class="mat-menu-feature mat-menu-feature-violet"><span class="mat-menu-feature-icon"><i class="fa-solid fa-compass"></i></span><strong>Stay connected.</strong><p>Share feedback or reach out whenever you need help with the platform.</p><span class="mat-menu-feature-foot">FEEDBACK · SUPPORT · CONNECT</span></aside>
+  </section>
+</header>
+<script>
+(function(){
+  if(window.__matHeaderNavigationReady)return;
+  window.__matHeaderNavigationReady=true;
+  window.matCloseHeaderMenus=function(){
+    document.querySelectorAll('[data-mat-menu-panel]').forEach(function(panel){panel.hidden=true;});
+    document.querySelectorAll('[data-mat-menu-trigger]').forEach(function(button){button.setAttribute('aria-expanded','false');button.classList.remove('is-open');});
+  };
+  var hoverCloseTimer;
+  function openHeaderMenu(trigger){
+    window.clearTimeout(hoverCloseTimer);
+    var key=trigger.getAttribute('data-mat-menu-trigger');
+    var panel=document.querySelector('[data-mat-menu-panel="'+key+'"]');
+    window.matCloseHeaderMenus();
+    if(panel){
+      panel.hidden=false;
+      var header=document.getElementById('mat-desktop-header');
+      if(header){
+        var headerRect=header.getBoundingClientRect();
+        var triggerRect=trigger.getBoundingClientRect();
+        var half=panel.getBoundingClientRect().width/2;
+        var anchor=triggerRect.left+triggerRect.width/2-headerRect.left;
+        anchor=Math.max(half+18,Math.min(headerRect.width-half-18,anchor));
+        header.style.setProperty('--mat-menu-anchor-x',anchor+'px');
+      }
+      trigger.setAttribute('aria-expanded','true');
+      trigger.classList.add('is-open');
+    }
+  }
+  document.querySelectorAll('[data-mat-menu-trigger]').forEach(function(trigger){
+    trigger.addEventListener('pointerenter',function(event){
+      if(event.pointerType==='mouse'&&window.matchMedia('(min-width:1024px) and (hover:hover)').matches)openHeaderMenu(trigger);
+    });
+    trigger.addEventListener('focus',function(){if(window.matchMedia('(min-width:1024px)').matches)openHeaderMenu(trigger);});
+  });
+  var desktopHeader=document.getElementById('mat-desktop-header');
+  if(desktopHeader){
+    desktopHeader.addEventListener('pointerleave',function(event){if(event.pointerType==='mouse')hoverCloseTimer=window.setTimeout(window.matCloseHeaderMenus,220);});
+    desktopHeader.addEventListener('pointerenter',function(){window.clearTimeout(hoverCloseTimer);});
+  }
+  document.addEventListener('click',function(event){
+    var trigger=event.target.closest('[data-mat-menu-trigger]');
+    if(trigger){
+      if(window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:1024px)').matches){openHeaderMenu(trigger);return;}
+      var wasOpen=trigger.getAttribute('aria-expanded')==='true';
+      if(wasOpen)window.matCloseHeaderMenus();else openHeaderMenu(trigger);
+      return;
+    }
+    if(event.target.closest('[data-mat-menu-item]')){window.matCloseHeaderMenus();return;}
+    if(!event.target.closest('#mat-desktop-header'))window.matCloseHeaderMenus();
+  });
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')window.matCloseHeaderMenus();});
+  window.addEventListener('resize',function(){if(window.innerWidth<1024)window.matCloseHeaderMenus();});
+})();
+</script>
+
+<style id="mat-coming-soon-modal-styles">
+  #mat-coming-soon-modal{position:fixed;inset:0;z-index:20000;display:none;place-items:center;padding:22px;background:rgba(3,9,20,.68);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  #mat-coming-soon-modal.is-visible{display:grid;animation:matComingOverlayIn .2s ease both}
+  #mat-coming-soon-modal .mat-coming-card{position:relative;width:min(440px,100%);overflow:hidden;padding:34px 30px 28px;border:1px solid rgba(148,163,184,.24);border-radius:26px;background:radial-gradient(circle at 50% -10%,rgba(16,185,129,.18),transparent 48%),linear-gradient(145deg,#172235,#101827 72%);color:#eaf2fb;text-align:center;box-shadow:0 30px 100px rgba(0,0,0,.48);animation:matComingCardIn .28s cubic-bezier(.2,.8,.2,1) both}
+  #mat-coming-soon-modal .mat-coming-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(148,163,184,.2);border-radius:50%;background:rgba(148,163,184,.08);color:#cbd5e1;cursor:pointer}
+  #mat-coming-soon-modal .mat-coming-art{display:grid;place-items:center;width:76px;height:76px;margin:5px auto 21px;border:1px solid rgba(52,211,153,.28);border-radius:24px;background:linear-gradient(145deg,rgba(16,185,129,.2),rgba(14,165,233,.16));color:#6ee7b7;font-size:29px;box-shadow:0 12px 34px rgba(16,185,129,.12)}
+  #mat-coming-soon-modal .mat-coming-kicker{margin:0 0 9px;color:#6ee7b7;font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
+  #mat-coming-soon-modal h2{margin:0;color:#f8fafc;font-size:clamp(24px,4vw,30px);font-weight:900;letter-spacing:-.04em}
+  #mat-coming-soon-modal .mat-coming-description{max-width:330px;margin:12px auto 22px;color:#aab8ca;font-size:13px;line-height:1.75}
+  #mat-coming-soon-modal .mat-coming-status{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(52,211,153,.2);border-radius:999px;background:rgba(16,185,129,.09);color:#a7f3d0;font-size:11px;font-weight:800;letter-spacing:.04em}
+  #mat-coming-soon-modal .mat-coming-status i{font-size:10px}
+  #mat-coming-soon-modal .mat-coming-dismiss{display:block;width:100%;min-height:46px;margin-top:24px;border:0;border-radius:14px;background:linear-gradient(110deg,#059669,#0284c7);color:white;font:inherit;font-size:13px;font-weight:850;cursor:pointer;box-shadow:0 10px 24px rgba(5,150,105,.2);transition:transform .2s,filter .2s}
+  #mat-coming-soon-modal .mat-coming-dismiss:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  @keyframes matComingOverlayIn{from{opacity:0}to{opacity:1}}
+  @keyframes matComingCardIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @media(prefers-reduced-motion:reduce){#mat-coming-soon-modal.is-visible,#mat-coming-soon-modal .mat-coming-card{animation:none}#mat-coming-soon-modal .mat-coming-dismiss{transition:none}}
+</style>
+<div id="mat-coming-soon-modal" aria-hidden="true" onclick="if(event.target===this)matCloseComingSoon()">
+  <section class="mat-coming-card" role="dialog" aria-modal="true" aria-labelledby="mat-coming-title" aria-describedby="mat-coming-description">
+    <button class="mat-coming-close" type="button" aria-label="Close" onclick="matCloseComingSoon()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="mat-coming-art"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div>
+    <p class="mat-coming-kicker">Something exciting is on the way</p>
+    <h2 id="mat-coming-title">Coming Soon</h2>
+    <p class="mat-coming-description" id="mat-coming-description">We’re preparing something useful for your medical admission journey. This space will be available soon.</p>
+    <span class="mat-coming-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="mat-coming-feature">A new experience is in progress</span></span>
+    <button class="mat-coming-dismiss" type="button" onclick="matCloseComingSoon()">Got it</button>
+  </section>
+</div>
+<script>
+(function(){
+  if(window.__matComingSoonReady)return;
+  window.__matComingSoonReady=true;
+  window.matShowComingSoon=function(feature){
+    var modal=document.getElementById('mat-coming-soon-modal');
+    if(!modal)return;
+    var label=document.getElementById('mat-coming-feature');
+    if(label)label.textContent=feature+' is in progress';
+    modal.classList.add('is-visible');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    var close=modal.querySelector('.mat-coming-close');
+    if(close)close.focus();
+  };
+  window.matCloseComingSoon=function(){
+    var modal=document.getElementById('mat-coming-soon-modal');
+    if(!modal)return;
+    modal.classList.remove('is-visible');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  };
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'){
+      var modal=document.getElementById('mat-coming-soon-modal');
+      if(modal&&modal.classList.contains('is-visible'))window.matCloseComingSoon();
+    }
+  });
+})();
+</script>
+
+<!-- Fixed responsive sidebar navigation -->
     <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="app-sidebar" aria-expanded="false" onclick="(function(){var b=document.getElementById('app-sidebar'),o=b.classList.toggle('sidebar-open');document.getElementById('sidebar-overlay').classList.toggle('overlay-visible',o);document.getElementById('sidebar-toggle').setAttribute('aria-expanded',o?'true':'false');document.getElementById('sidebar-toggle').innerHTML=o?'&times;':'☰';})();">☰</button>
     <div id="sidebar-overlay" class="sidebar-overlay" onclick="document.getElementById('app-sidebar').classList.remove('sidebar-open');this.classList.remove('overlay-visible');document.getElementById('sidebar-toggle').setAttribute('aria-expanded','false');document.getElementById('sidebar-toggle').innerHTML='☰';"></div>
     <aside id="app-sidebar" class="app-sidebar" aria-label="Main navigation">
@@ -571,12 +776,19 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button data-nav-view="practice" onclick="window.app.openPracticeBrowser();closeAppSidebar()" type="button"><i class="fa-solid fa-bullseye"></i><span>Practice</span></button>
         <button data-nav-view="setup" onclick="window.app.setupExamQuick('model');closeAppSidebar()" type="button"><i class="fa-solid fa-clipboard-check"></i><span>Model Test</span></button>
         <button data-nav-view="previous" onclick="window.app.showPreviousYears();closeAppSidebar()" type="button"><i class="fa-solid fa-clock-rotate-left"></i><span>Previous Year</span></button>
-        <button data-nav-view="leaderboard" onclick="window.app.openLeaderboard();closeAppSidebar()" type="button"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></button>
-        <button id="mat-notifications-nav" class="mat-notifications-nav" type="button" aria-label="Open notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Discussions')"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Discussions</span><small>Coming Soon</small></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Refer &amp; Earn')"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Refer &amp; Earn</span><small>Coming Soon</small></button>
+        <button data-nav-view="leaderboard" class="mat-mobile-menu-item" onclick="window.app.openLeaderboard();closeAppSidebar()" type="button"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></button>
+        <button id="mat-notifications-nav" class="mat-notifications-nav mat-mobile-menu-item" type="button" aria-label="Open notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="window.app.showView('exchange');closeAppSidebar()"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i><span>Exchange</span></button>
+        <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();matShowComingSoon('Rewards')"><i class="fa-solid fa-award" aria-hidden="true"></i><span>Rewards</span><small>Coming Soon</small></button>
+        <button data-nav-view="redemption-center" class="mat-mobile-menu-item" type="button" onclick="window.app.showView('redemption-center');closeAppSidebar()"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Redemption Center</span></button>
+        <button id="mat-admin-management-mobile-item" class="mat-mobile-menu-item" type="button" hidden onclick="closeAppSidebar();if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard()"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Admin Management Panel</span></button>
+        <button data-open-site-feedback type="button" class="mat-mobile-menu-item"><i class="fa-solid fa-comment-dots"></i><span>Feedback</span></button>
+        <button type="button" class="mat-mobile-menu-item" onclick="closeAppSidebar();window.app.showView('home');setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
         <button data-nav-view="syllabus" onclick="window.app.showView('syllabus');closeAppSidebar()" type="button"><i class="fa-solid fa-book-open"></i><span>Syllabus</span></button>
         <button data-feature-view="medical-hsc-info" data-nav-view="medical-hsc-info" type="button" aria-controls="view-medical-hsc-info" onclick="window.app.showView('medical-hsc-info');closeAppSidebar()"><i class="fa-solid fa-hospital"></i><span>Medical Info</span></button>
-        <button data-nav-view="home" onclick="window.app.showView('home');closeAppSidebar();setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},100)" type="button"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
-        <button id="site-feedback-sidebar-button" type="button" data-open-site-feedback aria-controls="site-feedback-modal"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span>Feedback</span></button>
+        
       </nav>
       <div class="sidebar-bottom">
         <button id="sidebar-user-trigger" class="sidebar-user-trigger" type="button" onclick="window.app.openProfile();closeAppSidebar()" aria-label="Open Student Profile">
@@ -586,6 +798,21 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button id="sidebar-account-settings-button" class="sidebar-settings-button" onclick="window.app && window.app.openAccountProfile ? window.app.openAccountProfile() : null;closeAppSidebar()" type="button" aria-label="Account settings" title="Account settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
       </div>
     </aside>
+    <script>
+      (function(){
+        var desktopItem=document.getElementById('mat-admin-management-header-item');
+        var mobileItem=document.getElementById('mat-admin-management-mobile-item');
+        if(!desktopItem||!mobileItem)return;
+        function syncAdminVisibility(){
+          mobileItem.hidden=desktopItem.hidden;
+          mobileItem.setAttribute('aria-hidden',desktopItem.hidden?'true':'false');
+        }
+        syncAdminVisibility();
+        if(window.MutationObserver){
+          new MutationObserver(syncAdminVisibility).observe(desktopItem,{attributes:true,attributeFilter:['hidden','style','class']});
+        }
+      })();
+    </script>
         <div id="site-feedback-modal" class="site-feedback-backdrop" hidden>
       <section class="site-feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="site-feedback-title">
         <div class="site-feedback-header">
@@ -628,6 +855,20 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           </div>
 
           <form id="site-feedback-form" class="site-feedback-form" novalidate>
+            <div class="site-feedback-contact-fields">
+              <div class="site-feedback-field">
+                <label class="site-feedback-message-label" for="site-feedback-name">Name <span>(optional)</span></label>
+                <input id="site-feedback-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Your name">
+              </div>
+              <div class="site-feedback-field">
+                <label class="site-feedback-message-label" for="site-feedback-email">Email <span>(optional)</span></label>
+                <input id="site-feedback-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div class="site-feedback-field">
+                <label class="site-feedback-message-label" for="site-feedback-phone">Phone <span>(optional)</span></label>
+                <input id="site-feedback-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="Your phone number">
+              </div>
+            </div>
             <label class="site-feedback-message-label" for="site-feedback-message">Message</label>
             <textarea id="site-feedback-message" name="message" maxlength="5000" placeholder="Tell us what you liked or what could be better" required></textarea>
             <p class="site-feedback-privacy-note">Please don’t include sensitive, confidential, or personal data. Your feedback helps us improve our services in line with our <a href="./legal.html#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
@@ -643,6 +884,38 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       </section>
     </div>
     <script>
+function syncMatHeaderProfileButton(){
+  var button=document.getElementById('mat-header-profile-button');
+  if(!button)return;
+  var app=window.app||{};
+  var user=app.authUser||null;
+  var profile=app.profile||{};
+  var profileType=String(profile.accountType||'').toUpperCase();
+  var isRegistered=!!(user&&(profileType==='REGISTERED'||!user.isAnonymous));
+  var label=button.querySelector('span');
+  var icon=button.querySelector('i');
+  if(!isRegistered){
+    if(label)label.textContent='Log In';
+    if(icon)icon.className='fa-regular fa-user';
+    button.title='Log in / Sign up';
+    button.setAttribute('aria-label','Log in / Sign up');
+    button.onclick=function(){
+      if(typeof window.redirectToLogin==='function')window.redirectToLogin();
+      else if(window.MedVisitorAccess&&typeof window.MedVisitorAccess.open==='function')window.MedVisitorAccess.open();
+    };
+    return;
+  }
+  var isGoogle=!!(user.providerData||[]).some(function(provider){return provider&&provider.providerId==='google.com';});
+  var displayName=isGoogle
+    ? (user.displayName||user.email&&user.email.split('@')[0]||'Student')
+    : (profile.name||user.displayName||user.email&&user.email.split('@')[0]||'Student');
+  displayName=String(displayName).replace(/\s+/g,' ').trim();
+  if(label)label.textContent=displayName;
+  if(icon)icon.className='fa-regular fa-user';
+  button.title='My Profile';
+  button.setAttribute('aria-label','My Profile: '+displayName);
+  button.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();};
+}
 function syncSidebarAuthButton(){
   var button=document.getElementById('sidebar-account-settings-button');
   if(!button)return;
@@ -689,7 +962,8 @@ function syncSidebarUserProfile(){
     trigger.setAttribute('aria-label','Open Student Profile');
     trigger.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();if(typeof window.closeAppSidebar==='function')window.closeAppSidebar();};
   }
-  var name=profile.name||(user&&(user.displayName||user.name))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Guest Student';
+  var isGoogleLogin=!!(user&&Array.isArray(user.providerData)&&user.providerData.some(function(provider){return provider&&provider.providerId==='google.com';}));
+  var name=((isGoogleLogin&&user.displayName)||(!isGoogleLogin&&profile.name)||(user&&(user.name||user.displayName))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Guest Student').toString().replace(/\\s+/g,' ').trim();
   if(nameEl){
     var hasGoldName=profile.isGoldName===true||profile.isAdmin===true;
     var showGoldName=profile.isAdmin===true||profile.showGoldName!==false;
@@ -759,6 +1033,7 @@ function syncSidebarUserProfile(){
   }
 }
 document.addEventListener('DOMContentLoaded',function(){
+  syncMatHeaderProfileButton();
   syncSidebarUserProfile();
   // Do not observe the account avatar that syncSidebarUserProfile() itself updates.
   // That creates a self-triggering MutationObserver loop and can freeze all UI input.
@@ -766,11 +1041,15 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 window.addEventListener('storage',function(event){if(event.key&&/med_profile_avatar|med_sheet_profile/.test(event.key))syncSidebarUserProfile();});
 window.addEventListener('student-auth-state-resolved',function(event){
+  syncMatHeaderProfileButton();
   syncSidebarAuthButton(event.detail&&event.detail.user||null);
   syncSidebarUserProfile();
 });
 window.addEventListener('student-progress-updated',syncSidebarUserProfile);
-window.addEventListener('student-profile-loaded',syncSidebarUserProfile);
+window.addEventListener('student-profile-loaded',function(){
+  syncMatHeaderProfileButton();
+  syncSidebarUserProfile();
+});
 document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#sidebar-user-trigger'))syncSidebarUserProfile();});
 function toggleAccountSettings(){
   var content=document.getElementById('account-settings-content'),button=document.getElementById('account-settings-toggle');
@@ -876,6 +1155,33 @@ function toggleAppSidebarCollapse(){
 
 
 
+
+        <!-- Exchange view: the existing Profile PB Conversion controls live here. -->
+        <section id="view-exchange" class="view-section hidden space-y-6 max-w-5xl mx-auto" aria-hidden="true">
+          <div class="section-hero">
+            <div><span class="eyebrow"><i class="fa-solid fa-arrow-right-arrow-left"></i> Exchange</span><h2>PB Exchange</h2><p>Convert your available PB into Medical XP or RP.</p></div>
+          </div>
+          <section id="mat-pb-exchange-section" class="space-y-4">
+            <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 shadow-sm">
+                <h3 class="font-extrabold text-base">PB Conversion</h3>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Convert eligible exam-earned PB into 2 XP or 1 RP per PB. Exam-earned PB automatically converts to RP after 2 hours; PB from every other source is permanent.</p>
+                <div class="mt-3 flex flex-col sm:flex-row gap-2">
+                  <label class="flex-1 text-xs font-semibold">PB amount<input id="sidebar-profile-pb-amount" type="number" min="1" step="1" value="1" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"></label>
+                  <div class="flex items-end gap-2"><button type="button" data-sidebar-pb-convert="xp" class="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Convert to XP</button><button type="button" data-sidebar-pb-convert="rp" class="rounded-xl border border-emerald-600 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">Convert to RP</button></div>
+                </div>
+                <p id="sidebar-profile-pb-balance" class="mt-2 text-xs font-bold text-gray-700 dark:text-gray-200" aria-live="polite"></p>
+                <p id="sidebar-profile-pb-status" class="mt-2 text-sm" role="status" aria-live="polite"></p>
+              </div>
+          </section>
+        </section>
+
+        <!-- Redemption Center view: the existing Promo Code / Redeem section is mounted here. -->
+        <section id="view-redemption-center" class="view-section hidden space-y-6 max-w-5xl mx-auto" aria-hidden="true">
+          <div class="section-hero">
+            <div><span class="eyebrow"><i class="fa-solid fa-gift"></i> Rewards</span><h2>Redemption Center</h2><p>Redeem your available promo codes and manage reward access.</p></div>
+          </div>
+          <div id="mat-redemption-center-content" class="space-y-4"></div>
+        </section>
 
         <!-- ACCOUNT VIEW: account controls remain separate from Student Performance. -->
         <section id="view-account" class="view-section hidden space-y-6 max-w-5xl mx-auto" aria-hidden="true">
@@ -1079,7 +1385,7 @@ function toggleAppSidebarCollapse(){
         </style>
 
         <!-- VIEW 1: HOME / DASHBOARD -->
-        <section id="view-home" class="view-section space-y-8">
+        <section id="view-home" class="view-section mat-live-dashboard space-y-7">
             <section id="mat-offline-mode-notice" class="overflow-hidden rounded-3xl border border-amber-300 bg-gradient-to-br from-amber-50 via-white to-sky-50 shadow-sm dark:border-amber-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800" aria-labelledby="mat-offline-mode-title">
                 <div class="border-b border-amber-200 bg-amber-100/80 px-5 py-4 dark:border-amber-900 dark:bg-amber-950/40 sm:px-6">
                     <div class="flex flex-wrap items-center gap-3">
@@ -1116,185 +1422,180 @@ function toggleAppSidebarCollapse(){
                     <div class="pt-2"><a id="mat-back-to-live-website" href="https://medical-admission-tracker.pages.dev/" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-sky-600 px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-emerald-500/30"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Back to Main Live Website</span></a></div>
                 </div>
             </section>
-            <div class="mat-dashboard-notification-bar">
-                <div class="mat-dashboard-notification-copy">
-                    <span class="mat-dashboard-notification-mark"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
-                    <div><strong>Study circle updates</strong><small>Keep track of friends’ weekly RP, leaderboard moves and new trophies.</small></div>
-                </div>
-                <button id="mat-notification-open-dashboard" type="button" aria-label="Open notifications">
-                    <i class="fa-solid fa-bell" aria-hidden="true"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b><i class="fa-solid fa-arrow-up-right-from-square mat-notification-open-arrow" aria-hidden="true"></i>
-                </button>
+    <div class="mat-dashboard-topline">
+        <div class="mat-dashboard-heading">
+            <span class="mat-dashboard-eyebrow"><i class="fa-solid fa-chart-line"></i> YOUR STUDY SPACE</span>
+            <h2>Your Preparation Dashboard</h2>
+            <p>Plan your study, practise regularly, and track your progress.</p>
+        </div>
+        <button type="button" class="mat-dashboard-profile-link" onclick="window.app.openProfile()">
+            <i class="fa-solid fa-user-graduate"></i><span>My Profile</span><i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <div id="mat-home-offline-link" class="mat-offline-strip">
+        <span class="mat-offline-icon"><i class="fa-solid fa-wifi"></i></span>
+        <span class="mat-offline-copy"><strong>Offline Practice</strong><small>Practise MCQs offline with previously cached questions.</small></span>
+        <a href="./offline.html">Open Practice <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+
+    <div class="mat-dashboard-notification-bar">
+        <div class="mat-dashboard-notification-copy">
+            <span class="mat-dashboard-notification-mark"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
+            <div><strong>Study circle updates</strong><small>See your friends’ weekly RP, leaderboard updates, and new trophies.</small></div>
+        </div>
+        <button id="mat-notification-open-dashboard" type="button" aria-label="Open notifications">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i><span>Notifications</span><b data-mat-notification-badge hidden>0</b><i class="fa-solid fa-arrow-up-right-from-square mat-notification-open-arrow" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="mat-dashboard-hero">
+        <div class="mat-dashboard-hero-content">
+            <span class="mat-dashboard-hero-tag"><i class="fa-solid fa-graduation-cap"></i> MEDICAL ADMISSION PREPARATION</span>
+            <h1>Prepare with purpose. <span>Aim for Medical Admission.</span></h1>
+            <p>Build confidence with regular model tests, previous-year questions, and focused subject practice.</p>
+            <div class="mat-dashboard-hero-actions">
+                <button type="button" class="mat-dashboard-primary-action" onclick="window.app.openSetupView()"><i class="fa-solid fa-play"></i> Start Exam</button>
+                <button type="button" class="mat-dashboard-secondary-action" onclick="window.app.setupExamQuick('previous')"><i class="fa-solid fa-clock-rotate-left"></i> Previous Year Questions</button>
             </div>
-            <!-- Hero Banner -->
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-medical-800 via-medical-700 to-accent-700 text-white p-6 sm:p-10 shadow-xl">
-                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
-                    <i class="fa-solid fa-user-doctor"></i>
-                </div>
-                <div class="relative z-10 max-w-2xl space-y-4">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md text-white border border-white/30">
-                        <i class="fa-solid fa-graduation-cap ml-1"></i> Class XI & XII Students,Medical Admission Journey With Rakib
-                    </span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
-                        Prepare for the Medical Admission Exam from home!
-                    </h2>
-                    <p class="text-gray-100 text-sm sm:text-base leading-relaxed">
-                        Take unlimited Model Tests with quality questions from Biology, Chemistry, Physics, English, and General Knowledge, including real-time negative marking.
-                    </p>
-                    <div class="pt-2 flex flex-wrap gap-3">
-                        <button onclick="window.app.openSetupView()" class="px-6 py-3 rounded-xl bg-white text-medical-800 font-bold hover:bg-medical-50 transition shadow-lg flex items-center">
-                            <i class="fa-solid fa-play ml-2 text-medical-600"></i> Start Exam
-                        </button>
-                        <button onclick="window.app.setupExamQuick('previous')" class="px-5 py-3 rounded-xl bg-medical-900/50 hover:bg-medical-900/80 text-white font-medium border border-white/20 transition flex items-center">
-                            <i class="fa-solid fa-bookmark ml-2"></i> Previous Years (Verified)
-                        </button>
-                    </div>
-                </div>
-            </div>
+        </div>
+        <div class="mat-dashboard-hero-art" aria-hidden="true">
+            <div class="mat-dashboard-orbit mat-orbit-one"></div>
+            <div class="mat-dashboard-orbit mat-orbit-two"></div>
+            <div class="mat-dashboard-hero-emblem"><i class="fa-solid fa-user-doctor"></i></div>
+            <span class="mat-dashboard-float-card mat-float-top"><i class="fa-solid fa-book-open"></i> Learn</span>
+            <span class="mat-dashboard-float-card mat-float-bottom"><i class="fa-solid fa-chart-simple"></i> Improve</span>
+        </div>
+        <div class="mat-dashboard-hero-glow"></div>
+    </div>
 
+    <section class="mat-dashboard-section" aria-labelledby="mat-dashboard-stats-title">
+        <div class="mat-dashboard-section-heading">
+            <div><span class="mat-dashboard-eyebrow">YOUR PERFORMANCE</span><h3 id="mat-dashboard-stats-title">Your Performance Overview</h3></div>
+            <span class="mat-dashboard-live-label"><i></i> Your Records</span>
+        </div>
+        <div class="mat-dashboard-stats">
+            <article class="mat-dashboard-stat mat-stat-exams">
+                <span class="mat-stat-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+                <div><strong id="dash-total-exams">0</strong><small>Completed Tests</small></div>
+                <i class="fa-solid fa-chart-column mat-stat-watermark"></i>
+            </article>
+            <article class="mat-dashboard-stat mat-stat-score">
+                <span class="mat-stat-icon"><i class="fa-solid fa-trophy"></i></span>
+                <div><strong id="dash-best-score">0.00</strong><small>Best Score</small></div>
+                <i class="fa-solid fa-medal mat-stat-watermark"></i>
+            </article>
+            <article class="mat-dashboard-stat mat-stat-accuracy">
+                <span class="mat-stat-icon"><i class="fa-solid fa-bullseye"></i></span>
+                <div><strong id="dash-avg-accuracy">0%</strong><small>Average Accuracy</small></div>
+                <i class="fa-solid fa-crosshairs mat-stat-watermark"></i>
+            </article>
+            <article class="mat-dashboard-stat mat-stat-questions">
+                <span class="mat-stat-icon"><i class="fa-solid fa-database"></i></span>
+                <div><strong id="dash-total-questions">785+</strong><small>Question Bank Questions</small></div>
+                <i class="fa-solid fa-layer-group mat-stat-watermark"></i>
+            </article>
+        </div>
+    </section>
 
-
-
-            
-            <!-- Quick Stats Row -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-xl bg-medical-100 dark:bg-medical-900/50 text-medical-600 dark:text-medical-400 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-clipboard-check"></i>
-                    </div>
-                    <div>
-                        <div id="dash-total-exams" class="text-xl font-bold text-gray-900 dark:text-white">0</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">Completed Tests</div>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
-                    <div>
-                        <div id="dash-best-score" class="text-xl font-bold text-gray-900 dark:text-white">0.00</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">Best Score</div>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-bullseye"></i>
-                    </div>
-                    <div>
-                        <div id="dash-avg-accuracy" class="text-xl font-bold text-gray-900 dark:text-white">0%</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">Average Accuracy (Accuracy)</div>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-database"></i>
-                    </div>
-                    <div>
-                        <div id="dash-total-questions" class="text-xl font-bold text-gray-900 dark:text-white">785+</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">Total Question Bank Questions</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Exam Mode Selection Cards -->
-            <div class="space-y-4">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center">
-                    <i class="fa-solid fa-layer-group text-medical-600 ml-2"></i> Choose an Exam Mode
-                </h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Random Mixed -->
-                    <div onclick="window.app.setupExamQuick('random')" class="group cursor-pointer bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md border border-gray-200 dark:border-gray-700 transition hover:border-medical-500">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl font-bold mb-4 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-shuffle"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Random Mixed (Any Subject)</h4>
-                        <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                            Take a quick revision test with random questions from all subjects or a selected subject.
-                        </p>
-                        <span class="inline-flex items-center text-xs font-semibold text-medical-600 dark:text-medical-400 group-hover:underline">
-                            Configure Exam <i class="fa-solid fa-arrow-left mr-1"></i>
-                        </span>
-                    </div>
-
-                    <!-- Model Test -->
-                    <div onclick="window.app.setupExamQuick('model')" class="group cursor-pointer bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md border border-gray-200 dark:border-gray-700 transition hover:border-medical-500">
-                        <div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl font-bold mb-4 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-laptop-code"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Full Model Test (Model Test)</h4>
-                        <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                            Take a full timed Model Test with 50, 75, or 100 questions in the style of the medical admission exam.
-                        </p>
-                        <span class="inline-flex items-center text-xs font-semibold text-medical-600 dark:text-medical-400 group-hover:underline">
-                            Start Exam <i class="fa-solid fa-arrow-left mr-1"></i>
-                        </span>
-                    </div>
-
-                    <!-- Previous Year Practice -->
-                    <div onclick="window.app.showPreviousYears()" class="group cursor-pointer bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md border border-gray-200 dark:border-gray-700 transition hover:border-medical-500">
-                        <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl font-bold mb-4 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-clock-rotate-left"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Previous Year</h4>
-                        <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                            Practise verified questions from previous medical admission exams.
-                        </p>
-                        <span class="inline-flex items-center text-xs font-semibold text-medical-600 dark:text-medical-400 group-hover:underline">
-                            Open Question Bank <i class="fa-solid fa-arrow-left mr-1"></i>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Subject-wise Breakdown Quick Access -->
-            <div class="space-y-4">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center">
-                    <i class="fa-solid fa-book text-medical-600 ml-2"></i> Subject-wise Practice
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-                    <button onclick="window.app.startSubjectExam('biology')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/50 dark:text-emerald-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-dna"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">Biology</div>
-                        <div id="count-subject-biology" class="text-xs text-gray-500 dark:text-gray-400 mt-1">0 questions</div>
-                    </button>
-                    <button onclick="window.app.startSubjectExam('chemistry')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 dark:bg-purple-900/50 dark:text-purple-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-flask"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">Chemistry</div>
-                        <div id="count-subject-chemistry" class="text-xs text-gray-500 dark:text-gray-400 mt-1">0 questions</div>
-                    </button>
-                    <button onclick="window.app.startSubjectExam('physics')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-atom"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">Physics</div>
-                        <div id="count-subject-physics" class="text-xs text-gray-500 dark:text-gray-400 mt-1">0 questions</div>
-                    </button>
-                    <button onclick="window.app.startSubjectExam('english')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-900/50 dark:text-amber-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-language"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">English</div>
-                        <div id="count-subject-english" class="text-xs text-gray-500 dark:text-gray-400 mt-1">0 questions</div>
-                    </button>
-                    <button onclick="window.app.startSubjectExam('gk')" class="p-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 text-right hover:border-medical-500 transition shadow-sm">
-                        <div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/50 dark:text-red-300 flex items-center justify-center text-sm font-bold mb-2">
-                            <i class="fa-solid fa-globe"></i>
-                        </div>
-                        <div class="font-bold text-gray-900 dark:text-white">General Knowledge</div>
-                        <div id="count-subject-gk" class="text-xs text-gray-500 dark:text-gray-400 mt-1">0 questions</div>
-                    </button>
-                </div>
-            </div>
-        <div class="profile-home-shortcut mt-6">
-            <button onclick="window.app.openProfile()" class="profile-shortcut-card">
-                <span class="profile-shortcut-icon"><i class="fa-solid fa-user-graduate"></i></span>
-                <span class="profile-shortcut-copy"><b>My Profile</b><small>View your progress, accuracy, attempt history, and question coverage</small></span>
-                <i class="fa-solid fa-chevron-left profile-shortcut-arrow"></i>
+    <section class="mat-dashboard-section" aria-labelledby="mat-dashboard-actions-title">
+        <div class="mat-dashboard-section-heading">
+            <div><span class="mat-dashboard-eyebrow">CHOOSE YOUR NEXT STEP</span><h3 id="mat-dashboard-actions-title">What Would You Like to Practise?</h3></div>
+            <span class="mat-dashboard-section-note">Choose a practice mode</span>
+        </div>
+        <div class="mat-dashboard-mode-grid">
+            <button type="button" class="mat-dashboard-mode-card mat-mode-random" onclick="window.app.setupExamQuick('random')">
+                <span class="mat-mode-icon"><i class="fa-solid fa-shuffle"></i></span><span class="mat-mode-kicker">QUICK PRACTICE</span><strong>Random Mixed</strong><small>Review a random mix of questions from all subjects or your selected subject.</small><span class="mat-mode-link">Start Practising <i class="fa-solid fa-arrow-left"></i></span>
+            </button>
+            <button type="button" class="mat-dashboard-mode-card mat-mode-model" onclick="window.app.setupExamQuick('model')">
+                <span class="mat-mode-icon"><i class="fa-solid fa-laptop-medical"></i></span><span class="mat-mode-kicker">EXAM SIMULATION</span><strong>Full Model Test</strong><small>Check your readiness with a timed test of 50, 75, or 100 questions.</small><span class="mat-mode-link">Take Model Test <i class="fa-solid fa-arrow-left"></i></span>
+            </button>
+            <button type="button" class="mat-dashboard-mode-card mat-mode-previous" onclick="window.app.showPreviousYears()">
+                <span class="mat-mode-icon"><i class="fa-solid fa-clock-rotate-left"></i></span><span class="mat-mode-kicker">PAST QUESTIONS</span><strong>Previous Year</strong><small>Practise verified questions from previous medical admission exams.</small><span class="mat-mode-link">Browse Questions <i class="fa-solid fa-arrow-left"></i></span>
             </button>
         </div>
+    </section>
+
+    <section class="mat-dashboard-section" aria-labelledby="mat-dashboard-subject-title">
+        <div class="mat-dashboard-section-heading">
+            <div><span class="mat-dashboard-eyebrow">FOCUS BY SUBJECT</span><h3 id="mat-dashboard-subject-title">Subject-wise Practice</h3></div>
+            <span class="mat-dashboard-section-note">Start a practice session</span>
+        </div>
+        <div class="mat-dashboard-subject-grid">
+            <button type="button" class="mat-dashboard-subject mat-subject-biology" onclick="window.app.startSubjectExam('biology')"><span><i class="fa-solid fa-dna"></i></span><strong>Biology</strong><small id="count-subject-biology">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-chemistry" onclick="window.app.startSubjectExam('chemistry')"><span><i class="fa-solid fa-flask"></i></span><strong>Chemistry</strong><small id="count-subject-chemistry">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-physics" onclick="window.app.startSubjectExam('physics')"><span><i class="fa-solid fa-atom"></i></span><strong>Physics</strong><small id="count-subject-physics">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-english" onclick="window.app.startSubjectExam('english')"><span><i class="fa-solid fa-language"></i></span><strong>English</strong><small id="count-subject-english">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+            <button type="button" class="mat-dashboard-subject mat-subject-gk" onclick="window.app.startSubjectExam('gk')"><span><i class="fa-solid fa-globe"></i></span><strong>General Knowledge</strong><small id="count-subject-gk">0 questions</small><i class="fa-solid fa-arrow-left mat-subject-arrow"></i></button>
+        </div>
+    </section>
+
+    <section id="mat-how-it-works" class="mat-info-section" aria-labelledby="mat-how-title">
+        <div class="mat-info-heading">
+            <span class="mat-info-eyebrow">GET STARTED</span>
+            <h2 id="mat-how-title">How It Works</h2>
+            <p>Start with the Question Bank, practise by subject, and review your performance in three simple steps.</p>
+        </div>
+        <div class="mat-how-grid">
+            <article class="mat-how-card">
+                <span class="mat-how-number">01</span>
+                <span class="mat-info-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+                <h3>Choose Your Practice</h3>
+                <p>Browse the Question Bank, choose Biology, Chemistry, Physics, English, or General Knowledge, or start with Previous Year Questions.</p>
+            </article>
+            <article class="mat-how-card">
+                <span class="mat-how-number">02</span>
+                <span class="mat-info-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
+                <h3>Practice or Take a Model Test</h3>
+                <p>Answer at your own pace in Practice mode, or assess your readiness with a timed Model Test of 20, 30, 50, 75, or 100 questions.</p>
+            </article>
+            <article class="mat-how-card">
+                <span class="mat-how-number">03</span>
+                <span class="mat-info-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                <h3>Review Your Performance</h3>
+                <p>Review your score and accuracy after every attempt. Track attempt history, best score, average accuracy, and question coverage in your Profile so you can revisit weaker areas.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="mat-features" class="mat-info-section" aria-labelledby="mat-features-title">
+        <div class="mat-info-heading">
+            <span class="mat-info-eyebrow">MADE FOR YOUR PREPARATION</span>
+            <h2 id="mat-features-title">Features</h2>
+            <p>Question practice, timed tests, and preparation progress—all in one place.</p>
+        </div>
+        <div class="mat-feature-grid">
+            <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-book-medical" aria-hidden="true"></i></span><h3>Question Bank</h3><p>Practise medical admission MCQs and organise your preparation by subject.</p></article>
+            <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></span><h3>Timed Model Tests</h3><p>Take timed tests with 20, 30, 50, 75, or 100 questions. The duration is set automatically according to the selected question count.</p></article>
+            <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><h3>Subject-wise Practice</h3><p>Practise Biology, Chemistry, Physics, English, and General Knowledge separately.</p></article>
+            <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span><h3>Previous Year Questions</h3><p>Browse verified previous-year questions by year and use them for focused revision.</p></article>
+            <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span><h3>Performance Tracking</h3><p>Track completed attempts, best score, average accuracy, progress, and question coverage in your Profile.</p></article>
+            <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span><h3>Offline Practice</h3><p>Use previously cached questions in Offline Practice. An internet connection is required to load new questions and use online features.</p></article>
+        </div>
+    </section>
+
+    <section id="mat-faq" class="mat-info-section mat-faq-section" aria-labelledby="mat-faq-title">
+        <div class="mat-info-heading mat-faq-heading">
+            <span class="mat-info-eyebrow">FAQ</span>
+            <h2 id="mat-faq-title">Got questions? <span>We’ve got answers.</span></h2>
+        </div>
+        <div class="mat-faq-list">
+            <details class="mat-faq-item" name="medical-faq" open><summary>Is the website free to use?</summary><p>Yes. You can browse the Question Bank and start practising as a Guest. Create an account to save your Profile and progress.</p></details>
+            <details class="mat-faq-item" name="medical-faq"><summary>Do I need an account to practise questions?</summary><p>No. You can practise questions and start Model Tests as a Guest. Use a registered account to keep your progress and account-based Profile.</p></details>
+            <details class="mat-faq-item" name="medical-faq"><summary>Which subjects are available for practice?</summary><p>You can practise Biology, Chemistry, Physics, English, and General Knowledge, either by subject or across the full Question Bank.</p></details>
+            <details class="mat-faq-item" name="medical-faq"><summary>How many questions can I choose for a Model Test?</summary><p>Choose a Model Test with 20, 30, 50, 75, or 100 questions. The duration is set automatically, and your score and performance summary appear after submission.</p></details>
+            <details class="mat-faq-item" name="medical-faq"><summary>Can I practise without an internet connection?</summary><p>Previously cached questions are available in Offline Practice. An internet connection is needed to load new questions, sync your account, and use online features.</p></details>
+            <details class="mat-faq-item" name="medical-faq"><summary>Where can I see my test results and preparation progress?</summary><p>Review your result summary after each test. Your Profile shows your best score, average accuracy, attempt history, and question coverage.</p></details>
+        </div>
+    </section>
+
+    <div class="profile-home-shortcut mat-dashboard-profile-shortcut">
+        <button type="button" onclick="window.app.openProfile()" class="profile-shortcut-card">
+            <span class="profile-shortcut-icon"><i class="fa-solid fa-user-graduate"></i></span>
+            <span class="profile-shortcut-copy"><b>My Profile</b><small>View your progress, accuracy, attempt history, and question coverage</small></span>
+            <i class="fa-solid fa-chevron-left profile-shortcut-arrow"></i>
+        </button>
+    </div>
 
             <!-- CONTACT: visible only while the Home view is active -->
             <section id="contact" class="medical-contact-section" aria-labelledby="medical-contact-heading">
@@ -1334,45 +1635,44 @@ function toggleAppSidebarCollapse(){
                     <div class="medical-footer-brand">
                         <div class="medical-footer-brand-mark">
                             <span class="medical-footer-logo-icon" aria-hidden="true"><i class="fa-solid fa-stethoscope"></i></span>
-                            <span>Medical Admission</span>
+                            <span>Medical Admission Preparation</span>
                         </div>
-                        <p class="medical-footer-description">
-                            Prepare for medical admission, practise MCQs, and track your progress in one place. Practise consistently and move forward with confidence.
-                        </p>
+                        <p class="medical-footer-description">Prepare for medical admission with focused practice, previous-year questions, model tests, and performance tracking. Learn consistently and move closer to your goal.</p>
                         <div class="medical-footer-credit"><span>Developed by</span><a class="medical-footer-credit-link" href="https://rakibhasandc27.blogspot.com/" target="_blank" rel="noopener noreferrer">MD. Rakib Hasan</a></div>
                     </div>
-
                     <div class="medical-footer-navigation">
-                        <h3 class="medical-footer-heading">Quick Navigation</h3>
+                        <h3 class="medical-footer-heading">Quick Links</h3>
                         <div class="medical-footer-links">
-                            <button type="button" class="medical-footer-link" onclick="window.app.showView('home'); window.scrollTo({top:0,behavior:'smooth'});"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></button>
+                            <button type="button" class="medical-footer-link" onclick="window.app.showView('home');window.scrollTo({top:0,behavior:'smooth'});"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></button>
                             <button type="button" class="medical-footer-link" onclick="window.app.openQuestionBank('view')"><i class="fa-solid fa-book-medical" aria-hidden="true"></i><span>Question Bank</span></button>
                             <button type="button" class="medical-footer-link" onclick="window.app.openQuestionBank('view')"><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span>Practice</span></button>
-                            <button type="button" class="medical-footer-link" onclick="window.app.setupExamQuick('model')"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>Model Test</span></button>
+                            <button type="button" class="medical-footer-link" onclick="window.app.setupExamQuick('model')"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>Model Tests</span></button>
                             <button type="button" class="medical-footer-link" onclick="window.app.showPreviousYears()"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Previous Year Questions</span></button>
                         </div>
                     </div>
-
+                    <div class="medical-footer-legal">
+                        <h3 class="medical-footer-heading">Legal &amp; Support</h3>
+                        <div class="medical-footer-links">
+                            <a href="./legal.html#privacy" class="medical-footer-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Privacy Policy</span></a>
+                            <a href="./legal.html#cookies" class="medical-footer-link"><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i><span>Cookie Policy</span></a>
+                            <a href="./legal.html#terms" class="medical-footer-link"><i class="fa-solid fa-file-contract" aria-hidden="true"></i><span>Terms of Use</span></a>
+                            <a class="medical-footer-link" href="https://t.me/rakibhasandc27" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Help &amp; Support</span></a>
+                            <button type="button" class="medical-footer-link" data-open-site-feedback><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span>Send Feedback</span></button>
+                        </div>
+                    </div>
                     <div class="medical-footer-contact">
-                        <h3 class="medical-footer-heading">Get in Touch</h3>
+                        <h3 class="medical-footer-heading">Contact</h3>
                         <div class="medical-footer-contact-list">
                             <a class="medical-footer-contact-link" href="mailto:mdrakibasfyia@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>mdrakibasfyia@gmail.com</span></a>
                             <a class="medical-footer-contact-link" href="https://www.facebook.com/profile.php?id=61579557960701" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
                             <a class="medical-footer-contact-link" href="https://github.com/serakib" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                            <a class="medical-footer-contact-link" href="https://t.me/rakibhasandc27" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Help & Support · Telegram</span></a>
                             <a class="medical-footer-contact-link" href="https://rakibhasandc27.blogspot.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-blog" aria-hidden="true"></i><span>About me</span></a>
-                            <button type="button" class="medical-footer-link" onclick="var c=document.getElementById('contact'); if(c){c.scrollIntoView({behavior:'smooth',block:'start'});}"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Contact Form</span></button>
                         </div>
                     </div>
                 </div>
-                <div class="medical-footer-legal-links" aria-label="Legal information" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px 20px;border-top:1px solid rgba(148,163,184,.22)">
-                    <a href="./legal.html#privacy" class="medical-footer-link">Privacy Policy</a>
-                    <a href="./legal.html#cookies" class="medical-footer-link">Cookie Policy</a>
-                    <a href="./legal.html#terms" class="medical-footer-link">Terms of Use</a>
-                </div>
                 <div class="medical-footer-bottom">
                     <span>© 2026 MD. Rakib Hasan. All rights reserved.</span>
-                    <span class="medical-footer-bottom-note"><i class="fa-solid fa-heart" aria-hidden="true"></i> <span>Learn · Practise · Improve</span></span>
+                    <span class="medical-footer-bottom-note"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>Built with care by <strong>MD. Rakib Hasan</strong></span></span>
                 </div>
             </footer>
 
@@ -1484,7 +1784,7 @@ function toggleAppSidebarCollapse(){
                     <select id="setup-subject" class="w-full bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-xl py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-medical-500 focus:outline-none">
                         <option value="all">All Subjects</option>
                         <option value="biology">biology - Biology</option>
-                        <option value="chemistry">chemistry - Chemistry</option>
+                        <option value="chemistry">Chemistry</option>
                         <option value="physics">physics - Physics</option>
                         <option value="english">english - English</option>
                         <option value="gk">gk - General Knowledge</option>
@@ -1817,16 +2117,7 @@ function toggleAppSidebarCollapse(){
                 <div class="flex items-center justify-between mt-2 text-xs text-gray-500 dark:text-gray-400"><span id="sidebar-profile-xp-progress">0 / 500 XP</span><strong id="sidebar-profile-level-percent">0%</strong></div>
                 <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Total Medical XP: <strong id="sidebar-profile-total-xp">0</strong> · Lifetime RP: <strong id="sidebar-profile-total-rp">0</strong></p>
               </div>
-              <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 shadow-sm">
-                <h3 class="font-extrabold text-base">PB Conversion</h3>
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Convert eligible exam-earned PB into 2 XP or 1 RP per PB. Exam-earned PB automatically converts to RP after 2 hours; PB from every other source is permanent.</p>
-                <div class="mt-3 flex flex-col sm:flex-row gap-2">
-                  <label class="flex-1 text-xs font-semibold">PB amount<input id="sidebar-profile-pb-amount" type="number" min="1" step="1" value="1" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"></label>
-                  <div class="flex items-end gap-2"><button type="button" data-sidebar-pb-convert="xp" class="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Convert to XP</button><button type="button" data-sidebar-pb-convert="rp" class="rounded-xl border border-emerald-600 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">Convert to RP</button></div>
-                </div>
-                <p id="sidebar-profile-pb-balance" class="mt-2 text-xs font-bold text-gray-700 dark:text-gray-200" aria-live="polite"></p>
-                <p id="sidebar-profile-pb-status" class="mt-2 text-sm" role="status" aria-live="polite"></p>
-              </div>
+              
             </section>
             <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-6">
                 <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-4">
@@ -1910,15 +2201,23 @@ function toggleAppSidebarCollapse(){
             <div class="mat-student-profile-hero">
               <div id="student-profile-avatar" class="mat-student-profile-avatar" aria-label="Student avatar"><i class="fa-solid fa-user-graduate"></i></div>
               <div class="min-w-0 flex-1">
-                <div class="min-w-0 flex flex-wrap items-center gap-2"><h1 id="student-profile-name" class="mat-student-profile-title">Student Profile</h1><span id="student-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span id="student-profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
+                <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="student-profile-name" class="mat-student-profile-title">Student Profile</h2><span id="student-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span id="student-profile-registered-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"><i class="fa-solid fa-user-check" aria-hidden="true"></i> REGISTERED MEMBER</span><span id="student-profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
                 <p id="student-profile-college-batch" class="mat-student-profile-meta"></p>
                 <p id="student-profile-rank-level" class="mat-student-profile-meta"></p>
+                <p id="student-profile-last-active" class="mat-student-profile-meta" aria-live="polite">Last Active: —</p>
+                <div id="student-profile-public-note" class="mt-2 max-w-xl"></div>
+                <div id="student-profile-status-line" class="mt-2 hidden text-sm font-semibold text-gray-700 dark:text-gray-200"></div>
               </div>
             </div>
             <div class="p-4 sm:p-6 space-y-6">
               <p id="student-profile-status" class="hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></p>
               <div id="student-profile-guest-deletion-countdown" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm font-bold text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200" role="status" aria-live="off"></div>
               <div id="student-profile-actions" class="mat-profile-actions" aria-label="Friend actions"></div>
+              <section id="student-profile-public-details" class="rounded-2xl border border-gray-200 dark:border-gray-700 p-4 space-y-3" aria-label="Public profile information">
+                <h2 class="font-extrabold text-lg">Public Profile</h2>
+                <div id="student-profile-public-bio-address" class="grid gap-3"></div>
+              </section>
+              <div id="student-profile-own-editor" hidden></div>
               <div id="student-profile-trophy" class="mat-student-vault-trophy"></div>
               <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
                 <div class="mat-student-profile-stat"><small>Medical XP</small><strong id="student-profile-xp">—</strong></div>
@@ -1986,8 +2285,8 @@ function toggleAppSidebarCollapse(){
                         <ul class="text-sm space-y-2 text-gray-700 dark:text-gray-200">
                             <li class="flex justify-between"><span>• Biology:</span> <strong class="text-gray-900 dark:text-white">30 marks</strong></li>
                             <li class="flex justify-between"><span>• Chemistry:</span> <strong class="text-gray-900 dark:text-white">25 marks</strong></li>
-                            <li class="flex justify-between"><span>• Physics (Physics):</span> <strong class="text-gray-900 dark:text-white">20 marks</strong></li>
-                            <li class="flex justify-between"><span>• English (English):</span> <strong class="text-gray-900 dark:text-white">15 marks</strong></li>
+                            <li class="flex justify-between"><span>• Physics:</span> <strong class="text-gray-900 dark:text-white">20 marks</strong></li>
+                            <li class="flex justify-between"><span>• English:</span> <strong class="text-gray-900 dark:text-white">15 marks</strong></li>
                             <li class="flex justify-between"><span>• General Knowledge (GK):</span> <strong class="text-gray-900 dark:text-white">10 marks</strong></li>
                         </ul>
                     </div>
@@ -1998,8 +2297,8 @@ function toggleAppSidebarCollapse(){
                         <ul class="text-xs sm:text-sm space-y-2 text-gray-700 dark:text-gray-200 leading-relaxed">
                             <li>• The exam contains 100 multiple-choice questions (MCQs).</li>
                             <li>• Total duration: 1 hour (60 minutes).</li>
-                            <li>• For each correct answer, you receive <strong class="text-medical-600 dark:text-medical-400">+1.00 marks</strong>।</li>
-                            <li>• For each incorrect answer, <strong class="text-red-600 dark:text-red-400">−0.25 marks</strong>।</li>
+                            <li>• For each correct answer, you receive <strong class="text-medical-600 dark:text-medical-400">+1.00 marks</strong>.</li>
+                            <li>• For each incorrect answer, <strong class="text-red-600 dark:text-red-400">−0.25 marks</strong> are deducted.</li>
                             <li>• Pass mark: 40 (all categories).</li>
                         </ul>
                     </div>
@@ -2214,100 +2513,7 @@ main > .view-section.hidden { display: none !important; }
   var bar, fill, progress = 0, active = false, pending = 0;
   var trickleTimer = 0, hideTimer = 0, watchdogTimer = 0, idleTimer = 0, notificationFinishTimer = 0;
   var startedAt = 0, generation = 0;
-  // Each button owns an independent feedback state. Never disable a button:
-  // its original click handler and async operation must remain in control.
-  var actionRecords = new Set(), actionRecordByButton = new WeakMap(), activeActionRecord = null;
-  var MIN_ACTION_FEEDBACK_MS = 700, LOCAL_ACTION_FALLBACK_MS = 1800, ACTION_SAFETY_MS = 60000;
-
-  function actionType(button) {
-    var label = String(button && (button.getAttribute('data-loading-label') || button.innerText || button.value) || '').trim();
-    if (/(save|saving|update|submit|create|add|delete|remove|clear|redeem|convert|send|upload|import|export|sync|apply|reset|restore|সেভ|সংরক্ষণ|জমা|আপডেট|তৈরি|যোগ|মুছ|পরিবর্তন|পাঠান)/i.test(label)) return 'saving';
-    if (/(load|loading|refresh|reload|fetch|search|খুঁজ|লোড|আনুন|রিফ্রেশ|দেখুন|history|profile|leaderboard)/i.test(label)) return 'loading';
-    if (/(open|view|go|back|next|continue|login|sign\\s*up|guest|start|play|navigate|খুল|যাও|Next|চালু)/i.test(label)) return 'opening';
-    if (button && button.closest && button.closest('form')) return 'saving';
-    return 'working';
-  }
-
-  function restoreActionRecord(record) {
-    if (!record || record.restored) return;
-    record.restored = true;
-    clearTimeout(record.fallbackTimer);
-    clearTimeout(record.safetyTimer);
-    if (record.button && record.button.isConnected) {
-      if (record.isInput) record.button.value = record.original;
-      else record.button.innerHTML = record.original;
-      record.button.removeAttribute('aria-busy');
-      record.button.classList.remove('mat-action-is-busy');
-    }
-    actionRecords.delete(record);
-    actionRecordByButton.delete(record.button);
-    if (activeActionRecord === record) activeActionRecord = null;
-  }
-
-  function maybeFinishActionRecord(record) {
-    if (!record || record.restored || record.pending > 0) return;
-    var remaining = MIN_ACTION_FEEDBACK_MS - (Date.now() - record.startedAt);
-    if (remaining > 0) {
-      clearTimeout(record.fallbackTimer);
-      record.fallbackTimer = setTimeout(function () { maybeFinishActionRecord(record); }, remaining);
-      return;
-    }
-    restoreActionRecord(record);
-  }
-
-  function markActionButton(button) {
-    if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return null;
-    var existing = actionRecordByButton.get(button);
-    if (existing && !existing.restored) {
-      activeActionRecord = existing;
-      setTimeout(function () { if (activeActionRecord === existing && existing.pending === 0) activeActionRecord = null; }, 0);
-      return existing;
-    }
-    var isInput = button.tagName === 'INPUT';
-    var original = isInput ? button.value : button.innerHTML;
-    var kind = actionType(button);
-    var status = kind === 'saving' ? 'Saving' : kind === 'loading' ? 'Loading' : kind === 'opening' ? 'Opening' : 'Working';
-    var record = {
-      button: button, isInput: isInput, original: original,
-      pending: 0, startedAt: Date.now(), restored: false,
-      fallbackTimer: 0, safetyTimer: 0
-    };
-    actionRecords.add(record);
-    actionRecordByButton.set(button, record);
-    activeActionRecord = record;
-    button.setAttribute('aria-busy', 'true');
-    button.classList.add('mat-action-is-busy');
-    // Update the visible label only after the original click/submit handlers have run.
-    // This prevents replacing an icon/span that the button's own handler is listening to.
-    setTimeout(function () {
-      if (record.restored || !button.isConnected) return;
-      if (isInput) button.value = status + '...';
-      else button.innerHTML = '<span class="mat-action-feedback-label">' + status + '</span><span class="mat-animated-loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
-    }, 0);
-    record.fallbackTimer = setTimeout(function () { maybeFinishActionRecord(record); }, LOCAL_ACTION_FALLBACK_MS);
-    record.safetyTimer = setTimeout(function () { restoreActionRecord(record); }, ACTION_SAFETY_MS);
-    setTimeout(function () { if (activeActionRecord === record) activeActionRecord = null; }, 0);
-    return record;
-  }
-
-  function trackActionRequestStart() {
-    var record = activeActionRecord;
-    if (record && !record.restored) {
-      record.pending += 1;
-      clearTimeout(record.fallbackTimer);
-    }
-    return record;
-  }
-
-  function trackActionRequestEnd(record) {
-    if (!record || record.restored) return;
-    record.pending = Math.max(0, record.pending - 1);
-    if (record.pending === 0) maybeFinishActionRecord(record);
-  }
-
-  function restoreActionButton() {
-    Array.from(actionRecords).forEach(restoreActionRecord);
-  }
+  // User-facing loading/confirmation belongs to each feature, not a global button heuristic.
 
   var HIDE_DELAY_MS = 220;
   var MAX_ACTIVE_MS = 15000;
@@ -2446,17 +2652,14 @@ main > .view-section.hidden { display: none !important; }
     var nativeFetch = window.fetch;
     window.fetch = function () {
       requestStart();
-      var actionRequestRecord = trackActionRequestStart();
       var result;
       try { result = nativeFetch.apply(this, arguments); }
-      catch (error) { requestEnd(); trackActionRequestEnd(actionRequestRecord); throw error; }
+      catch (error) { requestEnd(); throw error; }
       return Promise.resolve(result).then(function (response) {
         requestEnd();
-        trackActionRequestEnd(actionRequestRecord);
         return response;
       }, function (error) {
         requestEnd();
-        trackActionRequestEnd(actionRequestRecord);
         throw error;
       });
     };
@@ -2467,12 +2670,10 @@ main > .view-section.hidden { display: none !important; }
     var nativeSend = xhrProto.send;
     xhrProto.send = function () {
       var xhr = this, ended = false;
-      var actionRequestRecord = trackActionRequestStart();
       function endOnce() {
         if (ended) return;
         ended = true;
         requestEnd();
-        trackActionRequestEnd(actionRequestRecord);
       }
       requestStart();
       xhr.addEventListener('loadend', endOnce, { once: true });
@@ -2481,57 +2682,22 @@ main > .view-section.hidden { display: none !important; }
     };
   }
 
-  // These controls are local UI interactions or own their own focused status.
-  // Do not replace their labels with generic "Working..." or show the global bar.
-  function isQuietUiAction(target) {
-    return !!(target && target.closest && target.closest(
-      '#theme-toggle, #profile-avatar-picker, #profile-avatar-modal, ' +
-      '#site-feedback-modal, #site-feedback-form, [data-open-site-feedback], ' +
-      '#sidebar-toggle, #sidebar-collapse-toggle, #sidebar-user-trigger, #sidebar-account-settings-button, ' +
-      '#account-settings-toggle, #question-palette-settings, #palette-settings-overlay, ' +
-      '[data-med-fullscreen-toggle], [data-mat-notification-expand], ' +
-      '[data-streak-fullscreen], [data-week-popup-fullscreen], ' +
-      '.app-sidebar .sidebar-nav button, .app-sidebar .sidebar-action'
-    ));
-  }
-
-  // Start before an in-app action; leave native navigation untouched so auth,
-  // downloads, external links and the existing multi-view app keep working.
+  // Only explicitly opted-in, genuinely long-running actions show the global progress bar.
+  // Feature modules remain responsible for their own precise loading and success messages.
   document.addEventListener('click', function (event) {
     var target = event.target && event.target.closest
-      ? event.target.closest('button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]')
+      ? event.target.closest('[data-mat-progress="true"]')
       : null;
     if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
-    if (isQuietUiAction(target)) return;
-    // PB conversion and promo redeem controls manage their own loading labels.
-    markActionButton(target);
+    if (isExamActive()) return;
     beginForAction();
-    // Notification center is an in-page view. Do not let background Firebase
-    // sync/polling keep its navigation progress bar visible indefinitely.
-    if (target.matches('#mat-notifications-nav, #mat-notification-open-dashboard')) {
-      var notificationGeneration = generation;
-      clearTimeout(notificationFinishTimer);
-      notificationFinishTimer = setTimeout(function () {
-        if (active && generation === notificationGeneration) {
-          pending = 0;
-          finish();
-        }
-      }, 900);
-    }
   }, true);
 
   document.addEventListener('submit', function (event) {
     var form = event.target;
-    if (!form || form.matches('[target="_blank"]')) return;
-    if (isQuietUiAction(form) || form.matches('#site-feedback-form')) return;
-    if (isExamActive()) { hideGlobalBarForExam(); return; }
-    var submitter = event.submitter || form.querySelector('button[type="submit"],input[type="submit"]');
-    // Promo Code Redeem owns its Redeeming... label and result message.
-    // Do not let the generic submit feedback overwrite it with Saving...
-    if (submitter && !form.matches('#mat-promo-redeem-form')) markActionButton(submitter);
-    beginForAction();
+    if (!form || form.matches('[target="_blank"]') || isExamActive()) return;
+    if (form.getAttribute('data-mat-progress') === 'true') beginForAction();
   }, true);
-})();
 </script>
 
 <script src="./js/features/animated-loading-dots.js?v=app-wide-chatgpt-dots-20261030-1" defer></script>
@@ -2548,9 +2714,9 @@ main > .view-section.hidden { display: none !important; }
 <script src="./js/features/final-exam-type-lifetime.js?v=visitor-history-scope-20261111-1" defer></script>
 <script type="module" src="./js/integrations/global-league-system.js?v=gold-subscriber-avatar-frame-20261219-1"></script>
 <script type="module" src="./js/integrations/leaderboard-experience.js?v=gold-subscriber-avatar-frame-20261219-1"></script>
-<script type="module" src="./js/features/study-command-center.js?v=personal-study-command-center-20261216-1"></script>
 <script src="./js/features/dashboard-rp-streak-shortcuts.js?v=visitor-history-scope-20261111-1" defer></script>
     <script src="./js/features/practice-history.js?v=visitor-history-scope-20261111-1" defer></script>
+<script src="./js/features/study-command-center.js?v=personal-study-command-center-20261216-1" defer></script>
     <script src="./js/features/account-slideshow.js?v=popup-fullscreen-20261101-1" defer></script>
     <script src="./js/features/activity-notifications.js?v=friend-request-notifications-20261218-2" defer></script>
 
@@ -2559,7 +2725,176 @@ main > .view-section.hidden { display: none !important; }
     <script src="./js/features/break-reminder.js?v=active-study-break-20261110-1" defer></script>
 <script src="./js/features/pwa.js?v=pwa-offline-20261216-2" defer></script>
 <script type="module" src="./js/features/system-tools.js?v=health-backup-20261111-1"></script>
-<script src="./js/features/scroll-reveal.js?v=fade-up-stagger-20261216-3-question-bank-and-pyq-visible"></script>
+    <script src="./js/features/scroll-reveal.js?v=fade-up-stagger-20261216-3-question-bank-and-pyq-visible" defer></script>
+
+<!-- Final mobile UX overrides: responsive navigation, readable copy and unclipped content. -->
+<style id="mat-mobile-ux-final">
+@media (max-width: 767px) {
+  /* Sidebar entries remain readable and comfortably tappable on narrow screens. */
+  #app-sidebar .sidebar-nav {
+    gap: 4px !important;
+    padding-bottom: 12px !important;
+  }
+  #app-sidebar .sidebar-nav > button,
+  #app-sidebar .sidebar-nav > .mat-mobile-menu-item {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 11px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    padding: 10px 12px !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+  #app-sidebar .sidebar-nav > button > span,
+  #app-sidebar .sidebar-nav > .mat-mobile-menu-item > span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.4 !important;
+  }
+  #app-sidebar .mat-mobile-menu-item > small {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+  }
+
+  /* Prevent the common single-line truncation utilities from hiding real copy. */
+  main .view-section :is(.truncate, .text-ellipsis) {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+  main .view-section :is(h1, h2, h3, h4, p, li, label, summary, blockquote, figcaption, dt, dd) {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    line-height: 1.55 !important;
+  }
+  main .view-section :is(button, a) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.4 !important;
+  }
+  main .view-section :is(.flex, .inline-flex) {
+    min-width: 0;
+  }
+  main .view-section :is(input, select, textarea) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Exchange and Redemption Center use stacked, spacious mobile cards. */
+  #view-exchange,
+  #view-redemption-center {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 12px 22px !important;
+    gap: 16px !important;
+  }
+  #view-exchange .section-hero,
+  #view-redemption-center .section-hero {
+    display: block !important;
+    width: 100% !important;
+    padding: 18px 15px !important;
+    border-radius: 18px !important;
+  }
+  #view-exchange .section-hero h2,
+  #view-redemption-center .section-hero h2 {
+    font-size: clamp(1.45rem, 6vw, 1.85rem) !important;
+    line-height: 1.25 !important;
+  }
+  #view-exchange .section-hero p,
+  #view-redemption-center .section-hero p {
+    margin-top: 8px !important;
+    font-size: .9rem !important;
+  }
+  #mat-pb-exchange-section,
+  #mat-redemption-center-content,
+  #mat-promo-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  #mat-pb-exchange-section > div,
+  #mat-promo-card {
+    padding: 15px !important;
+    border-radius: 17px !important;
+  }
+  #mat-promo-card > :first-child {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 9px !important;
+  }
+  #mat-promo-card #mat-promo-redeem-form {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+  #mat-promo-card #mat-promo-redeem-form > * {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #mat-pb-exchange-section > div > .mt-3 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  #mat-pb-exchange-section > div > .mt-3 > div {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  #mat-pb-exchange-section [data-sidebar-pb-convert] {
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding-inline: 8px !important;
+    white-space: normal !important;
+  }
+
+  /* Notification titles and timestamps wrap instead of being cut off. */
+  #mat-notification-center .mat-notification-item-head {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+  #mat-notification-center .mat-notification-item-head strong {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: break-word !important;
+  }
+  #mat-notification-center .mat-notification-item-head time {
+    white-space: normal !important;
+    margin-left: 0 !important;
+  }
+}
+@media (max-width: 380px) {
+  #app-sidebar .sidebar-nav > button,
+  #app-sidebar .sidebar-nav > .mat-mobile-menu-item {
+    gap: 9px !important;
+    padding-inline: 10px !important;
+    font-size: 12px !important;
+  }
+  #mat-pb-exchange-section > div > .mt-3 > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #mat-pb-exchange-section [data-sidebar-pb-convert] {
+    width: 100% !important;
+  }
+}
+</style>
 <script>window.MAT_OFFLINE_ENTRY = true;</script>
 </body>
 </html>
