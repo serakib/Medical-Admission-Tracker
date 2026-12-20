@@ -4,9 +4,9 @@ import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../supabase/functions/mat-api/index.ts', import.meta.url), 'utf8');
 const start = source.indexOf('async function resolveSiteLikeIdentity');
-const end = source.indexOf('\\nfunction publicProfile', start);
+const end = source.indexOf('\nfunction publicProfile', start);
 assert.ok(start >= 0 && end > start, 'Supabase site-like handlers must exist.');
-const helpers = source.slice(start, end);
+const helpers = source.slice(start, end).replaceAll(': Record<string, unknown>', '');
 const rows = new Map();
 const guests = new Map();
 class Query {
@@ -39,7 +39,7 @@ guests.set(await sha256('guest-token'), { user_id: 'guest_123' });
 const jwtVerify = async () => ({ payload: { sub: 'firebase-user-1' } });
 const { resolveSiteLikeIdentity, getSiteLikes, setSiteLike } = new Function(
   'supabase', 'sha256', 'jwtVerify', 'firebaseJwks', 'PROJECT_ID',
-  helpers + '\\nreturn { resolveSiteLikeIdentity, getSiteLikes, setSiteLike };'
+  helpers + '\nreturn { resolveSiteLikeIdentity, getSiteLikes, setSiteLike };'
 )(supabase, sha256, jwtVerify, {}, 'medical-admission-pro');
 
 const visitorId = '00000000-0000-4000-8000-000000000001';
