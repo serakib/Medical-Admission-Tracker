@@ -137,7 +137,7 @@ assert.ok(app.includes('this.loadProgressStats({ awaitServer: this.getLocalIdent
   'Initial dashboard readiness must wait for authenticated and guest server history.');
 
 const drivePreviewStart = driveBridge.indexOf('function MAT_driveSyncPreview()');
-const drivePreviewEnd = driveBridge.indexOf('\\nfunction MAT_driveSyncNow()', drivePreviewStart);
+const drivePreviewEnd = driveBridge.indexOf('\nfunction MAT_driveSyncNow()', drivePreviewStart);
 assert.ok(drivePreviewStart >= 0 && drivePreviewEnd > drivePreviewStart, 'Drive sync must expose a read-only preflight before writes.');
 const drivePreview = driveBridge.slice(drivePreviewStart, drivePreviewEnd);
 assert.ok(drivePreview.includes('readyToSync: readyToSync'), 'Drive preview must provide an explicit readiness gate.');
@@ -172,7 +172,7 @@ assert.ok(drivePreview.includes('writesPerformed: 0'), 'Drive preview must remai
 assert.ok(drivePreview.includes('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC'), 'Empty admin snapshot revocation must require explicit confirmation.');
 assert.ok(drivePreview.includes('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC'), 'Empty premium snapshot revocation must require explicit confirmation.');
 const driveWriteStart = driveBridge.indexOf('function MAT_driveSyncNow()');
-const driveWriteEnd = driveBridge.indexOf('\\nfunction MAT_driveSyncOpenSpreadsheet_', driveWriteStart);
+const driveWriteEnd = driveBridge.indexOf('\nfunction MAT_driveSyncOpenSpreadsheet_', driveWriteStart);
 const driveWrite = driveBridge.slice(driveWriteStart, driveWriteEnd);
 assert.ok(driveWrite.includes('Duplicate Students UserID values found'), 'Write path must repeat duplicate Student ID validation.');
 assert.ok(driveWrite.includes('MAT_driveSyncLatestBy_ intentionally keeps the latest row'), 'Repeated admin/premium control-list keys must use the established latest-row reconciliation rule.');
