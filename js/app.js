@@ -539,6 +539,7 @@ class MedicalExamApp {
         const sectionSuccess = sectionResults.every(result => !result?.__initialLoadFailed);
         window.dispatchEvent(new CustomEvent('medical-sections-ready', { detail: { success: sectionSuccess } }));
         window.dispatchEvent(new CustomEvent('medical-initial-loading-complete', { detail: { success: sectionSuccess } }));
+        this.__initialLoadingComplete = true;
         window.dispatchEvent(new CustomEvent('medical-app-ready', { detail: { success: sectionSuccess } }));
 
         this.__initialQuestionBankPromise.then(
@@ -931,9 +932,8 @@ class MedicalExamApp {
         const accountEmail = document.getElementById('auth-account-email');
         if (accountEmail) accountEmail.textContent = user?.email || user?.displayName || 'Guest';
         this.renderAccountProfile();
-
-        this.loadProgressStats();
-        // The Medical Sheets API adapter loads the authoritative leaderboard after auth resolves.
+        // Initial performance data is owned by the startup readiness stage.
+        // Later sign-in changes are refreshed by the auth-resolved listener below.
     }
 
     openAuthModal(mode = this.authUser ? 'account' : 'login') {
@@ -3197,6 +3197,7 @@ window.addEventListener('student-auth-state-resolved', function () {
     if (!appInstance) return;
     appInstance.resetServerProgressForIdentity();
     appInstance.renderAccountProfile();
+    if (appInstance.__initialLoadingComplete) appInstance.loadProgressStats();
 });
 
 // The app instance dispatches medical-app-ready after the section readiness coordinator settles.
