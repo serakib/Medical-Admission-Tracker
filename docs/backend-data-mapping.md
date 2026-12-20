@@ -1,3 +1,57 @@
+# MAT storage authority — current approved direction (21 December 2026)
+
+> **This section supersedes older Drive-authority decisions later in this historical mapping wherever they conflict.** The target is near-zero Google Drive/Sheets runtime dependency, not a permanent Drive-backed profile model.
+
+## Target architecture and non-negotiable guardrails
+
+- **Cloudflare Pages** serves the static application, question-bank data and versioned assets. Keep static content static; do not move large public MCQ datasets into the database or add an API hop for files Pages can serve directly.
+- **Supabase Postgres** is the intended sole source of truth for all MAT application records: student profiles/identity metadata, operational state, exam attempts, rewards/PB, ranks, presence, friends, notifications/activity, likes, promo data and admin/access grants.
+- **Supabase Edge Functions** own authenticated reads/writes, validation, authorization and atomic business workflows. Keep service-role credentials server-side only; browser roles must not gain direct table access.
+- **Firebase Auth** may remain as the registered-user identity provider during and after the migration. It is not a Google Drive dependency; verify ID tokens server-side and map the verified UID to mat_students.user_id.
+- **Cloudflare Workers** are optional infrastructure, not a mandatory API proxy. Use one only where it provides measured value (for example, a bounded public-read cache, edge rate limit or a genuinely shared gateway). Do not proxy every request merely to consume free quota. Never cache authenticated/personalized responses or writes.
+- **Cloudflare KV** is optional and limited to short-lived, non-sensitive public cache/config data if measured traffic justifies it. It must not become a second source of truth for balances, profiles, rewards, permissions or exam records.
+- **Cloudflare R2** is the intended encrypted off-site destination for database backups. It is currently blocked until R2 is enabled and bucket-scoped credentials are configured; backup automation is not active until a backup and restore drill both pass.
+- **Do not add D1** for the current relational workload. It would duplicate Supabase state and create a synchronization boundary without a demonstrated need.
+- **Google Drive/Sheets** become one-time migration input and optional manually retained archive/export only. After verified cutover, no production request, scheduled job or authorization decision may require Drive/Apps Script.
+- **Free-tier only:** no paid plan upgrades, paid add-ons or new billable dependencies. Prefer fewer services and less duplicated data over using every available product.
+
+## Migration status and cutover gate
+
+The latest inspected production data audit found mat_students empty while other operational tables already contain data (mat_user_state 5, mat_exam_attempts 16, mat_reward_ledger 26, mat_activity_events 14, mat_friend_connections 4, mat_site_likes 6, mat_promo_redemptions 36). These are audit counts, not a substitute for source reconciliation.
+
+**Do not cut over profile, signup/login, guest creation, exam submission/rewards, leaderboard identity resolution, friends or admin authorization until all of the following are true:**
+
+1. A complete, stable export of the current canonical Students source and the small access-control lists is available.
+2. A read-only preview passes: no duplicate user IDs, invalid rows, unexplained empty privileged lists or missing required configuration.
+3. A non-destructive, idempotent import completes; source and target counts and profile-owned fields reconcile. Operational balances and ledgers are reconciled independently and must not be overwritten by profile sync.
+4. Firebase UID and Guest token mappings are preserved; existing accounts are not silently recreated or assigned new IDs.
+5. The Edge Function and frontend route every relevant workflow to Supabase, and the old Apps Script fallback is no longer needed for those workflows.
+6. Automated and safe production smoke tests pass for registered and guest flows, profile privacy, exam/reward idempotency, PB timing, leaderboard periods, friend lifecycle, likes, promo/admin controls, account deletion and scheduled jobs.
+7. A verified encrypted backup exists and a restore drill succeeds in a separate empty database before legacy source retirement.
+
+Until then, keep the legacy API available as a compatibility path. Do not delete Sheets, Supabase rows, accounts or old operational tabs as part of this preparation.
+
+## Ordered implementation plan
+
+1. **Inventory and freeze the boundary:** enumerate every frontend action, Apps Script action/trigger, Edge Function handler and remaining Drive read/write. Label each as migrated, partially migrated or legacy.
+2. **Make Supabase the profile target:** use mat_students as the canonical profile table; move PromoAdmins and PremiumNameAccess authority to protected Supabase tables after explicit reconciliation and server-side admin bootstrap. The old Drive bridge is temporary migration tooling only, not the final runtime sync.
+3. **Complete API coverage:** port remaining profile, guest, search, friend, notification, promo, admin and deletion workflows to Edge Functions with equivalent validation, RLS/service-role boundaries, audit and idempotency.
+4. **Switch frontend routes incrementally:** only after each action has matching tests and verified data. Remove Apps Script fallback only after no production caller depends on it.
+5. **Retire Drive runtime dependencies:** retain an optional offline archive/export; do not make routine app operation depend on it.
+6. **Optimize only measured bottlenecks:** keep static assets on Pages; use minimal selected columns, pagination and bounded client/public caching; add Worker/KV only if measured latency or quota data proves a benefit.
+7. **Verify backup/recovery:** enable R2 in the dashboard, configure repository secrets privately, run a manual encrypted backup, verify checksum and perform a restore drill before enabling recurring backups.
+
+## Current blockers that must remain visible
+
+- The Students source has not yet been imported/reconciled into mat_students; the last audited target count was zero.
+- The Apps Script sync bridge is present but the user's Apps Script UrlFetch daily quota was exhausted. Do not repeatedly call it or treat the bridge as executed.
+- The production Edge Function still contains a legacy Apps Script fallback for actions not fully migrated.
+- The current Worker proxy has a known production-origin CORS gap and no-store behavior; do not route production traffic through it until both CORS and a safe cache/rate-limit policy are reviewed.
+- R2 is disabled and no backup upload/restore drill has been verified.
+- Do not describe the Drive migration as complete until the cutover gate above is satisfied.
+
+---
+
 # Medical Admission Tracker — backend data map
 
 Checked: 18 December 2026  
