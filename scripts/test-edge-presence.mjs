@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../supabase/functions/mat-api/index.ts', import.meta.url), 'utf8');
+const frontend = await readFile(new URL('../js/integrations/global-league-system.js', import.meta.url), 'utf8');
 const start = source.indexOf('async function resolvePresenceIdentity');
 const end = source.indexOf('\nasync function resolveSiteLikeIdentity', start);
 assert.ok(start >= 0 && end > start, 'Direct Supabase presence handlers must exist.');
@@ -46,4 +47,8 @@ assert.ok(writes.some(w => w.table === 'mat_user_state' && w.operation === 'upda
 assert.ok(source.includes('if (action === "presenceHeartbeat")') &&
   source.indexOf('if (action === "presenceHeartbeat")') < source.indexOf('// Keep not-yet-migrated features working against their existing authoritative API.'),
   'Presence heartbeat must be routed before the legacy fallback.');
-console.log('Supabase presence regression tests passed: Firebase/guest auth, expiring presence lease, operational last-seen update, direct route.');
+assert.ok(frontend.includes("var useSupabasePresence = actionName === 'presenceheartbeat';"),
+  'Presence heartbeat must select the Supabase endpoint in the frontend.');
+assert.ok(frontend.includes('var endpoint = useSupabaseApi'),
+  'Presence must use the common Supabase endpoint selection.');
+console.log('Supabase presence regression tests passed: Firebase/guest auth, expiring presence lease, operational last-seen update, direct Edge route and frontend routing.');
