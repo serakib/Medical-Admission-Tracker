@@ -389,7 +389,13 @@ class MedicalExamApp {
             return result;
         });
         const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise);
-        const leaderboardPromise = runSection('leaderboard', () => this.__initialLeaderboardPromise);
+        const leaderboardPromise = runSection('leaderboard', async () => {
+            const result = await this.__initialLeaderboardPromise;
+            if (result === false || result == null || result?.__initialLoadFailed) {
+                throw new Error('Live leaderboard data could not be verified');
+            }
+            return result;
+        });
         const profilePromise = runSection('profile', async () => {
             await authReadyPromise;
             if (!this.authStateResolved) throw new Error('Authentication/profile state was not resolved');
