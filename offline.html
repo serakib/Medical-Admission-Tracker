@@ -743,7 +743,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
             if(state==='ready'||state==='failed'||state==='na'){weightedProgress+=1;return;}
             if(state==='loading'){
               var elapsed=Math.max(0,now-(sectionStartedAt[key]||now));
-              weightedProgress+=Math.min(.92,(elapsed/9000)*.92);
+              weightedProgress+=Math.min(.90,(elapsed/45000)*.90);
             }
           });
           var target=Math.min(94,(weightedProgress/keys.length)*94);
