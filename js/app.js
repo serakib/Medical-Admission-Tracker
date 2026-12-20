@@ -58,7 +58,6 @@ class MedicalExamApp {
         this.bankSubject = 'all';
         this.bankCategory = 'all';
         this.previousCategory = null;
-        this.setup.examCategory = 'both';
         this.bankYear = '2026-2027';
         this.bankSearch = '';
         this.bankPageSize = 25;
@@ -79,7 +78,8 @@ class MedicalExamApp {
             mode: 'model', // 'random', 'model', 'previous'
             subject: 'all',
             questionsCount: 30,
-            durationMins: 30
+            durationMins: 30,
+            examCategory: 'both'
         };
 
         // Active Exam State
