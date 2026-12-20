@@ -16,7 +16,7 @@ class Query {
   select() { return this; }
   eq(key, value) { this.filters[key] = value; return this; }
   maybeSingle() {
-    return Promise.resolve({ data: this.table === 'mat_user_state' && this.filters.guest_token_hash === guestHash ? guestState : null, error: null });
+    return Promise.resolve({ data: this.table === 'mat_students' && this.filters.guest_token_hash === guestHash ? guestState : null, error: null });
   }
   upsert(row) { this.operation = 'upsert'; this.write = row; writes.push({ table: this.table, operation: this.operation, filters: this.filters, write: this.write }); return Promise.resolve({ error: null }); }
   update(row) { this.operation = 'update'; this.write = row; return this; }
@@ -42,13 +42,12 @@ assert.equal(result.online, true);
 assert.ok(Date.parse(result.lastActiveAt) > 0);
 assert.ok(writes.some(w => w.table === 'mat_user_presence' && w.operation === 'upsert' && w.write.expires_at),
   'Heartbeat must upsert a bounded presence lease in Supabase.');
-assert.ok(writes.some(w => w.table === 'mat_user_state' && w.operation === 'update' && w.filters.user_id === 'firebase-user-1'),
+assert.ok(writes.some(w => w.table === 'mat_students' && w.operation === 'update' && w.filters.user_id === 'firebase-user-1'),
   'Heartbeat must update the operational last-seen timestamp.');
-assert.ok(source.includes('if (action === "presenceHeartbeat")') &&
-  source.indexOf('if (action === "presenceHeartbeat")') < source.indexOf('// Keep not-yet-migrated features working against their existing authoritative API.'),
-  'Presence heartbeat must be routed before the legacy fallback.');
-assert.ok(frontend.includes("var useSupabasePresence = actionName === 'presenceheartbeat';"),
-  'Presence heartbeat must select the Supabase endpoint in the frontend.');
+assert.ok(source.includes('if (action === "presenceHeartbeat")'),
+  'Presence heartbeat must be handled directly by the Supabase-only gateway.');
+assert.ok(frontend.includes('var useSupabaseApi = true;'),
+  'All core API actions including presence must use the Supabase endpoint.');
 assert.ok(frontend.includes('var endpoint = useSupabaseApi'),
   'Presence must use the common Supabase endpoint selection.');
-console.log('Supabase presence regression tests passed: Firebase/guest auth, expiring presence lease, operational last-seen update, direct Edge route and frontend routing.');
+console.log('Supabase presence regression tests passed: Firebase/guest auth, expiring presence lease, canonical student last-seen update, direct Edge route and frontend routing.');
