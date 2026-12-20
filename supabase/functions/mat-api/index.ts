@@ -180,7 +180,7 @@ async function legacyFallback(request: Request, payload: Record<string, unknown>
   } catch (error) {
     legacyCircuitFailure();
     const message = error instanceof Error ? error.message : "Legacy backend request failed.";
-    const status = /timed out after \\d+ms/i.test(message) ? 504 : 502;
+    const status = /timed out after \d+ms/i.test(message) ? 504 : 502;
     return json({
       success: false,
       error: message,
@@ -229,7 +229,7 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.20.1",
+        apiVersion: "2026.12.20.2",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
