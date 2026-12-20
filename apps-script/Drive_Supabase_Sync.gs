@@ -57,9 +57,17 @@ function MAT_driveSyncPreview() {
     return String(r.UserID || '').trim();
   });
   const props = PropertiesService.getScriptProperties();
+  const syncUrl = String(props.getProperty('MAT_DRIVE_SUPABASE_URL') || '').trim().replace(/\/$/, '');
+  const serviceKey = String(props.getProperty('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY') || '').trim();
+  const rootEmail = String(props.getProperty('MAT_SUPER_ADMIN_EMAIL') || '').trim();
+  const configurationIssues = [];
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(syncUrl)) configurationIssues.push('MAT_DRIVE_SUPABASE_URL is missing or invalid.');
+  if (serviceKey.length < 40) configurationIssues.push('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY is missing or invalid (value is never displayed).');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rootEmail)) configurationIssues.push('MAT_SUPER_ADMIN_EMAIL is missing or invalid.');
   const emptyAdminsConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC') || '') === 'YES';
   const emptyPremiumConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC') || '') === 'YES';
   const warnings = [];
+  if (configurationIssues.length) warnings.push('Sync configuration is incomplete. Review configurationIssues before running Sync.');
   if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
   if (invalidStudents || invalidAdmins || invalidPremium) {
     warnings.push('Invalid rows were found. Review validationErrors and correct the listed source rows before syncing.');
@@ -69,7 +77,8 @@ function MAT_driveSyncPreview() {
   if (duplicatePremiumIds.length) warnings.push('Repeated PremiumNameAccess UserIDs will be collapsed using the latest sheet row.');
   if (!admins.rows.length && !emptyAdminsConfirmed) warnings.push('PromoAdmins is empty; set MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES only if revoking all non-root admin access is intentional.');
   if (!premium.rows.length && !emptyPremiumConfirmed) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
-  const readyToSync = students.rows.length > 0 &&
+  const readyToSync = configurationIssues.length === 0 &&
+    students.rows.length > 0 &&
     !invalidStudents && !invalidAdmins && !invalidPremium &&
     !duplicateStudentIds.length &&
     (MAT_driveSyncLatestBy_(admins.rows, function(r) { return String(r.Email || '').trim().toLowerCase(); }).length > 0 || emptyAdminsConfirmed) &&
@@ -78,6 +87,7 @@ function MAT_driveSyncPreview() {
   return {
     success: true, readOnly: true, readyToSync: readyToSync, spreadsheetId: ss.getId(),
     counts: { students: students.rows.length, promoAdmins: admins.rows.length, premiumNameAccess: premium.rows.length },
+    configuration: { ready: configurationIssues.length === 0, issues: configurationIssues },
     invalidRows: { students: invalidStudents, promoAdmins: invalidAdmins, premiumNameAccess: invalidPremium },
     validationErrors: {
       students: studentValidationErrors,
