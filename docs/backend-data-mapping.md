@@ -213,8 +213,9 @@ A separate, non-destructive Apps Script bridge has now been added at `apps-scrip
 - Profile sync merges the JSON profile object and updates only identity/profile columns. It does not include XP, RP, TotalRP, PB, PromoPB, PB entries, exam history or reward ledgers in its payload.
 - Access reconciliation marks missing admin rows `REMOVED` and missing premium rows `REVOKED`; it does not physically delete records.
 - Empty Students sync is blocked. Empty PromoAdmins sync is also blocked unless `MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES` is explicitly set; empty PremiumNameAccess remains blocked unless `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES` is explicitly set. `MAT_SUPER_ADMIN_EMAIL` is required.
-- The read-only preview now reports `readyToSync`, checks invalid rows and duplicate Student UserIDs / admin emails / premium UserIDs, and lists explicit empty-snapshot confirmations. It never writes data.
-- The write path repeats the duplicate-key checks immediately before any Supabase call, so duplicate source identities cannot silently overwrite one another in batch order.
+- The read-only preview now reports `readyToSync`, checks invalid rows and duplicate Student UserIDs, and lists repeated admin/premium keys plus explicit empty-snapshot confirmations. It never writes data.
+- Duplicate Students UserIDs block sync because Students is the canonical identity source. Repeated PromoAdmins emails and PremiumNameAccess UserIDs are intentionally collapsed to the latest sheet row, matching the bridge's established snapshot semantics.
+- The write path repeats the duplicate Student ID check immediately before any Supabase call, so duplicate canonical identities cannot silently overwrite one another in batch order.
 - Both Supabase RPCs are executable by `service_role` only; grants to `anon` and `authenticated` are revoked.
 
 ### Script Properties required before running
