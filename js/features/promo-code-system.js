@@ -897,7 +897,7 @@ async function refresh(){
   else $('mat-promo-admin-code-wrap').classList.add('hidden');
   if(d.isAdmin){
    adminAccessConfirmed=true;
-   const currentAdminUid=String(window.app?.authUser?.uid||window.__matFirebaseAuthUser?.uid||'');
+   const currentAdminUid=String(window.app?.authUser?.uid||window.__matFirebaseAuthUser?.uid||window.app?.profile?.userId||window.app?.profile?.uid||'');
    if(currentAdminUid)verifiedAdminUid=currentAdminUid;
    const app=window.app,profile=app&&app.profile;
    if(profile){
@@ -914,7 +914,7 @@ async function refresh(){
     revealAdminManagementButtons();
    }
   }else{
-   const currentAdminUid=String(window.app?.authUser?.uid||window.__matFirebaseAuthUser?.uid||'');
+   const currentAdminUid=String(window.app?.authUser?.uid||window.__matFirebaseAuthUser?.uid||window.app?.profile?.userId||window.app?.profile?.uid||'');
    // Keep a previously verified Admin session stable across SPA navigation and
    // background promo refreshes. A full page reload starts with a fresh check.
    if(adminAccessConfirmed&&verifiedAdminUid&&currentAdminUid===verifiedAdminUid){
