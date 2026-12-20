@@ -1,40 +1,38 @@
-# Firebase and Medical API setup
+# Firebase Authentication and remaining Firestore integration
 
 ## 1. Firebase Authentication
 
-Firebase Authentication is used for registered Medical Admission Tracker accounts. Registered API requests include the Firebase ID token; the Medical Apps Script validates it with Firebase before resolving or changing a registered profile.
+Firebase Authentication remains the registered-user identity provider. The browser obtains a Firebase ID token and sends it to Supabase `mat-api`; the Edge Function verifies the token before resolving the corresponding Supabase student record.
 
-## 2. Source of truth
+Firebase Auth is not the profile/reward database. Supabase `mat_students.user_id` is the application-side identity mapping for new records.
 
-The existing `students/{uid}` Firestore document may continue storing private admission/profile information. The Medical Apps Script + Google Sheets API is authoritative for Medical XP, RP, Total RP, PB, levels, ranks, committed exam attempts, streaks, and leaderboard data. The site's Get in Touch form remains separate from the Medical reward API.
+## 2. Current data ownership
 
-## 3. Dedicated Medical Sheets API
+- **Supabase Postgres:** new student profiles and supported operational records.
+- **Supabase Edge Function:** API validation, identity verification, authorization and supported business actions.
+- **Cloudflare Pages:** static frontend, question-bank files and public assets.
+- **Firestore:** may still be used for the separate registered-user in-site notification-state sync described in [FIRESTORE_FRIENDS_RULES.md](FIRESTORE_FRIENDS_RULES.md).
+- **Google Sheets / Apps Script:** historical source data and controlled migration reference; not a fallback for core website API requests.
 
-`js/config/leaderboard-config.js` points at the dedicated Apps Script Web App.
-- Registered users authenticate using a Firebase ID token verified by the API.
-- Guests use a random server-issued Guest token stored locally.
-- Profiles, rewards, exam history, PB, streaks, leaderboard data, and Friends records use the private Google Sheets backend.
-- Signup and leaderboard Top-10 activity Telegram alerts use the backend's queue and Script Properties.
+## 3. Supabase API
 
-Keep the `Students`, `ExamAttempts`, and `StudentFriends` data private. Configure `FIREBASE_API_KEY`, `TELEGRAM_BOT_TOKEN`, and `TELEGRAM_OWNER_CHAT_ID` in Apps Script Project Settings → Script Properties. Never expose a Telegram token in website JavaScript.
+- Project: `fdxyuutghjhnwoyntbmi`
+- Function: `mat-api`
+- Health: `https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api?action=health`
+- Last verified version: `2026.12.21.7`
 
-## 4. Friends
+Supported actions and remaining unsupported features: [backend action inventory](../backend-action-migration-inventory.md).
 
-The current Friends UI calls the Medical Apps Script actions `searchStudents`, `friendConnections`, `sendFriendRequest`, `acceptFriendRequest`, `rejectFriendRequest`, `cancelFriendRequest`, and `removeFriend`. The current backend stores requests and links in the `StudentFriends` tab and supports authenticated Guest and registered users. Older Firestore rules for `studentFriendRequests` and `studentFriendships` are legacy and are not required by this current API path.
+## 4. Friends and Site Likes
 
-## 5. In-site activity notification state
+Friends/search/public-profile actions use Supabase `mat_friend_connections` and `mat_students`. Site Like reads/writes use Supabase `mat_site_likes`. Old Firestore friend and Like collections are historical and are not the current source of truth.
 
-The bell/notification center derives its notification feed from browser-side leaderboard/friend snapshots. For registered, signed-in users, read/unread state, trash, snapshots, and trophy activity may sync into `studentActivityNotificationStates/{uid}` using the app's Firestore adapter. Guest notification state remains in localStorage. This does not use Apps Script and does not send OS/browser push notifications.
+## 5. In-site notification state
 
-Merge the notification-state rule in [FIRESTORE_FRIENDS_RULES.md](FIRESTORE_FRIENDS_RULES.md) into the existing Firestore rules. Do not replace the existing private `students/{uid}` rules wholesale. Firebase Security Rules are deployed separately from Apps Script and GitHub Pages.
+The bell/notification center may sync registered users' private read/unread and related state into `studentActivityNotificationStates/{uid}` using the app's Firestore adapter. Guest notification state may remain in localStorage. This does not use OS/browser push notifications. Merge only the scoped rule in [FIRESTORE_FRIENDS_RULES.md](FIRESTORE_FRIENDS_RULES.md); do not replace existing private `students/{uid}` rules.
 
-## 6. Deployment and verification
+## 6. Historical data and deployment
 
-After updating the backend source in the existing Apps Script project:
-1. Preserve the existing Script Properties and spreadsheet permissions.
-2. Run `setupBackend()` once and inspect the execution log.
-3. Deploy a new version under **Deploy → Manage deployments → Edit → New version** with the same Web App access settings.
-4. Open the existing Web App URL with `?action=health` and `?action=capabilities`; verify that a version and capability list are returned.
-5. Test guest creation, registered signup/profile editing, idempotent exam reward sync, PB conversion, All Time/Weekly/Friends leaderboards, friend requests, streak sync, account deletion, and scheduled jobs.
+Old Google Sheets profile, exam and reward data has not been automatically imported. It remains a separate, identity-preserving reconciliation task. Do not clear or overwrite historical records.
 
-Apps Script redirects/CORS can depend on deployment settings; confirm requests from the actual website rather than assuming they work because the code exists in GitHub.
+Cloudflare Pages, Supabase Edge Functions, Firebase Auth settings and Firestore Security Rules are separate deployment/configuration boundaries. A GitHub commit does not automatically publish all of them. The current website API does not require an Apps Script Web App deployment.
