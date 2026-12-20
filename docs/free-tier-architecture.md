@@ -38,8 +38,10 @@ Move Medical Admission Tracker to a near-zero Google Drive/Sheets runtime depend
 ## Current implementation snapshot
 
 - mat-api Edge Function is deployed and its health endpoint has previously returned HTTP 200 with database status ok.
-- Frontend direct-to-Supabase cutovers currently include public weekly/monthly leaderboard, presence heartbeat and site likes.
-- Other workflows still use the Apps Script compatibility path; do not infer full migration from the three direct routes.
+- Confirmed frontend direct-to-Supabase cutovers currently include public weekly/monthly leaderboard, presence heartbeat and site likes.
+- The deployed Edge Function also contains handler code for registered signup/login, Guest creation, profile/progress, profile updates and exam submission. **Handler code is not proof of a production frontend cutover or safe activation**: the frontend must be checked per action, and these paths depend on mat_students, which was empty in the last audit.
+- The remaining Apps Script dispatcher still exposes profile, search, friend, account settings, promo/admin, deletion, notification-queue and scheduled rank/PB actions. Treat each as legacy until the frontend route, server implementation, data parity and tests are verified together.
+- Other workflows still use the Apps Script compatibility path; do not infer full migration from the three direct routes or from the mere presence of an Edge Function handler.
 - mat_students was empty in the last read-only audit, while operational tables already contained records. Profile/auth/exam/reward cutover is therefore blocked.
 - The Apps Script Drive-to-Supabase bridge exists for a controlled, one-time import but has not completed live source reconciliation. The Apps Script UrlFetch daily quota was exhausted at last report.
 - The current Worker proxy was found to omit the production Pages origin from its CORS allowlist and returns Cache-Control: no-store. Do not route production traffic through it until reviewed and fixed.
