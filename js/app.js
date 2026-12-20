@@ -112,7 +112,7 @@ class MedicalExamApp {
                 return;
             }
             const state = event.state && typeof event.state === 'object' ? event.state : {};
-            const currentPath = (window.location.pathname.replace(/\\/+$/, '') || '/');
+            const currentPath = (window.location.pathname.replace(/\/+$/, '') || '/');
             const sectionRoutes = {
                 '/exams': { action: 'menu', menu: 'exams' },
                 '/exams/model-tests': { action: 'model-test' },
