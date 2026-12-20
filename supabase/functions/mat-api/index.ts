@@ -187,6 +187,47 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
   if (!privateFields) delete out.email;
   return out;
 }
+
+async function connectionSnapshot(userId: string) {
+  const [{ data: asA, error: aError }, { data: asB, error: bError }] = await Promise.all([
+    supabase.from("mat_friend_connections").select("*").eq("user_a",userId),
+    supabase.from("mat_friend_connections").select("*").eq("user_b",userId)
+  ]);
+  if (aError) throw aError;
+  if (bError) throw bError;
+  const rows = [...(asA || []), ...(asB || [])];
+  const accepted = rows.filter((r:any)=>r.status==="accepted");
+  const pending = rows.filter((r:any)=>r.status==="pending");
+  const friendIds = Array.from(new Set(accepted.map((r:any)=>String(r.user_a===userId?r.user_b:r.user_a))));
+  const relatedIds = Array.from(new Set(rows.map((r:any)=>String(r.user_a===userId?r.user_b:r.user_a)).filter(Boolean)));
+  const { data: profiles, error: profileError } = relatedIds.length
+    ? await supabase.from("mat_students").select("*").in("user_id",relatedIds)
+    : { data: [], error: null };
+  if (profileError) throw profileError;
+  const byId = new Map((profiles || []).map((p:any)=>[String(p.user_id),p]));
+  const publicRows = (ids:string[]) => ids.map(id=>byId.get(id)).filter(Boolean).map((p:any)=>publicProfile(p,false));
+  const incoming = pending.filter((r:any)=>r.to_user_id===userId).map((r:any)=>({
+    id:r.record_id,requestId:r.record_id,fromUid:r.from_user_id,toUid:r.to_user_id,
+    fromName:byId.get(String(r.from_user_id))?.name || "Student",
+    toName:byId.get(String(r.to_user_id))?.name || "Student",status:r.status,direction:"incoming",createdAt:r.created_at
+  }));
+  const outgoing = pending.filter((r:any)=>r.from_user_id===userId).map((r:any)=>({
+    id:r.record_id,requestId:r.record_id,fromUid:r.from_user_id,toUid:r.to_user_id,
+    fromName:byId.get(String(r.from_user_id))?.name || "Student",
+    toName:byId.get(String(r.to_user_id))?.name || "Student",status:r.status,direction:"outgoing",createdAt:r.created_at
+  }));
+  return { success:true,friendIds,friends:publicRows(friendIds),incoming,outgoing };
+}
+
+async function createFriendNotification(fromUserId:string,toUserId:string,eventType:string,message:string,sourceKey:string) {
+  const { error } = await supabase.from("mat_activity_events").insert({
+    event_id:"evt_"+crypto.randomUUID(),user_id:fromUserId,recipient_user_id:toUserId,
+    event_type:eventType,message,notification_status:"pending",
+    metadata:{source:"friend-system"},source_event_key:sourceKey
+  });
+  if (error && error.code !== "23505") throw error;
+}
+
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("Origin") || "";
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
@@ -309,6 +350,96 @@ Deno.serve(async (request: Request) => {
       }).select("*").single();
       if (error) throw error;
       return json({ success: true, user: publicProfile(user), guestToken, existing: false }, 200, origin);
+    }
+
+
+    if (action === "getPublicProfile") {
+      const targetId = String(payload.userId || payload.uid || "").trim();
+      if (!targetId) throw new Error("A userId is required.");
+      const { data: profile, error } = await supabase.from("mat_students").select("*").eq("user_id",targetId).maybeSingle();
+      if (error) throw error;
+      if (!profile) return json({success:false,error:"Profile not found."},404,origin);
+      const visible = publicProfile(profile,false) as Record<string,any>;
+      const extra = profile.public_profile || {};
+      const expiry = Date.parse(String(extra.noteExpiresAt || ""));
+      visible.note = extra.note && Number.isFinite(expiry) && expiry > Date.now() ? String(extra.note).slice(0,180) : "";
+      visible.noteExpiresAt = visible.note ? String(extra.noteExpiresAt) : "";
+      return json({success:true,profile:visible},200,origin);
+    }
+
+    if (["friendConnections","sendFriendRequest","acceptFriendRequest","rejectFriendRequest","cancelFriendRequest","removeFriend","publishProfileNote","searchStudents"].includes(action)) {
+      const user = await authenticate(payload);
+      if (action === "friendConnections") return json(await connectionSnapshot(user.user_id),200,origin);
+      if (action === "searchStudents") {
+        const query = String(payload.query || "").trim().slice(0,80);
+        if (query.length < 2) return json({success:true,students:[]},200,origin);
+        const { data, error } = await supabase.from("mat_students")
+          .select("user_id,name,college,batch,avatar,rank,level,xp")
+          .ilike("name","%"+query.replace(/[%_]/g,"\\$&")+"%")
+          .neq("user_id",user.user_id).limit(Math.max(1,Math.min(30,Number(payload.limit)||20)));
+        if (error) throw error;
+        return json({success:true,students:(data||[]).map((p:any)=>({
+          userId:p.user_id,uid:p.user_id,playerId:p.user_id,name:p.name,college:p.college,
+          batch:p.batch,avatar:p.avatar,rank:p.rank,level:p.level,xp:Number(p.xp||0)
+        }))},200,origin);
+      }
+      if (action === "publishProfileNote") {
+        const note = String(payload.note || "").replace(/[\\u0000-\\u001f\\u007f]/g,"").trim().slice(0,180);
+        const current = user.public_profile || {};
+        const extra = {...current,note,noteExpiresAt:note ? new Date(Date.now()+24*60*60*1000).toISOString() : ""};
+        const { data:saved,error } = await supabase.from("mat_students").update({
+          public_profile:extra,updated_at:new Date().toISOString()
+        }).eq("user_id",user.user_id).select("*").single();
+        if (error) throw error;
+        return json({success:true,user:publicProfile(saved)},200,origin);
+      }
+      const targetId = String(payload.targetUserId || "").trim();
+      if (action === "sendFriendRequest") {
+        if (!targetId || targetId===user.user_id) throw new Error("Choose another valid student.");
+        const { data: target,error: targetError } = await supabase.from("mat_students").select("user_id").eq("user_id",targetId).maybeSingle();
+        if (targetError) throw targetError;
+        if (!target) throw new Error("Student not found.");
+        const userA = [user.user_id,targetId].sort()[0], userB = [user.user_id,targetId].sort()[1];
+        const { data: existing,error: existingError } = await supabase.from("mat_friend_connections").select("*")
+          .eq("user_a",userA).eq("user_b",userB).in("status",["pending","accepted"]).maybeSingle();
+        if (existingError) throw existingError;
+        if (!existing) {
+          const recordId = crypto.randomUUID();
+          const { error } = await supabase.from("mat_friend_connections").insert({
+            record_id:recordId,user_a:userA,user_b:userB,from_user_id:user.user_id,
+            to_user_id:targetId,status:"pending",metadata:{source:"web"}
+          });
+          if (error) throw error;
+          await createFriendNotification(user.user_id,targetId,"friend_request","You received a new friend request.",recordId);
+        }
+        return json(await connectionSnapshot(user.user_id),200,origin);
+      }
+      const requestId = String(payload.requestId || "").trim();
+      if (action === "acceptFriendRequest" || action === "rejectFriendRequest" || action === "cancelFriendRequest") {
+        if (!requestId) throw new Error("A requestId is required.");
+        const { data:request,error } = await supabase.from("mat_friend_connections").select("*").eq("record_id",requestId).eq("status","pending").maybeSingle();
+        if (error) throw error;
+        if (!request) throw new Error("Friend request not found or already processed.");
+        const authorized = action==="acceptFriendRequest" || action==="rejectFriendRequest"
+          ? request.to_user_id===user.user_id : request.from_user_id===user.user_id;
+        if (!authorized) throw new Error("You are not allowed to update this friend request.");
+        const status = action==="acceptFriendRequest" ? "accepted" : action==="rejectFriendRequest" ? "rejected" : "cancelled";
+        const { error:updateError } = await supabase.from("mat_friend_connections").update({status,updated_at:new Date().toISOString()}).eq("record_id",requestId);
+        if (updateError) throw updateError;
+        if (status==="accepted") await createFriendNotification(user.user_id,request.from_user_id,"friend_request_accepted","Your friend request was accepted.",requestId);
+        return json(await connectionSnapshot(user.user_id),200,origin);
+      }
+      if (action === "removeFriend") {
+        if (!targetId || targetId===user.user_id) throw new Error("Choose a valid friend.");
+        const userA = [user.user_id,targetId].sort()[0], userB = [user.user_id,targetId].sort()[1];
+        const { data:connection,error } = await supabase.from("mat_friend_connections").select("record_id")
+          .eq("user_a",userA).eq("user_b",userB).eq("status","accepted").maybeSingle();
+        if (error) throw error;
+        if (!connection) throw new Error("Accepted friend connection not found.");
+        const { error:updateError } = await supabase.from("mat_friend_connections").update({status:"removed",updated_at:new Date().toISOString()}).eq("record_id",connection.record_id);
+        if (updateError) throw updateError;
+        return json(await connectionSnapshot(user.user_id),200,origin);
+      }
     }
 
     if (["profile","getProfile","progress","getProgress","updateProfile","saveProfile","submitExam","recordExam","gameEnd"].includes(action)) {
