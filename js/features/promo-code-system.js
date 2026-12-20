@@ -286,6 +286,7 @@ function ensureAdminDashboard(){
 }
 let adminAccessConfirmed=false;
 let adminPanelReady=false;
+let verifiedAdminUid='';
 function revealAdminManagementButtons(){
  const button=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),mobileButton=$('mat-admin-management-mobile-item');
  const ready=adminAccessConfirmed===true&&adminPanelReady===true;
@@ -896,6 +897,8 @@ async function refresh(){
   else $('mat-promo-admin-code-wrap').classList.add('hidden');
   if(d.isAdmin){
    adminAccessConfirmed=true;
+   const currentAdminUid=String(window.app?.authUser?.uid||window.__matFirebaseAuthUser?.uid||'');
+   if(currentAdminUid)verifiedAdminUid=currentAdminUid;
    const app=window.app,profile=app&&app.profile;
    if(profile){
     profile.isAdmin=true;profile.isGoldName=true;profile.showGoldName=true;
@@ -904,9 +907,28 @@ async function refresh(){
     if(sidebarName&&profile.name&&window.MedPremiumName&&typeof window.MedPremiumName.html==='function')sidebarName.innerHTML=window.MedPremiumName.html(profile.name,true,true);
    }
    ensureAdminDashboard();
-   if(!adminPanelReady)revealAdminManagementButtons();
-   await loadAdmin();
-  }else{adminAccessConfirmed=false;adminPanelReady=false;revealAdminManagementButtons();const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),mobileButton=$('mat-admin-management-mobile-item'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(headerButton)headerButton.hidden=true;if(mobileButton){mobileButton.hidden=true;mobileButton.setAttribute('aria-hidden','true');}if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
+   if(!adminPanelReady){
+    revealAdminManagementButtons();
+    await loadAdmin();
+   }else{
+    revealAdminManagementButtons();
+   }
+  }else{
+   const currentAdminUid=String(window.app?.authUser?.uid||window.__matFirebaseAuthUser?.uid||'');
+   // Keep a previously verified Admin session stable across SPA navigation and
+   // background promo refreshes. A full page reload starts with a fresh check.
+   if(adminAccessConfirmed&&verifiedAdminUid&&currentAdminUid===verifiedAdminUid){
+    revealAdminManagementButtons();
+   }else{
+    adminAccessConfirmed=false;adminPanelReady=false;verifiedAdminUid='';
+    revealAdminManagementButtons();
+    const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),mobileButton=$('mat-admin-management-mobile-item'),dash=$('mat-admin-dashboard');
+    if(b)b.classList.add('hidden');
+    if(headerButton)headerButton.hidden=true;
+    if(mobileButton){mobileButton.hidden=true;mobileButton.setAttribute('aria-hidden','true');}
+    if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}
+   }
+  }
   return { success: true };
  }catch(e){$('mat-promo-public-code').textContent='Public code load হয়নি';$('mat-promo-message').textContent=e.message;return { success: false, error: e.message || 'Promo data could not be loaded' };}
  finally{refreshInFlight=false;if(refreshPending){refreshPending=false;Promise.resolve().then(refresh);}}
