@@ -1184,6 +1184,8 @@ class MedicalExamApp {
             }
         }, '', window.location.href);
         history.pushState({ app: true, matPreparationRoute: true, view, category }, '', normalizedPath);
+        // Reload exactly once after a real route change so the latest app shell and data are fetched.
+        window.location.reload();
     }
 
     navigateHome() {
