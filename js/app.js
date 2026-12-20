@@ -324,7 +324,17 @@ class MedicalExamApp {
         };
 
         safeRun('progress stats', () => this.loadProgressStats());
-        this.__initialLeaderboardPromise = new Promise(resolve => setTimeout(resolve, 0))
+        this.__initialLeaderboardPromise = new Promise((resolve, reject) => {
+            if (window.MedGlobalLeague && typeof window.MedGlobalLeague.loadLeaderboard === 'function') {
+                resolve();
+                return;
+            }
+            const timeout = window.setTimeout(() => reject(new Error('Leaderboard integration did not initialize')), 30000);
+            window.addEventListener('medical-leaderboard-adapter-ready', () => {
+                window.clearTimeout(timeout);
+                resolve();
+            }, { once: true });
+        })
             .then(() => this.loadLeaderboard(true))
             .catch(error => {
                 console.warn('Initial leaderboard load failed:', error);
@@ -3007,6 +3017,9 @@ class MedicalExamApp {
 })();
 
 window.app = new MedicalExamApp();
+// Let feature adapters attach as soon as the app instance exists.
+// Final medical-app-ready remains reserved for the completed initial-data barrier.
+window.dispatchEvent(new Event('medical-app-instance-ready'));
 
 window.addEventListener('student-auth-state-resolved', function () {
     const appInstance = window.app;
