@@ -15,12 +15,18 @@
 | [Points, Ranks & Leaderboards](Points-Ranks-and-Leaderboards.md) | XP, RP, PB ও ranking |
 | [Friends & Notifications](Friends-and-Notifications.md) | Friends ও in-site notifications |
 | [Admin & Promo Codes](Admin-and-Promo-Codes.md) | Admin role ও promo configuration |
-| [Architecture & Data](Architecture-and-Data.md) | Frontend, Firebase, Supabase ও legacy Sheets |
+| [Architecture & Data](Architecture-and-Data.md) | Frontend, Firebase, Supabase ও historical Sheets data |
 | [Deployment & Operations](Deployment-and-Operations.md) | আলাদা deployment ও maintenance |
 | [Security & Privacy](Security-and-Privacy.md) | Vulnerability reporting ও privacy |
 | [Accessibility](Accessibility.md) | Accessible design ও testing |
 | [FAQ & Troubleshooting](FAQ-and-Troubleshooting.md) | সাধারণ প্রশ্ন ও সমস্যা সমাধান |
 | [Support & Contributing](Support-and-Contributing.md) | Issue, PR ও contribution |
+
+## 🔧 Maintainer technical references
+
+- [Backend action migration inventory](../backend-action-migration-inventory.md)
+- [Backend data mapping](../backend-data-mapping.md)
+- [Free-tier architecture](../free-tier-architecture.md)
 
 ## 🌐 GitHub Wiki-তে ব্যবহার
 
