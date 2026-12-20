@@ -83,7 +83,7 @@ The public Apps Script dispatcher currently defines these action families and al
 | `siteLikes`, `setSiteLike` | `mat_site_likes` |
 | `createGuest`, `guestCreate`; `registerUser`, `signup`, `login` | Profile row in Drive `Students`; guest token and operational state in `mat_user_state` |
 | `profile`, `getProfile`, `getPublicProfile`, `updateProfile`, `saveProfile`, `publishProfileNote`, `setGoldNameVisibility` | Profile fields remain in `Students`; balances/state are joined from Supabase; eligibility uses `mat_premium_name_access` and `mat_admin_members` |
-| `presenceHeartbeat` | `mat_user_presence` and last-seen state |
+| `presenceHeartbeat` | Direct Supabase Edge route; authenticated heartbeat writes a 2-minute lease to `mat_user_presence` and updates `mat_user_state.last_seen_at` without Apps Script UrlFetch |
 | `progress`, `getProgress` | `mat_exam_attempts` + `mat_user_state` |
 | `syncStreak` | `mat_user_state` |
 | `convertPB` | `mat_pb_entries`, `mat_reward_ledger`, `mat_user_state`; only exam PB after two hours converts; all non-exam PB is permanent |
@@ -267,3 +267,10 @@ Run `MAT_driveSyncPreview()` first and require `readyToSync: true`; inspect coun
 The Apps Script bridge source and both Supabase RPC migrations are committed, and the RPCs were applied and smoke-tested with empty snapshots. The RPC permission check confirms service_role can execute while anon/authenticated cannot. No live Drive rows were imported because the Drive connector is unavailable in this session; the user must configure the Script Properties and run the preview/sync from the Apps Script project.
 
 This is **not** the final API cutover. The legacy Apps Script backend remains unchanged and may still write operational data to Sheets; the frontend still has legacy Apps Script dependencies and the Edge Function still has legacy fallback actions. Do not delete old tabs or replace the old backend until all operational actions are migrated, the live Drive export is reconciled, and end-to-end tests pass.
+
+
+## Direct Supabase API cutover — presence heartbeat
+
+The `presenceHeartbeat` action is handled directly by `mat-api` before the legacy fallback. Registered users are authenticated by Firebase ID-token verification; Guests are resolved by hashing the supplied guest token and matching `mat_user_state.guest_token_hash`. The handler upserts a two-minute presence lease in `mat_user_presence` and updates the operational last-seen timestamp in `mat_user_state`. This removes the 45-second foreground heartbeat from Apps Script UrlFetch once the Edge Function version is deployed. It does not read or write the canonical Drive Students profile sheet and does not create or delete account records.
+
+Regression coverage: `npm run test:edge-presence`. The source change alone does not activate the route in production; the Supabase `mat-api` Edge Function must be deployed separately.
