@@ -10,27 +10,28 @@ const [config, adapter, edge, friends, feedback] = await Promise.all([
   read('js/features/site-feedback.js')
 ]);
 
-assert.match(config, /window\\.MED_LEADERBOARD_API_URL\\s*=\\s*'https:\\/\\/[^']+\\/functions\\/v1\\/mat-api'/,
+assert.ok(config.includes("window.MED_LEADERBOARD_API_URL = 'https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api'"),
   'The compatibility endpoint alias must point to Supabase.');
-assert.match(config, /window\\.MED_SUPABASE_API_URL\\s*=\\s*'https:\\/\\/[^']+\\/functions\\/v1\\/mat-api'/,
+assert.ok(config.includes("window.MED_SUPABASE_API_URL = 'https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api'"),
   'The Supabase Edge Function URL must be configured.');
-assert.doesNotMatch(config, /script\\.google\\.com/,
+assert.ok(!config.includes('script.google.com'),
   'Apps Script must not be configured as a website runtime endpoint.');
-assert.match(adapter, /var useSupabaseApi\\s*=\\s*true;/,
+assert.ok(adapter.includes('var useSupabaseApi = true;'),
   'All shared adapter actions must route through Supabase.');
-assert.match(adapter, /var requestTimeoutMs = 12000;/,
+assert.ok(adapter.includes('var requestTimeoutMs = 12000;'),
   'Supabase requests must have a bounded client timeout.');
-assert.match(friends, /window\\.MED_SUPABASE_API_URL/,
+assert.ok(friends.includes('window.MED_SUPABASE_API_URL'),
   'Friends and public profile actions must use Supabase.');
-assert.match(friends, /action: 'friendConnections'/,
+assert.ok(friends.includes("friendApi('friendConnections')"),
   'Friends connection reads must use the gateway.');
-assert.match(friends, /action: 'getPublicProfile'/,
+assert.ok(friends.includes("action: 'getPublicProfile'"),
   'Public profile details must use the gateway.');
-assert.match(feedback, /window\\.MED_SUPABASE_API_URL/,
+assert.ok(feedback.includes('window.MED_SUPABASE_API_URL'),
   'Site likes must use Supabase directly.');
-assert.doesNotMatch(edge, /script\\.google\\.com|legacyFallback|fetchLegacy|LEGACY_API/,
+assert.ok(!edge.includes('script.google.com') && !edge.includes('legacyFallback') &&
+  !edge.includes('fetchLegacy') && !edge.includes('LEGACY_API'),
   'The Edge Function must not proxy website traffic to Apps Script.');
-assert.match(edge, /FEATURE_NOT_MIGRATED/,
+assert.ok(edge.includes('FEATURE_NOT_MIGRATED'),
   'Unsupported features must fail fast rather than blocking on Apps Script.');
 const requiredActions = [
   'leaderboard','presenceHeartbeat','siteLikes','setSiteLike','registerUser','createGuest',
