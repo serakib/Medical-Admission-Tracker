@@ -10,7 +10,7 @@ The service worker caches the app shell, offline page, public question bank and 
 
 Offline Practice is a deliberately separate, local-only MCQ mode. It can load the question bank only after the browser has cached it during an online visit. It stores its own session summaries in localStorage. It does not sign in, submit server rewards, sync Firestore, update Google Sheets or refresh leaderboards while offline.
 
-Authentication, Firebase, Apps Script, account management, friends and leaderboard requests are never cached by the service worker. POST requests are never intercepted.
+Authentication, Firebase, Supabase account management, Friends and leaderboard requests are never cached by the service worker. POST requests are never intercepted.
 
 ## Live System Health
 
@@ -18,12 +18,12 @@ Open Account Settings and select **Run Health Check**. It checks:
 - Whether the public question bank is loaded.
 - Whether Firebase Auth has resolved its current state.
 - For a signed-in account only, a read of that account's own `students/{uid}` Firestore profile document.
-- The read-only Apps Script `action=health` endpoint.
+- The read-only Supabase `mat-api?action=health` endpoint (current API version and database status).
 - Current browser network connectivity.
 
 The Firestore test is skipped when signed out. A browser check cannot validate every Firebase security rule, every user document, or every backend write path.
 
-The scheduled GitHub monitor checks the deployed website, PWA resources, question bank metadata and Apps Script health/version/capabilities. A backend version mismatch intentionally fails the monitor so a repository commit is not mistaken for an Apps Script deployment.
+The scheduled GitHub monitor checks the deployed website, PWA resources, question-bank metadata and Supabase API health/version/capabilities. A backend version mismatch intentionally fails the monitor so a source commit is not mistaken for a Supabase Function deployment.
 
 ## Local progress backup
 
@@ -31,7 +31,7 @@ Open Account Settings → Data Backup & Export.
 
 The JSON backup contains local exam history, seen/answered/practiced question IDs and offline practice summaries. Restore requires the same local account identity and merges records rather than replacing the existing history.
 
-The export deliberately excludes passwords, Firebase credentials, guest tokens, profile information, leaderboard caches and server-side XP/RP. It is not a backup of Google Sheets or Firestore data. Keep the downloaded file private because it may contain question review history.
+The export deliberately excludes passwords, Firebase credentials, guest tokens, profile information, leaderboard caches and server-side XP/RP. It is not a backup of Supabase, historical Google Sheets or Firestore data. The separate encrypted database backup workflow is not active until R2 upload and a restore drill are verified. Keep the downloaded file private because it may contain question review history.
 
 ## Browser error diagnostics
 
