@@ -4619,8 +4619,45 @@ function matSupabaseRequest_(method,resource,query,payload,prefer) {
   try{return JSON.parse(body);}catch(_){return {response:body.slice(0,500)};}
 }
 
+var MAT_SUPABASE_SHARED_CACHE_PREFIX_ = 'MAT_SB_READ_V2_';
+var MAT_SUPABASE_SHARED_CACHE_TTL_SECONDS_ = 5;
+var MAT_SUPABASE_SHARED_CACHE_MAX_CHARS_ = 30000;
+
+function matSupabaseSharedCache_() {
+  try { return CacheService.getScriptCache(); } catch (_) { return null; }
+}
+
+function matSupabaseInvalidateCache_(table) {
+  delete MAT_SUPABASE_CACHE_[table];
+  try {
+    var cache = matSupabaseSharedCache_();
+    if (cache) cache.remove(MAT_SUPABASE_SHARED_CACHE_PREFIX_ + table);
+  } catch (_) {}
+}
+
 function matSupabaseSelectAll_(table) {
   if(Object.prototype.hasOwnProperty.call(MAT_SUPABASE_CACHE_,table))return MAT_SUPABASE_CACHE_[table].slice();
+
+  // Apps Script executions do not share global variables. A short script-wide
+  // cache prevents every visitor request from re-fetching the same operational
+  // tables from Supabase, while writes below explicitly invalidate the snapshot.
+  var sharedCache = matSupabaseSharedCache_();
+  var cacheKey = MAT_SUPABASE_SHARED_CACHE_PREFIX_ + table;
+  if (sharedCache) {
+    try {
+      var cachedText = sharedCache.get(cacheKey);
+      if (cachedText) {
+        var cachedRows = JSON.parse(cachedText);
+        if (Array.isArray(cachedRows)) {
+          MAT_SUPABASE_CACHE_[table] = cachedRows;
+          return cachedRows.slice();
+        }
+      }
+    } catch (_) {
+      try { sharedCache.remove(cacheKey); } catch (ignored) {}
+    }
+  }
+
   var rows=[],offset=0,page;
   do{
     page=matSupabaseRequest_('get',table,'select=*&limit=1000&offset='+offset,null,null)||[];
@@ -4630,6 +4667,16 @@ function matSupabaseSelectAll_(table) {
     if(offset>=100000)throw new Error('Supabase read safety limit reached for '+table+'.');
   }while(true);
   MAT_SUPABASE_CACHE_[table]=rows;
+  if (sharedCache) {
+    try {
+      var serialized = JSON.stringify(rows);
+      // CacheService values are limited to 100 KB. Leave headroom for UTF-8
+      // multi-byte text; large tables safely bypass shared caching.
+      if (serialized.length <= MAT_SUPABASE_SHARED_CACHE_MAX_CHARS_) {
+        sharedCache.put(cacheKey, serialized, MAT_SUPABASE_SHARED_CACHE_TTL_SECONDS_);
+      }
+    } catch (_) {}
+  }
   return rows.slice();
 }
 function matSupabaseFindOne_(table,column,value) {
@@ -4642,7 +4689,7 @@ function matSupabaseUpsertBatch_(table,rows,conflictColumn,ignoreDuplicates) {
   var query=conflictColumn?'on_conflict='+encodeURIComponent(conflictColumn):'';
   var resolution=ignoreDuplicates?'resolution=ignore-duplicates':'resolution=merge-duplicates';
   var result=matSupabaseRequest_('post',table,query,rows,resolution+',return=representation');
-  delete MAT_SUPABASE_CACHE_[table];
+  matSupabaseInvalidateCache_(table);
   return Array.isArray(result)?result:(result?[result]:[]);
 }
 function matSupabaseUpsert_(table,row,conflictColumn,ignoreDuplicates) {
@@ -4651,13 +4698,13 @@ function matSupabaseUpsert_(table,row,conflictColumn,ignoreDuplicates) {
 function matSupabasePatch_(table,column,value,patch) {
   var query=encodeURIComponent(column)+'=eq.'+encodeURIComponent(String(value));
   var result=matSupabaseRequest_('patch',table,query,patch,'return=representation');
-  delete MAT_SUPABASE_CACHE_[table];
+  matSupabaseInvalidateCache_(table);
   return Array.isArray(result)?result[0]||null:result;
 }
 function matSupabaseDelete_(table,column,value) {
   var query=encodeURIComponent(column)+'=eq.'+encodeURIComponent(String(value));
   matSupabaseRequest_('delete',table,query,null,'return=minimal');
-  delete MAT_SUPABASE_CACHE_[table];
+  matSupabaseInvalidateCache_(table);
 }
 function matSupabaseParseJson_(value,fallback) {
   if(value&&typeof value==='object')return value;
