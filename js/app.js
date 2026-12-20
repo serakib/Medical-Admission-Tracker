@@ -1629,8 +1629,16 @@ class MedicalExamApp {
         this.prepareExamFromSetup();
     }
 
+    setSetupCategory(category) {
+        if (!this.setup || typeof this.setup !== 'object') this.setup = { mode: 'model', subject: 'all', questionsCount: 50, durationMins: 30 };
+        this.setup.examCategory = ['du-ka', 'medical', 'both'].includes(category) ? category : 'both';
+        return this.setup.examCategory;
+    }
+
     setSetupMode(mode) {
+        if (!this.setup || typeof this.setup !== 'object') this.setup = { mode: 'model', subject: 'all', questionsCount: 50, durationMins: 30 };
         this.setup.mode = mode;
+        this.setup.examCategory = this.setup.examCategory || 'both';
         ['random', 'model', 'previous'].forEach(m => {
             const btn = document.getElementById(`setup-mode-${m}`);
             if (btn) {
