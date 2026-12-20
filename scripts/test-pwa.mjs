@@ -228,7 +228,7 @@ assert.ok(html.includes("const appRoot = appPath.startsWith('/Medical-Admission-
 assert.ok(fallback404.includes('id="view-home"') && fallback404.includes('js/vendor/app.bundle.js'), 'Static-host 404 fallback must render the real app shell instead of a 404 screen.');
 assert.ok(fallback404.includes("const appRoot = appPath.startsWith('/Medical-Admission-Tracker/')"), '404 fallback must resolve app assets from the root on deep links.');
 assert.ok(redirects.includes('/exams/* /index.html 200') && redirects.includes('/community/* /index.html 200') && redirects.includes('/more/* /index.html 200'), 'Cloudflare Pages must route every nested section URL to the app shell.');
-assert.ok(html.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Main app assets must resolve from the root on deep Preparation URLs.');
+assert.ok(html.includes("const appRoot = appPath.startsWith('/Medical-Admission-Tracker/')"), 'Main app assets must resolve from the application root on deep URLs.');
 assert.ok(offline.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Offline app assets must resolve from the root on deep Preparation URLs.');
 assert.ok(redirects.includes('/preparation/admission/medical/ /index.html 200'),
   'The Medical Preparation URL must resolve directly to the existing Medical Question Bank.');
