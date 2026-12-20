@@ -273,7 +273,8 @@ assert.ok(app.includes('this.activateAppRoute(route);'), 'Navigating to an app s
 assert.ok(!app.includes("window.location.reload();"), 'In-app route changes must not hard reload or replay the startup UI.');
 assert.ok(app.includes('/exams/previous-year-questions/'+ 'categoryPath'), 'Previous-year category and year selections must create nested URLs.');
 assert.match(app, /previous-year-questions\\\\\\/(medical\\|dhaka-university)/,
-  'Browser Back must restore nested previous-year category routes.');
+assert.ok(app.includes('const previousRouteMatch = currentPath.match(') && app.includes('const previousYearPathMatch = preparationPath.match('),
+  'Browser Back and direct visits must restore nested previous-year category routes.');
 assert.match(html, /window\\.history\\.pushState[\\s\\S]*matHeaderMenu/,
   'Top-level menu clicks must create browser history entries so Back restores the previous URL.');
 assert.match(html, /window\\.addEventListener\\('popstate'/,
