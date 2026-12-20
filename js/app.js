@@ -354,8 +354,86 @@ class MedicalExamApp {
             this.setDataStatus('error', loadError?.message || 'questions.json could not be loaded.');
         });
 
-        // The first screen is ready only after the local question dataset has settled.
-        // Account and server-backed data continue refreshing independently.
+        // Initial entry waits for each essential section's real readiness result.
+        // A rejected request is reported as Failed; cached data is never promoted to fresh.
+        const sectionNamesForLoader = {
+            dashboard: 'Dashboard data', leaderboard: 'Leaderboard data', notifications: 'Notifications',
+            redemption: 'Redemption Center data', exchange: 'Exchange profile data', profile: 'Profile data',
+            'model-test': 'Model Test setup', practice: 'Practice setup', 'question-bank': 'Question Bank', other: 'Other Features'
+        };
+        const emitSection = (section, status, message = '') => window.dispatchEvent(new CustomEvent('medical-section-status', {
+            detail: { section, status, message }
+        }));
+        const withTimeout = (promise, label, timeoutMs = 32000) => Promise.race([
+            Promise.resolve(promise),
+            new Promise((_, reject) => setTimeout(() => reject(new Error(label + ' timed out')), timeoutMs))
+        ]);
+        const authReadyPromise = this.authStateResolved
+            ? Promise.resolve()
+            : withTimeout(new Promise(resolve => window.addEventListener('student-auth-state-resolved', resolve, { once: true })), 'Profile data');
+        const runSection = async (section, work) => {
+            emitSection(section, 'loading');
+            try {
+                const value = await withTimeout(work(), sectionNamesForLoader[section] || section);
+                emitSection(section, 'ready');
+                return value;
+            } catch (error) {
+                console.warn('[Initial readiness] ' + section + ' failed:', error);
+                emitSection(section, 'failed', error?.message || 'Data could not be verified');
+                return { __initialLoadFailed: true, error };
+            }
+        };
+        const dashboardPromise = runSection('dashboard', async () => {
+            const result = this.loadProgressStats();
+            await Promise.resolve(result);
+            return result;
+        });
+        const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise);
+        const leaderboardPromise = runSection('leaderboard', () => this.__initialLeaderboardPromise);
+        const profilePromise = runSection('profile', async () => {
+            await authReadyPromise;
+            if (!this.authStateResolved) throw new Error('Authentication/profile state was not resolved');
+            return this.profile || this.authUser || { visitor: true };
+        });
+        const notificationsPromise = runSection('notifications', async () => {
+            await authReadyPromise;
+            const notifications = window.MedActivityNotifications;
+            if (!notifications || typeof notifications.refresh !== 'function') throw new Error('Notifications service did not initialize');
+            return notifications.refresh();
+        });
+        const redemptionPromise = runSection('redemption', async () => {
+            if (!window.MedPromoInitialReady) throw new Error('Redemption Center data loader did not initialize');
+            return window.MedPromoInitialReady;
+        });
+        const studyPromise = questionPromise.then(result => {
+            if (result?.__initialLoadFailed) throw result.error || new Error('Question Bank unavailable');
+            this.updateSetupUI();
+            this.renderPracticeBrowser();
+            this.updateSubjectCountsUI();
+            return true;
+        });
+        const modelTestPromise = runSection('model-test', () => studyPromise);
+        const practicePromise = runSection('practice', () => studyPromise);
+        const exchangePromise = runSection('exchange', async () => {
+            await Promise.all([profilePromise, dashboardPromise]);
+            return this.getLocalIdentityKey() === 'visitor' ? { visitor: true } : this.getAccountProgress();
+        });
+        const otherPromise = runSection('other', async () => {
+            await Promise.all([dashboardPromise, profilePromise]);
+            if (!document.getElementById('mat-desktop-header') || !document.getElementById('app-sidebar')) {
+                throw new Error('Core navigation shell is incomplete');
+            }
+            return true;
+        });
+        const sectionResults = await Promise.all([
+            dashboardPromise, questionPromise, leaderboardPromise, notificationsPromise,
+            redemptionPromise, exchangePromise, profilePromise, modelTestPromise,
+            practicePromise, otherPromise
+        ]);
+        const sectionSuccess = sectionResults.every(result => !result?.__initialLoadFailed);
+        window.dispatchEvent(new CustomEvent('medical-sections-ready', { detail: { success: sectionSuccess } }));
+        window.dispatchEvent(new CustomEvent('medical-app-ready', { detail: { success: sectionSuccess } }));
+
         this.__initialQuestionBankPromise.then(
             () => this.startBackgroundQuestionRefresh(),
             () => this.startBackgroundQuestionRefresh()
@@ -2917,23 +2995,7 @@ window.addEventListener('student-auth-state-resolved', function () {
     appInstance.loadProgressStats();
 });
 
-// Wait for both the browser's initial local assets and the essential question dataset.
-// A failed data request still releases the loader into the existing error state.
-const matDocumentAssetsReady = document.readyState === 'complete'
-    ? Promise.resolve()
-    : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
-// The splash screen waits for the document/app shell, not the question dataset.
-// Question Bank continues loading independently in the background.
-// Keep the first screen covered until both the app shell and essential Question Bank data are ready.
-Promise.allSettled([
-    matDocumentAssetsReady,
-    window.app?.__initialQuestionBankPromise || Promise.resolve()
-]).then(results => {
-    const questionBankReady = results[1].status === 'fulfilled';
-    window.dispatchEvent(new CustomEvent('medical-app-ready', {
-        detail: { success: questionBankReady }
-    }));
-});
+// The app instance dispatches medical-app-ready after the section readiness coordinator settles.
 
 /* Private per-account activity notification state adapter.
  * This reuses the modular Firestore instance already owned by the app.
