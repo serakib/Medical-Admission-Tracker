@@ -786,7 +786,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       <div class="mat-entry-loader-footer">Medical Admission Preparation · Practice · Model Tests · Progress</div>
     </div>
     <script id="mat-initial-loader-runtime">
-      // Seven-stage startup progress follows real application readiness.
+      // The readiness coordinator owns completion; seven visible stages follow real app readiness.
       // Failed stages are shown briefly, then the next stage always starts.
       (function(){
         if(window.__MATInitialLoaderInstalled)return;
