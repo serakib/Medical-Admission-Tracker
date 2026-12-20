@@ -271,9 +271,11 @@ This is **not** the final API cutover. The legacy Apps Script backend remains un
 
 ## Direct Supabase API cutover — presence heartbeat
 
-The `presenceHeartbeat` action is handled directly by `mat-api` before the legacy fallback. Registered users are authenticated by Firebase ID-token verification; Guests are resolved by hashing the supplied guest token and matching `mat_user_state.guest_token_hash`. The handler upserts a two-minute presence lease in `mat_user_presence` and updates the operational last-seen timestamp in `mat_user_state`. This removes the 45-second foreground heartbeat from Apps Script UrlFetch once the Edge Function version is deployed. It does not read or write the canonical Drive Students profile sheet and does not create or delete account records.
+The `presenceHeartbeat` action is handled directly by `mat-api` before the legacy fallback. Registered users are authenticated by Firebase ID-token verification; Guests are resolved by hashing the supplied guest token and matching `mat_user_state.guest_token_hash`. The handler upserts a two-minute presence lease in `mat_user_presence` and updates the operational last-seen timestamp in `mat_user_state`. The frontend now selects `MED_SUPABASE_API_URL` for this action, so the 45-second foreground heartbeat no longer calls Apps Script. It does not read or write the canonical Drive Students profile sheet and does not create or delete account records.
 
-Regression coverage: `npm run test:edge-presence`. The source change alone does not activate the route in production; the Supabase `mat-api` Edge Function must be deployed separately.
+Production verification: Supabase `mat-api` version 7 reports API version `2026.12.21.3`, database `ok`, and the `supabase-presence-heartbeat` capability on the health endpoint (HTTP 200). The Cloudflare Pages production deployment for the frontend routing change completed successfully. The live route was health-checked; authenticated user heartbeat write behavior is covered by automated regression tests, not by mutating real user records.
+
+Regression coverage: `npm run test:edge-presence`.
 
 
 ## Encrypted Supabase backup and recovery
