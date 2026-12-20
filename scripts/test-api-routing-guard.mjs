@@ -16,10 +16,12 @@ assert.match(config, /window\.MED_LEADERBOARD_API_URL\s*=\s*'https:\/\/script\.g
 assert.match(config, /window\.MED_SUPABASE_API_URL\s*=\s*'https:\/\/[^']+\/functions\/v1\/mat-api'/,
   'The Supabase Edge Function URL must remain configured.');
 
-assert.match(adapter, /var useSupabaseLeaderboard\s*=\s*false;/,
-  'Leaderboard reads must remain on the canonical legacy source until mat_students import is verified.');
-assert.match(adapter, /TEMPORARY SAFETY GATE: mat_students is not yet populated\/reconciled/,
-  'The temporary leaderboard safety gate must document its removal condition.');
+assert.match(adapter, /var useSupabaseLeaderboard\s*=\s*\(actionName === 'leaderboard' \|\| actionName === 'getleaderboard'\)/,
+  'Leaderboard requests must use the bounded Supabase Edge Function gateway.');
+assert.match(adapter, /one-time import is verified; otherwise Supabase returns empty rows|canonical legacy Students source with a bounded timeout and circuit breaker/,
+  'The temporary canonical-source fallback must document its removal condition.');
+assert.match(adapter, /useSupabaseApi \? 12000 : 25000/,
+  'Gateway requests must have a bounded client timeout.');
 assert.match(adapter, /var useSupabasePresence\s*=\s*actionName === 'presenceheartbeat';/,
   'Presence heartbeat must use the direct Supabase route.');
 assert.match(adapter, /var useSupabaseApi\s*=\s*useSupabaseLeaderboard \|\| useSupabasePresence;/,
@@ -36,6 +38,16 @@ assert.match(feedback, /action: 'siteLikes'/,
 assert.match(feedback, /action: 'setSiteLike'/,
   'Site like writes must use the Supabase action.');
 
+assert.match(edge, /const LEGACY_REQUEST_TIMEOUT_MS = 6500;/,
+  'The legacy gateway timeout must stay bounded below the browser timeout.');
+const leaderboardStart = edge.indexOf('if (action === "leaderboard" || action === "getLeaderboard")');
+const leaderboardEnd = edge.indexOf('if (action === "presenceHeartbeat")', leaderboardStart);
+assert.ok(leaderboardStart >= 0 && leaderboardEnd > leaderboardStart, 'Expected leaderboard gateway dispatch.');
+const leaderboardDispatch = edge.slice(leaderboardStart, leaderboardEnd);
+assert.match(leaderboardDispatch, /legacyFallback\(request,payload,action\)/,
+  'All leaderboard periods must use the canonical source through the gateway until import verification.');
+assert.doesNotMatch(leaderboardDispatch, /mat_get_leaderboard/,
+  'Do not read the empty Supabase student mirror for leaderboard results.');
 const fallbackMarker = edge.indexOf('// Keep not-yet-migrated features working against their existing authoritative API.');
 assert.ok(fallbackMarker > 0, 'Expected compatibility fallback boundary in Edge Function.');
 const edgeDispatch = edge.slice(0, fallbackMarker);
