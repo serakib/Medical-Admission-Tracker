@@ -8,7 +8,7 @@ const end = source.indexOf('\\nfunction publicProfile', start);
 assert.ok(start >= 0 && end > start, 'Supabase site-like handlers must exist.');
 const helpers = source.slice(start, end);
 const rows = new Map();
-const guests = new Map([['guest-token-hash', { user_id: 'guest_123' }]]);
+const guests = new Map();
 class Query {
   constructor(table) { this.table = table; this.filters = {}; this.options = {}; this.write = null; }
   select(columns, options = {}) { this.columns = columns; this.options = options; return this; }
@@ -35,6 +35,7 @@ class Query {
 }
 const supabase = { from: table => new Query(table) };
 const sha256 = async value => createHash('sha256').update(value).digest('hex');
+guests.set(await sha256('guest-token'), { user_id: 'guest_123' });
 const jwtVerify = async () => ({ payload: { sub: 'firebase-user-1' } });
 const { resolveSiteLikeIdentity, getSiteLikes, setSiteLike } = new Function(
   'supabase', 'sha256', 'jwtVerify', 'firebaseJwks', 'PROJECT_ID',
