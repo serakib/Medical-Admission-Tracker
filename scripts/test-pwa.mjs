@@ -79,6 +79,10 @@ assert.ok(html.includes('js/features/study-command-center.js'), 'Main app must l
 assert.ok(offline.includes('js/features/study-command-center.js'), 'Offline app must load the study command center feature.');
 
 assert.ok(offline.includes('id="mat-initial-entry-loader"'));
+assert.match(html, /startupFailsafeTimer=window\.setTimeout/);
+assert.match(offline, /startupFailsafeTimer=window\.setTimeout/);
+assert.match(fallback404, /startupFailsafeTimer=window\.setTimeout/);
+assert.match(offline, /Continuing without unverified data/);
 assert.ok(!offline.includes('offline-hero'), 'The old standalone quiz-only UI must not remain.');
 assert.doesNotMatch(offline, /<script[^>]+https?:\/\//i, 'Offline page must not load remote scripts.');
 assert.ok(fs.existsSync(path.join(root, 'public/assets/pwa-icon.svg')));
