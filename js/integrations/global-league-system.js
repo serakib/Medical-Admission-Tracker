@@ -2621,30 +2621,20 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     // Leaderboard access never depends on optional personal profile details.
     // Students can participate with the default account display name.
 
-    // Paint this tab's own local snapshot before waiting on the API.
+    // Do not paint a cached leaderboard as if it were current.
+    // Keep the skeleton until a live response is validated for this exact period.
     var cache = getCache(periodForRequest);
-    setBackgroundSyncIndicator(true, cache.length > 0);
-    if (cache.length) {
-      rawRows = cache.map(function (row) { return row && row.raw ? row.raw : row; });
-      renderRows(cache);
-    } else {
-      rawRows = [];
-      renderLeaderboardLoadingSkeleton();
-    }
+    setBackgroundSyncIndicator(true, false);
+    rawRows = [];
+    renderLeaderboardLoadingSkeleton();
 
-    // Offline-first: do not start identity/friends/API requests without a connection.
-    // The local snapshot is rendered above; show a clear state and stop the skeleton.
+    // Offline data cannot be verified as current; never display an old ranking snapshot.
     if (!navigator.onLine) {
-      if (!cache.length) renderRows([]);
-      setStatus(
-        cache.length
-          ? 'আপনি offline আছেন। এই ডিভাইসে সংরক্ষিত সর্বশেষ data দেখানো হচ্ছে।'
-          : 'আপনি offline আছেন এবং এই tab-এর কোনো saved data নেই। Internet এলে আবার চেষ্টা হবে।',
-        !cache.length
-      );
+      renderRows([]);
+      setStatus('আপনি offline আছেন। Live leaderboard data verify করা যায়নি; Internet এলে আবার চেষ্টা হবে।', true);
       setLeaderboardRefreshBusy(false);
       setBackgroundSyncIndicator(false, false);
-      return;
+      return false;
     }
 
     if (periodForRequest === 'friends' && window.MedStudentFriends && typeof window.MedStudentFriends.loadConnections === 'function') {
@@ -2656,24 +2646,19 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       });
     }
     if (!API_URL()) {
-      if (!cache.length) renderRows([]);
-      setStatus('Medical Sheets API URL সেট করা নেই।', true);
+      renderRows([]);
+      setStatus('Medical Sheets API URL সেট করা নেই; live leaderboard data verify করা যায়নি।', true);
       setLeaderboardRefreshBusy(false);
       setBackgroundSyncIndicator(false, false);
-      return;
+      return false;
     }
     var refreshSucceeded = false;
-    // Never leave skeletons/spinners running indefinitely. Cached rows stay visible;
-    // without a cache, replace the skeleton with an actionable empty/error state.
+    // Bound the visible loading state without falling back to stale cached rankings.
     var leaderboardFallbackTimer = window.setTimeout(function () {
       if (requestId !== loadSequence) return;
-      if (!getCache(periodForRequest).length) renderRows([]);
-      setStatus(
-        getCache(periodForRequest).length
-          ? 'Saved data দেখানো হচ্ছে। Online sync একটু বেশি সময় নিচ্ছে—চাইলে Refresh চাপুন।'
-          : 'Leaderboard load হতে বেশি সময় নিচ্ছে। Internet check করে Refresh চাপুন।',
-        true
-      );
+      renderRows([]);
+      rawRows = [];
+      setStatus('Leaderboard load হতে বেশি সময় নিচ্ছে। পুরোনো ranking দেখানো হচ্ছে না; Internet check করে Refresh চাপুন.', true);
       setLeaderboardRefreshBusy(false);
       setBackgroundSyncIndicator(false, false);
     }, 25000);
