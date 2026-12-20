@@ -212,7 +212,9 @@ A separate, non-destructive Apps Script bridge has now been added at `apps-scrip
 - `MAT_driveSyncNow()` syncs Students identity/profile fields through `mat_sync_drive_profiles` in batches of 100, then reconciles `PromoAdmins` and `PremiumNameAccess` through `mat_sync_drive_access_snapshot`.
 - Profile sync merges the JSON profile object and updates only identity/profile columns. It does not include XP, RP, TotalRP, PB, PromoPB, PB entries, exam history or reward ledgers in its payload.
 - Access reconciliation marks missing admin rows `REMOVED` and missing premium rows `REVOKED`; it does not physically delete records.
-- Empty Students sync is blocked. Empty PremiumNameAccess sync is blocked unless `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES` is explicitly set. `MAT_SUPER_ADMIN_EMAIL` is required.
+- Empty Students sync is blocked. Empty PromoAdmins sync is also blocked unless `MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES` is explicitly set; empty PremiumNameAccess remains blocked unless `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES` is explicitly set. `MAT_SUPER_ADMIN_EMAIL` is required.
+- The read-only preview now reports `readyToSync`, checks invalid rows and duplicate Student UserIDs / admin emails / premium UserIDs, and lists explicit empty-snapshot confirmations. It never writes data.
+- The write path repeats the duplicate-key checks immediately before any Supabase call, so duplicate source identities cannot silently overwrite one another in batch order.
 - Both Supabase RPCs are executable by `service_role` only; grants to `anon` and `authenticated` are revoked.
 
 ### Script Properties required before running
@@ -226,7 +228,7 @@ Set these in the Apps Script project's **Project Settings → Script Properties*
 | `MAT_SUPER_ADMIN_EMAIL` | Existing configured Super Admin email |
 | `MAT_DRIVE_PROFILE_SPREADSHEET_ID` | Optional override; default reuses the existing backend's profile workbook ID |
 
-Run `MAT_driveSyncPreview()` first and inspect the counts/errors. Only after the preview is correct should `MAT_driveSyncNow()` be run. If the PremiumNameAccess tab is intentionally empty and all existing grants should be revoked, set `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES` for that run.
+Run `MAT_driveSyncPreview()` first and require `readyToSync: true`; inspect counts, invalid rows, duplicate keys and warnings. Only then run `MAT_driveSyncNow()`. If PromoAdmins is intentionally empty and all non-root admin access should be revoked, set `MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES` for that run. If PremiumNameAccess is intentionally empty and all existing grants should be revoked, set `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES`. These confirmations are explicit safeguards, not routine settings.
 
 ### Current limitation
 
