@@ -205,7 +205,7 @@ assert.ok(loginPage.includes('firebasejs/10.14.1/'),
 
 assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v29'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
-assert.match(app, /history\.pushState\(\{ app: true, matPreparationRoute: true, view: 'question-bank', category: item\.id \}/,
+assert.match(app, /this\\.setPreparationRoute\\(route, 'question-bank', item\\.id\\)/,
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
 assert.match(app, /window\.addEventListener\('popstate', event =>[\s\S]*?state\.matPreparationRoute[\s\S]*?this\.renderQuestionBank\(\)/,
   'Browser Back and Forward must restore the selected Question Bank category and view.');
