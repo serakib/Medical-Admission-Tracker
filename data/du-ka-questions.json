@@ -5778,5 +5778,1535 @@
     "source": "Dhaka University A (Ka) Unit 2023-2024",
     "difficulty": "medium",
     "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_001",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "একটি আদর্শ গ্যাসের ক্ষেত্রে Cₚ/Cᵥ = x হলে, এক মোলের জন্য কোন সম্পর্কটি সঠিক?",
+    "options": {
+      "A": "Cᵥ=(x−1)R",
+      "B": "Cᵥ=R/(x−1)",
+      "C": "Cᵥ=R/(1−x)",
+      "D": "Cᵥ=R/(1+x)"
+    },
+    "correctAnswer": "B",
+    "explanation": "Cₚ=xCᵥ এবং Cₚ−Cᵥ=R; তাই Cᵥ=R/(x−1)।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_002",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "ε₀μ₀ এর একক কোনটি?",
+    "options": {
+      "A": "m²s⁻²",
+      "B": "m^(1/2)s^(-1/2)",
+      "C": "m⁻¹s",
+      "D": "m⁻²s²"
+    },
+    "correctAnswer": "D",
+    "explanation": "c=1/√(μ₀ε₀), তাই μ₀ε₀=1/c²; একক m⁻²s²।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_003",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "m ভরের উপগ্রহ R ব্যাসার্ধের বৃত্তাকার কক্ষপথে M ভরের গ্রহকে প্রদক্ষিণ করে। পর্যায়কাল কোনটির সমানুপাতিক?",
+    "options": {
+      "A": "M",
+      "B": "√m",
+      "C": "R^(3/2)",
+      "D": "R²"
+    },
+    "correctAnswer": "C",
+    "explanation": "T²=(4π²/GM)R³, তাই T∝R^(3/2)।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_004",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "স্থির অবস্থা থেকে চলা কণার ওপর লব্ধি বল সময় t-এর সমানুপাতিক। গতিশক্তি কোনটির সমানুপাতিক?",
+    "options": {
+      "A": "t²",
+      "B": "t³",
+      "C": "√t",
+      "D": "t⁴"
+    },
+    "correctAnswer": "D",
+    "explanation": "F∝t হলে a∝t, v∝t²; তাই গতিশক্তি ∝v²∝t⁴।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_005",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "q মানের পাঁচটি ধনাত্মক চার্জ r ব্যাসার্ধের বৃত্তে প্রতিসমভাবে সাজালে কেন্দ্রে বৈদ্যুতিক ক্ষেত্র কত?",
+    "options": {
+      "A": "q⁴/(4πε₀r²)",
+      "B": "q⁵/(4πε₀r²)",
+      "C": "0",
+      "D": "5q/(4πε₀r²)"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রতিসম বিন্যাসে কেন্দ্রে সব তড়িৎ ক্ষেত্রের ভেক্টর যোগফল শূন্য।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_006",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "a দৈর্ঘ্যের দুটি বর্গাকার পাতের ধারকের সব রৈখিক মাত্রা তিনগুণ করলে ধারকত্ব কতগুণ হবে?",
+    "options": {
+      "A": "1/3",
+      "B": "1",
+      "C": "3",
+      "D": "9"
+    },
+    "correctAnswer": "C",
+    "explanation": "C=ε₀a²/d; নতুন C=ε₀(3a)²/(3d)=3C।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_007",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "P=2î+2ĵ−k̂ এবং Q=6î+3ĵ−3k̂ উভয়ের ওপর লম্ব একক ভেক্টর কোনটি?",
+    "options": {
+      "A": "−î−2k̂",
+      "B": "−3î−6k̂",
+      "C": "−3(î+2k̂)/√45",
+      "D": "−3(î−2k̂)/√45"
+    },
+    "correctAnswer": "C",
+    "explanation": "P×Q=−3î−6k̂; একক ভেক্টর ±(−3î−6k̂)/√45।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_008",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "SHM-এ সাম্যাবস্থান থেকে 2 cm দূরে গতিশক্তি স্থিতিশক্তির 3 গুণ। বিস্তার কত?",
+    "options": {
+      "A": "3 cm",
+      "B": "1 cm",
+      "C": "2 cm",
+      "D": "4 cm"
+    },
+    "correctAnswer": "D",
+    "explanation": "(1/2)k(A²−x²)=3(1/2)kx²; A=2x=4 cm।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_009",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "দুটি সুসঙ্গত তরঙ্গের দশা পার্থক্য 90° হলে পথ পার্থক্য কত?",
+    "options": {
+      "A": "2λ",
+      "B": "λ",
+      "C": "λ/2",
+      "D": "λ/4"
+    },
+    "correctAnswer": "D",
+    "explanation": "পথ পার্থক্য=(λ/2π)(π/2)=λ/4।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_010",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "কার্নো ইঞ্জিন 227°C ও 127°C তাপমাত্রার মধ্যে কাজ করে। কাজ 500 J হলে শীতল আধারে বর্জিত তাপ কত?",
+    "options": {
+      "A": "2000 J",
+      "B": "1500 J",
+      "C": "500 J",
+      "D": "1000 J"
+    },
+    "correctAnswer": "A",
+    "explanation": "T₁=500 K, T₂=400 K; W/Q₂=(T₁−T₂)/T₂=1/4, তাই Q₂=2000 J।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_011",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "XOR গেট কোন গেটগুলোর সমবায়ে গঠিত হতে পারে?",
+    "options": {
+      "A": "OR",
+      "B": "AND, OR ও NOT",
+      "C": "AND ও NOT",
+      "D": "OR ও NOT"
+    },
+    "correctAnswer": "B",
+    "explanation": "A⊕B=ĀB+A B̄; AND, OR ও NOT গেট লাগে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_012",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "নিচের কোনটির মাত্রা নেই?",
+    "options": {
+      "A": "পীড়ন",
+      "B": "ইয়ং-এর গুণাঙ্ক",
+      "C": "বিকৃতি",
+      "D": "চাপ"
+    },
+    "correctAnswer": "C",
+    "explanation": "বিকৃতি সমজাতীয় দুই রাশির অনুপাত, তাই মাত্রাহীন।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_013",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "সমান L দৈর্ঘ্যের d ব্যাসের নয়টি তার শ্রেণিতে যুক্ত। তুল্যরোধ একটি L দৈর্ঘ্যের তারের রোধের সমান হলে একক তারটির ব্যাস কত?",
+    "options": {
+      "A": "3d",
+      "B": "9d",
+      "C": "d/3",
+      "D": "d/9"
+    },
+    "correctAnswer": "C",
+    "explanation": "শ্রেণি সমবায়ের রোধ 9ρL/(πd²); সমান করলে D=d/3।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_014",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "স্থির দৈর্ঘ্য 100 m ট্রেনের সংকুচিত দৈর্ঘ্য 80 m হলে বেগ কত?",
+    "options": {
+      "A": "0.866c",
+      "B": "0.333c",
+      "C": "0.5c",
+      "D": "0.6c"
+    },
+    "correctAnswer": "D",
+    "explanation": "80=100√(1−v²/c²); সমাধানে v=0.6c।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_015",
+    "year": "2022-2023",
+    "subject": "physics",
+    "question": "0.50 kg কণার x(t)=−13+2t+4t²−3t³ m হলে t=2 s-এ লব্ধি বল কত?",
+    "options": {
+      "A": "−28 N",
+      "B": "−14 N",
+      "C": "8 N",
+      "D": "36 N"
+    },
+    "correctAnswer": "B",
+    "explanation": "a=d²x/dt²=8−18t; t=2-এ a=−28 m/s², F=ma=−14 N।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_016",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "গ্যাস ক্রোমাটোগ্রাফিতে কোনটি বাহক গ্যাস হিসেবে ব্যবহৃত হয় না?",
+    "options": {
+      "A": "N₂",
+      "B": "H₂",
+      "C": "He",
+      "D": "O₂"
+    },
+    "correctAnswer": "D",
+    "explanation": "সাধারণ বাহক গ্যাস N₂, H₂ ও He; O₂ ব্যবহৃত হয় না।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_017",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "কোন অবস্থায় ব্যাপন সর্বাধিক?",
+    "options": {
+      "A": "5°C-এ CO",
+      "B": "35°C-এ CO",
+      "C": "5°C-এ Ne",
+      "D": "35°C-এ Ne"
+    },
+    "correctAnswer": "D",
+    "explanation": "হালকা গ্যাস ও বেশি তাপমাত্রায় ব্যাপন দ্রুত; তাই 35°C-এ Ne।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_018",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "নিচের কোন কার্বোক্যাটায়নটি সবচেয়ে স্থিতিশীল?",
+    "options": {
+      "A": "CH₃⁺",
+      "B": "(CH₃)₂CH⁺",
+      "C": "CH₂⁺−CH₃",
+      "D": "(CH₃)₃C⁺"
+    },
+    "correctAnswer": "D",
+    "explanation": "কার্বোক্যাটায়নের স্থিতিশীলতা 3°>2°>1°>মিথাইল।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_019",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "α, β ও γ কণার চার্জ যথাক্রমে কত?",
+    "options": {
+      "A": "−2,+1,0",
+      "B": "+1,−1,0",
+      "C": "−1,+1,0",
+      "D": "+2,−1,0"
+    },
+    "correctAnswer": "D",
+    "explanation": "α কণা He²⁺, β কণা ইলেকট্রন এবং γ রশ্মি চার্জহীন।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_020",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "কোন যৌগটি সিস-ট্রান্স সমাণুতা প্রদর্শন করে?",
+    "options": {
+      "A": "C₆H₅CHBrCl",
+      "B": "ClCH=CHCl",
+      "C": "CH₂=CH₂",
+      "D": "CH₃CH(OH)COOH"
+    },
+    "correctAnswer": "B",
+    "explanation": "ClCH=CHCl-এর দ্বিবন্ধনের প্রতিটি কার্বনে দুটি ভিন্ন গ্রুপ আছে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_021",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "ইথাইল বেনজিনকে উত্তপ্ত KMnO₄ দিয়ে জারিত করলে কী উৎপন্ন হয়?",
+    "options": {
+      "A": "বেনজিন",
+      "B": "বেনজোয়িক অ্যাসিড",
+      "C": "টলুইন",
+      "D": "ইথেন"
+    },
+    "correctAnswer": "B",
+    "explanation": "অ্যালকাইল বেনজিনের পার্শ্বশৃঙ্খল জারিত হয়ে বেনজোয়িক অ্যাসিড দেয়।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_022",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "CO₂-এর সমইলেকট্রনবিশিষ্ট আয়ন কোনটি?",
+    "options": {
+      "A": "NO⁻",
+      "B": "O₃⁻",
+      "C": "ClO⁻",
+      "D": "N₃⁻"
+    },
+    "correctAnswer": "D",
+    "explanation": "CO₂-এ 22টি ইলেকট্রন; N₃⁻-এও 22টি।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_023",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "NH₄⁺ আয়ন শনাক্তে ব্যবহৃত বিকারক কোনটি?",
+    "options": {
+      "A": "NaOH",
+      "B": "K₄[Fe(CN)₆]",
+      "C": "NaOH, K₂HgI₄",
+      "D": "(NH₄)₂C₂O₄"
+    },
+    "correctAnswer": "C",
+    "explanation": "নেসলার বিকারক হলো K₂HgI₄-এর ক্ষারীয় দ্রবণ; NH₄⁺ থেকে উৎপন্ন NH₃ শনাক্ত করে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_024",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "R_H রিডবার্গ ধ্রুবক হলে হাইড্রোজেন বর্ণালির বামার সিরিজের দ্বিতীয় রেখার তরঙ্গদৈর্ঘ্য কত?",
+    "options": {
+      "A": "36R_H/5",
+      "B": "16/(3R_H)",
+      "C": "3R_H/16",
+      "D": "5/(36R_H)"
+    },
+    "correctAnswer": "B",
+    "explanation": "n₁=2,n₂=4; 1/λ=R_H(1/4−1/16)=3R_H/16।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_025",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "100 mL 0.2 M Na₂CO₃ দ্রবণ প্রশমিত করতে 0.4 M HCl-এর কত আয়তন লাগে?",
+    "options": {
+      "A": "50.0 mL",
+      "B": "25.0 mL",
+      "C": "100.0 mL",
+      "D": "10.0 mL"
+    },
+    "correctAnswer": "C",
+    "explanation": "Na₂CO₃-এর প্রতি মোলের জন্য 2 mol HCl লাগে; V=100 mL।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_026",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "কোন বিক্রিয়ায় Kₚ ও K꜀ সমান?",
+    "options": {
+      "A": "N₂+3H₂⇌2NH₃",
+      "B": "PCl₅⇌PCl₃+Cl₂",
+      "C": "I₂+H₂⇌2HI",
+      "D": "N₂O₄⇌2NO₂"
+    },
+    "correctAnswer": "C",
+    "explanation": "Kₚ=K꜀(RT)^Δn; I₂+H₂⇌2HI-এ Δn=0।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_027",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "Zn²⁺/Zn ও Ag⁺/Ag-এর বিজারণ বিভব −0.76 V ও +0.80 V। কোষ বিভব কত?",
+    "options": {
+      "A": "−0.04 V",
+      "B": "+0.04 V",
+      "C": "−1.56 V",
+      "D": "+1.56 V"
+    },
+    "correctAnswer": "D",
+    "explanation": "Ag ক্যাথোড, Zn অ্যানোড; E°cell=0.80−(−0.76)=1.56 V।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_028",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "দুধ থেকে ছানা তৈরির প্রক্রিয়া কোনটি?",
+    "options": {
+      "A": "আর্দ্রবিশ্লেষণ",
+      "B": "গাঁজন",
+      "C": "কোয়াগুলেশন",
+      "D": "জারণ"
+    },
+    "correctAnswer": "C",
+    "explanation": "দুধের কলোয়েড কণিকা জমাট বাঁধে; এটি কোয়াগুলেশন।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_029",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "CH₂=CH−CH=CH₂-এর কার্বন পরমাণুগুলোর সংকরায়ন কী?",
+    "options": {
+      "A": "sp², sp",
+      "B": "sp, sp³",
+      "C": "sp²",
+      "D": "sp, sp², sp³"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রতিটি কার্বন একটি দ্বিবন্ধনে অংশ নেয়; তাই সবগুলো sp²।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_030",
+    "year": "2022-2023",
+    "subject": "chemistry",
+    "question": "কোন যৌগে সবচেয়ে শক্তিশালী হাইড্রোজেন বন্ধন থাকে?",
+    "options": {
+      "A": "H₂O",
+      "B": "H₂S",
+      "C": "HF",
+      "D": "NH₃"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফ্লোরিনের উচ্চ তড়িৎঋণাত্মকতার কারণে HF-এ শক্তিশালী H-বন্ধন হয়।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_031",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "tanθ+secθ=x হলে cosecθ কত?",
+    "options": {
+      "A": "(x²+1)/(x²−1)",
+      "B": "(x²−1)/(x²+1)",
+      "C": "(1−x²)/(1+x²)",
+      "D": "(1+x²)/(1−x²)"
+    },
+    "correctAnswer": "A",
+    "explanation": "(1+sinθ)/cosθ=x; বর্গ ও সরলীকরণে cosecθ=(x²+1)/(x²−1)।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_032",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "lim x→1 [2x³−(2k+1)x²+2x+k]/(x−1)=−6 হলে k কত?",
+    "options": {
+      "A": "1",
+      "B": "−1",
+      "C": "3",
+      "D": "−1/2"
+    },
+    "correctAnswer": "C",
+    "explanation": "লব x=1-এ শূন্য: 3−k=0; তাই k=3, এবং ল'হপিতালে সীমা −6।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_033",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "y=x⁻² ln x হলে d²y/dx² কত?",
+    "options": {
+      "A": "x⁻⁴lnx−2x⁻²−3x⁻⁴",
+      "B": "6x⁻⁴lnx−5x⁻⁴",
+      "C": "6x⁻⁴lnx−2x⁻²−3x⁻⁴",
+      "D": "x⁻⁴lnx−2x⁻²+3x⁻⁴"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রথম অন্তরক x⁻³(1−2lnx); দ্বিতীয় অন্তরক 6x⁻⁴lnx−5x⁻⁴।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_034",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "∫dx/(eˣ+e⁻ˣ) এর মান কত?",
+    "options": {
+      "A": "tan⁻¹(e⁻ˣ)",
+      "B": "tan(e⁻ˣ)",
+      "C": "tan⁻¹(eˣ)",
+      "D": "tan(eˣ)"
+    },
+    "correctAnswer": "C",
+    "explanation": "লব ও হরকে eˣ দিয়ে গুণ করে u=eˣ নিলে ∫du/(1+u²)=tan⁻¹(eˣ)+C।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_035",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "সর্বোচ্চ উচ্চতা H ও পাল্লা R হলে 30° কোণে নিক্ষেপে কোনটি সঠিক?",
+    "options": {
+      "A": "R=√3H",
+      "B": "R=4H",
+      "C": "R=4√3H",
+      "D": "R=3√2H"
+    },
+    "correctAnswer": "C",
+    "explanation": "R/H=4cotθ; θ=30° হলে R=4√3H।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_036",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "7 জন সিনিয়র ও 5 জন গভর্নর থেকে 4 জন সিনিয়র ও 3 জন গভর্নরের কমিটি কতভাবে?",
+    "options": {
+      "A": "350",
+      "B": "10",
+      "C": "35",
+      "D": "30"
+    },
+    "correctAnswer": "A",
+    "explanation": "⁷C₄×⁵C₃=35×10=350।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_037",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "2401×7^(−2x)=1 হলে x কত?",
+    "options": {
+      "A": "4",
+      "B": "3",
+      "C": "5",
+      "D": "2"
+    },
+    "correctAnswer": "D",
+    "explanation": "2401=7⁴; তাই 7^(4−2x)=1 এবং x=2।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_038",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "1/|x+2|>4 অসমতার সমাধান কোনটি?",
+    "options": {
+      "A": "(−9/4,−7/4), x≠−2",
+      "B": "(−7/4,−1/4)",
+      "C": "(−9/4,1/4), x≠−2",
+      "D": "(−7/4,1/4)"
+    },
+    "correctAnswer": "A",
+    "explanation": "|x+2|<1/4 এবং x≠−2; সমাধান (−9/4,−7/4), −2 বাদ।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_039",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "y=1+1/(2+x) বক্ররেখার x ও y অক্ষছেদ A,B দিয়ে অতিক্রান্ত রেখার সমীকরণ কী?",
+    "options": {
+      "A": "x+2y+3=0",
+      "B": "x+2y−3=0",
+      "C": "x−2y+3=0",
+      "D": "x−2y−3=0"
+    },
+    "correctAnswer": "C",
+    "explanation": "অক্ষছেদ A(−3,0), B(0,3/2); সরলরেখা x−2y+3=0।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_040",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "cosec10°−4sin70° এর মান কত?",
+    "options": {
+      "A": "−1",
+      "B": "1/2",
+      "C": "−2",
+      "D": "2"
+    },
+    "correctAnswer": "D",
+    "explanation": "sin70°=cos20°; ত্রিকোণমিতিক পরিচয় প্রয়োগে মান 2।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_041",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "tanθ+cotθ=2cosecθ, 0≤θ<π/2 হলে θ কত?",
+    "options": {
+      "A": "π/4",
+      "B": "5π/3",
+      "C": "π/6",
+      "D": "π/3"
+    },
+    "correctAnswer": "D",
+    "explanation": "1/(sinθcosθ)=2/sinθ; cosθ=1/2, তাই θ=π/3।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_042",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "f(x)=(2x+1)/(x−3) হলে f⁻¹(x)-এর কোডোমেন কোনটি?",
+    "options": {
+      "A": "ℝ",
+      "B": "(3,∞)",
+      "C": "(−∞,3)",
+      "D": "ℝ−{3}"
+    },
+    "correctAnswer": "D",
+    "explanation": "f⁻¹-এর কোডোমেন f-এর ডোমেন, অর্থাৎ ℝ−{3}।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_043",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "P=aî−2ĵ+k̂ ও Q=2aî−aĵ−4k̂ লম্ব হলে a কত?",
+    "options": {
+      "A": "1,2",
+      "B": "−1,2",
+      "C": "1,−2",
+      "D": "−1,−2"
+    },
+    "correctAnswer": "C",
+    "explanation": "P·Q=2a²+2a−4=0; সমাধান a=1 বা −2।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_044",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "(0,2) ও (−2,0) বিন্দুগামী রেখা ধনাত্মক x-অক্ষের সঙ্গে কত কোণ করে?",
+    "options": {
+      "A": "30°",
+      "B": "45°",
+      "C": "60°",
+      "D": "120°"
+    },
+    "correctAnswer": "B",
+    "explanation": "ঢাল=(2−0)/(0+2)=1; প্রবণতার কোণ 45°।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_045",
+    "year": "2022-2023",
+    "subject": "higher_math",
+    "question": "y-অক্ষের সমান্তরাল রেখা 2x−7y+11=0 ও x+3y−8=0-এর ছেদবিন্দু দিয়ে যায়। সমীকরণ কী?",
+    "options": {
+      "A": "13x−23=0",
+      "B": "3x−7=0",
+      "C": "7x−3=0",
+      "D": "23x−13=0"
+    },
+    "correctAnswer": "A",
+    "explanation": "প্রথম সমীকরণে 3 ও দ্বিতীয়টিতে 7 গুণ করে যোগ করলে 13x−23=0।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_046",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "Hydra-র বহিঃত্বকের কোষ নয় কোনটি?",
+    "options": {
+      "A": "ক্ষণপদীয় কোষ",
+      "B": "সংবেদী কোষ",
+      "C": "পেশি-আবরণী কোষ",
+      "D": "নিডোসাইট"
+    },
+    "correctAnswer": "A",
+    "explanation": "ক্ষণপদীয় কোষ অন্তঃত্বকের পেশি-আবরণী কোষের ধরন; বহিঃত্বকের নয়।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_047",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "ঘাসফড়িংয়ের রেচন অঙ্গের নাম কী?",
+    "options": {
+      "A": "নেফ্রিডিয়া",
+      "B": "শিখা কোষ",
+      "C": "মালপিজিয়ান নালিকা",
+      "D": "মালপিজিয়ান বডি"
+    },
+    "correctAnswer": "C",
+    "explanation": "পতঙ্গের রেচন অঙ্গ মালপিজিয়ান নালিকা।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_048",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "ক্যালভিন চক্রে CO₂ গ্রহীতা কোনটি?",
+    "options": {
+      "A": "RuBP",
+      "B": "PGA",
+      "C": "PEP",
+      "D": "OAA"
+    },
+    "correctAnswer": "A",
+    "explanation": "C₃ চক্রে CO₂ গ্রহীতা RuBP; প্রথম স্থায়ী উৎপাদ 3-PGA।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_049",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "রুই মাছের হৃৎপিণ্ডে কোন অংশটি নেই?",
+    "options": {
+      "A": "সাইনাস ভেনোসাস",
+      "B": "অলিন্দ",
+      "C": "বাল্বাস আর্টারিওসাস",
+      "D": "কোনাস আর্টারিওসাস"
+    },
+    "correctAnswer": "D",
+    "explanation": "রুই মাছের হৃৎপিণ্ডে কোনাস আর্টারিওসাসের বদলে বাল্বাস আর্টারিওসাস থাকে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_050",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "একজন মানুষের বাম ফুসফুসে কয়টি লোবিউল পাওয়া যায়?",
+    "options": {
+      "A": "13",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রদত্ত পাঠ্যবইভিত্তিক উত্তরে বাম ফুসফুসে ৮টি লোবিউল বলা হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_051",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "কোন এনজাইম স্নেহজাতীয় খাদ্য পরিপাক করে?",
+    "options": {
+      "A": "লাইপেজ",
+      "B": "অ্যামাইলেজ",
+      "C": "মল্টেজ",
+      "D": "পেপসিন"
+    },
+    "correctAnswer": "A",
+    "explanation": "লাইপেজ স্নেহজাতীয় খাদ্যকে ফ্যাটি অ্যাসিড ও গ্লিসারলে ভাঙে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_052",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "কোন উদ্ভিদে লেপ্টোসেন্ট্রিক ভাস্কুলার বান্ডল পাওয়া যায়?",
+    "options": {
+      "A": "Dracaena",
+      "B": "Lycopodium",
+      "C": "Pteris",
+      "D": "Selaginella"
+    },
+    "correctAnswer": "A",
+    "explanation": "প্রদত্ত সমাধান অনুযায়ী Dracaena-তে লেপ্টোসেন্ট্রিক বান্ডল পাওয়া যায়।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_053",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "সাইট্রিক অ্যাসিড থেকে আইসোসাইট্রিক অ্যাসিড উৎপাদনে কোন এনজাইম লাগে?",
+    "options": {
+      "A": "একোনাইটেজ",
+      "B": "হেক্সোকাইনেজ",
+      "C": "ইনোলেজ",
+      "D": "অ্যালডোলেজ"
+    },
+    "correctAnswer": "A",
+    "explanation": "একোনাইটেজ সাইট্রেটকে আইসোসাইট্রেটে রূপান্তর করে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_054",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "পানির সালোক-বিভাজনের জন্য কোনটি প্রয়োজন?",
+    "options": {
+      "A": "বোরন",
+      "B": "জিংক",
+      "C": "ম্যাঙ্গানিজ",
+      "D": "কপার"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফটোসিস্টেম II-এর অক্সিজেন-উৎপাদক কমপ্লেক্সে ম্যাঙ্গানিজ গুরুত্বপূর্ণ।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_055",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "জীববিজ্ঞানের কোন শাখায় সাপ নিয়ে আলোচনা করা হয়?",
+    "options": {
+      "A": "অনকোলজি",
+      "B": "হারপেটোলজি",
+      "C": "অরনিথোলজি",
+      "D": "জিওলজি"
+    },
+    "correctAnswer": "B",
+    "explanation": "হারপেটোলজিতে উভচর ও সরীসৃপ নিয়ে আলোচনা করা হয়।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_056",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "কোন কৃমি চোখকে আক্রান্ত করে?",
+    "options": {
+      "A": "Loa loa",
+      "B": "Ascaris lumbricoides",
+      "C": "Necator americanus",
+      "D": "Wuchereria bancrofti"
+    },
+    "correctAnswer": "A",
+    "explanation": "Loa loa চোখের টিস্যুতে অবস্থান করতে পারে; একে eye worm বলা হয়।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_057",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "সমপ্রকটতার F₂ ফিনোটাইপিক অনুপাত কত?",
+    "options": {
+      "A": "2:2:1",
+      "B": "15:1",
+      "C": "9:6:1",
+      "D": "1:2:1"
+    },
+    "correctAnswer": "D",
+    "explanation": "সমপ্রকটতা/অসম্পূর্ণ প্রকটতায় F₂ অনুপাত 1:2:1।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_058",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "নিয়ত বর্ধনশীল মঞ্জরীদণ্ডযুক্ত পুষ্পমঞ্জরি দেখা যায় না কোন উদ্ভিদে?",
+    "options": {
+      "A": "রজনীগন্ধা",
+      "B": "সরিষা",
+      "C": "ধান",
+      "D": "জবা"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রদত্ত উত্তরে জবা-তে এমন পুষ্পমঞ্জরি দেখা যায় না বলা হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_059",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "দ্বিনিষেকের ফলে উৎপন্ন শস্য/এন্ডোস্পার্ম কী ধরনের?",
+    "options": {
+      "A": "হ্যাপ্লয়েড",
+      "B": "ডিপ্লয়েড",
+      "C": "ট্রিপ্লয়েড",
+      "D": "হেক্সাপ্লয়েড"
+    },
+    "correctAnswer": "C",
+    "explanation": "দ্বিনিষেকে গঠিত প্রাথমিক এন্ডোস্পার্ম নিউক্লিয়াস সাধারণত 3n।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_060",
+    "year": "2022-2023",
+    "subject": "biology",
+    "question": "নিচের কোন ফলটি পারথেনোকার্পিক?",
+    "options": {
+      "A": "বেগুন",
+      "B": "আপেল",
+      "C": "কলা",
+      "D": "কাঁঠাল"
+    },
+    "correctAnswer": "C",
+    "explanation": "কলা প্রাকৃতিক পারথেনোকার্পিক ফল; সাধারণত বীজহীন।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_061",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘অপরিচিতা’ গল্পের অনুপমের সুন্দর চেহারাকে পণ্ডিতমশায় কীসের সঙ্গে তুলনা করেছিলেন?",
+    "options": {
+      "A": "জবা ফুল ও আম",
+      "B": "গোলাপ ফুল ও তরমুজ",
+      "C": "শিমুল ফুল ও মাকাল ফল",
+      "D": "জবা ফুল ও আপেল"
+    },
+    "correctAnswer": "C",
+    "explanation": "পণ্ডিতমশায় অনুপমের চেহারাকে শিমুল ফুল ও মাকাল ফলের সঙ্গে তুলনা করেন।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_062",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘বিলাসী’ গল্পটি প্রথম কোন পত্রিকায় প্রকাশিত হয়?",
+    "options": {
+      "A": "বঙ্গদর্শন",
+      "B": "চতুরঙ্গ",
+      "C": "ভারতী",
+      "D": "সাধনা"
+    },
+    "correctAnswer": "C",
+    "explanation": "শরৎচন্দ্রের ‘বিলাসী’ প্রথম ‘ভারতী’ পত্রিকায় প্রকাশিত হয়।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_063",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘হরিৎ উপত্যকা’ অর্থ কী?",
+    "options": {
+      "A": "ঝলমলে প্রান্তর",
+      "B": "হলুদ উপত্যকা",
+      "C": "সবুজ উপত্যকা",
+      "D": "রক্তাক্ত উপত্যকা"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘হরিৎ’ শব্দের অর্থ সবুজ।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_064",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘বিশ্বাসের পাথরে যেন খোদাই সেই চোখ।’—কার চোখ?",
+    "options": {
+      "A": "মজিদের",
+      "B": "রহিমার",
+      "C": "আক্কাসের",
+      "D": "গ্রামবাসীর"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘লালসালু’ উপন্যাসে মজিদের কথার পর গ্রামবাসীর চোখের বর্ণনা।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_065",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘অভিপ্রেত’ শব্দের প্রমিত উচ্চারণ কোনটি?",
+    "options": {
+      "A": "অভিপ্রেত",
+      "B": "ওভিপ্রেত",
+      "C": "ওভিপ্রেতো",
+      "D": "ওভিপ্রেতো"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রদত্ত সমাধানে ‘ওভিপ্রেতো’ উত্তর দেওয়া হয়েছে; বিকল্পে গ ও ঘ একই।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_066",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘পঙ্কজ’ কোন সমাস?",
+    "options": {
+      "A": "রূপক কর্মধারয়",
+      "B": "উপপদ তৎপুরুষ",
+      "C": "অলুক বহুব্রীহি",
+      "D": "নিত্য সমাস"
+    },
+    "correctAnswer": "B",
+    "explanation": "পঙ্কে জন্মে যা—পঙ্কজ; এটি উপপদ তৎপুরুষ সমাস।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_067",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "নিচের কোন বাক্যটি শুদ্ধ নয়?",
+    "options": {
+      "A": "উপরোক্ত বাক্যটি শুদ্ধ নয়।",
+      "B": "এ কথা প্রমাণিত হয়েছে।",
+      "C": "সব সভ্য এসেছেন।",
+      "D": "ইহার আবশ্যকতা নাই।"
+    },
+    "correctAnswer": "A",
+    "explanation": "‘উপরোক্ত’-এর বদলে ‘উপর্যুক্ত’ বা ‘উপরিউক্ত’ শুদ্ধ রূপ।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_068",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘সমুদ্রের হাওয়া গায়ে মেখে হৃদ্দম-যমুনায় ঝড় তুলল’ বাক্যটির যোগ্যতা হারানোর কারণ কী?",
+    "options": {
+      "A": "দুর্বোধ্যতা",
+      "B": "অলংকারের ভুল প্রয়োগ",
+      "C": "বাহুল্য দোষ",
+      "D": "গুরুচণ্ডালী দোষ"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রদত্ত ব্যাখ্যায় যমুনাকে নদীর নাম হিসেবে ব্যবহারে অলংকার/ভাবের ভুল প্রয়োগ বলা হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_069",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "কোন গুচ্ছটি শুদ্ধ?",
+    "options": {
+      "A": "কর্মা, মূর্ছা",
+      "B": "প্রায়শঃ, দায়ি",
+      "C": "কাহিনি, ঠান্ডা",
+      "D": "গননা, ঘনিষ্ঠ"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘কাহিনি’ ও ‘ঠান্ডা’ শুদ্ধ বানান; অন্য বিকল্পে ভুল বানান আছে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_070",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "কোনটি উপসর্গযোগে গঠিত শব্দ?",
+    "options": {
+      "A": "দিগভ্রান্ত",
+      "B": "একাদশ",
+      "C": "শয়ন",
+      "D": "নিমগ্ন"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘নি’ উপসর্গের সঙ্গে ‘মগ্ন’ যুক্ত হয়ে ‘নিমগ্ন’ হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_071",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "নিচের কোন শব্দে বচনঘটিত অশুদ্ধি ঘটেছে?",
+    "options": {
+      "A": "গুণীগণ",
+      "B": "বিদ্বান সমাজ",
+      "C": "শিক্ষার্থীবৃন্দ",
+      "D": "বন্ধুগণেরা"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘গণ’ ও ‘রা’ উভয়ই বহুবচনবাচক; একসঙ্গে ব্যবহার অশুদ্ধ।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_072",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘I have not yet come round.’ বাক্যটির সঠিক অনুবাদ কোনটি?",
+    "options": {
+      "A": "আমি এখনও এসে পৌঁছাইনি।",
+      "B": "আমি এখনও পরাজিত হইনি।",
+      "C": "আমি এখনও সুস্থ হইনি।",
+      "D": "আমি এখন আর ঘোরাঘুরি করি না।"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘Come round’ এখানে সুস্থ হয়ে ওঠা অর্থে ব্যবহৃত।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_073",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "কোনটি দেশি শব্দ নয়?",
+    "options": {
+      "A": "ঢেঁকি",
+      "B": "ঘুড়ি",
+      "C": "গরিব",
+      "D": "ডিঙি"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘গরিব’ আরবি উৎসের শব্দ।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_074",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "‘তরুছায়াসী-মাখা গ্রামখানি’ কোথায় আঁকা?",
+    "options": {
+      "A": "এপারেতে",
+      "B": "নদীকূলে",
+      "C": "পরপারে",
+      "D": "শূন্য নদীর তীরে"
+    },
+    "correctAnswer": "C",
+    "explanation": "কবিতার পঙ্‌ক্তিতে গ্রামখানিকে ‘পরপারে’ দেখা যায়।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_075",
+    "year": "2022-2023",
+    "subject": "bangla",
+    "question": "নিচের কোনটি ‘পাথার’ শব্দের সমার্থক নয়?",
+    "options": {
+      "A": "অর্ণব",
+      "B": "সমুদ্র",
+      "C": "জলধি",
+      "D": "তটিনী"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘তটিনী’ অর্থ নদী; অন্যগুলো সমুদ্রের সমার্থক।",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_076",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "Even though the former boss has always been rude with me, I do not hold any more ______ against him.",
+    "options": {
+      "A": "prejudice",
+      "B": "grudge",
+      "C": "consolation",
+      "D": "prowess"
+    },
+    "correctAnswer": "B",
+    "explanation": "‘Grudge’ means a persistent feeling of resentment. ",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_077",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "The CEO suddenly resigned ______ rumors of misconduct.",
+    "options": {
+      "A": "between",
+      "B": "among",
+      "C": "amongst",
+      "D": "amidst"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘Amidst’ means in the middle of or surrounded by something.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_078",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "The verb form of the word ‘prison’ is",
+    "options": {
+      "A": "enprison",
+      "B": "inprison",
+      "C": "imprison",
+      "D": "imprisonment"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘Imprison’ is the verb meaning to put someone in prison.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_079",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "The ______ of the moon on the river never fails to amaze us.",
+    "options": {
+      "A": "glimmer",
+      "B": "plethora",
+      "C": "panacea",
+      "D": "garrulity"
+    },
+    "correctAnswer": "A",
+    "explanation": "‘Glimmer’ means a faint or wavering light.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_080",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "Nuclear energy is ______ dangerous to be used widely.",
+    "options": {
+      "A": "so",
+      "B": "such",
+      "C": "too",
+      "D": "that"
+    },
+    "correctAnswer": "C",
+    "explanation": "The pattern is ‘too + adjective + to-infinitive’.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_081",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "Arriving late at a meeting is rude, and shows ______ other people's time.",
+    "options": {
+      "A": "a lack of respect",
+      "B": "a lack of respect for",
+      "C": "insult",
+      "D": "carelessness"
+    },
+    "correctAnswer": "B",
+    "explanation": "The correct collocation is ‘a lack of respect for’.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_082",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "If his friend had not helped him, Arif ______ it really difficult to complete the assignment.",
+    "options": {
+      "A": "would have to find",
+      "B": "might have done",
+      "C": "would have found",
+      "D": "might not have done"
+    },
+    "correctAnswer": "C",
+    "explanation": "Third conditional uses ‘would have + past participle’ in the main clause.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_083",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "For myself, I chose the cheapest dish on the menu ______ a mutton chop.",
+    "options": {
+      "A": "and that was",
+      "B": "but it was",
+      "C": "likely",
+      "D": "for example"
+    },
+    "correctAnswer": "A",
+    "explanation": "‘And that was’ introduces the specific dish chosen.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_084",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "Rahat will be going to the US, ______ she?",
+    "options": {
+      "A": "isn't",
+      "B": "won't",
+      "C": "can't",
+      "D": "didn't"
+    },
+    "correctAnswer": "B",
+    "explanation": "The tag for ‘will’ is ‘won’t’.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_085",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "Those who are vulnerable are",
+    "options": {
+      "A": "aggressive and uncooperative",
+      "B": "need to be treated in intensive care units",
+      "C": "guilty of a crime",
+      "D": "susceptible to injury or disease"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘Vulnerable’ means susceptible to harm, injury, or disease.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_086",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "Which of the following words has been properly spelled?",
+    "options": {
+      "A": "bizarre",
+      "B": "decidous",
+      "C": "cemetry",
+      "D": "lias ion"
+    },
+    "correctAnswer": "A",
+    "explanation": "‘Bizarre’ is correctly spelled; the others should be ‘deciduous’, ‘cemetery’, and ‘liaison’.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_087",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "What is the antonym of the word ‘pernicious’?",
+    "options": {
+      "A": "mellifluous",
+      "B": "onerous",
+      "C": "beneficial",
+      "D": "spurious"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘Pernicious’ means harmful; its antonym is ‘beneficial’.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_088",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "She says, “I had a headache yesterday.” Which is its indirect speech form?",
+    "options": {
+      "A": "She said she had a headache the day before yesterday.",
+      "B": "She says that she had a headache yesterday.",
+      "C": "She says that she has a headache the previous day.",
+      "D": "She said that she was having a headache the day before yesterday."
+    },
+    "correctAnswer": "B",
+    "explanation": "With present-tense reporting verb ‘says’, the tense and time expression remain unchanged.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_089",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "Identify the sentence with correct punctuation marks:",
+    "options": {
+      "A": "“Yes” Jim said to Della, “I'll be home by ten.”",
+      "B": "“Yes Jim said to Della, I'll be home by ten”.",
+      "C": "“Yes, Jim said to Della, “I'll be home by ten.”",
+      "D": "“Yes,” Jim said to Della, “I'll be home by ten.”"
+    },
+    "correctAnswer": "D",
+    "explanation": "The quoted opening word takes a comma inside the quotation marks, and the direct speech is enclosed correctly.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2022_23_090",
+    "year": "2022-2023",
+    "subject": "english",
+    "question": "Which of the following is not a synonym for ‘speculate’?",
+    "options": {
+      "A": "guess",
+      "B": "figure out",
+      "C": "wonder",
+      "D": "abstain"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘Abstain’ means to refrain, not to speculate.",
+    "source": "Dhaka University A (Ka) Unit 2022-2023",
+    "difficulty": "medium",
+    "optionExplanations": {}
   }
 ]
