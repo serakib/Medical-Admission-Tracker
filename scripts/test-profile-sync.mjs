@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 
 const root = new URL('../', import.meta.url);
 const [backend, globalLeague, profileUi, app, driveBridge] = await Promise.all([
@@ -140,6 +141,30 @@ const drivePreviewEnd = driveBridge.indexOf('\\nfunction MAT_driveSyncNow()', dr
 assert.ok(drivePreviewStart >= 0 && drivePreviewEnd > drivePreviewStart, 'Drive sync must expose a read-only preflight before writes.');
 const drivePreview = driveBridge.slice(drivePreviewStart, drivePreviewEnd);
 assert.ok(drivePreview.includes('readyToSync: readyToSync'), 'Drive preview must provide an explicit readiness gate.');
+assert.ok(drivePreview.includes('MAT_driveSyncValidateRows_'), 'Drive preview must run the same row transformations as the write path.');
+assert.ok(drivePreview.includes('validationErrors:'), 'Drive preview must report row numbers and validation reasons.');
+assert.ok(drivePreview.includes('!invalidStudents && !invalidAdmins && !invalidPremium'), 'Any invalid row must block Drive sync readiness.');
+const driveValidationHarness = runInNewContext(driveBridge + '\\n;({ validate: MAT_driveSyncValidateRows_, profile: MAT_driveSyncProfile_, admin: MAT_driveSyncAdmin_, premium: MAT_driveSyncPremium_ })');
+const invalidStudentRows = driveValidationHarness.validate([
+  { _rowNumber: 4, UserID: 'u1', AccountType: 'UNKNOWN' },
+  { _rowNumber: 7, UserID: 'u2', AccountType: 'REGISTERED', ProfileNoteExpiresAt: 'not-a-date' },
+  { _rowNumber: 9, UserID: '', AccountType: 'GUEST' }
+], 'UserID', row => {
+  const profile = driveValidationHarness.profile(row);
+  if (!['REGISTERED', 'GUEST'].includes(profile.account_type)) throw new Error('Invalid AccountType.');
+});
+assert.equal(invalidStudentRows.length, 3, 'Preview validator must reject invalid account types, malformed profile dates and missing IDs.');
+assert.equal(invalidStudentRows[1].rowNumber, 7, 'Preview validator must report the original sheet row number.');
+const invalidAdminRows = driveValidationHarness.validate([
+  { _rowNumber: 5, Email: 'admin@example.com', Role: 'OWNER' },
+  { _rowNumber: 8, Email: 'admin2@example.com', AddedAt: 'bad-date' }
+], 'Email', driveValidationHarness.admin);
+assert.equal(invalidAdminRows.length, 2, 'Preview validator must reject invalid admin roles and dates.');
+const invalidPremiumRows = driveValidationHarness.validate([
+  { _rowNumber: 6, UserID: 'u3', Status: 'PENDING' },
+  { _rowNumber: 10, UserID: 'u4', GrantedAt: 'bad-date' }
+], 'UserID', driveValidationHarness.premium);
+assert.equal(invalidPremiumRows.length, 2, 'Preview validator must reject invalid premium statuses and dates.');
 assert.ok(drivePreview.includes('duplicateStudentIds'), 'Drive preview must detect duplicate canonical Student IDs.');
 assert.ok(drivePreview.includes('duplicateAdminEmails'), 'Drive preview must detect duplicate admin emails.');
 assert.ok(drivePreview.includes('duplicatePremiumIds'), 'Drive preview must detect duplicate premium-access IDs.');
