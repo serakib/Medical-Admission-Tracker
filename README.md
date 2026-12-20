@@ -25,7 +25,7 @@ The repository has one existing stable backup branch. It has **not yet been sync
 - **Action required:** Synchronize this existing branch in place after reviewing the latest Main snapshot. Do not create another backup branch or delete any existing branch.
 - **Last recorded backup update:** 15 December 2026, 4:42:18 AM (Bangladesh Standard Time, UTC+06:00)
 - **Backup basis:** This is the last recorded snapshot only; it is behind the latest production deployment.
-- **Backend deployment note:** The repository contains Apps Script source version `2026.12.15.7`, but the live API health endpoint still reports `2026.12.15.5`. The newer Apps Script source is therefore included in this backup but is not yet confirmed as deployed to the existing Web App.
+- **Legacy backend note:** Any Apps Script version numbers in this old backup refer to the historical service only. The current production core API is Supabase `mat-api` version `2026.12.21.7`; Apps Script is not a core website runtime dependency.
 
 This is the repository's one stable backup branch. Update it in place when a newer website snapshot is selected; do not create additional backup branches. Refresh its update timestamp whenever the backup is replaced.
 
