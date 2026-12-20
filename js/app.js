@@ -243,7 +243,13 @@ class MedicalExamApp {
             '/more/contact': { action: 'contact' },
             '/more/admin-management': { action: 'admin-management' }
         };
-        const preparationPathRoute = preparationPathRoutes[preparationPath] || null;
+        const previousYearPathMatch = preparationPath.match(/^\\/exams\\/previous-year-questions\\/(medical|dhaka-university)(?:\\/(\\d{4}-\\d{4}))?$/);
+        const previousYearPathRoute = previousYearPathMatch ? {
+            action: 'previous',
+            category: previousYearPathMatch[1] === 'medical' ? 'medical' : 'du-ka',
+            year: previousYearPathMatch[2] || null
+        } : null;
+        const preparationPathRoute = preparationPathRoutes[preparationPath] || previousYearPathRoute;
         const studyView = preparationParams.get('mat-view') || preparationPathRoute?.view;
         const studyCategory = preparationParams.get('mat-category') || preparationPathRoute?.category;
         const studyYear = preparationParams.get('mat-year');
@@ -1285,7 +1291,16 @@ class MedicalExamApp {
         if (!route) return;
         switch (route.action) {
             case 'model-test': this.setupExamQuick('model'); break;
-            case 'previous': this.showPreviousYears(); break;
+            case 'previous':
+                this.showPreviousYears();
+                if (route.category) {
+                    this.__initialQuestionBankPromise?.then(() => {
+                        this.previousCategory = route.category;
+                        this.renderPreviousYearList();
+                        if (route.year) this.selectPreviousYear(route.year, false);
+                    }).catch(error => console.error('Previous-year route load failed:', error));
+                }
+                break;
             case 'leaderboard': this.openLeaderboard(); break;
             case 'notifications': this.triggerAppControl('#mat-notifications-nav'); break;
             case 'view': this.showView(route.view); break;
