@@ -294,42 +294,49 @@ class MedicalExamApp {
 
     async loadQuestionBank({ forceNetwork = false } = {}) {
         const controller = new AbortController();
-        // Keep the timeout active through response.json(); fetch() alone only covers
-        // receiving the response headers, not necessarily reading the response body.
-        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        // Keep the timeout active through both response bodies, not only fetch headers.
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
 
-        try {
+        const fetchDataset = async (path, required) => {
             const requestHeaders = { 'Accept': 'application/json' };
             if (forceNetwork) requestHeaders['X-MAT-Background-Refresh'] = '1';
-            const response = await fetch('./data/questions.json', {
+            const response = await fetch(path, {
                 cache: forceNetwork ? 'no-store' : 'default',
                 headers: requestHeaders,
                 signal: controller.signal
             });
-
             if (!response.ok) {
-                throw new Error(`questions.json (${response.status})`);
+                if (!required && response.status === 404) return [];
+                throw new Error(`${path} (${response.status})`);
             }
-
             const raw = await response.json();
-            if (!Array.isArray(raw)) {
-                throw new Error('questions.json must contain a JSON array.');
-            }
+            if (!Array.isArray(raw)) throw new Error(`${path} must contain a JSON array.`);
+            return raw;
+        };
 
-            const normalized = raw.map((q, index) => this.normalizeQuestion(q, index))
-                .filter(Boolean);
+        try {
+            const [medicalRaw, duKaRaw] = await Promise.all([
+                fetchDataset('./data/questions.json', true),
+                fetchDataset('./data/du-ka-questions.json', false)
+            ]);
+            const medical = medicalRaw.map((q, index) => this.normalizeQuestion(q, index))
+                .filter(Boolean)
+                .map(q => ({ ...q, category: 'medical' }));
+            const duKa = duKaRaw.map((q, index) => this.normalizeQuestion(q, medical.length + index))
+                .filter(Boolean)
+                .map(q => ({ ...q, category: 'du-ka' }));
 
-            if (!normalized.length) {
-                throw new Error('No valid questions were found in questions.json.');
-            }
+            if (!medical.length) throw new Error('No valid Medical questions were found in questions.json.');
 
-            this.questionBank = normalized;
+            this.medicalQuestionBank = medical;
+            this.duKaQuestionBank = duKa;
+            this.questionBank = [...medical, ...duKa];
             this.questionsLoaded = true;
             this.populateYearFilter();
             this.populateQuestionBankYearFilter();
         } catch (error) {
             if (controller.signal.aborted) {
-                throw new Error('Question Bank is taking longer than 15 seconds to load. Check your connection and the questions.json response.');
+                throw new Error('Question Bank is taking longer than 20 seconds to load. Check your connection and both question data responses.');
             }
             throw error;
         } finally {
