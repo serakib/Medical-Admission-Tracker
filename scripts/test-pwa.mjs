@@ -213,8 +213,8 @@ for (const route of [
 ]) {
   assert.ok(worker.includes("'" + route + "'"), 'Preparation route must be precached for offline navigation: ' + route);
 }
-assert.ok(html.includes('<base href="/">'), 'Main app assets must resolve from the root on deep Preparation URLs.');
-assert.ok(offline.includes('<base href="/">'), 'Offline app assets must resolve from the root on deep Preparation URLs.');
+assert.ok(html.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Main app assets must resolve from the root on deep Preparation URLs.');
+assert.ok(offline.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Offline app assets must resolve from the root on deep Preparation URLs.');
 assert.ok(redirects.includes('/preparation/admission/medical/ /index.html?mat-view=question-bank&mat-category=medical 200'),
   'The Medical Preparation URL must resolve directly to the existing Medical Question Bank.');
 assert.ok(redirects.includes('/preparation/admission/dhaka-university/a-unit/ /index.html?mat-view=question-bank&mat-category=du-ka 200'),
