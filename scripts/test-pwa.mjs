@@ -151,7 +151,7 @@ assert.match(globalLeague, /Do not paint a cached leaderboard as if it were curr
 assert.match(globalLeague, /Keep the skeleton visible while the latest server response is still pending/);
 assert.match(globalLeague, /Latest leaderboard data আসতে সময় লাগছে/);
 assert.match(globalLeague, /Leaderboard request timed out after 90 seconds/);
-assert.match(globalLeague, /পুরোনো ranking দেখানো হচ্ছে না/);
+assert.match(globalLeague, /Medical leaderboard data could not be verified/);
 assert.doesNotMatch(globalLeague, /Saved data দেখানো হচ্ছে/);
 assert.match(html, /data-loader-section="dashboard"/);
 assert.match(html, /data-loader-section="leaderboard"/);
