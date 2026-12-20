@@ -1186,6 +1186,11 @@ class MedicalExamApp {
         history.pushState({ app: true, matPreparationRoute: true, view, category }, '', normalizedPath);
     }
 
+    navigateHome() {
+        this.setPreparationRoute('/', 'home');
+        this.showView('home');
+    }
+
     navigatePreparationView(view) {
         const routes = {
             home: '/preparation/',
