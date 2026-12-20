@@ -396,6 +396,7 @@ class MedicalExamApp {
             subject,
             difficulty: String(q.difficulty || 'medium').toLowerCase().trim(),
             source,
+            category: String(q.category || q.examCategory || q.admissionCategory || '').trim() || null,
             year,
             question: questionText,
             question_bn: String(q.question_bn || '').trim() || null,
@@ -3624,7 +3625,7 @@ window.handleAccountDeletion = function() {
   };
   const durationFor = (count, ratio = 0.5) => Math.max(1, Math.round(Number(count || 0) * ratio));
   const modelCounts = [20, 30, 50, 75, 100];
-  const modelNoteText = count => 'Model Test: ' + count + ' marks · ' + count + ' questions · ' + durationFor(count, 0.6) + ' minutes (automatic) · Source: all Question Bank questions';
+  const modelNoteText = count => 'Model Test: ' + count + ' marks · ' + count + ' questions · ' + durationFor(count, 0.6) + ' minutes (automatic) · Source: selected admission category';
   const originalSetSetupQuestions = app.setSetupQuestions.bind(app);
   app.setSetupQuestions = function(count) {
     originalSetSetupQuestions(count);
