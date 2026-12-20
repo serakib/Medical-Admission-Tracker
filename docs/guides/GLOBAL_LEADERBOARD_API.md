@@ -1,6 +1,19 @@
-> **Current migration status (21 December 2026):** This document describes the legacy Apps Script API contract and remains useful for compatibility behavior. It is not the target architecture. The browser currently sends only non-Friends leaderboard reads and presence heartbeats through the Supabase Edge Function via the shared adapter; site Likes independently use Supabase. Friends and the registered/Guest profile, exam and reward flows still use Apps Script. Several corresponding Edge Function handlers exist but are not yet frontend cutovers. The last data audit found `mat_students` empty, so those handlers must not be activated until Students and identity data are imported and reconciled. See [the backend action migration inventory](../backend-action-migration-inventory.md) and [the free-tier architecture runbook](../free-tier-architecture.md).
+> **Status (21 December 2026):** This file is a historical Apps Script API contract for compatibility and data-reconciliation reference only. The production core website API now uses Supabase `mat-api` (last verified version `2026.12.21.7`). The browser does not fall back to Apps Script. Unsupported actions return HTTP 501 `FEATURE_NOT_MIGRATED`. Do not use the legacy deployment checklist below to troubleshoot current website availability. See [backend action inventory](../backend-action-migration-inventory.md), [architecture](../wiki/Architecture-and-Data.md) and [operations](../wiki/Deployment-and-Operations.md).
 
-# Medical Admission Tracker API
+# Legacy Medical Admission Tracker Apps Script API contract
+
+## Current production API
+
+- Supabase project: `fdxyuutghjhnwoyntbmi`
+- Edge Function: `mat-api`
+- Health endpoint: `https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api?action=health`
+- Last verified health: HTTP 200, database `ok`, API version `2026.12.21.7`.
+- Supported actions are listed in [backend action inventory](../backend-action-migration-inventory.md).
+
+## Historical Apps Script contract
+
+The remainder of this document records the old Apps Script + Google Sheets API behavior so existing data and business rules can be understood during a later migration. It does not describe the current frontend routing or promise that the legacy Web App is deployed/current.
+
 
 ## Architecture and source of truth
 
