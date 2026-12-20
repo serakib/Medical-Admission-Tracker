@@ -694,7 +694,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
         <div class="mat-entry-loader-features" aria-hidden="true"><span><i class="fa-solid fa-book-medical"></i> Question Bank</span><span><i class="fa-solid fa-clipboard-check"></i> Model Tests</span><span><i class="fa-solid fa-trophy"></i> Leaderboard</span></div>
         <div class="mat-entry-loader-progress">
           <div class="mat-entry-loader-track"><div id="mat-entry-loader-fill" class="mat-entry-loader-fill"></div></div>
-          <div class="mat-entry-loader-status"><i id="mat-entry-loader-icon" class="fa-solid fa-gear" aria-hidden="true"></i><span id="mat-entry-loader-status-text">Preparing your platform...</span></div>
+          <div class="mat-entry-loader-status"><i id="mat-entry-loader-icon" class="fa-solid fa-gear" aria-hidden="true"></i><span id="mat-entry-loader-status-text">Question Bank loading...</span></div>
           <div id="mat-entry-loader-percent" class="mat-entry-loader-percent">0%</div>
         </div>
       </div>
@@ -761,8 +761,14 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
           console.error('[Medical Admission Tracker] Startup error:',message);
         }
         window.MATInitialLoader={hide:function(){finish('Dashboard is ready...');}};
-        window.addEventListener('medical-app-ready',function(){
-          finish('Dashboard is ready...');
+        window.addEventListener('medical-initial-data-ready',function(event){
+          var ready=!!(event.detail&&event.detail.success);
+          if(status)status.textContent=ready?'Question Bank ready. Preparing your dashboard...':'Question Bank could not load. Preparing a retry option...';
+          if(icon)icon.className=ready?'fa-solid fa-circle-check':'fa-solid fa-triangle-exclamation';
+        },{once:true});
+        window.addEventListener('medical-app-ready',function(event){
+          var ready=!(event.detail&&event.detail.success===false);
+          finish(ready?'Question Bank ready. Dashboard is ready...':'Question Bank could not load. Please retry from Question Bank.');
         },{once:true});
         window.addEventListener('error',function(event){
           var source=String(event.filename||event.target&&event.target.src||'');
