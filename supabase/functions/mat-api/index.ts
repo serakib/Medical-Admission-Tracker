@@ -83,6 +83,23 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
   if (!privateFields) delete out.email;
   return out;
 }
+const LEGACY_REQUEST_TIMEOUT_MS = 9000;
+
+async function fetchLegacy(url: string, init: RequestInit) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), LEGACY_REQUEST_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error("Legacy Apps Script API timed out after " + LEGACY_REQUEST_TIMEOUT_MS + "ms.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function legacyFallback(request: Request, payload: Record<string, unknown>, action: string) {
   const incoming = new URL(request.url);
   let upstream = LEGACY_API;
@@ -90,10 +107,10 @@ async function legacyFallback(request: Request, payload: Record<string, unknown>
     const params = new URLSearchParams();
     for (const [key, value] of incoming.searchParams.entries()) params.set(key, value);
     upstream += "?" + params.toString();
-    const response = await fetch(upstream, { method: "GET", redirect: "follow", headers: { "Accept": "application/json,text/plain,*/*" } });
+    const response = await fetchLegacy(upstream, { method: "GET", redirect: "follow", headers: { "Accept": "application/json,text/plain,*/*" } });
     return new Response(response.body, { status: response.status, headers: { "Content-Type": response.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store" } });
   }
-  const response = await fetch(upstream, {
+  const response = await fetchLegacy(upstream, {
     method: "POST", redirect: "follow",
     headers: { "Content-Type": "text/plain;charset=utf-8", "Accept": "application/json,text/plain,*/*" },
     body: JSON.stringify(payload)
@@ -115,9 +132,35 @@ Deno.serve(async (request: Request) => {
 
     const action = String(payload.action || "health").trim();
     if (action === "health" || action === "capabilities") {
-      return json({ success: true, status: "ok", apiVersion: "2026.12.16.1",
+      let databaseStatus = "ok";
+      let databaseError = "";
+      let healthTimer: ReturnType<typeof setTimeout> | undefined;
+      try {
+        const probe = supabase.from("mat_system_state").select("state_key").limit(1);
+        const timedProbe = new Promise<{ data: null; error: Error }>(resolve => {
+          healthTimer = setTimeout(() => resolve({
+            data: null,
+            error: new Error("Database health check timed out.")
+          }), 4000);
+        });
+        const result = await Promise.race([probe, timedProbe]);
+        if (result.error) throw result.error;
+      } catch (error) {
+        databaseStatus = "unavailable";
+        databaseError = error instanceof Error ? error.message : "Database health check failed.";
+      } finally {
+        if (healthTimer) clearTimeout(healthTimer);
+      }
+      const healthy = databaseStatus === "ok";
+      return json({
+        success: healthy,
+        status: healthy ? "ok" : "degraded",
+        apiVersion: "2026.12.20.1",
         backend: "Supabase Postgres + Edge Functions",
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback"] }, 200, origin);
+        database: databaseStatus,
+        ...(databaseError ? { databaseError } : {}),
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback","bounded-legacy-fallback-timeout"]
+      }, healthy ? 200 : 503, origin);
     }
 
     if (action === "leaderboard" || action === "getLeaderboard") {
@@ -261,6 +304,7 @@ Deno.serve(async (request: Request) => {
     return new Response(body,{status:response.status,headers:{"Content-Type":response.headers.get("Content-Type") || "application/json", "Cache-Control":"no-store",...cors(origin)}});
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unexpected backend error.";
-    return json({ success:false,error:message },400,origin);
+    const status = /timed out after \\d+ms/i.test(message) ? 504 : 400;
+    return json({ success:false,error:message },status,origin);
   }
 });
