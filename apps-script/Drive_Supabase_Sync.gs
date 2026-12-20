@@ -310,11 +310,16 @@ function MAT_driveSyncVerify() {
   const premiumSourceRowsById = Object.create(null);
   MAT_driveSyncLatestBy_(premium, function(r) { return String(r.UserID || '').trim(); })
     .forEach(function(row) { premiumSourceRowsById[String(row.UserID || '').trim()] = Number(row._rowNumber || 0); });
+  const adminSourceRowsByEmail = Object.create(null);
+  MAT_driveSyncLatestBy_(admins, function(r) { return String(r.Email || '').trim().toLowerCase(); })
+    .forEach(function(row) { adminSourceRowsByEmail[String(row.Email || '').trim().toLowerCase()] = Number(row._rowNumber || 0); });
 
   const profileMissingRows = profileRows.missingKeys.map(function(key) { return profileSourceRowsById[key]; }).filter(Boolean);
   const premiumMissingRows = premiumRows.missingKeys.map(function(key) { return premiumSourceRowsById[key]; }).filter(Boolean);
+  const adminMissingRows = adminRows.missingKeys.map(function(key) { return adminSourceRowsByEmail[key]; }).filter(Boolean);
   const mismatchProfileRows = profileRows.mismatchedKeys.map(function(key) { return profileSourceRowsById[key]; }).filter(Boolean);
   const mismatchPremiumRows = premiumRows.mismatchedKeys.map(function(key) { return premiumSourceRowsById[key]; }).filter(Boolean);
+  const mismatchAdminRows = adminRows.mismatchedKeys.map(function(key) { return adminSourceRowsByEmail[key]; }).filter(Boolean);
 
   const issues = profileRows.missingKeys.length + profileRows.mismatchedKeys.length + profileRows.targetOnlyCount +
     adminRows.missingKeys.length + adminRows.mismatchedKeys.length + adminRows.targetOnlyUnexpectedCount +
@@ -346,6 +351,8 @@ function MAT_driveSyncVerify() {
     sourceRowsToReview: {
       missingStudents: profileMissingRows,
       mismatchedStudents: mismatchProfileRows,
+      missingPromoAdmins: adminMissingRows,
+      mismatchedPromoAdmins: mismatchAdminRows,
       missingPremiumNameAccess: premiumMissingRows,
       mismatchedPremiumNameAccess: mismatchPremiumRows
     },
@@ -358,9 +365,11 @@ function MAT_driveSyncVerify() {
       promoAdmins: adminRows.targetOnlyUnexpectedCount,
       premiumNameAccess: premiumRows.targetOnlyUnexpectedCount
     },
-    warnings: profileRows.targetOnlyCount
-      ? ['Supabase contains profile rows not present in the current Students sheet. They were not deleted; review them manually.']
-      : [],
+    warnings: [
+      profileRows.targetOnlyCount ? 'Supabase contains profile rows not present in the current Students sheet. They were not deleted; review them manually.' : null,
+      adminRows.targetOnlyUnexpectedCount ? 'Supabase contains admin mirror rows not present in Drive that are not marked REMOVED.' : null,
+      premiumRows.targetOnlyUnexpectedCount ? 'Supabase contains premium mirror rows not present in Drive that are not marked REVOKED.' : null
+    ].filter(Boolean),
     note: 'This compares the current sheet snapshot with current Supabase rows. It does not repair differences or modify any records.'
   };
 }
