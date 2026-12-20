@@ -3151,6 +3151,17 @@ main > .view-section.hidden { display: none !important; }
   }
 }
 </style>
-<script>window.MAT_OFFLINE_ENTRY = true;</script>
+<script>
+  window.MAT_OFFLINE_ENTRY = true;
+  // Offline entry must never keep students behind a full-screen loader when
+  // remote integrations are unavailable; the app remains usable with cached data.
+  window.setTimeout(function () {
+    var loader = document.getElementById('mat-initial-entry-loader');
+    if (!loader) return;
+    var status = document.getElementById('mat-entry-loader-status-text');
+    if (status) status.textContent = 'Offline mode ready. Some online features may continue loading.';
+    loader.remove();
+  }, 12000);
+</script>
 </body>
 </html>
