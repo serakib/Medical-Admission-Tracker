@@ -862,6 +862,23 @@ function matRegisterUser_(p) {
 }
 
 function matVerifyFirebaseIdToken_(idToken) {
+  idToken = String(idToken || '').trim();
+  if (!idToken) throw new Error('Firebase ID token is required.');
+
+  // A verified Firebase ID token is immutable. Reuse its verified identity for
+  // a short window so every profile/progress/presence action does not spend
+  // another Apps Script UrlFetch call on Identity Toolkit.
+  var verificationCache = null;
+  var verificationCacheKey = 'MAT_FB_VERIFIED_V1_' + matSha256_(idToken);
+  try {
+    verificationCache = CacheService.getScriptCache();
+    var cachedUser = verificationCache.get(verificationCacheKey);
+    if (cachedUser) {
+      var parsedUser = JSON.parse(cachedUser);
+      if (parsedUser && parsedUser.localId && parsedUser.disabled !== true) return parsedUser;
+    }
+  } catch (_) {}
+
   const apiKey = matScriptProperty_('FIREBASE_API_KEY');
   if (!apiKey) throw new Error('Script Property FIREBASE_API_KEY is not configured.');
   const url = 'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + encodeURIComponent(apiKey);
@@ -879,6 +896,9 @@ function matVerifyFirebaseIdToken_(idToken) {
   }
   const user = body.users[0];
   if (!user.localId || user.disabled === true) throw new Error('Firebase account is invalid or disabled.');
+  try {
+    if (verificationCache) verificationCache.put(verificationCacheKey, JSON.stringify(user), 60);
+  } catch (_) {}
   return user;
 }
 
