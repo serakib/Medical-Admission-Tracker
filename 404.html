@@ -797,7 +797,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
         var minimumDisplayMs=700, startedAt=Date.now(), finished=false, finishTimer=0, progressTimer=0, startupFailsafeTimer=0;
-        var silentRouteRefresh=false, sectionStates=Object.create(null), sectionStartedAt=Object.create(null), displayedProgress=0;
+        var silentRouteRefresh=false, sectionStates=Object.create(null), sectionStartedAt=Object.create(null), displayedProgress=0, lastStatusRotationAt=0, statusRotationIndex=0;
         var failureQueue=[], failureNoticeActive=false, failureNoticeTimer=0, sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
         try{silentRouteRefresh=sessionStorage.getItem('mat-silent-route-refresh')==='1';if(silentRouteRefresh)sessionStorage.removeItem('mat-silent-route-refresh');}catch(_){}
         if(silentRouteRefresh&&overlay){overlay.remove();overlay=null;}
@@ -820,8 +820,21 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           if(fill)fill.style.width=displayedProgress.toFixed(1)+'%';
           if(percent)percent.textContent=Math.floor(displayedProgress)+'%';
           if(status){
-            var active=keys.find(function(k){return sectionStates[k]==='loading';});
-            status.textContent=active?('Loading '+sectionNames[active]+'...'):(allSettled?'Checking final app state...':'Preparing essential website data...');
+            var activeKeys=keys.filter(function(k){return sectionStates[k]==='loading';});
+            var active='';
+            if(activeKeys.length){
+              var nowForStatus=Date.now();
+              if(activeKeys.length===1){statusRotationIndex=0;active=activeKeys[0];}
+              else{
+                if(nowForStatus-lastStatusRotationAt>=1400){statusRotationIndex=(statusRotationIndex+1)%activeKeys.length;lastStatusRotationAt=nowForStatus;}
+                statusRotationIndex=statusRotationIndex%activeKeys.length;
+                active=activeKeys[statusRotationIndex];
+              }
+              status.textContent=sectionNames[active]+' loading...';
+            }else{
+              statusRotationIndex=0;
+              status.textContent=allSettled?'Checking final app state...':'Preparing essential website data...';
+            }
           }
         }
         function setSection(id,state,message){
