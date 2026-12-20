@@ -409,7 +409,7 @@ class MedicalExamApp {
             }
             return this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== 'visitor' });
         }, 15000);
-        const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise);
+        const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise, 25000);
         const leaderboardPromise = runSection('leaderboard', async () => {
             const result = await this.__initialLeaderboardPromise;
             if (result === false || result == null || result?.__initialLoadFailed) {
