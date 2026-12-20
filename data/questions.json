@@ -13072,9 +13072,15 @@
       "D": "ড. মজিদ খান শিক্ষা কমিশন"
     },
     "correctAnswer": "C",
-    "explanation": "বাংলাদেশের প্রথম শিক্ষা কমিশন হলো ১৯৭২ সালে গঠিত 'ড. কুদরত-এ-খুদা শিক্ষা কমিশন'।",
+    "explanation": "বাংলাদেশ স্বাধীন হওয়ার পর ১৯৭২ সালে ড. কুদরত-এ-খুদার নেতৃত্বে প্রথম শিক্ষা কমিশন গঠিত হয়; কমিশনটি জাতীয় শিক্ষা ব্যবস্থার নীতিগত রূপরেখা প্রণয়ন করে।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "ড. মফিজ উদ্দিন আহমদের নেতৃত্বাধীন কমিশন বাংলাদেশের প্রথম স্বাধীনতা-পরবর্তী শিক্ষা কমিশন নয়।",
+      "B": "ড. এম শামসুল হক পরবর্তী শিক্ষা কমিশনের সঙ্গে যুক্ত; প্রথমটি কুদরত-এ-খুদা কমিশন।",
+      "C": "১৯৭২ সালের প্রথম শিক্ষা কমিশনটি ড. কুদরত-এ-খুদার নেতৃত্বে গঠিত হয়।",
+      "D": "ড. মজিদ খান শিক্ষা নীতির সঙ্গে যুক্ত হলেও প্রথম শিক্ষা কমিশনের সভাপতি নন।"
+    }
   },
   {
     "id": "gk_47",
@@ -13088,9 +13094,15 @@
       "D": "রাঙ্গামাটি ও নারায়ণগঞ্জ"
     },
     "correctAnswer": "D",
-    "explanation": "বাংলাদেশের আয়তনে বৃহত্তম জেলা রাঙ্গামাটি এবং ক্ষুদ্রতম জেলা নারায়ণগঞ্জ।",
+    "explanation": "আয়তনের হিসাবে রাঙামাটি বাংলাদেশের বৃহত্তম জেলা এবং নারায়ণগঞ্জ ক্ষুদ্রতম জেলা। আয়তন ও জনসংখ্যার ক্রম আলাদা বিষয়।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "ঢাকা ও বগুড়া বৃহত্তম-ক্ষুদ্রতম জেলার জুটি নয়।",
+      "B": "নোয়াখালী ও সাতক্ষীরা প্রদত্ত দুই প্রান্তের জেলা নয়।",
+      "C": "চট্টগ্রাম বড় জেলা হলেও আয়তনে রাঙামাটি সবচেয়ে বড়; পঞ্চগড় সবচেয়ে ছোট নয়।",
+      "D": "রাঙামাটি বৃহত্তম এবং নারায়ণগঞ্জ ক্ষুদ্রতম—এটাই আয়তনভিত্তিক সঠিক জুটি।"
+    }
   },
   {
     "id": "gk_48",
@@ -13104,9 +13116,15 @@
       "D": "১০ জানুয়ারি ২০২০"
     },
     "correctAnswer": "D",
-    "explanation": "বঙ্গবন্ধুর স্বদেশ প্রত্যাবর্তন দিবস ১০ জানুয়ারি ২০২০ তারিখ থেকে মুজিব বর্ষের ক্ষণ গণনা শুরু হয়।",
+    "explanation": "মুজিব বর্ষের ক্ষণগণনা ১০ জানুয়ারি ২০২০, বঙ্গবন্ধুর স্বদেশ প্রত্যাবর্তন দিবস থেকে শুরু হয়; আনুষ্ঠানিক বর্ষপালন ছিল ২০২০–২০২১ সময়জুড়ে।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "২৫ মার্চ ২০২০ ক্ষণগণনা শুরুর তারিখ নয়।",
+      "B": "১ জানুয়ারি ২০২০ থেকে ক্ষণগণনা শুরু হয়নি।",
+      "C": "১৭ জানুয়ারি ২০২০-ও নির্ধারিত শুরুর তারিখ নয়।",
+      "D": "১০ জানুয়ারি ২০২০ বঙ্গবন্ধুর স্বদেশ প্রত্যাবর্তন দিবসে ক্ষণগণনা শুরু হয়।"
+    }
   },
   {
     "id": "gk_49",
@@ -13120,9 +13138,15 @@
       "D": "১৪ আগস্ট ২০১০"
     },
     "correctAnswer": "D",
-    "explanation": "২০০-১০ সালের ১৪ আগস্ট ঢাকা বিশ্ববিদ্যালয় কর্তৃপক্ষ বঙ্গবন্ধুর বহিষ্কারাদেশ আনুষ্ঠানিকভাবে প্রত্যাহার করে নেয়।",
+    "explanation": "ঢাকা বিশ্ববিদ্যালয় ২০১০ সালের ১৪ আগস্ট বঙ্গবন্ধু শেখ মুজিবুর রহমানের বহিষ্কারাদেশ প্রত্যাহারের সিদ্ধান্ত নেয়। আগের ব্যাখ্যায় থাকা সাল-সংক্রান্ত টাইপো সংশোধন করা হয়েছে।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "optionExplanations": {
+      "A": "৭ মার্চ ২০১০ তারিখটি এ সিদ্ধান্তের তারিখ নয়।",
+      "B": "১৭ মার্চ বঙ্গবন্ধুর জন্মদিন; সিদ্ধান্তের তারিখ ১৪ আগস্ট ২০১০।",
+      "C": "১৫ আগস্ট জাতীয় শোক দিবস; বিশ্ববিদ্যালয়ের সিদ্ধান্তের তারিখ ১৪ আগস্ট ২০১০।",
+      "D": "১৪ আগস্ট ২০১০ ঢাকা বিশ্ববিদ্যালয় বহিষ্কারাদেশ প্রত্যাহার করে।"
+    }
   },
   {
     "id": "gk_50",
@@ -13136,9 +13160,15 @@
       "D": "দি নিউজউইক"
     },
     "correctAnswer": "D",
-    "explanation": "মার্কিন যুক্তরাষ্ট্রের 'নিউজউইক' (Newsweek) পত্রিকা ১৯৭১ সালের ৫ এপ্রিল সংখ্যায় বঙ্গবন্ধুকে 'Poet of Politics' বা রাজনীতির কবি হিসেবে আখ্যায়িত করে।",
+    "explanation": "Newsweek ১৯৭১ সালের ৫ এপ্রিল সংখ্যায় শেখ মুজিবুর রহমানকে 'Poet of Politics' হিসেবে বর্ণনা করে—এটি আন্তর্জাতিক সংবাদমাধ্যমে প্রচলিত ঐতিহাসিক উল্লেখ।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "The Times নয়; এই উপাধিটি Newsweek-এর সঙ্গে যুক্ত।",
+      "B": "The Hindu নয়; প্রচলিত সূত্রে Newsweek-এর ১৯৭১ সালের সংখ্যায় উপাধিটি ব্যবহৃত হয়।",
+      "C": "Chicago Post নয়; সঠিক পত্রিকা Newsweek।",
+      "D": "Newsweek পত্রিকা 'Poet of Politics' উপাধিটি ব্যবহার করেছিল।"
+    }
   },
   {
     "id": "gk_51",
@@ -13152,9 +13182,15 @@
       "D": "আট"
     },
     "correctAnswer": "C",
-    "explanation": "বাংলাদেশের মূল সংবিধানের মূলনীতি ৪টি: জাতীয়তাবাদ, সমাজতন্ত্র, গণতন্ত্র ও ধর্মনিরপেক্ষতা।",
+    "explanation": "বাংলাদেশের সংবিধানের মূল চার রাষ্ট্রীয় মূলনীতি হলো জাতীয়তাবাদ, সমাজতন্ত্র, গণতন্ত্র ও ধর্মনিরপেক্ষতা।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "মূলনীতির সংখ্যা দশ নয়; সংবিধানের ১৯৭২ সালের মূল পাঠে চারটি মূলনীতি ছিল।",
+      "B": "ছয়টি নয়; চারটি মূলনীতি নির্ধারিত।",
+      "C": "চারটি—জাতীয়তাবাদ, সমাজতন্ত্র, গণতন্ত্র ও ধর্মনিরপেক্ষতা।",
+      "D": "আটটি নয়; মূল রাষ্ট্রীয় মূলনীতি চারটি।"
+    }
   },
   {
     "id": "gk_52",
@@ -13168,9 +13204,15 @@
       "D": "মহাত্মা গান্ধী"
     },
     "correctAnswer": "C",
-    "explanation": "দক্ষিণ আফ্রিকার মহান নেতা নেলসন ম্যান্ডেলা এই উক্তিটি করেছিলেন।",
+    "explanation": "৭ মার্চের ভাষণকে স্বাধীনতার মূল দলিল হিসেবে অভিহিত করার উক্তিটি নেলসন ম্যান্ডেলার নামে প্রচলিত। উদ্ধৃতিটির নির্ভরযোগ্য মূল উৎস যাচাই করা প্রয়োজন; পরীক্ষার প্রচলিত উত্তর C।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "চে গুয়েভারা এ উক্তির প্রচলিত বক্তা নন।",
+      "B": "মোস্তফা কামাল আতাতুর্কের সঙ্গে উক্তিটি যুক্ত নয়।",
+      "C": "প্রচলিত উত্তর নেলসন ম্যান্ডেলা; তবে উদ্ধৃতিটির প্রাথমিক উৎস স্পষ্টভাবে যাচাইযোগ্য নয়।",
+      "D": "মহাত্মা গান্ধী এ উক্তির প্রচলিত বক্তা নন।"
+    }
   },
   {
     "id": "gk_53",
@@ -13184,9 +13226,15 @@
       "D": "রায়েরবাজার"
     },
     "correctAnswer": "C",
-    "explanation": "১৯৭১ সালের ২০ মে খুলনার ডুমুরিয়া উপজেলার চুকনগরে বাংলাদেশের একক বৃহত্তম গণহত্যাটি ঘটেছিল।",
+    "explanation": "১৯৭১ সালের মুক্তিযুদ্ধকালে খুলনার ডুমুরিয়া উপজেলার চুকনগরে পাকিস্তানি বাহিনীর হত্যাযজ্ঞ সংঘটিত হয়; বাংলাদেশের ইতিহাসে স্থানটি বড় গণহত্যার স্মৃতিবাহী।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "আসামদিয়া ১৯৭১ সালের চুকনগর হত্যাযজ্ঞের স্থান নয়।",
+      "B": "মোহাম্মদপুরের বিধবাপল্লী আলাদা ঐতিহাসিক স্মৃতিস্থল; প্রশ্নে চুকনগর ঘটনার কথা।",
+      "C": "চুকনগর, ডুমুরিয়া, খুলনা—১৯৭১ সালের বৃহৎ হত্যাযজ্ঞের ঐতিহাসিক স্থান।",
+      "D": "রায়েরবাজার বধ্যভূমি ১৯৭১ সালের আরেকটি গুরুত্বপূর্ণ স্মৃতিস্থল; চুকনগর ঘটনার স্থান নয়।"
+    }
   },
   {
     "id": "gk_54",
@@ -13200,9 +13248,15 @@
       "D": "২ এপ্রিল ১৯৭১"
     },
     "correctAnswer": "A",
-    "explanation": "১৯৭১ সালের ২ মার্চ ঢাকা বিশ্ববিদ্যালয়ের বটতলায় আ স ম আবদুর রব প্রথম স্বাধীন বাংলাদেশের পতাকা উত্তোলন করেন।",
+    "explanation": "স্বাধীন বাংলাদেশের পতাকা প্রথম উত্তোলন করা হয় ২ মার্চ ১৯৭১ ঢাকা বিশ্ববিদ্যালয়ের কলাভবন-সংলগ্ন বটতলায়; আ স ম আবদুর রব পতাকা উত্তোলন করেন।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "২ মার্চ ১৯৭১ প্রথম পতাকা উত্তোলনের স্বীকৃত তারিখ।",
+      "B": "২ জানুয়ারি ১৯৭১ নয়; তখন এ ঘটনা ঘটেনি।",
+      "C": "২ আগস্ট ১৯৭১ নয়; পতাকা প্রথম উত্তোলন মার্চে।",
+      "D": "২ এপ্রিল ১৯৭১ নয়; তারিখটি ২ মার্চ ১৯৭১।"
+    }
   },
   {
     "id": "gk_55",
@@ -13216,9 +13270,15 @@
       "D": "চট্টগ্রামের কালুরঘাট বেতার কেন্দ্র"
     },
     "correctAnswer": "D",
-    "explanation": "এম এ হান্নান ২৬ মার্চ ১৯৭১ সালে চট্টগ্রাম কালুরঘাট স্বাধীন বাংলা বেতার কেন্দ্র থেকে বঙ্গবন্ধুর পক্ষে স্বাধীনতার ঘোষণাপত্র পাঠ করেন।",
+    "explanation": "এম এ হান্নান ২৬ মার্চ ১৯৭১ চট্টগ্রামের কালুরঘাট বেতার কেন্দ্র থেকে বঙ্গবন্ধুর পক্ষে স্বাধীনতার ঘোষণা পাঠ করেন।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "আগ্রাবাদ কেন্দ্র নয়; ঘোষণাপাঠের সঙ্গে কালুরঘাট বেতার কেন্দ্র যুক্ত।",
+      "B": "ঢাকার বেতার কেন্দ্র থেকে এম এ হান্নানের প্রথম পাঠ হয়নি।",
+      "C": "রামগড় ত্রিপুরায়; প্রথম ঘোষণাপাঠের স্থান নয়।",
+      "D": "চট্টগ্রামের কালুরঘাট স্বাধীন বাংলা বেতার কেন্দ্র থেকেই এম এ হান্নান ঘোষণাটি পাঠ করেন।"
+    }
   },
   {
     "id": "eng_114",
@@ -13232,9 +13292,15 @@
       "D": "Philanthropic and Pessimistic"
     },
     "correctAnswer": "B",
-    "explanation": "'Acclimatize' এবং 'Accustom' উভয় শব্দের অর্থই খাপ খাইয়ে নেওয়া বা অভ্যস্ত হওয়া।",
+    "explanation": "'Acclimatize' মানে নতুন জলবায়ু/পরিবেশের সঙ্গে খাপ খাওয়ানো; 'accustom' মানে অভ্যস্ত করা/হওয়া। প্রসঙ্গভেদে দুটির অর্থ কাছাকাছি।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Clutter মানে এলোমেলো জিনিসের স্তূপ; consistent মানে সামঞ্জস্যপূর্ণ—সমার্থক নয়।",
+      "B": "Acclimatize ও accustom উভয়ই অভ্যস্ত হওয়া/পরিবেশের সঙ্গে মানিয়ে নেওয়া বোঝায়।",
+      "C": "Apartheid বর্ণবৈষম্যমূলক ব্যবস্থা; apprehend মানে গ্রেপ্তার করা/বুঝতে পারা।",
+      "D": "Philanthropic মানে পরোপকারী; pessimistic মানে নৈরাশ্যবাদী—বিপরীতধর্মী।"
+    }
   },
   {
     "id": "eng_115",
@@ -13248,9 +13314,15 @@
       "D": "to"
     },
     "correctAnswer": "C",
-    "explanation": "কোনো ঘটনার খবর বা ফলাফলে আনন্দিত হওয়া বোঝাতে Appropriate Preposition 'glad at' ব্যবহৃত হয়।",
+    "explanation": "'Glad at' কোনো ঘটনা বা ফলাফলে আনন্দিত হওয়া বোঝাতে ব্যবহৃত হতে পারে; আরও স্বাভাবিকভাবে 'glad about your result' বলা যায়। প্রদত্ত বিকল্পে C পরীক্ষার প্রত্যাশিত উত্তর।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "'Glad of' সাধারণত কোনো কিছুর জন্য কৃতজ্ঞ/সন্তুষ্ট অর্থে সম্ভব, তবে এখানে কম স্বাভাবিক।",
+      "B": "'Glad for you' ব্যক্তির সাফল্যে তার জন্য আনন্দিত হওয়া বোঝায়; বাক্যের 'your result' এর আগে glad at-ও ব্যবহৃত হয়।",
+      "C": "'Glad at' কোনো ঘটনা/খবরে আনন্দ প্রকাশ করতে পারে; বিকল্পের মধ্যে এটি প্রত্যাশিত।",
+      "D": "'Glad to' সাধারণত infinitive বা ব্যক্তির সঙ্গে 'glad to meet you'—এখানে noun phrase result-এর আগে নয়।"
+    }
   },
   {
     "id": "eng_116",
@@ -13264,9 +13336,15 @@
       "D": "Abhor"
     },
     "correctAnswer": "D",
-    "explanation": "'Laud' অর্থ প্রশংসা করা, আর 'Abhor' অর্থ তীব্র ঘৃণা করা। তাই এটি 'Laud'-এর বিপরীত শব্দ।",
+    "explanation": "'Laud' মানে উচ্চ প্রশংসা করা; 'abhor' মানে ঘৃণা করা, তাই অর্থগতভাবে বিপরীত।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Adore মানে গভীর ভালোবাসা/প্রশংসা করা; laud-এর কাছাকাছি, antonym নয়।",
+      "B": "Inept মানে অদক্ষ; laud-এর বিপরীতার্থক নয়।",
+      "C": "Latch মানে আটকানো/কবজা; laud-এর সঙ্গে অর্থগত সম্পর্ক নেই।",
+      "D": "Abhor মানে ঘৃণা করা; laud-এর প্রশংসা করার বিপরীত ভাব প্রকাশ করে।"
+    }
   },
   {
     "id": "eng_117",
@@ -13280,9 +13358,15 @@
       "D": "Doe"
     },
     "correctAnswer": "C",
-    "explanation": "'Bee' (স্ত্রী মৌমাছি)-এর Masculine gender হলো 'Drone' (পুরুষ মৌমাছি)।",
+    "explanation": "মৌমাছির পুরুষ সদস্যকে drone বলা হয়; কর্মী ও রানি মৌমাছি স্ত্রী।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Drake হলো পুরুষ হাঁস; মৌমাছির পুরুষ নয়।",
+      "B": "Dam হলো মা/স্ত্রী প্রাণী বোঝাতে ব্যবহৃত হয়; পুরুষ মৌমাছি নয়।",
+      "C": "Drone হলো পুরুষ মৌমাছি; এটি সঠিক শব্দ।",
+      "D": "Doe হলো হরিণ/খরগোশজাতীয় প্রাণীর স্ত্রী; পুরুষ মৌমাছি নয়।"
+    }
   },
   {
     "id": "eng_118",
@@ -13296,9 +13380,15 @@
       "D": "Normal"
     },
     "correctAnswer": "D",
-    "explanation": "'Bizarre' অর্থ অদ্ভুত বা অস্বাভাবিক, যার বিপরীত শব্দ হলো 'Normal' (স্বাভাবিক)।",
+    "explanation": "Bizarre মানে অদ্ভুত বা অস্বাভাবিক; এর বিপরীত normal, অর্থাৎ স্বাভাবিক।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Flexible মানে নমনীয়; bizarre-এর antonym নয়। প্রদত্ত বানান 'Fexible' ভুল।",
+      "B": "Horrible মানে ভয়াবহ/জঘন্য; bizarre-এর বিপরীত নয়।",
+      "C": "Messy মানে অগোছালো; অদ্ভুতের বিপরীত নয়।",
+      "D": "Normal অর্থ স্বাভাবিক; bizarre-এর সরাসরি বিপরীতার্থক।"
+    }
   },
   {
     "id": "eng_119",
@@ -13312,9 +13402,15 @@
       "D": "Sovreignty"
     },
     "correctAnswer": "B",
-    "explanation": "সার্বভৌমত্ব ইংরেজি শব্দের সঠিক বানানটি হলো 'Sovereignty'।",
+    "explanation": "Sovereignty (সার্বভৌমত্ব) হলো সঠিক বানান; sovereign শব্দের সঙ্গে -ty যোগে sovereignty হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Sovereinity ভুল বানান; 'i' অতিরিক্ত।",
+      "B": "Sovereignty সঠিক বানান।",
+      "C": "Sovreinty-তে 'e' ও 'i' অক্ষরের ক্রম ভুল।",
+      "D": "Sovreignty-তেও 'e' অনুপস্থিত/ক্রম ভুল; সঠিকটি sovereignty।"
+    }
   },
   {
     "id": "eng_120",
@@ -13328,9 +13424,15 @@
       "D": "long since"
     },
     "correctAnswer": "B",
-    "explanation": "দীর্ঘ সময় ধরে নির্দেশ করতে Present Perfect Tense-এ 'for a long time' ব্যবহৃত হয়।",
+    "explanation": "'For a long time' একটি সময়কাল বোঝায় এবং Present Perfect-এর সঙ্গে স্বাভাবিক: 'I have not heard from him for a long time.'",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "'Since long' মানক ইংরেজি নয়; since-এর পরে নির্দিষ্ট সময়বিন্দু লাগে।",
+      "B": "'For long' কিছু প্রসঙ্গে সম্ভব, কিন্তু এখানে স্বাভাবিক পূর্ণ phrase 'for a long time'।",
+      "C": "'Long since' অর্থ অনেক আগেই; এই বাক্যে চলমান সময়কাল বোঝায় না।",
+      "D": "'For a long time' সময়ের দৈর্ঘ্য প্রকাশ করে এবং বাক্যের সঙ্গে ব্যাকরণগতভাবে মানানসই।"
+    }
   },
   {
     "id": "eng_121",
@@ -13344,9 +13446,15 @@
       "D": "You must cut out your expenditure"
     },
     "correctAnswer": "B",
-    "explanation": "খরচ কমানো বোঝাতে সঠিক Phrase হলো 'cut down' (Cut down expenditure)।",
+    "explanation": "'Cut down expenditure' মানে ব্যয় কমানো; এই বাক্যে phrasal verb-টি সঠিক।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "'Cut off' মানে বিচ্ছিন্ন/বন্ধ করা; expenditure কমানোর স্বাভাবিক phrase নয়।",
+      "B": "'Cut down' ব্যয় বা পরিমাণ হ্রাস বোঝায়।",
+      "C": "'Cut up' মানে টুকরো করা; expenditure-এর সঙ্গে এ অর্থে ব্যবহৃত হয় না।",
+      "D": "'Cut out' মানে বাদ দেওয়া/বন্ধ করা; এখানে সাধারণভাবে ব্যয় কমানো বোঝাতে cut down উপযুক্ত।"
+    }
   },
   {
     "id": "eng_122",
@@ -13360,9 +13468,15 @@
       "D": "Adjective"
     },
     "correctAnswer": "D",
-    "explanation": "এখানে 'early' শব্দটি Noun 'riser'-কে মডিফাই করায় এটি একটি Adjective।",
+    "explanation": "'Early' এখানে 'riser' নামবাচক শব্দকে বর্ণনা করছে—কেমন riser? early riser। তাই adjective।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Adverb হলে এটি কোনো ক্রিয়া/বিশেষণকে modify করত; এখানে noun riser-কে modify করে।",
+      "B": "'Early' এখানে ক্রিয়া নয়; কোনো কাজ/অবস্থা প্রকাশ করছে না।",
+      "C": "'Early' এখানে noun নয়; এটি riser-এর বৈশিষ্ট্য প্রকাশ করছে।",
+      "D": "Noun-এর আগে বসে তার বৈশিষ্ট্য বর্ণনা করায় early adjective।"
+    }
   },
   {
     "id": "eng_123",
@@ -13376,9 +13490,15 @@
       "D": "look to"
     },
     "correctAnswer": "C",
-    "explanation": "অভিধানে কোনো শব্দের অর্থ খোঁজা বোঝাতে Phrase 'look up' ব্যবহৃত হয়।",
+    "explanation": "অভিধানে শব্দের অর্থ খুঁজতে 'look up a word' বলা হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Look over মানে পর্যালোচনা করা/চোখ বুলানো; অভিধানে শব্দ খোঁজা নয়।",
+      "B": "Look after মানে যত্ন নেওয়া; শব্দের অর্থ খোঁজা নয়।",
+      "C": "Look up মানে তথ্য বা শব্দের অর্থ খুঁজে দেখা; সঠিক phrasal verb।",
+      "D": "Look to মানে নির্ভর করা/মনোযোগ দেওয়া; অভিধানে শব্দ খোঁজা নয়।"
+    }
   },
   {
     "id": "eng_124",
@@ -13392,9 +13512,15 @@
       "D": "with"
     },
     "correctAnswer": "B",
-    "explanation": "কাউকে ঘিরে বা সত্তার ভেতরে প্রকাশ করতে সাধারণ Preposition 'in' বসে (hidden in each student)।",
+    "explanation": "'Hidden in each student' মানে প্রত্যেক শিক্ষার্থীর মধ্যে/ভেতরে লুকিয়ে থাকা প্রতিভা; 'within' দিয়েও অর্থগতভাবে বলা যায়, তাই B ও C উভয়ই কিছু প্রসঙ্গে গ্রহণযোগ্য। প্রশ্নে একক উত্তর দাবি করলে ambiguity আছে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Inside each student বলা যায়, তবে hidden inside-এর তুলনায় preposition হিসেবে 'in' অধিক স্বাভাবিক।",
+      "B": "'In each student' প্রচলিত collocation; তবে 'within each student'ও ব্যাকরণগতভাবে গ্রহণযোগ্য হওয়ায় প্রশ্নটি একক উত্তরের জন্য পুরোপুরি নির্ভুল নয়।",
+      "C": "With each student মানে প্রত্যেক শিক্ষার্থীর সঙ্গে; ভেতরে লুকানো বোঝায় না।",
+      "D": "এখানে B প্রত্যাশিত, কিন্তু C-ও অর্থগতভাবে গ্রহণযোগ্য; প্রশ্নের wording উন্নত করা দরকার।"
+    }
   },
   {
     "id": "eng_125",
@@ -13408,9 +13534,15 @@
       "D": "Enterpreneur"
     },
     "correctAnswer": "C",
-    "explanation": "উদ্যোক্তা ইংরেজি শব্দের সঠিক বানানটি হলো 'Entrepreneur'।",
+    "explanation": "Entrepreneur হলো উদ্যোক্তা; বানানে entre-pren-eur ক্রমটি মনে রাখতে হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Entrepronor ভুল বানান; শেষাংশ ও স্বরবর্ণের ক্রম ভুল।",
+      "B": "Entrepreneor ভুল; সঠিক বানানে entrepreneur।",
+      "C": "Entrepreneur সঠিক বানান; ব্যক্তি যিনি ব্যবসা/উদ্যোগ শুরু ও পরিচালনা করেন।",
+      "D": "Enterpreneur ভুল; entrepreneur-এ 'r' এর পরে 'e' নয়, সঠিক অক্ষরক্রম আলাদা।"
+    }
   },
   {
     "id": "eng_126",
@@ -13424,9 +13556,15 @@
       "D": "By whom were you taught grammar?"
     },
     "correctAnswer": "D",
-    "explanation": "Interrogative sentence 'Who' দিয়ে শুরু হলে Passive করার নিয়ম: By whom + auxiliary verb (were) + subject (you) + v3 (taught) + object (grammar)।",
+    "explanation": "প্রশ্নটি 'Who taught you grammar?'—passive: 'By whom were you taught grammar?' Object 'you' subject হয় এবং past passive-এ were + V3 লাগে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "'By whom you taught grammar?' প্রশ্নের auxiliary ও passive structure অনুপস্থিত।",
+      "B": "'By whom grammar was taught you?' object placement অস্বাভাবিক; 'you' indirect object-কে এভাবে রাখা যায় না।",
+      "C": "'By whom was you taught' subject 'you'-এর সঙ্গে was ভুল; plural/you-এর জন্য were লাগে।",
+      "D": "'By whom were you taught grammar?' সঠিক interrogative passive: were + subject + past participle।"
+    }
   },
   {
     "id": "eng_127",
@@ -13440,9 +13578,15 @@
       "D": "Ensure"
     },
     "correctAnswer": "B",
-    "explanation": "'Unwavering' অর্থ অটল, দৃঢ় বা অবিচল, যার সমার্থক শব্দ হলো 'Steady'।",
+    "explanation": "Unwavering মানে অটল/অবিচল; steady মানে স্থির/দৃঢ়—নিকট সমার্থক।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Unreliable মানে অবিশ্বস্ত; unwavering-এর বিপরীত ভাব।",
+      "B": "Steady মানে স্থির ও অবিচল; সঠিক synonym।",
+      "C": "Urgent মানে জরুরি; দৃঢ়তার সমার্থক নয়।",
+      "D": "Ensure মানে নিশ্চিত করা; এটি verb, unwavering-এর সমার্থক নয়।"
+    }
   },
   {
     "id": "eng_128",
@@ -13456,9 +13600,15 @@
       "D": "I have just seen Mahia."
     },
     "correctAnswer": "D",
-    "explanation": "প্রদত্ত প্রশ্নটিতে 'I have just seen Mahia' বাক্যটি নিজেই Present Perfect Tense-এ রয়েছে। প্রদত্ত অপশনগুলোর কোনোটিই সঠিক নয়।",
+    "explanation": "Present perfect-এর গঠন have/has + past participle। 'I have just seen Mahia' সঠিক; seen হলো see-এর past participle।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "optionExplanations": {
+      "A": "'I see Mahia now' simple present; বর্তমান মুহূর্তে দেখা বোঝায়, present perfect নয়।",
+      "B": "'I saw Mahia just now' simple past; just now অতীত সময় নির্দেশ করে।",
+      "C": "'I have just saw' ভুল; have-এর পরে past participle 'seen' লাগে, saw নয়।",
+      "D": "'I have just seen Mahia' have + past participle গঠনে present perfect-এর সঠিক উদাহরণ।"
+    }
   },
   {
     "id": "gk_56",
