@@ -31,6 +31,21 @@ for (const q of previousSession) {
   assert.ok(['A','B','C','D'].includes(q.correctAnswer), q.id + ': invalid 2025-2026 answer');
 }
 
+for (const [year, expected] of Object.entries({
+  '2018-2019': {biology:31,chemistry:21,physics:21,english:16,gk:11},
+  '2019-2020': {biology:30,chemistry:25,physics:19,english:15,gk:11}
+})) {
+  const paper = questions.filter(q => q.year === year);
+  assert.equal(paper.length, 100, year + ': paper must contain 100 questions.');
+  const bySubject = Object.fromEntries(['biology','chemistry','physics','english','gk'].map(s =>
+    [s, paper.filter(q => q.subject === s).length]));
+  assert.deepEqual(bySubject, expected, year + ': subject distribution mismatch.');
+  for (const q of paper) {
+    assert.ok(q.explanation?.trim().length >= 30, q.id + ': no main explanation');
+    assert.ok(['A','B','C','D'].includes(q.correctAnswer), q.id + ': invalid answer');
+  }
+}
+
 const session = questions.filter(q => q.year === '2026-2027');
 assert.equal(session.length, 100);
 const counts = Object.fromEntries(['biology','chemistry','physics','english','gk'].map(s =>
