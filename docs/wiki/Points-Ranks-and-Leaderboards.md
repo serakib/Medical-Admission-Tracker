@@ -7,12 +7,12 @@ Platform-এ একাধিক progress metric রয়েছে। এগুল�
 | XP | Learning/profile progression |
 | RP | Rank progression ও leaderboard scoring |
 | Total RP | Lifetime earned RP |
-| PB | আলাদা reward wallet; eligible হলে convert করা যায় |
-| Streak | নিয়মিত daily activity tracking |
+| PB | Legacy reward wallet; Supabase PB conversion এখনও সম্পূর্ণ migrate হয়নি |
+| Streak | Daily activity tracking |
 
-## RP calculation
+## RP and exam rewards
 
-Backend submitted correct/wrong count থেকে negative-marking-adjusted score পুনরায় হিসাব করে:
+Supabase exam submission handler `mat_submit_exam` RPC ব্যবহার করে। Backend submitted correct/wrong count থেকে negative-marking-adjusted score পুনরায় হিসাব করে:
 
 **finalScore = max(0, correct − 0.25 × wrong)**
 
@@ -20,27 +20,25 @@ Backend submitted correct/wrong count থেকে negative-marking-adjusted sco
 
 **RP = max(0, round(finalScore × 5))**
 
-একটি attempt ID একবারই reward পায়। Browser-এর পাঠানো XP/RP/PB amount authoritative নয়।
+Attempt ID idempotency key হিসেবে ব্যবহৃত হয়। Browser-এর পাঠানো XP/RP/PB amount authoritative নয়। বাস্তব account-এ duplicate/retry এবং reward-ledger parity end-to-end test এখনও প্রয়োজন।
 
-## PB
+## PB status
 
-Backend documentation অনুযায়ী অন্তত 30 প্রশ্নের exam-এ weighted performance অনুযায়ী PB দেওয়া হয়। 40% পর্যন্ত score-এ PB নেই; 40%-এর ওপরে progressive band multiplier ব্যবহার হয়। Exam থেকে পাওয়া PB আলাদা wallet-এ থাকে এবং পাওয়ার ২ ঘণ্টা পর স্বয়ংক্রিয়ভাবে RP হয়। অন্য সব source থেকে পাওয়া PB স্থায়ী।
+পুরোনো Apps Script documentation-এ weighted PB, 2-hour settlement এবং non-exam PB permanence-এর নিয়ম রয়েছে। এগুলো legacy business rules; PB conversion/settlement workflow Supabase-এ সম্পূর্ণ migrate ও verified হয়নি। তাই বর্তমান Supabase runtime-এর জন্য PB auto-conversion live/verified ধরে নিও না।
 
-Exact calculation ও conversion behaviour: [Medical API documentation](https://github.com/serakib/Medical-Admission-Tracker/blob/main/docs/guides/GLOBAL_LEADERBOARD_API.md#rewards-and-rank-progression)।
+Historical calculation reference: [Legacy API contract](../guides/GLOBAL_LEADERBOARD_API.md#legacy-action-and-reward-reference)।
 
 ## Leaderboard periods
 
-- **All Time:** Lifetime Total RP।
-- **Weekly:** বর্তমান Saturday–Friday week-এ earned RP, Asia/Dhaka timezone অনুযায়ী।
-- **Monthly:** Website-এ available হলে month-based progress।
-- **Friends:** Friends list-এর মধ্যে comparison।
+- **Weekly:** Supabase-backed weekly RP view; নতুন Supabase student records-এর ওপর নির্ভর করে।
+- **Monthly:** Supabase-backed monthly view; নতুন Supabase student records-এর ওপর নির্ভর করে।
+- **Friends:** Supabase Friends identity/connection data-এর ওপর নির্ভর করে।
+- **All Time:** UI-তে available হলে current server data অনুযায়ী।
 
-Weekly RP reset হলে lifetime Total RP মুছে যায় না। Current RP, weekly RP এবং lifetime Total RP আলাদা করে বুঝতে হবে।
+পুরোনো Google Sheets profile/reward data import করা হয়নি। তাই পুরোনো rank/history না দেখা গেলে তা data deletion-এর প্রমাণ নয়; historical reconciliation পরে আলাদা করে করতে হবে।
 
-## Rank changes
+## Sync and safety
 
-Rank progression এবং weekly review backend-এ পরিচালিত হয়। Local browser data-কে rank calculation-এর source of truth ধরা হয় না।
+Leaderboard endpoint HTTP 200 দিলেও data empty হতে পারে যদি Supabase-এ matching student records না থাকে। Exam submit করার পর reward না দেখালে একই attempt বারবার submit না করে profile ও exam history যাচাই করো।
 
-## Sync delay
-
-Internet বা API response দেরি হলে cached leaderboard দেখা যেতে পারে। Refresh করে আবার দেখো। Exam reward sync সমস্যা হলে একই attempt বারবার submit না করে Exam History যাচাই করো।
+Exact action coverage: [Backend action inventory](../backend-action-migration-inventory.md)।
