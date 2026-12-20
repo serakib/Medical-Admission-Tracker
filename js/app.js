@@ -403,7 +403,7 @@ class MedicalExamApp {
                 }), 'Account progress service');
             }
             return this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== 'visitor' });
-        });
+        }, 28000);
         const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise);
         const leaderboardPromise = runSection('leaderboard', async () => {
             const result = await this.__initialLeaderboardPromise;
