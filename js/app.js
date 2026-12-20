@@ -447,16 +447,35 @@ class MedicalExamApp {
                 redemptionPromise, exchangePromise, modelTestPromise, practicePromise
             ]);
             if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('One or more required feature services could not be verified');
-            const integrationsReady = window.__matIntegrationsReady
-                ? Promise.resolve()
-                : new Promise(resolve => window.addEventListener('mat:integrations-ready', resolve, { once: true }));
-            await withTimeout(integrationsReady, 'Other Features', 20000);
             if (!document.getElementById('mat-desktop-header') || !document.getElementById('app-sidebar')) {
                 throw new Error('Core navigation shell is incomplete');
             }
             const requiredServices = ['MedGlobalLeague', 'MedStudentFriends', 'MedStudentProfile', 'MedActivityNotifications'];
-            const missingServices = requiredServices.filter(name => !window[name]);
-            if (missingServices.length) throw new Error('Feature services not initialized: ' + missingServices.join(', '));
+            let servicesReady = false;
+            let stopServiceCheck = false;
+            let serviceCheckTimer = 0;
+            const servicesPromise = new Promise(resolve => {
+                const checkServices = () => {
+                    if (stopServiceCheck) return;
+                    if (requiredServices.every(name => Boolean(window[name]))) {
+                        servicesReady = true;
+                        resolve(true);
+                        return;
+                    }
+                    serviceCheckTimer = window.setTimeout(checkServices, 50);
+                };
+                checkServices();
+            });
+            try {
+                await withTimeout(servicesPromise, 'Other Features', 20000);
+            } finally {
+                stopServiceCheck = true;
+                window.clearTimeout(serviceCheckTimer);
+            }
+            if (!servicesReady) {
+                const missingServices = requiredServices.filter(name => !window[name]);
+                throw new Error('Feature services not initialized: ' + missingServices.join(', '));
+            }
             return true;
         });
         const sectionResults = await Promise.all([
