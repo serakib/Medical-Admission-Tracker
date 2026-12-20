@@ -1,0 +1,54 @@
+name: Encrypted Supabase database backup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mat-supabase-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_ENCRYPTION_KEY: ${{ secrets.MAT_BACKUP_ENCRYPTION_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      R2_BUCKET: ${{ vars.MAT_BACKUP_R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.MAT_R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.MAT_R2_SECRET_ACCESS_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate backup configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in SUPABASE_DB_URL BACKUP_ENCRYPTION_KEY CLOUDFLARE_ACCOUNT_ID R2_BUCKET AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::$name is missing. Configure the documented GitHub Actions secret or variable first."
+              exit 1
+            fi
+          done
+
+      - name: Create, encrypt, upload and verify backup
+        shell: bash
+        run: bash scripts/backup-supabase.sh
+
+      - name: Write backup summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Supabase database backup"
+            echo "- Backup scope: PostgreSQL public schema"
+            echo "- Destination: private Cloudflare R2 bucket"
+            echo "- Encryption: OpenPGP AES256"
+            echo "- Automatic retention/deletion: not configured"
+            echo "- Result: ${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"
