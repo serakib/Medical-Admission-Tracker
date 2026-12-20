@@ -206,6 +206,216 @@ function MAT_driveSyncNow() {
   }
 }
 
+
+/**
+ * Read-only post-sync reconciliation for the three Drive-managed snapshots.
+ *
+ * Compares current canonical Drive rows with Supabase. It never writes,
+ * repairs, revokes, or deletes anything. The report contains row numbers and
+ * counts only; it does not print student IDs, names, emails, or secret values.
+ */
+function MAT_driveSyncVerify() {
+  const props = PropertiesService.getScriptProperties();
+  const baseUrl = String(props.getProperty('MAT_DRIVE_SUPABASE_URL') || '').trim().replace(/\/$/, '');
+  const serviceKey = String(props.getProperty('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY') || '').trim();
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(baseUrl)) {
+    throw new Error('Set a valid MAT_DRIVE_SUPABASE_URL in Script Properties.');
+  }
+  if (serviceKey.length < 40) {
+    throw new Error('Set MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY in Script Properties. The key value is never displayed.');
+  }
+
+  const ss = MAT_driveSyncOpenSpreadsheet_();
+  const students = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.STUDENTS_SHEET, [
+    'UserID','Name','AccountType','Email','College','Batch','Avatar',
+    'Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt',
+    'Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary','ShowGoldName'
+  ]).rows;
+  const admins = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.ADMINS_SHEET,
+    ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy']).rows;
+  const premium = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET,
+    ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy']).rows;
+
+  const duplicateStudentIds = MAT_driveSyncDuplicateKeys_(students, function(r) { return String(r.UserID || '').trim(); });
+  if (duplicateStudentIds.length) throw new Error('Cannot verify: duplicate Students UserID values exist. Fix the source first.');
+  const invalidStudents = MAT_driveSyncValidateRows_(students, 'UserID', function(r) {
+    const profile = MAT_driveSyncProfile_(r);
+    if (!['REGISTERED','GUEST'].includes(profile.account_type)) throw new Error('Invalid AccountType.');
+  });
+  const invalidAdmins = MAT_driveSyncValidateRows_(admins, 'Email', MAT_driveSyncAdmin_);
+  const invalidPremium = MAT_driveSyncValidateRows_(premium, 'UserID', MAT_driveSyncPremium_);
+  if (invalidStudents.length || invalidAdmins.length || invalidPremium.length) {
+    throw new Error('Cannot verify an invalid Drive snapshot. Correct source rows first; run MAT_driveSyncPreview() for row-level details.');
+  }
+
+  const expectedProfiles = students.map(MAT_driveSyncProfile_);
+  const expectedAdmins = MAT_driveSyncLatestBy_(admins, function(r) {
+    return String(r.Email || '').trim().toLowerCase();
+  }).map(MAT_driveSyncAdmin_);
+  const expectedPremium = MAT_driveSyncLatestBy_(premium, function(r) {
+    return String(r.UserID || '').trim();
+  }).map(MAT_driveSyncPremium_);
+
+  const rootEmail = String(props.getProperty('MAT_SUPER_ADMIN_EMAIL') || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rootEmail)) {
+    throw new Error('Set a valid MAT_SUPER_ADMIN_EMAIL before verification.');
+  }
+  const adminByEmail = Object.create(null);
+  expectedAdmins.forEach(function(row) { adminByEmail[row.email] = row; });
+  adminByEmail[rootEmail] = { email: rootEmail, role: 'SUPER_ADMIN', status: 'ACTIVE' };
+  const expectedAdminRows = Object.keys(adminByEmail).map(function(key) { return adminByEmail[key]; });
+
+  const targetProfiles = MAT_driveSyncReadRestRows_(baseUrl, serviceKey, 'mat_students',
+    'user_id,account_type,email,name,college,batch,avatar,public_profile', 'user_id');
+  const targetAdmins = MAT_driveSyncReadRestRows_(baseUrl, serviceKey, 'mat_admin_members',
+    'email,role,status', 'email');
+  const targetPremium = MAT_driveSyncReadRestRows_(baseUrl, serviceKey, 'mat_premium_name_access',
+    'user_id,email,name_snapshot,status', 'user_id');
+
+  const profileRows = MAT_driveSyncCompareRows_(expectedProfiles, targetProfiles, 'user_id', function(expected, actual) {
+    const fields = ['account_type','email','name','college','batch','avatar'];
+    for (let i = 0; i < fields.length; i += 1) {
+      const field = fields[i];
+      if (!MAT_driveSyncSameValue_(expected[field], actual[field])) return false;
+    }
+    const expectedProfile = expected.public_profile || {};
+    const actualProfile = actual.public_profile || {};
+    return Object.keys(expectedProfile).every(function(key) {
+      return MAT_driveSyncSameValue_(expectedProfile[key], actualProfile[key]);
+    });
+  }, function(row) { return Number(row._rowNumber || 0); });
+
+  const adminRows = MAT_driveSyncCompareRows_(expectedAdminRows, targetAdmins, 'email', function(expected, actual) {
+    return expected.role === String(actual.role || '').toUpperCase() &&
+      expected.status === String(actual.status || '').toUpperCase();
+  }, function() { return null; });
+
+  const premiumRows = MAT_driveSyncCompareRows_(expectedPremium, targetPremium, 'user_id', function(expected, actual) {
+    return expected.status === String(actual.status || '').toUpperCase() &&
+      MAT_driveSyncSameValue_(expected.email, actual.email) &&
+      MAT_driveSyncSameValue_(expected.name, actual.name_snapshot);
+  }, function(row) { return Number(row._rowNumber || 0); });
+
+  const profileSourceRowsById = Object.create(null);
+  students.forEach(function(row) { profileSourceRowsById[String(row.UserID || '').trim()] = Number(row._rowNumber || 0); });
+  const premiumSourceRowsById = Object.create(null);
+  MAT_driveSyncLatestBy_(premium, function(r) { return String(r.UserID || '').trim(); })
+    .forEach(function(row) { premiumSourceRowsById[String(row.UserID || '').trim()] = Number(row._rowNumber || 0); });
+
+  const profileMissingRows = profileRows.missingKeys.map(function(key) { return profileSourceRowsById[key]; }).filter(Boolean);
+  const premiumMissingRows = premiumRows.missingKeys.map(function(key) { return premiumSourceRowsById[key]; }).filter(Boolean);
+  const mismatchProfileRows = profileRows.mismatchedKeys.map(function(key) { return profileSourceRowsById[key]; }).filter(Boolean);
+  const mismatchPremiumRows = premiumRows.mismatchedKeys.map(function(key) { return premiumSourceRowsById[key]; }).filter(Boolean);
+
+  const issues = profileRows.missingKeys.length + profileRows.mismatchedKeys.length +
+    adminRows.missingKeys.length + adminRows.mismatchedKeys.length +
+    premiumRows.missingKeys.length + premiumRows.mismatchedKeys.length;
+
+  return {
+    success: true,
+    verified: issues === 0,
+    readOnly: true,
+    writesPerformed: 0,
+    deletionsPerformed: 0,
+    verifiedAt: new Date().toISOString(),
+    source: 'Google Drive',
+    counts: {
+      students: { source: expectedProfiles.length, target: targetProfiles.length },
+      promoAdmins: { source: expectedAdminRows.length, target: targetAdmins.length },
+      premiumNameAccess: { source: expectedPremium.length, target: targetPremium.length }
+    },
+    missingInSupabase: {
+      students: profileRows.missingKeys.length,
+      promoAdmins: adminRows.missingKeys.length,
+      premiumNameAccess: premiumRows.missingKeys.length
+    },
+    mismatchedInSupabase: {
+      students: profileRows.mismatchedKeys.length,
+      promoAdmins: adminRows.mismatchedKeys.length,
+      premiumNameAccess: premiumRows.mismatchedKeys.length
+    },
+    sourceRowsToReview: {
+      missingStudents: profileMissingRows,
+      mismatchedStudents: mismatchProfileRows,
+      missingPremiumNameAccess: premiumMissingRows,
+      mismatchedPremiumNameAccess: mismatchPremiumRows
+    },
+    targetOnlyRows: {
+      students: profileRows.targetOnlyCount,
+      promoAdmins: adminRows.targetOnlyCount,
+      premiumNameAccess: premiumRows.targetOnlyCount
+    },
+    warnings: profileRows.targetOnlyCount
+      ? ['Supabase contains profile rows not present in the current Students sheet. They were not deleted; review them manually.']
+      : [],
+    note: 'This compares the current sheet snapshot with current Supabase rows. It does not repair differences or modify any records.'
+  };
+}
+
+function MAT_driveSyncReadRestRows_(baseUrl, serviceKey, table, select, orderField) {
+  const pageSize = 1000;
+  const maxRows = 50000;
+  const rows = [];
+  for (let offset = 0; offset < maxRows; offset += pageSize) {
+    const query = '?select=' + encodeURIComponent(select) + '&order=' + encodeURIComponent(orderField + '.asc');
+    const response = UrlFetchApp.fetch(baseUrl + '/rest/v1/' + table + query, {
+      method: 'get',
+      headers: {
+        apikey: serviceKey,
+        Authorization: 'Bearer ' + serviceKey,
+        Accept: 'application/json',
+        'Range-Unit': 'items',
+        Range: offset + '-' + (offset + pageSize - 1)
+      },
+      muteHttpExceptions: true
+    });
+    const code = response.getResponseCode();
+    const body = response.getContentText();
+    if (code < 200 || code >= 300) {
+      throw new Error('Supabase verification read failed for ' + table + ' (' + code + '): ' + body.slice(0, 500));
+    }
+    let page;
+    try { page = body ? JSON.parse(body) : []; } catch (error) {
+      throw new Error('Supabase verification returned invalid JSON for ' + table + '.');
+    }
+    if (!Array.isArray(page)) throw new Error('Supabase verification returned an unexpected response for ' + table + '.');
+    rows.push.apply(rows, page);
+    if (page.length < pageSize) return rows;
+  }
+  throw new Error('Supabase verification exceeded the safe 50,000-row limit for ' + table + '.');
+}
+
+function MAT_driveSyncCompareRows_(expectedRows, actualRows, keyField, compare, rowNumber) {
+  const actualByKey = Object.create(null);
+  actualRows.forEach(function(row) { actualByKey[String(row[keyField] || '').trim()] = row; });
+  const expectedKeys = Object.create(null);
+  const missingKeys = [];
+  const mismatchedKeys = [];
+  expectedRows.forEach(function(row) {
+    const key = String(row[keyField] || '').trim();
+    expectedKeys[key] = true;
+    const actual = actualByKey[key];
+    if (!actual) missingKeys.push(key);
+    else if (!compare(row, actual)) mismatchedKeys.push(key);
+  });
+  const targetOnlyKeys = Object.keys(actualByKey).filter(function(key) { return !expectedKeys[key]; });
+  return {
+    missingKeys: missingKeys,
+    mismatchedKeys: mismatchedKeys,
+    targetOnlyCount: targetOnlyKeys.length
+  };
+}
+
+function MAT_driveSyncSameValue_(expected, actual) {
+  if (expected === null || expected === undefined || expected === '') {
+    return actual === null || actual === undefined || actual === '';
+  }
+  if (Array.isArray(expected) || (expected && typeof expected === 'object')) {
+    return JSON.stringify(expected) === JSON.stringify(actual === null || actual === undefined ? (Array.isArray(expected) ? [] : {}) : actual);
+  }
+  return String(expected) === String(actual);
+}
+
 function MAT_driveSyncOpenSpreadsheet_() {
   const id = String(PropertiesService.getScriptProperties()
     .getProperty('MAT_DRIVE_PROFILE_SPREADSHEET_ID') ||
