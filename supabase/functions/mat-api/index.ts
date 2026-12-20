@@ -170,6 +170,7 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
     createdAt: row.created_at, updatedAt: row.updated_at,
     isAdmin: row.admin_metadata?.isAdmin === true,
     isGoldName: extra.isGoldName === true, showGoldName: extra.showGoldName !== false,
+    includePendingFriends: row.account_settings?.includePendingFriends === true,
     bio: privateFields ? String(extra.bio || "") : (extra.showBio ? String(extra.bio || "") : ""),
     address: privateFields ? String(extra.address || "") : (extra.showAddress ? String(extra.address || "") : ""),
     showBio: extra.showBio === true, showAddress: extra.showAddress === true,
@@ -266,7 +267,7 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.5",
+        apiVersion: "2026.12.21.6",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
@@ -442,12 +443,59 @@ Deno.serve(async (request: Request) => {
       }
     }
 
-    if (["profile","getProfile","progress","getProgress","updateProfile","saveProfile","submitExam","recordExam","gameEnd"].includes(action)) {
+    if (["profile","getProfile","progress","getProgress","updateProfile","saveProfile","submitExam","recordExam","gameEnd","getAccountSettings","saveAccountSettings","setGoldNameVisibility","syncStreak"].includes(action)) {
       const user = await authenticate(payload);
       if (action === "profile" || action === "getProfile") {
         const { data: latest, error } = await supabase.from("mat_students").select("*").eq("user_id",user.user_id).single();
         if (error) throw error;
         return json({ success: true, user: publicProfile(latest) }, 200, origin);
+      }
+      if (action === "getAccountSettings") {
+        return json({success:true,settings:user.account_settings || {}},200,origin);
+      }
+      if (action === "saveAccountSettings") {
+        const settings = {...(user.account_settings || {}),includePendingFriends:payload.includePendingFriends === true};
+        const { data:saved,error } = await supabase.from("mat_students").update({
+          account_settings:settings,updated_at:new Date().toISOString()
+        }).eq("user_id",user.user_id).select("*").single();
+        if (error) throw error;
+        return json({success:true,settings,user:publicProfile(saved)},200,origin);
+      }
+      if (action === "setGoldNameVisibility") {
+        const current = user.public_profile || {};
+        if (current.isGoldName !== true) throw new Error("Golden Name access required.");
+        const extra = {...current,showGoldName:payload.showGoldName === true};
+        const { data:saved,error } = await supabase.from("mat_students").update({
+          public_profile:extra,updated_at:new Date().toISOString()
+        }).eq("user_id",user.user_id).select("*").single();
+        if (error) throw error;
+        return json({success:true,showGoldName:extra.showGoldName,user:publicProfile(saved)},200,origin);
+      }
+      if (action === "syncStreak") {
+        const supplied = Array.isArray(payload.streakActivityDates) ? payload.streakActivityDates : [];
+        const dates = Array.from(new Set(supplied.map((v:any)=>String(v||"").slice(0,10))
+          .filter((v:string)=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v)))).sort().slice(-366);
+        const today = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka"}).format(new Date());
+        const lastDate = dates.length ? dates[dates.length-1] : "";
+        let cursor = dates.includes(today) ? today : lastDate;
+        let streak = 0;
+        if (cursor) {
+          const set = new Set(dates);
+          while (set.has(cursor)) {
+            streak++;
+            const d = new Date(cursor+"T12:00:00+06:00");
+            d.setDate(d.getDate()-1);
+            cursor = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka"}).format(d);
+          }
+        }
+        const highestStreak = Math.max(Number(user.highest_streak||0),Number(payload.highestStreak||0),streak);
+        const { data:saved,error } = await supabase.from("mat_students").update({
+          streak,highest_streak:highestStreak,last_streak_activity_date:lastDate || null,
+          streak_activity_dates:dates,last_seen_at:new Date().toISOString(),updated_at:new Date().toISOString()
+        }).eq("user_id",user.user_id).select("*").single();
+        if (error) throw error;
+        return json({success:true,synced:true,streak,highestStreak,lastStreakActivityDate:lastDate,
+          streakActivityDates:dates,user:publicProfile(saved)},200,origin);
       }
       if (action === "progress" || action === "getProgress") {
         const [{ data: latest, error: profileError }, { data: attempts, error: attemptsError }] = await Promise.all([
