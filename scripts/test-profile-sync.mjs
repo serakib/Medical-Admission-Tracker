@@ -196,5 +196,91 @@ assert.ok(verifyCode.includes("'mat_students'"), 'Verification must reconcile ca
 assert.ok(verifyCode.includes("'mat_admin_members'"), 'Verification must reconcile admin mirror rows.');
 assert.ok(verifyCode.includes("'mat_premium_name_access'"), 'Verification must reconcile premium access rows.');
 
+assert.ok(verifyCode.includes('unexpectedActiveTargetRows'), 'Verification must fail when target-only admin or premium rows remain active.');
+assert.ok(verifyCode.includes('sourceRowsToReview'), 'Verification must provide source row numbers for all source-backed mismatches.');
+assert.ok(driveBridge.includes('MAT_driveSyncCanonicalJson_'), 'JSON comparison must ignore object key ordering.');
+const driveVerifyFixtures = (() => {
+  const studentHeaders = ['UserID','Name','AccountType','Email','College','Batch','Avatar','Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt','Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary','ShowGoldName'];
+  const adminHeaders = ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy'];
+  const premiumHeaders = ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy'];
+  const sourceRows = {
+    Students: [studentHeaders, ['u1','Student One','REGISTERED','student@example.com','College','2026','','Bio','',true,false,'','','[]','', '',true,false]],
+    PromoAdmins: [adminHeaders, ['admin@example.com','ADMIN','ACTIVE','','','','','']],
+    PremiumNameAccess: [premiumHeaders, ['u1','student@example.com','Student One','ACTIVE','','','','']]
+  };
+  const props = {
+    MAT_DRIVE_SUPABASE_URL: 'https://example.supabase.co',
+    MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY: 'test-service-role-key-that-is-long-enough-for-validation',
+    MAT_SUPER_ADMIN_EMAIL: 'root@example.com'
+  };
+  const sheetData = Object.fromEntries(Object.entries(sourceRows).map(([name, values]) => [name, values]));
+  const spreadsheet = {
+    getId: () => 'fixture-workbook',
+    getSheetByName: name => ({ getDataRange: () => ({ getValues: () => sheetData[name] }) })
+  };
+  const helpers = runInNewContext(driveBridge + '\n;({ profile: MAT_driveSyncProfile_, admin: MAT_driveSyncAdmin_, premium: MAT_driveSyncPremium_, canonical: MAT_driveSyncCanonicalJson_ })');
+  const profile = helpers.profile({
+    UserID:'u1',Name:'Student One',AccountType:'REGISTERED',Email:'student@example.com',
+    College:'College',Batch:'2026',Avatar:'',Bio:'Bio',Address:'',ShowBio:true,ShowAddress:false,
+    ProfileNote:'',ProfileNoteExpiresAt:'',Interests:'[]',ProfileStatus:'',
+    ProfileStatusExpiresAt:'',ShowStudySummary:true,ShowGoldName:false
+  });
+  const admin = helpers.admin({Email:'admin@example.com',Role:'ADMIN',Status:'ACTIVE'});
+  const premium = helpers.premium({UserID:'u1',Email:'student@example.com',Name:'Student One',Status:'ACTIVE'});
+  const targetBase = {
+    mat_students: [Object.assign({user_id:'u1'}, profile)],
+    mat_admin_members: [
+      {email:admin.email,role:admin.role,status:admin.status,added_at:'2026-12-20T00:00:00.000Z',added_by:null,suspended_until:null},
+      {email:'root@example.com',role:'SUPER_ADMIN',status:'ACTIVE',added_at:'2026-12-20T00:00:00.000Z',added_by:null,suspended_until:null}
+    ],
+    mat_premium_name_access: [{
+      user_id:'u1',email:premium.email,name_snapshot:premium.name,status:premium.status,
+      granted_at:'2026-12-20T00:00:00.000Z',granted_by:null
+    }]
+  };
+  function run(targets) {
+    const requests = [];
+    const context = {
+      PropertiesService: { getScriptProperties: () => ({ getProperty: key => props[key] || '' }) },
+      SpreadsheetApp: { openById: () => spreadsheet },
+      UrlFetchApp: { fetch: (url, options) => {
+        requests.push({url,options});
+        const table = url.match(/\/rest\/v1\/([^?]+)/)[1];
+        return { getResponseCode: () => 200, getContentText: () => JSON.stringify(targets[table] || []) };
+      }}
+    };
+    const verify = runInNewContext(driveBridge + '\n;MAT_driveSyncVerify', context);
+    return { report: verify(), requests };
+  }
+  return { targetBase, run, canonical: helpers.canonical };
+})();
+const validDriveVerify = driveVerifyFixtures.run(driveVerifyFixtures.targetBase);
+assert.equal(validDriveVerify.report.verified, true, 'Matching Drive and Supabase snapshots must verify successfully.');
+assert.equal(validDriveVerify.report.readOnly, true, 'Post-sync verification must be read-only.');
+assert.equal(validDriveVerify.report.writesPerformed, 0, 'Post-sync verification must never write.');
+assert.equal(validDriveVerify.report.deletionsPerformed, 0, 'Post-sync verification must never delete.');
+assert.equal(validDriveVerify.requests.length, 3, 'Verification must read each of the three target tables.');
+assert.ok(validDriveVerify.requests.every(request => request.options.method === 'get' && !('payload' in request.options)),
+  'Verification must use GET requests only.');
+assert.ok(validDriveVerify.requests.every(request => request.options.headers.Range && request.options.headers['Range-Unit'] === 'items'),
+  'Verification must use bounded range pagination.');
+const driftTargets = structuredClone(driveVerifyFixtures.targetBase);
+driftTargets.mat_students[0].name = 'Wrong target name';
+driftTargets.mat_premium_name_access = [];
+driftTargets.mat_admin_members.push({email:'stale-admin@example.com',role:'ADMIN',status:'ACTIVE'});
+const driftDriveVerify = driveVerifyFixtures.run(driftTargets).report;
+assert.equal(driftDriveVerify.verified, false, 'Missing or mismatched records and active target-only access must fail verification.');
+assert.equal(driftDriveVerify.mismatchedInSupabase.students, 1, 'Profile field drift must be detected.');
+assert.equal(driftDriveVerify.missingInSupabase.premiumNameAccess, 1, 'Missing premium access must be detected.');
+assert.equal(driftDriveVerify.unexpectedActiveTargetRows.promoAdmins, 1, 'Target-only active admins must be flagged.');
+assert.equal(driftDriveVerify.sourceRowsToReview.mismatchedStudents[0], 2, 'Profile mismatch must map to its original sheet row.');
+assert.equal(driftDriveVerify.sourceRowsToReview.missingPremiumNameAccess[0], 2, 'Missing premium row must map to its original sheet row.');
+assert.deepEqual(
+  driveVerifyFixtures.canonical({z:1,a:{y:2,x:3}}),
+  {a:{x:3,y:2},z:1},
+  'Canonical JSON normalization must make object-key order deterministic.'
+);
+
+
 
 console.log('Profile/background refresh and Drive sync regression tests passed: privacy-safe snapshots, throttled refresh, offline recovery, read-only preflight, duplicate-key protection and explicit empty-snapshot guards.');
