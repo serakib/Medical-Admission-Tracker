@@ -1,1 +1,1277 @@
-[]
+[
+  {
+    "id": "du_ka_2026_27_001",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "নিচের কোনটি শক্তির এককের সমতুল্য?",
+    "options": {
+      "A": "kg m² s⁻²",
+      "B": "kg m s⁻²",
+      "C": "N s² kg⁻¹",
+      "D": "N² s²"
+    },
+    "correctAnswer": "A",
+    "explanation": "শক্তি = বল × সরণ = (kg m s⁻²) × m = kg m² s⁻² (= জুল)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_002",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "A = 2î + 4ĵ - 5k̂ এবং B = î + 2ĵ + 3k̂ হলে লব্ধি ভেক্টরের সমান্তরাল একক ভেক্টর কোনটি?",
+    "options": {
+      "A": "(3/7)î + (6/7)ĵ + (2/7)k̂",
+      "B": "(3/7)î + (6/7)ĵ - (2/7)k̂",
+      "C": "-(3/7)î + (6/7)ĵ + (2/7)k̂",
+      "D": "(3/7)î - (6/7)ĵ + (2/7)k̂"
+    },
+    "correctAnswer": "B",
+    "explanation": "R = A + B = 3î + 6ĵ - 2k̂; |R| = √(9 + 36 + 4) = 7; একক ভেক্টর = R/7 = (3/7)î + (6/7)ĵ - (2/7)k̂।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_003",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "m ও 3m ভরের দুটি কণা A ও B-এর গতিশক্তি যথাক্রমে E_k ও 2E_k। এদের ভরবেগের অনুপাত কত?",
+    "options": {
+      "A": "1 : √6",
+      "B": "1 : √3",
+      "C": "1 : √2",
+      "D": "√2 : 1"
+    },
+    "correctAnswer": "A",
+    "explanation": "p = √(2mE)। p_A = √(2mE_k), p_B = √(2·3m·2E_k) = √(12mE_k) ⇒ p_A : p_B = 1 : √6।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_004",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "স্থির অবস্থায় থাকা একটি বস্তুর ওপর ধ্রুব নিট বল ক্রিয়া করলে তাৎক্ষণিক ক্ষমতা কার সমানুপাতিক?",
+    "options": {
+      "A": "t²",
+      "B": "t",
+      "C": "√t",
+      "D": "t³"
+    },
+    "correctAnswer": "B",
+    "explanation": "ধ্রুব বলে ত্বরণ a ধ্রুব, তাই v = at। ক্ষমতা P = Fv = F·at ⇒ P ∝ t।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_005",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "m ভরের একটি বস্তু k ধ্রুবকের স্প্রিংয়ের শেষ মাথায় যুক্ত থেকে A বিস্তারে দুলছে। সর্বোচ্চ দ্রুতি হলো-",
+    "options": {
+      "A": "A√(k/m)",
+      "B": "A²k/m",
+      "C": "Am/k",
+      "D": "A²m/k"
+    },
+    "correctAnswer": "A",
+    "explanation": "সরল ছন্দিত গতিতে v_max = ωA এবং ω = √(k/m) ⇒ v_max = A√(k/m)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_006",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "একটি সরল দোলকের দোলনকাল T। ববের ভর তিনগুণ করা হলে নতুন দোলনকাল কত?",
+    "options": {
+      "A": "3T",
+      "B": "T/3",
+      "C": "T",
+      "D": "T/√3"
+    },
+    "correctAnswer": "C",
+    "explanation": "T = 2π√(L/g) — ববের ভর সূত্রে নেই, তাই দোলনকাল T-ই থাকে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_007",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "রুদ্ধতাপীয় প্রক্রিয়ায় আদর্শ গ্যাসের চাপ ও আয়তনের মধ্যে সম্পর্ক কী?",
+    "options": {
+      "A": "VT^γ = ধ্রুবক",
+      "B": "PV^γ = ধ্রুবক",
+      "C": "V^γ / P = ধ্রুবক",
+      "D": "1/(PV^γ) = ধ্রুবক"
+    },
+    "correctAnswer": "B",
+    "explanation": "রুদ্ধতাপীয় প্রক্রিয়ায় চাপ-আয়তন সম্পর্ক PV^γ = ধ্রুবক (γ = C_p / C_v)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_008",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "কৃষ্ণবস্তুর একক ক্ষেত্রফল থেকে প্রতি সেকেন্ডে বিকীর্ণ তাপ পরম তাপমাত্রার চতুর্থ ঘাতের সমানুপাতিক—সূত্রটি হলো:",
+    "options": {
+      "A": "Stefan's law",
+      "B": "Wien's law",
+      "C": "Planck's law",
+      "D": "Newton's law of cooling"
+    },
+    "correctAnswer": "A",
+    "explanation": "স্টেফান-বোল্টজম্যান সূত্র: E = σT⁴, অর্থাৎ E ∝ T⁴।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_009",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "বিন্দু আধান থেকে 40 cm দূরে প্রাবল্য 75 V/m। 20 cm দূরে বৈদ্যুতিক বিভবের মান কত?",
+    "options": {
+      "A": "60 V",
+      "B": "30 V",
+      "C": "45 V",
+      "D": "65 V"
+    },
+    "correctAnswer": "A",
+    "explanation": "E = kq/r² ⇒ kq = 75 × (0.4)² = 12 V·m। 20 cm-এ V = kq/r = 12/0.2 = 60 V।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_010",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "পূর্ণ তরঙ্গ রেক্টিফায়ারে ইনপুট কম্পাঙ্ক 50 Hz হলে আউটপুট তরঙ্গের কম্পাঙ্ক কত?",
+    "options": {
+      "A": "25 Hz",
+      "B": "50 Hz",
+      "C": "100 Hz",
+      "D": "150 Hz"
+    },
+    "correctAnswer": "C",
+    "explanation": "পূর্ণ তরঙ্গ রেক্টিফায়ার প্রতিটি অর্ধচক্রকে একই দিকের পালসে পরিণত করে, তাই আউটপুট কম্পাঙ্ক = 2 × 50 = 100 Hz।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_011",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "উৎসের খোলা অবস্থায় বিভব 28 V এবং 12 Ω রোধ যোগ করলে বিভব 24 V হয়। অভ্যন্তরীণ রোধ কত?",
+    "options": {
+      "A": "0.5 Ω",
+      "B": "1.0 Ω",
+      "C": "2.0 Ω",
+      "D": "2.5 Ω"
+    },
+    "correctAnswer": "C",
+    "explanation": "তড়িচ্চালক বল E = 28 V; I = V/R = 24/12 = 2 A; r = (E - V)/I = 4/2 = 2.0 Ω।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_012",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "ইয়াং-এর দ্বি-চিড় পরীক্ষায় কেন্দ্রীয় ডোরায় তীব্রতা I এবং একটি চিড় বন্ধ থাকলে I₀ হয়। সম্পর্কটি কী?",
+    "options": {
+      "A": "I = I₀",
+      "B": "I = 2I₀",
+      "C": "I = 4I₀",
+      "D": "I = 8I₀"
+    },
+    "correctAnswer": "C",
+    "explanation": "কেন্দ্রীয় ডোরায় গঠনমূলক ব্যতিচার: বিস্তার দ্বিগুণ, তীব্রতা ∝ বিস্তার² ⇒ I = (√I₀ + √I₀)² = 4I₀।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_013",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "ν কম্পাঙ্কের ফোটন ধাতব পৃষ্ঠে আপতিত হলে ইলেকট্রন নির্গত হয়। সূচন কম্পাঙ্ক ν₀ হলে সর্বোচ্চ গতিশক্তি কত?",
+    "options": {
+      "A": "(1/2)h(ν + ν₀)",
+      "B": "h(ν - ν₀)",
+      "C": "(1/2)h(ν - ν₀)",
+      "D": "h(ν + ν₀)"
+    },
+    "correctAnswer": "B",
+    "explanation": "আইনস্টাইনের ফটোতড়িৎ সমীকরণ: hν = hν₀ + K_max ⇒ K_max = h(ν - ν₀)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_014",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "একটি তেজস্ক্রিয় নিউক্লাইডের অর্ধায়ু 100 দিন। 250 দিন পর অবশিষ্ট সক্রিয়তা আদি সক্রিয়তার কত ভগ্নাংশ?",
+    "options": {
+      "A": "2/(3√2)",
+      "B": "1/2",
+      "C": "1/(4√2)",
+      "D": "2/3"
+    },
+    "correctAnswer": "C",
+    "explanation": "অর্ধায়ু-সংখ্যা n = 250/100 = 2.5; A/A₀ = (1/2)^2.5 = 1/(4√2)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_015",
+    "year": "2026-2027",
+    "subject": "physics",
+    "question": "(1011)₂ + (10010)₂ = ?",
+    "options": {
+      "A": "(22)₁₀",
+      "B": "(29)₁₀",
+      "C": "(19)₁₀",
+      "D": "(27)₁₀"
+    },
+    "correctAnswer": "B",
+    "explanation": "(1011)₂ = 11, (10010)₂ = 18; যোগফল 29 = (29)₁₀।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_016",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "কোন যৌগে আন্তঃআণবিক বল হিসাবে শুধুমাত্র বিস্তারণ বল (dispersion force) আছে?",
+    "options": {
+      "A": "CH₃F",
+      "B": "SO₂",
+      "C": "SO₃",
+      "D": "HF"
+    },
+    "correctAnswer": "C",
+    "explanation": "SO₃ ত্রিকোণীয় সমতলীয় ও প্রতিসম, তাই অপোলার—শুধু লন্ডন বিস্তারণ বল থাকে। CH₃F, SO₂ পোলার; HF-এ হাইড্রোজেন বন্ধনও আছে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_017",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "কোন জোড়া পদার্থের কেন্দ্রীয় পরমাণুর সংকরণ sp²?",
+    "options": {
+      "A": "NH₃ ও NO₃⁻",
+      "B": "BF₃ ও NH₂⁻",
+      "C": "BF₃ ও NO₃⁻",
+      "D": "H₂O ও NH₂⁻"
+    },
+    "correctAnswer": "C",
+    "explanation": "BF₃ ও NO₃⁻ — উভয়ের কেন্দ্রীয় পরমাণুতে 3টি σ-বন্ধন ও কোনো নিঃসঙ্গ জোড় নেই ⇒ sp²। NH₃, H₂O, NH₂⁻ সবই sp³।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_018",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "কোন জলীয় দ্রবণের মিশ্রণটি একটি বাফার?",
+    "options": {
+      "A": "0.2 M 10 mL CH₃COOH + 0.2 M 10 mL Ba(OH)₂",
+      "B": "0.2 M 10 mL CH₃COOH + 0.1 M 10 mL Ba(OH)₂",
+      "C": "0.2 M 20 mL CH₃COOH + 0.2 M 10 mL Ba(OH)₂",
+      "D": "0.2 M 20 mL CH₃COOH + 0.1 M 10 mL Ba(OH)₂"
+    },
+    "correctAnswer": "D",
+    "explanation": "(ঘ)-তে এসিড 4 mmol, OH⁻ = 2 × 1 = 2 mmol। প্রশমনের পর 2 mmol CH₃COOH ও 2 mmol CH₃COO⁻ থাকে—দুর্বল এসিড ও তার লবণ, অর্থাৎ বাফার। অন্যগুলোতে এসিড সম্পূর্ণ প্রশমিত হয় বা ক্ষার বাড়তি থাকে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_019",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "Fe(OH)₃(s) ⇌ Fe³⁺(aq) + 3OH⁻(aq) সাম্যাবস্থায় [OH⁻] এক-চতুর্থাংশ করলে [Fe³⁺] কত গুণ বাড়বে?",
+    "options": {
+      "A": "64",
+      "B": "16",
+      "C": "8",
+      "D": "4"
+    },
+    "correctAnswer": "A",
+    "explanation": "K_sp = [Fe³⁺][OH⁻]³ স্থির। [OH⁻] → (1/4)[OH⁻] হলে [OH⁻]³ হয় 1/64, তাই [Fe³⁺] 64 গুণ হয়।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_020",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "CH₃CH₂CH(COOH)CH₂CH(Br)CH₃ যৌগের IUPAC নাম কী?",
+    "options": {
+      "A": "2-bromo-4-carboxyhexane",
+      "B": "5-bromo-3-carboxyhexane",
+      "C": "2-ethyl-4-bromopentanoic acid",
+      "D": "4-bromo-2-ethylpentanoic acid"
+    },
+    "correctAnswer": "D",
+    "explanation": "-COOH প্রধান মূলক, তার কার্বন C1। দীর্ঘতম শিকল (COOH সহ) 5 কার্বনের ⇒ pentanoic acid; C2-তে ethyl, C4-এ bromo। বর্ণানুক্রমে: 4-bromo-2-ethylpentanoic acid।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_021",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "CH₃COOH —(LiAlH₄)→ A —(PCl₅)→ B —(alc. KOH)→ C বিক্রিয়ায় 'C' কোনটি?",
+    "options": {
+      "A": "CH₂=CH₂",
+      "B": "ClCH₂CH₂OH",
+      "C": "CH₃CH₂Cl",
+      "D": "CH₃CHO"
+    },
+    "correctAnswer": "A",
+    "explanation": "LiAlH₄ এসিডকে বিজারিত করে ইথানল (A); PCl₅ দিয়ে ইথাইল ক্লোরাইড (B); অ্যালকোহলীয় KOH-এ HCl অপসারণে ইথিন CH₂=CH₂ (C)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_022",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "নিচের কোন যৌগের গলনাংক সবচেয়ে কম?",
+    "options": {
+      "A": "LiCl",
+      "B": "NaCl",
+      "C": "KCl",
+      "D": "CsCl"
+    },
+    "correctAnswer": "A",
+    "explanation": "ফাজানের নীতি: ছোট Li⁺ আয়নের পোলারায়ন ক্ষমতা সবচেয়ে বেশি, তাই LiCl-এ সমযোজী বৈশিষ্ট্য বেশি—গলনাংক সবচেয়ে কম।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_023",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "কোন যৌগটি গ্রিগনার্ড বিকারকের সাথে বিক্রিয়া করে কার্বক্সিলিক এসিড তৈরি করে?",
+    "options": {
+      "A": "CO",
+      "B": "CO₂",
+      "C": "HCHO",
+      "D": "H₂O"
+    },
+    "correctAnswer": "B",
+    "explanation": "RMgX + CO₂ → RCOOMgX, পরে অম্লীয় আর্দ্রবিশ্লেষণে RCOOH। HCHO দেয় 1° অ্যালকোহল, H₂O দেয় অ্যালকেন।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_024",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "নিচের কোন বিক্রিয়ায় এনথালপির পরিবর্তন সবচেয়ে বেশি ঋণাত্মক?",
+    "options": {
+      "A": "CH₃COOH + NaOH → CH₃COONa + H₂O",
+      "B": "HF + NaOH → NaF + H₂O",
+      "C": "HCl + NH₄OH → NH₄Cl + H₂O",
+      "D": "HCl + (1/2)Ba(OH)₂ → (1/2)BaCl₂ + H₂O"
+    },
+    "correctAnswer": "B",
+    "explanation": "সবল এসিড-সবল ক্ষারে প্রশমন তাপ ≈ -57.3 kJ/mol। HF দুর্বল হলেও ক্ষুদ্র F⁻ আয়নের উচ্চ হাইড্রেশন শক্তির কারণে HF + NaOH-এ প্রশমন তাপ ≈ -68 kJ/mol—সবচেয়ে বেশি ঋণাত্মক।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_025",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "নিচের কোন প্রক্রিয়া শক্তি শোষণের সাথে জড়িত?",
+    "options": {
+      "A": "F(g) + e⁻ → F⁻(g)",
+      "B": "Cl(g) + e⁻ → Cl⁻(g)",
+      "C": "O⁻(g) + e⁻ → O²⁻(g)",
+      "D": "Na(g) + e⁻ → Na⁻(g)"
+    },
+    "correctAnswer": "C",
+    "explanation": "ঋণাত্মক আয়নে আরেকটি ইলেকট্রন যোগ করতে বিকর্ষণ অতিক্রম করতে হয়, তাই দ্বিতীয় ইলেকট্রন আসক্তি শক্তি শোষণ করে (তাপহারী)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_026",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "কোন আয়ন জলীয় I⁻ আয়নকে I₂-এ পরিবর্তন করে?",
+    "options": {
+      "A": "Fe³⁺(aq)",
+      "B": "Fe²⁺(aq)",
+      "C": "Mg²⁺(aq)",
+      "D": "Al³⁺(aq)"
+    },
+    "correctAnswer": "A",
+    "explanation": "E°(Fe³⁺/Fe²⁺) = +0.77 V > E°(I₂/I⁻) = +0.54 V, তাই Fe³⁺ I⁻-কে জারিত করে I₂ তৈরি করে: 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_027",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "আদর্শ গ্যাস সমীকরণের সাথে নিচের কোনটি সামঞ্জস্যপূর্ণ নয়?",
+    "options": {
+      "A": "PV = nRT",
+      "B": "PM = cRT",
+      "C": "PMV = mRT",
+      "D": "PM = ρRT"
+    },
+    "correctAnswer": "B",
+    "explanation": "PV = nRT থেকে P = cRT (c = n/V, মোলার ঘনমাত্রা) এবং PM = ρRT। তাই PM = cRT ভুল সম্পর্ক।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_028",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "প্যাশেন সিরিজের Li²⁺ আয়নের ২য় রেখার শক্তি ও H-পরমাণুর ঐ একই রেখার শক্তির সম্পর্ক কী?",
+    "options": {
+      "A": "E(Li²⁺) = E(H)",
+      "B": "E(Li²⁺) = 2E(H)",
+      "C": "E(Li²⁺) = 3E(H)",
+      "D": "E(Li²⁺) = 9E(H)"
+    },
+    "correctAnswer": "D",
+    "explanation": "হাইড্রোজেন-সদৃশ আয়নে একই রূপান্তরের শক্তি ∝ Z²। Li²⁺-এর Z = 3 ⇒ E(Li²⁺) = 9E(H)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_029",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "নিচের কোন যৌগটি প্রাকৃতিক অ্যান্টিঅক্সিডেন্ট নয়?",
+    "options": {
+      "A": "অ্যাসকরবিক এসিড",
+      "B": "অ্যাসিটিক এসিড",
+      "C": "টকোফেরল",
+      "D": "ক্যারোটিন"
+    },
+    "correctAnswer": "B",
+    "explanation": "অ্যাসকরবিক এসিড (ভিটামিন C), টকোফেরল (ভিটামিন E) ও ক্যারোটিন প্রাকৃতিক অ্যান্টিঅক্সিডেন্ট; অ্যাসিটিক এসিড (ভিনেগার) খাদ্য সংরক্ষক, অ্যান্টিঅক্সিডেন্ট নয়।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_030",
+    "year": "2026-2027",
+    "subject": "chemistry",
+    "question": "ক্ষারীয় KMnO₄ দ্বারা অ্যানিলিনকে জারিত করলে উৎপাদ কোনটি?",
+    "options": {
+      "A": "বেনজয়িক এসিড",
+      "B": "কার্বিল অ্যামিন",
+      "C": "অ্যাজোবেনজিন",
+      "D": "নাইট্রোবেনজিন"
+    },
+    "correctAnswer": "C",
+    "explanation": "ক্ষারীয় (প্রশম) KMnO₄ অ্যানিলিনকে জারিত করে অ্যাজোবেনজিন (C₆H₅N=NC₆H₅) তৈরি করে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_031",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "x-এর মান কত হলে y = x / ln x-এর মান ক্ষুদ্রতম হবে?",
+    "options": {
+      "A": "0",
+      "B": "e",
+      "C": "1",
+      "D": "5"
+    },
+    "correctAnswer": "B",
+    "explanation": "y' = (ln x - 1) / (ln x)² = 0 ⇒ ln x = 1 ⇒ x = e। x = e-এর আগে y' < 0 ও পরে y' > 0, তাই সেখানে ক্ষুদ্রতম মান।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_032",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "lim_{x→1} x^{1/(1-x)} এর মান কত?",
+    "options": {
+      "A": "1",
+      "B": "-1",
+      "C": "e",
+      "D": "1/e"
+    },
+    "correctAnswer": "D",
+    "explanation": "ln L = lim_{x→1} ln x / (1 - x) (0/0 আকার) = lim (1/x)/(-1) = -1 ⇒ L = e⁻¹ = 1/e।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_033",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "y = cos√(4x) হলে dy/dx কত?",
+    "options": {
+      "A": "-sin√(4x) / (2√x)",
+      "B": "-sin√(4x) / √x",
+      "C": "-sin√(4x) / (4√x)",
+      "D": "-sin√x / √x"
+    },
+    "correctAnswer": "B",
+    "explanation": "√(4x) = 2√x। dy/dx = -sin(2√x) · d(2√x)/dx = -sin(2√x) · (1/√x) = -sin√(4x) / √x।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_034",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "k-এর মান কত হলে [[5+k, -2], [-4, -8]] একটি ব্যতিক্রমী ম্যাট্রিক্স হবে?",
+    "options": {
+      "A": "-6",
+      "B": "6",
+      "C": "4",
+      "D": "-4"
+    },
+    "correctAnswer": "A",
+    "explanation": "ব্যতিক্রমী হলে নির্ণায়ক 0: (5+k)(-8) - (-2)(-4) = 0 ⇒ -40 - 8k - 8 = 0 ⇒ k = -6।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_035",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "(-√3, -1) বিন্দুর পোলার স্থানাংক কত?",
+    "options": {
+      "A": "(4, π/6)",
+      "B": "(4, 7π/6)",
+      "C": "(2, 7π/6)",
+      "D": "(2, π/6)"
+    },
+    "correctAnswer": "C",
+    "explanation": "r = √(3 + 1) = 2। বিন্দুটি ৩য় চতুর্ভাগে, tan α = 1/√3 ⇒ θ = π + π/6 = 7π/6। পোলার স্থানাংক (2, 7π/6)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_036",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "k-এর কোন মানের জন্য (x - y + 3)² + (kx + 2)(y - 1) = 0 বৃত্ত নির্দেশ করে?",
+    "options": {
+      "A": "2",
+      "B": "-1",
+      "C": "1",
+      "D": "-2"
+    },
+    "correctAnswer": "A",
+    "explanation": "বিস্তৃত করলে x² ও y²-এর সহগ উভয়ই 1। বৃত্তের জন্য xy-এর সহগ 0 হতে হবে: -2 + k = 0 ⇒ k = 2।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_037",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "-1 + i-এর আর্গুমেন্ট কী?",
+    "options": {
+      "A": "3π/4",
+      "B": "-π/4",
+      "C": "π/4",
+      "D": "π/3"
+    },
+    "correctAnswer": "A",
+    "explanation": "-1 + i ২য় চতুর্ভাগে; মূল আর্গুমেন্ট = π - tan⁻¹(1/1) = π - π/4 = 3π/4।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_038",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "x³ - ax² + b = 0-এর মূলত্রয় α, β, γ হলে ∑α² = ?",
+    "options": {
+      "A": "a",
+      "B": "a²",
+      "C": "a³",
+      "D": "a² - 2b"
+    },
+    "correctAnswer": "B",
+    "explanation": "∑α = a, ∑αβ = 0 (x-এর সহগ শূন্য)। ∑α² = (∑α)² - 2∑αβ = a² - 0 = a²।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_039",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "x-এর কোন মানের জন্য (1 - x/8)^{-1/2} এর বিস্তৃতি সর্বদা সম্ভব?",
+    "options": {
+      "A": "|x| ≤ 1",
+      "B": "|x| < 1",
+      "C": "|x| ≤ 8",
+      "D": "|x| < 8"
+    },
+    "correctAnswer": "D",
+    "explanation": "ঋণাত্মক/ভগ্নাংশ ঘাতের দ্বিপদী বিস্তৃতির শর্ত |x/8| < 1 ⇒ |x| < 8।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_040",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "xy = 1 বক্ররেখার (1, 1) বিন্দুতে স্পর্শকের সমীকরণ কত?",
+    "options": {
+      "A": "x - y + 2 = 0",
+      "B": "x + y - 2 = 0",
+      "C": "x - 2y + 2 = 0",
+      "D": "x + 2y - 2 = 0"
+    },
+    "correctAnswer": "B",
+    "explanation": "y = 1/x ⇒ y' = -1/x²; (1, 1)-এ ঢাল -1। স্পর্শক: y - 1 = -(x - 1) ⇒ x + y - 2 = 0।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_041",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "y = √x + √(1 - x) ফাংশনের ডোমেন কোনটি?",
+    "options": {
+      "A": "[0, ∞)",
+      "B": "[1, ∞)",
+      "C": "[-1, ∞)",
+      "D": "[0, 1]"
+    },
+    "correctAnswer": "D",
+    "explanation": "x ≥ 0 এবং 1 - x ≥ 0 দুটোই লাগবে ⇒ 0 ≤ x ≤ 1, অর্থাৎ ডোমেন [0, 1]।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_042",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "a = 2î + ĵ - 2k̂ ভেক্টর বরাবর b = 5î - 3ĵ + 2k̂ ভেক্টরের অংশক কোনটি?",
+    "options": {
+      "A": "(1/3)(2î + ĵ - 2k̂)",
+      "B": "2î + ĵ - 2k̂",
+      "C": "3(2î + ĵ - 2k̂)",
+      "D": "9(2î + ĵ - 2k̂)"
+    },
+    "correctAnswer": "A",
+    "explanation": "a বরাবর b-এর ভেক্টর অংশক = [(a·b)/a²] a = [(10 - 3 - 4)/9] a = (1/3)(2î + ĵ - 2k̂)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_043",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "y = 2x² + 3x + 5 বক্ররেখার (0, 1) বিন্দুতে অভিলম্বের ঢাল কোনটি?",
+    "options": {
+      "A": "-3",
+      "B": "-1/3",
+      "C": "1/3",
+      "D": "3"
+    },
+    "correctAnswer": "B",
+    "explanation": "y' = 4x + 3; x = 0-এ স্পর্শকের ঢাল 3, তাই অভিলম্বের ঢাল -1/3। (প্রশ্নে ছাপা বিন্দুটি আসলে বক্ররেখায় (0, 5); ঢাল কেবল x = 0-এর ওপর নির্ভর করে।)",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_044",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "∫ x e^x / (x + 1)² dx = ?",
+    "options": {
+      "A": "e^x / (x + 1) + c",
+      "B": "e^{x-1} / (x + 1) + c",
+      "C": "e^x / (x + 2) + c",
+      "D": "e^x / (x + 1)² + c"
+    },
+    "correctAnswer": "A",
+    "explanation": "x / (x + 1)² = 1/(x + 1) - 1/(x + 1)² = f(x) + f'(x), যেখানে f(x) = 1/(x + 1)। ∫ e^x [f + f'] dx = e^x f(x) + c = e^x / (x + 1) + c।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_045",
+    "year": "2026-2027",
+    "subject": "higher_math",
+    "question": "tan(π/4 - θ) = 1/3 হলে sin 2θ = ?",
+    "options": {
+      "A": "3/5",
+      "B": "4/5",
+      "C": "2/5",
+      "D": "1"
+    },
+    "correctAnswer": "B",
+    "explanation": "(1 - tan θ)/(1 + tan θ) = 1/3 ⇒ tan θ = 1/2। sin 2θ = 2 tan θ / (1 + tan²θ) = 1 / (5/4) = 4/5।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_046",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "কোষের কোন অঙ্গাণুটি অটোফ্যাগিতে জড়িত?",
+    "options": {
+      "A": "রাইবোসোম",
+      "B": "লাইসোসোম",
+      "C": "সেন্ট্রোসোম",
+      "D": "ইডিওসোম"
+    },
+    "correctAnswer": "B",
+    "explanation": "লাইসোসোমের হাইড্রোলাইটিক এনজাইম কোষের পুরোনো/অকেজো অঙ্গাণু হজম করে—এটিই অটোফ্যাগি।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_047",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "ঘাসফড়িং-এর রেক্টামের অন্তঃস্থ প্রাচীরে কয়টি রেক্টাল প্যাপিলা রয়েছে?",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "6",
+      "D": "12"
+    },
+    "correctAnswer": "C",
+    "explanation": "ঘাসফড়িং-এর রেক্টামের ভেতরের প্রাচীরে 6টি রেক্টাল প্যাপিলা থাকে; এরা মল থেকে পানি পুনঃশোষণ করে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_048",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "মানুষের কোন ক্রোমোজোম হিমোফিলিয়ার মিউট্যান্ট জিন বহন করে?",
+    "options": {
+      "A": "অটোসোমস",
+      "B": "এক্স ক্রোমোজোম",
+      "C": "ওয়াই ক্রোমোজোম",
+      "D": "মাইটোকন্ড্রিয়াল ডিএনএ"
+    },
+    "correctAnswer": "B",
+    "explanation": "হিমোফিলিয়া X-সংযুক্ত প্রচ্ছন্ন রোগ—মিউট্যান্ট জিনটি X ক্রোমোজোমে থাকে, তাই পুরুষে বেশি দেখা যায়।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_049",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "ধানের পুষ্পবিন্যাস কোন ধরনের?",
+    "options": {
+      "A": "রেসিম",
+      "B": "স্পাইক",
+      "C": "স্পাইকলেট",
+      "D": "ক্যাপিচুলাম"
+    },
+    "correctAnswer": "C",
+    "explanation": "Poaceae গোত্রের ধানের পুষ্পবিন্যাসের একক হলো স্পাইকলেট (প্যানিকল আকারে সাজানো স্পাইকলেট)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_050",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "বিশ্বের সবচেয়ে ক্ষুদ্রতম আবৃতবীজী উদ্ভিদ কোনটি?",
+    "options": {
+      "A": "Eucalyptus",
+      "B": "Wolffia",
+      "C": "Pistia",
+      "D": "Azolla"
+    },
+    "correctAnswer": "B",
+    "explanation": "ভাসমান জলজ উদ্ভিদ Wolffia বিশ্বের ক্ষুদ্রতম সপুষ্পক (আবৃতবীজী) উদ্ভিদ। Azolla একটি ফার্ন।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_051",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "মোলাস্কা পর্বের কোন শ্রেণিতে র‍্যাডুলা অনুপস্থিত?",
+    "options": {
+      "A": "গ্যাস্ট্রোপোডা",
+      "B": "সেফালোপোডা",
+      "C": "স্ক্যাফোপোডা",
+      "D": "বাইভালভিয়া"
+    },
+    "correctAnswer": "D",
+    "explanation": "বাইভালভিয়া (ঝিনুক) ফিল্টার-ফিডার; এদের মাথা ও র‍্যাডুলা নেই।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_052",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "নিচের কোন খনিজ লবণের অভাবে গাছের পাতা ও ফুল ঝরে পড়ে?",
+    "options": {
+      "A": "লোহা",
+      "B": "জিঙ্ক",
+      "C": "ফসফরাস",
+      "D": "ক্যালসিয়াম"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফসফরাসের অভাবে বৃদ্ধি ব্যাহত হয় এবং অকালে পাতা ও ফুল ঝরে পড়ে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_053",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "HIV-এর কোন গ্লাইকোপ্রোটিন মানুষের কোষের CD4-এর সাথে সংযুক্ত হয়?",
+    "options": {
+      "A": "গ্লাইকোপ্রোটিন 120",
+      "B": "গ্লাইকোপ্রোটিন 121",
+      "C": "গ্লাইকোপ্রোটিন 122",
+      "D": "গ্লাইকোপ্রোটিন 123"
+    },
+    "correctAnswer": "A",
+    "explanation": "HIV-এর আবরণের gp120 সাহায্যকারী T-কোষের CD4 রিসেপ্টরে যুক্ত হয়ে সংক্রমণ শুরু করে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_054",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "নিচের কোনটি দ্বি-অরীয় প্রতিসাম্য প্রাণী?",
+    "options": {
+      "A": "Coeloplana",
+      "B": "Aurelia",
+      "C": "Pila",
+      "D": "Pieris"
+    },
+    "correctAnswer": "A",
+    "explanation": "টিনোফোরা পর্বের Coeloplana দ্বি-অরীয় প্রতিসম। Aurelia অরীয়, Pila অপ্রতিসম, Pieris দ্বিপার্শ্বীয়।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_055",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "নিচের কোনটি উদ্ভিদের সুবাস সৃষ্টি করে?",
+    "options": {
+      "A": "স্টেরয়েড",
+      "B": "গ্লাইকোলিপিড",
+      "C": "ট্রাইগ্লিসারাইড",
+      "D": "টারপিনয়েড"
+    },
+    "correctAnswer": "D",
+    "explanation": "উদ্বায়ী তেল/টারপিনয়েড (যেমন মেনথল, লিমোনিন) উদ্ভিদের সুগন্ধের উৎস।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_056",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "সিলাকান্থ মাছে কোন ধরনের আঁইশ পাওয়া যায়?",
+    "options": {
+      "A": "প্লাকয়েড",
+      "B": "সাইক্লয়েড",
+      "C": "টিনয়েড",
+      "D": "কসময়েড"
+    },
+    "correctAnswer": "D",
+    "explanation": "সিলাকান্থ (Latimeria) লোব-ফিনড মাছ; এদের আঁইশ কসময়েড ধরনের।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_057",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "ক্রেবস চক্রে কোন এনজাইম অক্সালোঅ্যাসেটিক এসিড থেকে সাইট্রিক এসিড তৈরি করে?",
+    "options": {
+      "A": "সাইট্রেট সিনথেজ",
+      "B": "একোনিটেজ",
+      "C": "সাকসিনেট ডিহাইড্রোজিনেজ",
+      "D": "আইসোমারেজ"
+    },
+    "correctAnswer": "A",
+    "explanation": "অ্যাসিটাইল CoA + অক্সালোঅ্যাসিটেট → সাইট্রিক এসিড; বিক্রিয়াটি সাইট্রেট সিনথেজ প্রভাবিত করে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_058",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "Hydra-র দেহের কোন অংশে মিথোজীবী Zoochlorella বাস করে?",
+    "options": {
+      "A": "এপিডার্মিস",
+      "B": "মেসোডার্মিস",
+      "C": "গ্যাস্ট্রোডার্মিস",
+      "D": "নেমাটোসিস্ট"
+    },
+    "correctAnswer": "C",
+    "explanation": "সবুজ হাইড্রার গ্যাস্ট্রোডার্মিস কোষে Zoochlorella শৈবাল মিথোজীবী হিসেবে থাকে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_059",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "উদ্ভিদে কোন ধরনের ভাজক কলা ভাস্কুলার বান্ডেল তৈরি করে?",
+    "options": {
+      "A": "প্রোটোডার্ম",
+      "B": "প্রোক্যাম্বিয়াম",
+      "C": "গ্রাউন্ড মেরিস্টেম",
+      "D": "প্রোমেরিস্টেম"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রোক্যাম্বিয়াম থেকে প্রাথমিক জাইলেম ও ফ্লোয়েম, অর্থাৎ ভাস্কুলার বান্ডেল তৈরি হয়।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_060",
+    "year": "2026-2027",
+    "subject": "biology",
+    "question": "কোন এনজাইম লোহিত রক্তকণিকায় CO₂ ও পানির বিক্রিয়াকে প্রভাবিত করে?",
+    "options": {
+      "A": "কার্বনিক অ্যানহাইড্রেজ",
+      "B": "কার্বনিকেজ",
+      "C": "অ্যামাইলেজ",
+      "D": "কার্বনিক অ্যামাইলেজ"
+    },
+    "correctAnswer": "A",
+    "explanation": "কার্বনিক অ্যানহাইড্রেজ CO₂ + H₂O ⇌ H₂CO₃ বিক্রিয়াকে দ্রুত করে, যা রক্তে CO₂ পরিবহনে সহায়ক।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_061",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "What is the adjective form of 'contempt'?",
+    "options": {
+      "A": "Contemptiuos",
+      "B": "Contemptuous",
+      "C": "Contemptible",
+      "D": "Condemn"
+    },
+    "correctAnswer": "B",
+    "explanation": "Contemptuous = showing contempt (অবজ্ঞাপূর্ণ)। Contemptible-ও contempt থেকে আসা adjective (ঘৃণ্য), তবে উত্তরপত্রে Contemptuous ধরা হয়েছে; Contemptiuos বানান ভুল, Condemn verb।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_062",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "'Life is a barren field' is an example of a/an",
+    "options": {
+      "A": "simile",
+      "B": "metaphor",
+      "C": "alliteration",
+      "D": "oxymoron"
+    },
+    "correctAnswer": "B",
+    "explanation": "like/as ছাড়াই জীবনকে সরাসরি 'barren field' বলা হয়েছে—এটি metaphor।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_063",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "The synonym of 'discreet' is",
+    "options": {
+      "A": "detect",
+      "B": "adjust",
+      "C": "prudent",
+      "D": "discontent"
+    },
+    "correctAnswer": "C",
+    "explanation": "Discreet = বিচক্ষণ/সংযত; synonym prudent।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_064",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "Choose the antonym of 'Illicit'.",
+    "options": {
+      "A": "Unlawful",
+      "B": "Legal",
+      "C": "Immoral",
+      "D": "Banned"
+    },
+    "correctAnswer": "B",
+    "explanation": "Illicit = অবৈধ; বিপরীত Legal (বৈধ)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_065",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "The new policy on laboratory safety will come into effect ______, replacing the existing guidelines.",
+    "options": {
+      "A": "hitherto",
+      "B": "henceforth",
+      "C": "heretofore",
+      "D": "beforehand"
+    },
+    "correctAnswer": "B",
+    "explanation": "Henceforth = এখন থেকে/ভবিষ্যতে। hitherto ও heretofore অতীত বোঝায়।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_066",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "When you ______ Bangladesh next year, you will find your nephews ______ much taller.",
+    "options": {
+      "A": "visit, will have grown",
+      "B": "visit, will be grown",
+      "C": "will visit, has grown",
+      "D": "will visit, will grow"
+    },
+    "correctAnswer": "A",
+    "explanation": "Time clause (When ...)-এ future-এর জন্য present simple (visit); ততদিনে বেড়ে ওঠা শেষ হবে বলে future perfect (will have grown)।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_067",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "Please keep the fire ______ It's very cold in here.",
+    "options": {
+      "A": "burns",
+      "B": "to burn",
+      "C": "burning",
+      "D": "burn"
+    },
+    "correctAnswer": "C",
+    "explanation": "keep + object + present participle: keep the fire burning।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_068",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "______ I known Reza was sick, I ______ him.",
+    "options": {
+      "A": "Have, visited",
+      "B": "Had, had visited",
+      "C": "If, would visit",
+      "D": "Had, would have visited"
+    },
+    "correctAnswer": "D",
+    "explanation": "Third conditional-এ If উহ্য হলে Had সামনে আসে: Had I known..., I would have visited him।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_069",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "I have ______ advice for you.",
+    "options": {
+      "A": "a piece of",
+      "B": "an",
+      "C": "a few",
+      "D": "several"
+    },
+    "correctAnswer": "A",
+    "explanation": "Advice uncountable noun—an/a few/several বসে না; a piece of advice শুদ্ধ।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_070",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "Despite the financial difficulties, she was unwilling to part ______ her collection of rare books.",
+    "options": {
+      "A": "off",
+      "B": "from",
+      "C": "by",
+      "D": "with"
+    },
+    "correctAnswer": "D",
+    "explanation": "part with = কোনো জিনিস হাতছাড়া করা; part from = কারও কাছ থেকে বিদায় নেওয়া।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_071",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "The surgeon is known for being highly ______. He carefully checks every detail before an operation.",
+    "options": {
+      "A": "conscientious",
+      "B": "complacent",
+      "C": "capricious",
+      "D": "whimsical"
+    },
+    "correctAnswer": "A",
+    "explanation": "Conscientious = কর্তব্যনিষ্ঠ ও যত্নশীল; বাকিগুলো (আত্মতুষ্ট, খামখেয়ালি) প্রসঙ্গের বিপরীত।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_072",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "The new regulations ______ into effect from the beginning of the next month.",
+    "options": {
+      "A": "will bring",
+      "B": "will be brought",
+      "C": "are bringing",
+      "D": "have brought"
+    },
+    "correctAnswer": "B",
+    "explanation": "Regulations নিজে কিছু আনে না, এগুলোকে কার্যকর করা হবে—তাই passive: will be brought into effect।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_073",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "We decided to postpone the match ______ the weather forecast predicted heavy rain.",
+    "options": {
+      "A": "nevertheless",
+      "B": "because of",
+      "C": "however",
+      "D": "since"
+    },
+    "correctAnswer": "D",
+    "explanation": "শূন্যস্থানের পরে পূর্ণ clause আছে, তাই কারণ বোঝাতে conjunction since। because of-এর পরে noun phrase বসে।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_074",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "Choose the correctly spelt word.",
+    "options": {
+      "A": "Idyosyncrasy",
+      "B": "Priviledge",
+      "C": "Massacre",
+      "D": "Millenium"
+    },
+    "correctAnswer": "C",
+    "explanation": "শুদ্ধ বানান: Idiosyncrasy, Privilege, Massacre, Millennium — তাই Massacre।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2026_27_075",
+    "year": "2026-2027",
+    "subject": "english",
+    "question": "The employees objected to ______ extra duties without additional pay.",
+    "options": {
+      "A": "assign",
+      "B": "assigning",
+      "C": "have assigned",
+      "D": "being assigned"
+    },
+    "correctAnswer": "D",
+    "explanation": "object to + gerund; কর্মচারীদের দায়িত্ব দেওয়া হচ্ছে বলে passive gerund: being assigned।",
+    "source": "Dhaka University A (Ka) Unit 2026-2027",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  }
+]
