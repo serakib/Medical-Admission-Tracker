@@ -128,7 +128,7 @@
         setLikeBusy(true);
         setStatus(likeStatus, 'Updating the shared count…', false);
         try {
-            const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
+            const endpoint = String(window.MED_SUPABASE_API_URL || window.MED_LEADERBOARD_API_URL || '').trim();
             if (!endpoint) throw new Error('Shared like-count API is not configured.');
             const response = await fetch(endpoint, {
                 method: 'POST',
