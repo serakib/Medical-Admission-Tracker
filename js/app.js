@@ -425,9 +425,16 @@ class MedicalExamApp {
     }
 
     getQuestionCategory(q) {
+        const explicit = String(q?.category || q?.examCategory || q?.admissionCategory || '').trim().toLowerCase();
+        // Dataset/category metadata is authoritative. Never reclassify a Medical
+        // dataset row as DU because its source happens to mention "Unit A".
+        if (/^(medical|medicine|med|মেডিকেল|মেডিক্যাল)$/.test(explicit)) return 'medical';
+        if (/^(du[-_ ]?ka|dhaka[-_ ]?university|ঢাবি|ঢাকা বিশ্ববিদ্যালয়|ঢাকা বিশ্ববিদ্যালয়)$/.test(explicit)) return 'du-ka';
+
+        // Legacy rows without category metadata require an explicit DU identity.
+        // A generic "Unit A" phrase alone is not enough to identify Dhaka University.
         const source = String(q?.source || '').toLowerCase();
-        const explicit = String(q?.category || q?.examCategory || q?.admissionCategory || '').toLowerCase();
-        if (/ঢাবি|ঢাকা বিশ্ববিদ্যালয়|dhaka university|\bdu\b|unit\s*\(?a\)?/.test(source) || /du[-_ ]?ka|dhaka[-_ ]?university|ঢাবি/.test(explicit)) return 'du-ka';
+        if (/ঢাবি|ঢাকা বিশ্ববিদ্যালয়|ঢাকা বিশ্ববিদ্যালয়|dhaka university|\\bdu\\b/.test(source)) return 'du-ka';
         return 'medical';
     }
 
