@@ -9,6 +9,8 @@ const manifest = JSON.parse(read('manifest.webmanifest'));
 const html = read('index.html');
 const offline = read('offline.html');
 const redirects = read('_redirects');
+const medicalPreparationRoute = read('preparation/admission/medical/index.html');
+const duPreparationRoute = read('preparation/admission/dhaka-university/a-unit/index.html');
 const worker = read('service-worker.js');
 const pwaScript = read('js/features/pwa.js');
 const app = read('js/app.js');
@@ -219,6 +221,10 @@ assert.ok(redirects.includes('/preparation/admission/medical/ /index.html 200'),
   'The Medical Preparation URL must resolve directly to the existing Medical Question Bank.');
 assert.ok(redirects.includes('/preparation/admission/dhaka-university/a-unit/ /index.html 200'),
   'The DU A Unit Preparation URL must resolve directly to the existing Question Bank category.');
+assert.ok(medicalPreparationRoute.includes("fetch(appBase + 'index.html'"), 'Medical Preparation direct URL must load the existing app shell.');
+assert.ok(duPreparationRoute.includes("fetch(appBase + 'index.html'"), 'DU A Unit Preparation direct URL must load the existing app shell.');
+assert.ok(medicalPreparationRoute.includes('document.write(appHtml)'), 'Medical Preparation route must preserve its URL while loading the app.');
+assert.ok(duPreparationRoute.includes('document.write(appHtml)'), 'DU A Unit Preparation route must preserve its URL while loading the app.');
 assert.ok(!app.includes('/study/'), 'Question Bank navigation must not generate Study URLs.');
 assert.match(worker, /url\.pathname\.endsWith\('\/'\)/,
   'Service worker must treat directory-style Preparation URLs as app documents.');
