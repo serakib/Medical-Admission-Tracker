@@ -13,6 +13,10 @@ assert.ok(setupInitialization >= 0, 'Exam setup must be initialized in the const
 assert.ok(app.indexOf('examCategory: \'both\'', setupInitialization) > setupInitialization,
   'Default exam category must be initialized inside the setup object.');
 assert.ok(app.includes('renderQuestionBankCategoryPicker()'), 'Question Bank must use a category-first picker.');
+assert.ok(app.includes('updateQuestionBankFilters()'), 'Question Bank filters must be rebuilt for the selected admission category.');
+assert.ok(app.includes('const categoryQuestions=this.questionBank.filter'), 'Subject and year filters must use only the selected category questions.');
+assert.ok(app.includes('subjectFilter.replaceChildren'), 'Subject options must not remain hard-coded to Medical.');
+assert.ok(app.includes('yearFilter.replaceChildren'), 'Year options must be limited to the selected category.');
 assert.ok(app.includes('if(this.bankCategory && this.bankCategory!==\'all\')'), 'Question Bank must filter by selected admission category.');
 assert.ok(!/this\\.setup\\.examCategory\\s*=/.test(app.slice(0, setupInitialization)),
   'Do not access this.setup before the constructor initializes it.');
