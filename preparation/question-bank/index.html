@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Medical Admission Preparation | Medical Admission Pro</title>
+  <script>
+    (async function loadPreparationApp() {
+      const marker = window.location.pathname.indexOf('/preparation/');
+      const appBase = marker >= 0 ? window.location.pathname.slice(0, marker + 1) : '/';
+      try {
+        const response = await fetch(appBase + 'index.html', { cache: 'no-store' });
+        if (!response.ok) throw new Error('The application could not be loaded.');
+        const appHtml = await response.text();
+        document.open();
+        document.write(appHtml);
+        document.close();
+      } catch (error) {
+        document.body.innerHTML = '<main style="font-family:system-ui;padding:2rem"><h1>Preparation is temporarily unavailable</h1><p>Please return to the Medical Admission home page.</p><a href="' + appBase + '">Open Medical Admission Pro</a></main>';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Loading Medical Admission Preparation…</p>
+</body>
+</html>
