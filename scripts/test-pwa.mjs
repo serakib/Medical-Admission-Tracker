@@ -199,7 +199,7 @@ assert.match(globalLeague, /data-open-daily-review-popup[\s\S]*?data-open-week-p
   'Weekly view must contain Daily Review and Weekly Hard Reset.');
 assert.match(globalLeague, /data-open-month-reset-popup[\s\S]*?data-open-month-weekly-popup/,
   'Monthly view must contain Monthly Hard Reset and Weekly Review only.');
-assert.match(globalLeague, /requestController\.abort\(\);\s*\}, 90000\)/,
+assert.match(globalLeague, /Leaderboard request timed out after 90 seconds[\s\S]*?\}, 90000\)/,
   'Leaderboard requests must allow slow live data to arrive before timing out.');
 assert.doesNotMatch(globalLeague, /setTimeout\(function\s*\(\)\s*\{[\s\S]{0,120}?\}, 60000\)/,
   'Leaderboard must not retain a 60-second loading wait.');
