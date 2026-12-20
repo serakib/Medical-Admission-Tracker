@@ -447,6 +447,10 @@ class MedicalExamApp {
                 redemptionPromise, exchangePromise, modelTestPromise, practicePromise
             ]);
             if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('One or more required feature services could not be verified');
+            const integrationsReady = window.__matIntegrationsReady
+                ? Promise.resolve()
+                : new Promise(resolve => window.addEventListener('mat:integrations-ready', resolve, { once: true }));
+            await withTimeout(integrationsReady, 'Other Features', 20000);
             if (!document.getElementById('mat-desktop-header') || !document.getElementById('app-sidebar')) {
                 throw new Error('Core navigation shell is incomplete');
             }
