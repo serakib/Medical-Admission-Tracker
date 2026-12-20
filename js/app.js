@@ -773,6 +773,11 @@ class MedicalExamApp {
     getQuestionOptionAnalysisHTML(q) {
         const letters = ['A','B','C','D'];
         if (!q?.optionExplanations || !letters.every(letter => String(q.optionExplanations[letter] || '').trim())) return '';
+        const mainExplanation = String(q?.explanation_bn || q?.explanation || 'এই প্রশ্নের বিস্তারিত ব্যাখ্যা শিগগিরই যুক্ত করা হবে।');
+        const preparationNote = String(q.preparationNote || '').trim();
+        const preparationMarkup = preparationNote && !mainExplanation.includes(preparationNote)
+            ? `<aside class="mat-option-analysis__prep"><span>টপিক রিভিশন</span><p>${this.escapeHtml(preparationNote)}</p></aside>`
+            : '';
         const rows = (q.options || []).map((option, index) => {
             const letter = letters[index];
             const isCorrect = index === q.answer || letter === q.correctAnswer;
@@ -788,8 +793,9 @@ class MedicalExamApp {
         return `<section class="mat-option-analysis" aria-label="মূল ব্যাখ্যা ও প্রতিটি Option-এর বিশ্লেষণ">
             <div class="mat-option-analysis__main">
                 <span class="mat-option-analysis__main-label">ব্যাখ্যা</span>
-                <p>${this.escapeHtml(q?.explanation_bn || q?.explanation || 'এই প্রশ্নের বিস্তারিত ব্যাখ্যা শিগগিরই যুক্ত করা হবে।')}</p>
+                <p>${this.escapeHtml(mainExplanation)}</p>
             </div>
+            ${preparationMarkup}
             <div class="mat-option-analysis__heading">
                 <div>
                     <span class="mat-option-analysis__eyebrow">OPTION ANALYSIS</span>
