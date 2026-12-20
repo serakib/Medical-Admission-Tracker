@@ -841,10 +841,12 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
             renderProgress();return;
           }
           if(detail.status==='failed'){
+            currentStage=null;
             displayedProgress=Math.max(displayedProgress,stage.end);
             failures.push(stage.label);failureQueue.push(stage);showNextFailure();renderProgress();return;
           }
           if(detail.status==='ready'){
+            currentStage=null;
             displayedProgress=Math.max(displayedProgress,stage.end);
             if(status)status.textContent=stage.label+' loaded';
             renderProgress();
@@ -2936,7 +2938,7 @@ main > .view-section.hidden { display: none !important; }
 <script src="./js/avatar/avataaars-local-definition.js?v=local-svg-renderer-20261111-1"></script>
 <script src="./js/avatar/avatar-creator-extended.js?v=avatar-best-face-body-type-20261218-1"></script>
 <script type="module" src="./js/features/student-ai.js?v=instant-response-20261219-1"></script>
-<script type="module" src="./js/vendor/app.bundle.js?v=verified-progress-loading-20261220-1"></script>
+<script type="module" src="./js/vendor/app.bundle.js?v=seven-stage-initial-loader-20261220-1"></script>
 <script type="module" src="./js/integrations/integrated-features.js?v=question-year-exact-filter-20261219-1"></script>
 <script src="./js/avatar/avatar-profile-modal.js?v=single-source-ui-icons-20261111-1" defer></script>
 <script src="./js/features/final-trophy-practice.js?v=immortal-single-rank-20261101-1" defer></script>
