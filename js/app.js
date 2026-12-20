@@ -374,7 +374,7 @@ class MedicalExamApp {
         const emitSection = (section, status, message = '') => window.dispatchEvent(new CustomEvent('medical-section-status', {
             detail: { section, status, message }
         }));
-        const withTimeout = (promise, label, timeoutMs = 32000) => Promise.race([
+        const withTimeout = (promise, label, timeoutMs = 16000) => Promise.race([
             Promise.resolve(promise),
             new Promise((_, reject) => setTimeout(() => reject(new Error(label + ' timed out')), timeoutMs))
         ]);
