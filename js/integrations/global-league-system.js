@@ -158,10 +158,21 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     return msg;
   }
   async function request(payload, options) {
-    var endpoint = API_URL();
-    if (!endpoint) throw new Error('Medical Sheets API URL is not configured.');
     payload = payload || {};
     options = options || {};
+    var actionName = String(payload.action || '').trim().toLowerCase();
+    var requestedPeriod = String(payload.period || '').trim().toLowerCase();
+    // Public Monthly/Weekly leaderboard reads use Supabase directly. Keep legacy
+    // account, profile, friend and write operations on their existing API until
+    // each workflow has been migrated and verified independently.
+    var useSupabaseLeaderboard = (actionName === 'leaderboard' || actionName === 'getleaderboard') &&
+      requestedPeriod !== 'friends';
+    var endpoint = useSupabaseLeaderboard
+      ? String(window.MED_SUPABASE_API_URL || '').trim()
+      : API_URL();
+    if (!endpoint) throw new Error(useSupabaseLeaderboard
+      ? 'Supabase leaderboard backend URL is not configured.'
+      : 'Medical Sheets API URL is not configured.');
     var method = String(options.method || 'POST').toUpperCase();
     var url = endpoint;
     var init = {
