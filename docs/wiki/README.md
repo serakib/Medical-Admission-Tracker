@@ -15,7 +15,7 @@
 | [Points, Ranks & Leaderboards](Points-Ranks-and-Leaderboards.md) | XP, RP, PB ও ranking |
 | [Friends & Notifications](Friends-and-Notifications.md) | Friends ও in-site notifications |
 | [Admin & Promo Codes](Admin-and-Promo-Codes.md) | Admin role ও promo configuration |
-| [Architecture & Data](Architecture-and-Data.md) | Frontend, Firebase, Apps Script ও Sheets |
+| [Architecture & Data](Architecture-and-Data.md) | Frontend, Firebase, Supabase ও legacy Sheets |
 | [Deployment & Operations](Deployment-and-Operations.md) | আলাদা deployment ও maintenance |
 | [Security & Privacy](Security-and-Privacy.md) | Vulnerability reporting ও privacy |
 | [Accessibility](Accessibility.md) | Accessible design ও testing |
