@@ -290,7 +290,7 @@
       return 'Friends API JSON response দেয়নি। দেওয়া URL-এ latest Apps Script Web App version deploy আছে কি না পরীক্ষা করুন।';
     }
     if (/unknown action|unsupported action|not implemented|action .*not found/i.test(message)) {
-      return 'এই Apps Script deployment-এ Friends action নেই বা পুরোনো version চলছে: ' + message.slice(0, 180);
+      return 'Supabase backend-এ Friends action পাওয়া যায়নি: ' + message.slice(0, 180);
     }
     if (message && message !== '[object Object]') {
       return 'Friends sync failed: ' + message.slice(0, 220);
@@ -305,8 +305,8 @@
 
   async function friendApi(action, fields = {}) {
     if (!canManageFriends()) throw new Error('Guest session প্রস্তুত হচ্ছে। একটু পর আবার চেষ্টা করুন।');
-    const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
-    if (!endpoint) throw new Error('Google Sheets API URL is not configured.');
+    const endpoint = String(window.MED_SUPABASE_API_URL || window.MED_LEADERBOARD_API_URL || '').trim();
+    if (!endpoint) throw new Error('Supabase API URL is not configured.');
     const credentials = {};
     if (app.authUser && typeof app.authUser.getIdToken === 'function') {
       credentials.idToken = await app.authUser.getIdToken();
@@ -326,8 +326,8 @@
     const raw = await response.text();
     let data;
     try { data = JSON.parse(raw); }
-    catch (_) { throw new Error('Google Sheets API did not return JSON. Check the deployed Web App version.'); }
-    if (!response.ok || data.success === false) throw new Error(data.error || data.message || 'Google Sheets API request failed.');
+    catch (_) { throw new Error('Supabase API did not return JSON.'); }
+    if (!response.ok || data.success === false) throw new Error(data.error || data.message || 'Supabase API request failed.');
     return data;
   }
 
@@ -375,7 +375,7 @@
       } catch (error) {
         if (requestSequence !== connectionLoadSequence) return getConnectionData();
         lastFriendError = errorMessage(error);
-        console.warn('[Friends] Google Sheets connection data could not be loaded:', error);
+        console.warn('[Friends] Supabase connection data could not be loaded:', error);
         renderRequestPanel(document.querySelector('[data-leaderboard-period="friends"]')?.getAttribute('aria-selected') === 'true');
         if (activePublicProfile) renderRelationshipActions(activePublicProfile);
         throw error;
