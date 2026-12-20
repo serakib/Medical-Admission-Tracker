@@ -3424,6 +3424,38 @@ html.dark #mat-promo-card .mat-promo-copy-btn.is-copied{background:#059669;borde
 }
 
 
+/* Main explanation shown before the individual option cards. */
+.mat-option-analysis__main {
+  margin: 0 0 15px;
+  padding: 15px 16px;
+  background: #fff;
+  border: 1px solid #dce4ed;
+  border-left: 3px solid #258451;
+  border-radius: 13px;
+}
+.mat-option-analysis__main-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #17633d;
+  font-size: 13px;
+  font-weight: 850;
+}
+.mat-option-analysis__main p {
+  margin: 0;
+  color: #26384c;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+html.dark .mat-option-analysis__main {
+  background: #1b293a;
+  border-color: #35465b;
+  border-left-color: #55b887;
+}
+html.dark .mat-option-analysis__main-label { color: #8de0b1; }
+html.dark .mat-option-analysis__main p { color: #d3deea; }
+
 /* Readable, low-glare option-by-option explanations. */
 .mat-option-analysis {
   margin-top: 18px;
