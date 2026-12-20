@@ -227,8 +227,8 @@ for (const route of [
 assert.match(worker, /url\.pathname\.endsWith\('\/'\)/,
   'Service worker must treat directory-style Study URLs as app documents.');
 assert.ok(app.includes('Deep links from the public Preparation pages'), 'Main app must support Preparation routes deep links.');
-assert.ok(!html.includes("window.location.href='./preparation/'"), 'Study URL routing must not add a visible Study item to the main app.');
-assert.ok(!offline.includes("window.location.href='./preparation/'"), 'Study URL routing must not add a visible Study item to the offline app.');
+assert.ok(!html.includes("window.location.href='./preparation/'"), 'Preparation URL routing must not add a visible Preparation item to the main app.');
+assert.ok(!offline.includes("window.location.href='./preparation/'"), 'Preparation URL routing must not add a visible Preparation item to the offline app.');
 assert.match(worker, /Never substitute the main app shell for a real route such as \/login\//,
   'Service-worker navigation must preserve the dedicated same-origin login route.');
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
