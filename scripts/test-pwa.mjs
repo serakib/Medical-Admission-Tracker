@@ -227,12 +227,12 @@ for (const route of [
 assert.ok(html.includes("const appRoot = appPath.startsWith('/Medical-Admission-Tracker/')"), 'Main app assets must resolve from the application root on all nested URLs.');
 assert.ok(fallback404.includes('id="view-home"') && fallback404.includes('js/vendor/app.bundle.js'), 'Static-host 404 fallback must render the real app shell instead of a 404 screen.');
 assert.ok(fallback404.includes("const appRoot = appPath.startsWith('/Medical-Admission-Tracker/')"), '404 fallback must resolve app assets from the root on deep links.');
-assert.ok(redirects.includes('/exams/* /index.html 200') && redirects.includes('/community/* /index.html 200') && redirects.includes('/more/* /index.html 200'), 'Cloudflare Pages must route every nested section URL to the app shell.');
+assert.ok(redirects.includes('/exams/* / 200') && redirects.includes('/community/* / 200') && redirects.includes('/more/* / 200'), 'Cloudflare Pages must route every nested section URL to the app shell.');
 assert.ok(html.includes("const appRoot = appPath.startsWith('/Medical-Admission-Tracker/')"), 'Main app assets must resolve from the application root on deep URLs.');
 assert.ok(offline.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Offline app assets must resolve from the root on deep Preparation URLs.');
-assert.ok(redirects.includes('/preparation/admission/medical/ /index.html 200'),
+assert.ok(redirects.includes('/preparation/admission/medical/ / 200'),
   'The Medical Preparation URL must resolve directly to the existing Medical Question Bank.');
-assert.ok(redirects.includes('/preparation/admission/dhaka-university/a-unit/ /index.html 200'),
+assert.ok(redirects.includes('/preparation/admission/dhaka-university/a-unit/ / 200'),
   'The DU A Unit Preparation URL must resolve directly to the existing Question Bank category.');
 assert.ok(medicalPreparationRoute.includes("fetch(appBase + 'index.html'"), 'Medical Preparation direct URL must load the existing app shell.');
 assert.ok(duPreparationRoute.includes("fetch(appBase + 'index.html'"), 'DU A Unit Preparation direct URL must load the existing app shell.');
@@ -262,7 +262,7 @@ const appSectionRoutes = [
 ];
 for (const [route, behavior] of appSectionRoutes) {
   assert.ok(app.includes(route.replace(/\/$/, '')), 'App must recognise section route ' + route);
-  assert.ok(redirects.includes(route + ' /index.html 200'), 'Section route must resolve directly: ' + route);
+  assert.ok(redirects.includes(route + ' / 200'), 'Section route must resolve directly: ' + route);
   assert.ok(worker.includes("'" + '.' + route + "'"), 'Section route must be precached: ' + route);
   assert.ok(app.includes(behavior), 'Section route must restore the correct destination: ' + route);
 }
@@ -286,7 +286,7 @@ assert.match(html, /window\.history\.pushState[\s\S]*matHeaderMenu/,
 assert.match(html, /window\.addEventListener\('popstate'/,
   'Top-level menus must restore or close when browser history changes.');
 assert.match(worker, /shell-v37/, 'The silent route/history update must use a fresh PWA shell cache.');
-assert.ok(redirects.includes('/exams/previous-year-questions/* /index.html 200'),
+assert.ok(redirects.includes('/exams/previous-year-questions/* / 200'),
   'Nested previous-year routes must resolve directly.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
 assert.match(app, /triggerAppControl\(selector\)/, 'Routed notifications and feedback must trigger their existing controls without recursive route handling.');
@@ -312,7 +312,7 @@ for (const route of [
   '/preparation/syllabus/',
   '/preparation/medical-information/'
 ]) {
-  assert.ok(redirects.includes(route + ' /index.html 200'), 'Preparation route must resolve directly: ' + route);
+  assert.ok(redirects.includes(route + ' / 200'), 'Preparation route must resolve directly: ' + route);
 }
 assert.ok(!app.includes('/study/'), 'Question Bank navigation must not generate Study URLs.');
 assert.match(worker, /url\.pathname\.endsWith\('\/'\)/,
