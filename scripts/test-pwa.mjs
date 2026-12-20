@@ -259,6 +259,7 @@ for (const [route, behavior] of appSectionRoutes) {
 }
 assert.match(app, /navigateAppRoute\(path, route\)/, 'Section navigation must share seamless route refresh behavior.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
+assert.match(app, /triggerAppControl\(selector\)/, 'Routed notifications and feedback must trigger their existing controls without recursive route handling.');
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
 assert.match(app, /sessionStorage\.setItem\('mat-silent-route-refresh', '1'\)[\s\S]*?window\.location\.reload\(\)/, 'Every real Preparation URL change must refresh once without replaying the entry loader.');
 assert.match(html, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the main page.');
