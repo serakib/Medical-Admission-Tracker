@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <script>
-    const preparationRoot = window.location.pathname.indexOf('/preparation/');
-    if (preparationRoot >= 0) {
-        const appBase = document.createElement('base');
-        appBase.href = window.location.origin + window.location.pathname.slice(0, preparationRoot + 1);
-        document.head.append(appBase);
-    }
+    // Resolve every deep link against the application root, not the nested URL.
+    // This keeps JS, CSS, images and PWA assets available on direct route visits.
+    const appPath = window.location.pathname;
+    const appRoot = appPath.startsWith('/Medical-Admission-Tracker/')
+        ? '/Medical-Admission-Tracker/'
+        : '/';
+    const appBase = document.createElement('base');
+    appBase.href = window.location.origin + appRoot;
+    document.head.append(appBase);
 </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="icon" type="image/svg+xml" href="./public/assets/favicon.svg?v=medical-mark-20261110-1">
