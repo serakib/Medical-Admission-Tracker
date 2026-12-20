@@ -123,6 +123,8 @@ assert.ok(progressStatsStart >= 0 && progressStatsEnd > progressStatsStart, 'Pro
 const progressStats = app.slice(progressStatsStart, progressStatsEnd);
 assert.ok(progressStats.includes('this.__serverProgressPromise'), 'Concurrent profile refreshes must share one server progress request.');
 assert.ok(progressStats.includes('options.awaitServer'), 'Initial readiness must be able to await verified server exam history.');
+assert.ok(app.includes('const runSection = async (section, work, timeoutMs = 16000)'), 'Long-running data sections must be able to use a matching readiness timeout.');
+assert.ok(app.includes('withTimeout(work(), sectionNamesForLoader[section] || section, timeoutMs)'), 'Section readiness must honor its configured timeout.');
 assert.ok(progressStats.includes('appInstance.loadProgressStats({ skipServerRefresh: true })'), 'Server history must be rendered before the progress request resolves.');
 assert.ok(progressStats.includes('response.attempts'), 'Server progress response must be validated before rendering exam statistics.');
 assert.ok(progressStats.includes('const progressVerified = !hasServerIdentity || hasCurrentServerHistory'), 'Account metrics must not render false zeros before server progress is verified.');
