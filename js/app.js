@@ -493,7 +493,7 @@ class MedicalExamApp {
             const hasCurrentServerHistory = this.__serverProgressOwner === this.getLocalIdentityKey() &&
                 Array.isArray(this.serverExamHistory);
             return { count: hasCurrentServerHistory ? this.serverExamHistory.length : localHistory.length };
-        })();
+        })().catch(error => ({ __initialLoadFailed: true, error }));
 
         // Requests remain concurrent, while the visible progress follows the
         // seven requested stages and their fixed percentage ranges.
