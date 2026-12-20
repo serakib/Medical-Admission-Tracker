@@ -6,8 +6,8 @@ This repository publishes GitHub Releases from semantic-version Git tags.
 
 1. Review the changes included in the release.
 2. Confirm the Validate static app workflow passes on main.
-3. Confirm the GitHub Pages deployment is healthy.
-4. Verify any Apps Script or Firebase changes were separately deployed and tested. A GitHub commit alone does not deploy those services.
+3. Confirm the production Cloudflare Pages deployment is healthy and the latest deployment commit matches the reviewed source.
+4. Verify the Supabase Edge Function health version and any Firebase configuration/rules separately. Core website API traffic must not depend on an Apps Script fallback; legacy Apps Script source is retained for historical migration only.
 5. Update the relevant sections of CHANGELOG.md.
 6. Confirm the intended version and whether it is a prerelease.
 
@@ -37,3 +37,8 @@ Do not tag an unreviewed or unvalidated commit. Do not publish a release merely 
 - Check the release page and generated notes.
 - Add the published version and date to the release history in CHANGELOG.md.
 - Confirm the website and any separately deployed backend are running the intended version.
+
+
+## Backend release verification
+
+For a backend-related release, record the Supabase `mat-api` health version, verify the production Pages deployment commit, and run the relevant routing and safe end-to-end tests. HTTP 200 from the health endpoint does not certify every feature. Check [backend action inventory](backend-action-migration-inventory.md) for unsupported actions and data-import boundaries.
