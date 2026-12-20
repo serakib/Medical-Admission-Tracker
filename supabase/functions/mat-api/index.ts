@@ -51,6 +51,47 @@ async function authenticate(payload: Record<string, unknown>) {
   await supabase.from("mat_students").update({ email: String(claims.email || data.email || ""), last_seen_at: new Date().toISOString() }).eq("user_id", uid);
   return data;
 }
+async function resolvePresenceIdentity(payload: Record<string, unknown>) {
+  const guestToken = String(payload.guestToken || "").trim();
+  if (guestToken) {
+    const tokenHash = await sha256(guestToken);
+    const { data, error } = await supabase.from("mat_user_state")
+      .select("user_id").eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
+    if (error) throw error;
+    if (!data?.user_id) throw new Error("Guest session expired or invalid. Create a new Guest session.");
+    return String(data.user_id);
+  }
+
+  const idToken = String(payload.idToken || payload.firebaseIdToken || "").trim();
+  if (!idToken) throw new Error("Authentication required: send Firebase idToken or guestToken.");
+  const { payload: claims } = await jwtVerify(idToken, firebaseJwks, {
+    issuer: "https://securetoken.google.com/" + PROJECT_ID,
+    audience: PROJECT_ID
+  });
+  const uid = String(claims.sub || "");
+  if (!uid) throw new Error("Firebase identity could not be verified.");
+  return uid;
+}
+
+async function recordPresenceHeartbeat(payload: Record<string, unknown>) {
+  const userId = await resolvePresenceIdentity(payload);
+  const now = new Date();
+  const lastActiveAt = now.toISOString();
+  const expiresAt = new Date(now.getTime() + 2 * 60 * 1000).toISOString();
+  const [{ error: presenceError }, { error: stateError }] = await Promise.all([
+    supabase.from("mat_user_presence").upsert({
+      user_id: userId, last_seen_at: lastActiveAt, expires_at: expiresAt,
+      metadata: { source: "web" }, updated_at: lastActiveAt
+    }, { onConflict: "user_id" }),
+    supabase.from("mat_user_state").update({
+      last_seen_at: lastActiveAt, updated_at: lastActiveAt
+    }).eq("user_id", userId)
+  ]);
+  if (presenceError) throw presenceError;
+  if (stateError) throw stateError;
+  return { success: true, userId, lastActiveAt, online: true };
+}
+
 async function resolveSiteLikeIdentity(payload: Record<string, unknown>) {
   const guestToken = String(payload.guestToken || "").trim();
   if (guestToken) {
@@ -293,11 +334,11 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.2",
+        apiVersion: "2026.12.21.3",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback","bounded-legacy-fallback-timeout","legacy-circuit-breaker","supabase-site-likes","firebase-verified-like-identity"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback","bounded-legacy-fallback-timeout","legacy-circuit-breaker","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat"]
       }, healthy ? 200 : 503, origin);
     }
 
@@ -320,6 +361,10 @@ Deno.serve(async (request: Request) => {
       });
       if (error) throw error;
       return json(data,200,origin);
+    }
+
+    if (action === "presenceHeartbeat") {
+      return json(await recordPresenceHeartbeat(payload), 200, origin);
     }
 
     if (action === "siteLikes") {
