@@ -1,9 +1,9 @@
 # ✨ Features Overview
 
-Medical Admission Pro-তে পড়াশোনা, practice এবং progress tracking-এর বিভিন্ন অংশ একসঙ্গে রাখা হয়েছে।
+Medical Admission Pro-তে পড়াশোনা, practice এবং progress tracking-এর বিভিন্ন অংশ একসঙ্গে রাখা হয়েছে। Backend-dependent feature availability Supabase migration status অনুযায়ী পরিবর্তিত হতে পারে।
 
 ## 📊 Dashboard
-নিজের preparation statistics ও available practice section-এ দ্রুত যাওয়া যায়।
+Preparation statistics ও available practice section-এ দ্রুত যাওয়া যায়।
 
 ## 📚 Question Bank
 - Subject, year, source ও keyword অনুযায়ী প্রশ্ন খোঁজা।
@@ -23,6 +23,7 @@ Medical Admission Pro-তে পড়াশোনা, practice এবং progress 
 - Previous Year Questions।
 - Custom Practice Exam।
 - Countdown timer, question palette, mark for review এবং submit flow।
+- Exam submission-এর Supabase handler আছে; safe real-account parity ও reward idempotency test চলমান।
 
 ## 📈 Results
 - Total score ও percentage।
@@ -33,16 +34,21 @@ Medical Admission Pro-তে পড়াশোনা, practice এবং progress 
 
 ## 👤 Profile
 - Guest ও registered account options।
-- Profile information।
-- Exam history, best score ও average accuracy।
-- XP, Level, Rank, RP এবং streak progress।
+- Supabase-backed profile/progress fields।
+- Exam history, XP, Level, Rank, RP ও streak—যতটুকু Supabase record available।
+- Historical profile/progress import এখনও করা হয়নি।
 
 ## 🏆 Leaderboards & Friends
-- Weekly, Monthly ও All-time progress view (যে period live interface-এ available)।
-- Friends leaderboard।
-- Student search এবং friend request flow।
+- Weekly/Monthly leaderboard Supabase-backed।
+- Friends search/request/connection actions Supabase-backed।
+- Public profile ও 24-hour note handlers implemented।
+- পুরোনো Friends/profile data এখনও import/reconcile করা হয়নি।
 
 ## 🔔 In-site Notifications
-Website-এর bell/notification center-এ activity ও trophy-related update দেখা যায়। এটি browser/app-এর ভিতরের notification feed; OS বা browser push notification নয়।
+Friend-request event write handler আছে; notification-center presentation, read-state এবং cross-device sync সম্পূর্ণ end-to-end verified নয়। এটি OS/browser push notification নয়।
 
-Feature availability ও exact behaviour release-এর সঙ্গে পরিবর্তিত হতে পারে। Technical behaviour-এর জন্য [API documentation](https://github.com/serakib/Medical-Admission-Tracker/blob/main/docs/guides/GLOBAL_LEADERBOARD_API.md) এবং live website দেখো।
+## Features not yet fully migrated
+
+PB conversion/settlement, account/Guest deletion, Promo redemption/admin management এবং full notification/scheduled processing এখনও সম্পূর্ণ Supabase-এ migrate/verified হয়নি। Unsupported action HTTP 501 `FEATURE_NOT_MIGRATED` দিতে পারে।
+
+Exact technical status: [Backend action inventory](../backend-action-migration-inventory.md)।
