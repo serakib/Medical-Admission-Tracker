@@ -4173,37 +4173,170 @@ const MAT_DRIVE_SYNC_CONFIG = Object.freeze({
 });
 
 function MAT_driveSyncPreview() {
-  const ss = MAT_driveSyncOpenSpreadsheet_();
-  const students = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.STUDENTS_SHEET, [
-    'UserID','Name','AccountType','Email','College','Batch','Avatar',
-    'Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt',
-    'Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary','ShowGoldName'
-  ]);
-  const admins = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.ADMINS_SHEET,
-    ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy']);
-  const premium = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET,
-    ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy']);
+  const startedAt = new Date();
+  const stages = [];
+  try {
+    stages.push({ step: 'OPEN_SPREADSHEET', status: 'RUNNING' });
+    const ss = MAT_driveSyncOpenSpreadsheet_();
+    stages[stages.length - 1].status = 'OK';
+    stages[stages.length - 1].spreadsheetName = ss.getName();
+    stages[stages.length - 1].spreadsheetId = ss.getId();
 
-  const invalidStudents = students.rows.filter(function(r) {
-    return !String(r.UserID || '').trim() ||
-      !['REGISTERED','GUEST'].includes(String(r.AccountType || '').trim().toUpperCase());
-  }).length;
-  const invalidAdmins = admins.rows.filter(function(r) { return !String(r.Email || '').trim(); }).length;
-  const invalidPremium = premium.rows.filter(function(r) { return !String(r.UserID || '').trim(); }).length;
-  const warnings = [];
-  if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
-  if (!premium.rows.length) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
+    stages.push({ step: 'READ_STUDENTS', status: 'RUNNING' });
+    const students = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.STUDENTS_SHEET, [
+      'UserID','Name','AccountType','Email','College','Batch','Avatar',
+      'Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt',
+      'Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary','ShowGoldName'
+    ]);
+    stages[stages.length - 1].status = 'OK';
+    stages[stages.length - 1].rows = students.rows.length;
 
-  return {
-    success: true, readOnly: true, spreadsheetId: ss.getId(),
-    counts: { students: students.rows.length, promoAdmins: admins.rows.length, premiumNameAccess: premium.rows.length },
-    invalidRows: { students: invalidStudents, promoAdmins: invalidAdmins, premiumNameAccess: invalidPremium },
-    warnings: warnings,
-    writesPerformed: 0,
-    nextStep: invalidStudents || invalidAdmins || invalidPremium
-      ? 'Fix invalid rows before running MAT_driveSyncNow().'
-      : 'Preview passed. Run MAT_driveSyncNow() to sync.'
+    stages.push({ step: 'READ_PROMO_ADMINS', status: 'RUNNING' });
+    const admins = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.ADMINS_SHEET,
+      ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy']);
+    stages[stages.length - 1].status = 'OK';
+    stages[stages.length - 1].rows = admins.rows.length;
+
+    stages.push({ step: 'READ_PREMIUM_NAME_ACCESS', status: 'RUNNING' });
+    const premium = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET,
+      ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy']);
+    stages[stages.length - 1].status = 'OK';
+    stages[stages.length - 1].rows = premium.rows.length;
+
+    const invalidStudents = students.rows.filter(function(r) {
+      return !String(r.UserID || '').trim() ||
+        !['REGISTERED','GUEST'].includes(String(r.AccountType || '').trim().toUpperCase());
+    }).length;
+    const invalidAdmins = admins.rows.filter(function(r) { return !String(r.Email || '').trim(); }).length;
+    const invalidPremium = premium.rows.filter(function(r) { return !String(r.UserID || '').trim(); }).length;
+    const warnings = [];
+    if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
+    if (!premium.rows.length) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
+    const report = {
+      success: !invalidStudents && !invalidAdmins && !invalidPremium && students.rows.length > 0,
+      readOnly: true, spreadsheetName: ss.getName(), spreadsheetId: ss.getId(),
+      availableSheets: ss.getSheets().map(function(sheet) { return sheet.getName(); }),
+      counts: { students: students.rows.length, promoAdmins: admins.rows.length, premiumNameAccess: premium.rows.length },
+      invalidRows: { students: invalidStudents, promoAdmins: invalidAdmins, premiumNameAccess: invalidPremium },
+      warnings: warnings, stages: stages, writesPerformed: 0,
+      durationMs: new Date().getTime() - startedAt.getTime(),
+      nextStep: invalidStudents || invalidAdmins || invalidPremium || !students.rows.length
+        ? 'Resolve the reported issue before running MAT_driveSyncNow().'
+        : 'Preview passed. Review the report, then run MAT_driveSyncNow().'
+    };
+    Logger.log('MAT DRIVE SYNC PREVIEW: ' + JSON.stringify(report, null, 2));
+    return report;
+  } catch (err) {
+    const message = MAT_driveSyncErrorDetails_(err);
+    const report = {
+      success: false, readOnly: true, writesPerformed: 0,
+      failedAt: stages.length ? stages[stages.length - 1].step : 'INITIALIZATION',
+      error: message, stages: stages,
+      diagnosis: MAT_driveSyncDiagnoseError_(err),
+      durationMs: new Date().getTime() - startedAt.getTime(),
+      nextStep: 'Do not run MAT_driveSyncNow() until this error is resolved.'
+    };
+    Logger.log('MAT DRIVE SYNC PREVIEW FAILED: ' + JSON.stringify(report, null, 2));
+    return report;
+  }
+}
+
+/**
+ * Read-only diagnostic. Reports spreadsheet identity, visible tab names,
+ * required headers, and configuration presence without exposing secret values.
+ * Run this when any Drive sync step fails.
+ */
+function MAT_driveSyncDiagnostics() {
+  const startedAt = new Date();
+  const report = {
+    success: false, readOnly: true, writesPerformed: 0,
+    checkedAt: new Date().toISOString(), stages: [], scriptProperties: {},
+    spreadsheet: {}, requiredSheets: {}
   };
+  try {
+    const props = PropertiesService.getScriptProperties();
+    ['MAT_DRIVE_SUPABASE_URL','MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY',
+      'MAT_SUPER_ADMIN_EMAIL','MAT_DRIVE_PROFILE_SPREADSHEET_ID'].forEach(function(key) {
+      const value = String(props.getProperty(key) || '').trim();
+      report.scriptProperties[key] = key === 'MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY'
+        ? (value ? 'SET (value hidden)' : 'MISSING')
+        : (value || 'MISSING');
+    });
+    report.scriptProperties.MAT_DRIVE_SUPABASE_URL_VALID =
+      /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(props.getProperty('MAT_DRIVE_SUPABASE_URL') || '').trim());
+    report.scriptProperties.MAT_DRIVE_SUPER_ADMIN_EMAIL_VALID =
+      String(props.getProperty('MAT_SUPER_ADMIN_EMAIL') || '').trim().indexOf('@') > 0;
+
+    report.stages.push({ step: 'OPEN_CONFIGURED_SPREADSHEET', status: 'RUNNING' });
+    const ss = MAT_driveSyncOpenSpreadsheet_();
+    report.stages[0].status = 'OK';
+    report.spreadsheet = {
+      name: ss.getName(), id: ss.getId(),
+      url: ss.getUrl(),
+      availableSheets: ss.getSheets().map(function(sheet) {
+        return { name: sheet.getName(), lastRow: sheet.getLastRow(), lastColumn: sheet.getLastColumn() };
+      })
+    };
+
+    const specs = {};
+    specs[MAT_DRIVE_SYNC_CONFIG.STUDENTS_SHEET] = [
+      'UserID','Name','AccountType','Email','College','Batch','Avatar',
+      'Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt',
+      'Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary','ShowGoldName'
+    ];
+    specs[MAT_DRIVE_SYNC_CONFIG.ADMINS_SHEET] =
+      ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy'];
+    specs[MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET] =
+      ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy'];
+    Object.keys(specs).forEach(function(name) {
+      const sheet = ss.getSheetByName(name);
+      if (!sheet) {
+        report.requiredSheets[name] = { status: 'MISSING', requiredHeaders: specs[name] };
+        return;
+      }
+      const values = sheet.getLastColumn() ? sheet.getRange(1,1,1,sheet.getLastColumn()).getValues()[0] : [];
+      const headers = values.map(function(v) { return String(v || '').trim(); });
+      const missing = specs[name].filter(function(header) { return headers.indexOf(header) < 0; });
+      report.requiredSheets[name] = {
+        status: missing.length ? 'MISSING_HEADERS' : 'OK',
+        lastRow: sheet.getLastRow(), headers: headers, missingHeaders: missing
+      };
+    });
+    const failed = Object.keys(report.requiredSheets).filter(function(name) {
+      return report.requiredSheets[name].status !== 'OK';
+    });
+    report.success = failed.length === 0;
+    report.failedChecks = failed;
+    report.durationMs = new Date().getTime() - startedAt.getTime();
+    report.nextStep = report.success
+      ? 'Drive sheets and headers are present. Run MAT_driveSyncPreview() next.'
+      : 'Fix only the listed spreadsheet/tab/header issue. Do not create or rename sheets until the canonical workbook is confirmed.';
+  } catch (err) {
+    report.error = MAT_driveSyncErrorDetails_(err);
+    report.diagnosis = MAT_driveSyncDiagnoseError_(err);
+    report.durationMs = new Date().getTime() - startedAt.getTime();
+  }
+  Logger.log('MAT DRIVE SYNC DIAGNOSTICS: ' + JSON.stringify(report, null, 2));
+  return report;
+}
+
+function MAT_driveSyncErrorDetails_(err) {
+  if (!err) return 'Unknown error';
+  return String(err.message || err) + (err.stack ? '\\nSTACK: ' + String(err.stack).slice(0, 2500) : '');
+}
+
+function MAT_driveSyncDiagnoseError_(err) {
+  const message = String(err && (err.message || err) || '');
+  if (/Required Drive sheet is missing:\\s*Students/i.test(message)) {
+    return 'The configured spreadsheet opened successfully, but it has no tab named Students. Check the spreadsheet ID and the exact tab name. The diagnostic report lists all tabs. No tab was created and no data was changed.';
+  }
+  if (/Service invoked too many times|quota/i.test(message)) {
+    return 'Google Apps Script service quota was exceeded. Wait for the quota window to reset, then rerun the read-only diagnostic.';
+  }
+  if (/permission|access denied|not authorized/i.test(message)) {
+    return 'The Apps Script account may not have access to the configured spreadsheet or service. Check account permissions.';
+  }
+  return 'Check the failed stage and stack trace. This diagnostic did not write or delete data.';
 }
 
 function MAT_driveSyncNow() {
