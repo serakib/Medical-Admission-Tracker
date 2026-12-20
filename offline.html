@@ -758,6 +758,23 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
             status.textContent=active?('Loading '+sectionNames[active]+'...'):(allSettled?'Checking final app state...':'Preparing essential website data...');
           }
         }
+        function showNextFailure(){
+          if(failureNoticeActive||!failureQueue.length)return;
+          failureNoticeActive=true;
+          var failedSection=failureQueue.shift();
+          if(status)status.textContent=sectionNames[failedSection]+' Load Failed';
+          if(icon)icon.className='fa-solid fa-triangle-exclamation';
+          failureNoticeTimer=window.setTimeout(function(){
+            failureNoticeActive=false;
+            failureNoticeTimer=0;
+            if(failureQueue.length)showNextFailure();
+            else{
+              if(icon)icon.className='fa-solid fa-spinner fa-spin';
+              updateProgress();
+              finishIfSettled();
+            }
+          },650);
+        }
         function setSection(id,state,message){
           if(!sectionNames[id])return;
           var previousState=sectionStates[id];
