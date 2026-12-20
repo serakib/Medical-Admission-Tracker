@@ -1823,6 +1823,7 @@ function toggleAppSidebarCollapse(){
             </div>
             <div class="filter-bar">
                 <div class="filter-field grow"><i class="fa-solid fa-magnifying-glass"></i><input id="question-bank-search" aria-label="Search questions" placeholder="Search questions, subjects, years, or sources..." oninput="window.app.bankSearch=this.value;window.app.renderQuestionBank()"></div>
+                <select id="question-bank-category" aria-label="Filter by admission category" onchange="window.app.bankCategory=this.value;window.app.renderQuestionBank()"><option value="all">সব ক্যাটাগরি</option><option value="du-ka">ঢাবি (ক) ইউনিট</option><option value="medical">মেডিকেল</option></select>
                 <select id="question-bank-subject" aria-label="Filter by subject" onchange="window.app.bankSubject=this.value;window.app.renderQuestionBank()"><option value="all">All Subjects</option><option value="biology">Biology</option><option value="chemistry">Chemistry</option><option value="physics">Physics</option><option value="english">English</option><option value="gk">General Knowledge</option></select>
                 <select id="question-bank-year" aria-label="Filter by year" onchange="window.app.bankYear=this.value;window.app.renderQuestionBank()"><option value="all">All Years</option><option value="2026-2027" selected>2026–27 (Current Session)</option><option value="practice">Practice</option></select>
             </div>
@@ -1866,7 +1867,7 @@ function toggleAppSidebarCollapse(){
                 <div><span class="text-xs font-bold text-medical-600 dark:text-medical-400">Previous Year Question Bank</span><h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Previous Year Questions</h2><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">No exam required. Read the paper, reveal answers, or start a quiz for the selected year.</p></div>
                 <button onclick="window.app.showView('home')" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-600 font-bold text-sm">Dashboard</button>
             </div>
-            <div id="previous-year-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+            <div id="previous-year-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             <div id="previous-browser" class="hidden space-y-4">
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
                     <div><h3 id="previous-selected-year" class="font-extrabold text-gray-900 dark:text-white"></h3><p id="previous-count" class="text-xs text-gray-500"></p></div>
@@ -1903,6 +1904,15 @@ function toggleAppSidebarCollapse(){
                             Previous Year
                         </button>
                     </div>
+                </div>
+
+                <div id="model-category-area" class="hidden space-y-2">
+                    <label for="setup-model-category" class="block text-sm font-bold text-gray-700 dark:text-gray-300">প্রশ্নের ক্যাটাগরি</label>
+                    <select id="setup-model-category" onchange="window.app.setup.examCategory=this.value" class="w-full bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-xl py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-medical-500 focus:outline-none">
+                        <option value="both">Both — সব প্রশ্ন</option>
+                        <option value="du-ka">ঢাবি (ক) ইউনিট</option>
+                        <option value="medical">মেডিকেল</option>
+                    </select>
                 </div>
 
                 <!-- Subject Selection -->
