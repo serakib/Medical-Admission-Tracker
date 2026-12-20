@@ -14,7 +14,7 @@
 const MAT_CONFIG = Object.freeze({
   PROFILE_SPREADSHEET_ID: '19tbpEbzHO-iO8cmG-Ad_tcPvx3c0W3Mw_3UjyyLc3GE',
   EXAM_SPREADSHEET_ID: '1KGTY-CrbIPNlcxu_5E6yWRUaiwNMlibkDG_5boswmSg',
-  PROFILE_TAB: 'Students',
+  PROFILE_TAB: 'Sheet1', // Canonical student profile sheet shared with Drive sync
   EXAM_TAB: 'ExamAttempts',
   TIME_ZONE: 'Asia/Dhaka',
   ACTIVITY_DAILY_LIMIT: 20,
