@@ -17,7 +17,7 @@ class Query {
   maybeSingle() {
     return Promise.resolve({ data: this.table === 'mat_user_state' && this.filters.guest_token_hash === guestHash ? guestState : null, error: null });
   }
-  upsert(row) { this.operation = 'upsert'; this.write = row; return Promise.resolve({ error: null }); }
+  upsert(row) { this.operation = 'upsert'; this.write = row; writes.push({ table: this.table, operation: this.operation, filters: this.filters, write: this.write }); return Promise.resolve({ error: null }); }
   update(row) { this.operation = 'update'; this.write = row; return this; }
   then(resolve, reject) {
     writes.push({ table: this.table, operation: this.operation, filters: this.filters, write: this.write });
