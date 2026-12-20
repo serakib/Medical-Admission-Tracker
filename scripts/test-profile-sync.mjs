@@ -116,4 +116,18 @@ function leagueExportHasRefresh() {
   return globalLeague.slice(exportStart, exportEnd).includes('refreshAccountSnapshot: refreshAccountSnapshotIfDue');
 }
 
+
+const progressStatsStart = app.indexOf('loadProgressStats(options = {})');
+const progressStatsEnd = app.indexOf('\n    clearStorageHistory()', progressStatsStart);
+assert.ok(progressStatsStart >= 0 && progressStatsEnd > progressStatsStart, 'Progress statistics loader must expose its completion promise.');
+const progressStats = app.slice(progressStatsStart, progressStatsEnd);
+assert.ok(progressStats.includes('this.__serverProgressPromise'), 'Concurrent profile refreshes must share one server progress request.');
+assert.ok(progressStats.includes('options.awaitServer'), 'Initial readiness must be able to await verified server exam history.');
+assert.ok(progressStats.includes('appInstance.loadProgressStats({ skipServerRefresh: true })'), 'Server history must be rendered before the progress request resolves.');
+assert.ok(progressStats.includes('response.attempts'), 'Server progress response must be validated before rendering exam statistics.');
+assert.ok(app.includes('await authReadyPromise;\n            if (!this.authStateResolved) throw new Error(\'Account identity was not resolved before loading progress.\');'),
+  'Dashboard readiness must wait for the resolved account identity.');
+assert.ok(app.includes('this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== \'visitor\' })'),
+  'Initial dashboard readiness must wait for authenticated and guest server history.');
+
 console.log('Profile/background refresh regression tests passed: privacy-safe profile snapshots, throttled refresh, exam-safe Question Bank sync, and offline recovery.');
