@@ -2,7 +2,7 @@
 
 ## Deployment model
 
-The application remains a static GitHub Pages site. SEO metadata is delivered in HTML, and public learning guides, sitemap.xml and llms.txt are generated during the existing Node.js build. No runtime metadata request, new frontend framework, database, Worker, Redis instance, or additional client-side JavaScript is required.
+The application is delivered as a static Cloudflare Pages site at `https://medical-admission-tracker.pages.dev/`. SEO metadata is delivered in HTML, and public learning guides, sitemap.xml and llms.txt are generated during the existing Node.js build. No runtime metadata request, new frontend framework, database, Worker, Redis instance, or additional client-side JavaScript is required.
 
 ## Source of truth
 
@@ -46,9 +46,9 @@ The homepage currently contains WebSite and WebApplication JSON-LD. The legal pa
 
 - Generate static files at build time; do not add page-load API requests for metadata, guides or sitemap content.
 - Each generated guide uses small inline CSS, system fonts and no client-side JavaScript, external images or third-party runtime libraries.
-- Keep GitHub Pages as the current delivery path. Cloudflare Workers, edge rendering or Redis should be introduced only when measured requirements justify the additional infrastructure and the chosen hosting architecture supports them.
-- Add new public pages only through the allowlist; the generator validates that their output paths and canonical URLs remain inside the configured GitHub Pages site.
+- Keep Cloudflare Pages as the production delivery path; GitHub Actions may still build, validate and publish repository artifacts as part of CI. Cloudflare Workers, edge rendering or Redis should be introduced only when measured requirements justify the additional infrastructure and the chosen hosting architecture supports them.
+- Add new public pages only through the allowlist; the generator validates that their output paths and canonical URLs remain inside the configured production site.
 
 ## Validation and deployment
 
-The existing GitHub Pages workflow runs `npm test`, builds the public SEO assets, checks the allowlist and metadata, and deploys only after validation succeeds. Its existing live-site and real-browser smoke tests remain in place.
+The existing CI workflow runs `npm test`, builds the public SEO assets, checks the allowlist and metadata, and deploys only after validation succeeds. Confirm the Cloudflare Pages production deployment separately from the GitHub Actions job. Its existing live-site and real-browser smoke tests remain in place.
