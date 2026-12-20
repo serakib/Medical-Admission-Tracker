@@ -851,7 +851,7 @@ class MedicalExamApp {
                 button.className='p-5 text-right rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm';
                 button.addEventListener('click',()=>{this.previousCategory=item.id;this.renderPreviousYearList();});
                 const heading=document.createElement('div'); heading.className='text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
-                const countLabel=document.createElement('div'); countLabel.className='text-xs text-medical-600 mt-2'; countLabel.textContent=`${count}টি প্রশ্ন`;
+                const countLabel=document.createElement('div'); countLabel.className='text-xs text-medical-600 mt-2'; countLabel.textContent=count?`${count}টি প্রশ্ন`:'প্রশ্ন এখনো যোগ করা হয়নি';
                 button.append(heading,countLabel); return button;
             }));
             return;
@@ -1079,7 +1079,7 @@ class MedicalExamApp {
             const count=this.questionBank.filter(q=>this.getQuestionCategory(q)===item.id).length;
             const button=document.createElement('button'); button.type='button';
             button.className='p-3 sm:p-4 text-left rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm transition-colors';
-            button.addEventListener('click',()=>{this.bankCategory=item.id;this.bankSubject='all';this.bankYear='all';this.updateQuestionBankFilters();picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();});
+            if(count===0){button.disabled=true;button.classList.add('opacity-60','cursor-not-allowed');}else{button.addEventListener('click',()=>{this.bankCategory=item.id;this.bankSubject='all';this.bankYear='all';this.updateQuestionBankFilters();picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();});}
             const heading=document.createElement('div'); heading.className='text-base sm:text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
             const countLabel=document.createElement('div'); countLabel.className='text-xs text-medical-600 mt-1'; countLabel.textContent=`${count}টি প্রশ্ন`;
             button.append(heading,countLabel); return button;
