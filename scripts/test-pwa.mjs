@@ -155,8 +155,10 @@ assert.match(offline, /data-loader-section="question-bank"/);
 assert.match(fallback404, /data-loader-section="notifications"/);
 assert.match(offline, /medical-sections-ready/);
 assert.match(fallback404, /medical-sections-ready/);
-assert.match(promoUi, /window\.MedPromoInitialReady=Promise\.resolve\(\)\.then\(refresh\)/,
-  'Redemption Center readiness must be tied to the actual promo-data request.');
+assert.match(promoUi, /window\.MedPromoInitialReady=new Promise\(resolve=>\{resolveInitialPromoReady=resolve;\}\)/,
+  'Redemption Center readiness must be registered before deferred module initialization.');
+assert.match(promoUi, /mat-promo-initial-ready/,
+  'Redemption Center must signal the actual initial promo-data request result.');
 assert.match(browserSmokeTest, /splashDurationMs >= 6500/, 'Browser smoke test must allow the deliberately delayed essential Question Bank request to complete before splash exit.');
 assert.match(browserSmokeTest, /questionRequestWasPendingAtSplashExit, false/, 'Browser smoke test must reject splash exit while Question Bank data is still pending.');
 assert.match(app, /document\.readyState === 'complete'/);
