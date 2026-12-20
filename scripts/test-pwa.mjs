@@ -8,6 +8,8 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const manifest = JSON.parse(read('manifest.webmanifest'));
 const html = read('index.html');
 const offline = read('offline.html');
+const fallback404 = read('404.html');
+
 const redirects = read('_redirects');
 const medicalPreparationRoute = read('preparation/admission/medical/index.html');
 const duPreparationRoute = read('preparation/admission/dhaka-university/a-unit/index.html');
@@ -222,6 +224,10 @@ for (const route of [
 ]) {
   assert.ok(worker.includes("'" + route + "'"), 'Preparation route must be precached for offline navigation: ' + route);
 }
+assert.ok(html.includes("const appRoot = appPath.startsWith('/Medical-Admission-Tracker/')"), 'Main app assets must resolve from the application root on all nested URLs.');
+assert.ok(fallback404.includes('id="view-home"') && fallback404.includes('js/vendor/app.bundle.js'), 'Static-host 404 fallback must render the real app shell instead of a 404 screen.');
+assert.ok(fallback404.includes("const appRoot = appPath.startsWith('/Medical-Admission-Tracker/')"), '404 fallback must resolve app assets from the root on deep links.');
+assert.ok(redirects.includes('/exams/* /index.html 200') && redirects.includes('/community/* /index.html 200') && redirects.includes('/more/* /index.html 200'), 'Cloudflare Pages must route every nested section URL to the app shell.');
 assert.ok(html.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Main app assets must resolve from the root on deep Preparation URLs.');
 assert.ok(offline.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Offline app assets must resolve from the root on deep Preparation URLs.');
 assert.ok(redirects.includes('/preparation/admission/medical/ /index.html 200'),
