@@ -1,7 +1,7 @@
 [
   {
     "id": "bio_001",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "biology",
     "question": "মানুষের হৃদপিণ্ডের কোন প্রকোষ্ঠের প্রাচীর সবচেয়ে বেশি পুরু?",
     "options": {
@@ -67,7 +67,7 @@
   },
   {
     "id": "bio_004",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "biology",
     "question": "মানুষের কঙ্কালতন্ত্রে মোট অস্থির সংখ্যা কতটি?",
     "options": {
@@ -243,7 +243,7 @@
   },
   {
     "id": "bio_012",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "biology",
     "question": "চোখের ক্ষেত্রে আলো সংবেদী কোষ 'রড কোষ' কোন কণা ধারণ করে?",
     "options": {
@@ -397,7 +397,7 @@
   },
   {
     "id": "bio_019",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "biology",
     "question": "ইনসুলিন হরমোন অগ্ন্যাশয়ের কোন কোষ থেকে নিঃসৃত হয়?",
     "options": {
@@ -983,7 +983,7 @@
   },
   {
     "id": "chem_001",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "chemistry",
     "question": "নিচের কোন গ্যাসের ব্যাপন হার সবচেয়ে বেশি?",
     "options": {
@@ -1031,7 +1031,7 @@
   },
   {
     "id": "chem_004",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "chemistry",
     "question": "কোন শিখা পরীক্ষায় ক্যালসিয়াম (Ca²⁺) কী বর্ণ প্রদান করে?",
     "options": {
@@ -1175,7 +1175,7 @@
   },
   {
     "id": "chem_013",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "chemistry",
     "question": "কোনো দ্রবণের [H⁺] ঘনমাত্রা 10⁻⁵ M হলে pH কত?",
     "options": {
@@ -1287,7 +1287,7 @@
   },
   {
     "id": "chem_020",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "chemistry",
     "question": "নিচের কোনটি বাফার দ্রবণের মূল বৈশিষ্ট্য?",
     "options": {
@@ -1671,7 +1671,7 @@
   },
   {
     "id": "phy_001",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "physics",
     "question": "শব্দ তরঙ্গ কোন ধরনের তরঙ্গ?",
     "options": {
@@ -1751,7 +1751,7 @@
   },
   {
     "id": "phy_006",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "physics",
     "question": "কোনো বস্তুর বেগ দ্বিগুণ করা হলে তার গতিশক্তি (Kinetic Energy) কতগুণ হবে?",
     "options": {
@@ -1863,7 +1863,7 @@
   },
   {
     "id": "phy_013",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "physics",
     "question": "সেমিকন্ডাক্টর বা অর্ধপরিবাহীতে তাপমাত্রা বাড়ালে রোধের কী পরিবর্তন ঘটে?",
     "options": {
@@ -1975,7 +1975,7 @@
   },
   {
     "id": "phy_020",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "physics",
     "question": "কৌণিক ভরবেগের মাত্রা সংকেত কোনটি?",
     "options": {
@@ -2311,7 +2311,7 @@
   },
   {
     "id": "eng_001",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "english",
     "question": "Choose the correct synonym for 'BENEVOLENT':",
     "options": {
@@ -2359,7 +2359,7 @@
   },
   {
     "id": "eng_004",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "english",
     "question": "What is the antonym of the word 'TRANSPARENT'?",
     "options": {
@@ -2471,7 +2471,7 @@
   },
   {
     "id": "eng_011",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "english",
     "question": "Choose the correct indirect speech: He said, 'I am reading a book.'",
     "options": {
@@ -2797,7 +2797,7 @@
   },
   {
     "id": "gk_001",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "gk",
     "question": "বাংলাদেশের স্বাধীনতা যুদ্ধের সময় সারা দেশকে কয়টি সেক্টরে ভাগ করা হয়েছিল?",
     "options": {
@@ -2845,7 +2845,7 @@
   },
   {
     "id": "gk_004",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "gk",
     "question": "মুক্তিযুদ্ধে বীরত্বের জন্য সর্বোচ্চ সামরিক খেতাব কোনটি?",
     "options": {
@@ -2909,7 +2909,7 @@
   },
   {
     "id": "gk_008",
-    "year": "2023-24",
+    "year": "2023-2024",
     "subject": "gk",
     "question": "মুজিবনগর সরকারের প্রথম অস্থায়ী রাষ্ট্রপতি কে ছিলেন?",
     "options": {
