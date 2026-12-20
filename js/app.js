@@ -2675,12 +2675,34 @@ class MedicalExamApp {
 
     showReviewAnswersView() {
         const container = document.getElementById('review-list-container');
+        if (!container) {
+            console.error('[Answer Review] review-list-container is missing from the page.');
+            return;
+        }
         container.innerHTML = '';
+
+        // Prefer the active exam state, but recover from the immutable submission
+        // snapshot if a background progress refresh replaced or cleared that state.
+        let reviewQuestions = Array.isArray(this.examState?.questions) ? this.examState.questions : [];
+        let reviewAnswers = Array.isArray(this.examState?.userAnswers) ? this.examState.userAnswers : [];
+        if (!reviewQuestions.length && Array.isArray(this.__lastSubmittedReviewData?.questions) &&
+            this.__lastSubmittedReviewData.questions.length) {
+            reviewQuestions = this.__lastSubmittedReviewData.questions;
+            reviewAnswers = this.__lastSubmittedReviewData.userAnswers || [];
+            console.warn('[Answer Review] Restored questions from the submitted review snapshot.');
+        }
+        if (!reviewQuestions.length) {
+            container.innerHTML = '<div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">এই পরীক্ষার প্রশ্নগুলোর Review data পাওয়া যায়নি। নতুন পরীক্ষা শেষ হলে Review data সংরক্ষণ করা হবে।</div>';
+            this.showView('review');
+            this.setupAnswerReviewFilters();
+            return;
+        }
 
         const optionLabels = ['A', 'B', 'C', 'D'];
 
-        this.examState.questions.forEach((q, idx) => {
-            const userAns = this.examState.userAnswers[idx];
+        reviewQuestions.forEach((q, idx) => {
+            if (!q || typeof q !== 'object') return;
+            const userAns = reviewAnswers[idx] ?? null;
             const isCorrect = userAns === q.answer;
             const isSkipped = userAns === null;
 
@@ -2696,7 +2718,7 @@ class MedicalExamApp {
                 statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300">ভুল উত্তর</span>`;
             }
 
-            let optionsHTML = q.options.map((opt, optIdx) => {
+            let optionsHTML = (Array.isArray(q.options) ? q.options : []).map((opt, optIdx) => {
                 let optStyle = "bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600";
                 if (optIdx === q.answer) {
                     optStyle = "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-800 dark:text-emerald-300 font-bold";
@@ -2829,6 +2851,18 @@ class MedicalExamApp {
     }
 
     saveExamAttempt(attempt) {
+        // Keep an in-memory copy of the just-submitted review snapshot. Optional
+        // progress refreshes may replace examState before the user opens Answer Review.
+        if (attempt?.reviewData && Array.isArray(attempt.reviewData.questions) &&
+            Array.isArray(attempt.reviewData.userAnswers)) {
+            this.__lastSubmittedReviewData = {
+                questions: attempt.reviewData.questions.map(question => ({
+                    ...question,
+                    options: Array.isArray(question?.options) ? question.options.slice() : []
+                })),
+                userAnswers: attempt.reviewData.userAnswers.slice()
+            };
+        }
         let history = JSON.parse(localStorage.getItem(this.getHistoryKey()) || '[]');
         history.unshift(attempt);
         // Keep full answer-review snapshots for the 20 most recent local attempts;
