@@ -12742,9 +12742,15 @@
       "D": "0.2 A"
     },
     "correctAnswer": "D",
-    "explanation": "ক্ষমতা P = VI, সুতরাং তড়িৎ প্রবাহ I = P / V = 40W / 220V ≈ 0.1818 A (প্রায় 0.2 A).",
+    "explanation": "বৈদ্যুতিক ক্ষমতা P=VI। তাই I=P/V=৪০/২২০≈০.১৮২ A, অর্থাৎ প্রায় ০.২ A।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "২ A হলে P=VI=৪৪০ W হতো; নির্ধারিত ৪০ W-এর সঙ্গে মেলে না।",
+      "B": "৫ A হলে ক্ষমতা ১১০০ W হতো; ৪০ W বাল্বের জন্য অনেক বেশি।",
+      "C": "০.৫ A হলে ক্ষমতা ১১০ W হতো; প্রদত্ত ক্ষমতা থেকে পাওয়া যায় না।",
+      "D": "৪০/২২০=০.১৮২ A, নিকটতম বিকল্প ০.২ A।"
+    }
   },
   {
     "id": "eng_100",
@@ -12758,9 +12764,15 @@
       "D": "preposition"
     },
     "correctAnswer": "B",
-    "explanation": "এখানে 'twice' শব্দটি 'repeated' ভার্বকে মডিফাই করায় এটি একটি Adverb of frequency/number ।",
+    "explanation": "'Twice' এখানে 'has repeated' ক্রিয়াটি কতবার ঘটেছে তা জানায়; তাই এটি adverb of frequency/number।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Noun ব্যক্তি, বস্তু বা ধারণার নাম; 'twice' এখানে কোনো কিছুর নাম নয়।",
+      "B": "'Twice' কোনো noun-এর গুণ বোঝাচ্ছে না; এটি ক্রিয়াকে modify করছে।",
+      "C": "'Twice' preposition নয়; এটি নিজে noun phrase-এর আগে সম্পর্কসূচক পদ হিসেবে ব্যবহৃত হয়নি।",
+      "D": "'Twice' ক্রিয়ার পুনরাবৃত্তির সংখ্যা জানায়, তাই adverb।"
+    }
   },
   {
     "id": "eng_101",
@@ -12774,9 +12786,15 @@
       "D": "Early rising is conducive with health"
     },
     "correctAnswer": "D",
-    "explanation": "'Conducive' শব্দটির পর সঠিক Preposition হিসেবে 'to' বসে (Conducive to health) ।",
+    "explanation": "'Conducive' শব্দের পর প্রচলিত ও শুদ্ধ preposition হলো 'to': 'conducive to health'।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "'Charged with theft' একটি সঠিক collocation; অপরাধের অভিযোগ বোঝায়।",
+      "B": "'Clothed with shame' সাহিত্যিকভাবে গ্রহণযোগ্য; এখানে with সঠিক।",
+      "C": "'Complied with my request' সঠিক; comply-এর সঙ্গে with ব্যবহৃত হয়।",
+      "D": "'Conducive with health' ভুল; সঠিক হবে 'conducive to health'।"
+    }
   },
   {
     "id": "eng_102",
@@ -12790,9 +12808,15 @@
       "D": "brilliant"
     },
     "correctAnswer": "B",
-    "explanation": "'Polite' শব্দের অর্থ ভদ্র বা বিনয়ী, যার সমার্থক শব্দ 'courteous' ।",
+    "explanation": "Polite অর্থ ভদ্র বা শিষ্টাচারসম্পন্ন; courteous একই অর্থের adjective।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Rich অর্থ ধনী; polite-এর সমার্থক নয়।",
+      "B": "Courteous অর্থ ভদ্র/শিষ্ট; polite-এর নিকটতম সমার্থক।",
+      "C": "Kindness হলো দয়া/সদয়তা—noun; polite-এর সরাসরি সমার্থক নয়।",
+      "D": "Brilliant অর্থ মেধাবী/উজ্জ্বল; polite-এর সমার্থক নয়।"
+    }
   },
   {
     "id": "eng_103",
@@ -12806,9 +12830,15 @@
       "D": "advise"
     },
     "correctAnswer": "D",
-    "explanation": "'Deceive' মানে প্রতারণা করা বা বিভ্রান্ত করা; দেওয়া বিকল্পগুলোর মধ্যে 'advise' (পরামর্শ দেওয়া/সঠিক পথ দেখানো) বিপরীত ধারণা প্রকাশ করে ।",
+    "explanation": "Deceive অর্থ প্রতারণা বা ভুল ধারণায় ফেলা। প্রদত্ত বিকল্পে 'advise' প্রতারণার বিপরীত কাজ নয়; প্রকৃত antonym 'tell the truth'/'be honest' হওয়া উচিত। তাই উত্তর-কী D দুর্বল এবং প্রশ্নটি সংশোধনযোগ্য।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Trick অর্থ কৌশলে ঠকানো; deceive-এর কাছাকাছি অর্থ।",
+      "B": "Mislead অর্থ ভুল পথে পরিচালিত করা; deceive-এর সমার্থক।",
+      "C": "Cheat অর্থ প্রতারণা করা; deceive-এর সমার্থক।",
+      "D": "Advise অর্থ পরামর্শ দেওয়া; এটি deceive-এর সরাসরি antonym নয়, শুধু অন্য অর্থের শব্দ। বিকল্পসমূহে নির্ভুল বিপরীতার্থক নেই।"
+    }
   },
   {
     "id": "eng_104",
@@ -12822,9 +12852,15 @@
       "D": "Present continuous"
     },
     "correctAnswer": "C",
-    "explanation": "অতীতের একটি কাজের পূর্বে অপর একটি কাজ নির্দিষ্ট সময় ধরে চলছিল বোঝাতে Past Perfect Continuous Tense হয় (had been + verb-ing) ।",
+    "explanation": "'Had been studying' হলো had been + verb-ing; অতীতের আরেকটি ঘটনার আগে নির্দিষ্ট সময় ধরে চলমান কাজ বোঝায়।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Present perfect continuous: has/have been + verb-ing; এখানে অতীতের had ব্যবহৃত।",
+      "B": "Future continuous: will be + verb-ing; বাক্যটি অতীতের প্রসঙ্গ।",
+      "C": "Past perfect continuous গঠন had been + V-ing; 'before I moved' অতীতের পরবর্তী সীমাবিন্দু।",
+      "D": "Present continuous: am/is/are + V-ing; এখানে had been ব্যবহৃত হয়েছে।"
+    }
   },
   {
     "id": "eng_105",
@@ -12838,9 +12874,15 @@
       "D": "Future perfect"
     },
     "correctAnswer": "A",
-    "explanation": "ভবিষ্যতে কোনো কাজ চলতে থাকবে বোঝালে Future Continuous Tense হয় (will be + verb-ing) ।",
+    "explanation": "'Will be starting' হলো will be + verb-ing; ভবিষ্যৎ সময়ে চলমান/নির্ধারিত কাজ বোঝায়।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Present continuous-এ am/is/are + V-ing লাগে; will be নেই।",
+      "B": "Present simple-এ সাধারণত base verb/third-person singular; এখানে future auxiliary আছে।",
+      "C": "Future perfect-এ will have + past participle হয়; will be starting নয়।",
+      "D": "Future continuous-এর গঠন will be + V-ing; তাই সঠিক।"
+    }
   },
   {
     "id": "eng_106",
@@ -12853,10 +12895,16 @@
       "C": "He is so weak, that he cannot walk",
       "D": "I have no money that I can spare"
     },
-    "correctAnswer": "B",
-    "explanation": "এখানে প্রদত্ত বিকল্পগুলোর মধ্যে নির্ধারিত উত্তরপত্র অনুযায়ী সঠিক গঠন নির্দেশিত হয়েছে ।",
+    "correctAnswer": "C",
+    "explanation": "এখানে adverb clause of result চাওয়া হয়েছে। C-তে 'so weak that he cannot walk'—that-clause ফল/পরিণতি প্রকাশ করে; তাই সঠিক উত্তর C, আগের B key ভুল।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "'What I do' হলো noun clause; may criticize-এর object হিসেবে কাজ করছে।",
+      "B": "'That I will pass' হলো sure-এর complement noun clause; adverb clause নয়।",
+      "C": "'So...that' গঠনে 'that he cannot walk' ফল প্রকাশকারী adverb clause; সঠিক উত্তর C।",
+      "D": "'That I can spare' money-কে বর্ণনা করে; adjective/relative clause, adverb clause নয়।"
+    }
   },
   {
     "id": "eng_107",
@@ -12870,9 +12918,15 @@
       "D": "read what is implied"
     },
     "correctAnswer": "B",
-    "explanation": "'Read between the lines' বাক্যাংশের অর্থ হলো অন্তর্নিহিত বা পরোক্ষ অর্থ অনুধাবন করা ।",
+    "explanation": "'Read between the lines' মানে সরাসরি লেখা নয়, বরং ইঙ্গিত/অন্তর্নিহিত অর্থ বুঝতে পারা।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "এটি স্পষ্টভাবে লেখা কথাই পড়া বোঝায় না; বরং অনুক্ত অর্থ বোঝায়।",
+      "B": "অন্তর্নিহিত অর্থ বুঝতে পারা কাছাকাছি, তবে B-তে স্পষ্টভাবে implied বনাম explicit contrast আছে।",
+      "C": "শুধু implied পড়া নয়; বাক্যাংশটি বক্তব্যের অন্তর্নিহিত তাৎপর্য অনুধাবন করা বোঝায়।",
+      "D": "B হলো idiomটির সবচেয়ে পূর্ণ ও নির্দিষ্ট অর্থ।"
+    }
   },
   {
     "id": "eng_108",
@@ -12886,9 +12940,15 @@
       "D": "for"
     },
     "correctAnswer": "C",
-    "explanation": "'Proud' শব্দটির পর Appropriate Preposition হিসেবে 'of' ব্যবহৃত হয় (proud of someone) ।",
+    "explanation": "'Proud of someone/something' হলো প্রচলিত সঠিক collocation।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "'Proud in you' মানক ইংরেজি ব্যবহার নয়।",
+      "B": "'Proud of you' সঠিক phrase; of এখানে pride-এর object নির্দেশ করে।",
+      "C": "'Proud for you' অন্যের জন্য আনন্দিত হওয়া বোঝাতে কিছু প্রসঙ্গে সম্ভব, কিন্তু 'I am proud ___ you' বাক্যে নয়।",
+      "D": "Proud-এর পরে এখানে of বসে।"
+    }
   },
   {
     "id": "eng_109",
@@ -12902,9 +12962,15 @@
       "D": "benefit"
     },
     "correctAnswer": "D",
-    "explanation": "'Beneficial' (Adjective) এর মূল Noun রূপ হলো 'benefit' ।",
+    "explanation": "'Beneficial' adjective; এর প্রচলিত noun হলো 'benefit' (সুবিধা/উপকার)।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Beneficiary হলো সুবিধা বা অর্থ গ্রহণকারী ব্যক্তি/প্রতিষ্ঠান; beneficial-এর সাধারণ noun form নয়।",
+      "B": "Beneficient প্রচলিত সঠিক noun form নয়; শব্দটি নিজেই অপ্রমিত/ভুল বানান।",
+      "C": "'Beneficialness' গঠনগতভাবে noun হতে পারে, তবে অস্বাভাবিক; পরীক্ষায় সাধারণ lexical noun হলো benefit।",
+      "D": "Benefit হলো beneficial-এর প্রচলিত noun form; অর্থ উপকার/সুবিধা।"
+    }
   },
   {
     "id": "eng_110",
@@ -12918,9 +12984,15 @@
       "D": "You can be allowed here only if you are a student"
     },
     "correctAnswer": "D",
-    "explanation": "'only if you are a student' অংশটি শর্ত প্রকাশ করে মেইন ক্লজকে মডিফাই করছে, তাই এটি একটি Adverbial Clause of condition ।",
+    "explanation": "'That I can spare' money-কে বর্ণনা করে, তাই adjective clause।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "optionExplanations": {
+      "A": "'Who is rich' man-কে বর্ণনা করে; adjective/relative clause।",
+      "B": "'In which we live at present' house-কে বর্ণনা করে; adjective/relative clause।",
+      "C": "'Only if you are a student' শর্ত প্রকাশ করে মূল clause-কে modify করে; adverb clause of condition।",
+      "D": "শর্তসূচক subordinate clause হওয়ায় D-তে adverb clause রয়েছে।"
+    }
   },
   {
     "id": "eng_111",
@@ -12934,9 +13006,15 @@
       "D": "We had a pleasant journey this time"
     },
     "correctAnswer": "A",
-    "explanation": "'passenger' শব্দটি একটি noun যা অন্য একটি noun 'flight'-এর পূর্বে বসে premodifier হিসেবে কাজ করছে।",
+    "explanation": "'Passenger' একটি noun, যা 'flight' noun-টির আগে বসে noun premodifier হিসেবে ব্যবহৃত হয়েছে।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "'Fabulous' adjective; outing-এর premodifier, noun নয়।",
+      "B": "'Spacious' adjective; room-কে modify করে।",
+      "C": "'Pleasant' adjective; journey-কে modify করে।",
+      "D": "Passenger nounটি flight-এর আগে compound noun modifier হিসেবে ব্যবহৃত; তাই A।"
+    }
   },
   {
     "id": "eng_112",
@@ -12950,9 +13028,15 @@
       "D": "friendliness"
     },
     "correctAnswer": "A",
-    "explanation": "'softly' শব্দটি একটি Adverb। বাকিগুলো (livelihood, responsibility, friendliness) সবকটি Noun।",
+    "explanation": "'Softly' -ly দিয়ে গঠিত adverb; এটি noun নয়।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Livelihood জীবিকা/জীবনধারণের উপায় বোঝানো noun।",
+      "B": "Responsibility দায়িত্ব বোঝানো abstract noun।",
+      "C": "Friendliness বন্ধুসুলভ আচরণ/গুণ বোঝানো noun।",
+      "D": "Softly adverb; বাকি তিনটি noun।"
+    }
   },
   {
     "id": "eng_113",
@@ -12966,9 +13050,15 @@
       "D": "Now that the construction is almost finished, you can pull out all the stops and take it easy"
     },
     "correctAnswer": "D",
-    "explanation": "'pull out all the stops' অর্থ সর্বাত্মক চেষ্টা করা, যা 'take it easy' (স্বাভাবিক/আরামপ্রদ থাকা) এর সাথে সামঞ্জস্যপূর্ণ নয়।",
+    "explanation": "'Bottom line' মূল কথা/চূড়ান্ত বক্তব্য; বাক্যে স্বাভাবিকভাবে ব্যবহৃত।",
     "source": "Medical Admission Test 2021-22",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "optionExplanations": {
+      "A": "'Give someone the third degree' মানে কাউকে তীব্রভাবে জেরা করা; বাক্যে সঠিক।",
+      "B": "'Sell yourself short' মানে নিজের যোগ্যতাকে কম করে দেখা; বাক্যে সঠিক।",
+      "C": "'Pull out all the stops' মানে সর্বোচ্চ চেষ্টা/সব ব্যবস্থা নেওয়া; 'take it easy' মানে আরাম করা—দুটি ভাব পরস্পরবিরোধী, তাই বাক্যটি অস্বাভাবিক।",
+      "D": "D-তে phrase-টির অর্থ প্রসঙ্গের সঙ্গে সাংঘর্ষিক; সর্বাত্মক চেষ্টা করে একই সঙ্গে আরাম করা বলা হয়েছে।"
+    }
   },
   {
     "id": "gk_46",
