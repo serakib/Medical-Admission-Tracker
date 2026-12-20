@@ -229,7 +229,11 @@ Set these in the Apps Script project's **Project Settings → Script Properties*
 | `MAT_SUPER_ADMIN_EMAIL` | Existing configured Super Admin email |
 | `MAT_DRIVE_PROFILE_SPREADSHEET_ID` | Optional override; default reuses the existing backend's profile workbook ID |
 
-Run `MAT_driveSyncPreview()` first and require `readyToSync: true`; inspect counts, invalid rows, duplicate keys and warnings. Only then run `MAT_driveSyncNow()`. If PromoAdmins is intentionally empty and all non-root admin access should be revoked, set `MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES` for that run. If PremiumNameAccess is intentionally empty and all existing grants should be revoked, set `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES`. These confirmations are explicit safeguards, not routine settings.
+Run `MAT_driveSyncPreview()` first and require `readyToSync: true`; inspect counts, invalid rows, duplicate keys and warnings. Only then run `MAT_driveSyncNow()`. After a sync, run `MAT_driveSyncVerify()` to compare current Drive source rows with Supabase. Verification is read-only, paginates target reads, reports mismatch counts and source row numbers, and never repairs or deletes records. If PromoAdmins is intentionally empty and all non-root admin access should be revoked, set `MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES` for that run. If PremiumNameAccess is intentionally empty and all existing grants should be revoked, set `MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES`. These confirmations are explicit safeguards, not routine settings.
+
+### Post-sync verification
+
+`MAT_driveSyncVerify()` performs a read-only reconciliation of the Students, PromoAdmins and PremiumNameAccess snapshots against `mat_students`, `mat_admin_members` and `mat_premium_name_access`. It checks profile-owned fields only (never balances or operational ledgers), checks access roles/statuses, includes the configured Super Admin, and returns counts plus affected source row numbers without printing IDs, names or emails. It paginates Supabase reads in 1,000-row ranges, stops at 50,000 rows per table, and flags target-only profile rows for manual review; it never deletes or repairs anything. Run it after `MAT_driveSyncNow()` and review `verified`, `missingInSupabase`, `mismatchedInSupabase`, `sourceRowsToReview` and `targetOnlyRows`.
 
 ### Current limitation
 
