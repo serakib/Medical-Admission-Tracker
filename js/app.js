@@ -778,19 +778,23 @@ class MedicalExamApp {
         const preparationMarkup = preparationNote && !mainExplanation.includes(preparationNote)
             ? `<aside class="mat-option-analysis__prep"><span>টপিক রিভিশন</span><p>${this.escapeHtml(preparationNote)}</p></aside>`
             : '';
-        const rows = (q.options || []).map((option, index) => {
-            const letter = letters[index];
-            const isCorrect = index === q.answer || letter === q.correctAnswer;
-            return `<article class="mat-option-analysis__item${isCorrect ? ' is-correct' : ''}">
-                <div class="mat-option-analysis__top">
-                    <span class="mat-option-analysis__letter">${letter}</span>
-                    <span class="mat-option-analysis__choice">${this.escapeHtml(this.getLocalizedOption(q,index))}</span>
-                    ${isCorrect ? '<span class="mat-option-analysis__badge">সঠিক উত্তর</span>' : ''}
-                </div>
-                <p class="mat-option-analysis__explanation">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
-            </article>`;
-        }).join('');
-        return `<section class="mat-option-analysis" aria-label="মূল ব্যাখ্যা ও প্রতিটি Option-এর বিশ্লেষণ">
+        const correctIndex = Number.isInteger(q?.answer)
+            ? q.answer
+            : letters.indexOf(String(q?.correctAnswer || '').toUpperCase());
+        const rows = (q.options || [])
+            .map((option, index) => ({ option, index }))
+            .filter(({ index }) => index !== correctIndex)
+            .map(({ index }) => {
+                const letter = letters[index];
+                return `<article class="mat-option-analysis__item">
+                    <div class="mat-option-analysis__top">
+                        <span class="mat-option-analysis__letter">${letter}</span>
+                        <span class="mat-option-analysis__choice">${this.escapeHtml(this.getLocalizedOption(q,index))}</span>
+                    </div>
+                    <p class="mat-option-analysis__explanation">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
+                </article>`;
+            }).join('');
+        return `<section class="mat-option-analysis" aria-label="মূল ব্যাখ্যা ও ভুল তিনটি Option-এর বিশ্লেষণ">
             <div class="mat-option-analysis__main">
                 <span class="mat-option-analysis__main-label">ব্যাখ্যা</span>
                 <p>${this.escapeHtml(mainExplanation)}</p>
@@ -799,9 +803,9 @@ class MedicalExamApp {
             <div class="mat-option-analysis__heading">
                 <div>
                     <span class="mat-option-analysis__eyebrow">OPTION ANALYSIS</span>
-                    <h4>প্রতিটি Option-এর বিস্তারিত ব্যাখ্যা</h4>
+                    <h4>ভুল তিনটি Option-এর ব্যাখ্যা</h4>
                 </div>
-                <p>কেন সঠিক বা ভুল—সঙ্গে একই topic-এর গুরুত্বপূর্ণ related facts।</p>
+                <p>প্রতিটি ভুল Option কেন ভুল—সঙ্গে একই topic-এর গুরুত্বপূর্ণ related facts।</p>
             </div>
             <div class="mat-option-analysis__list">${rows}</div>
         </section>`;
