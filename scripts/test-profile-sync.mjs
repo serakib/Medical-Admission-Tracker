@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
-const [backend, globalLeague, profileUi, app] = await Promise.all([
+const [backend, globalLeague, profileUi, app, driveBridge] = await Promise.all([
   readFile(new URL('apps-script/Medical_Admission_Tracker_Backend.gs', root), 'utf8'),
   readFile(new URL('js/integrations/global-league-system.js', root), 'utf8'),
   readFile(new URL('js/integrations/leaderboard-experience.js', root), 'utf8'),
-  readFile(new URL('js/app.js', root), 'utf8')
+  readFile(new URL('js/app.js', root), 'utf8'),
+  readFile(new URL('apps-script/Drive_Supabase_Sync.gs', root), 'utf8')
 ]);
 
 const ownerProfileStart = backend.indexOf('function matPublicProfile_(r, includeEmail)');
@@ -134,4 +135,24 @@ assert.ok(app.includes('await authReadyPromise;\n            if (!this.authState
 assert.ok(app.includes('this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== \'visitor\' })'),
   'Initial dashboard readiness must wait for authenticated and guest server history.');
 
-console.log('Profile/background refresh regression tests passed: privacy-safe profile snapshots, throttled refresh, exam-safe Question Bank sync, and offline recovery.');
+const drivePreviewStart = driveBridge.indexOf('function MAT_driveSyncPreview()');
+const drivePreviewEnd = driveBridge.indexOf('\\nfunction MAT_driveSyncNow()', drivePreviewStart);
+assert.ok(drivePreviewStart >= 0 && drivePreviewEnd > drivePreviewStart, 'Drive sync must expose a read-only preflight before writes.');
+const drivePreview = driveBridge.slice(drivePreviewStart, drivePreviewEnd);
+assert.ok(drivePreview.includes('readyToSync: readyToSync'), 'Drive preview must provide an explicit readiness gate.');
+assert.ok(drivePreview.includes('duplicateStudentIds'), 'Drive preview must detect duplicate canonical Student IDs.');
+assert.ok(drivePreview.includes('duplicateAdminEmails'), 'Drive preview must detect duplicate admin emails.');
+assert.ok(drivePreview.includes('duplicatePremiumIds'), 'Drive preview must detect duplicate premium-access IDs.');
+assert.ok(drivePreview.includes('writesPerformed: 0'), 'Drive preview must remain strictly read-only.');
+assert.ok(drivePreview.includes('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC'), 'Empty admin snapshot revocation must require explicit confirmation.');
+assert.ok(drivePreview.includes('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC'), 'Empty premium snapshot revocation must require explicit confirmation.');
+const driveWriteStart = driveBridge.indexOf('function MAT_driveSyncNow()');
+const driveWriteEnd = driveBridge.indexOf('\\nfunction MAT_driveSyncOpenSpreadsheet_', driveWriteStart);
+const driveWrite = driveBridge.slice(driveWriteStart, driveWriteEnd);
+assert.ok(driveWrite.includes('Duplicate Students UserID values found'), 'Write path must repeat duplicate Student ID validation.');
+assert.ok(driveWrite.includes('Duplicate PromoAdmins Email values found'), 'Write path must repeat duplicate admin validation.');
+assert.ok(driveWrite.includes('Duplicate PremiumNameAccess UserID values found'), 'Write path must repeat duplicate premium validation.');
+assert.ok(driveWrite.includes('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC'), 'Write path must guard against accidental admin revocation.');
+assert.ok(driveWrite.includes('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC'), 'Write path must guard against accidental premium revocation.');
+
+console.log('Profile/background refresh and Drive sync regression tests passed: privacy-safe snapshots, throttled refresh, offline recovery, read-only preflight, duplicate-key protection and explicit empty-snapshot guards.');
