@@ -17,12 +17,14 @@
 
 ### 🛟 Live Website Backup Status
 
-The latest verified Cloudflare Pages production website source is preserved on the repository's single dedicated backup branch. The existing branch is reused in place; no additional backup branch is created.
+The repository has one existing stable backup branch. It has **not yet been synchronized with the latest 21 December production source**; do not treat it as current until it is updated in place.
 
 - **Backup branch:** [`latest-live-website-backup-2026-12-15-1251-am`](https://github.com/serakib/Medical-Admission-Tracker/tree/latest-live-website-backup-2026-12-15-1251-am)
-- **Latest website source commit:** [`95bf9a8`](https://github.com/serakib/Medical-Admission-Tracker/commit/95bf9a809a647934a8fc60088ce7810094142563)
-- **Latest backup update:** 15 December 2026, 4:42:18 AM (Bangladesh Standard Time, UTC+06:00)
-- **Backup basis:** Latest verified successful GitHub Pages deployment; build, validation, live smoke test, and Chromium startup test passed.
+- **Last recorded backup source commit:** [`95bf9a8`](https://github.com/serakib/Medical-Admission-Tracker/commit/95bf9a809a647934a8fc60088ce7810094142563)
+- **Latest verified production source:** `9e6e6f71d29c460ccf0c6faf2d2baf322fd35868` (21 December 2026)
+- **Action required:** Synchronize this existing branch in place after reviewing the latest Main snapshot. Do not create another backup branch or delete any existing branch.
+- **Last recorded backup update:** 15 December 2026, 4:42:18 AM (Bangladesh Standard Time, UTC+06:00)
+- **Backup basis:** This is the last recorded snapshot only; it is behind the latest production deployment.
 - **Backend deployment note:** The repository contains Apps Script source version `2026.12.15.7`, but the live API health endpoint still reports `2026.12.15.5`. The newer Apps Script source is therefore included in this backup but is not yet confirmed as deployed to the existing Web App.
 
 This is the repository's one stable backup branch. Update it in place when a newer website snapshot is selected; do not create additional backup branches. Refresh its update timestamp whenever the backup is replaced.
@@ -300,3 +302,14 @@ Third-party materials remain subject to their respective licenses. See the repos
 ---
 
 *Made for students preparing for Medical Admission in Bangladesh.*
+
+
+## 🔌 Current backend architecture (21 December 2026)
+
+The production website serves static content from Cloudflare Pages and sends supported core Medical API requests directly to Supabase Postgres through the `mat-api` Edge Function. Firebase Auth remains the registered-user identity provider. The verified API health response reports version `2026.12.21.7` and database status `ok`.
+
+The core frontend adapter does not fall back to Apps Script. Features that have not yet been migrated return a structured `FEATURE_NOT_MIGRATED` response rather than blocking on the legacy service. Apps Script/Google Sheets are retained as historical data sources and controlled migration tooling, not as a requirement for normal core API requests.
+
+**Historical data notice:** old student profiles, balances, exam history and other Google Sheets records have not been automatically imported. New Supabase-backed views may therefore show only new records until the user-authorized reconciliation/import is completed. No old data was deleted.
+
+See [backend action inventory](docs/backend-action-migration-inventory.md), [backend data mapping](docs/backend-data-mapping.md), [free-tier architecture](docs/free-tier-architecture.md), and [deployment operations](docs/wiki/Deployment-and-Operations.md).
