@@ -22,3 +22,10 @@
 /more/feedback/ /index.html 200
 /more/contact/ /index.html 200
 /more/admin-management/ /index.html 200
+# Route all nested application sections to the existing app shell.
+/exams /index.html 200
+/exams/* /index.html 200
+/community /index.html 200
+/community/* /index.html 200
+/more /index.html 200
+/more/* /index.html 200
