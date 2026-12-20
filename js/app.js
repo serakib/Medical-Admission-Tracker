@@ -324,7 +324,7 @@ class MedicalExamApp {
         };
 
         safeRun('progress stats', () => this.loadProgressStats());
-        this.__initialLeaderboardPromise = Promise.resolve()
+        this.__initialLeaderboardPromise = new Promise(resolve => setTimeout(resolve, 0))
             .then(() => this.loadLeaderboard(true))
             .catch(error => {
                 console.warn('Initial leaderboard load failed:', error);
