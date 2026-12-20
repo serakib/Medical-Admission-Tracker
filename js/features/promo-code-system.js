@@ -917,7 +917,10 @@ function mount(){
   if(adminAccessConfirmed)ensureAdminDashboard();
   // Auth events can fire before this deferred script mounts the promo card.
   // Run the initial status check after the card exists; later auth events still refresh it.
-  Promise.resolve().then(refresh).then(result=>{if(resolveInitialPromoReady)resolveInitialPromoReady(result);});
+  Promise.resolve().then(refresh).then(result=>{
+    if(resolveInitialPromoReady)resolveInitialPromoReady(result);
+    window.dispatchEvent(new CustomEvent('mat-promo-initial-ready',{detail:result||{success:false}}));
+  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 window.addEventListener('mat:firebase-auth-ready',()=>{if($('mat-promo-card'))refresh();});
