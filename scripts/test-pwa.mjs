@@ -225,6 +225,13 @@ assert.ok(medicalPreparationRoute.includes("fetch(appBase + 'index.html'"), 'Med
 assert.ok(duPreparationRoute.includes("fetch(appBase + 'index.html'"), 'DU A Unit Preparation direct URL must load the existing app shell.');
 assert.ok(medicalPreparationRoute.includes('document.write(appHtml)'), 'Medical Preparation route must preserve its URL while loading the app.');
 assert.ok(duPreparationRoute.includes('document.write(appHtml)'), 'DU A Unit Preparation route must preserve its URL while loading the app.');
+assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
+assert.ok(app.includes("'/preparation/practice/'"), 'Practice must use its Preparation URL.');
+assert.ok(app.includes("'/preparation/syllabus/'"), 'Syllabus must use its Preparation URL.');
+assert.ok(app.includes("'/preparation/medical-information/'"), 'Medical Information must use its Preparation URL.');
+assert.ok(html.includes("setPreparationRoute('/preparation/','home')"), 'Opening the Preparation menu must update the URL.');
+assert.ok(html.includes("navigatePreparationView('syllabus')"), 'Syllabus menu item must update the URL.');
+assert.ok(html.includes("navigatePreparationView('medical-hsc-info')"), 'Medical Information menu item must update the URL.');
 assert.ok(!app.includes('/study/'), 'Question Bank navigation must not generate Study URLs.');
 assert.match(worker, /url\.pathname\.endsWith\('\/'\)/,
   'Service worker must treat directory-style Preparation URLs as app documents.');
