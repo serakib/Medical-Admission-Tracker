@@ -4,7 +4,7 @@
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v35';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v36';
 const DATA_CACHE = CACHE_PREFIX + 'data-v9';
 const CORE_ASSETS = [
   './',
@@ -26,12 +26,15 @@ const CORE_ASSETS = [
   './preparation/medical-information/',
   './preparation/admission/medical/',
   './preparation/admission/dhaka-university/a-unit/',
+  './exams/',
   './exams/model-tests/',
   './exams/previous-year-questions/',
+  './community/',
   './community/discussions/',
   './community/refer-earn/',
   './community/leaderboard/',
   './community/notifications/',
+  './more/',
   './more/exchange/',
   './more/rewards/',
   './more/redemption-center/',
