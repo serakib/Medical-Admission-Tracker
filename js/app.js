@@ -403,7 +403,9 @@ class MedicalExamApp {
         });
         const redemptionPromise = runSection('redemption', async () => {
             if (!window.MedPromoInitialReady) throw new Error('Redemption Center data loader did not initialize');
-            return window.MedPromoInitialReady;
+            const result = await window.MedPromoInitialReady;
+            if (result?.success === false) throw new Error(result.error || 'Redemption Center data could not be verified');
+            return result;
         });
         const studyPromise = questionPromise.then(result => {
             if (result?.__initialLoadFailed) throw result.error || new Error('Question Bank unavailable');
