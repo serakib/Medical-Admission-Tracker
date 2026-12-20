@@ -10978,7 +10978,7 @@
       "D": "মাইসেলিয়াম"
     },
     "correctAnswer": "C",
-    "explanation": "রাইজয়েড হাইফা খাদ্য শোষণ ও ভিত্তির সঙ্গে সংযুক্ত থাকতে সাহায্য করে।",
+    "explanation": "রাইজয়েড হাইফা খাদ্য শোষণ ও ভিত্তির সঙ্গে সংযুক্ত থাকতে সাহায্য করে। Rhizopus-এ rhizoid substrate থেকে পানি ও পুষ্টি শোষণ করে; stolon পৃষ্ঠ বরাবর ছড়ায়; sporangiophore sporangium বহন করে। Hypha-র জালই mycelium।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -10987,7 +10987,7 @@
       "C": "রাইজয়েড হাইফা খাদ্য শোষণ ও ভিত্তির সঙ্গে সংযুক্ত থাকতে সাহায্য করে।",
       "D": "মাইসেলিয়াম হলো অসংখ্য হাইফার জাল বা ছত্রাকের দেহ। এটি সামগ্রিকভাবে খাদ্য শোষণ করে, কিন্তু প্রশ্নে শোষণকারী বিশেষ হাইফার নাম চাওয়া হয়েছে।"
     },
-    "preparationNote": "Rhizopus-এ rhizoid substrate থেকে পানি ও পুষ্টি শোষণ করে; stolon পৃষ্ঠ বরাবর ছড়ায়; sporangiophore sporangium বহন করে। Hypha-র জালই mycelium।"
+    "explanation_bn": "রাইজয়েড হাইফা খাদ্য শোষণ ও ভিত্তির সঙ্গে সংযুক্ত থাকতে সাহায্য করে। Rhizopus-এ rhizoid substrate থেকে পানি ও পুষ্টি শোষণ করে; stolon পৃষ্ঠ বরাবর ছড়ায়; sporangiophore sporangium বহন করে। Hypha-র জালই mycelium।"
   },
   {
     "id": "chem_143",
@@ -11001,7 +11001,7 @@
       "D": "503.0 KJ mol⁻¹"
     },
     "correctAnswer": "B",
-    "explanation": "পানির O-H বন্ধনের গড় বন্ধনশক্তি প্রায় ৪৬২.৫ kJ mol⁻¹।",
+    "explanation": "পানির O-H বন্ধনের গড় বন্ধনশক্তি প্রায় ৪৬২.৫ kJ mol⁻¹। H₂O(g) → H(g) + OH(g): প্রথম O–H বন্ধন বিচ্ছিন্নকরণ এনথালপি ≈ ৫০৩ kJ mol⁻¹। OH(g) → H(g) + O(g): দ্বিতীয় O–H বন্ধনের মান ≈ ৪২২ kJ mol⁻¹। গড় O–H bond enthalpy = (৫০৩ + ৪২২) ÷ ২ ≈ ৪৬২.৫ kJ mol⁻¹।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11010,7 +11010,7 @@
       "C": "৪২২ kJ mol⁻¹ হলো H₂O থেকে প্রথম H আলাদা হওয়ার পর OH(g)-এর অবশিষ্ট O–H বন্ধন ভাঙার আনুমানিক শক্তি; এটি দুই O–H বন্ধনের গড় মান নয়।",
       "D": "৫০৩ kJ mol⁻¹ হলো H₂O(g) → H(g) + OH(g) বিক্রিয়ায় প্রথম O–H বন্ধন বিচ্ছিন্ন করতে প্রয়োজনীয় শক্তি (প্রথম bond dissociation enthalpy); এটি দুই বন্ধনের গড় মান নয়।"
     },
-    "preparationNote": "H₂O(g) → H(g) + OH(g): প্রথম O–H বন্ধন বিচ্ছিন্নকরণ এনথালপি ≈ ৫০৩ kJ mol⁻¹। OH(g) → H(g) + O(g): দ্বিতীয় O–H বন্ধনের মান ≈ ৪২২ kJ mol⁻¹। গড় O–H bond enthalpy = (৫০৩ + ৪২২) ÷ ২ ≈ ৪৬২.৫ kJ mol⁻¹।"
+    "explanation_bn": "পানির O-H বন্ধনের গড় বন্ধনশক্তি প্রায় ৪৬২.৫ kJ mol⁻¹। H₂O(g) → H(g) + OH(g): প্রথম O–H বন্ধন বিচ্ছিন্নকরণ এনথালপি ≈ ৫০৩ kJ mol⁻¹। OH(g) → H(g) + O(g): দ্বিতীয় O–H বন্ধনের মান ≈ ৪২২ kJ mol⁻¹। গড় O–H bond enthalpy = (৫০৩ + ৪২২) ÷ ২ ≈ ৪৬২.৫ kJ mol⁻¹।"
   },
   {
     "id": "chem_144",
@@ -11024,7 +11024,7 @@
       "D": "অ্যারোসল"
     },
     "correctAnswer": "D",
-    "explanation": "মেঘে গ্যাসীয় মাধ্যমে ক্ষুদ্র তরল জলকণা বা বরফকণা বিচ্ছুরিত থাকে; এটি অ্যারোসল।",
+    "explanation": "মেঘে গ্যাসীয় মাধ্যমে ক্ষুদ্র তরল জলকণা বা বরফকণা বিচ্ছুরিত থাকে; এটি অ্যারোসল। Colloid types: foam gas-in-liquid; gel liquid-in-solid network; emulsion liquid-in-liquid; aerosol liquid/solid-in-gas; sol solid-in-liquid। Cloud/fog aerosol, smoke solid aerosol।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11033,7 +11033,7 @@
       "C": "ইমালশনে এক তরল অন্য তরলে ক্ষুদ্র ফোঁটা হিসেবে ছড়ায়; মেঘে বিচ্ছুরণটি গ্যাসীয় মাধ্যমে, তাই ইমালশন নয়।",
       "D": "মেঘে গ্যাসীয় মাধ্যমে ক্ষুদ্র তরল জলকণা বা বরফকণা বিচ্ছুরিত থাকে; এটি অ্যারোসল।"
     },
-    "preparationNote": "Colloid types: foam gas-in-liquid; gel liquid-in-solid network; emulsion liquid-in-liquid; aerosol liquid/solid-in-gas; sol solid-in-liquid। Cloud/fog aerosol, smoke solid aerosol।"
+    "explanation_bn": "মেঘে গ্যাসীয় মাধ্যমে ক্ষুদ্র তরল জলকণা বা বরফকণা বিচ্ছুরিত থাকে; এটি অ্যারোসল। Colloid types: foam gas-in-liquid; gel liquid-in-solid network; emulsion liquid-in-liquid; aerosol liquid/solid-in-gas; sol solid-in-liquid। Cloud/fog aerosol, smoke solid aerosol।"
   },
   {
     "id": "bio_172",
@@ -11047,7 +11047,7 @@
       "D": "community"
     },
     "correctAnswer": "C",
-    "explanation": "একই সময়ে একই অঞ্চলে বসবাসকারী একই প্রজাতির জীবসমষ্টিকে population বলে।",
+    "explanation": "একই সময়ে একই অঞ্চলে বসবাসকারী একই প্রজাতির জীবসমষ্টিকে population বলে। Population একই স্থানে একই সময়ে থাকা একই species-এর জীবসমষ্টি; Community-তে বহু species-এর population; ecosystem-এ biotic ও abiotic উভয় অংশ থাকে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11056,7 +11056,7 @@
       "C": "একই সময়ে একই অঞ্চলে বসবাসকারী একই প্রজাতির জীবসমষ্টিকে population বলে।",
       "D": "Community-তে একই এলাকায় বসবাসকারী বিভিন্ন প্রজাতির একাধিক population থাকে; প্রশ্নে কেবল একই প্রজাতি বলা হয়েছে।"
     },
-    "preparationNote": "Population একই স্থানে একই সময়ে থাকা একই species-এর জীবসমষ্টি; Community-তে বহু species-এর population; ecosystem-এ biotic ও abiotic উভয় অংশ থাকে।"
+    "explanation_bn": "একই সময়ে একই অঞ্চলে বসবাসকারী একই প্রজাতির জীবসমষ্টিকে population বলে। Population একই স্থানে একই সময়ে থাকা একই species-এর জীবসমষ্টি; Community-তে বহু species-এর population; ecosystem-এ biotic ও abiotic উভয় অংশ থাকে।"
   },
   {
     "id": "bio_173",
@@ -11070,7 +11070,7 @@
       "D": "কোরিয়ন"
     },
     "correctAnswer": "D",
-    "explanation": "ভ্রূণের কোরিয়ন মাতৃজরায়ুর টিস্যুর সঙ্গে মিলে প্লাসেন্টার ভ্রূণীয় অংশ গঠন করে।",
+    "explanation": "ভ্রূণের কোরিয়ন মাতৃজরায়ুর টিস্যুর সঙ্গে মিলে প্লাসেন্টার ভ্রূণীয় অংশ গঠন করে। Placenta-এর fetal part chorion frondosum, maternal part decidua basalis থেকে। Amnion তরলসহ ভ্রূণকে রক্ষা করে; yolk sac ও allantois-এর কাজ আলাদা।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11079,7 +11079,7 @@
       "C": "কুসুমথলি প্রাথমিক পুষ্টি ও রক্তকোষ গঠনে ভূমিকা রাখে; প্লাসেন্টার ভ্রূণীয় অংশ গঠন করে না।",
       "D": "ভ্রূণের কোরিয়ন মাতৃজরায়ুর টিস্যুর সঙ্গে মিলে প্লাসেন্টার ভ্রূণীয় অংশ গঠন করে।"
     },
-    "preparationNote": "Placenta-এর fetal part chorion frondosum, maternal part decidua basalis থেকে। Amnion তরলসহ ভ্রূণকে রক্ষা করে; yolk sac ও allantois-এর কাজ আলাদা।"
+    "explanation_bn": "ভ্রূণের কোরিয়ন মাতৃজরায়ুর টিস্যুর সঙ্গে মিলে প্লাসেন্টার ভ্রূণীয় অংশ গঠন করে। Placenta-এর fetal part chorion frondosum, maternal part decidua basalis থেকে। Amnion তরলসহ ভ্রূণকে রক্ষা করে; yolk sac ও allantois-এর কাজ আলাদা।"
   },
   {
     "id": "phy_120",
@@ -11093,7 +11093,7 @@
       "D": "তড়িৎ চুম্বক বল"
     },
     "correctAnswer": "C",
-    "explanation": "তড়িৎ ও চুম্বক ক্ষেত্রের কারণে গতিশীল আধানের ওপর ক্রিয়াশীল সম্মিলিত বলকে লরেঞ্জ বল বলে।",
+    "explanation": "তড়িৎ ও চুম্বক ক্ষেত্রের কারণে গতিশীল আধানের ওপর ক্রিয়াশীল সম্মিলিত বলকে লরেঞ্জ বল বলে। Lorentz force F=q(E+v×B); electric part qE, magnetic part q(v×B)। Magnetic force velocity-এর লম্ব; static B field একা kinetic energy বদলায় না, electric field কাজ করতে পারে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11102,7 +11102,7 @@
       "C": "তড়িৎ ও চুম্বক ক্ষেত্রের কারণে গতিশীল আধানের ওপর ক্রিয়াশীল সম্মিলিত বলকে লরেঞ্জ বল বলে।",
       "D": "'তড়িৎচুম্বক বল' বিস্তৃত মৌলিক মিথস্ক্রিয়ার নাম; এখানে চলমান আধানের ওপর ক্ষেত্রদ্বয়ের নির্দিষ্ট বলের পরিভাষা চাওয়া হয়েছে।"
     },
-    "preparationNote": "Lorentz force F=q(E+v×B); electric part qE, magnetic part q(v×B)। Magnetic force velocity-এর লম্ব; static B field একা kinetic energy বদলায় না, electric field কাজ করতে পারে।"
+    "explanation_bn": "তড়িৎ ও চুম্বক ক্ষেত্রের কারণে গতিশীল আধানের ওপর ক্রিয়াশীল সম্মিলিত বলকে লরেঞ্জ বল বলে। Lorentz force F=q(E+v×B); electric part qE, magnetic part q(v×B)। Magnetic force velocity-এর লম্ব; static B field একা kinetic energy বদলায় না, electric field কাজ করতে পারে।"
   },
   {
     "id": "bio_174",
@@ -11116,7 +11116,7 @@
       "D": "হাইপোথ্যালামাস"
     },
     "correctAnswer": "D",
-    "explanation": "হাইপোথ্যালামাস দেহের তাপমাত্রা নিয়ন্ত্রণে গুরুত্বপূর্ণ ভূমিকা পালন করে।",
+    "explanation": "হাইপোথ্যালামাস দেহের তাপমাত্রা নিয়ন্ত্রণে গুরুত্বপূর্ণ ভূমিকা পালন করে। Cerebrum—higher mental function; cerebellum—balance/coordination; thalamus—sensory relay; hypothalamus—temperature, thirst, hunger ও homeostasis; medulla—breathing/heartbeat।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11125,7 +11125,7 @@
       "C": "থ্যালামাস অধিকাংশ সংবেদী সংকেত মস্তিষ্কের কর্টেক্সে পাঠায়; তাপমাত্রা নিয়ন্ত্রণের প্রধান কেন্দ্র হাইপোথ্যালামাস।",
       "D": "হাইপোথ্যালামাস দেহের তাপমাত্রা নিয়ন্ত্রণে গুরুত্বপূর্ণ ভূমিকা পালন করে।"
     },
-    "preparationNote": "Cerebrum—higher mental function; cerebellum—balance/coordination; thalamus—sensory relay; hypothalamus—temperature, thirst, hunger ও homeostasis; medulla—breathing/heartbeat।"
+    "explanation_bn": "হাইপোথ্যালামাস দেহের তাপমাত্রা নিয়ন্ত্রণে গুরুত্বপূর্ণ ভূমিকা পালন করে। Cerebrum—higher mental function; cerebellum—balance/coordination; thalamus—sensory relay; hypothalamus—temperature, thirst, hunger ও homeostasis; medulla—breathing/heartbeat।"
   },
   {
     "id": "eng_129",
@@ -11139,7 +11139,7 @@
       "D": "proud"
     },
     "correctAnswer": "B",
-    "explanation": "'Modest' means humble, which is the opposite of 'arrogant'.",
+    "explanation": "'Modest' means humble, which is the opposite of 'arrogant'. Arrogant—haughty/conceited; modest—humble/unassuming; proud context অনুযায়ী pleased বা conceited; undisciplined—শৃঙ্খলাহীন; silent—নীরব। Context দেখে antonym বেছে নেবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11148,7 +11148,7 @@
       "C": "Silent means not speaking or making noise; silence does not necessarily imply humility.",
       "D": "Proud means having a high opinion of oneself and can be close in meaning to arrogant, not its antonym."
     },
-    "preparationNote": "Arrogant—haughty/conceited; modest—humble/unassuming; proud context অনুযায়ী pleased বা conceited; undisciplined—শৃঙ্খলাহীন; silent—নীরব। Context দেখে antonym বেছে নেবে।"
+    "explanation_bn": "'Modest' means humble, which is the opposite of 'arrogant'. Arrogant—haughty/conceited; modest—humble/unassuming; proud context অনুযায়ী pleased বা conceited; undisciplined—শৃঙ্খলাহীন; silent—নীরব। Context দেখে antonym বেছে নেবে।"
   },
   {
     "id": "bio_175",
@@ -11162,7 +11162,7 @@
       "D": "ক্রোমিয়াম"
     },
     "correctAnswer": "B",
-    "explanation": "সীসা (Lead) হিমোগ্লোবিন সংশ্লেষে বাধা সৃষ্টি করতে পারে।",
+    "explanation": "সীসা (Lead) হিমোগ্লোবিন সংশ্লেষে বাধা সৃষ্টি করতে পারে। Lead ALA-dehydratase ও ferrochelatase বাধা দিয়ে heme synthesis কমাতে পারে; এতে anaemia হয়। Lead poisoning স্নায়ু, কিডনি ও পরিপাকতন্ত্রেও ক্ষতি করে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11171,7 +11171,7 @@
       "C": "ক্যাডমিয়াম কিডনি ও অন্যান্য অঙ্গে বিষক্রিয়া ঘটায়; হিম-সংশ্লেষে বাধার ক্লাসিক উদাহরণ হিসেবে সীসা উল্লেখ করা হয়।",
       "D": "ক্রোমিয়ামের বিষক্রিয়া আছে, বিশেষত ষষ্ঠযোজী ক্রোমিয়াম; কিন্তু হিমোগ্লোবিন তৈরির এনজাইমে বাধার জন্য সীসাই পরিচিত।"
     },
-    "preparationNote": "Lead ALA-dehydratase ও ferrochelatase বাধা দিয়ে heme synthesis কমাতে পারে; এতে anaemia হয়। Lead poisoning স্নায়ু, কিডনি ও পরিপাকতন্ত্রেও ক্ষতি করে।"
+    "explanation_bn": "সীসা (Lead) হিমোগ্লোবিন সংশ্লেষে বাধা সৃষ্টি করতে পারে। Lead ALA-dehydratase ও ferrochelatase বাধা দিয়ে heme synthesis কমাতে পারে; এতে anaemia হয়। Lead poisoning স্নায়ু, কিডনি ও পরিপাকতন্ত্রেও ক্ষতি করে।"
   },
   {
     "id": "phy_121",
@@ -11185,7 +11185,7 @@
       "D": "অভ্র ধারক"
     },
     "correctAnswer": "A",
-    "explanation": "ইলেক্ট্রোলাইটিক ধারক তুলনামূলক ছোট আয়তনে বেশি ধারকত্ব দিতে পারে।",
+    "explanation": "ইলেক্ট্রোলাইটিক ধারক তুলনামূলক ছোট আয়তনে বেশি ধারকত্ব দিতে পারে। C=Q/V; parallel-plate C=εA/d। Dielectric constant বাড়লে বা plate gap কমলে capacitance বাড়ে। Electrolytic capacitor পাতলা oxide dielectric দিয়ে ছোট আয়তনে বেশি capacitance দেয়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11194,7 +11194,7 @@
       "C": "সিরামিক ধারক ছোট ও উচ্চ-ফ্রিকোয়েন্সি সার্কিটে উপযোগী; সাধারণত ইলেক্ট্রোলাইটিক ধারকের মতো একই আয়তনে খুব বেশি ধারকত্ব দেয় না।",
       "D": "অভ্র ধারক স্থিতিশীলতা ও উচ্চ কম্পাঙ্কে ভালো; কিন্তু বৃহৎ ধারকত্বের জন্য ইলেক্ট্রোলাইটিক ধারক বেশি উপযোগী।"
     },
-    "preparationNote": "C=Q/V; parallel-plate C=εA/d। Dielectric constant বাড়লে বা plate gap কমলে capacitance বাড়ে। Electrolytic capacitor পাতলা oxide dielectric দিয়ে ছোট আয়তনে বেশি capacitance দেয়।"
+    "explanation_bn": "ইলেক্ট্রোলাইটিক ধারক তুলনামূলক ছোট আয়তনে বেশি ধারকত্ব দিতে পারে। C=Q/V; parallel-plate C=εA/d। Dielectric constant বাড়লে বা plate gap কমলে capacitance বাড়ে। Electrolytic capacitor পাতলা oxide dielectric দিয়ে ছোট আয়তনে বেশি capacitance দেয়।"
   },
   {
     "id": "bio_176",
@@ -11208,7 +11208,7 @@
       "D": "এক ধরনের পরজীবী"
     },
     "correctAnswer": "C",
-    "explanation": "প্রোবায়োটিক হলো জীবিত উপকারী অণুজীব, যা উপযুক্ত পরিমাণে স্বাস্থ্যে উপকার করে।",
+    "explanation": "প্রোবায়োটিক হলো জীবিত উপকারী অণুজীব, যা উপযুক্ত পরিমাণে স্বাস্থ্যে উপকার করে। Probiotic = উপকারী জীবিত microorganism; prebiotic = উপকারী জীবাণুর খাদ্য। Lactobacillus/Bifidobacterium-এর নির্দিষ্ট strain probiotic হতে পারে; সব bacteria নয়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11217,7 +11217,7 @@
       "C": "প্রোবায়োটিক হলো জীবিত উপকারী অণুজীব, যা উপযুক্ত পরিমাণে স্বাস্থ্যে উপকার করে।",
       "D": "পরজীবী পোষক থেকে পুষ্টি নেয় এবং ক্ষতি করতে পারে; প্রোবায়োটিক উপযুক্ত মাত্রায় উপকারী প্রভাব ফেলে।"
     },
-    "preparationNote": "Probiotic = উপকারী জীবিত microorganism; prebiotic = উপকারী জীবাণুর খাদ্য। Lactobacillus/Bifidobacterium-এর নির্দিষ্ট strain probiotic হতে পারে; সব bacteria নয়।"
+    "explanation_bn": "প্রোবায়োটিক হলো জীবিত উপকারী অণুজীব, যা উপযুক্ত পরিমাণে স্বাস্থ্যে উপকার করে। Probiotic = উপকারী জীবিত microorganism; prebiotic = উপকারী জীবাণুর খাদ্য। Lactobacillus/Bifidobacterium-এর নির্দিষ্ট strain probiotic হতে পারে; সব bacteria নয়।"
   },
   {
     "id": "bio_177",
@@ -11231,7 +11231,7 @@
       "D": "RNA"
     },
     "correctAnswer": "D",
-    "explanation": "রাইবোজোম রাইবোজোমাল RNA (rRNA) ও প্রোটিন দিয়ে গঠিত।",
+    "explanation": "রাইবোজোম রাইবোজোমাল RNA (rRNA) ও প্রোটিন দিয়ে গঠিত। mRNA তথ্য বহন করে, tRNA amino acid আনে, rRNA ribosome গঠন ও peptide bond তৈরিতে কাজ করে। Prokaryotic ribosome 70S, eukaryotic cytoplasm-এ 80S।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11240,7 +11240,7 @@
       "C": "DNA বংশগত তথ্য সংরক্ষণ করে; রাইবোজোমে DNA থাকে না, সেখানে rRNA ও প্রোটিন থাকে।",
       "D": "রাইবোজোম রাইবোজোমাল RNA (rRNA) ও প্রোটিন দিয়ে গঠিত।"
     },
-    "preparationNote": "mRNA তথ্য বহন করে, tRNA amino acid আনে, rRNA ribosome গঠন ও peptide bond তৈরিতে কাজ করে। Prokaryotic ribosome 70S, eukaryotic cytoplasm-এ 80S।"
+    "explanation_bn": "রাইবোজোম রাইবোজোমাল RNA (rRNA) ও প্রোটিন দিয়ে গঠিত। mRNA তথ্য বহন করে, tRNA amino acid আনে, rRNA ribosome গঠন ও peptide bond তৈরিতে কাজ করে। Prokaryotic ribosome 70S, eukaryotic cytoplasm-এ 80S।"
   },
   {
     "id": "phy_122",
@@ -11254,7 +11254,7 @@
       "D": "অপরিবর্তনশীল গতিতে চলে"
     },
     "correctAnswer": "B",
-    "explanation": "ব্যাস কমলে পিন্ডের কেন্দ্র ভর ঝোলানোর বিন্দুর কাছাকাছি আসে; কার্যকর দৈর্ঘ্য কমে এবং দোলন দ্রুত হয়।",
+    "explanation": "ব্যাস কমলে পিন্ডের কেন্দ্র ভর ঝোলানোর বিন্দুর কাছাকাছি আসে; কার্যকর দৈর্ঘ্য কমে এবং দোলন দ্রুত হয়। Simple pendulum T=2π√(L/g); length pivot থেকে bob-এর centre of mass পর্যন্ত। Bob-এর diameter কমলে centre কাছে আসে, effective length ও period কমে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11263,7 +11263,7 @@
       "C": "সরল দোলকের T = 2π√(L/g); কার্যকর দৈর্ঘ্য কমলে দোলনকাল বাড়ে না, কমে।",
       "D": "ব্যাস পরিবর্তনে পিন্ডের কেন্দ্র ভরের অবস্থান ও কার্যকর দৈর্ঘ্য বদলায়; তাই দোলন অপরিবর্তিত থাকে না।"
     },
-    "preparationNote": "Simple pendulum T=2π√(L/g); length pivot থেকে bob-এর centre of mass পর্যন্ত। Bob-এর diameter কমলে centre কাছে আসে, effective length ও period কমে।"
+    "explanation_bn": "ব্যাস কমলে পিন্ডের কেন্দ্র ভর ঝোলানোর বিন্দুর কাছাকাছি আসে; কার্যকর দৈর্ঘ্য কমে এবং দোলন দ্রুত হয়। Simple pendulum T=2π√(L/g); length pivot থেকে bob-এর centre of mass পর্যন্ত। Bob-এর diameter কমলে centre কাছে আসে, effective length ও period কমে।"
   },
   {
     "id": "bio_178",
@@ -11277,7 +11277,7 @@
       "D": "ট্রান্সলেশন"
     },
     "correctAnswer": "A",
-    "explanation": "কোষে কৃত্রিমভাবে নিউক্লিক অ্যাসিড প্রবেশ করানোর প্রক্রিয়াকে ট্রান্সফেকশন বলে।",
+    "explanation": "কোষে কৃত্রিমভাবে নিউক্লিক অ্যাসিড প্রবেশ করানোর প্রক্রিয়াকে ট্রান্সফেকশন বলে। DNA→RNA হলো transcription, RNA→protein হলো translation। Transfection কৃত্রিম nucleic-acid delivery; transformation free DNA uptake; transduction phage-mediated; conjugation cell-to-cell transfer।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11286,7 +11286,7 @@
       "C": "Transcription হলো DNA-এর ছাঁচে RNA তৈরি; কোষে জিনগত উপাদান প্রবেশ করানোর প্রক্রিয়া নয়।",
       "D": "Translation হলো mRNA-এর কোড অনুযায়ী রাইবোজোমে polypeptide তৈরি; এটি জিন প্রকাশের ধাপ, DNA/RNA প্রবেশ নয়।"
     },
-    "preparationNote": "DNA→RNA হলো transcription, RNA→protein হলো translation। Transfection কৃত্রিম nucleic-acid delivery; transformation free DNA uptake; transduction phage-mediated; conjugation cell-to-cell transfer।"
+    "explanation_bn": "কোষে কৃত্রিমভাবে নিউক্লিক অ্যাসিড প্রবেশ করানোর প্রক্রিয়াকে ট্রান্সফেকশন বলে। DNA→RNA হলো transcription, RNA→protein হলো translation। Transfection কৃত্রিম nucleic-acid delivery; transformation free DNA uptake; transduction phage-mediated; conjugation cell-to-cell transfer।"
   },
   {
     "id": "eng_130",
@@ -11300,7 +11300,7 @@
       "D": "beside"
     },
     "correctAnswer": "B",
-    "explanation": "'Amidst us' means among us; it best fits the sentence.",
+    "explanation": "'Amidst us' means among us; it best fits the sentence. Amidst/among = দলের মধ্যে; beside = পাশে; with = সঙ্গে/পক্ষে; from = উৎস/থেকে। Amidst formal; among বেশি common।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11309,7 +11309,7 @@
       "C": "With us মানে আমাদের সঙ্গে/পক্ষে; শত্রু আমাদের ভেতরে অবস্থান করছে বোঝাতে amidst us বেশি যথাযথ।",
       "D": "Beside us মানে আমাদের পাশে; among/within the group অর্থে ব্যবহৃত হয় না।"
     },
-    "preparationNote": "Amidst/among = দলের মধ্যে; beside = পাশে; with = সঙ্গে/পক্ষে; from = উৎস/থেকে। Amidst formal; among বেশি common।"
+    "explanation_bn": "'Amidst us' means among us; it best fits the sentence. Amidst/among = দলের মধ্যে; beside = পাশে; with = সঙ্গে/পক্ষে; from = উৎস/থেকে। Amidst formal; among বেশি common।"
   },
   {
     "id": "bio_179",
@@ -11323,7 +11323,7 @@
       "D": "cholera"
     },
     "correctAnswer": "B",
-    "explanation": "ম্যালেরিয়ার সংক্রমণ ও জীবনচক্রে মশার ভূমিকা আবিষ্কারের জন্য রোনাল্ড রস ১৯০২ সালে নোবেল পুরস্কার পান।",
+    "explanation": "ম্যালেরিয়ার সংক্রমণ ও জীবনচক্রে মশার ভূমিকা আবিষ্কারের জন্য রোনাল্ড রস ১৯০২ সালে নোবেল পুরস্কার পান। Malaria pathogen Plasmodium, vector female Anopheles; infective stage sporozoite। Typhoid—Salmonella Typhi; cholera—Vibrio cholerae; smallpox—Variola virus।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11332,7 +11332,7 @@
       "C": "গুটিবসন্ত Variola virus দ্বারা সৃষ্ট; রোনাল্ড রস গুটিবসন্ত নয়, ম্যালেরিয়া-সংক্রান্ত গবেষণার জন্য পুরস্কৃত হন।",
       "D": "কলেরা Vibrio cholerae দ্বারা হয়; রোনাল্ড রসের গবেষণার বিষয় ছিল ম্যালেরিয়া ও মশার ভূমিকা।"
     },
-    "preparationNote": "Malaria pathogen Plasmodium, vector female Anopheles; infective stage sporozoite। Typhoid—Salmonella Typhi; cholera—Vibrio cholerae; smallpox—Variola virus।"
+    "explanation_bn": "ম্যালেরিয়ার সংক্রমণ ও জীবনচক্রে মশার ভূমিকা আবিষ্কারের জন্য রোনাল্ড রস ১৯০২ সালে নোবেল পুরস্কার পান। Malaria pathogen Plasmodium, vector female Anopheles; infective stage sporozoite। Typhoid—Salmonella Typhi; cholera—Vibrio cholerae; smallpox—Variola virus।"
   },
   {
     "id": "bio_180",
@@ -11346,7 +11346,7 @@
       "D": "৮ টি"
     },
     "correctAnswer": "B",
-    "explanation": "মানব মুখমণ্ডলে ১৪টি অস্থি থাকে।",
+    "explanation": "মানব মুখমণ্ডলে ১৪টি অস্থি থাকে। Adult skull: ৮ cranial + ১৪ facial = ২২ bones। Mandible মুখমণ্ডলের একমাত্র movable bone; auditory ossicles ও hyoid এই ২২-এর গণনায় নেই।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11355,7 +11355,7 @@
       "C": "২২ হলো প্রাপ্তবয়স্ক মানুষের করোটির মোট অস্থি (৮ cranial + ১৪ facial), শুধু মুখমণ্ডলের অস্থি নয়।",
       "D": "৮টি হলো করোটির cranial অস্থির সংখ্যা; মুখমণ্ডলের অস্থি ১৪টি।"
     },
-    "preparationNote": "Adult skull: ৮ cranial + ১৪ facial = ২২ bones। Mandible মুখমণ্ডলের একমাত্র movable bone; auditory ossicles ও hyoid এই ২২-এর গণনায় নেই।"
+    "explanation_bn": "মানব মুখমণ্ডলে ১৪টি অস্থি থাকে। Adult skull: ৮ cranial + ১৪ facial = ২২ bones। Mandible মুখমণ্ডলের একমাত্র movable bone; auditory ossicles ও hyoid এই ২২-এর গণনায় নেই।"
   },
   {
     "id": "phy_123",
@@ -11369,7 +11369,7 @@
       "D": "২৫ সেঃ মিঃ"
     },
     "correctAnswer": "B",
-    "explanation": "বস্তু ফোকাসে থাকলে উত্তল লেন্সে প্রতিসরিত রশ্মি সমান্তরাল হয়; বিম্ব অসীমে গঠিত হয়।",
+    "explanation": "বস্তু ফোকাসে থাকলে উত্তল লেন্সে প্রতিসরিত রশ্মি সমান্তরাল হয়; বিম্ব অসীমে গঠিত হয়। Convex lens-এ object focus F-এ থাকলে refracted rays parallel হয়, image infinity-তে। Object 2F-এ হলে image 2F-এ সমান আকারের real image হয়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11378,7 +11378,7 @@
       "C": "১ সেমি লেন্সের ফোকাস দূরত্ব বা বস্তু-লেন্স দূরত্বের সঙ্গে মেলে না; বস্তু ঠিক ফোকাসে থাকলে বিম্ব অসীমে।",
       "D": "২৫ সেমি হলো ফোকাস দূরত্ব; বস্তু ফোকাসে থাকলে বিম্ব ২৫ সেমিতে নয়, অসীমে গঠিত হয়।"
     },
-    "preparationNote": "Convex lens-এ object focus F-এ থাকলে refracted rays parallel হয়, image infinity-তে। Object 2F-এ হলে image 2F-এ সমান আকারের real image হয়।"
+    "explanation_bn": "বস্তু ফোকাসে থাকলে উত্তল লেন্সে প্রতিসরিত রশ্মি সমান্তরাল হয়; বিম্ব অসীমে গঠিত হয়। Convex lens-এ object focus F-এ থাকলে refracted rays parallel হয়, image infinity-তে। Object 2F-এ হলে image 2F-এ সমান আকারের real image হয়।"
   },
   {
     "id": "bio_181",
@@ -11392,7 +11392,7 @@
       "D": "টি-লিম্ফোসাইট"
     },
     "correctAnswer": "A",
-    "explanation": "বি-লিম্ফোসাইট থেকে উৎপন্ন প্লাজমা কোষ অ্যান্টিবডি তৈরি করে।",
+    "explanation": "বি-লিম্ফোসাইট থেকে উৎপন্ন প্লাজমা কোষ অ্যান্টিবডি তৈরি করে। B-cell → plasma cell → antibody (humoral immunity); T-cell → cell-mediated immunity। Neutrophil ও macrophage phagocytosis করে; memory cells secondary response দ্রুত করে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11401,7 +11401,7 @@
       "C": "নিউট্রোফিল প্রধানত ফ্যাগোসাইটোসিসের মাধ্যমে জীবাণু ধ্বংস করে; অ্যান্টিবডি তৈরি করে না।",
       "D": "টি-লিম্ফোসাইট কোষ-মধ্যস্থ রোগপ্রতিরোধে কাজ করে; অ্যান্টিবডি উৎপাদন বি-লিম্ফোসাইটের plasma cell-এর কাজ।"
     },
-    "preparationNote": "B-cell → plasma cell → antibody (humoral immunity); T-cell → cell-mediated immunity। Neutrophil ও macrophage phagocytosis করে; memory cells secondary response দ্রুত করে।"
+    "explanation_bn": "বি-লিম্ফোসাইট থেকে উৎপন্ন প্লাজমা কোষ অ্যান্টিবডি তৈরি করে। B-cell → plasma cell → antibody (humoral immunity); T-cell → cell-mediated immunity। Neutrophil ও macrophage phagocytosis করে; memory cells secondary response দ্রুত করে।"
   },
   {
     "id": "bio_182",
@@ -11415,7 +11415,7 @@
       "D": "এটি শুধুমাত্র অক্সিজেনযুক্ত রক্ত গ্রহণ করে"
     },
     "correctAnswer": "A",
-    "explanation": "মাছের হৃদপিণ্ডে মূলত দেহ থেকে ফিরে আসা অক্সিজেন-স্বল্প, কার্বন ডাইঅক্সাইড-সমৃদ্ধ রক্ত প্রবাহিত হয়।",
+    "explanation": "মাছের হৃদপিণ্ডে মূলত দেহ থেকে ফিরে আসা অক্সিজেন-স্বল্প, কার্বন ডাইঅক্সাইড-সমৃদ্ধ রক্ত প্রবাহিত হয়। Fish-এর single circulation: heart→gills→body→heart। Heart-এ deoxygenated blood থাকে বলে venous heart; সাধারণত ১ atrium ও ১ ventricle।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11424,7 +11424,7 @@
       "C": "একমুখী রক্তপ্রবাহ ভালভের কাজ; এটি 'venous heart' নামের নির্দিষ্ট কারণ নয়।",
       "D": "মাছের হৃদপিণ্ড প্রধানত দেহ থেকে আসা অক্সিজেন-স্বল্প রক্ত গ্রহণ করে; অক্সিজেনযুক্ত রক্ত নয়।"
     },
-    "preparationNote": "Fish-এর single circulation: heart→gills→body→heart। Heart-এ deoxygenated blood থাকে বলে venous heart; সাধারণত ১ atrium ও ১ ventricle।"
+    "explanation_bn": "মাছের হৃদপিণ্ডে মূলত দেহ থেকে ফিরে আসা অক্সিজেন-স্বল্প, কার্বন ডাইঅক্সাইড-সমৃদ্ধ রক্ত প্রবাহিত হয়। Fish-এর single circulation: heart→gills→body→heart। Heart-এ deoxygenated blood থাকে বলে venous heart; সাধারণত ১ atrium ও ১ ventricle।"
   },
   {
     "id": "bio_183",
@@ -11438,7 +11438,7 @@
       "D": "ক্যান্সার"
     },
     "correctAnswer": "B",
-    "explanation": "দূর-অবলোহিত (FIR) রশ্মি ফিজিওথেরাপিতে অস্থিসন্ধির প্রদাহজনিত ব্যথা উপশমে ব্যবহৃত হয়।",
+    "explanation": "দূর-অবলোহিত (FIR) রশ্মি ফিজিওথেরাপিতে অস্থিসন্ধির প্রদাহজনিত ব্যথা উপশমে ব্যবহৃত হয়। FIR হলো infrared-এর দীর্ঘ wavelength অংশ; physiotherapy-তে তাপ দিয়ে কিছু ক্ষেত্রে ব্যথা/জড়তা সাময়িক কমানো হয়। এটি arthritis সারায় না; cancer radiotherapy-ও নয়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11447,7 +11447,7 @@
       "C": "রক্তক্ষরণে FIR রশ্মি চিকিৎসা হিসেবে ব্যবহৃত হয় না; তাপ রক্তনালির প্রসারণ ঘটাতে পারে।",
       "D": "ক্যান্সারের চিকিৎসায় নির্দিষ্ট ক্ষেত্রে রেডিওথেরাপি/কেমোথেরাপি ব্যবহৃত হয়; FIR ফিজিওথেরাপির তাপ-প্রয়োগের সঙ্গে গুলিয়ে ফেলবে না।"
     },
-    "preparationNote": "FIR হলো infrared-এর দীর্ঘ wavelength অংশ; physiotherapy-তে তাপ দিয়ে কিছু ক্ষেত্রে ব্যথা/জড়তা সাময়িক কমানো হয়। এটি arthritis সারায় না; cancer radiotherapy-ও নয়।"
+    "explanation_bn": "দূর-অবলোহিত (FIR) রশ্মি ফিজিওথেরাপিতে অস্থিসন্ধির প্রদাহজনিত ব্যথা উপশমে ব্যবহৃত হয়। FIR হলো infrared-এর দীর্ঘ wavelength অংশ; physiotherapy-তে তাপ দিয়ে কিছু ক্ষেত্রে ব্যথা/জড়তা সাময়িক কমানো হয়। এটি arthritis সারায় না; cancer radiotherapy-ও নয়।"
   },
   {
     "id": "gk_066",
@@ -11461,7 +11461,7 @@
       "D": "জাহাঙ্গীর নগর"
     },
     "correctAnswer": "C",
-    "explanation": "বারো ভূঁইয়াদের নেতা ঈসা খাঁর ক্ষমতার কেন্দ্র ছিল সোনারগাঁও।",
+    "explanation": "বারো ভূঁইয়াদের নেতা ঈসা খাঁর ক্ষমতার কেন্দ্র ছিল সোনারগাঁও। Gaur—প্রাচীন/মধ্যযুগীয় বাংলার রাজধানী; Sonargaon—ঈসা খাঁ ও বারো ভূঁইয়ার কেন্দ্র; Jahangirnagar—মুঘল আমলে ঢাকা; Murshidabad—নবাবি আমলের রাজধানী।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11470,7 +11470,7 @@
       "C": "বারো ভূঁইয়াদের নেতা ঈসা খাঁর ক্ষমতার কেন্দ্র ছিল সোনারগাঁও।",
       "D": "জাহাঙ্গীরনগর (ঢাকা) মুঘল আমলে সুবাহ বাংলার রাজধানী হয়; ঈসা খাঁর মূল কেন্দ্র হিসেবে সোনারগাঁও পরিচিত।"
     },
-    "preparationNote": "Gaur—প্রাচীন/মধ্যযুগীয় বাংলার রাজধানী; Sonargaon—ঈসা খাঁ ও বারো ভূঁইয়ার কেন্দ্র; Jahangirnagar—মুঘল আমলে ঢাকা; Murshidabad—নবাবি আমলের রাজধানী।"
+    "explanation_bn": "বারো ভূঁইয়াদের নেতা ঈসা খাঁর ক্ষমতার কেন্দ্র ছিল সোনারগাঁও। Gaur—প্রাচীন/মধ্যযুগীয় বাংলার রাজধানী; Sonargaon—ঈসা খাঁ ও বারো ভূঁইয়ার কেন্দ্র; Jahangirnagar—মুঘল আমলে ঢাকা; Murshidabad—নবাবি আমলের রাজধানী।"
   },
   {
     "id": "bio_184",
@@ -11484,7 +11484,7 @@
       "D": "অতিগর্ভধারণ"
     },
     "correctAnswer": "A",
-    "explanation": "পরীক্ষার expected answer দ্বিনিষেক (double fertilization), একই ভ্রূণথলিতে দুই fusion event-এর সামগ্রিক নাম। একটি male gamete egg-এর সঙ্গে syngamy করে; অন্যটি secondary nucleus/polar nuclei-এর সঙ্গে triple fusion করে। শুধু দ্বিতীয় fusion হলে সেটি triple fusion—তাই stem-টি দ্ব্যর্থক।",
+    "explanation": "পরীক্ষার expected answer দ্বিনিষেক (double fertilization), একই ভ্রূণথলিতে দুই fusion event-এর সামগ্রিক নাম। একটি male gamete egg-এর সঙ্গে syngamy করে; অন্যটি secondary nucleus/polar nuclei-এর সঙ্গে triple fusion করে। শুধু দ্বিতীয় fusion হলে সেটি triple fusion—তাই stem-টি দ্ব্যর্থক। Angiosperm double fertilization: syngamy → zygote (2n); triple fusion → endosperm nucleus (সাধারণত 3n)। দুটি fusion একত্রে double fertilization; শুধু দ্বিতীয়টি triple fusion।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11493,7 +11493,7 @@
       "C": "Triple fusion হলো দ্বিতীয় fusion—অন্য male gamete (n) দুই polar nuclei/secondary nucleus (সাধারণত 2n)-এর সঙ্গে মিলিত হয়ে primary endosperm nucleus (সাধারণত 3n) তৈরি করে।",
       "D": "অতিগর্ভধারণ এই প্রক্রিয়ার standard botanical term নয়। Angiosperm-এ double fertilization, syngamy ও triple fusion—তিনটির পার্থক্য জানা জরুরি।"
     },
-    "preparationNote": "Angiosperm double fertilization: syngamy → zygote (2n); triple fusion → endosperm nucleus (সাধারণত 3n)। দুটি fusion একত্রে double fertilization; শুধু দ্বিতীয়টি triple fusion।"
+    "explanation_bn": "পরীক্ষার expected answer দ্বিনিষেক (double fertilization), একই ভ্রূণথলিতে দুই fusion event-এর সামগ্রিক নাম। একটি male gamete egg-এর সঙ্গে syngamy করে; অন্যটি secondary nucleus/polar nuclei-এর সঙ্গে triple fusion করে। শুধু দ্বিতীয় fusion হলে সেটি triple fusion—তাই stem-টি দ্ব্যর্থক। Angiosperm double fertilization: syngamy → zygote (2n); triple fusion → endosperm nucleus (সাধারণত 3n)। দুটি fusion একত্রে double fertilization; শুধু দ্বিতীয়টি triple fusion।"
   },
   {
     "id": "gk_067",
@@ -11507,7 +11507,7 @@
       "D": "কুমিল্লা"
     },
     "correctAnswer": "A",
-    "explanation": "ময়মনসিংহ জেলা দেশের অন্যতম প্রধান মাছ উৎপাদনকারী জেলা এবং সাধারণ জ্ঞানভিত্তিক প্রশ্নে উত্তর হিসেবে ব্যবহৃত হয়।",
+    "explanation": "ময়মনসিংহ জেলা দেশের অন্যতম প্রধান মাছ উৎপাদনকারী জেলা এবং সাধারণ জ্ঞানভিত্তিক প্রশ্নে উত্তর হিসেবে ব্যবহৃত হয়। ময়মনসিংহ এই প্রশ্নের expected top fish-producing district। District ranking বছর ও culture/capture/total production category অনুযায়ী বদলাতে পারে; current affairs-এ data year খেয়াল করবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11516,7 +11516,7 @@
       "C": "সাতক্ষীরা চিংড়ি ও উপকূলীয় মৎস্যসম্পদের জন্য পরিচিত; প্রশ্নে মোট মাছ উৎপাদনের সর্বোচ্চ জেলা চাওয়া হয়েছে।",
       "D": "কুমিল্লায়ও মৎস্যচাষ হয়; তবে প্রদত্ত প্রশ্নের উত্তর-তথ্যে সর্বোচ্চ উৎপাদনকারী জেলা হিসেবে ময়মনসিংহ উল্লেখিত।"
     },
-    "preparationNote": "ময়মনসিংহ এই প্রশ্নের expected top fish-producing district। District ranking বছর ও culture/capture/total production category অনুযায়ী বদলাতে পারে; current affairs-এ data year খেয়াল করবে।"
+    "explanation_bn": "ময়মনসিংহ জেলা দেশের অন্যতম প্রধান মাছ উৎপাদনকারী জেলা এবং সাধারণ জ্ঞানভিত্তিক প্রশ্নে উত্তর হিসেবে ব্যবহৃত হয়। ময়মনসিংহ এই প্রশ্নের expected top fish-producing district। District ranking বছর ও culture/capture/total production category অনুযায়ী বদলাতে পারে; current affairs-এ data year খেয়াল করবে।"
   },
   {
     "id": "bio_185",
@@ -11530,7 +11530,7 @@
       "D": "ভার্টিব্রাটা (vertebrata)"
     },
     "correctAnswer": "C",
-    "explanation": "ডাইডেমনিন সামুদ্রিক টিউনিকেট বা অ্যাসিডিয়ান থেকে পাওয়া যায়; এগুলো ইউরোকর্ডাটা পর্বের অন্তর্গত।",
+    "explanation": "ডাইডেমনিন সামুদ্রিক টিউনিকেট বা অ্যাসিডিয়ান থেকে পাওয়া যায়; এগুলো ইউরোকর্ডাটা পর্বের অন্তর্গত। Didemnin সামুদ্রিক tunicate/sea squirt থেকে পাওয়া compound; tunicate-রা Urochordata/Tunicata। Chordate বৈশিষ্ট্য: notochord, dorsal hollow nerve cord, pharyngeal slits, post-anal tail।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11539,7 +11539,7 @@
       "C": "ডাইডেমনিন সামুদ্রিক টিউনিকেট বা অ্যাসিডিয়ান থেকে পাওয়া যায়; এগুলো ইউরোকর্ডাটা পর্বের অন্তর্গত।",
       "D": "ভার্টিব্রাটা মেরুদণ্ডী প্রাণীদের উপপর্ব; didemnin-এর উৎস হলো মেরুদণ্ডহীন tunicate/urochordate।"
     },
-    "preparationNote": "Didemnin সামুদ্রিক tunicate/sea squirt থেকে পাওয়া compound; tunicate-রা Urochordata/Tunicata। Chordate বৈশিষ্ট্য: notochord, dorsal hollow nerve cord, pharyngeal slits, post-anal tail।"
+    "explanation_bn": "ডাইডেমনিন সামুদ্রিক টিউনিকেট বা অ্যাসিডিয়ান থেকে পাওয়া যায়; এগুলো ইউরোকর্ডাটা পর্বের অন্তর্গত। Didemnin সামুদ্রিক tunicate/sea squirt থেকে পাওয়া compound; tunicate-রা Urochordata/Tunicata। Chordate বৈশিষ্ট্য: notochord, dorsal hollow nerve cord, pharyngeal slits, post-anal tail।"
   },
   {
     "id": "bio_186",
@@ -11553,7 +11553,7 @@
       "D": "Nitrobacter"
     },
     "correctAnswer": "A",
-    "explanation": "Rhizobium ডালজাতীয় উদ্ভিদের মূলগ্রন্থিতে মিথোজীবীভাবে নাইট্রোজেন সংবন্ধন করে।",
+    "explanation": "Rhizobium ডালজাতীয় উদ্ভিদের মূলগ্রন্থিতে মিথোজীবীভাবে নাইট্রোজেন সংবন্ধন করে। Nitrogen cycle: fixation N₂→ammonia; nitrification NH₄⁺→NO₂⁻→NO₃⁻; denitrification NO₃⁻→N₂। Rhizobium symbiotic, Azotobacter free-living nitrogen fixer।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11562,7 +11562,7 @@
       "C": "Xanthomonas উদ্ভিদের রোগসৃষ্টিকারী ব্যাকটেরিয়ার একটি গণ; মিথোজীবী নাইট্রোজেন সংবন্ধনের প্রধান উদাহরণ নয়।",
       "D": "Nitrobacter নাইট্রাইটকে নাইট্রেটে জারিত করে nitrification-এ অংশ নেয়; বায়ুমণ্ডলীয় N₂ স্থির করে না।"
     },
-    "preparationNote": "Nitrogen cycle: fixation N₂→ammonia; nitrification NH₄⁺→NO₂⁻→NO₃⁻; denitrification NO₃⁻→N₂। Rhizobium symbiotic, Azotobacter free-living nitrogen fixer।"
+    "explanation_bn": "Rhizobium ডালজাতীয় উদ্ভিদের মূলগ্রন্থিতে মিথোজীবীভাবে নাইট্রোজেন সংবন্ধন করে। Nitrogen cycle: fixation N₂→ammonia; nitrification NH₄⁺→NO₂⁻→NO₃⁻; denitrification NO₃⁻→N₂। Rhizobium symbiotic, Azotobacter free-living nitrogen fixer।"
   },
   {
     "id": "eng_131",
@@ -11576,7 +11576,7 @@
       "D": "taxation"
     },
     "correctAnswer": "C",
-    "explanation": "'Taxable' is the adjective meaning subject to tax.",
+    "explanation": "'Taxable' is the adjective meaning subject to tax. Taxable adjective; taxability ও taxation noun। Tax = noun/verb, taxpayer = noun, tax-free = adjective। -able সাধারণত adjective, -ity/-tion noun গঠন করে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11585,7 +11585,7 @@
       "C": "'Taxable' is the adjective meaning subject to tax.",
       "D": "Taxation হলো কর আরোপ/করব্যবস্থা বোঝানো noun; adjective নয়।"
     },
-    "preparationNote": "Taxable adjective; taxability ও taxation noun। Tax = noun/verb, taxpayer = noun, tax-free = adjective। -able সাধারণত adjective, -ity/-tion noun গঠন করে।"
+    "explanation_bn": "'Taxable' is the adjective meaning subject to tax. Taxable adjective; taxability ও taxation noun। Tax = noun/verb, taxpayer = noun, tax-free = adjective। -able সাধারণত adjective, -ity/-tion noun গঠন করে।"
   },
   {
     "id": "bio_187",
@@ -11599,7 +11599,7 @@
       "D": "জাইলেম"
     },
     "correctAnswer": "C",
-    "explanation": "ফ্লোয়েম পাতায় প্রস্তুত খাদ্য উদ্ভিদের অন্যান্য অংশে পরিবহন করে।",
+    "explanation": "ফ্লোয়েম পাতায় প্রস্তুত খাদ্য উদ্ভিদের অন্যান্য অংশে পরিবহন করে। Xylem পানি ও mineral বহন করে; phloem পাতার sucrose-সহ organic food source থেকে sink-এ নেয়। Sieve tube-এর পাশে companion cell থাকে; phloem flow প্রয়োজনমতো দুই দিকে হতে পারে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11608,7 +11608,7 @@
       "C": "ফ্লোয়েম পাতায় প্রস্তুত খাদ্য উদ্ভিদের অন্যান্য অংশে পরিবহন করে।",
       "D": "জাইলেম মূল থেকে পানি ও খনিজ লবণ পরিবহন করে; পাতায় প্রস্তুত খাদ্য পরিবহন করে ফ্লোয়েম।"
     },
-    "preparationNote": "Xylem পানি ও mineral বহন করে; phloem পাতার sucrose-সহ organic food source থেকে sink-এ নেয়। Sieve tube-এর পাশে companion cell থাকে; phloem flow প্রয়োজনমতো দুই দিকে হতে পারে।"
+    "explanation_bn": "ফ্লোয়েম পাতায় প্রস্তুত খাদ্য উদ্ভিদের অন্যান্য অংশে পরিবহন করে। Xylem পানি ও mineral বহন করে; phloem পাতার sucrose-সহ organic food source থেকে sink-এ নেয়। Sieve tube-এর পাশে companion cell থাকে; phloem flow প্রয়োজনমতো দুই দিকে হতে পারে।"
   },
   {
     "id": "eng_132",
@@ -11622,7 +11622,7 @@
       "D": "The family was shocked at his sudden death."
     },
     "correctAnswer": "D",
-    "explanation": "The correct passive construction is 'The family was shocked at his sudden death.'",
+    "explanation": "The correct passive construction is 'The family was shocked at his sudden death.' Family/team একক unit হলে singular verb; British English-এ members বোঝালে plural-ও হয়। Be shocked at/by—দুটিই চলে; এই key-তে singular 'was shocked at' প্রত্যাশিত।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11631,7 +11631,7 @@
       "C": "'Shocked from' কারণ নির্দেশে standard collocation নয়; 'shocked by' বা 'shocked at' ব্যবহার হয়।",
       "D": "The correct passive construction is 'The family was shocked at his sudden death.'"
     },
-    "preparationNote": "Family/team একক unit হলে singular verb; British English-এ members বোঝালে plural-ও হয়। Be shocked at/by—দুটিই চলে; এই key-তে singular 'was shocked at' প্রত্যাশিত।"
+    "explanation_bn": "The correct passive construction is 'The family was shocked at his sudden death.' Family/team একক unit হলে singular verb; British English-এ members বোঝালে plural-ও হয়। Be shocked at/by—দুটিই চলে; এই key-তে singular 'was shocked at' প্রত্যাশিত।"
   },
   {
     "id": "eng_133",
@@ -11645,7 +11645,7 @@
       "D": "good change"
     },
     "correctAnswer": "C",
-    "explanation": "'Sea change' means a very significant or substantial transformation.",
+    "explanation": "'Sea change' means a very significant or substantial transformation. Sea change = dramatic/substantial transformation; পরিবর্তনের ব্যাপকতা বোঝায়, positive কি না নয়। Similar: sweeping change, fundamental shift, major transformation।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11654,7 +11654,7 @@
       "C": "'Sea change' means a very significant or substantial transformation.",
       "D": "Good change মানে ইতিবাচক পরিবর্তন; phrase-টির মূল অর্থ substantial/major transformation, কেবল ভালো পরিবর্তন নয়।"
     },
-    "preparationNote": "Sea change = dramatic/substantial transformation; পরিবর্তনের ব্যাপকতা বোঝায়, positive কি না নয়। Similar: sweeping change, fundamental shift, major transformation।"
+    "explanation_bn": "'Sea change' means a very significant or substantial transformation. Sea change = dramatic/substantial transformation; পরিবর্তনের ব্যাপকতা বোঝায়, positive কি না নয়। Similar: sweeping change, fundamental shift, major transformation।"
   },
   {
     "id": "chem_145",
@@ -11668,7 +11668,7 @@
       "D": "০.৭"
     },
     "correctAnswer": "A",
-    "explanation": "ভিনেগারের pH সাধারণত প্রায় ২–৩; প্রচলিত গড় মান প্রায় ২.৫।",
+    "explanation": "ভিনেগারের pH সাধারণত প্রায় ২–৩; প্রচলিত গড় মান প্রায় ২.৫। pH=−log[H⁺]; এক unit pH কমলে [H⁺] দশ গুণ বাড়ে। Vinegar-এ acetic acid থাকে; এটি weak acid, household vinegar-এর pH সাধারণত প্রায় ২–৩।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11677,7 +11677,7 @@
       "C": "pH ২.০ সম্ভব কিছু বেশি ঘন ভিনেগারে; প্রশ্নে প্রচলিত গড় মান প্রায় ২.৫ ধরা হয়েছে।",
       "D": "pH ০.৭ অত্যন্ত ঘন/শক্তিশালী অম্লীয় দ্রবণের পর্যায়; সাধারণ খাদ্য ভিনেগারের স্বাভাবিক মান নয়।"
     },
-    "preparationNote": "pH=−log[H⁺]; এক unit pH কমলে [H⁺] দশ গুণ বাড়ে। Vinegar-এ acetic acid থাকে; এটি weak acid, household vinegar-এর pH সাধারণত প্রায় ২–৩।"
+    "explanation_bn": "ভিনেগারের pH সাধারণত প্রায় ২–৩; প্রচলিত গড় মান প্রায় ২.৫। pH=−log[H⁺]; এক unit pH কমলে [H⁺] দশ গুণ বাড়ে। Vinegar-এ acetic acid থাকে; এটি weak acid, household vinegar-এর pH সাধারণত প্রায় ২–৩।"
   },
   {
     "id": "bio_188",
@@ -11691,7 +11691,7 @@
       "D": "৫%"
     },
     "correctAnswer": "B",
-    "explanation": "এই ২০২৬–২৭ প্রশ্নের expected answer প্রায় ২%। প্রায় ৯৮% O₂ haemoglobin-bound; কিছু physiology reference ১.৫% বলে, তাই ১.৫–২% আনুমানিক range মনে রাখবে।",
+    "explanation": "এই ২০২৬–২৭ প্রশ্নের expected answer প্রায় ২%। প্রায় ৯৮% O₂ haemoglobin-bound; কিছু physiology reference ১.৫% বলে, তাই ১.৫–২% আনুমানিক range মনে রাখবে। রক্তের প্রায় ৯৮% O₂ haemoglobin-bound; প্রায় ২% dissolved। কিছু physiology reference ১.৫% দেয়, তাই ১.৫–২% আনুমানিক মান মনে রাখবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11700,7 +11700,7 @@
       "C": "০.২% এই প্রশ্নের published answer key-র সঙ্গে মেলে না; প্রচলিত textbook হিসাব প্রায় ২% dissolved O₂।",
       "D": "৫% স্বাভাবিক রক্তে plasma-তে dissolved oxygen-এর প্রচলিত অনুপাতের চেয়ে বেশি; haemoglobin-ই oxygen-এর প্রধান বাহক।"
     },
-    "preparationNote": "রক্তের প্রায় ৯৮% O₂ haemoglobin-bound; প্রায় ২% dissolved। কিছু physiology reference ১.৫% দেয়, তাই ১.৫–২% আনুমানিক মান মনে রাখবে।"
+    "explanation_bn": "এই ২০২৬–২৭ প্রশ্নের expected answer প্রায় ২%। প্রায় ৯৮% O₂ haemoglobin-bound; কিছু physiology reference ১.৫% বলে, তাই ১.৫–২% আনুমানিক range মনে রাখবে। রক্তের প্রায় ৯৮% O₂ haemoglobin-bound; প্রায় ২% dissolved। কিছু physiology reference ১.৫% দেয়, তাই ১.৫–২% আনুমানিক মান মনে রাখবে।"
   },
   {
     "id": "gk_068",
@@ -11714,7 +11714,7 @@
       "D": "পরনির্ভরতা বিমুখ"
     },
     "correctAnswer": "D",
-    "explanation": "নিজ উদ্যোগে কাজ করে আর্থিক সহায়তা বিনয়ের সঙ্গে প্রত্যাখ্যান করার বর্ণনাটি পরনির্ভরতা বিমুখতার সঙ্গে মেলে।",
+    "explanation": "নিজ উদ্যোগে কাজ করে আর্থিক সহায়তা বিনয়ের সঙ্গে প্রত্যাখ্যান করার বর্ণনাটি পরনির্ভরতা বিমুখতার সঙ্গে মেলে। পরনির্ভরতা বিমুখ = নিজের উদ্যোগে কাজ করতে চাওয়া; আত্মবিশ্বাস = নিজের সক্ষমতায় আস্থা; দাম্ভিকতা = অহংকার। সাহায্য প্রত্যাখ্যানের কারণ ও ভঙ্গি দেখে trait নির্ধারণ করবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11723,7 +11723,7 @@
       "C": "দাম্ভিকতা হলো অহংকারপূর্ণ আচরণ; বিনয়ের সঙ্গে সাহায্য প্রত্যাখ্যান করার বর্ণনা দাম্ভিকতা নির্দেশ করে না।",
       "D": "নিজ উদ্যোগে কাজ করে আর্থিক সহায়তা বিনয়ের সঙ্গে প্রত্যাখ্যান করার বর্ণনাটি পরনির্ভরতা বিমুখতার সঙ্গে মেলে।"
     },
-    "preparationNote": "পরনির্ভরতা বিমুখ = নিজের উদ্যোগে কাজ করতে চাওয়া; আত্মবিশ্বাস = নিজের সক্ষমতায় আস্থা; দাম্ভিকতা = অহংকার। সাহায্য প্রত্যাখ্যানের কারণ ও ভঙ্গি দেখে trait নির্ধারণ করবে।"
+    "explanation_bn": "নিজ উদ্যোগে কাজ করে আর্থিক সহায়তা বিনয়ের সঙ্গে প্রত্যাখ্যান করার বর্ণনাটি পরনির্ভরতা বিমুখতার সঙ্গে মেলে। পরনির্ভরতা বিমুখ = নিজের উদ্যোগে কাজ করতে চাওয়া; আত্মবিশ্বাস = নিজের সক্ষমতায় আস্থা; দাম্ভিকতা = অহংকার। সাহায্য প্রত্যাখ্যানের কারণ ও ভঙ্গি দেখে trait নির্ধারণ করবে।"
   },
   {
     "id": "bio_189",
@@ -11737,7 +11737,7 @@
       "D": "কিডনী"
     },
     "correctAnswer": "B",
-    "explanation": "ফুসফুসের কৈশিক নালিতে থাকা ACE এনজাইম অ্যানজিওটেনসিন I-কে অ্যানজিওটেনসিন II-তে রূপান্তর করে।",
+    "explanation": "ফুসফুসের কৈশিক নালিতে থাকা ACE এনজাইম অ্যানজিওটেনসিন I-কে অ্যানজিওটেনসিন II-তে রূপান্তর করে। RAAS: liver angiotensinogen; kidney renin; Ang I থেকে ACE (প্রধানত lung vascular endothelium) Ang II তৈরি করে; adrenal aldosterone নিঃসরণ করে। Ang II BP বাড়ায়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11746,7 +11746,7 @@
       "C": "অগ্ন্যাশয় ইনসুলিন/গ্লুকাগনসহ হরমোন নিঃসরণ করে; angiotensin I থেকে II রূপান্তরের প্রধান স্থান নয়।",
       "D": "কিডনি renin নিঃসরণ করে RAAS শুরু করে; angiotensin I-কে II-তে রূপান্তর করে মূলত ACE।"
     },
-    "preparationNote": "RAAS: liver angiotensinogen; kidney renin; Ang I থেকে ACE (প্রধানত lung vascular endothelium) Ang II তৈরি করে; adrenal aldosterone নিঃসরণ করে। Ang II BP বাড়ায়।"
+    "explanation_bn": "ফুসফুসের কৈশিক নালিতে থাকা ACE এনজাইম অ্যানজিওটেনসিন I-কে অ্যানজিওটেনসিন II-তে রূপান্তর করে। RAAS: liver angiotensinogen; kidney renin; Ang I থেকে ACE (প্রধানত lung vascular endothelium) Ang II তৈরি করে; adrenal aldosterone নিঃসরণ করে। Ang II BP বাড়ায়।"
   },
   {
     "id": "eng_134",
@@ -11760,7 +11760,7 @@
       "D": "লোকটি মারা গেছে"
     },
     "correctAnswer": "D",
-    "explanation": "'Kick the bucket' is an idiom meaning to die.",
+    "explanation": "'Kick the bucket' is an idiom meaning to die. Kick the bucket = die (informal); pass away = die politely; breathe one's last = die; give up the ghost = die/stop functioning। Idiom শব্দ ধরে অনুবাদ হয় না।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11769,7 +11769,7 @@
       "C": "ভাগ্যবান হওয়া বা good fortune বোঝাতে 'kick the bucket' ব্যবহার করা হয় না।",
       "D": "'Kick the bucket' is an idiom meaning to die."
     },
-    "preparationNote": "Kick the bucket = die (informal); pass away = die politely; breathe one's last = die; give up the ghost = die/stop functioning। Idiom শব্দ ধরে অনুবাদ হয় না।"
+    "explanation_bn": "'Kick the bucket' is an idiom meaning to die. Kick the bucket = die (informal); pass away = die politely; breathe one's last = die; give up the ghost = die/stop functioning। Idiom শব্দ ধরে অনুবাদ হয় না।"
   },
   {
     "id": "bio_190",
@@ -11783,7 +11783,7 @@
       "D": "উচ্চ মাত্রায় কার্বন ডাইঅক্সাইড"
     },
     "correctAnswer": "C",
-    "explanation": "নাইট্রাইট হিমোগ্লোবিনের লৌহকে অক্সিডাইজ করে মেথহিমোগ্লোবিন তৈরি করতে পারে।",
+    "explanation": "নাইট্রাইট হিমোগ্লোবিনের লৌহকে অক্সিডাইজ করে মেথহিমোগ্লোবিন তৈরি করতে পারে। Nitrite haemoglobin-এর Fe²⁺ oxidize করে Fe³⁺ methemoglobin তৈরি করে, যা O₂ বহনে অকার্যকর। CO carboxyhaemoglobin তৈরি করে—দুটি mechanism আলাদা।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11792,7 +11792,7 @@
       "C": "নাইট্রাইট হিমোগ্লোবিনের লৌহকে অক্সিডাইজ করে মেথহিমোগ্লোবিন তৈরি করতে পারে।",
       "D": "CO₂ রক্তে পরিবাহিত হয় এবং pH-তে প্রভাব ফেলে; হিমোগ্লোবিনের লৌহকে অক্সিডাইজ করে methemoglobin তৈরির ক্লাসিক পদার্থ নয়।"
     },
-    "preparationNote": "Nitrite haemoglobin-এর Fe²⁺ oxidize করে Fe³⁺ methemoglobin তৈরি করে, যা O₂ বহনে অকার্যকর। CO carboxyhaemoglobin তৈরি করে—দুটি mechanism আলাদা।"
+    "explanation_bn": "নাইট্রাইট হিমোগ্লোবিনের লৌহকে অক্সিডাইজ করে মেথহিমোগ্লোবিন তৈরি করতে পারে। Nitrite haemoglobin-এর Fe²⁺ oxidize করে Fe³⁺ methemoglobin তৈরি করে, যা O₂ বহনে অকার্যকর। CO carboxyhaemoglobin তৈরি করে—দুটি mechanism আলাদা।"
   },
   {
     "id": "chem_146",
@@ -11806,7 +11806,7 @@
       "D": "6 × 10⁻¹⁴ M²"
     },
     "correctAnswer": "A",
-    "explanation": "১০০°C-এ পানির Kw প্রায় ৫.৬×১০⁻¹³ M², অর্থাৎ ৫৬×১০⁻¹⁴ M²।",
+    "explanation": "১০০°C-এ পানির Kw প্রায় ৫.৬×১০⁻¹³ M², অর্থাৎ ৫৬×১০⁻¹⁴ M²। Kw=[H⁺][OH⁻]; temperature বাড়লে water auto-ionization বাড়ে। ২৫°C-এ Kw≈10⁻¹⁴, ১০০°C-এ প্রায় 5.6×10⁻¹³ M²; neutral pH সব temperature-এ ৭ নয়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11815,7 +11815,7 @@
       "C": "৫×১০⁻¹⁴ M² ১০০°C-এ প্রত্যাশিত মানের প্রায় এক-দশমাংশ; সঠিক মান প্রায় ৫.৬×১০⁻¹³ M²।",
       "D": "৬×১০⁻¹⁴ M²-ও ১০০°C-এ Kw-এর চেয়ে প্রায় এক মাত্রা কম; সঠিক মান ৫৬×১০⁻¹⁴ M²।"
     },
-    "preparationNote": "Kw=[H⁺][OH⁻]; temperature বাড়লে water auto-ionization বাড়ে। ২৫°C-এ Kw≈10⁻¹⁴, ১০০°C-এ প্রায় 5.6×10⁻¹³ M²; neutral pH সব temperature-এ ৭ নয়।"
+    "explanation_bn": "১০০°C-এ পানির Kw প্রায় ৫.৬×১০⁻¹³ M², অর্থাৎ ৫৬×১০⁻¹⁴ M²। Kw=[H⁺][OH⁻]; temperature বাড়লে water auto-ionization বাড়ে। ২৫°C-এ Kw≈10⁻¹⁴, ১০০°C-এ প্রায় 5.6×10⁻¹³ M²; neutral pH সব temperature-এ ৭ নয়।"
   },
   {
     "id": "gk_069",
@@ -11829,7 +11829,7 @@
       "D": "কৌশলী ব্যবসায়ী"
     },
     "correctAnswer": "C",
-    "explanation": "জেনে-বুঝে মেয়াদোত্তীর্ণ পণ্য বিক্রি করা অসাধু ব্যবসায়িক আচরণ।",
+    "explanation": "জেনে-বুঝে মেয়াদোত্তীর্ণ পণ্য বিক্রি করা অসাধু ব্যবসায়িক আচরণ। Consumer ethics: expiry, উপাদান, মূল্য ও ঝুঁকি সত্যভাবে জানানো বিক্রেতার দায়িত্ব। কম দামে expired/unsafe product গোপনে বিক্রি consumer deception ও স্বাস্থ্যঝুঁকি।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11838,7 +11838,7 @@
       "C": "জেনে-বুঝে মেয়াদোত্তীর্ণ পণ্য বিক্রি করা অসাধু ব্যবসায়িক আচরণ।",
       "D": "কৌশলী ব্যবসায়ী দক্ষভাবে ব্যবসা পরিচালনা করেন; জেনেশুনে মেয়াদোত্তীর্ণ পণ্য বিক্রি অসাধু আচরণ।"
     },
-    "preparationNote": "Consumer ethics: expiry, উপাদান, মূল্য ও ঝুঁকি সত্যভাবে জানানো বিক্রেতার দায়িত্ব। কম দামে expired/unsafe product গোপনে বিক্রি consumer deception ও স্বাস্থ্যঝুঁকি।"
+    "explanation_bn": "জেনে-বুঝে মেয়াদোত্তীর্ণ পণ্য বিক্রি করা অসাধু ব্যবসায়িক আচরণ। Consumer ethics: expiry, উপাদান, মূল্য ও ঝুঁকি সত্যভাবে জানানো বিক্রেতার দায়িত্ব। কম দামে expired/unsafe product গোপনে বিক্রি consumer deception ও স্বাস্থ্যঝুঁকি।"
   },
   {
     "id": "phy_124",
@@ -11852,7 +11852,7 @@
       "D": "বোরন নিউক্লিয়াস"
     },
     "correctAnswer": "A",
-    "explanation": "আলফা কণা দুটি প্রোটন ও দুটি নিউট্রনবিশিষ্ট হিলিয়াম নিউক্লিয়াস।",
+    "explanation": "আলফা কণা দুটি প্রোটন ও দুটি নিউট্রনবিশিষ্ট হিলিয়াম নিউক্লিয়াস। Alpha particle হলো He-4 nucleus: ২ proton+২ neutron, charge +2e। Alpha emission-এ parent nucleus-এর A ৪ ও Z ২ কমে; beta হলো electron/positron, gamma photon।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11861,7 +11861,7 @@
       "C": "লিথিয়াম নিউক্লিয়াসে তিনটি প্রোটন থাকে; আলফা কণার পারমাণবিক সংখ্যা ২।",
       "D": "বোরন নিউক্লিয়াসে পাঁচটি প্রোটন থাকে; আলফা কণা হলো হিলিয়াম-৪ নিউক্লিয়াস।"
     },
-    "preparationNote": "Alpha particle হলো He-4 nucleus: ২ proton+২ neutron, charge +2e। Alpha emission-এ parent nucleus-এর A ৪ ও Z ২ কমে; beta হলো electron/positron, gamma photon।"
+    "explanation_bn": "আলফা কণা দুটি প্রোটন ও দুটি নিউট্রনবিশিষ্ট হিলিয়াম নিউক্লিয়াস। Alpha particle হলো He-4 nucleus: ২ proton+২ neutron, charge +2e। Alpha emission-এ parent nucleus-এর A ৪ ও Z ২ কমে; beta হলো electron/positron, gamma photon।"
   },
   {
     "id": "phy_125",
@@ -11875,7 +11875,7 @@
       "D": "হ্রাস পাবে"
     },
     "correctAnswer": "C",
-    "explanation": "কেপলারের তৃতীয় সূত্র অনুযায়ী কক্ষপথের গড় ব্যাসার্ধ বাড়লে আবর্তনকাল বৃদ্ধি পায়।",
+    "explanation": "কেপলারের তৃতীয় সূত্র অনুযায়ী কক্ষপথের গড় ব্যাসার্ধ বাড়লে আবর্তনকাল বৃদ্ধি পায়। Kepler: elliptical orbit; equal areas in equal times; T²∝a³। একই central mass-এ orbital radius/semimajor axis বাড়লে orbital period বাড়ে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11884,7 +11884,7 @@
       "C": "কেপলারের তৃতীয় সূত্র অনুযায়ী কক্ষপথের গড় ব্যাসার্ধ বাড়লে আবর্তনকাল বৃদ্ধি পায়।",
       "D": "বৃহত্তর কক্ষপথের জন্য মহাকর্ষীয় গড় কৌণিক বেগ কমে এবং প্রদক্ষিণে বেশি সময় লাগে; বছর হ্রাস পায় না।"
     },
-    "preparationNote": "Kepler: elliptical orbit; equal areas in equal times; T²∝a³। একই central mass-এ orbital radius/semimajor axis বাড়লে orbital period বাড়ে।"
+    "explanation_bn": "কেপলারের তৃতীয় সূত্র অনুযায়ী কক্ষপথের গড় ব্যাসার্ধ বাড়লে আবর্তনকাল বৃদ্ধি পায়। Kepler: elliptical orbit; equal areas in equal times; T²∝a³। একই central mass-এ orbital radius/semimajor axis বাড়লে orbital period বাড়ে।"
   },
   {
     "id": "chem_147",
@@ -11898,7 +11898,7 @@
       "D": "1.2 M"
     },
     "correctAnswer": "B",
-    "explanation": "৬% (w/v) দ্রবণে প্রতি লিটারে ৬০ g NaOH থাকে; ৬০/৪০ = ১.৫ mol L⁻¹।",
+    "explanation": "৬% (w/v) দ্রবণে প্রতি লিটারে ৬০ g NaOH থাকে; ৬০/৪০ = ১.৫ mol L⁻¹। ৬% (w/v)=প্রতি ১০০ mL-এ ৬ g; অর্থাৎ ১ L-এ ৬০ g NaOH। Molar mass ৪০ g/mol, তাই 60/40=1.5 M। % w/w হলে density দরকার।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11907,7 +11907,7 @@
       "C": "১.০ M মানে ৪০ g/L NaOH; ৬% w/v দ্রবণে ৬০ g/L থাকে, তাই মোলারিটি ১.৫ M।",
       "D": "১.২ M মানে ৪৮ g/L NaOH; প্রদত্ত ৬০ g/L থেকে হিসাব করলে ১.৫ M হয়।"
     },
-    "preparationNote": "৬% (w/v)=প্রতি ১০০ mL-এ ৬ g; অর্থাৎ ১ L-এ ৬০ g NaOH। Molar mass ৪০ g/mol, তাই 60/40=1.5 M। % w/w হলে density দরকার।"
+    "explanation_bn": "৬% (w/v) দ্রবণে প্রতি লিটারে ৬০ g NaOH থাকে; ৬০/৪০ = ১.৫ mol L⁻¹। ৬% (w/v)=প্রতি ১০০ mL-এ ৬ g; অর্থাৎ ১ L-এ ৬০ g NaOH। Molar mass ৪০ g/mol, তাই 60/40=1.5 M। % w/w হলে density দরকার।"
   },
   {
     "id": "bio_191",
@@ -11921,7 +11921,7 @@
       "D": "মামাটো"
     },
     "correctAnswer": "A",
-    "explanation": "এই প্রশ্নের ২০২৬–২৭ published key-তে Potomato (potato + tomato) সঠিক। Protoplast fusion-এ cell wall-বিহীন দুই উদ্ভিদকোষ যুক্ত হয়ে somatic hybrid তৈরি করে।",
+    "explanation": "এই প্রশ্নের ২০২৬–২৭ published key-তে Potomato (potato + tomato) সঠিক। Protoplast fusion-এ cell wall-বিহীন দুই উদ্ভিদকোষ যুক্ত হয়ে somatic hybrid তৈরি করে। Potato ও tomato protoplast fusion হলো somatic hybridization; এই MCQ-তে published key Potomato। Protoplast হলো cell wall-বিহীন উদ্ভিদকোষ; fusion-এর পর tissue culture লাগে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11930,7 +11930,7 @@
       "C": "Amato এই protoplast hybrid-এর প্রচলিত exam name নয়; প্রক্রিয়াটি somatic hybridization বা protoplast fusion।",
       "D": "Mamato এই সংকর উদ্ভিদের স্বীকৃত নাম নয়; potato + tomato protoplast fusion-কে এই প্রশ্নে Potomato বলা হয়েছে।"
     },
-    "preparationNote": "Potato ও tomato protoplast fusion হলো somatic hybridization; এই MCQ-তে published key Potomato। Protoplast হলো cell wall-বিহীন উদ্ভিদকোষ; fusion-এর পর tissue culture লাগে।"
+    "explanation_bn": "এই প্রশ্নের ২০২৬–২৭ published key-তে Potomato (potato + tomato) সঠিক। Protoplast fusion-এ cell wall-বিহীন দুই উদ্ভিদকোষ যুক্ত হয়ে somatic hybrid তৈরি করে। Potato ও tomato protoplast fusion হলো somatic hybridization; এই MCQ-তে published key Potomato। Protoplast হলো cell wall-বিহীন উদ্ভিদকোষ; fusion-এর পর tissue culture লাগে।"
   },
   {
     "id": "gk_070",
@@ -11944,7 +11944,7 @@
       "D": "শবনম"
     },
     "correctAnswer": "D",
-    "explanation": "'শবনম' সৈয়দ মুজতবা আলী রচিত উপন্যাস।",
+    "explanation": "'শবনম' সৈয়দ মুজতবা আলী রচিত উপন্যাস। সৈয়দ মুজতবা আলী—শবনম/দেশে বিদেশে/পঞ্চতন্ত্র; মীর মশাররফ—বিষাদ সিন্ধু; মাইকেল মধুসূদন—বুড়ো শালিকের ঘাড়ে রোঁ; জসীমউদ্দীন—নকশী কাঁথার মাঠ।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11953,7 +11953,7 @@
       "C": "বাঙ্গালীর হাসির গল্প সৈয়দ মুজতবা আলীর রচনার তালিকায় নেই; 'শবনম' তাঁর পরিচিত উপন্যাস।",
       "D": "'শবনম' সৈয়দ মুজতবা আলী রচিত উপন্যাস।"
     },
-    "preparationNote": "সৈয়দ মুজতবা আলী—শবনম/দেশে বিদেশে/পঞ্চতন্ত্র; মীর মশাররফ—বিষাদ সিন্ধু; মাইকেল মধুসূদন—বুড়ো শালিকের ঘাড়ে রোঁ; জসীমউদ্দীন—নকশী কাঁথার মাঠ।"
+    "explanation_bn": "'শবনম' সৈয়দ মুজতবা আলী রচিত উপন্যাস। সৈয়দ মুজতবা আলী—শবনম/দেশে বিদেশে/পঞ্চতন্ত্র; মীর মশাররফ—বিষাদ সিন্ধু; মাইকেল মধুসূদন—বুড়ো শালিকের ঘাড়ে রোঁ; জসীমউদ্দীন—নকশী কাঁথার মাঠ।"
   },
   {
     "id": "gk_071",
@@ -11967,7 +11967,7 @@
       "D": "৫ টি"
     },
     "correctAnswer": "A",
-    "explanation": "২০২৬–২৭ শিক্ষাবর্ষে তিনটি নতুন সরকারি মেডিকেল কলেজে শিক্ষার্থী ভর্তির অনুমোদন দেওয়া হয়েছে।",
+    "explanation": "২০২৬–২৭ শিক্ষাবর্ষে তিনটি নতুন সরকারি মেডিকেল কলেজে শিক্ষার্থী ভর্তির অনুমোদন দেওয়া হয়েছে। ২০২৬–২৭ শিক্ষাবর্ষে তিন নতুন সরকারি মেডিকেল কলেজে ভর্তি অনুমোদনের খবর: Government Employees, Narsingdi ও Thakurgaon; প্রতিটিতে ৫০টি করে আসনের তথ্য প্রকাশিত।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11976,7 +11976,7 @@
       "C": "চারটি সংখ্যা সঠিক নয়; ২০২৬–২৭ শিক্ষাবর্ষে নতুন তিনটি সরকারি মেডিকেল কলেজে ৫০টি করে আসন নির্ধারিত হয়েছে।",
       "D": "পাঁচটি সংখ্যা সঠিক নয়; Government Employees, Narsingdi ও Thakurgaon—এই তিনটি প্রতিষ্ঠানে ভর্তি শুরু করার সিদ্ধান্ত হয়েছে।"
     },
-    "preparationNote": "২০২৬–২৭ শিক্ষাবর্ষে তিন নতুন সরকারি মেডিকেল কলেজে ভর্তি অনুমোদনের খবর: Government Employees, Narsingdi ও Thakurgaon; প্রতিটিতে ৫০টি করে আসনের তথ্য প্রকাশিত।"
+    "explanation_bn": "২০২৬–২৭ শিক্ষাবর্ষে তিনটি নতুন সরকারি মেডিকেল কলেজে শিক্ষার্থী ভর্তির অনুমোদন দেওয়া হয়েছে। ২০২৬–২৭ শিক্ষাবর্ষে তিন নতুন সরকারি মেডিকেল কলেজে ভর্তি অনুমোদনের খবর: Government Employees, Narsingdi ও Thakurgaon; প্রতিটিতে ৫০টি করে আসনের তথ্য প্রকাশিত।"
   },
   {
     "id": "bio_192",
@@ -11990,7 +11990,7 @@
       "D": "৬.৩ কিলোমিটার"
     },
     "correctAnswer": "B",
-    "explanation": "প্রচলিত শিক্ষাগত আনুমানিক হিসাবে দুই বৃক্কের নেফ্রনগুলো পরপর যুক্ত করলে দৈর্ঘ্য প্রায় ৩৬ কিলোমিটার।",
+    "explanation": "প্রচলিত শিক্ষাগত আনুমানিক হিসাবে দুই বৃক্কের নেফ্রনগুলো পরপর যুক্ত করলে দৈর্ঘ্য প্রায় ৩৬ কিলোমিটার। Nephron kidney-এর structural ও functional unit। অংশ: glomerulus/Bowman’s capsule, PCT, loop of Henle, DCT ও collecting duct; প্রতি kidney-তে আনুমানিক ১০–১২ লক্ষ nephron।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -11999,7 +11999,7 @@
       "C": "৬৩ কিলোমিটার প্রচলিত পাঠ্যবইভিত্তিক আনুমানিক মান নয়; এখানে ৩৬ কিলোমিটার প্রত্যাশিত।",
       "D": "৬.৩ কিলোমিটারও প্রচলিত আনুমানিক মানের চেয়ে কম; প্রশ্নের স্বীকৃত পাঠ্যবই-উত্তর প্রায় ৩৬ কিলোমিটার।"
     },
-    "preparationNote": "Nephron kidney-এর structural ও functional unit। অংশ: glomerulus/Bowman’s capsule, PCT, loop of Henle, DCT ও collecting duct; প্রতি kidney-তে আনুমানিক ১০–১২ লক্ষ nephron।"
+    "explanation_bn": "প্রচলিত শিক্ষাগত আনুমানিক হিসাবে দুই বৃক্কের নেফ্রনগুলো পরপর যুক্ত করলে দৈর্ঘ্য প্রায় ৩৬ কিলোমিটার। Nephron kidney-এর structural ও functional unit। অংশ: glomerulus/Bowman’s capsule, PCT, loop of Henle, DCT ও collecting duct; প্রতি kidney-তে আনুমানিক ১০–১২ লক্ষ nephron।"
   },
   {
     "id": "chem_148",
@@ -12013,7 +12013,7 @@
       "D": "চাপ"
     },
     "correctAnswer": "A",
-    "explanation": "নির্দিষ্ট বিক্রিয়ার সাম্য ধ্রুবকের মান কেবল তাপমাত্রার ওপর নির্ভরশীল।",
+    "explanation": "নির্দিষ্ট বিক্রিয়ার সাম্য ধ্রুবকের মান কেবল তাপমাত্রার ওপর নির্ভরশীল। নির্দিষ্ট reaction-এর equilibrium constant K শুধু temperature-এ বদলায়। Concentration/pressure equilibrium position সরায়; catalyst দ্রুত equilibrium আনে, K বা equilibrium composition বদলায় না।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12022,7 +12022,7 @@
       "C": "প্রভাবক সাম্যাবস্থায় পৌঁছানোর গতি বাড়ায়; সম্মুখ ও বিপরীত বিক্রিয়ার হার সমানভাবে বাড়ায় বলে K বদলায় না।",
       "D": "চাপ পরিবর্তনে গ্যাসীয় সাম্যাবস্থার অবস্থান সরে যেতে পারে; কিন্তু নির্দিষ্ট তাপমাত্রায় সাম্য ধ্রুবক অপরিবর্তিত থাকে।"
     },
-    "preparationNote": "নির্দিষ্ট reaction-এর equilibrium constant K শুধু temperature-এ বদলায়। Concentration/pressure equilibrium position সরায়; catalyst দ্রুত equilibrium আনে, K বা equilibrium composition বদলায় না।"
+    "explanation_bn": "নির্দিষ্ট বিক্রিয়ার সাম্য ধ্রুবকের মান কেবল তাপমাত্রার ওপর নির্ভরশীল। নির্দিষ্ট reaction-এর equilibrium constant K শুধু temperature-এ বদলায়। Concentration/pressure equilibrium position সরায়; catalyst দ্রুত equilibrium আনে, K বা equilibrium composition বদলায় না।"
   },
   {
     "id": "chem_149",
@@ -12036,7 +12036,7 @@
       "D": "পৃষ্ঠটান"
     },
     "correctAnswer": "A",
-    "explanation": "ভর temperature বদলালেও অপরিবর্তিত থাকে; তাই stoichiometry গণনায় নির্ভরযোগ্য ভিত্তি। তরলের volume ও density তাপমাত্রায় বদলায়।",
+    "explanation": "ভর temperature বদলালেও অপরিবর্তিত থাকে; তাই stoichiometry গণনায় নির্ভরযোগ্য ভিত্তি। তরলের volume ও density তাপমাত্রায় বদলায়। Mass temperature-এ অপরিবর্তিত; liquid volume/density তাপমাত্রায় বদলায়। তাই stoichiometry mass-ভিত্তিক; molarity volume-ভিত্তিক ও temperature-sensitive, molality mass-ভিত্তিক।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12045,7 +12045,7 @@
       "C": "Temperature তরলের volume ও density পরিবর্তন করে; তাই volume-based molarity বদলাতে পারে, কিন্তু ভর অপরিবর্তিত থাকে।",
       "D": "Surface tension তরলের surface-এর ধর্ম; chemical stoichiometry বা পরিমাণ নির্ণয়ের মূল ভিত্তি নয়।"
     },
-    "preparationNote": "Mass temperature-এ অপরিবর্তিত; liquid volume/density তাপমাত্রায় বদলায়। তাই stoichiometry mass-ভিত্তিক; molarity volume-ভিত্তিক ও temperature-sensitive, molality mass-ভিত্তিক।"
+    "explanation_bn": "ভর temperature বদলালেও অপরিবর্তিত থাকে; তাই stoichiometry গণনায় নির্ভরযোগ্য ভিত্তি। তরলের volume ও density তাপমাত্রায় বদলায়। Mass temperature-এ অপরিবর্তিত; liquid volume/density তাপমাত্রায় বদলায়। তাই stoichiometry mass-ভিত্তিক; molarity volume-ভিত্তিক ও temperature-sensitive, molality mass-ভিত্তিক।"
   },
   {
     "id": "chem_150",
@@ -12059,7 +12059,7 @@
       "D": "৩৬.৬৩%"
     },
     "correctAnswer": "A",
-    "explanation": "দ্রাবকের ভর = ৬০−১৫ = ৪৫ g; ১০০ g দ্রাবকে দ্রবের ভর = (১৫/৪৫)×১০০ = ৩৩.৩৩ g।",
+    "explanation": "দ্রাবকের ভর = ৬০−১৫ = ৪৫ g; ১০০ g দ্রাবকে দ্রবের ভর = (১৫/৪৫)×১০০ = ৩৩.৩৩ g। Solubility হলো প্রতি ১০০ g solvent-এ সর্বাধিক দ্রবীভূত solute-এর mass। Solution ৬০ g, solute ১৫ g, solvent ৪৫ g; solubility=15/45×100=33.33 g/100 g solvent।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12068,7 +12068,7 @@
       "C": "৬৩.৬৩% দ্রবের ভগ্নাংশকে দ্রবণের ভরের সঙ্গে তুলনা করার কাছাকাছি মান; দ্রাব্যতা নির্ণয়ে দ্রাবকের ভর ব্যবহার হয়।",
       "D": "৩৬.৬৩% গণনাগত ভুল; (১৫÷৪৫)×১০০ = ৩৩.৩৩ g দ্রব/১০০ g দ্রাবক।"
     },
-    "preparationNote": "Solubility হলো প্রতি ১০০ g solvent-এ সর্বাধিক দ্রবীভূত solute-এর mass। Solution ৬০ g, solute ১৫ g, solvent ৪৫ g; solubility=15/45×100=33.33 g/100 g solvent।"
+    "explanation_bn": "দ্রাবকের ভর = ৬০−১৫ = ৪৫ g; ১০০ g দ্রাবকে দ্রবের ভর = (১৫/৪৫)×১০০ = ৩৩.৩৩ g। Solubility হলো প্রতি ১০০ g solvent-এ সর্বাধিক দ্রবীভূত solute-এর mass। Solution ৬০ g, solute ১৫ g, solvent ৪৫ g; solubility=15/45×100=33.33 g/100 g solvent।"
   },
   {
     "id": "gk_072",
@@ -12082,7 +12082,7 @@
       "D": "ইস্তানবুল"
     },
     "correctAnswer": "B",
-    "explanation": "২০২৬ সালের COP31 জাতিসংঘ জলবায়ু সম্মেলন তুরস্কের আনতালিয়ায় অনুষ্ঠিত হয়।",
+    "explanation": "২০২৬ সালের COP31 জাতিসংঘ জলবায়ু সম্মেলন তুরস্কের আনতালিয়ায় অনুষ্ঠিত হয়। COP30 ২০২৫ সালে Belém, Brazil-এ; COP31 ৯–২০ নভেম্বর ২০২৬ Türkiye-এর Antalya-তে। COP হলো UNFCCC Conference of the Parties; city, host country ও conference number মনে রাখবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12091,7 +12091,7 @@
       "D": "ইস্তানবুল তুরস্কের বৃহত্তম শহর হলেও COP31 সেখানে হয়নি; ২০২৬ সালের সম্মেলন আনতালিয়ায় অনুষ্ঠিত হয়।",
       "C": "Belém হলো Brazil-এর শহর, যেখানে ২০২৫ সালের COP30 হয়েছিল; ২০২৬ সালের COP31 অনুষ্ঠিত হয়েছে Türkiye-এর Antalya-তে।"
     },
-    "preparationNote": "COP30 ২০২৫ সালে Belém, Brazil-এ; COP31 ৯–২০ নভেম্বর ২০২৬ Türkiye-এর Antalya-তে। COP হলো UNFCCC Conference of the Parties; city, host country ও conference number মনে রাখবে।"
+    "explanation_bn": "২০২৬ সালের COP31 জাতিসংঘ জলবায়ু সম্মেলন তুরস্কের আনতালিয়ায় অনুষ্ঠিত হয়। COP30 ২০২৫ সালে Belém, Brazil-এ; COP31 ৯–২০ নভেম্বর ২০২৬ Türkiye-এর Antalya-তে। COP হলো UNFCCC Conference of the Parties; city, host country ও conference number মনে রাখবে।"
   },
   {
     "id": "chem_151",
@@ -12105,7 +12105,7 @@
       "D": "আয়োডোফর্ম"
     },
     "correctAnswer": "B",
-    "explanation": "হেক্সাক্লোরোবেনজিনের সংকেত C₆Cl₆; এতে হাইড্রোজেন নেই।",
+    "explanation": "হেক্সাক্লোরোবেনজিনের সংকেত C₆Cl₆; এতে হাইড্রোজেন নেই। Formula recall: cyclohexane C₆H₁₂; hexachlorobenzene C₆Cl₆; dichloromethane CH₂Cl₂; iodoform CHI₃। Hexachlorobenzene-এ hydrogen নেই।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12114,7 +12114,7 @@
       "C": "ডাইক্লোরোমিথেনের সংকেত CH₂Cl₂; এতে দুটি হাইড্রোজেন রয়েছে।",
       "D": "আয়োডোফর্মের সংকেত CHI₃; এতে একটি হাইড্রোজেন থাকে।"
     },
-    "preparationNote": "Formula recall: cyclohexane C₆H₁₂; hexachlorobenzene C₆Cl₆; dichloromethane CH₂Cl₂; iodoform CHI₃। Hexachlorobenzene-এ hydrogen নেই।"
+    "explanation_bn": "হেক্সাক্লোরোবেনজিনের সংকেত C₆Cl₆; এতে হাইড্রোজেন নেই। Formula recall: cyclohexane C₆H₁₂; hexachlorobenzene C₆Cl₆; dichloromethane CH₂Cl₂; iodoform CHI₃। Hexachlorobenzene-এ hydrogen নেই।"
   },
   {
     "id": "eng_135",
@@ -12128,7 +12128,7 @@
       "D": "up"
     },
     "correctAnswer": "B",
-    "explanation": "The phrasal verb 'blow out' means to extinguish; here the lights have been extinguished by the wind.",
+    "explanation": "The phrasal verb 'blow out' means to extinguish; here the lights have been extinguished by the wind. Blow out—extinguish; blow away—carry away/impress; blow up—explode/inflate; blow off—dismiss/cancel। Present perfect passive: have/has been + past participle।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12137,7 +12137,7 @@
       "C": "Blow away মানে উড়িয়ে নিয়ে যাওয়া বা অভিভূত করা; বাতি নিভিয়ে দেওয়া বোঝাতে blow out ব্যবহৃত হয়।",
       "D": "Blow up মানে বিস্ফোরিত হওয়া বা হঠাৎ রেগে যাওয়া; আলো নিভে যাওয়া নয়।"
     },
-    "preparationNote": "Blow out—extinguish; blow away—carry away/impress; blow up—explode/inflate; blow off—dismiss/cancel। Present perfect passive: have/has been + past participle।"
+    "explanation_bn": "The phrasal verb 'blow out' means to extinguish; here the lights have been extinguished by the wind. Blow out—extinguish; blow away—carry away/impress; blow up—explode/inflate; blow off—dismiss/cancel। Present perfect passive: have/has been + past participle।"
   },
   {
     "id": "eng_136",
@@ -12151,7 +12151,7 @@
       "D": "On the total, all of them are happy."
     },
     "correctAnswer": "A",
-    "explanation": "'মোটের উপর' এর যথাযথ ইংরেজি প্রকাশ হলো 'On the whole'.",
+    "explanation": "'মোটের উপর' এর যথাযথ ইংরেজি প্রকাশ হলো 'On the whole'. On the whole = overall; after all = শেষ বিচারে/যাই হোক; on the other hand = বিপরীত দিক; in total = মোট পরিমাণ। Phrase-এর function দেখে translation করবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12160,7 +12160,7 @@
       "C": "On the other hand বিপরীত দিক বা তুলনামূলক বক্তব্য আনে; সামগ্রিক মূল্যায়ন বোঝায় না।",
       "D": "On the total standard English phrase নয়; 'মোটের উপর' বলতে on the whole ব্যবহৃত হয়।"
     },
-    "preparationNote": "On the whole = overall; after all = শেষ বিচারে/যাই হোক; on the other hand = বিপরীত দিক; in total = মোট পরিমাণ। Phrase-এর function দেখে translation করবে।"
+    "explanation_bn": "'মোটের উপর' এর যথাযথ ইংরেজি প্রকাশ হলো 'On the whole'. On the whole = overall; after all = শেষ বিচারে/যাই হোক; on the other hand = বিপরীত দিক; in total = মোট পরিমাণ। Phrase-এর function দেখে translation করবে।"
   },
   {
     "id": "gk_073",
@@ -12174,7 +12174,7 @@
       "D": "ঔদ্ধত্যপূর্ণ"
     },
     "correctAnswer": "C",
-    "explanation": "বয়স্ক ব্যক্তিকে আসন ছেড়ে না দেওয়ার আচরণটি সামাজিক শিষ্টাচারের পরিপন্থী।",
+    "explanation": "বয়স্ক ব্যক্তিকে আসন ছেড়ে না দেওয়ার আচরণটি সামাজিক শিষ্টাচারের পরিপন্থী। Legal right ও social etiquette এক নয়। বয়স্ক, গর্ভবতী বা প্রতিবন্ধী যাত্রীকে আসন দেওয়া সামাজিক সৌজন্য; scenario question-এ আইন, নৈতিকতা ও শিষ্টাচার আলাদা করবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12183,7 +12183,7 @@
       "C": "বয়স্ক ব্যক্তিকে আসন ছেড়ে না দেওয়ার আচরণটি সামাজিক শিষ্টাচারের পরিপন্থী।",
       "D": "ঔদ্ধত্যপূর্ণ আচরণে অহংকারের প্রকাশ থাকে; এখানে আচরণটি অবশ্যই অশিষ্ট, তবে প্রশ্নে নিরপেক্ষ আচরণ-শ্রেণি হিসেবে শিষ্টাচার বহির্ভূত চাওয়া হয়েছে।"
     },
-    "preparationNote": "Legal right ও social etiquette এক নয়। বয়স্ক, গর্ভবতী বা প্রতিবন্ধী যাত্রীকে আসন দেওয়া সামাজিক সৌজন্য; scenario question-এ আইন, নৈতিকতা ও শিষ্টাচার আলাদা করবে।"
+    "explanation_bn": "বয়স্ক ব্যক্তিকে আসন ছেড়ে না দেওয়ার আচরণটি সামাজিক শিষ্টাচারের পরিপন্থী। Legal right ও social etiquette এক নয়। বয়স্ক, গর্ভবতী বা প্রতিবন্ধী যাত্রীকে আসন দেওয়া সামাজিক সৌজন্য; scenario question-এ আইন, নৈতিকতা ও শিষ্টাচার আলাদা করবে।"
   },
   {
     "id": "chem_152",
@@ -12197,7 +12197,7 @@
       "D": "সি এফ সি গ্যাস"
     },
     "correctAnswer": "A",
-    "explanation": "মানবসৃষ্ট বৈশ্বিক উষ্ণায়নে কার্বন ডাইঅক্সাইড প্রধান দীর্ঘস্থায়ী অবদানকারী গ্রিনহাউস গ্যাস।",
+    "explanation": "মানবসৃষ্ট বৈশ্বিক উষ্ণায়নে কার্বন ডাইঅক্সাইড প্রধান দীর্ঘস্থায়ী অবদানকারী গ্রিনহাউস গ্যাস। CO₂ anthropogenic warming-এর বৃহত্তম মোট অবদানকারী। Water vapour শক্তিশালী greenhouse gas হলেও মূলত feedback; CH₄, N₂O ও CFC-ও greenhouse effect বাড়ায়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12206,7 +12206,7 @@
       "C": "নাইট্রাস অক্সাইড শক্তিশালী গ্রিনহাউস গ্যাস, কিন্তু মোট মানবসৃষ্ট উষ্ণায়নে CO₂-এর অবদান বেশি।",
       "D": "CFC গ্রিনহাউস গ্যাস এবং ওজোনস্তর ক্ষয়েও ভূমিকা রাখে; তবে সামগ্রিক উষ্ণায়নে CO₂ প্রধান অবদানকারী।"
     },
-    "preparationNote": "CO₂ anthropogenic warming-এর বৃহত্তম মোট অবদানকারী। Water vapour শক্তিশালী greenhouse gas হলেও মূলত feedback; CH₄, N₂O ও CFC-ও greenhouse effect বাড়ায়।"
+    "explanation_bn": "মানবসৃষ্ট বৈশ্বিক উষ্ণায়নে কার্বন ডাইঅক্সাইড প্রধান দীর্ঘস্থায়ী অবদানকারী গ্রিনহাউস গ্যাস। CO₂ anthropogenic warming-এর বৃহত্তম মোট অবদানকারী। Water vapour শক্তিশালী greenhouse gas হলেও মূলত feedback; CH₄, N₂O ও CFC-ও greenhouse effect বাড়ায়।"
   },
   {
     "id": "gk_074",
@@ -12220,7 +12220,7 @@
       "D": "ইউসুফ বাবু"
     },
     "correctAnswer": "B",
-    "explanation": "আমিনুল ইসলাম বুলবুল বাংলাদেশের প্রথম টেস্টে ভারতের বিপক্ষে সেঞ্চুরি করেন।",
+    "explanation": "আমিনুল ইসলাম বুলবুল বাংলাদেশের প্রথম টেস্টে ভারতের বিপক্ষে সেঞ্চুরি করেন। বাংলাদেশের debut Test ২০০০ সালে ভারতের বিপক্ষে; আমিনুল ইসলাম বুলবুল ১৪৫ করে প্রথম Test century করেন। এটি প্রথম Test hundred, প্রথম ODI hundred নয়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12229,7 +12229,7 @@
       "C": "তামিম ইকবাল পরবর্তী সময়ে টেস্টে সেঞ্চুরি করেছেন; বাংলাদেশের প্রথম টেস্ট শতক আমিনুল ইসলাম বুলবুলের।",
       "D": "ইউসুফ বাবু বাংলাদেশের প্রথম টেস্ট সেঞ্চুরিয়ান নন; প্রথম টেস্টে ভারতের বিপক্ষে আমিনুল ইসলাম বুলবুল ১৪৫ করেন।"
     },
-    "preparationNote": "বাংলাদেশের debut Test ২০০০ সালে ভারতের বিপক্ষে; আমিনুল ইসলাম বুলবুল ১৪৫ করে প্রথম Test century করেন। এটি প্রথম Test hundred, প্রথম ODI hundred নয়।"
+    "explanation_bn": "আমিনুল ইসলাম বুলবুল বাংলাদেশের প্রথম টেস্টে ভারতের বিপক্ষে সেঞ্চুরি করেন। বাংলাদেশের debut Test ২০০০ সালে ভারতের বিপক্ষে; আমিনুল ইসলাম বুলবুল ১৪৫ করে প্রথম Test century করেন। এটি প্রথম Test hundred, প্রথম ODI hundred নয়।"
   },
   {
     "id": "phy_126",
@@ -12243,7 +12243,7 @@
       "D": "কম্পাঙ্ক"
     },
     "correctAnswer": "C",
-    "explanation": "তরঙ্গের তীব্রতা বিস্তারের বর্গের সমানুপাতিক; তাই আলোর তীব্রতা বিস্তারের ওপর নির্ভর করে।",
+    "explanation": "তরঙ্গের তীব্রতা বিস্তারের বর্গের সমানুপাতিক; তাই আলোর তীব্রতা বিস্তারের ওপর নির্ভর করে। Wave intensity I∝A²; amplitude দ্বিগুণ হলে intensity চার গুণ। Photon energy E=hf, wave relation c=fλ; intensity-এর প্রশ্নে amplitude ও amplitude-squared মনে রাখবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12252,7 +12252,7 @@
       "C": "তরঙ্গের তীব্রতা বিস্তারের বর্গের সমানুপাতিক; তাই আলোর তীব্রতা বিস্তারের ওপর নির্ভর করে।",
       "D": "কম্পাঙ্ক তরঙ্গের শক্তি ও রঙের সঙ্গে সম্পর্কিত; নির্দিষ্ট তরঙ্গের তীব্রতা বিস্তারের বর্গের সমানুপাতিক।"
     },
-    "preparationNote": "Wave intensity I∝A²; amplitude দ্বিগুণ হলে intensity চার গুণ। Photon energy E=hf, wave relation c=fλ; intensity-এর প্রশ্নে amplitude ও amplitude-squared মনে রাখবে।"
+    "explanation_bn": "তরঙ্গের তীব্রতা বিস্তারের বর্গের সমানুপাতিক; তাই আলোর তীব্রতা বিস্তারের ওপর নির্ভর করে। Wave intensity I∝A²; amplitude দ্বিগুণ হলে intensity চার গুণ। Photon energy E=hf, wave relation c=fλ; intensity-এর প্রশ্নে amplitude ও amplitude-squared মনে রাখবে।"
   },
   {
     "id": "chem_153",
@@ -12266,7 +12266,7 @@
       "D": "NaSO₄ + H₂SO₄"
     },
     "correctAnswer": "C",
-    "explanation": "দুর্বল ক্ষার NH₄OH ও তার লবণ NH₄Cl-এর মিশ্রণ ক্ষারীয় বাফার দ্রবণ।",
+    "explanation": "দুর্বল ক্ষার NH₄OH ও তার লবণ NH₄Cl-এর মিশ্রণ ক্ষারীয় বাফার দ্রবণ। Acidic buffer = weak acid + তার salt (CH₃COOH/CH₃COONa); alkaline buffer = weak base + তার salt (NH₄OH/NH₄Cl)। Buffer pH পরিবর্তন প্রতিরোধ করে, সম্পূর্ণ থামায় না।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12275,7 +12275,7 @@
       "C": "দুর্বল ক্ষার NH₄OH ও তার লবণ NH₄Cl-এর মিশ্রণ ক্ষারীয় বাফার দ্রবণ।",
       "D": "Na₂SO₄ ও H₂SO₄-এর জুটি ক্ষারীয় বাফার নয়; H₂SO₄ শক্তিশালী অম্ল।"
     },
-    "preparationNote": "Acidic buffer = weak acid + তার salt (CH₃COOH/CH₃COONa); alkaline buffer = weak base + তার salt (NH₄OH/NH₄Cl)। Buffer pH পরিবর্তন প্রতিরোধ করে, সম্পূর্ণ থামায় না।"
+    "explanation_bn": "দুর্বল ক্ষার NH₄OH ও তার লবণ NH₄Cl-এর মিশ্রণ ক্ষারীয় বাফার দ্রবণ। Acidic buffer = weak acid + তার salt (CH₃COOH/CH₃COONa); alkaline buffer = weak base + তার salt (NH₄OH/NH₄Cl)। Buffer pH পরিবর্তন প্রতিরোধ করে, সম্পূর্ণ থামায় না।"
   },
   {
     "id": "bio_193",
@@ -12289,7 +12289,7 @@
       "D": "ম্যালেট আয়ন"
     },
     "correctAnswer": "A",
-    "explanation": "রক্ষীকোষে K⁺ আয়ন জমা হলে অসমোটিক চাপ বাড়ে, পানি প্রবেশ করে এবং পত্ররন্ধ্র খুলে যায়।",
+    "explanation": "রক্ষীকোষে K⁺ আয়ন জমা হলে অসমোটিক চাপ বাড়ে, পানি প্রবেশ করে এবং পত্ররন্ধ্র খুলে যায়। Guard cell-এ K⁺ influx osmotic potential কমায়; পানি ঢুকে turgor বাড়ায়, stomata খোলে। Malate counter-ion হিসেবে সাহায্য করে; ABA ও water stress closure ঘটায়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12298,7 +12298,7 @@
       "C": "Oxaloacetic acid হলো C₄ যৌগ ও বিপাকীয় মধ্যবর্তী পদার্থ; পত্ররন্ধ্র খোলার মূল সংকেত/আয়ন নয়।",
       "D": "Malate আয়ন রক্ষীকোষে অসমোটিক ভারসাম্যে সহায়ক হতে পারে; তবে প্রশ্নের প্রধান সক্রিয় ভূমিকার উত্তর K⁺।"
     },
-    "preparationNote": "Guard cell-এ K⁺ influx osmotic potential কমায়; পানি ঢুকে turgor বাড়ায়, stomata খোলে। Malate counter-ion হিসেবে সাহায্য করে; ABA ও water stress closure ঘটায়।"
+    "explanation_bn": "রক্ষীকোষে K⁺ আয়ন জমা হলে অসমোটিক চাপ বাড়ে, পানি প্রবেশ করে এবং পত্ররন্ধ্র খুলে যায়। Guard cell-এ K⁺ influx osmotic potential কমায়; পানি ঢুকে turgor বাড়ায়, stomata খোলে। Malate counter-ion হিসেবে সাহায্য করে; ABA ও water stress closure ঘটায়।"
   },
   {
     "id": "bio_194",
@@ -12312,7 +12312,7 @@
       "D": "2-5 µgm/L"
     },
     "correctAnswer": "C",
-    "explanation": "এই প্রশ্নের published answer key-তে ০.২–২ µg/L (C) উত্তর। বাস্তব জলজ toxicity নির্ণয়ে free NH₃, pH, temperature ও species sensitivity-ও বিবেচনা করতে হয়।",
+    "explanation": "এই প্রশ্নের published answer key-তে ০.২–২ µg/L (C) উত্তর। বাস্তব জলজ toxicity নির্ণয়ে free NH₃, pH, temperature ও species sensitivity-ও বিবেচনা করতে হয়। Ammonia NH₄⁺/NH₃ রূপে থাকে; un-ionized NH₃ বেশি toxic। pH ও temperature বাড়লে NH₃ fraction বাড়ে; aquatic toxicity species-ভেদে বদলায়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12321,7 +12321,7 @@
       "C": "এই প্রশ্নের published answer key-তে ০.২–২ µg/L (C) উত্তর। বাস্তব জলজ toxicity নির্ণয়ে free NH₃, pH, temperature ও species sensitivity-ও বিবেচনা করতে হয়।",
       "D": "২–৫ µg/L এই প্রশ্নের answer key-তে নেই; ammonia concentration-এর সঙ্গে pH ও temperature না জানলে toxicity পুরো বোঝা যায় না।"
     },
-    "preparationNote": "Ammonia NH₄⁺/NH₃ রূপে থাকে; un-ionized NH₃ বেশি toxic। pH ও temperature বাড়লে NH₃ fraction বাড়ে; aquatic toxicity species-ভেদে বদলায়।"
+    "explanation_bn": "এই প্রশ্নের published answer key-তে ০.২–২ µg/L (C) উত্তর। বাস্তব জলজ toxicity নির্ণয়ে free NH₃, pH, temperature ও species sensitivity-ও বিবেচনা করতে হয়। Ammonia NH₄⁺/NH₃ রূপে থাকে; un-ionized NH₃ বেশি toxic। pH ও temperature বাড়লে NH₃ fraction বাড়ে; aquatic toxicity species-ভেদে বদলায়।"
   },
   {
     "id": "bio_195",
@@ -12335,7 +12335,7 @@
       "D": "রুবেলা টিকা"
     },
     "correctAnswer": "A",
-    "explanation": "ইনঅ্যাক্টিভেটেড ইনফ্লুয়েঞ্জা টিকায় নিষ্ক্রিয় ভাইরাস ব্যবহৃত হয়; হাম ও রুবেলার প্রচলিত টিকা জীবিত দুর্বলীকৃত।",
+    "explanation": "ইনঅ্যাক্টিভেটেড ইনফ্লুয়েঞ্জা টিকায় নিষ্ক্রিয় ভাইরাস ব্যবহৃত হয়; হাম ও রুবেলার প্রচলিত টিকা জীবিত দুর্বলীকৃত। Inactivated vaccine-এ নিষ্ক্রিয় pathogen; live-attenuated-এ দুর্বল জীবাণু; toxoid-এ নিষ্ক্রিয় toxin। Influenza vaccine-এর injectable inactivated ও কিছু live-attenuated formulation—দুই ধরনেরই উদাহরণ আছে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12344,7 +12344,7 @@
       "C": "ডিপথেরিয়ার টিকায় সাধারণত formalin-প্রক্রিয়ায় নিষ্ক্রিয় toxin বা toxoid থাকে, পুরো জীবাণু নয়।",
       "D": "রুবেলার প্রচলিত টিকা live attenuated virus; নিষ্ক্রিয় ভাইরাসভিত্তিক টিকা নয়।"
     },
-    "preparationNote": "Inactivated vaccine-এ নিষ্ক্রিয় pathogen; live-attenuated-এ দুর্বল জীবাণু; toxoid-এ নিষ্ক্রিয় toxin। Influenza vaccine-এর injectable inactivated ও কিছু live-attenuated formulation—দুই ধরনেরই উদাহরণ আছে।"
+    "explanation_bn": "ইনঅ্যাক্টিভেটেড ইনফ্লুয়েঞ্জা টিকায় নিষ্ক্রিয় ভাইরাস ব্যবহৃত হয়; হাম ও রুবেলার প্রচলিত টিকা জীবিত দুর্বলীকৃত। Inactivated vaccine-এ নিষ্ক্রিয় pathogen; live-attenuated-এ দুর্বল জীবাণু; toxoid-এ নিষ্ক্রিয় toxin। Influenza vaccine-এর injectable inactivated ও কিছু live-attenuated formulation—দুই ধরনেরই উদাহরণ আছে।"
   },
   {
     "id": "phy_127",
@@ -12358,7 +12358,7 @@
       "D": "আসঞ্জক বল"
     },
     "correctAnswer": "D",
-    "explanation": "ভিন্ন পদার্থের অণুর মধ্যে আকর্ষণ বলকে আসঞ্জক বল বলে; চক ও বোর্ডের মধ্যে এ বল কাজ করে।",
+    "explanation": "ভিন্ন পদার্থের অণুর মধ্যে আকর্ষণ বলকে আসঞ্জক বল বলে; চক ও বোর্ডের মধ্যে এ বল কাজ করে। Cohesion একই পদার্থের অণুর আকর্ষণ; adhesion ভিন্ন পদার্থের অণুর আকর্ষণ; surface tension surface energy; viscosity fluid-flow resistance।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12367,7 +12367,7 @@
       "C": "অভিকর্ষ বল ভরযুক্ত বস্তুর মধ্যে মহাকর্ষীয় আকর্ষণ; দুই পৃষ্ঠের সংস্পর্শে লেগে থাকার আন্তঃআণবিক বল নয়।",
       "D": "ভিন্ন পদার্থের অণুর মধ্যে আকর্ষণ বলকে আসঞ্জক বল বলে; চক ও বোর্ডের মধ্যে এ বল কাজ করে।"
     },
-    "preparationNote": "Cohesion একই পদার্থের অণুর আকর্ষণ; adhesion ভিন্ন পদার্থের অণুর আকর্ষণ; surface tension surface energy; viscosity fluid-flow resistance।"
+    "explanation_bn": "ভিন্ন পদার্থের অণুর মধ্যে আকর্ষণ বলকে আসঞ্জক বল বলে; চক ও বোর্ডের মধ্যে এ বল কাজ করে। Cohesion একই পদার্থের অণুর আকর্ষণ; adhesion ভিন্ন পদার্থের অণুর আকর্ষণ; surface tension surface energy; viscosity fluid-flow resistance।"
   },
   {
     "id": "eng_137",
@@ -12381,7 +12381,7 @@
       "D": "were"
     },
     "correctAnswer": "C",
-    "explanation": "The subject 'Everything' is singular, so it takes the singular verb 'was'.",
+    "explanation": "The subject 'Everything' is singular, so it takes the singular verb 'was'. Everything, everyone, everybody, someone, anyone, each—singular indefinite pronouns। Including/along with/as well as দিয়ে যুক্ত phrase subject-এর number বদলায় না।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12390,7 +12390,7 @@
       "C": "The subject 'Everything' is singular, so it takes the singular verb 'was'.",
       "D": "Were plural subject-এর past form; singular 'Everything'-এর সঙ্গে 'was' প্রয়োজন।"
     },
-    "preparationNote": "Everything, everyone, everybody, someone, anyone, each—singular indefinite pronouns। Including/along with/as well as দিয়ে যুক্ত phrase subject-এর number বদলায় না।"
+    "explanation_bn": "The subject 'Everything' is singular, so it takes the singular verb 'was'. Everything, everyone, everybody, someone, anyone, each—singular indefinite pronouns। Including/along with/as well as দিয়ে যুক্ত phrase subject-এর number বদলায় না।"
   },
   {
     "id": "chem_154",
@@ -12404,7 +12404,7 @@
       "D": "পরিবেশ দূষণ"
     },
     "correctAnswer": "D",
-    "explanation": "গ্রিন কেমিস্ট্রি দূষণকারী পদার্থ ও বিপজ্জনক রাসায়নিকের ব্যবহার/উৎপাদন কমিয়ে পরিবেশ দূষণ নিয়ন্ত্রণে সহায়তা করে।",
+    "explanation": "গ্রিন কেমিস্ট্রি দূষণকারী পদার্থ ও বিপজ্জনক রাসায়নিকের ব্যবহার/উৎপাদন কমিয়ে পরিবেশ দূষণ নিয়ন্ত্রণে সহায়তা করে। Green chemistry pollution at source কমায়: waste prevention, atom economy, safer solvent/reagents, energy efficiency, renewable feedstock, catalysis ও design for degradation গুরুত্বপূর্ণ নীতি।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12413,7 +12413,7 @@
       "C": "পোকামাকড় নিয়ন্ত্রণ pesticide দিয়ে হতে পারে; green chemistry ক্ষতিকর pesticide বিকল্প করতে সাহায্য করে, কিন্তু মূল সমস্যা হিসেবে পরিবেশ দূষণকে লক্ষ্য করে।",
       "D": "গ্রিন কেমিস্ট্রি দূষণকারী পদার্থ ও বিপজ্জনক রাসায়নিকের ব্যবহার/উৎপাদন কমিয়ে পরিবেশ দূষণ নিয়ন্ত্রণে সহায়তা করে।"
     },
-    "preparationNote": "Green chemistry pollution at source কমায়: waste prevention, atom economy, safer solvent/reagents, energy efficiency, renewable feedstock, catalysis ও design for degradation গুরুত্বপূর্ণ নীতি।"
+    "explanation_bn": "গ্রিন কেমিস্ট্রি দূষণকারী পদার্থ ও বিপজ্জনক রাসায়নিকের ব্যবহার/উৎপাদন কমিয়ে পরিবেশ দূষণ নিয়ন্ত্রণে সহায়তা করে। Green chemistry pollution at source কমায়: waste prevention, atom economy, safer solvent/reagents, energy efficiency, renewable feedstock, catalysis ও design for degradation গুরুত্বপূর্ণ নীতি।"
   },
   {
     "id": "chem_155",
@@ -12427,7 +12427,7 @@
       "D": "ইভাপোরেশন"
     },
     "correctAnswer": "C",
-    "explanation": "অতি সূক্ষ্ম ছিদ্রযুক্ত ঝিল্লির মাধ্যমে আল্ট্রাফিল্ট্রেশন করে কলয়েড কণা পৃথক করা যায়।",
+    "explanation": "অতি সূক্ষ্ম ছিদ্রযুক্ত ঝিল্লির মাধ্যমে আল্ট্রাফিল্ট্রেশন করে কলয়েড কণা পৃথক করা যায়। Ultrafiltration fine membrane দিয়ে colloidal particle আটকে রাখে; dialysis-এ ছোট ion/molecule membrane পেরোয়; centrifugation density/size কাজে লাগায়। সাধারণ filter paper colloid ধরে না।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12436,7 +12436,7 @@
       "C": "অতি সূক্ষ্ম ছিদ্রযুক্ত ঝিল্লির মাধ্যমে আল্ট্রাফিল্ট্রেশন করে কলয়েড কণা পৃথক করা যায়।",
       "D": "ইভাপোরেশন দ্রাবক বাষ্পীভবন করে দ্রবীভূত কঠিন অবশেষ রাখে; কলয়েড কণা বেছে পৃথক করার নির্দিষ্ট পদ্ধতি নয়।"
     },
-    "preparationNote": "Ultrafiltration fine membrane দিয়ে colloidal particle আটকে রাখে; dialysis-এ ছোট ion/molecule membrane পেরোয়; centrifugation density/size কাজে লাগায়। সাধারণ filter paper colloid ধরে না।"
+    "explanation_bn": "অতি সূক্ষ্ম ছিদ্রযুক্ত ঝিল্লির মাধ্যমে আল্ট্রাফিল্ট্রেশন করে কলয়েড কণা পৃথক করা যায়। Ultrafiltration fine membrane দিয়ে colloidal particle আটকে রাখে; dialysis-এ ছোট ion/molecule membrane পেরোয়; centrifugation density/size কাজে লাগায়। সাধারণ filter paper colloid ধরে না।"
   },
   {
     "id": "chem_156",
@@ -12450,7 +12450,7 @@
       "D": "জিঙ্ক অক্সাইড"
     },
     "correctAnswer": "B",
-    "explanation": "আয়রন অক্সাইড ন্যানোকণার পৃষ্ঠে আর্সেনিক শোষিত হতে পারে; পানি থেকে আর্সেনিক অপসারণে এটি ব্যবহৃত হয়।",
+    "explanation": "আয়রন অক্সাইড ন্যানোকণার পৃষ্ঠে আর্সেনিক শোষিত হতে পারে; পানি থেকে আর্সেনিক অপসারণে এটি ব্যবহৃত হয়। Adsorption-এ arsenic adsorbent surface-এ জমে, absorption-এ bulk-এর ভেতরে যায়। Iron oxide/oxyhydroxide nanoparticle-এর high surface area arsenic removal-এ কাজে লাগে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12459,7 +12459,7 @@
       "C": "Manganese oxide-এরও পৃষ্ঠীয় শোষণ/জারণ ক্ষমতা আছে; কিন্তু পাঠ্যপ্রশ্নে আর্সেনিক অপসারণের পরিচিত ন্যানো adsorbent iron oxide।",
       "D": "Zinc oxide বিভিন্ন ন্যানোপ্রযুক্তিতে ব্যবহৃত হয়; আর্সেনিক শোষণের প্রচলিত পাঠ্যবই-উত্তর iron oxide।"
     },
-    "preparationNote": "Adsorption-এ arsenic adsorbent surface-এ জমে, absorption-এ bulk-এর ভেতরে যায়। Iron oxide/oxyhydroxide nanoparticle-এর high surface area arsenic removal-এ কাজে লাগে।"
+    "explanation_bn": "আয়রন অক্সাইড ন্যানোকণার পৃষ্ঠে আর্সেনিক শোষিত হতে পারে; পানি থেকে আর্সেনিক অপসারণে এটি ব্যবহৃত হয়। Adsorption-এ arsenic adsorbent surface-এ জমে, absorption-এ bulk-এর ভেতরে যায়। Iron oxide/oxyhydroxide nanoparticle-এর high surface area arsenic removal-এ কাজে লাগে।"
   },
   {
     "id": "bio_196",
@@ -12473,7 +12473,7 @@
       "D": "ক্যান্সার"
     },
     "correctAnswer": "A",
-    "explanation": "দীর্ঘদিন ধূমপান COPD ও এমফাইসেমার অন্যতম প্রধান কারণ।",
+    "explanation": "দীর্ঘদিন ধূমপান COPD ও এমফাইসেমার অন্যতম প্রধান কারণ। COPD-তে emphysema ও chronic bronchitis গুরুত্বপূর্ণ। Emphysema-তে alveolar wall নষ্ট হয়ে air trapping; chronic bronchitis-এ দীর্ঘস্থায়ী productive cough। Smoking cancer ও cardiovascular risk-ও বাড়ায়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12482,7 +12482,7 @@
       "C": "স্ট্রোকের ঝুঁকি ধূমপানে বাড়ে, কিন্তু প্রশ্নের দীর্ঘস্থায়ী শ্বাসতন্ত্রের রোগ হিসেবে এমফাইসেমা বেশি নির্দিষ্ট।",
       "D": "ক্যান্সার, বিশেষত ফুসফুসের ক্যান্সার, ধূমপানের সঙ্গে দৃঢ়ভাবে সম্পর্কিত; তবে প্রশ্নে প্রদত্ত নির্দিষ্ট শ্বাসতন্ত্রের রোগ এমফাইসেমা।"
     },
-    "preparationNote": "COPD-তে emphysema ও chronic bronchitis গুরুত্বপূর্ণ। Emphysema-তে alveolar wall নষ্ট হয়ে air trapping; chronic bronchitis-এ দীর্ঘস্থায়ী productive cough। Smoking cancer ও cardiovascular risk-ও বাড়ায়।"
+    "explanation_bn": "দীর্ঘদিন ধূমপান COPD ও এমফাইসেমার অন্যতম প্রধান কারণ। COPD-তে emphysema ও chronic bronchitis গুরুত্বপূর্ণ। Emphysema-তে alveolar wall নষ্ট হয়ে air trapping; chronic bronchitis-এ দীর্ঘস্থায়ী productive cough। Smoking cancer ও cardiovascular risk-ও বাড়ায়।"
   },
   {
     "id": "bio_197",
@@ -12496,7 +12496,7 @@
       "D": "bariatrics"
     },
     "correctAnswer": "D",
-    "explanation": "Bariatrics হলো স্থূলতা ও তার চিকিৎসা-ব্যবস্থাপনা সম্পর্কিত চিকিৎসাবিদ্যার শাখা।",
+    "explanation": "Bariatrics হলো স্থূলতা ও তার চিকিৎসা-ব্যবস্থাপনা সম্পর্কিত চিকিৎসাবিদ্যার শাখা। Geriatrics—বয়স্ক; paediatrics—শিশু; orthopaedics—অস্থি/সন্ধি; bariatrics—obesity management। Obesity chronic ও multifactorial; nutrition, behaviour, medicine ও প্রয়োজনমতো surgery ব্যবস্থাপনায় থাকে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12505,7 +12505,7 @@
       "C": "Orthopaedics হলো অস্থি, সন্ধি, পেশি ও সংশ্লিষ্ট অঙ্গের রোগ/আঘাতের চিকিৎসা; স্থূলতার শাখা bariatrics।",
       "D": "Bariatrics হলো স্থূলতা ও তার চিকিৎসা-ব্যবস্থাপনা সম্পর্কিত চিকিৎসাবিদ্যার শাখা।"
     },
-    "preparationNote": "Geriatrics—বয়স্ক; paediatrics—শিশু; orthopaedics—অস্থি/সন্ধি; bariatrics—obesity management। Obesity chronic ও multifactorial; nutrition, behaviour, medicine ও প্রয়োজনমতো surgery ব্যবস্থাপনায় থাকে।"
+    "explanation_bn": "Bariatrics হলো স্থূলতা ও তার চিকিৎসা-ব্যবস্থাপনা সম্পর্কিত চিকিৎসাবিদ্যার শাখা। Geriatrics—বয়স্ক; paediatrics—শিশু; orthopaedics—অস্থি/সন্ধি; bariatrics—obesity management। Obesity chronic ও multifactorial; nutrition, behaviour, medicine ও প্রয়োজনমতো surgery ব্যবস্থাপনায় থাকে।"
   },
   {
     "id": "eng_138",
@@ -12519,7 +12519,7 @@
       "D": "The police was informed about the matter."
     },
     "correctAnswer": "A",
-    "explanation": "'Police' is treated as a plural noun, so 'were' is correct; 'inform someone of something' is also correct.",
+    "explanation": "'Police' is treated as a plural noun, so 'were' is correct; 'inform someone of something' is also correct. Police, cattle, people সাধারণত plural verb নেয়: the police were। একজন সদস্য বোঝাতে a police officer was। Inform someone of/about something; inform the police।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12528,7 +12528,7 @@
       "C": "Police একটি plural noun হিসেবে ব্যবহৃত হয়; তাই 'was' নয়, 'were' হবে।",
       "D": "'Police was' subject-verb agreement-এ ভুল; 'about' গ্রহণযোগ্য হতে পারে, কিন্তু verb 'were' হওয়া দরকার।"
     },
-    "preparationNote": "Police, cattle, people সাধারণত plural verb নেয়: the police were। একজন সদস্য বোঝাতে a police officer was। Inform someone of/about something; inform the police।"
+    "explanation_bn": "'Police' is treated as a plural noun, so 'were' is correct; 'inform someone of something' is also correct. Police, cattle, people সাধারণত plural verb নেয়: the police were। একজন সদস্য বোঝাতে a police officer was। Inform someone of/about something; inform the police।"
   },
   {
     "id": "eng_139",
@@ -12542,7 +12542,7 @@
       "D": "to make a profit"
     },
     "correctAnswer": "C",
-    "explanation": "'Make headway' means to make progress, especially when facing difficulty.",
+    "explanation": "'Make headway' means to make progress, especially when facing difficulty. Make headway = make progress, বিশেষত বাধা সত্ত্বেও; সাধারণত uncountable, তাই 'make a headway' নয়। Similar: make progress, gain ground, move forward।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12551,7 +12551,7 @@
       "C": "'Make headway' means to make progress, especially when facing difficulty.",
       "D": "To make a profit মানে লাভ অর্জন; 'make headway' অর্থ কোনো কাজে এগিয়ে যাওয়া।"
     },
-    "preparationNote": "Make headway = make progress, বিশেষত বাধা সত্ত্বেও; সাধারণত uncountable, তাই 'make a headway' নয়। Similar: make progress, gain ground, move forward।"
+    "explanation_bn": "'Make headway' means to make progress, especially when facing difficulty. Make headway = make progress, বিশেষত বাধা সত্ত্বেও; সাধারণত uncountable, তাই 'make a headway' নয়। Similar: make progress, gain ground, move forward।"
   },
   {
     "id": "phy_128",
@@ -12565,7 +12565,7 @@
       "D": "উপরে ওঠার পর নিচে নামে"
     },
     "correctAnswer": "B",
-    "explanation": "ভাসমান বরফ নিজের ওজনের সমান পানি অপসারণ করে; গলে গেলে ঠিক সেই পরিমাণ পানি হয়, তাই স্তর অপরিবর্তিত থাকে।",
+    "explanation": "ভাসমান বরফ নিজের ওজনের সমান পানি অপসারণ করে; গলে গেলে ঠিক সেই পরিমাণ পানি হয়, তাই স্তর অপরিবর্তিত থাকে। Floating body নিজের ওজনের সমান fluid displace করে। তাই পানিতে ভাসমান বরফ গলে গেলে উৎপন্ন পানির আয়তন পূর্বে displaced পানির সমান—water level একই থাকে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12574,7 +12574,7 @@
       "C": "বরফ গলে পানি হলে ভাসমান অবস্থায় আগে সরানো পানির সমান আয়তনই দেয়; তাই স্তর নিচে নামে না।",
       "D": "স্তর ওঠার পর নিচে নামার কোনো পর্যায় নেই; আদর্শ অবস্থায় মোট পানির স্তর অপরিবর্তিত থাকে।"
     },
-    "preparationNote": "Floating body নিজের ওজনের সমান fluid displace করে। তাই পানিতে ভাসমান বরফ গলে গেলে উৎপন্ন পানির আয়তন পূর্বে displaced পানির সমান—water level একই থাকে।"
+    "explanation_bn": "ভাসমান বরফ নিজের ওজনের সমান পানি অপসারণ করে; গলে গেলে ঠিক সেই পরিমাণ পানি হয়, তাই স্তর অপরিবর্তিত থাকে। Floating body নিজের ওজনের সমান fluid displace করে। তাই পানিতে ভাসমান বরফ গলে গেলে উৎপন্ন পানির আয়তন পূর্বে displaced পানির সমান—water level একই থাকে।"
   },
   {
     "id": "phy_129",
@@ -12588,7 +12588,7 @@
       "D": "200 J"
     },
     "correctAnswer": "B",
-    "explanation": "গতিশক্তি K=p²/(2m)=200²/(2×200)=100 J।",
+    "explanation": "গতিশক্তি K=p²/(2m)=200²/(2×200)=100 J। p=mv এবং K=½mv²; v=p/m বসালে K=p²/(2m)। একই momentum-এ mass বাড়লে kinetic energy কমে; একই mass-এ momentum দ্বিগুণ হলে K চার গুণ।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12597,7 +12597,7 @@
       "C": "২০ J হলো প্রদত্ত ভরবেগ ও ভরের সূত্রে পাওয়া মানের এক-পঞ্চমাংশ; p²/(2m) প্রয়োগ করতে হবে।",
       "D": "২০০ J পেতে মান দ্বিগুণ হতে হতো; সঠিক গণনায় ৪০০০০/৪০০ = ১০০ J।"
     },
-    "preparationNote": "p=mv এবং K=½mv²; v=p/m বসালে K=p²/(2m)। একই momentum-এ mass বাড়লে kinetic energy কমে; একই mass-এ momentum দ্বিগুণ হলে K চার গুণ।"
+    "explanation_bn": "গতিশক্তি K=p²/(2m)=200²/(2×200)=100 J। p=mv এবং K=½mv²; v=p/m বসালে K=p²/(2m)। একই momentum-এ mass বাড়লে kinetic energy কমে; একই mass-এ momentum দ্বিগুণ হলে K চার গুণ।"
   },
   {
     "id": "bio_198",
@@ -12611,7 +12611,7 @@
       "D": "গ্রিনস্টিক ফ্রাকচার"
     },
     "correctAnswer": "D",
-    "explanation": "গ্রিনস্টিক ফ্র্যাকচারে অস্থি আংশিক ভাঙে এবং পেরিওস্টিয়াম/বাইরের আবরণ এক পাশে অক্ষত থাকতে পারে।",
+    "explanation": "গ্রিনস্টিক ফ্র্যাকচারে অস্থি আংশিক ভাঙে এবং পেরিওস্টিয়াম/বাইরের আবরণ এক পাশে অক্ষত থাকতে পারে। Fractures: transverse আড়াআড়ি; oblique তির্যক; spiral torsion-জনিত; comminuted বহু খণ্ড; greenstick incomplete fracture, শিশুদের বেশি দেখা যায়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12620,7 +12620,7 @@
       "C": "Spiral fracture পাকানো বলের ফলে সর্পিল রেখায় ভাঙে; গ্রিনস্টিকে অস্থির এক পাশ ভাঙে, অন্য পাশে আবরণ অক্ষত থাকতে পারে।",
       "D": "গ্রিনস্টিক ফ্র্যাকচারে অস্থি আংশিক ভাঙে এবং পেরিওস্টিয়াম/বাইরের আবরণ এক পাশে অক্ষত থাকতে পারে।"
     },
-    "preparationNote": "Fractures: transverse আড়াআড়ি; oblique তির্যক; spiral torsion-জনিত; comminuted বহু খণ্ড; greenstick incomplete fracture, শিশুদের বেশি দেখা যায়।"
+    "explanation_bn": "গ্রিনস্টিক ফ্র্যাকচারে অস্থি আংশিক ভাঙে এবং পেরিওস্টিয়াম/বাইরের আবরণ এক পাশে অক্ষত থাকতে পারে। Fractures: transverse আড়াআড়ি; oblique তির্যক; spiral torsion-জনিত; comminuted বহু খণ্ড; greenstick incomplete fracture, শিশুদের বেশি দেখা যায়।"
   },
   {
     "id": "bio_199",
@@ -12634,7 +12634,7 @@
       "D": "পরিস্রাবন"
     },
     "correctAnswer": "C",
-    "explanation": "কণার উচ্চ ঘনত্বের স্থান থেকে নিম্ন ঘনত্বের স্থানে ছড়িয়ে পড়াকে ব্যাপন বলে।",
+    "explanation": "কণার উচ্চ ঘনত্বের স্থান থেকে নিম্ন ঘনত্বের স্থানে ছড়িয়ে পড়াকে ব্যাপন বলে। Diffusion concentration gradient-এ; osmosis semipermeable membrane দিয়ে solvent movement; filtration pressure gradient-এ; active transport energy নিয়ে gradient-এর বিপরীতে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12643,7 +12643,7 @@
       "C": "কণার উচ্চ ঘনত্বের স্থান থেকে নিম্ন ঘনত্বের স্থানে ছড়িয়ে পড়াকে ব্যাপন বলে।",
       "D": "পরিস্রাবন হলো চাপের প্রভাবে ছাঁকনির/ঝিল্লির মধ্য দিয়ে তরল ও ক্ষুদ্র কণার চলাচল; ঘনত্ব-প্রবণতা-নির্ভর স্বতঃস্ফূর্ত বিস্তার নয়।"
     },
-    "preparationNote": "Diffusion concentration gradient-এ; osmosis semipermeable membrane দিয়ে solvent movement; filtration pressure gradient-এ; active transport energy নিয়ে gradient-এর বিপরীতে।"
+    "explanation_bn": "কণার উচ্চ ঘনত্বের স্থান থেকে নিম্ন ঘনত্বের স্থানে ছড়িয়ে পড়াকে ব্যাপন বলে। Diffusion concentration gradient-এ; osmosis semipermeable membrane দিয়ে solvent movement; filtration pressure gradient-এ; active transport energy নিয়ে gradient-এর বিপরীতে।"
   },
   {
     "id": "bio_200",
@@ -12657,7 +12657,7 @@
       "D": "হৃদযন্ত্রের প্রাচীরে অবস্থিত পেসমেকার"
     },
     "correctAnswer": "C",
-    "explanation": "Cardiac ganglion হলো ঘাসফড়িংয়ের হৃদস্পন্দনের neural rhythm source; তাই একে neurogenic heart বলা হয়।",
+    "explanation": "Cardiac ganglion হলো ঘাসফড়িংয়ের হৃদস্পন্দনের neural rhythm source; তাই একে neurogenic heart বলা হয়। Grasshopper heart neurogenic—cardiac ganglion rhythmic impulse দেয়। মানুষের heart myogenic—SA node impulse শুরু করে। Alary muscles dorsal vessel-কে support করে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12666,7 +12666,7 @@
       "C": "Cardiac ganglion হলো ঘাসফড়িংয়ের হৃদস্পন্দনের neural rhythm source; তাই একে neurogenic heart বলা হয়।",
       "D": "হৃদপ্রাচীরের intrinsic pacemaker মানুষের SA node-সদৃশ myogenic mechanism-এর সঙ্গে গুলিয়ে ফেলবে না; grasshopper-এর expected source cardiac ganglion।"
     },
-    "preparationNote": "Grasshopper heart neurogenic—cardiac ganglion rhythmic impulse দেয়। মানুষের heart myogenic—SA node impulse শুরু করে। Alary muscles dorsal vessel-কে support করে।"
+    "explanation_bn": "Cardiac ganglion হলো ঘাসফড়িংয়ের হৃদস্পন্দনের neural rhythm source; তাই একে neurogenic heart বলা হয়। Grasshopper heart neurogenic—cardiac ganglion rhythmic impulse দেয়। মানুষের heart myogenic—SA node impulse শুরু করে। Alary muscles dorsal vessel-কে support করে।"
   },
   {
     "id": "bio_201",
@@ -12680,7 +12680,7 @@
       "D": "টনসিল"
     },
     "correctAnswer": "A",
-    "explanation": "প্লীহায় আগত লসিকানালী থাকে না; এটি রক্ত ছেঁকে এবং রোগপ্রতিরোধে ভূমিকা রাখে।",
+    "explanation": "প্লীহায় আগত লসিকানালী থাকে না; এটি রক্ত ছেঁকে এবং রোগপ্রতিরোধে ভূমিকা রাখে। Spleen রক্ত filter করে এবং afferent lymphatic vessel থাকে না; thymus-এ T-cell maturation হয়; lymph node lymph filter করে। এগুলো আলাদা lymphoid organ/function।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12689,7 +12689,7 @@
       "C": "অ্যাডেনয়েড হলো নাসোফ্যারিংসের lymphoid tissue; এটি লসিকানালীযুক্ত টিস্যু, প্লীহার মতো নয়।",
       "D": "টনসিলে afferent lymphatic vessels থাকে; তাই এটি lymphatic-vessel-free lymphoid organ নয়।"
     },
-    "preparationNote": "Spleen রক্ত filter করে এবং afferent lymphatic vessel থাকে না; thymus-এ T-cell maturation হয়; lymph node lymph filter করে। এগুলো আলাদা lymphoid organ/function।"
+    "explanation_bn": "প্লীহায় আগত লসিকানালী থাকে না; এটি রক্ত ছেঁকে এবং রোগপ্রতিরোধে ভূমিকা রাখে। Spleen রক্ত filter করে এবং afferent lymphatic vessel থাকে না; thymus-এ T-cell maturation হয়; lymph node lymph filter করে। এগুলো আলাদা lymphoid organ/function।"
   },
   {
     "id": "chem_157",
@@ -12703,7 +12703,7 @@
       "D": "সেরিয়াম"
     },
     "correctAnswer": "D",
-    "explanation": "সেরিয়াম অক্সাইড কাচে UV শোষণকারী উপাদান হিসেবে ব্যবহৃত হয়।",
+    "explanation": "সেরিয়াম অক্সাইড কাচে UV শোষণকারী উপাদান হিসেবে ব্যবহৃত হয়। Glass: silica network former; soda/potash flux; lime stability; Pyrex borosilicate thermal-shock resistant; cerium oxide UV absorber; lead glass-এর refractive index বেশি।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12712,7 +12712,7 @@
       "C": "Pyrex হলো borosilicate glass, তাপ-সহনশীলতার জন্য পরিচিত; UV শোষণের additive হিসেবে cerium বেশি প্রাসঙ্গিক।",
       "D": "সেরিয়াম অক্সাইড কাচে UV শোষণকারী উপাদান হিসেবে ব্যবহৃত হয়।"
     },
-    "preparationNote": "Glass: silica network former; soda/potash flux; lime stability; Pyrex borosilicate thermal-shock resistant; cerium oxide UV absorber; lead glass-এর refractive index বেশি।"
+    "explanation_bn": "সেরিয়াম অক্সাইড কাচে UV শোষণকারী উপাদান হিসেবে ব্যবহৃত হয়। Glass: silica network former; soda/potash flux; lime stability; Pyrex borosilicate thermal-shock resistant; cerium oxide UV absorber; lead glass-এর refractive index বেশি।"
   },
   {
     "id": "phy_130",
@@ -12726,7 +12726,7 @@
       "D": "45°"
     },
     "correctAnswer": "B",
-    "explanation": "পাতার মোমজাতীয় জলবিমুখ পৃষ্ঠে পানির স্পর্শকোণ ৯০°-এর বেশি হয়, তাই পানি গড়িয়ে পড়ে।",
+    "explanation": "পাতার মোমজাতীয় জলবিমুখ পৃষ্ঠে পানির স্পর্শকোণ ৯০°-এর বেশি হয়, তাই পানি গড়িয়ে পড়ে। Contact angle <90° হলে wetting, >90° হলে non-wetting/hydrophobic; ≈0° complete wetting। কচু/lotus পাতার waxy microstructure পানি গোল ফোঁটা করে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12735,7 +12735,7 @@
       "C": "০° contact angle সম্পূর্ণ ভেজানো বা complete wetting নির্দেশ করে; কচু পাতার জলবিমুখ পৃষ্ঠে কোণ বড় হয়।",
       "D": "৪৫°-ও ৯০°-এর কম; কচু পাতার মোমযুক্ত hydrophobic পৃষ্ঠে পানির contact angle ৯০°-এর বেশি।"
     },
-    "preparationNote": "Contact angle <90° হলে wetting, >90° হলে non-wetting/hydrophobic; ≈0° complete wetting। কচু/lotus পাতার waxy microstructure পানি গোল ফোঁটা করে।"
+    "explanation_bn": "পাতার মোমজাতীয় জলবিমুখ পৃষ্ঠে পানির স্পর্শকোণ ৯০°-এর বেশি হয়, তাই পানি গড়িয়ে পড়ে। Contact angle <90° হলে wetting, >90° হলে non-wetting/hydrophobic; ≈0° complete wetting। কচু/lotus পাতার waxy microstructure পানি গোল ফোঁটা করে।"
   },
   {
     "id": "bio_202",
@@ -12749,7 +12749,7 @@
       "D": "অ্যাকুয়াস হিউমার"
     },
     "correctAnswer": "A",
-    "explanation": "লেন্স ও রেটিনার মধ্যবর্তী পশ্চাৎ প্রকোষ্ঠ জেলির মতো ভিট্রিয়াস হিউমারে পূর্ণ থাকে।",
+    "explanation": "লেন্স ও রেটিনার মধ্যবর্তী পশ্চাৎ প্রকোষ্ঠ জেলির মতো ভিট্রিয়াস হিউমারে পূর্ণ থাকে। Aqueous humour cornea ও lens-এর মাঝের anterior segment-এ; vitreous humour lens ও retina-র মাঝের gel-filled posterior cavity-তে। Aqueous humour continuously formed/drained হয়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12758,7 +12758,7 @@
       "C": "হিমোসিল হলো কিছু অমেরুদণ্ডীর রক্তগহ্বর; মানুষের চোখে এর অস্তিত্ব নেই।",
       "D": "Aqueous humour থাকে কর্নিয়া ও লেন্সের মাঝের anterior segment-এ; lens ও retina-র পেছনের অংশ ভিট্রিয়াস হিউমার।"
     },
-    "preparationNote": "Aqueous humour cornea ও lens-এর মাঝের anterior segment-এ; vitreous humour lens ও retina-র মাঝের gel-filled posterior cavity-তে। Aqueous humour continuously formed/drained হয়।"
+    "explanation_bn": "লেন্স ও রেটিনার মধ্যবর্তী পশ্চাৎ প্রকোষ্ঠ জেলির মতো ভিট্রিয়াস হিউমারে পূর্ণ থাকে। Aqueous humour cornea ও lens-এর মাঝের anterior segment-এ; vitreous humour lens ও retina-র মাঝের gel-filled posterior cavity-তে। Aqueous humour continuously formed/drained হয়।"
   },
   {
     "id": "bio_203",
@@ -12772,7 +12772,7 @@
       "D": "তাদের স্নায়ুতন্ত্র তুলনামূলক সরল"
     },
     "correctAnswer": "C",
-    "explanation": "সরীসৃপের ফুসফুস উভচরদের তুলনায় অধিক উন্নত; তারা স্থলজ জীবনের জন্য বেশি অভিযোজিত।",
+    "explanation": "সরীসৃপের ফুসফুস উভচরদের তুলনায় অধিক উন্নত; তারা স্থলজ জীবনের জন্য বেশি অভিযোজিত। Reptile: dry keratinized scales, amniotic egg, internal fertilization; amphibian: moist glandular skin, cutaneous respiration, aquatic larva/metamorphosis।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12781,7 +12781,7 @@
       "C": "সরীসৃপের ফুসফুস উভচরদের তুলনায় অধিক উন্নত; তারা স্থলজ জীবনের জন্য বেশি অভিযোজিত।",
       "D": "সরীসৃপের স্নায়ুতন্ত্র উভচরের তুলনায় সরল নয়; স্থলজ অভিযোজন ও মস্তিষ্কের বিকাশ তুলনামূলক উন্নত।"
     },
-    "preparationNote": "Reptile: dry keratinized scales, amniotic egg, internal fertilization; amphibian: moist glandular skin, cutaneous respiration, aquatic larva/metamorphosis।"
+    "explanation_bn": "সরীসৃপের ফুসফুস উভচরদের তুলনায় অধিক উন্নত; তারা স্থলজ জীবনের জন্য বেশি অভিযোজিত। Reptile: dry keratinized scales, amniotic egg, internal fertilization; amphibian: moist glandular skin, cutaneous respiration, aquatic larva/metamorphosis।"
   },
   {
     "id": "phy_131",
@@ -12795,7 +12795,7 @@
       "D": "বিটা-রশ্মি"
     },
     "correctAnswer": "A",
-    "explanation": "নোটের বিশেষ ফ্লুরোসেন্ট বৈশিষ্ট্য UV আলোতে দৃশ্যমান হয়, যা জাল নোট শনাক্তে সাহায্য করে।",
+    "explanation": "নোটের বিশেষ ফ্লুরোসেন্ট বৈশিষ্ট্য UV আলোতে দৃশ্যমান হয়, যা জাল নোট শনাক্তে সাহায্য করে। UV lamp banknote-এর কিছু fluorescent ink, fibre ও security mark শনাক্তে সহায়তা করে। শুধু UV নয়, একাধিক security feature মিলিয়ে নোট যাচাই করতে হয়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12804,7 +12804,7 @@
       "C": "গামা রশ্মি অত্যন্ত উচ্চ-শক্তির তড়িৎচুম্বকীয় বিকিরণ; নোটের নিরাপত্তা বৈশিষ্ট্য পরীক্ষায় প্রয়োজন হয় না।",
       "D": "বিটা কণা ইলেকট্রন/পজিট্রন; নোটের বিশেষ কালি UV আলোতে fluorescence দেখায়, beta radiation নয়।"
     },
-    "preparationNote": "UV lamp banknote-এর কিছু fluorescent ink, fibre ও security mark শনাক্তে সহায়তা করে। শুধু UV নয়, একাধিক security feature মিলিয়ে নোট যাচাই করতে হয়।"
+    "explanation_bn": "নোটের বিশেষ ফ্লুরোসেন্ট বৈশিষ্ট্য UV আলোতে দৃশ্যমান হয়, যা জাল নোট শনাক্তে সাহায্য করে। UV lamp banknote-এর কিছু fluorescent ink, fibre ও security mark শনাক্তে সহায়তা করে। শুধু UV নয়, একাধিক security feature মিলিয়ে নোট যাচাই করতে হয়।"
   },
   {
     "id": "bio_204",
@@ -12818,7 +12818,7 @@
       "D": "I₂C₁P₂M₃"
     },
     "correctAnswer": "C",
-    "explanation": "প্রতি অর্ধচোয়ালে দুধ দাঁতের সূত্র ২ incisors, ১ canine, ০ premolars ও ২ molars।",
+    "explanation": "প্রতি অর্ধচোয়ালে দুধ দাঁতের সূত্র ২ incisors, ১ canine, ০ premolars ও ২ molars। Deciduous dental formula 2.1.0.2×4=২০; permanent 2.1.2.3×4=৩২। I incisor, C canine, P premolar, M molar; milk teeth-এ premolar থাকে না।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12827,7 +12827,7 @@
       "C": "প্রতি অর্ধচোয়ালে দুধ দাঁতের সূত্র ২ incisors, ১ canine, ০ premolars ও ২ molars।",
       "D": "I₂C₁P₂M₃ হলো স্থায়ী দাঁতের সূত্র; দুধ দাঁতে premolar থাকে না এবং molar ২টি।"
     },
-    "preparationNote": "Deciduous dental formula 2.1.0.2×4=২০; permanent 2.1.2.3×4=৩২। I incisor, C canine, P premolar, M molar; milk teeth-এ premolar থাকে না।"
+    "explanation_bn": "প্রতি অর্ধচোয়ালে দুধ দাঁতের সূত্র ২ incisors, ১ canine, ০ premolars ও ২ molars। Deciduous dental formula 2.1.0.2×4=২০; permanent 2.1.2.3×4=৩২। I incisor, C canine, P premolar, M molar; milk teeth-এ premolar থাকে না।"
   },
   {
     "id": "bio_205",
@@ -12841,7 +12841,7 @@
       "D": "উও-জেনেসিস"
     },
     "correctAnswer": "B",
-    "explanation": "নিষেক ছাড়াই ডিম্বাণু থেকে ভ্রূণ/নতুন জীব বিকাশের প্রক্রিয়াকে পার্থেনোজেনেসিস বলে।",
+    "explanation": "নিষেক ছাড়াই ডিম্বাণু থেকে ভ্রূণ/নতুন জীব বিকাশের প্রক্রিয়াকে পার্থেনোজেনেসিস বলে। Oogenesis ovum তৈরি; spermatogenesis sperm তৈরি; fertilization gamete fusion; parthenogenesis unfertilized egg থেকে development; sporogenesis spore উৎপাদন। Honeybee drone haploid।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12850,7 +12850,7 @@
       "C": "স্পোরোজেনেসিস হলো স্পোর গঠন; ডিম্বাণু নিষেক ছাড়াই ভ্রূণে বিকশিত হওয়ার প্রক্রিয়া নয়।",
       "D": "Oogenesis হলো ডিম্বাণু গঠন ও পরিপক্ব হওয়ার প্রক্রিয়া; নিষেক ছাড়াই ভ্রূণ বিকাশকে parthenogenesis বলে।"
     },
-    "preparationNote": "Oogenesis ovum তৈরি; spermatogenesis sperm তৈরি; fertilization gamete fusion; parthenogenesis unfertilized egg থেকে development; sporogenesis spore উৎপাদন। Honeybee drone haploid।"
+    "explanation_bn": "নিষেক ছাড়াই ডিম্বাণু থেকে ভ্রূণ/নতুন জীব বিকাশের প্রক্রিয়াকে পার্থেনোজেনেসিস বলে। Oogenesis ovum তৈরি; spermatogenesis sperm তৈরি; fertilization gamete fusion; parthenogenesis unfertilized egg থেকে development; sporogenesis spore উৎপাদন। Honeybee drone haploid।"
   },
   {
     "id": "gk_075",
@@ -12864,7 +12864,7 @@
       "D": "নিম্ন আয়ের দেশ"
     },
     "correctAnswer": "C",
-    "explanation": "প্রশ্নের সম্ভাব্য পূর্বাভাসভিত্তিক উত্তর হিসেবে মধ্যম আয়ের শ্রেণি ধরা হয়েছে; বিশ্বব্যাংকের শ্রেণিবিন্যাস প্রতিবছর হালনাগাদ হয়।",
+    "explanation": "প্রশ্নের সম্ভাব্য পূর্বাভাসভিত্তিক উত্তর হিসেবে মধ্যম আয়ের শ্রেণি ধরা হয়েছে; বিশ্বব্যাংকের শ্রেণিবিন্যাস প্রতিবছর হালনাগাদ হয়। World Bank FY2027-এ Bangladesh lower-middle-income; প্রশ্নের তিন বছর পরের উত্তর C হলো forecast, বর্তমান classification নয়। World Bank income group প্রতিবছর হালনাগাদ করে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12873,7 +12873,7 @@
       "C": "প্রশ্নের সম্ভাব্য পূর্বাভাসভিত্তিক উত্তর হিসেবে মধ্যম আয়ের শ্রেণি ধরা হয়েছে; বিশ্বব্যাংকের শ্রেণিবিন্যাস প্রতিবছর হালনাগাদ হয়।",
       "D": "নিম্ন-আয় শ্রেণি উচ্চতর আয়স্তরে উত্তরণের বিপরীত ধারণা; প্রশ্নে মধ্যম আয়ের স্তরে পৌঁছানোর অনুমান চাওয়া হয়েছে।"
     },
-    "preparationNote": "World Bank FY2027-এ Bangladesh lower-middle-income; প্রশ্নের তিন বছর পরের উত্তর C হলো forecast, বর্তমান classification নয়। World Bank income group প্রতিবছর হালনাগাদ করে।"
+    "explanation_bn": "প্রশ্নের সম্ভাব্য পূর্বাভাসভিত্তিক উত্তর হিসেবে মধ্যম আয়ের শ্রেণি ধরা হয়েছে; বিশ্বব্যাংকের শ্রেণিবিন্যাস প্রতিবছর হালনাগাদ হয়। World Bank FY2027-এ Bangladesh lower-middle-income; প্রশ্নের তিন বছর পরের উত্তর C হলো forecast, বর্তমান classification নয়। World Bank income group প্রতিবছর হালনাগাদ করে।"
   },
   {
     "id": "gk_076",
@@ -12887,7 +12887,7 @@
       "D": "কুষ্টিয়া ও রাজশাহী"
     },
     "correctAnswer": "C",
-    "explanation": "হার্ডিঞ্জ সেতু কুষ্টিয়ার ভেড়ামারা ও পাবনার ঈশ্বরদীকে সংযুক্ত করেছে।",
+    "explanation": "হার্ডিঞ্জ সেতু কুষ্টিয়ার ভেড়ামারা ও পাবনার ঈশ্বরদীকে সংযুক্ত করেছে। Hardinge Bridge Padma নদীর ওপর railway bridge; কুষ্টিয়ার ভেড়ামারা ও পাবনার পাকশী/ঈশ্বরদী যুক্ত করে। Lalon Shah Bridge নিকটবর্তী road bridge—নাম ও transport type আলাদা রাখবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12896,7 +12896,7 @@
       "C": "হার্ডিঞ্জ সেতু কুষ্টিয়ার ভেড়ামারা ও পাবনার ঈশ্বরদীকে সংযুক্ত করেছে।",
       "D": "রাজশাহী পদ্মার তীরবর্তী হলেও হার্ডিঞ্জ সেতু কুষ্টিয়া-রাজশাহীকে সরাসরি যুক্ত করে না; অপর প্রান্ত পাবনা।"
     },
-    "preparationNote": "Hardinge Bridge Padma নদীর ওপর railway bridge; কুষ্টিয়ার ভেড়ামারা ও পাবনার পাকশী/ঈশ্বরদী যুক্ত করে। Lalon Shah Bridge নিকটবর্তী road bridge—নাম ও transport type আলাদা রাখবে।"
+    "explanation_bn": "হার্ডিঞ্জ সেতু কুষ্টিয়ার ভেড়ামারা ও পাবনার ঈশ্বরদীকে সংযুক্ত করেছে। Hardinge Bridge Padma নদীর ওপর railway bridge; কুষ্টিয়ার ভেড়ামারা ও পাবনার পাকশী/ঈশ্বরদী যুক্ত করে। Lalon Shah Bridge নিকটবর্তী road bridge—নাম ও transport type আলাদা রাখবে।"
   },
   {
     "id": "bio_206",
@@ -12910,7 +12910,7 @@
       "D": "Bufonidae"
     },
     "correctAnswer": "B",
-    "explanation": "দোয়েল (Oriental magpie-robin), বাংলাদেশের জাতীয় পাখি, Muscicapidae পরিবারের অন্তর্গত।",
+    "explanation": "দোয়েল (Oriental magpie-robin), বাংলাদেশের জাতীয় পাখি, Muscicapidae পরিবারের অন্তর্গত। Taxonomic order: Kingdom→Phylum→Class→Order→Family→Genus→Species। দোয়েল Copsychus saularis, family Muscicapidae; Clupeidae fish, Gekkonidae gecko, Bufonidae toad।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12919,7 +12919,7 @@
       "C": "Gekkonidae হলো gecko বা টিকটিকির পরিবার; জাতীয় পাখি দোয়েলের শ্রেণিবিন্যাস নয়।",
       "D": "Bufonidae হলো প্রকৃত toad বা কুনোব্যাঙের পরিবার; দোয়েল পাখি Muscicapidae-এর অন্তর্গত।"
     },
-    "preparationNote": "Taxonomic order: Kingdom→Phylum→Class→Order→Family→Genus→Species। দোয়েল Copsychus saularis, family Muscicapidae; Clupeidae fish, Gekkonidae gecko, Bufonidae toad।"
+    "explanation_bn": "দোয়েল (Oriental magpie-robin), বাংলাদেশের জাতীয় পাখি, Muscicapidae পরিবারের অন্তর্গত। Taxonomic order: Kingdom→Phylum→Class→Order→Family→Genus→Species। দোয়েল Copsychus saularis, family Muscicapidae; Clupeidae fish, Gekkonidae gecko, Bufonidae toad।"
   },
   {
     "id": "eng_140",
@@ -12933,7 +12933,7 @@
       "D": "Having reached home, he will give me a phone call."
     },
     "correctAnswer": "A",
-    "explanation": "The sentence contains the relative clause 'who was dressed in white', so it is complex.",
+    "explanation": "The sentence contains the relative clause 'who was dressed in white', so it is complex. Simple sentence—one independent clause; compound—দুই বা বেশি independent clause; complex—one independent plus subordinate clause। Relative clause who/which/that দিয়ে শুরু হতে পারে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12942,7 +12942,7 @@
       "C": "Despite his poverty একটি prepositional phrase; subordinate finite clause নয়, তাই বাক্যটি simple sentence।",
       "D": "Having reached home একটি participial phrase; এটি subordinate clause নয়, তাই বাক্যটি simple structure।"
     },
-    "preparationNote": "Simple sentence—one independent clause; compound—দুই বা বেশি independent clause; complex—one independent plus subordinate clause। Relative clause who/which/that দিয়ে শুরু হতে পারে।"
+    "explanation_bn": "The sentence contains the relative clause 'who was dressed in white', so it is complex. Simple sentence—one independent clause; compound—দুই বা বেশি independent clause; complex—one independent plus subordinate clause। Relative clause who/which/that দিয়ে শুরু হতে পারে।"
   },
   {
     "id": "chem_158",
@@ -12956,7 +12956,7 @@
       "D": "জেনন"
     },
     "correctAnswer": "B",
-    "explanation": "প্রদত্ত মৌলগুলোর মধ্যে ইউরেনিয়ামের পারমাণবিক ভর সর্বাধিক।",
+    "explanation": "প্রদত্ত মৌলগুলোর মধ্যে ইউরেনিয়ামের পারমাণবিক ভর সর্বাধিক। Atomic number proton সংখ্যা; atomic mass isotope-abundance weighted average। Uranium-এর প্রধান isotope U-238; radium প্রায় 226, gold প্রায় 197, xenon প্রায় 131।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12965,7 +12965,7 @@
       "C": "স্বর্ণের পারমাণবিক ভর প্রায় ১৯৭; ইউরেনিয়ামের প্রায় ২৩৮, তাই স্বর্ণের চেয়ে বেশি।",
       "D": "জেননের পারমাণবিক ভর প্রায় ১৩১; প্রদত্ত বিকল্পগুলোর মধ্যে ইউরেনিয়াম সর্বাধিক।"
     },
-    "preparationNote": "Atomic number proton সংখ্যা; atomic mass isotope-abundance weighted average। Uranium-এর প্রধান isotope U-238; radium প্রায় 226, gold প্রায় 197, xenon প্রায় 131।"
+    "explanation_bn": "প্রদত্ত মৌলগুলোর মধ্যে ইউরেনিয়ামের পারমাণবিক ভর সর্বাধিক। Atomic number proton সংখ্যা; atomic mass isotope-abundance weighted average। Uranium-এর প্রধান isotope U-238; radium প্রায় 226, gold প্রায় 197, xenon প্রায় 131।"
   },
   {
     "id": "gk_077",
@@ -12979,7 +12979,7 @@
       "D": "কঠোর আইন প্রণয়ন"
     },
     "correctAnswer": "A",
-    "explanation": "পেশাগত যোগাযোগ, সংকট-ব্যবস্থাপনা ও নিরাপত্তা বিষয়ে উন্নত প্রশিক্ষণ এমন পরিস্থিতি মোকাবিলায় সহায়ক।",
+    "explanation": "পেশাগত যোগাযোগ, সংকট-ব্যবস্থাপনা ও নিরাপত্তা বিষয়ে উন্নত প্রশিক্ষণ এমন পরিস্থিতি মোকাবিলায় সহায়ক। Healthcare conflict management-এ professional training, communication, de-escalation, informed consent ও safety protocol দরকার। এই MCQ-র expected answer হলো provider-দের অধিক professional training ও preparation।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -12988,7 +12988,7 @@
       "C": "সামাজিক সমঝোতা সহায়ক হতে পারে, কিন্তু তাৎক্ষণিকভাবে স্বাস্থ্যকর্মীর যোগাযোগ, de-escalation ও নিরাপত্তা প্রস্তুতির বিকল্প নয়।",
       "D": "আইন প্রণয়ন দীর্ঘমেয়াদি নীতিগত ব্যবস্থা; পরিস্থিতি মোকাবিলায় কর্মীদের প্রশিক্ষণ ও প্রস্তুতির তাৎক্ষণিক ভূমিকা আলাদা।"
     },
-    "preparationNote": "Healthcare conflict management-এ professional training, communication, de-escalation, informed consent ও safety protocol দরকার। এই MCQ-র expected answer হলো provider-দের অধিক professional training ও preparation।"
+    "explanation_bn": "পেশাগত যোগাযোগ, সংকট-ব্যবস্থাপনা ও নিরাপত্তা বিষয়ে উন্নত প্রশিক্ষণ এমন পরিস্থিতি মোকাবিলায় সহায়ক। Healthcare conflict management-এ professional training, communication, de-escalation, informed consent ও safety protocol দরকার। এই MCQ-র expected answer হলো provider-দের অধিক professional training ও preparation।"
   },
   {
     "id": "eng_141",
@@ -13002,7 +13002,7 @@
       "D": "to insult"
     },
     "correctAnswer": "B",
-    "explanation": "'Kick off' means to begin or start.",
+    "explanation": "'Kick off' means to begin or start. Kick off—start; call off—cancel; put off—postpone; carry on—continue; take off—depart/remove/become successful (context অনুযায়ী)।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13011,7 +13011,7 @@
       "C": "To refuse মানে প্রত্যাখ্যান করা; kick off-এর phrasal meaning হলো শুরু করা।",
       "D": "To insult মানে অপমান করা; 'kick off' শুরু করা বা (informal) রেগে ওঠা অর্থেও ব্যবহৃত হয়।"
     },
-    "preparationNote": "Kick off—start; call off—cancel; put off—postpone; carry on—continue; take off—depart/remove/become successful (context অনুযায়ী)।"
+    "explanation_bn": "'Kick off' means to begin or start. Kick off—start; call off—cancel; put off—postpone; carry on—continue; take off—depart/remove/become successful (context অনুযায়ী)।"
   },
   {
     "id": "eng_142",
@@ -13025,7 +13025,7 @@
       "D": "Jamal resembles his father."
     },
     "correctAnswer": "D",
-    "explanation": "The verb 'resemble' is transitive and is not followed by 'with', 'at' or 'of'.",
+    "explanation": "The verb 'resemble' is transitive and is not followed by 'with', 'at' or 'of'. Resemble someone (no preposition); look like someone; take after someone; remind someone of something; differ from something। Verb pattern আলাদা করে শিখবে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13034,7 +13034,7 @@
       "C": "'Resemble of' ভুল গঠন; সঠিক হলো 'Jamal resembles his father.'",
       "D": "The verb 'resemble' is transitive and is not followed by 'with', 'at' or 'of'."
     },
-    "preparationNote": "Resemble someone (no preposition); look like someone; take after someone; remind someone of something; differ from something। Verb pattern আলাদা করে শিখবে।"
+    "explanation_bn": "The verb 'resemble' is transitive and is not followed by 'with', 'at' or 'of'. Resemble someone (no preposition); look like someone; take after someone; remind someone of something; differ from something। Verb pattern আলাদা করে শিখবে।"
   },
   {
     "id": "phy_132",
@@ -13048,7 +13048,7 @@
       "D": "গামা রশ্মি"
     },
     "correctAnswer": "D",
-    "explanation": "তড়িৎচুম্বকীয় বর্ণালিতে গামা রশ্মির তরঙ্গদৈর্ঘ্য সবচেয়ে কম।",
+    "explanation": "তড়িৎচুম্বকীয় বর্ণালিতে গামা রশ্মির তরঙ্গদৈর্ঘ্য সবচেয়ে কম। EM spectrum wavelength বড় থেকে ছোট: radio→microwave→infrared→visible→UV→X-ray→gamma। E=hf; frequency বেশি হলে photon energy বেশি, wavelength কম।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13057,7 +13057,7 @@
       "C": "এক্স-রে-র তরঙ্গদৈর্ঘ্য খুব কম; তবে তড়িৎচুম্বকীয় বর্ণালিতে গামা রশ্মি সাধারণত আরও কম তরঙ্গদৈর্ঘ্যের।",
       "D": "তড়িৎচুম্বকীয় বর্ণালিতে গামা রশ্মির তরঙ্গদৈর্ঘ্য সবচেয়ে কম।"
     },
-    "preparationNote": "EM spectrum wavelength বড় থেকে ছোট: radio→microwave→infrared→visible→UV→X-ray→gamma। E=hf; frequency বেশি হলে photon energy বেশি, wavelength কম।"
+    "explanation_bn": "তড়িৎচুম্বকীয় বর্ণালিতে গামা রশ্মির তরঙ্গদৈর্ঘ্য সবচেয়ে কম। EM spectrum wavelength বড় থেকে ছোট: radio→microwave→infrared→visible→UV→X-ray→gamma। E=hf; frequency বেশি হলে photon energy বেশি, wavelength কম।"
   },
   {
     "id": "chem_159",
@@ -13071,7 +13071,7 @@
       "D": "৭.৪"
     },
     "correctAnswer": "C",
-    "explanation": "pH যত কম, হাইড্রোজেন আয়নের ঘনমাত্রা তত বেশি; এখানে ২.৩ সর্বনিম্ন।",
+    "explanation": "pH যত কম, হাইড্রোজেন আয়নের ঘনমাত্রা তত বেশি; এখানে ২.৩ সর্বনিম্ন। pH logarithmic; এক unit কমলে [H⁺] দশ গুণ বাড়ে। Acidic pH<7 ও alkaline pH>7 (২৫°C-এ); neutrality temperature-নির্ভর কারণ Kw বদলায়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13080,7 +13080,7 @@
       "C": "pH যত কম, হাইড্রোজেন আয়নের ঘনমাত্রা তত বেশি; এখানে ২.৩ সর্বনিম্ন।",
       "D": "pH ৭.৪ সামান্য ক্ষারীয়/রক্তের স্বাভাবিক pH-এর কাছাকাছি; pH ২.৩-এর তুলনায় [H⁺] অনেক কম।"
     },
-    "preparationNote": "pH logarithmic; এক unit কমলে [H⁺] দশ গুণ বাড়ে। Acidic pH<7 ও alkaline pH>7 (২৫°C-এ); neutrality temperature-নির্ভর কারণ Kw বদলায়।"
+    "explanation_bn": "pH যত কম, হাইড্রোজেন আয়নের ঘনমাত্রা তত বেশি; এখানে ২.৩ সর্বনিম্ন। pH logarithmic; এক unit কমলে [H⁺] দশ গুণ বাড়ে। Acidic pH<7 ও alkaline pH>7 (২৫°C-এ); neutrality temperature-নির্ভর কারণ Kw বদলায়।"
   },
   {
     "id": "gk_078",
@@ -13094,7 +13094,7 @@
       "D": "মেজর জলিল"
     },
     "correctAnswer": "C",
-    "explanation": "মুক্তিযুদ্ধের প্রাথমিক পর্যায়ে ১ নম্বর সেক্টরের কমান্ডার ছিলেন মেজর জিয়াউর রহমান।",
+    "explanation": "মুক্তিযুদ্ধের প্রাথমিক পর্যায়ে ১ নম্বর সেক্টরের কমান্ডার ছিলেন মেজর জিয়াউর রহমান। Sector recall: Sector 1—initially Major Ziaur Rahman, later Rafiqul Islam; Sector 3—K. M. Shafiullah; Sector 5—Mir Shawkat Ali; Sector 9—M. A. Jalil।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13103,7 +13103,7 @@
       "C": "মুক্তিযুদ্ধের প্রাথমিক পর্যায়ে ১ নম্বর সেক্টরের কমান্ডার ছিলেন মেজর জিয়াউর রহমান।",
       "D": "মেজর জলিল ৯ নম্বর সেক্টরের কমান্ডার ছিলেন; ১ নম্বর সেক্টরের প্রাথমিক দায়িত্বে ছিলেন মেজর জিয়াউর রহমান।"
     },
-    "preparationNote": "Sector recall: Sector 1—initially Major Ziaur Rahman, later Rafiqul Islam; Sector 3—K. M. Shafiullah; Sector 5—Mir Shawkat Ali; Sector 9—M. A. Jalil।"
+    "explanation_bn": "মুক্তিযুদ্ধের প্রাথমিক পর্যায়ে ১ নম্বর সেক্টরের কমান্ডার ছিলেন মেজর জিয়াউর রহমান। Sector recall: Sector 1—initially Major Ziaur Rahman, later Rafiqul Islam; Sector 3—K. M. Shafiullah; Sector 5—Mir Shawkat Ali; Sector 9—M. A. Jalil।"
   },
   {
     "id": "bio_207",
@@ -13117,7 +13117,7 @@
       "D": "টেলোট্যাক্সিস"
     },
     "correctAnswer": "C",
-    "explanation": "সূর্যের অবস্থানের সঙ্গে নির্দিষ্ট কোণ বজায় রেখে চলা মেনোট্যাক্সিসের উদাহরণ।",
+    "explanation": "সূর্যের অবস্থানের সঙ্গে নির্দিষ্ট কোণ বজায় রেখে চলা মেনোট্যাক্সিসের উদাহরণ। Menotaxis-এ সূর্য/compass cue-এর সঙ্গে নির্দিষ্ট angle বজায় থাকে; tropotaxis paired receptor তুলনা করে; telotaxis একটি target বেছে নেয়; klinotaxis sequential comparison।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13126,7 +13126,7 @@
       "C": "সূর্যের অবস্থানের সঙ্গে নির্দিষ্ট কোণ বজায় রেখে চলা মেনোট্যাক্সিসের উদাহরণ।",
       "D": "টেলোট্যাক্সিসে একাধিক উদ্দীপকের মধ্যে একটি লক্ষ্য-উদ্দীপক বেছে অভিমুখ স্থির করা হয়; সূর্যের সঙ্গে কোণ বজায় রাখা নয়।"
     },
-    "preparationNote": "Menotaxis-এ সূর্য/compass cue-এর সঙ্গে নির্দিষ্ট angle বজায় থাকে; tropotaxis paired receptor তুলনা করে; telotaxis একটি target বেছে নেয়; klinotaxis sequential comparison।"
+    "explanation_bn": "সূর্যের অবস্থানের সঙ্গে নির্দিষ্ট কোণ বজায় রেখে চলা মেনোট্যাক্সিসের উদাহরণ। Menotaxis-এ সূর্য/compass cue-এর সঙ্গে নির্দিষ্ট angle বজায় থাকে; tropotaxis paired receptor তুলনা করে; telotaxis একটি target বেছে নেয়; klinotaxis sequential comparison।"
   },
   {
     "id": "phy_133",
@@ -13140,7 +13140,7 @@
       "D": "শব্দোত্তর তরঙ্গ"
     },
     "correctAnswer": "D",
-    "explanation": "প্রকাশিত ২০২৬–২৭ answer key অনুযায়ী D—শব্দোত্তর/ultrasonic। মনে রাখবে: ultrasonic >20 kHz, infrasonic <20 Hz; seismic wave হলো ভূত্বকের elastic wave, একে air-borne sound category-এর সঙ্গে এক করবে না।",
+    "explanation": "প্রকাশিত ২০২৬–২৭ answer key অনুযায়ী D—শব্দোত্তর/ultrasonic। মনে রাখবে: ultrasonic >20 kHz, infrasonic <20 Hz; seismic wave হলো ভূত্বকের elastic wave, একে air-borne sound category-এর সঙ্গে এক করবে না। প্রকাশিত ২০২৬–২৭ key-তে expected answer D (শব্দোত্তর/ultrasonic)। Ultrasonic >20 kHz, audible প্রায় 20 Hz–20 kHz, infrasonic <20 Hz; seismic wave হলো ভূত্বকের elastic wave।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13149,7 +13149,7 @@
       "C": "শ্রাব্য শব্দের frequency সাধারণত ২০ Hz–২০ kHz; এই প্রশ্নের published key-তে শব্দোত্তর তরঙ্গ (D) দেওয়া হয়েছে।",
       "D": "প্রকাশিত ২০২৬–২৭ answer key অনুযায়ী D—শব্দোত্তর/ultrasonic। মনে রাখবে: ultrasonic >20 kHz, infrasonic <20 Hz; seismic wave হলো ভূত্বকের elastic wave, একে air-borne sound category-এর সঙ্গে এক করবে না।"
     },
-    "preparationNote": "প্রকাশিত ২০২৬–২৭ key-তে expected answer D (শব্দোত্তর/ultrasonic)। Ultrasonic >20 kHz, audible প্রায় 20 Hz–20 kHz, infrasonic <20 Hz; seismic wave হলো ভূত্বকের elastic wave।"
+    "explanation_bn": "প্রকাশিত ২০২৬–২৭ answer key অনুযায়ী D—শব্দোত্তর/ultrasonic। মনে রাখবে: ultrasonic >20 kHz, infrasonic <20 Hz; seismic wave হলো ভূত্বকের elastic wave, একে air-borne sound category-এর সঙ্গে এক করবে না। প্রকাশিত ২০২৬–২৭ key-তে expected answer D (শব্দোত্তর/ultrasonic)। Ultrasonic >20 kHz, audible প্রায় 20 Hz–20 kHz, infrasonic <20 Hz; seismic wave হলো ভূত্বকের elastic wave।"
   },
   {
     "id": "eng_143",
@@ -13163,7 +13163,7 @@
       "D": "verb clause"
     },
     "correctAnswer": "B",
-    "explanation": "“Look” হলো imperative principal clause-এর verb; subject “you” understood। “Before you leap” হলো subordinate adverbial clause of time।",
+    "explanation": "“Look” হলো imperative principal clause-এর verb; subject “you” understood। “Before you leap” হলো subordinate adverbial clause of time। “Look” imperative principal clause-এর verb; subject 'you' implied। “Before you leap” subordinate adverbial clause of time; proverb-এর অর্থ কাজের আগে ভেবে দেখা।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13172,7 +13172,7 @@
       "C": "“Before you leap” subordinate clause, কিন্তু underlined word “Look” নয়। Question-এ underline করা অংশটি দেখে clause classification করতে হবে।",
       "D": "“Verb clause” traditional sentence-clause classification-এর standard category নয়; “Look” মূল/প্রধান imperative clause-এর অংশ।"
     },
-    "preparationNote": "“Look” imperative principal clause-এর verb; subject 'you' implied। “Before you leap” subordinate adverbial clause of time; proverb-এর অর্থ কাজের আগে ভেবে দেখা।"
+    "explanation_bn": "“Look” হলো imperative principal clause-এর verb; subject “you” understood। “Before you leap” হলো subordinate adverbial clause of time। “Look” imperative principal clause-এর verb; subject 'you' implied। “Before you leap” subordinate adverbial clause of time; proverb-এর অর্থ কাজের আগে ভেবে দেখা।"
   },
   {
     "id": "bio_208",
@@ -13186,7 +13186,7 @@
       "D": "মহিষ"
     },
     "correctAnswer": "B",
-    "explanation": "প্রদত্ত বিকল্পগুলোর মধ্যে ভেড়ার দুধে সাধারণত প্রোটিনের পরিমাণ সর্বাধিক।",
+    "explanation": "প্রদত্ত বিকল্পগুলোর মধ্যে ভেড়ার দুধে সাধারণত প্রোটিনের পরিমাণ সর্বাধিক। প্রতি ১০০ g দুধে আনুমানিক protein: sheep ৫–৬ g, buffalo ৪–৪.৫ g, cow ৩.২–৩.৫ g, human প্রায় ১ g। Breed ও lactation stage-এ মান বদলায়।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13195,7 +13195,7 @@
       "C": "মানুষের দুধে প্রোটিনের পরিমাণ গরু/ভেড়ার দুধের চেয়ে অনেক কম; শিশুর প্রয়োজন অনুযায়ী গঠন ভিন্ন।",
       "D": "মহিষের দুধে প্রোটিন গরুর দুধের চেয়ে বেশি হতে পারে, তবে সাধারণত ভেড়ার দুধের তুলনায় কম।"
     },
-    "preparationNote": "প্রতি ১০০ g দুধে আনুমানিক protein: sheep ৫–৬ g, buffalo ৪–৪.৫ g, cow ৩.২–৩.৫ g, human প্রায় ১ g। Breed ও lactation stage-এ মান বদলায়।"
+    "explanation_bn": "প্রদত্ত বিকল্পগুলোর মধ্যে ভেড়ার দুধে সাধারণত প্রোটিনের পরিমাণ সর্বাধিক। প্রতি ১০০ g দুধে আনুমানিক protein: sheep ৫–৬ g, buffalo ৪–৪.৫ g, cow ৩.২–৩.৫ g, human প্রায় ১ g। Breed ও lactation stage-এ মান বদলায়।"
   },
   {
     "id": "chem_160",
@@ -13209,7 +13209,7 @@
       "D": "ইটিপি"
     },
     "correctAnswer": "C",
-    "explanation": "নির্গত গ্যাসের ক্ষতিকর উপাদানকে কম ক্ষতিকর পদার্থে রূপান্তরে catalytic conversion ব্যবহৃত হয়।",
+    "explanation": "নির্গত গ্যাসের ক্ষতিকর উপাদানকে কম ক্ষতিকর পদার্থে রূপান্তরে catalytic conversion ব্যবহৃত হয়। Air-pollution control pollutant অনুযায়ী: catalytic converter CO/NOₓ/hydrocarbon বদলায়; scrubber acidic gas সরায়; bag filter/precipitator particulate ধরে; ETP liquid effluent শোধন করে।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13218,7 +13218,7 @@
       "C": "নির্গত গ্যাসের ক্ষতিকর উপাদানকে কম ক্ষতিকর পদার্থে রূপান্তরে catalytic conversion ব্যবহৃত হয়।",
       "D": "ETP (Effluent Treatment Plant) মূলত তরল শিল্পবর্জ্য শোধন করে; বায়ুতে নির্গত ধোঁয়া-গ্যাস নিয়ন্ত্রণের পদ্ধতি নয়।"
     },
-    "preparationNote": "Air-pollution control pollutant অনুযায়ী: catalytic converter CO/NOₓ/hydrocarbon বদলায়; scrubber acidic gas সরায়; bag filter/precipitator particulate ধরে; ETP liquid effluent শোধন করে।"
+    "explanation_bn": "নির্গত গ্যাসের ক্ষতিকর উপাদানকে কম ক্ষতিকর পদার্থে রূপান্তরে catalytic conversion ব্যবহৃত হয়। Air-pollution control pollutant অনুযায়ী: catalytic converter CO/NOₓ/hydrocarbon বদলায়; scrubber acidic gas সরায়; bag filter/precipitator particulate ধরে; ETP liquid effluent শোধন করে।"
   },
   {
     "id": "gk_079",
@@ -13232,7 +13232,7 @@
       "D": "উদার"
     },
     "correctAnswer": "C",
-    "explanation": "দলের কয়েকজন সদস্য অসুস্থ হলে অন্যরা অতিরিক্ত কাজ করে নির্ধারিত সময়ে দায়িত্ব সম্পন্ন করেছে—এটি দায়িত্ববোধ ও দায়িত্বশীলতার প্রকাশ।",
+    "explanation": "দলের কয়েকজন সদস্য অসুস্থ হলে অন্যরা অতিরিক্ত কাজ করে নির্ধারিত সময়ে দায়িত্ব সম্পন্ন করেছে—এটি দায়িত্ববোধ ও দায়িত্বশীলতার প্রকাশ। অসুস্থ সদস্যদের কাজ অন্যরা বাড়তি পরিশ্রমে শেষ করলে তা দায়িত্ববোধ/দায়িত্বশীলতা। বাস্তববাদী মানে বাস্তবতা বুঝে সিদ্ধান্ত; উদার মানে অন্যের প্রতি generous হওয়া।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13241,7 +13241,7 @@
       "C": "দলের কয়েকজন সদস্য অসুস্থ হলে অন্যরা অতিরিক্ত কাজ করে নির্ধারিত সময়ে দায়িত্ব সম্পন্ন করেছে—এটি দায়িত্ববোধ ও দায়িত্বশীলতার প্রকাশ।",
       "D": "উদারতা হলো অন্যের প্রতি সহনশীল/দানশীল মনোভাব; এখানে মূল বৈশিষ্ট্য হলো দলের প্রয়োজনে নিজস্ব স্বার্থ ত্যাগ।"
     },
-    "preparationNote": "অসুস্থ সদস্যদের কাজ অন্যরা বাড়তি পরিশ্রমে শেষ করলে তা দায়িত্ববোধ/দায়িত্বশীলতা। বাস্তববাদী মানে বাস্তবতা বুঝে সিদ্ধান্ত; উদার মানে অন্যের প্রতি generous হওয়া।"
+    "explanation_bn": "দলের কয়েকজন সদস্য অসুস্থ হলে অন্যরা অতিরিক্ত কাজ করে নির্ধারিত সময়ে দায়িত্ব সম্পন্ন করেছে—এটি দায়িত্ববোধ ও দায়িত্বশীলতার প্রকাশ। অসুস্থ সদস্যদের কাজ অন্যরা বাড়তি পরিশ্রমে শেষ করলে তা দায়িত্ববোধ/দায়িত্বশীলতা। বাস্তববাদী মানে বাস্তবতা বুঝে সিদ্ধান্ত; উদার মানে অন্যের প্রতি generous হওয়া।"
   },
   {
     "id": "chem_161",
@@ -13255,7 +13255,7 @@
       "D": "সংযোজন"
     },
     "correctAnswer": "D",
-    "explanation": "ইথিন সহজে সংযোজন বিক্রিয়া করে, যেখানে বেনজিন সাধারণত প্রতিস্থাপন বিক্রিয়া করে।",
+    "explanation": "ইথিন সহজে সংযোজন বিক্রিয়া করে, যেখানে বেনজিন সাধারণত প্রতিস্থাপন বিক্রিয়া করে। Ethene-এর C=C bond addition reaction-এ অংশ নেয়; benzene aromatic stability বজায় রাখতে সাধারণত electrophilic substitution করে। তাই addition behaviour এদের পার্থক্যসূচক।",
     "source": "User-provided (2026-2027)",
     "difficulty": "medium",
     "optionExplanations": {
@@ -13264,6 +13264,6 @@
       "C": "জারণ বিক্রিয়া উভয় যৌগেই নির্দিষ্ট শর্তে সম্ভব; ইথিনের C=C বন্ধনের সংযোজন বিক্রিয়া বেনজিনের aromatic stability-এর বিপরীতে পার্থক্য দেখায়।",
       "D": "ইথিন সহজে সংযোজন বিক্রিয়া করে, যেখানে বেনজিন সাধারণত প্রতিস্থাপন বিক্রিয়া করে।"
     },
-    "preparationNote": "Ethene-এর C=C bond addition reaction-এ অংশ নেয়; benzene aromatic stability বজায় রাখতে সাধারণত electrophilic substitution করে। তাই addition behaviour এদের পার্থক্যসূচক।"
+    "explanation_bn": "ইথিন সহজে সংযোজন বিক্রিয়া করে, যেখানে বেনজিন সাধারণত প্রতিস্থাপন বিক্রিয়া করে। Ethene-এর C=C bond addition reaction-এ অংশ নেয়; benzene aromatic stability বজায় রাখতে সাধারণত electrophilic substitution করে। তাই addition behaviour এদের পার্থক্যসূচক।"
   }
 ]
