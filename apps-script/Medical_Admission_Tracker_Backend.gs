@@ -4322,12 +4322,12 @@ function MAT_driveSyncDiagnostics() {
 
 function MAT_driveSyncErrorDetails_(err) {
   if (!err) return 'Unknown error';
-  return String(err.message || err) + (err.stack ? '\\nSTACK: ' + String(err.stack).slice(0, 2500) : '');
+  return String(err.message || err) + (err.stack ? '\nSTACK: ' + String(err.stack).slice(0, 2500) : '');
 }
 
 function MAT_driveSyncDiagnoseError_(err) {
   const message = String(err && (err.message || err) || '');
-  if (/Required Drive sheet is missing:\\s*Students/i.test(message)) {
+  if (/Required Drive sheet is missing:\s*Students/i.test(message)) {
     return 'The configured spreadsheet opened successfully, but it has no tab named Students. Check the spreadsheet ID and the exact tab name. The diagnostic report lists all tabs. No tab was created and no data was changed.';
   }
   if (/Service invoked too many times|quota/i.test(message)) {
