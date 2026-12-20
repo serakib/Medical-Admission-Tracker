@@ -2807,6 +2807,21 @@ class MedicalExamApp {
         const container = document.getElementById('review-list-container');
         if (!controls || !container) return;
         const cards = Array.from(container.children).filter(card => card.dataset.reviewStatus);
+
+        // Every newly opened Answer Review starts with the complete question list.
+        // Do not carry a previous attempt's Correct/Wrong/Skipped selection forward:
+        // that stale selection can make every card appear to have disappeared.
+        controls.querySelectorAll('[data-review-filter]').forEach(button => {
+            const active = button.dataset.reviewFilter === 'all';
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        cards.forEach(card => {
+            card.hidden = false;
+            card.removeAttribute('hidden');
+            card.classList.remove('hidden');
+        });
+
         const counts = {
             all: cards.length,
             answered: cards.filter(card => card.dataset.reviewAnswered === 'true').length,
