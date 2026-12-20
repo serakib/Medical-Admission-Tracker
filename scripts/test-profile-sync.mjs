@@ -264,6 +264,20 @@ assert.ok(validDriveVerify.requests.every(request => request.options.method === 
   'Verification must use GET requests only.');
 assert.ok(validDriveVerify.requests.every(request => request.options.headers.Range && request.options.headers['Range-Unit'] === 'items'),
   'Verification must use bounded range pagination.');
+const pageRanges = [];
+const readRows = runInNewContext(driveBridge + '\n;MAT_driveSyncReadRestRows_', {
+  UrlFetchApp: { fetch: (url, options) => {
+    pageRanges.push(options.headers.Range);
+    const start = Number(options.headers.Range.split('-')[0]);
+    const rows = start === 0
+      ? Array.from({length:1000}, (_, index) => ({user_id:'u' + index}))
+      : [{user_id:'u1000'}];
+    return { getResponseCode: () => 206, getContentText: () => JSON.stringify(rows) };
+  }}
+});
+const paginatedRows = readRows('https://example.supabase.co','test-service-role-key','mat_students','user_id','user_id');
+assert.equal(paginatedRows.length, 1001, 'Verifier must retrieve every page, not only the first 1,000 rows.');
+assert.deepEqual(pageRanges, ['0-999','1000-1999'], 'Verifier must advance the range window without gaps or overlap.');
 const driftTargets = structuredClone(driveVerifyFixtures.targetBase);
 driftTargets.mat_students[0].name = 'Wrong target name';
 driftTargets.mat_premium_name_access = [];
