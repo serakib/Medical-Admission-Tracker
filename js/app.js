@@ -867,7 +867,7 @@ class MedicalExamApp {
         const qs=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear);
         document.getElementById('previous-selected-year').textContent=this.t(`Previous Year ${this.previousSelectedYear}`,`বিগত বছর ${this.previousSelectedYear}`);
         document.getElementById('previous-count').textContent=this.t(`${qs.length} questions — read-only mode`,`${qs.length}টি প্রশ্ন — শুধু দেখার জন্য`);
-        document.getElementById('previous-answer-toggle').textContent=this.previousShowAnswers?this.t('Hide Answers','উত্তর লুকান'):this.t('Show Answers','উত্তর দেখুন');
+        document.getElementById('previous-answer-toggle').textContent=this.previousShowAnswers?this.t('Hide Answers & Explanations','উত্তর ও ব্যাখ্যা লুকান'):this.t('Show Answers & Explanations','উত্তর ও ব্যাখ্যা দেখুন');
         const box=document.getElementById('previous-question-list');
         box.innerHTML='';
         qs.forEach((q,i)=>{
@@ -1093,7 +1093,7 @@ class MedicalExamApp {
                 <h3 lang="bn">${index + 1}. ${this.escapeHtml(this.getLocalizedQuestionText(question))}</h3>
                 <div class="bank-options">${options}</div>
                 <button class="bank-answer-btn" type="button" aria-expanded="false" aria-controls="${answerId}">
-                    ${this.t('Show Answer', 'Show Answer')}
+                    ${this.t('Show Answers & Explanations', 'উত্তর ও ব্যাখ্যা দেখুন')}
                 </button>
                 <div id="${answerId}" class="bank-answer hidden">
                     <strong>${this.t('Correct Answer', 'Correct Answer')}:</strong> ${question.correctAnswer}
@@ -1106,8 +1106,8 @@ class MedicalExamApp {
                 const expanded = answerPanel.classList.toggle('hidden') === false;
                 answerButton.setAttribute('aria-expanded', String(expanded));
                 answerButton.textContent = expanded
-                    ? this.t('Hide Answer', 'Hide Answer')
-                    : this.t('Show Answer', 'Show Answer');
+                    ? this.t('Hide Answers & Explanations', 'উত্তর ও ব্যাখ্যা লুকান')
+                    : this.t('Show Answers & Explanations', 'উত্তর ও ব্যাখ্যা দেখুন');
             });
             fragment.appendChild(card);
         }
