@@ -3740,3 +3740,17 @@ html.dark .mat-option-analysis__prep p { color: #d7e2ee; }
 #leaderboard-body .leader-person b{display:inline-flex!important;align-items:center;flex-wrap:wrap;gap:0 2px}
 .podium-card strong{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 2px}
 .mat-friend-search-copy>strong{display:flex;align-items:center;flex-wrap:wrap;gap:0 2px}
+
+
+/* Admin Management navigation must remain truly absent until backend verification AND dashboard loading finish. */
+#mat-admin-management-header-item[hidden],
+#mat-admin-management-mobile-item[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#mat-admin-management-header-item:not([hidden]),
+#mat-admin-management-mobile-item:not([hidden]) {
+  visibility: visible;
+  pointer-events: auto;
+}
