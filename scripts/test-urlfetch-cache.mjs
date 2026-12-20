@@ -16,8 +16,8 @@ const cache = {
   remove: key => shared.delete(key)
 };
 function createRuntime() {
-  const source = 'var MAT_SUPABASE_CACHE_ = Object.create(null);\\n' + helper +
-    '\\n;({ selectAll: matSupabaseSelectAll_, upsert: matSupabaseUpsert_ })';
+  const source = 'var MAT_SUPABASE_CACHE_ = Object.create(null);\n' + helper +
+    '\n;({ selectAll: matSupabaseSelectAll_, upsert: matSupabaseUpsert_ })';
   return runInNewContext(source, {
     CacheService: { getScriptCache: () => cache },
     PropertiesService: { getScriptProperties: () => ({ getProperty: key =>
@@ -45,4 +45,43 @@ const third = createRuntime();
 assert.equal(third.selectAll('mat_user_state')[0].value, 1);
 assert.equal(calls.length, 3, 'The next execution must re-fetch after write invalidation.');
 assert.deepEqual(calls.map(call => call.method), ['get', 'post', 'get']);
+
+const verifyStart = backend.indexOf('function matVerifyFirebaseIdToken_(idToken)');
+const verifyEnd = backend.indexOf('\\nfunction matAuthenticate_', verifyStart);
+assert.ok(verifyStart >= 0 && verifyEnd > verifyStart, 'Firebase token verifier must exist.');
+const verifyHelper = backend.slice(verifyStart, verifyEnd);
+const firebaseCache = new Map();
+const firebaseCacheTtls = [];
+const firebaseCacheApi = {
+  get: key => firebaseCache.get(key) || null,
+  put: (key, value, ttl) => { firebaseCache.set(key, value); firebaseCacheTtls.push(ttl); },
+  remove: key => firebaseCache.delete(key)
+};
+let identityToolkitCalls = 0;
+function createFirebaseRuntime() {
+  return runInNewContext(
+    'function matScriptProperty_(key) { return key === "FIREBASE_API_KEY" ? "test-api-key" : ""; }\\n' +
+    'function matSha256_(value) { return "hashed-" + value.length; }\\n' +
+    verifyHelper + '\\n;matVerifyFirebaseIdToken_',
+    {
+      CacheService: { getScriptCache: () => firebaseCacheApi },
+      UrlFetchApp: { fetch: () => {
+        identityToolkitCalls++;
+        return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ users: [{
+          localId: 'firebase-user-1', email: 'student@example.com', disabled: false
+        }] }) };
+      } }
+    }
+  );
+}
+const verifiedOnce = createFirebaseRuntime()('same-firebase-id-token');
+assert.equal(verifiedOnce.localId, 'firebase-user-1');
+assert.equal(identityToolkitCalls, 1, 'First Firebase token verification must call Identity Toolkit.');
+const verifiedAgain = createFirebaseRuntime()('same-firebase-id-token');
+assert.equal(verifiedAgain.localId, 'firebase-user-1');
+assert.equal(identityToolkitCalls, 1, 'A second Apps Script execution must reuse the verified identity cache.');
+assert.deepEqual(firebaseCacheTtls, [60], 'Verified Firebase identities must use a short 60-second cache.');
+assert.ok([...firebaseCache.keys()].every(key => !key.includes('same-firebase-id-token')),
+  'Raw Firebase ID tokens must never appear in cache keys.');
+
 console.log('Apps Script shared Supabase read-cache tests passed: cross-execution reuse, short TTL and write invalidation.');
