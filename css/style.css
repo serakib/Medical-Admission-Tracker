@@ -2195,6 +2195,13 @@ body.dark .leaderboard-week-countdown.mat-monthly-countdown-row>.mat-monthly-cou
   will-change: auto;
 }
 
+/* Question Bank content is revealed only after a category is selected. It is hidden during the initial scroll-reveal scan, so keep the newly shown wrapper visible. */
+#question-bank-content.mat-scroll-reveal {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
 /* The full Question Bank list is too tall for a viewport-based reveal threshold. */
 #question-bank-list.mat-scroll-reveal {
   opacity: 1;
