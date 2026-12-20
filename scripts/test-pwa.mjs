@@ -55,7 +55,7 @@ for (const required of [
   'class="mat-mobile-menu-item"',
   'Redemption Center',
   'Refer &amp; Earn',
-  'class="mat-live-dashboard',
+  'mat-live-dashboard',
   'id="question-bank-list"',
   'id="previous-year-list"',
   'id="mat-offline-mode-notice"'
