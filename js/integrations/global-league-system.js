@@ -8,7 +8,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
   'use strict';
   var app = window.app;
   if (!app) {
-    window.addEventListener('medical-app-ready', waitForMedicalApp, { once: true });
+    window.addEventListener('medical-app-instance-ready', waitForMedicalApp, { once: true });
     return;
   }
   if (app.__medicalSheetsAdapter) return;
@@ -2654,12 +2654,9 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     var refreshSucceeded = false;
     // Bound the visible loading state without falling back to stale cached rankings.
     var leaderboardFallbackTimer = window.setTimeout(function () {
-      if (requestId !== loadSequence) return;
-      renderRows([]);
-      rawRows = [];
-      setStatus('Leaderboard load হতে বেশি সময় নিচ্ছে। পুরোনো ranking দেখানো হচ্ছে না; Internet check করে Refresh চাপুন.', true);
-      setLeaderboardRefreshBusy(false);
-      setBackgroundSyncIndicator(false, false);
+      if (requestId !== loadSequence || refreshSucceeded) return;
+      // Keep the skeleton visible while the latest server response is still pending.
+      setStatus('Latest leaderboard data আসতে সময় লাগছে। Live data পাওয়া পর্যন্ত loading চলবে—পুরোনো ranking দেখানো হবে না।', false);
     }, 25000);
     try {
       // Public leaderboard fetch does not wait for Firebase or Guest identity sync.
@@ -2702,14 +2699,14 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         requestTimeoutId = setTimeout(function () {
           requestTimedOut = true;
           if (requestController) requestController.abort();
-          reject(new Error('Leaderboard request timed out after 25 seconds.'));
-        }, 25000);
+          reject(new Error('Leaderboard request timed out after 90 seconds.'));
+        }, 90000);
       });
       var response;
       try {
         response = await Promise.race([leaderboardRequestPromise, leaderboardTimeoutPromise]);
       } catch (requestError) {
-        if (requestTimedOut) throw new Error('Leaderboard request timed out after 25 seconds. Please try again.');
+        if (requestTimedOut) throw new Error('Leaderboard request timed out after 90 seconds. Please try again.');
         throw requestError;
       } finally {
         clearTimeout(requestTimeoutId);
@@ -3813,6 +3810,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     flushPending: flushQueue,
     reload: function () { return loadLeaderboard(true); }
   });
+  window.dispatchEvent(new Event('medical-leaderboard-adapter-ready'));
 
   var originalShowViewWithLeaderboardGate = app.showView.bind(app);
   app.showView = function (viewName, force) {
