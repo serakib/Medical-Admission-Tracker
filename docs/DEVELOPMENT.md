@@ -69,3 +69,17 @@ Dependabot opens monthly update pull requests for npm packages and GitHub Action
 - Keep public Firebase configuration separate from private credentials. Never commit service-account keys, private tokens, passwords or student secrets.
 - For account, XP, rank, RP and leaderboard changes, trace the server-authoritative data flow before changing client-side display logic.
 - Keep changes focused and run `npm test` before opening a pull request.
+
+
+## Current backend routing checks
+
+The core frontend Medical API is Supabase-only. Before publishing backend-related changes, run:
+
+```bash
+npm run test:api-routing
+npm run test:edge-site-likes
+npm run test:edge-presence
+npm run test:backup-safety
+```
+
+These source-level checks do not replace authenticated real-account end-to-end tests. Unsupported actions must return the documented `FEATURE_NOT_MIGRATED` response rather than adding an Apps Script fallback.
