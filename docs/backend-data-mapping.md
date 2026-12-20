@@ -113,6 +113,19 @@ Trigger-only / scheduled Apps Script responsibilities to move to Supabase schedu
 
 Apps Script properties that must be moved are configuration/state only. Super Admin membership moves to `mat_admin_members`; promo settings move to the promo tables; top-10/weekly-processing markers move to `mat_leaderboard_snapshots` / `mat_system_state`. Secrets must instead be Supabase Function secrets.
 
+## Apps Script UrlFetch quota mitigation (21 December 2026)
+
+The Apps Script backend is still the public API entry point for profile/authentication and several operational workflows. Each authenticated request previously called Firebase Identity Toolkit to verify the same still-valid ID token again, and the virtual Supabase-backed sheet adapter repeatedly fetched full operational tables across separate Apps Script executions.
+
+The backend now applies two bounded caches:
+
+- **Firebase verification cache:** stores only the verified identity response under a SHA-256-derived cache key for 60 seconds. The raw Firebase ID token is never stored in CacheService or used as a cache key. Failed/disabled identities are not cached.
+- **Supabase table snapshot cache:** shares small read-only table snapshots across Apps Script executions for 5 seconds. Successful upsert, patch and delete helpers invalidate the affected table snapshot. Snapshots above 30,000 JSON characters bypass shared caching to stay safely below CacheService's per-value limit.
+
+These are quota-pressure mitigations, not a completed backend migration. CacheService can evict entries, so a cache miss still uses UrlFetchApp. Telegram notifications and the first Firebase verification for a token also still use UrlFetchApp. The live Apps Script deployment must receive the updated source before the mitigation affects production.
+
+**Important architecture boundary:** do not point the frontend wholesale at `mat-api` yet. The deployed Edge Function's current auth/profile handlers depend on `mat_students`, which is currently empty; the canonical user identity/profile records remain in the Drive `Students` sheet. A safe cutover must first provide an authenticated server-side Students-sheet bridge (or a verified, complete profile mirror), seed and reconcile operational state, migrate each action, and only then remove the Apps Script fallback. Never bypass Firebase verification or infer account identity from client-provided IDs.
+
 ## Existing Edge Function gap
 
 The deployed `mat-api` currently has direct Supabase handling for health/capabilities, registration/login/guest creation, basic profile/progress, leaderboard and exam submission. Other requests still use the legacy Apps Script fallback. This pass does **not** claim that the API cutover is complete; the action map above is the target contract for the next implementation phase.
