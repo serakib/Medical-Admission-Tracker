@@ -252,7 +252,7 @@ const driveVerifyFixtures = (() => {
     const verify = runInNewContext(driveBridge + '\n;MAT_driveSyncVerify', context);
     return { report: verify(), requests };
   }
-  return { targetBase, run, canonical: helpers.canonical };
+  return { targetBase, run, canonical: helpers.canonical, sameTimestamp: helpers.sameTimestamp };
 })();
 const validDriveVerify = driveVerifyFixtures.run(driveVerifyFixtures.targetBase);
 assert.equal(validDriveVerify.report.verified, true, 'Matching Drive and Supabase snapshots must verify successfully.');
