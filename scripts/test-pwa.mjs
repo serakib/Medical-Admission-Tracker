@@ -75,8 +75,8 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v22/);
-assert.match(worker, /data-v7/);
+assert.match(worker, /shell-v23/);
+assert.match(worker, /data-v8/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
 assert.ok(worker.includes('STATIC_FILE_RE'));
@@ -198,9 +198,12 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v22'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v23'/,
   'The navigation fix must activate a fresh shell cache for existing PWA installs.');
 assert.match(worker, /Never substitute the main app shell for a real route such as \/login\//,
   'Service-worker navigation must preserve the dedicated same-origin login route.');
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
+
+assert.match(html, /app\.bundle\.js\?v=question-bank-cache-fix-20261220-1/, 'Main app bundle must bypass stale browser and PWA cache entries.');
+assert.match(offline, /app\.bundle\.js\?v=question-bank-cache-fix-20261220-1/, 'Offline app must use the same fresh app bundle version.');
