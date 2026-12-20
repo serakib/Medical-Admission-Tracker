@@ -266,24 +266,24 @@ for (const [route, behavior] of appSectionRoutes) {
   assert.ok(worker.includes("'" + '.' + route + "'"), 'Section route must be precached: ' + route);
   assert.ok(app.includes(behavior), 'Section route must restore the correct destination: ' + route);
 }
-assert.match(app, /navigateAppRoute\\(path, route\\)/, 'Section navigation must share seamless route refresh behavior.');
+assert.match(app, /navigateAppRoute\(path, route\)/, 'Section navigation must share seamless route refresh behavior.');
 assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more:'/more/'}"),
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
 assert.match(worker, /shell-v37/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
 assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
-assert.match(app, /history\\.pushState\\(\\{[\\s\\S]*matPreparationRoute: true/,
+assert.match(app, /history\.pushState\(\{[\s\S]*matPreparationRoute: true/,
   'App route changes must create browser history entries.');
 assert.ok(app.includes('this.activateAppRoute(route);'), 'Navigating to an app section must activate its view without a document reload.');
 assert.ok(!app.includes("window.location.reload();"), 'In-app route changes must not hard reload or replay the startup UI.');
 assert.ok(app.includes('/exams/previous-year-questions/'+ 'categoryPath'), 'Previous-year category and year selections must create nested URLs.');
-assert.match(app, /previous-year-questions\\\\\\/(medical\\|dhaka-university)/,
+assert.ok(app.includes('previousRouteMatch = currentPath.match(/^\\/exams\\/previous-year-questions\\/(medical|dhaka-university)'), 'Previous-year routes must match their nested category/year URL.');
 assert.ok(app.includes('const previousRouteMatch = currentPath.match(') && app.includes('const previousYearPathMatch = preparationPath.match('),
   'Browser Back and direct visits must restore nested previous-year category routes.');
-assert.match(html, /window\\.history\\.pushState[\\s\\S]*matHeaderMenu/,
+assert.match(html, /window\.history\.pushState[\s\S]*matHeaderMenu/,
   'Top-level menu clicks must create browser history entries so Back restores the previous URL.');
-assert.match(html, /window\\.addEventListener\\('popstate'/,
+assert.match(html, /window\.addEventListener\('popstate'/,
   'Top-level menus must restore or close when browser history changes.');
 assert.match(worker, /shell-v37/, 'The silent route/history update must use a fresh PWA shell cache.');
 assert.ok(redirects.includes('/exams/previous-year-questions/* /index.html 200'),
@@ -291,7 +291,7 @@ assert.ok(redirects.includes('/exams/previous-year-questions/* /index.html 200')
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
 assert.match(app, /triggerAppControl\(selector\)/, 'Routed notifications and feedback must trigger their existing controls without recursive route handling.');
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
-assert.match(app, /refreshQuestionBankInBackground\\(\\)/, 'Route changes must refresh shared data quietly in the background.');
+assert.match(app, /refreshQuestionBankInBackground\(\)/, 'Route changes must refresh shared data quietly in the background.');
 assert.ok(!app.slice(app.indexOf('setPreparationRoute(path'), app.indexOf('navigateAppRoute(path')).includes('window.location.reload()'), 'Route navigation must not reload the whole website.');
 assert.match(html, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the main page.');
 assert.match(offline, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the offline page.');
