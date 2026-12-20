@@ -126,6 +126,20 @@ These are quota-pressure mitigations, not a completed backend migration. CacheSe
 
 **Important architecture boundary:** do not point the frontend wholesale at `mat-api` yet. The deployed Edge Function's current auth/profile handlers depend on `mat_students`, which is currently empty; the canonical user identity/profile records remain in the Drive `Students` sheet. A safe cutover must first provide an authenticated server-side Students-sheet bridge (or a verified, complete profile mirror), seed and reconcile operational state, migrate each action, and only then remove the Apps Script fallback. Never bypass Firebase verification or infer account identity from client-provided IDs.
 
+## Shared site likes migration (21 December 2026)
+
+The `siteLikes` and `setSiteLike` actions now have direct handlers in the tracked `supabase/functions/mat-api/index.ts` source. They use `mat_site_likes` and no longer need the legacy Apps Script fallback after the updated Edge Function is deployed.
+
+Identity compatibility is preserved:
+
+- Registered accounts: verify the Firebase ID token and hash `account:REGISTERED:<Firebase localId>`, matching the Students-sheet UserID convention.
+- Guest accounts: hash the supplied guest token, resolve its UserID from `mat_user_state.guest_token_hash`, then hash `account:GUEST:<UserID>`.
+- Anonymous visitors: validate the existing browser visitor ID format and hash the visitor ID exactly as the Apps Script implementation did.
+
+The frontend now sends these two actions to `MED_SUPABASE_API_URL` first. Until the updated Edge Function is deployed, the currently deployed function routes these unknown actions through its existing legacy fallback, preserving compatibility. The Edge Function deployment is a separate required step; do not claim that production UrlFetch traffic for likes has stopped before deployment and a live smoke test confirm it.
+
+No like rows were rewritten or deleted. Current Supabase snapshot at implementation time: 6 rows, all 6 liked. The new regression test covers registered, guest and visitor identity hashing plus like/unlike and count behavior.
+
 ## Existing Edge Function gap
 
 The deployed `mat-api` currently has direct Supabase handling for health/capabilities, registration/login/guest creation, basic profile/progress, leaderboard and exam submission. Other requests still use the legacy Apps Script fallback. This pass does **not** claim that the API cutover is complete; the action map above is the target contract for the next implementation phase.
