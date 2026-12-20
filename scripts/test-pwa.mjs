@@ -8,6 +8,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const manifest = JSON.parse(read('manifest.webmanifest'));
 const html = read('index.html');
 const offline = read('offline.html');
+const redirects = read('_redirects');
 const worker = read('service-worker.js');
 const pwaScript = read('js/features/pwa.js');
 const app = read('js/app.js');
@@ -207,25 +208,20 @@ assert.match(app, /history\.pushState\(\{ app: true, matPreparationRoute: true, 
 assert.match(app, /window\.addEventListener\('popstate', event =>[\s\S]*?state\.matPreparationRoute[\s\S]*?this\.renderQuestionBank\(\)/,
   'Browser Back and Forward must restore the selected Question Bank category and view.');
 for (const route of [
-  './preparation/',
-  './preparation/admission/',
   './preparation/admission/medical/',
-  './preparation/admission/dhaka-university/a-unit/',
-  './preparation/question-bank/',
-  './preparation/previous-year-questions/',
-  './preparation/previous-year-questions/medical/',
-  './preparation/previous-year-questions/dhaka-university-a-unit/',
-  './preparation/practice/',
-  './preparation/model-tests/',
-  './preparation/syllabus/',
-  './preparation/medical-info/',
-  './preparation/personal-study/',
-  './preparation/subjects/'
+  './preparation/admission/dhaka-university/a-unit/'
 ]) {
   assert.ok(worker.includes("'" + route + "'"), 'Preparation route must be precached for offline navigation: ' + route);
 }
+assert.ok(html.includes('<base href="/">'), 'Main app assets must resolve from the root on deep Preparation URLs.');
+assert.ok(offline.includes('<base href="/">'), 'Offline app assets must resolve from the root on deep Preparation URLs.');
+assert.ok(redirects.includes('/preparation/admission/medical/ /index.html?mat-view=question-bank&mat-category=medical 200'),
+  'The Medical Preparation URL must resolve directly to the existing Medical Question Bank.');
+assert.ok(redirects.includes('/preparation/admission/dhaka-university/a-unit/ /index.html?mat-view=question-bank&mat-category=du-ka 200'),
+  'The DU A Unit Preparation URL must resolve directly to the existing Question Bank category.');
+assert.ok(!app.includes('/study/'), 'Question Bank navigation must not generate Study URLs.');
 assert.match(worker, /url\.pathname\.endsWith\('\/'\)/,
-  'Service worker must treat directory-style Study URLs as app documents.');
+  'Service worker must treat directory-style Preparation URLs as app documents.');
 assert.ok(app.includes('Deep links from the public Preparation pages'), 'Main app must support Preparation routes deep links.');
 assert.ok(!html.includes("window.location.href='./preparation/'"), 'Preparation URL routing must not add a visible Preparation item to the main app.');
 assert.ok(!offline.includes("window.location.href='./preparation/'"), 'Preparation URL routing must not add a visible Preparation item to the offline app.');
