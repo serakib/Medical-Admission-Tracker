@@ -14502,9 +14502,15 @@
       "D": "Spore"
     },
     "correctAnswer": "D",
-    "explanation": "শৈবালের প্রধান অযৌন প্রজনন একক হলো স্পোর (Spore)।",
+    "explanation": "শৈবালে অযৌন প্রজনন বিভিন্নভাবে হয়—খণ্ডীভবন, zoospore ও অন্যান্য স্পোরের মাধ্যমে। প্রদত্ত বিকল্পে স্পোর সবচেয়ে প্রচলিত অযৌন প্রজনন একক।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Rhizoid হলো সংযুক্তি/শোষণে সহায়ক মূলসদৃশ গঠন; অযৌন প্রজননের একক নয়।",
+      "B": "খণ্ডীভবনে শৈবালের দেহখণ্ড থেকে নতুন ব্যক্তি গঠিত হতে পারে; এটি অযৌন প্রজননের পদ্ধতি, তবে প্রশ্নে প্রচলিত প্রজনন একক স্পোর।",
+      "C": "Tuber হলো স্ফীত ভূগর্ভস্থ কাণ্ড, আলুর মতো উদ্ভিদে অঙ্গজ প্রজননে ভূমিকা রাখে; শৈবালের সাধারণ গঠন নয়।",
+      "D": "স্পোর শৈবালের বহুল পরিচিত অযৌন প্রজনন একক; অনুকূল পরিবেশে অঙ্কুরিত হয়ে নতুন থ্যালাস তৈরি করে।"
+    }
   },
   {
     "id": "bio_142",
@@ -14518,9 +14524,15 @@
       "D": "Defensin"
     },
     "correctAnswer": "A",
-    "explanation": "ইনটারফেরন (Interferon) হলো বিশেষ গ্লাইকোপ্রোটিন যা ভাইরাসের বংশবৃদ্ধি প্রতিরোধ করে।",
+    "explanation": "ইন্টারফেরন হলো ভাইরাস-সংক্রমিত কোষসহ বিভিন্ন কোষ থেকে নিঃসৃত signaling protein; এটি আশপাশের কোষে antiviral state তৈরি করে ভাইরাসের প্রতিলিপি কমায়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Interferon ভাইরাসের বংশবৃদ্ধি দমনে host-cell response সক্রিয় করে।",
+      "B": "Lactorine এখানে স্বীকৃত antiviral cytokine নয়; শব্দটি সম্ভবত ভুল/অপ্রচলিত।",
+      "C": "Lysozyme ব্যাকটেরিয়ার peptidoglycan ভাঙে; ভাইরাসের প্রতিলিপি প্রতিরোধের প্রধান cytokine নয়।",
+      "D": "Defensin হলো antimicrobial peptide; ব্যাকটেরিয়া/ছত্রাকসহ জীবাণুর বিরুদ্ধে কাজ করে, কিন্তু প্রশ্নের নির্দিষ্ট antiviral উত্তর interferon।"
+    }
   },
   {
     "id": "bio_143",
@@ -14534,9 +14546,15 @@
       "D": "Diffusion"
     },
     "correctAnswer": "D",
-    "explanation": "অ্যালভিওলাস থেকে রক্তে গ্যাসের বিনিময় ব্যাপন (Diffusion) প্রক্রিয়ায় ঘটে।",
+    "explanation": "অ্যালভিওলাসে O₂-এর আংশিক চাপ রক্তের তুলনায় বেশি থাকায় পাতলা respiratory membrane পেরিয়ে O₂ উচ্চ আংশিক চাপ থেকে নিম্ন আংশিক চাপে ব্যাপন করে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Osmosis হলো অর্ধভেদ্য পর্দা দিয়ে পানির চলাচল; অক্সিজেন গ্যাসের চলাচল নয়।",
+      "B": "Respiration হলো সামগ্রিক শ্বসন প্রক্রিয়া; অ্যালভিওলাস থেকে রক্তে গ্যাস যাওয়ার তাৎক্ষণিক ভৌত প্রক্রিয়া diffusion।",
+      "C": "Transpiration উদ্ভিদে পানি বাষ্পাকারে বেরিয়ে যাওয়া; মানব ফুসফুসের গ্যাস বিনিময় নয়।",
+      "D": "Diffusion-এ গ্যাস আংশিক চাপের পার্থক্য অনুসারে অ্যালভিওলাস থেকে রক্তে প্রবেশ করে।"
+    }
   },
   {
     "id": "bio_144",
@@ -14550,9 +14568,15 @@
       "D": "Salivary gland"
     },
     "correctAnswer": "A",
-    "explanation": "থাইরয়েড একটি অন্তঃখরা বা এন্ডোক্রাইন (Endocrine) গ্রন্থি।",
+    "explanation": "থাইরয়েড নালিবিহীন endocrine gland; হরমোন সরাসরি রক্তে ছাড়ে, তাই exocrine নয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "অগ্ন্যাশয়ের exocrine অংশ নালির মাধ্যমে পাচকরস ক্ষুদ্রান্ত্রে ছাড়ে; একই অঙ্গের endocrine অংশও আছে।",
+      "B": "যকৃত পিত্ত তৈরি করে এবং পিত্তনালির মাধ্যমে ক্ষুদ্রান্ত্রে ছাড়ে; তাই exocrine কার্যক্রম আছে।",
+      "C": "লালাগ্রন্থি নালির মাধ্যমে লালা মুখগহ্বরে ছাড়ে; exocrine gland।",
+      "D": "Thyroid ductless endocrine gland; exocrine secretion duct দিয়ে ছাড়ে না।"
+    }
   },
   {
     "id": "bio_145",
@@ -14566,9 +14590,15 @@
       "D": "Rhizome"
     },
     "correctAnswer": "B",
-    "explanation": "বীজ ব্যাংকগুলোতে স্বল্প ও দীর্ঘমেয়াদে কম তাপমাত্রায় বীজ (Seed) সংরক্ষণ করা হয়।",
+    "explanation": "বীজ দীর্ঘমেয়াদে নিম্ন তাপমাত্রা ও নিয়ন্ত্রিত আর্দ্রতায় gene bank-এ সংরক্ষণ করা যায়; এতে জীবক্ষমতা দীর্ঘস্থায়ী হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Bulb জীবন্ত উদ্ভিদ অঙ্গ; সাধারণত বীজব্যাংকের মতো দীর্ঘমেয়াদি নিম্নতাপমাত্রা সংরক্ষণের মানক উপাদান নয়।",
+      "B": "Seed ব্যাংকে শুকনো বীজ কম তাপমাত্রায় সংরক্ষণ করা হয়; এটি সঠিক।",
+      "C": "ফুল সাধারণত দ্রুত নষ্ট হয়; বীজের মতো দীর্ঘমেয়াদি সংরক্ষণযোগ্য নয়।",
+      "D": "Rhizome জীবন্ত কাণ্ড; সাধারণ seed-bank সংরক্ষণ পদ্ধতির উপাদান নয়।"
+    }
   },
   {
     "id": "bio_146",
@@ -14582,9 +14612,15 @@
       "D": "Lemon"
     },
     "correctAnswer": "C",
-    "explanation": "গোলাপের (Rose) অঙ্গজ প্রজননে কুঁড়ি সংযোজন বা 'Budding' পদ্ধতি বহুল ব্যবহৃত।",
+    "explanation": "উদ্যানতত্ত্বে rose-এর বংশবিস্তারে budding (কুঁড়ি কলম) বহুল ব্যবহৃত অঙ্গজ প্রজনন পদ্ধতি; একটি জাতের কুঁড়ি অন্য rootstock-এ জোড়া হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Home কোনো উদ্ভিদের বৈজ্ঞানিক নাম নয়; বিকল্পটি সম্ভবত টাইপো।",
+      "B": "Hibiscus-এ কাটিং/কলম প্রচলিত; budding-ও কিছু ক্ষেত্রে সম্ভব, তাই প্রশ্নের প্রচলিত উদাহরণ Rose হলেও এককভাবে সীমাবদ্ধ নয়।",
+      "C": "Rose-এ budding একটি প্রচলিত grafting পদ্ধতি; উন্নত জাতের বৈশিষ্ট্য বজায় রাখতে ব্যবহৃত হয়।",
+      "D": "Lemon-এ budding/grafting-ও ব্যবহৃত হয়; তাই Rose-কে একমাত্র সঠিক বলা যায় না—প্রশ্নে একাধিক উদ্ভিদে পদ্ধতিটি সম্ভব।"
+    }
   },
   {
     "id": "bio_147",
@@ -14598,9 +14634,15 @@
       "D": "Tendon"
     },
     "correctAnswer": "D",
-    "explanation": "টেন্ডন (Tendon) শক্ত সংযোজক কলা যা পেশিকে হাড়ের সাথে যুক্ত রাখে।",
+    "explanation": "টেন্ডন পেশিকে হাড়ের সঙ্গে যুক্ত করে; এর collagen-rich connective tissue টান বল হাড়ে স্থানান্তর করে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Myofibril পেশিকোষের ভেতরের সংকোচনশীল গঠন; হাড়ের সঙ্গে পেশি যুক্ত করে না।",
+      "B": "Ligament সাধারণত এক হাড়কে অন্য হাড়ের সঙ্গে যুক্ত করে এবং সন্ধি স্থিতিশীল রাখে।",
+      "C": "Synovium সন্ধির ভেতরের আবরণ, synovial fluid তৈরি করে; পেশি-হাড় সংযোগ নয়।",
+      "D": "Tendon পেশি থেকে হাড়ে যুক্ত হয়; ligament হাড়-হাড় সংযোগ করে—এ পার্থক্যটি মনে রাখতে হবে।"
+    }
   },
   {
     "id": "bio_148",
@@ -14614,9 +14656,15 @@
       "D": "Isomaltase"
     },
     "correctAnswer": "B",
-    "explanation": "পেপসিন (Pepsin) পাকস্থলীতে প্রোটিন ভেঙে প্রোটিওজ ও পেপটোনে পরিণত করে।",
+    "explanation": "পেপসিন পাকস্থলীর অম্লীয় পরিবেশে প্রোটিনের peptide bond ভেঙে ছোট পেপটাইড তৈরি করে; এটি protein-digesting enzyme।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Lipase চর্বি/ট্রাইগ্লিসারাইড ভাঙে; প্রোটিন নয়।",
+      "B": "Pepsin পাকস্থলীর প্রধান protease; প্রোটিন পরিপাকে কাজ করে।",
+      "C": "Lactase ল্যাকটোজকে glucose ও galactose-এ ভাঙে; কার্বোহাইড্রেট এনজাইম।",
+      "D": "Isomaltase ক্ষুদ্রান্ত্রে isomaltose/শাখাযুক্ত oligosaccharide ভাঙে; প্রোটিন নয়।"
+    }
   },
   {
     "id": "bio_149",
@@ -14630,9 +14678,15 @@
       "D": "OH⁻"
     },
     "correctAnswer": "A",
-    "explanation": "উদ্ভিদ মূল দিয়ে অ্যানায়নের মধ্যে নাইট্রেট (NO₃⁻) সবচেয়ে দ্রুত শোষণ করে।",
+    "explanation": "নাইট্রেট (NO₃⁻) অনেক উদ্ভিদে দ্রুত শোষিত ও পরিবাহিত প্রধান অ্যানায়ন; nitrate transporter-এর মাধ্যমে মূল দিয়ে প্রবেশ করে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "NO₃⁻ উদ্ভিদের নাইট্রোজেনের গুরুত্বপূর্ণ উৎস এবং দ্রুত শোষিত অ্যানায়ন।",
+      "B": "HCO₃⁻ সাধারণত উদ্ভিদের প্রধান পুষ্টি-অ্যানায়ন নয়; অধিকাংশ উদ্ভিদ নাইট্রোজেন এভাবে গ্রহণ করে না।",
+      "C": "SO₄²⁻ সালফারের উৎস, কিন্তু নাইট্রেটের তুলনায় শোষণ/পরিবহন সাধারণত ধীর।",
+      "D": "OH⁻ সাধারণ পুষ্টি-অ্যানায়ন হিসেবে শোষিত হয় না; pH ভারসাম্যে এর ভূমিকা আলাদা।"
+    }
   },
   {
     "id": "bio_150",
@@ -14646,9 +14700,15 @@
       "D": "অ্যালবুমিন (Albumin)"
     },
     "correctAnswer": "A",
-    "explanation": "গ্লুটেলিন পানি ও নিরপেক্ষ লবণ দ্রবণে অদ্রবণীয়, কিন্তু লঘু এসিড ও ক্ষারে দ্রবণীয়।",
+    "explanation": "Osborne শ্রেণিবিভাগে glutelin পানি ও নিরপেক্ষ লবণে অদ্রবণীয়, কিন্তু dilute acid/alkali-তে দ্রবণীয় উদ্ভিজ্জ সঞ্চয়ী প্রোটিন।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Glutelin পানিতে অদ্রবণীয়; ধান/গমসহ শস্যে পাওয়া যায়।",
+      "B": "Protamine ক্ষারীয় ও তুলনামূলক পানিতে দ্রবণীয় ছোট প্রোটিন; শুক্রাণুতে DNA-র সঙ্গে থাকে।",
+      "C": "Histone ক্ষারীয় প্রোটিন; পানিতে/লবণ দ্রবণে দ্রবণীয়তার বৈশিষ্ট্য glutelin-এর মতো নয়।",
+      "D": "Albumin সাধারণত পানিতে দ্রবণীয় প্রোটিন; উদাহরণ ডিমের সাদা অংশের ovalbumin।"
+    }
   },
   {
     "id": "bio_151",
@@ -14662,9 +14722,15 @@
       "D": "Starch"
     },
     "correctAnswer": "A",
-    "explanation": "ছত্রাকের কোষ প্রাচীর কাইটিন (Chitin) নামক জটিল পলিস্যাকারাইড দিয়ে গঠিত।",
+    "explanation": "ছত্রাকের কোষপ্রাচীরের প্রধান কাঠামোগত উপাদান chitin; সঙ্গে glucan ও অন্যান্য উপাদানও থাকে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Chitin ছত্রাক কোষপ্রাচীরের দৃঢ়তা দেয়; এটি N-acetylglucosamine-এর polymer।",
+      "B": "Cellulose উদ্ভিদের কোষপ্রাচীরের প্রধান উপাদান; অধিকাংশ ছত্রাকে প্রধান নয়।",
+      "C": "Glycogen ছত্রাকের সঞ্চিত খাদ্যশর্করা; কোষপ্রাচীরের প্রধান উপাদান নয়।",
+      "D": "Starch উদ্ভিদের সঞ্চিত খাদ্য; ছত্রাক সাধারণত glycogen সঞ্চয় করে, starch নয়।"
+    }
   },
   {
     "id": "bio_152",
@@ -14678,9 +14744,15 @@
       "D": "Hemozoin"
     },
     "correctAnswer": "A",
-    "explanation": "হাইড্লার নেমাটোসিস্টের অভ্যন্তরে প্রোটিন ও ফেনল নির্মিত বিষাক্ত তরলকে হিপনোটক্সিন বলে।",
+    "explanation": "হাইড্রার nematocyst-এ থাকা বিষাক্ত পদার্থকে প্রচলিত পাঠ্যবইয়ে hypnotoxin বলা হয়; এটি শিকার ধরা ও আত্মরক্ষায় সহায়তা করে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Hypnotoxin হাইড্রার নেমাটোসিস্টের বিষাক্ত তরলের প্রচলিত নাম।",
+      "B": "Toxin সাধারণ অর্থে বিষ; নির্দিষ্ট নাম হিসেবে পাঠ্যবইয়ে hypnotoxin ব্যবহৃত।",
+      "C": "Hemocyanin কিছু অমেরুদণ্ডীর copper-containing respiratory pigment; নেমাটোসিস্টের বিষ নয়।",
+      "D": "Hemozoin হলো কিছু পরজীবীর heme-সম্পর্কিত বর্জ্য স্ফটিক; নেমাটোসিস্টের বিষ নয়।"
+    }
   },
   {
     "id": "bio_153",
@@ -14694,9 +14766,15 @@
       "D": "Hemocyte"
     },
     "correctAnswer": "D",
-    "explanation": "ঘাসফড়িং-এর রক্তরস বর্ণহীন এবং এতে বিদ্যমান রক্তকণিকাকে হিমোসাইট (Hemocyte) বলে।",
+    "explanation": "ঘাসফড়িংয়ের মতো কীটপতঙ্গের hemolymph-এ রক্তকণিকাকে hemocyte বলা হয়; vertebrate RBC-এর মতো অক্সিজেন পরিবহনে প্রধান ভূমিকা নেই।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Leukocyte হলো মেরুদণ্ডীদের শ্বেত রক্তকণিকার নাম; কীটপতঙ্গের সাধারণ পরিভাষা hemocyte।",
+      "B": "Erythrocyte মেরুদণ্ডীদের লোহিত রক্তকণিকা; কীটের hemolymph-এ অক্সিজেন সাধারণত tracheal system বহন করে।",
+      "C": "Thrombocyte/platelet রক্ত জমাট বাঁধায়; কীটপতঙ্গের রক্তকণিকার সাধারণ নাম নয়।",
+      "D": "Hemocyte হলো কীটপতঙ্গের hemolymph-এর কোষীয় উপাদান; রোগপ্রতিরোধ ও ক্ষত মেরামতে ভূমিকা রাখে।"
+    }
   },
   {
     "id": "bio_154",
@@ -14710,9 +14788,15 @@
       "D": "Submucosa"
     },
     "correctAnswer": "C",
-    "explanation": "ক্ষুদ্রান্ত্রের মিউকোসা (Mucosa) স্তরের এপিথেলিয়ামে মিউকাস ক্ষরণকারী গবলেট সেল থাকে।",
+    "explanation": "Goblet cell ক্ষুদ্রান্ত্রের mucosal epithelium-এ থাকে এবং mucin নিঃসরণ করে; মিউকাস আবরণ সুরক্ষা ও পিচ্ছিলতা দেয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Serosa হলো অন্ত্রের বাইরের আবরণ; goblet cell সেখানে থাকে না।",
+      "B": "Muscularis mucosa মিউকোসার পাতলা মসৃণ পেশিস্তর; goblet cell epithelium-এ থাকে।",
+      "C": "Mucosa-র epithelial lining-এ goblet cell থাকে; তাই সঠিক স্তর mucosa।",
+      "D": "Submucosa হলো mucosa-র নিচের connective tissue স্তর; goblet cell-এর অবস্থান নয়।"
+    }
   },
   {
     "id": "bio_155",
@@ -14726,9 +14810,15 @@
       "D": "শক্তিশালী (strongly) অম্লীয়"
     },
     "correctAnswer": "C",
-    "explanation": "মানুষের রক্তের pH গড়ে ৭.৪০ (৭.৩৫ - ৭.৪৫), তাই এটি সামান্য ক্ষারীয়।",
+    "explanation": "স্বাভাবিক ধমনী রক্তের pH প্রায় ৭.৩৫–৭.৪৫; ৭-এর বেশি হওয়ায় রক্ত সামান্য ক্ষারীয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "রক্ত নিরপেক্ষ নয়; স্বাভাবিক pH ৭.৪-এর কাছাকাছি।",
+      "B": "রক্ত সামান্য ক্ষারীয়; bicarbonate buffer pH স্থিতিশীল রাখতে সাহায্য করে।",
+      "C": "রক্ত শক্তিশালী অম্লীয় নয়; স্বাভাবিক pH সংকীর্ণ ক্ষারীয় পরিসরে থাকে।",
+      "D": "pH ৭-এর বেশি হওয়ায় রক্তকে সামান্য ক্ষারীয় বলা হয়।"
+    }
   },
   {
     "id": "bio_156",
@@ -14742,9 +14832,15 @@
       "D": "17"
     },
     "correctAnswer": "C",
-    "explanation": "করোটিকা, মুখমণ্ডলীয়, কর্ণাস্থি ও হাইওয়েড মিলে মানুষের মাথার খুলি বা করোটিতে মোট ২৯টি অস্থি থাকে।",
+    "explanation": "প্রাপ্তবয়স্ক মানুষের skull-এ প্রচলিত গণনায় ২২টি cranial ও facial bone, ৬টি auditory ossicle এবং ১টি hyoid bone—মোট ২৯টি।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "২৩ সাধারণত skull-এর মানক হাড়ের সংখ্যা নয়; cranial ও facial bones মিলে ২২।",
+      "B": "মানব skull-এর প্রচলিত মোট ২৯টি হাড়ের মধ্যে ৬টি কর্ণাস্থি ও ১টি hyoid-ও ধরা হয়।",
+      "C": "৩৩ সংখ্যা মেরুদণ্ডের কশেরুকার প্রচলিত গণনার কাছাকাছি, skull bone নয়।",
+      "D": "১৭ skull bone-এর মোট সংখ্যা নয়; cranial ও facial bones একাই ২২টি।"
+    }
   },
   {
     "id": "bio_157",
@@ -14758,9 +14854,15 @@
       "D": "Tetanus vaccine"
     },
     "correctAnswer": "B",
-    "explanation": "BCG হলো একটি জীবন্ত কিন্তু দুর্বলীকৃত (Live attenuated) ব্যাকটেরিয়াল ভ্যাকসিন।",
+    "explanation": "BCG হলো Mycobacterium bovis-এর জীবন্ত দুর্বলীকৃত strain দিয়ে তৈরি vaccine; এটি tuberculosis-এর গুরুতর রূপ থেকে সুরক্ষা দেয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Diphtheria vaccine সাধারণত toxoid; live attenuated নয়।",
+      "B": "BCG live attenuated vaccine; দুর্বলীকৃত জীবাণু ব্যবহার করা হয়।",
+      "C": "Hepatitis B vaccine recombinant surface antigen-ভিত্তিক subunit vaccine; live attenuated নয়।",
+      "D": "Tetanus vaccine tetanus toxoid; live attenuated নয়।"
+    }
   },
   {
     "id": "bio_158",
@@ -14774,9 +14876,15 @@
       "D": "Lymphocyte"
     },
     "correctAnswer": "B",
-    "explanation": "রক্তের মনোসাইট (Monocyte) কৈশিকনালী অতিক্রম করে টিস্যুতে প্রবেশ করলে তা ম্যাক্রোফেজে পরিণত হয়।",
+    "explanation": "রক্তের monocyte টিস্যুতে প্রবেশ করে macrophage-এ পরিণত হতে পারে; macrophage phagocytosis ও antigen presentation করে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Eosinophil পরজীবী প্রতিরোধ ও অ্যালার্জিতে ভূমিকা রাখে; macrophage-এর সাধারণ precursor নয়।",
+      "B": "Monocyte টিস্যুতে গিয়ে macrophage বা সংশ্লিষ্ট phagocyte-এ পরিণত হয়।",
+      "C": "Basophil histamine ও অন্যান্য mediator ছাড়ে; macrophage precursor নয়।",
+      "D": "Lymphocyte B/T/NK কোষে বিভক্ত; macrophage-এ রূপান্তরিত হয় না।"
+    }
   },
   {
     "id": "bio_159",
@@ -14790,9 +14898,15 @@
       "D": "গ্লাইডিং (gliding)"
     },
     "correctAnswer": "B",
-    "explanation": "লুপিং বা হামাগুড়ি চলনের মাধ্যমে হাইড্রা ধীর গতিতে দীর্ঘ দূরত্ব অতিক্রম করে।",
+    "explanation": "Hydra-র looping চলনে দেহ বাঁকিয়ে মুখপ্রান্ত ও basal disc পর্যায়ক্রমে স্থাপন করে ধাপে ধাপে স্থান পরিবর্তন করে; এটি তুলনামূলক দূরত্ব অতিক্রমে ব্যবহৃত হয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Summersaulting বা somersaulting-এ Hydra উল্টে গিয়ে basal end নতুন স্থানে স্থাপন করে; এটিও চলন, তবে প্রশ্নের নির্ধারিত উত্তর looping।",
+      "B": "Looping-এ দেহ লুপের মতো বাঁকিয়ে Hydra ধীরে অগ্রসর হয়।",
+      "C": "সাঁতার কেটে Hydra কিছু দূর চলতে পারে, তবে প্রচলিত স্থলভিত্তিক দীর্ঘ চলনপদ্ধতি নয়।",
+      "D": "Gliding-এ basal disc-এর সাহায্যে পৃষ্ঠের ওপর সরে; প্রদত্ত পাঠ্যবইয়ের উত্তর looping।"
+    }
   },
   {
     "id": "bio_160",
@@ -14806,9 +14920,15 @@
       "D": "Chloroplast"
     },
     "correctAnswer": "C",
-    "explanation": "শসনের ক্রেবস চক্র কোষের মাইটোকন্ড্রিয়ার ম্যাট্রিক্সে সম্পন্ন হয়।",
+    "explanation": "ইউক্যারিওটিক কোষে Krebs cycle প্রধানত মাইটোকন্ড্রিয়ার matrix-এ ঘটে; succinate dehydrogenase inner membrane-এ থাকে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "সাইটোপ্লাজমে glycolysis হয়; Krebs cycle নয়।",
+      "B": "Krebs cycle-এর অধিকাংশ বিক্রিয়া mitochondrial matrix-এ; তাই mitochondria সঠিক।",
+      "C": "Ribosome প্রোটিন সংশ্লেষ করে; Krebs cycle-এর স্থান নয়।",
+      "D": "Chloroplast সালোকসংশ্লেষের স্থান; প্রাণীকোষে Krebs cycle সেখানে হয় না।"
+    }
   },
   {
     "id": "bio_161",
@@ -14822,9 +14942,15 @@
       "D": "Amylase"
     },
     "correctAnswer": "A",
-    "explanation": "টায়ালিন (Ptyalin) মুখগহ্বরের লালাগ্রন্থি থেকে নিঃসৃত হয়, অগ্ন্যাশয়ে তা থাকে না।",
+    "explanation": "Ptyalin হলো salivary amylase; এটি লালাগ্রন্থি থেকে নিঃসৃত হয়, অগ্ন্যাশয়ের এনজাইম নয়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Ptyalin মুখগহ্বরের লালায় থাকে; অগ্ন্যাশয়ে থাকে না।",
+      "B": "Maltase brush-border enzyme; ক্ষুদ্রান্ত্রের epithelial surface-এ থাকে, pancreatic secretion নয়।",
+      "C": "Trypsin অগ্ন্যাশয় থেকে trypsinogen হিসেবে নিঃসৃত হয় এবং ক্ষুদ্রান্ত্রে সক্রিয় হয়।",
+      "D": "Pancreatic amylase অগ্ন্যাশয় থেকে নিঃসৃত হয়; starch digestion-এ কাজ করে।"
+    }
   },
   {
     "id": "bio_162",
@@ -14838,9 +14964,15 @@
       "D": "অস্থি মজ্জা"
     },
     "correctAnswer": "C",
-    "explanation": "ভ্রূণাবস্থায় যকৃৎ ও প্লীহায় লোহিত রক্তকণিকা প্রস্তুত হয়।",
+    "explanation": "ভ্রূণে রক্তকণিকা তৈরির স্থান পর্যায়ক্রমে বদলায়: প্রথমে yolk sac, পরে প্রধানত liver ও spleen, এবং পরবর্তী সময়ে bone marrow। প্রদত্ত বিকল্পে spleen সঠিক।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Thymus প্রধানত T-lymphocyte পরিপক্ব করে; fetal RBC উৎপাদনের প্রধান স্থান নয়।",
+      "B": "অগ্ন্যাশয় হরমোন ও পাচক এনজাইম তৈরি করে; ভ্রূণের প্রধান RBC-forming organ নয়।",
+      "C": "ভ্রূণের মধ্যবর্তী পর্যায়ে spleen-এ erythropoiesis হয়; liver-ও গুরুত্বপূর্ণ স্থান।",
+      "D": "Bone marrow পরবর্তী ভ্রূণাবস্থা থেকে এবং জন্মের পর প্রধান hematopoietic স্থান; প্রশ্নের নির্দিষ্ট fetal stage না বলায় spleen/liver দুটোই পর্যায়ভেদে সত্য হতে পারে।"
+    }
   },
   {
     "id": "bio_163",
@@ -14851,12 +14983,18 @@
       "A": "5.2%",
       "B": "13.7%",
       "C": "20.0%",
-      "D": "0.04%"
+      "D": "4.0%"
     },
     "correctAnswer": "D",
-    "explanation": "প্রশ্বাস বায়ুতে CO₂ এর পরিমাণ প্রায় 0.04%। প্রদত্ত অপশনে সঠিক উত্তর অনুপস্থিত।",
+    "explanation": "প্রশ্নে 'প্রশ্বাস বায়ু' বলতে নিঃশ্বাস ত্যাগ করা বায়ু (expired air) বোঝালে CO₂ প্রায় ৪%। ০.০৪% হলো বায়ুমণ্ডলীয়/শ্বাসগ্রহণের বায়ুর কাছাকাছি মান; তাই D অপশন সংশোধন করে ৪.০% করা হয়েছে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "optionExplanations": {
+      "A": "নিঃশ্বাস ত্যাগ করা বায়ুতে CO₂ সাধারণত প্রায় ৪%; ৫.২% নির্দিষ্ট সাধারণ পাঠ্যমান নয়।",
+      "B": "১৩.৭% নিঃশ্বাস ত্যাগ করা বায়ুর স্বাভাবিক CO₂ মাত্রার চেয়ে অনেক বেশি।",
+      "C": "২০% প্রায় অক্সিজেনের পরিমাণের কাছাকাছি, CO₂ নয়।",
+      "D": "০.০৪% বায়ুমণ্ডলীয় CO₂-এর আনুমানিক মান; expired air-এ CO₂ প্রায় ৪%, তাই অপশনটি সংশোধিত।"
+    }
   },
   {
     "id": "bio_164",
@@ -14870,9 +15008,15 @@
       "D": "Annelida"
     },
     "correctAnswer": "A",
-    "explanation": "আর্থ্রোপোডা (Arthropoda) হলো প্রাণীজগতের বৃহত্তম পর্ব।",
+    "explanation": "Arthropoda প্রাণিজগতের বৃহত্তম পর্ব; পোকামাকড়, মাকড়সা, কাঁকড়া ও চিংড়ি এর অন্তর্ভুক্ত।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Arthropoda-তে প্রজাতির সংখ্যা সবচেয়ে বেশি; বহিঃকঙ্কাল ও সন্ধিযুক্ত উপাঙ্গ বৈশিষ্ট্য।",
+      "B": "Porifera হলো স্পঞ্জ; প্রজাতি বৈচিত্র্য Arthropoda-র তুলনায় অনেক কম।",
+      "C": "Mollusca বড় পর্ব হলেও প্রজাতির সংখ্যায় Arthropoda বৃহত্তম।",
+      "D": "Annelida খণ্ডিত কৃমির পর্ব; প্রাণিজগতের বৃহত্তম পর্ব নয়।"
+    }
   },
   {
     "id": "bio_165",
@@ -14886,9 +15030,15 @@
       "D": "Caudate lobe"
     },
     "correctAnswer": "A",
-    "explanation": "যকৃতের ডান খণ্ড বা ডান লোবের (Right lobe) নিচে পিত্তথলি অবস্থান করে।",
+    "explanation": "পিত্তথলি যকৃতের visceral surface-এ প্রধানত right lobe ও quadrate lobe-এর মধ্যবর্তী gallbladder fossa-তে থাকে। তাই শুধু 'right lobe-এর সঙ্গে সংযুক্ত' বলা সরলীকৃত; প্রচলিত উত্তর right lobe।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Right lobe-এর নিচের পৃষ্ঠে gallbladder fossa থাকে; পিত্তথলি সেখানে অবস্থান করে।",
+      "B": "Quadrate lobe পিত্তথলির fossa-র medial পাশে; কিন্তু পিত্তথলি মূলত right lobe-এর নিচের পৃষ্ঠের সঙ্গে সম্পর্কিত।",
+      "C": "Left lobe পিত্তথলির প্রধান অবস্থান নয়।",
+      "D": "Caudate lobe posterior দিকে; gallbladder fossa-এর সঙ্গে সরাসরি সম্পর্কিত নয়।"
+    }
   },
   {
     "id": "bio_166",
@@ -14902,9 +15052,15 @@
       "D": "46"
     },
     "correctAnswer": "C",
-    "explanation": "মানুষের দেহকোষে মোট ৪৬টি ক্রোমোজোমের মধ্যে ৪৪টি (২২ জোড়া) অটোসোম।",
+    "explanation": "মানুষের somatic cell-এ ৪৬টি chromosome থাকে: ২২ জোড়া autosome (৪৪টি) এবং ১ জোড়া sex chromosome।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "২৩ হলো haploid gamete-এর মোট chromosome সংখ্যা; autosome সংখ্যা নয়।",
+      "B": "Somatic cell-এ ৪৪টি autosome থাকে; বাকি ২টি sex chromosome।",
+      "C": "২২ হলো autosome-এর জোড়ার সংখ্যা, একক chromosome সংখ্যা নয়।",
+      "D": "৪৬ হলো মোট chromosome; এর মধ্যে autosome ৪৪টি।"
+    }
   },
   {
     "id": "bio_167",
@@ -14918,9 +15074,15 @@
       "D": "Pituitary gland"
     },
     "correctAnswer": "D",
-    "explanation": "পিটুইটারি গ্রন্থির অগ্রভাগ থেকে গ্রোথ হরমোন (GH/STH) নিঃসৃত হয়।",
+    "explanation": "Growth hormone (GH) বা somatotropin anterior pituitary-র somatotroph কোষে তৈরি ও নিঃসৃত হয়; hypothalamus এর নিয়ন্ত্রণ করে।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Thalamus sensory relay-তে কাজ করে; GH তৈরি করে না।",
+      "B": "Hypothalamus GHRH ও somatostatin দিয়ে GH নিঃসরণ নিয়ন্ত্রণ করে, কিন্তু GH নিজে তৈরি করে anterior pituitary।",
+      "C": "Adrenal gland cortisol/adrenalineসহ হরমোন তৈরি করে; GH নয়।",
+      "D": "Pituitary-র anterior lobe GH তৈরি ও নিঃসরণ করে।"
+    }
   },
   {
     "id": "bio_168",
@@ -14934,9 +15096,15 @@
       "D": "লেসিথিন (Lecithin)"
     },
     "correctAnswer": "D",
-    "explanation": "লেসিথিন হলো একটি অত্যন্ত গুরুত্বপূর্ণ যৌগিক ফসফোলিপিড।",
+    "explanation": "Lecithin (phosphatidylcholine) একটি phospholipid; এতে glycerol backbone, fatty acid, phosphate ও choline থাকে এবং cell membrane-এ গুরুত্বপূর্ণ।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Cutin উদ্ভিদের epidermis-এ cuticle গঠনের hydrophobic polyester; phospholipid নয়।",
+      "B": "Terpene isoprenoid শ্রেণির যৌগ; phospholipid নয়।",
+      "C": "Suberin উদ্ভিদের cork/endodermis-এ জলরোধী polymer; phospholipid নয়।",
+      "D": "Lecithin হলো phosphatidylcholine, একটি প্রধান membrane phospholipid।"
+    }
   },
   {
     "id": "bio_169",
@@ -14950,9 +15118,15 @@
       "D": "ন্যানো টেকনোলজি (Nanotechnology)"
     },
     "correctAnswer": "C",
-    "explanation": "রিকম্বিনেন্ট ডিএনএ প্রযুক্তির মাধ্যমে ই-কোলাই ব্যাকটেরিয়া ব্যবহার করে বাণিজ্যিক ইনসুলিন তৈরি করা হয়।",
+    "explanation": "Recombinant DNA technology-তে মানব insulin gene-সংশ্লিষ্ট DNA ব্যাকটেরিয়া/ইস্টে প্রকাশ করিয়ে চিকিৎসায় ব্যবহৃত insulin উৎপাদন করা যায়।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "optionExplanations": {
+      "A": "Tissue culture উদ্ভিদ/কোষ বৃদ্ধি ও বংশবিস্তারে ব্যবহৃত; বাণিজ্যিক human insulin উৎপাদনের মূল প্রযুক্তি নয়।",
+      "B": "Explant culture হলো tissue culture-এর একটি পদ্ধতি; insulin gene expression-এর প্রযুক্তি নয়।",
+      "C": "Recombinant DNA technology-তে insulin gene উপযুক্ত host-এ প্রবেশ করিয়ে insulin উৎপাদন করা হয়।",
+      "D": "Nanotechnology insulin উৎপাদনের মূল জৈবপ্রযুক্তিগত পদ্ধতি নয়।"
+    }
   },
   {
     "id": "bio_170",
@@ -14966,9 +15140,15 @@
       "D": "Enzyme"
     },
     "correctAnswer": "B",
-    "explanation": "রাইবোজোম নিউক্লিওলাসে তৈরি হয়; গলগি বডি রাইবোজোম সংশ্লেষ করে না।",
+    "explanation": "Golgi complex প্রোটিন/লিপিড পরিবর্তন, বাছাই ও প্যাকেজ করে; lysosome গঠনে ভূমিকা রাখে, কিন্তু sperm বা ribosome তৈরি করে না। প্রশ্নে 'সংশ্লেষ করে না' একাধিক উত্তরযোগ্য হতে পারে, কারণ Golgi sperm-ও সংশ্লেষ করে না।",
     "source": "Medical Admission Test 2020-21",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "optionExplanations": {
+      "A": "Sperm কোষ spermatogenesis-এর মাধ্যমে testis-এ তৈরি হয়; Golgi একে সংশ্লেষ করে না।",
+      "B": "Ribosome rRNA ও প্রোটিন দিয়ে nucleolus-এ assembly হয়; Golgi ribosome তৈরি করে না।",
+      "C": "Lysosome-এর enzyme-গুলো RER-এ তৈরি হয়ে Golgi-তে modify/package হয়; Golgi lysosome formation-এ ভূমিকা রাখে।",
+      "D": "Golgi enzyme/protein সংশ্লেষ করে না—সংশ্লেষণ ribosome/RER-এ হয়; Golgi modification ও packaging করে। তাই প্রশ্নে একাধিক বিকল্প ভুল, answer-key একক নয়।"
+    }
   },
   {
     "id": "bio_171",
