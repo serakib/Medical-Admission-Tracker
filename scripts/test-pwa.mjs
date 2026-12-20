@@ -140,6 +140,7 @@ assert.match(app, /runSection\('question-bank'/);
 assert.match(app, /runSection\('other'/);
 assert.match(app, /medical-sections-ready/);
 assert.match(app, /medical-section-status/);
+assert.match(app, /timeoutMs = 16000/, 'A failed startup section must not hold the whole offline app behind the splash indefinitely.');
 assert.match(app, /requiredServices = \['MedGlobalLeague', 'MedStudentFriends', 'MedStudentProfile', 'MedActivityNotifications'\]/);
 assert.match(app, /__initialProfileLoadError/);
 assert.match(app, /Live leaderboard data could not be verified/);
