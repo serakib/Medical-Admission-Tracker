@@ -773,6 +773,15 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
         var minimumDisplayMs=700;
+        var silentRouteRefresh=false;
+        try {
+          silentRouteRefresh=sessionStorage.getItem('mat-silent-route-refresh')==='1';
+          if(silentRouteRefresh)sessionStorage.removeItem('mat-silent-route-refresh');
+        } catch (_) {}
+        if(silentRouteRefresh&&overlay){
+          overlay.remove();
+          overlay=null;
+        }
         var startedAt=Date.now();
         var finished=false;
         var finishTimer=0;
