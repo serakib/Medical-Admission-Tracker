@@ -767,6 +767,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
   </a>
   <nav class="mat-header-nav" aria-label="Main sections">
     <button class="mat-header-link" type="button" data-mat-header-home onclick="window.app.showView('home');matCloseHeaderMenus()"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Dashboard</span></button>
+    <button class="mat-header-link" type="button" onclick="window.location.href='./study/'"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Study</span></button>
     <button class="mat-header-link" type="button" data-mat-menu-trigger="preparation" aria-expanded="false" aria-controls="mat-menu-preparation"><span class="mat-header-index">01</span><span>Preparation</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
     <button class="mat-header-link" type="button" data-mat-menu-trigger="exams" aria-expanded="false" aria-controls="mat-menu-exams"><span class="mat-header-index">02</span><span>Exams</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
     <button class="mat-header-link" type="button" data-mat-menu-trigger="community" aria-expanded="false" aria-controls="mat-menu-community"><span class="mat-header-index">03</span><span>Community</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
@@ -950,6 +951,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
       <div class="sidebar-head"><div class="sidebar-brand" onclick="window.app.showView('home');closeAppSidebar()"><span class="sidebar-brand-icon"><i class="fa-solid fa-stethoscope"></i></span><span><strong>Medical Admission</strong><small>Admission Preparation</small></span></div><button id="sidebar-collapse-toggle" class="sidebar-collapse-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar" onclick="event.stopPropagation();toggleAppSidebarCollapse()"><i class="fa-solid fa-angles-left"></i></button></div>
       <nav class="sidebar-nav">
         <button data-nav-view="home" onclick="window.app.showView('home');closeAppSidebar()" type="button" aria-label="Open Dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></button>
+        <button type="button" onclick="window.location.href='./study/';closeAppSidebar()"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Study Hub</span></button>
         <button data-nav-view="question-bank" onclick="window.app.openQuestionBank('view');closeAppSidebar()" type="button"><i class="fa-solid fa-book-medical"></i><span>Question Bank</span></button>
         <button data-nav-view="practice" onclick="window.app.openPracticeBrowser();closeAppSidebar()" type="button"><i class="fa-solid fa-bullseye"></i><span>Practice</span></button>
         <button data-nav-view="setup" onclick="window.app.setupExamQuick('model');closeAppSidebar()" type="button"><i class="fa-solid fa-clipboard-check"></i><span>Model Test</span></button>
@@ -2885,7 +2887,7 @@ main > .view-section.hidden { display: none !important; }
 <script src="./js/avatar/avataaars-local-definition.js?v=local-svg-renderer-20261111-1"></script>
 <script src="./js/avatar/avatar-creator-extended.js?v=avatar-best-face-body-type-20261218-1"></script>
 <script type="module" src="./js/features/student-ai.js?v=instant-response-20261219-1"></script>
-<script type="module" src="./js/vendor/app.bundle.js?v=separate-admission-banks-20261220-1"></script>
+<script type="module" src="./js/vendor/app.bundle.js?v=study-url-routing-20261220-1"></script>
 <script type="module" src="./js/integrations/integrated-features.js?v=question-year-exact-filter-20261219-1"></script>
 <script src="./js/avatar/avatar-profile-modal.js?v=single-source-ui-icons-20261111-1" defer></script>
 <script src="./js/features/final-trophy-practice.js?v=immortal-single-rank-20261101-1" defer></script>
@@ -2894,7 +2896,7 @@ main > .view-section.hidden { display: none !important; }
 <script type="module" src="./js/integrations/leaderboard-experience.js?v=gold-subscriber-avatar-frame-20261219-1"></script>
 <script src="./js/features/dashboard-rp-streak-shortcuts.js?v=visitor-history-scope-20261111-1" defer></script>
     <script src="./js/features/practice-history.js?v=visitor-history-scope-20261111-1" defer></script>
-<script src="./js/features/study-command-center.js?v=personal-study-command-center-20261216-1" defer></script>
+<script src="./js/features/study-command-center.js?v=study-hub-anchor-20261220-1" defer></script>
     <script src="./js/features/account-slideshow.js?v=popup-fullscreen-20261101-1" defer></script>
     <script src="./js/features/activity-notifications.js?v=friend-request-notifications-20261218-2" defer></script>
 
