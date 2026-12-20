@@ -1,3 +1,3 @@
-# Keep the existing Preparation menu flow and resolve category deep links to the current MAT app.
-/preparation/admission/medical/ /index.html?mat-view=question-bank&mat-category=medical 200
-/preparation/admission/dhaka-university/a-unit/ /index.html?mat-view=question-bank&mat-category=du-ka 200
+# Serve the existing MAT app shell for its two Preparation category URLs.
+/preparation/admission/medical/ /index.html 200
+/preparation/admission/dhaka-university/a-unit/ /index.html 200
