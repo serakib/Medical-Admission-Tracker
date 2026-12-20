@@ -87,7 +87,7 @@ assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v34/);
+assert.match(worker, /shell-v35/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -210,7 +210,7 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v34'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v35'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.ok(app.includes("this.setPreparationRoute(route, 'question-bank', item.id)"),
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -237,6 +237,28 @@ for (const routeFile of preparationRouteFiles) {
   assert.ok(routeFile.includes("fetch(appBase + 'index.html'"), 'Every Preparation menu route must load the existing app shell directly.');
   assert.ok(routeFile.includes('document.write(appHtml)'), 'Every Preparation menu route must preserve its requested URL.');
 }
+const appSectionRoutes = [
+  ['/exams/model-tests/', "action: 'model-test'"],
+  ['/exams/previous-year-questions/', "action: 'previous'"],
+  ['/community/discussions/', "feature: 'Discussions'"],
+  ['/community/refer-earn/', "feature: 'Refer & Earn'"],
+  ['/community/leaderboard/', "action: 'leaderboard'"],
+  ['/community/notifications/', "action: 'notifications'"],
+  ['/more/exchange/', "view: 'exchange'"],
+  ['/more/rewards/', "feature: 'Rewards'"],
+  ['/more/redemption-center/', "view: 'redemption-center'"],
+  ['/more/feedback/', "action: 'feedback'"],
+  ['/more/contact/', "action: 'contact'"],
+  ['/more/admin-management/', "action: 'admin-management'"]
+];
+for (const [route, behavior] of appSectionRoutes) {
+  assert.ok(app.includes(route), 'App must recognise section route ' + route);
+  assert.ok(redirects.includes(route + ' /index.html 200'), 'Section route must resolve directly: ' + route);
+  assert.ok(worker.includes("'" + '.' + route + "'"), 'Section route must be precached: ' + route);
+  assert.ok(app.includes(behavior), 'Section route must restore the correct destination: ' + route);
+}
+assert.match(app, /navigateAppRoute\\(path, route\\)/, 'Section navigation must share seamless route refresh behavior.');
+assert.match(app, /activateAppRoute\\(preparationPathRoute\\)/, 'Direct section URLs must open their matching app view.');
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
 assert.match(app, /sessionStorage\.setItem\('mat-silent-route-refresh', '1'\)[\s\S]*?window\.location\.reload\(\)/, 'Every real Preparation URL change must refresh once without replaying the entry loader.');
 assert.match(html, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the main page.');
