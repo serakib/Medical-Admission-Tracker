@@ -879,19 +879,19 @@ class MedicalExamApp {
             const count=this.questionBank.filter(q=>q.year===year&&q.isPreviousYear&&this.getQuestionCategory(q)===this.previousCategory).length;
             const button=document.createElement('button');
             button.type='button';
-            button.className='p-4 text-right rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm';
+            button.className='previous-year-card text-right rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm';
             button.addEventListener('click',()=>this.selectPreviousYear(year));
 
             const eyebrow=document.createElement('div');
-            eyebrow.className='text-xs text-gray-500';
+            eyebrow.className='previous-year-card__eyebrow text-[10px] text-gray-500';
             eyebrow.textContent='Previous Year';
 
             const heading=document.createElement('div');
-            heading.className='text-xl font-extrabold text-gray-900 dark:text-white mt-1';
+            heading.className='previous-year-card__year text-base font-extrabold text-gray-900 dark:text-white';
             heading.textContent=String(year);
 
             const countLabel=document.createElement('div');
-            countLabel.className='text-xs text-medical-600 mt-1';
+            countLabel.className='previous-year-card__count text-[10px] text-medical-600';
             countLabel.textContent=this.t(`${count} questions`,`${count}টি প্রশ্ন`);
 
             button.append(eyebrow,heading,countLabel);
