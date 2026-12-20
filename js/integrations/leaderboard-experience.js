@@ -218,9 +218,9 @@
       renderRequestPanel(document.querySelector('[data-leaderboard-period="friends"]')?.getAttribute('aria-selected') === 'true');
       if (activePublicProfile && String(activePublicProfile.userId || activePublicProfile.uid || '') === id) {
         renderRelationshipActions(activePublicProfile);
-        setStatus('Friend request আছে, কিন্তু API request ID দিচ্ছে না। Apps Script backend deployment পরীক্ষা করতে হবে।', true);
+        setStatus('Friend request আছে, কিন্তু API request ID দিচ্ছে না। Supabase backend response পরীক্ষা করতে হবে।', true);
       }
-      setFriendPanelStatus('Friend request pending থাকতে পারে, কিন্তু API request ID দিচ্ছে না। Apps Script backend deployment পরীক্ষা করুন।', true);
+      setFriendPanelStatus('Friend request pending থাকতে পারে, কিন্তু API request ID দিচ্ছে না। Supabase backend response পরীক্ষা করুন।', true);
       if (window.MedGlobalLeague && typeof window.MedGlobalLeague.refreshFriendDirectory === 'function') {
         window.MedGlobalLeague.refreshFriendDirectory();
       }
@@ -277,7 +277,7 @@
   const errorMessage = error => {
     const message = String(error?.message || error || '').trim();
     if (/registered account/i.test(message)) {
-      return 'Live Apps Script-এ এখনও registered-only Friends code চলছে। Latest Medical_Admission_Tracker_Backend.gs deploy করুন।';
+      return 'Supabase Friends service এখনও এই account-এর জন্য সাড়া দেয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।';
     }
     if (/authentication required|token|guest session expired|invalid guest/i.test(message)) {
       return 'Friend session verify হয়নি। পেজ refresh করুন; guest session আবার তৈরি না হলে নতুন guest session চালু করুন।';
@@ -287,7 +287,7 @@
       return 'Friends API request browser থেকে সম্পন্ন হয়নি (network/CORS/redirect সমস্যা)। API deployment access ও Web App response পরীক্ষা করুন।';
     }
     if (/did not return json|not json|unexpected token|html/i.test(message)) {
-      return 'Friends API JSON response দেয়নি। দেওয়া URL-এ latest Apps Script Web App version deploy আছে কি না পরীক্ষা করুন।';
+      return 'Friends API JSON response দেয়নি। Supabase response পরীক্ষা করুন।';
     }
     if (/unknown action|unsupported action|not implemented|action .*not found/i.test(message)) {
       return 'Supabase backend-এ Friends action পাওয়া যায়নি: ' + message.slice(0, 180);
@@ -295,7 +295,7 @@
     if (message && message !== '[object Object]') {
       return 'Friends sync failed: ' + message.slice(0, 220);
     }
-    return 'Friends sync ব্যর্থ হয়েছে। Browser console-এ [Friends] error এবং Apps Script Executions log দেখুন।';
+    return 'Friends sync ব্যর্থ হয়েছে। Browser console-এ [Friends] error দেখুন।';
   };
   const canManageFriends = () => {
     if (!userId()) return false;
