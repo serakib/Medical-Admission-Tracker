@@ -22,4 +22,10 @@ for(const [id,a] of Object.entries(expected))assert.equal(session.find(q=>q.id==
 assert.equal(session.find(q=>q.id==='gk_079')?.options?.C,'দায়িত্ববান');
 const app=fs.readFileSync(path.join(root,'js/app.js'),'utf8'),styles=fs.readFileSync(path.join(root,'css/style.css'),'utf8');
 assert.ok(app.includes('q.preparationNote'));assert.ok(app.includes('mat-option-analysis__prep'));assert.ok(styles.includes('.mat-option-analysis__prep'));
+
+assert.match(app,/const correctIndex = Number\\.isInteger\\(q\\?\\.answer\\)[\\s\\S]*?filter\\(\\(\\{ index \\}\\) => index !== correctIndex\\)/,
+ 'Option analysis must omit the correct option because the main explanation already covers it.');
+assert.ok(app.includes('ভুল তিনটি Option-এর ব্যাখ্যা'));
+assert.ok(app.includes('প্রতিটি ভুল Option কেন ভুল'));
+
 console.log('[option-preparation] 100 questions, 400 option explanations and 100 revision notes validated.');
