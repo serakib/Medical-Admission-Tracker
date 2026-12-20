@@ -6,7 +6,7 @@
 
   const waitForApp = () => window.app
     ? Promise.resolve()
-    : new Promise(resolve => window.addEventListener('medical-app-instance-ready', resolve, { once: true }));
+    : new Promise(resolve => window.addEventListener('medical-app-ready', resolve, { once: true }));
 
   const waitForPageLoad = () => document.readyState === 'complete'
     ? Promise.resolve()
