@@ -249,8 +249,6 @@ try {
     offlineEntry: window.MAT_OFFLINE_ENTRY === true,
     appExists: Boolean(window.app),
     loaderRuntimeInstalled: Boolean(window.__MATInitialLoaderInstalled),
-    offlineFallbackScheduled: Boolean(window.__MATOfflineLoaderFallbackScheduled),
-    offlineFallbackFired: Boolean(window.__MATOfflineLoaderFallbackFired),
     loaderExists: Boolean(document.getElementById('mat-initial-entry-loader')),
     dashboardNavigationExists: Boolean(document.querySelector('[data-nav-view="home"]')),
     leaderboardReady: typeof window.MedGlobalLeague?.getRanks === 'function',
