@@ -23,6 +23,7 @@ const preparationRouteFiles = [
 const worker = read('service-worker.js');
 const pwaScript = read('js/features/pwa.js');
 const app = read('js/app.js');
+const browserSmokeTest = read('scripts/smoke-test-browser.mjs');
 const tools = read('js/features/system-tools.js');
 const scrollReveal = read('js/features/scroll-reveal.js');
 const styles = read('css/style.css');
@@ -132,6 +133,8 @@ assert.match(html, /medical-initial-data-ready/, 'The initial loader must report
 assert.match(offline, /Question Bank loading\.\.\./, 'Offline entry must also wait for essential Question Bank data.');
 assert.match(offline, /medical-initial-data-ready/);
 assert.match(app, /questionBankReady = results\[1\]\.status === 'fulfilled'/, 'The initial loader must wait for Question Bank data and expose failure state.');
+assert.match(browserSmokeTest, /splashDurationMs >= 6500/, 'Browser smoke test must allow the deliberately delayed essential Question Bank request to complete before splash exit.');
+assert.match(browserSmokeTest, /questionRequestWasPendingAtSplashExit, false/, 'Browser smoke test must reject splash exit while Question Bank data is still pending.');
 assert.match(app, /document\.readyState === 'complete'/);
 assert.match(tools, /medical-admission-pro-progress-backup/);
 assert.match(tools, /identityFingerprint/);
