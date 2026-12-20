@@ -794,7 +794,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         var status=document.getElementById('mat-entry-loader-status-text');
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
-        var minimumDisplayMs=700, startedAt=Date.now(), finished=false, finishTimer=0, progressTimer=0;
+        var minimumDisplayMs=700, startedAt=Date.now(), finished=false, finishTimer=0, progressTimer=0, startupFailsafeTimer=0;
         var silentRouteRefresh=false, sectionStates=Object.create(null), sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
         try{silentRouteRefresh=sessionStorage.getItem('mat-silent-route-refresh')==='1';if(silentRouteRefresh)sessionStorage.removeItem('mat-silent-route-refresh');}catch(_){}
         if(silentRouteRefresh&&overlay){overlay.remove();overlay=null;}
@@ -822,7 +822,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           var message=failures.length?('Some data could not be verified: '+failures.map(function(k){return sectionNames[k];}).join(', ')):'All essential sections are ready.';
           var remaining=minimumDisplayMs-(Date.now()-startedAt);
           if(remaining>0){if(!finishTimer)finishTimer=window.setTimeout(function(){finishIfSettled(detail);},remaining);return;}
-          finished=true;if(progressTimer)clearInterval(progressTimer);if(finishTimer)clearTimeout(finishTimer);
+          finished=true;if(progressTimer)clearInterval(progressTimer);if(finishTimer)clearTimeout(finishTimer);if(startupFailsafeTimer)clearTimeout(startupFailsafeTimer);
           if(fill)fill.style.width='100%';if(percent)percent.textContent=failures.length?'Check status':'100%';
           if(status)status.textContent=message;
           if(icon)icon.className=failures.length?'fa-solid fa-triangle-exclamation':'fa-solid fa-circle-check';
@@ -835,7 +835,21 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           Object.keys(sectionNames).forEach(function(k){if(!sectionStates[k]||sectionStates[k]==='waiting')setSection(k,'failed','No readiness result was reported.');});
           finishIfSettled(d);
         },{once:true});
-        if(overlay){updateProgress();progressTimer=window.setInterval(updateProgress,180);}
+        if(overlay){
+          updateProgress();
+          progressTimer=window.setInterval(updateProgress,180);
+          // Never let a stalled integration keep the full-screen entry loader forever.
+          // Remaining sections are explicitly marked Failed; unverified cached data is not shown.
+          startupFailsafeTimer=window.setTimeout(function(){
+            if(finished||!overlay)return;
+            Object.keys(sectionNames).forEach(function(k){
+              if(!['ready','failed','na'].includes(sectionStates[k])) {
+                setSection(k,'failed','Startup took too long. Continuing without unverified data.');
+              }
+            });
+            finishIfSettled({success:false,timeout:true});
+          },17000);
+        }
         window.addEventListener('error',function(event){var source=String(event.filename||event.target&&event.target.src||'');if(/app\.bundle\.js|firebase-compat\.js/.test(source)){if(status)status.textContent='Main application failed to load. Please refresh.';if(icon)icon.className='fa-solid fa-triangle-exclamation';}},true);
       })();
     </script>
