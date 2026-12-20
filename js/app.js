@@ -432,11 +432,17 @@ class MedicalExamApp {
             return this.getAccountProgress();
         });
         const otherPromise = runSection('other', async () => {
-            const dependencies = await Promise.all([dashboardPromise, profilePromise]);
-            if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('Core account data could not be verified');
+            const dependencies = await Promise.all([
+                dashboardPromise, profilePromise, leaderboardPromise, notificationsPromise,
+                redemptionPromise, exchangePromise, modelTestPromise, practicePromise
+            ]);
+            if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('One or more required feature services could not be verified');
             if (!document.getElementById('mat-desktop-header') || !document.getElementById('app-sidebar')) {
                 throw new Error('Core navigation shell is incomplete');
             }
+            const requiredServices = ['MedGlobalLeague', 'MedStudentFriends', 'MedStudentProfile', 'MedActivityNotifications'];
+            const missingServices = requiredServices.filter(name => !window[name]);
+            if (missingServices.length) throw new Error('Feature services not initialized: ' + missingServices.join(', '));
             return true;
         });
         const sectionResults = await Promise.all([
