@@ -164,10 +164,11 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var requestedPeriod = String(payload.period || '').trim().toLowerCase();
     // Route only verified, implemented actions directly to Supabase.
     // All other workflows retain their legacy path until independently migrated.
-    // TEMPORARY SAFETY GATE: mat_students is not yet populated/reconciled.
-    // Keep leaderboard reads on the canonical legacy Students source until
-    // the one-time import is verified; otherwise Supabase returns empty rows.
-    var useSupabaseLeaderboard = false;
+    // Route leaderboard requests through the Edge Function gateway.
+    // Until mat_students is imported and reconciled, the gateway proxies the
+    // canonical legacy Students source with a bounded timeout and circuit breaker.
+    var useSupabaseLeaderboard = (actionName === 'leaderboard' || actionName === 'getleaderboard') &&
+      ['weekly', 'monthly', 'friends'].indexOf(requestedPeriod) !== -1;
     var useSupabasePresence = actionName === 'presenceheartbeat';
     var useSupabaseApi = useSupabaseLeaderboard || useSupabasePresence;
     var endpoint = useSupabaseApi
@@ -192,7 +193,8 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     else if (typeof AbortController !== 'undefined') {
       requestController = new AbortController();
       init.signal = requestController.signal;
-      requestTimeout = setTimeout(function () { requestController.abort(); }, 25000);
+      var requestTimeoutMs = useSupabaseApi ? 12000 : 25000;
+      requestTimeout = setTimeout(function () { requestController.abort(); }, requestTimeoutMs);
     }
     if (method === 'GET') {
       var params = new URLSearchParams();
@@ -215,7 +217,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       response = await fetch(url, init);
     } catch (error) {
       if (requestTimeout) clearTimeout(requestTimeout);
-      if (error && error.name === 'AbortError') throw new Error('Medical API response নিতে ১ মিনিটের বেশি সময় লাগছে। Internet connection ও Apps Script deployment পরীক্ষা করে আবার চেষ্টা করুন।');
+      if (error && error.name === 'AbortError') throw new Error('Server response নিতে সময় শেষ হয়েছে। আবার চেষ্টা করুন।');
       throw new Error(apiErrorMessage(error));
     }
     var body = '';
