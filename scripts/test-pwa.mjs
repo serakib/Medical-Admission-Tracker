@@ -200,7 +200,7 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v23'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v24'/,
   'The navigation fix must activate a fresh shell cache for existing PWA installs.');
 assert.match(worker, /Never substitute the main app shell for a real route such as \/login\//,
   'Service-worker navigation must preserve the dedicated same-origin login route.');
