@@ -3,6 +3,8 @@
 'use strict';
 if(window.__matPromoUIInstalled)return;window.__matPromoUIInstalled=true;
 const $=id=>document.getElementById(id);
+let resolveInitialPromoReady;
+window.MedPromoInitialReady=new Promise(resolve=>{resolveInitialPromoReady=resolve;});
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function copyPromoCode(targetId,button){
  const target=$(targetId),code=String(target&&target.textContent||'').trim();
@@ -915,7 +917,7 @@ function mount(){
   if(adminAccessConfirmed)ensureAdminDashboard();
   // Auth events can fire before this deferred script mounts the promo card.
   // Run the initial status check after the card exists; later auth events still refresh it.
-  window.MedPromoInitialReady=Promise.resolve().then(refresh);
+  Promise.resolve().then(refresh).then(result=>{if(resolveInitialPromoReady)resolveInitialPromoReady(result);});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 window.addEventListener('mat:firebase-auth-ready',()=>{if($('mat-promo-card'))refresh();});
