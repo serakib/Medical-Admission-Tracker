@@ -583,7 +583,7 @@ async function loadAdmin(){
   const premiumSection=$('mat-premium-name-access');
   if(premiumSection&&members.canManage){
    premiumSection.classList.remove('hidden');
-   $('mat-premium-name-list').textContent='Deploy the latest Apps Script backend version to manage subscriber Golden Name access.';
+   $('mat-premium-name-list').textContent='Subscriber Golden Name management is not yet migrated to Supabase.';
   }
   console.warn('[Premium Name] Access management API is not available yet:',error);
  }
@@ -850,7 +850,7 @@ async function loadAdmin(){
   fixedStatus.innerHTML='Master Promo Settings save হচ্ছে <span class="mat-loading-dots" role="img" aria-label="loading"><i>.</i><i>.</i><i>.</i></span>';
   try{
    const saved=await api('adminSaveFixedPromoCode',payload);
-   if(!saved||saved.success!==true||saved.verified!==true)throw new Error('Backend save verify করেনি। Latest Apps Script deployment পরীক্ষা করুন।');
+   if(!saved||saved.success!==true||saved.verified!==true)throw new Error('Backend save verify করেনি। Supabase backend migration status পরীক্ষা করুন।');
    fixedStatus.textContent='✓ Master Promo Code ও সব settings সফলভাবে save হয়েছে।';
    $('mat-admin-message').textContent='Master Admin-only Promo Settings saved successfully.';
    await refresh();
