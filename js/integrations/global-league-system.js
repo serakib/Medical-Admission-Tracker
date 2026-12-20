@@ -2711,14 +2711,14 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         requestTimeoutId = setTimeout(function () {
           requestTimedOut = true;
           if (requestController) requestController.abort();
-          reject(new Error('Leaderboard request timed out after 90 seconds.'));
-        }, 90000);
+          reject(new Error('Leaderboard request timed out after 15 seconds.'));
+        }, 15000);
       });
       var response;
       try {
         response = await Promise.race([leaderboardRequestPromise, leaderboardTimeoutPromise]);
       } catch (requestError) {
-        if (requestTimedOut) throw new Error('Leaderboard request timed out after 90 seconds. Please try again.');
+        if (requestTimedOut) throw new Error('Leaderboard request timed out after 15 seconds. Please try again.');
         throw requestError;
       } finally {
         clearTimeout(requestTimeoutId);
