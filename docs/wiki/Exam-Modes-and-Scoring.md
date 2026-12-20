@@ -53,3 +53,10 @@ Website guideline-এ 100 MCQ, 60 minutes এবং passing score 40-ও প্�
 4. যে Subject-এ দুর্বলতা আছে, সেই Subject-এর practice করো।
 
 Submit সমস্যা হলে একই exam বারবার submit কোরো না। আগে Result, Profile ও Exam History refresh করে দেখো। সমস্যা থাকলে [Bug Report](https://github.com/serakib/Medical-Admission-Tracker/issues/new?template=bug_report.yml) জমা দাও।
+
+
+## Backend submission and historical rewards
+
+Current exam submission requests use the Supabase `mat-api` Edge Function and the `mat_submit_exam` database RPC. Attempt IDs are used for idempotent reward processing, and the backend recalculates RP from submitted correct/wrong counts.
+
+This does not mean historical attempt/reward data has been imported. Old Google Sheets history remains separate until a later identity-preserving reconciliation. PB conversion/settlement is not yet fully migrated to Supabase; see [Points, Ranks & Leaderboards](Points-Ranks-and-Leaderboards) and the [backend action inventory](../backend-action-migration-inventory.md).
