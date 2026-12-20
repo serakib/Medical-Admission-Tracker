@@ -94,6 +94,8 @@ assert.match(worker, /addEventListener\(['"]install['"]/);
 assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
+assert.match(worker, /const isOfflineDocument = requestedUrl\.pathname === new URL\('\.\/offline\.html', self\.registration\.scope\)\.pathname;[\s\S]*?return await fetchAndStore\(cache, request, cacheKey, 'no-cache'\)/,
+  'The dedicated offline entry must refresh from the network when online and use its cached shell when offline.');
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
