@@ -843,7 +843,7 @@ class MedicalExamApp {
         const el=document.getElementById('previous-year-list');
         if(!el) return;
         if(!this.previousCategory) {
-            const categories=[{id:'du-ka',title:'ঢাবি (ক) ইউনিট প্রশ্ন'},{id:'medical',title:'Medical Questions'}];
+            const categories=[{id:'du-ka',title:'ঢাবি (ক) ইউনিট প্রশ্ন'},{id:'medical',title:'মেডিকেল প্রশ্ন'}];
             el.replaceChildren(...categories.map(item=>{
                 const count=this.questionBank.filter(q=>q.isPreviousYear && this.getQuestionCategory(q)===item.id).length;
                 const button=document.createElement('button'); button.type='button';
