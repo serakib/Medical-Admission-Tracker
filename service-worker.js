@@ -19,20 +19,8 @@ const CORE_ASSETS = [
   './data/questions.json',
   './data/du-ka-questions.json',
   './data/question-bank-info.json',
-  './preparation/',
-  './preparation/admission/',
   './preparation/admission/medical/',
-  './preparation/admission/dhaka-university/a-unit/',
-  './preparation/question-bank/',
-  './preparation/previous-year-questions/',
-  './preparation/previous-year-questions/medical/',
-  './preparation/previous-year-questions/dhaka-university-a-unit/',
-  './preparation/practice/',
-  './preparation/model-tests/',
-  './preparation/syllabus/',
-  './preparation/medical-info/',
-  './preparation/personal-study/',
-  './preparation/subjects/'
+  './preparation/admission/dhaka-university/a-unit/'
 ];
 const STATIC_FILE_RE = /\.(?:m?js|css|json|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|otf|avif)$/i;
 const DATA_FILE_RE = /\/data\/(?:questions|du-ka-questions|question-bank-info)\.json$/i;
