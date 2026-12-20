@@ -57,14 +57,14 @@ function MAT_driveSyncPreview() {
   const warnings = [];
   if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
   if (duplicateStudentIds.length) warnings.push('Duplicate Students UserID values found; sync is blocked.');
-  if (duplicateAdminEmails.length) warnings.push('Duplicate PromoAdmins Email values found; sync is blocked.');
-  if (duplicatePremiumIds.length) warnings.push('Duplicate PremiumNameAccess UserID values found; sync is blocked.');
+  if (duplicateAdminEmails.length) warnings.push('Repeated PromoAdmins emails will be collapsed using the latest sheet row.');
+  if (duplicatePremiumIds.length) warnings.push('Repeated PremiumNameAccess UserIDs will be collapsed using the latest sheet row.');
   if (!admins.rows.length && !emptyAdminsConfirmed) warnings.push('PromoAdmins is empty; set MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES only if revoking all non-root admin access is intentional.');
   if (!premium.rows.length && !emptyPremiumConfirmed) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
   const readyToSync = students.rows.length > 0 &&
     !invalidStudents && !invalidAdmins && !invalidPremium &&
-    !duplicateStudentIds.length && !duplicateAdminEmails.length && !duplicatePremiumIds.length &&
-    (admins.rows.length > 0 || emptyAdminsConfirmed) &&
+    !duplicateStudentIds.length &&
+    (MAT_driveSyncLatestBy_(admins.rows, function(r) { return String(r.Email || '').trim().toLowerCase(); }).length > 0 || emptyAdminsConfirmed) &&
     (premium.rows.length > 0 || emptyPremiumConfirmed);
 
   return {
@@ -116,8 +116,8 @@ function MAT_driveSyncNow() {
       return String(r.UserID || '').trim();
     });
     if (duplicateStudentIds.length) throw new Error('Duplicate Students UserID values found: ' + duplicateStudentIds.slice(0, 10).join(', ') + '. No sync was started.');
-    if (duplicateAdminEmails.length) throw new Error('Duplicate PromoAdmins Email values found: ' + duplicateAdminEmails.slice(0, 10).join(', ') + '. No sync was started.');
-    if (duplicatePremiumIds.length) throw new Error('Duplicate PremiumNameAccess UserID values found: ' + duplicatePremiumIds.slice(0, 10).join(', ') + '. No sync was started.');
+    // PromoAdmins and PremiumNameAccess may contain historical repeated keys;
+    // MAT_driveSyncLatestBy_ intentionally keeps the latest row for each key.
 
     const profiles = students.map(MAT_driveSyncProfile_);
     profiles.forEach(function(p) {
