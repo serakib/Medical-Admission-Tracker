@@ -772,46 +772,60 @@ class MedicalExamApp {
 
     getQuestionOptionAnalysisHTML(q) {
         const letters = ['A','B','C','D'];
-        if (!q?.optionExplanations || !letters.every(letter => String(q.optionExplanations[letter] || '').trim())) return '';
-        const mainExplanation = String(q?.explanation_bn || q?.explanation || 'এই প্রশ্নের বিস্তারিত ব্যাখ্যা শিগগিরই যুক্ত করা হবে।');
-        const preparationNote = String(q.preparationNote || '').trim();
+        const mainExplanation = String(
+            q?.explanation_bn || q?.explanation_en || q?.explanation || ''
+        ).trim();
+        if (!mainExplanation) return '';
+
+        const hasCompleteOptionAnalysis = Boolean(q?.optionExplanations) &&
+            letters.every(letter => String(q.optionExplanations[letter] || '').trim());
+
+        const preparationNote = String(q?.preparationNote || '').trim();
         const preparationMarkup = preparationNote && !mainExplanation.includes(preparationNote)
             ? `<aside class="mat-option-analysis__prep"><span>টপিক রিভিশন</span><p>${this.escapeHtml(preparationNote)}</p></aside>`
             : '';
+
         const correctIndex = Number.isInteger(q?.answer)
             ? q.answer
             : letters.indexOf(String(q?.correctAnswer || '').toUpperCase());
-        const rows = (q.options || [])
-            .map((option, index) => ({ option, index }))
-            .filter(({ index }) => index !== correctIndex)
-            .map(({ index }) => {
-                const letter = letters[index];
-                return `<article class="mat-option-analysis__item">
-                    <div class="mat-option-analysis__top">
-                        <span class="mat-option-analysis__letter">${letter}</span>
-                        <span class="mat-option-analysis__choice">${this.escapeHtml(this.getLocalizedOption(q,index))}</span>
+
+        const rows = hasCompleteOptionAnalysis
+            ? (q.options || [])
+                .map((option, index) => ({ option, index }))
+                .filter(({ index }) => index !== correctIndex)
+                .map(({ index }) => {
+                    const letter = letters[index];
+                    return `<article class="mat-option-analysis__item">
+                        <div class="mat-option-analysis__top">
+                            <span class="mat-option-analysis__letter">${letter}</span>
+                            <span class="mat-option-analysis__choice">${this.escapeHtml(this.getLocalizedOption(q,index))}</span>
+                        </div>
+                        <p class="mat-option-analysis__explanation">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
+                    </article>`;
+                }).join('')
+            : '';
+
+        const optionAnalysisMarkup = hasCompleteOptionAnalysis
+            ? `<div class="mat-option-analysis__heading">
+                    <div>
+                        <span class="mat-option-analysis__eyebrow">OPTION ANALYSIS</span>
+                        <h4>ভুল তিনটি Option-এর ব্যাখ্যা</h4>
                     </div>
-                    <p class="mat-option-analysis__explanation">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
-                </article>`;
-            }).join('');
-        return `<section class="mat-option-analysis" aria-label="মূল ব্যাখ্যা ও ভুল তিনটি Option-এর বিশ্লেষণ">
+                </div>
+                <div class="mat-option-analysis__list">${rows}</div>`
+            : '';
+
+        return `<section class="mat-option-analysis" aria-label="${hasCompleteOptionAnalysis ? 'প্রশ্নের ব্যাখ্যা ও ভুল তিনটি Option-এর বিশ্লেষণ' : 'প্রশ্নের ব্যাখ্যা'}">
             <div class="mat-option-analysis__main">
                 <span class="mat-option-analysis__main-label">ব্যাখ্যা</span>
                 <p>${this.escapeHtml(mainExplanation)}</p>
             </div>
             ${preparationMarkup}
-            <div class="mat-option-analysis__heading">
-                <div>
-                    <span class="mat-option-analysis__eyebrow">OPTION ANALYSIS</span>
-                    <h4>ভুল তিনটি Option-এর ব্যাখ্যা</h4>
-                </div>
-                <p>প্রতিটি ভুল Option কেন ভুল—সঙ্গে একই topic-এর গুরুত্বপূর্ণ related facts।</p>
-            </div>
-            <div class="mat-option-analysis__list">${rows}</div>
+            ${optionAnalysisMarkup}
         </section>`;
     }
 
-    renderQuestionIfCurrent(idx){ if(this.examState.currentIndex===idx && this.examActive) this.renderQuestion(); else if(!document.getElementById('view-previous')?.classList.contains('hidden')) this.renderPreviousQuestions(); }
+        renderQuestionIfCurrent(idx){ if(this.examState.currentIndex===idx && this.examActive) this.renderQuestion(); else if(!document.getElementById('view-previous')?.classList.contains('hidden')) this.renderPreviousQuestions(); }
 
     showPreviousYears() { this.showView('previous'); this.renderPreviousYearList(); }
     renderPreviousYearList() {
