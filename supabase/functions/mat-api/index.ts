@@ -3,7 +3,6 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.10.0";
 
 const PROJECT_ID = "medical-admission-pro";
-const LEGACY_API = "https://script.google.com/macros/s/AKfycbz6QTW_MW2cb--RJti96Wv0hQpCOQPZZ8XUpmrBN3W-Nzi1xGuIs-M0TtBmo29_he2ITg/exec";
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
@@ -188,114 +187,6 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
   if (!privateFields) delete out.email;
   return out;
 }
-const LEGACY_REQUEST_TIMEOUT_MS = 6500;
-
-async function fetchLegacy(url: string, init: RequestInit) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), LEGACY_REQUEST_TIMEOUT_MS);
-  try {
-    return await fetch(url, { ...init, signal: controller.signal });
-  } catch (error) {
-    if (controller.signal.aborted) {
-      throw new Error("Legacy Apps Script API timed out after " + LEGACY_REQUEST_TIMEOUT_MS + "ms.");
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-let legacyCircuitFailures = 0;
-let legacyCircuitOpenUntil = 0;
-let legacyCircuitProbeInFlight = false;
-const LEGACY_CIRCUIT_FAILURE_THRESHOLD = 2;
-const LEGACY_CIRCUIT_COOLDOWN_MS = 30000;
-
-function legacyCircuitFailure() {
-  legacyCircuitFailures += 1;
-  if (legacyCircuitFailures >= LEGACY_CIRCUIT_FAILURE_THRESHOLD) {
-    legacyCircuitOpenUntil = Date.now() + LEGACY_CIRCUIT_COOLDOWN_MS;
-  }
-}
-
-function legacyCircuitSuccess() {
-  legacyCircuitFailures = 0;
-  legacyCircuitOpenUntil = 0;
-}
-
-async function legacyFallback(request: Request, payload: Record<string, unknown>, action: string) {
-  const origin = request.headers.get("Origin") || "";
-  const now = Date.now();
-  const halfOpen = legacyCircuitOpenUntil > 0 && now >= legacyCircuitOpenUntil;
-
-  if (legacyCircuitOpenUntil > now) {
-    return json({
-      success: false,
-      error: "Legacy backend is temporarily unavailable. Please retry shortly.",
-      fallback: "legacy-circuit-open",
-      retryAfterSeconds: Math.ceil((legacyCircuitOpenUntil - now) / 1000)
-    }, 503, origin);
-  }
-  if (halfOpen && legacyCircuitProbeInFlight) {
-    return json({
-      success: false,
-      error: "Legacy backend recovery is being checked. Please retry shortly.",
-      fallback: "legacy-circuit-half-open"
-    }, 503, origin);
-  }
-  if (halfOpen) legacyCircuitProbeInFlight = true;
-
-  try {
-    const incoming = new URL(request.url);
-    let upstream = LEGACY_API;
-    let response: Response;
-    if (request.method === "GET") {
-      const params = new URLSearchParams();
-      for (const [key, value] of incoming.searchParams.entries()) params.set(key, value);
-      upstream += "?" + params.toString();
-      response = await fetchLegacy(upstream, {
-        method: "GET",
-        redirect: "follow",
-        headers: { "Accept": "application/json,text/plain,*/*" }
-      });
-    } else {
-      response = await fetchLegacy(upstream, {
-        method: "POST",
-        redirect: "follow",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8",
-          "Accept": "application/json,text/plain,*/*"
-        },
-        body: JSON.stringify(payload)
-      });
-    }
-
-    if (response.status === 429 || response.status >= 500) {
-      legacyCircuitFailure();
-    } else {
-      legacyCircuitSuccess();
-    }
-    return new Response(response.body, {
-      status: response.status,
-      headers: {
-        "Content-Type": response.headers.get("Content-Type") || "application/json",
-        "Cache-Control": "no-store"
-      }
-    });
-  } catch (error) {
-    legacyCircuitFailure();
-    const message = error instanceof Error ? error.message : "Legacy backend request failed.";
-    const status = /timed out after \d+ms/i.test(message) ? 504 : 502;
-    return json({
-      success: false,
-      error: message,
-      fallback: legacyCircuitOpenUntil > Date.now() ? "legacy-circuit-open" : "legacy-unavailable"
-    }, status, origin);
-  } finally {
-    if (halfOpen) legacyCircuitProbeInFlight = false;
-  }
-}
-
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("Origin") || "";
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
@@ -334,20 +225,28 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.4",
+        apiVersion: "2026.12.21.5",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback","bounded-legacy-fallback-timeout","legacy-circuit-breaker","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat"]
       }, healthy ? 200 : 503, origin);
     }
 
     if (action === "leaderboard" || action === "getLeaderboard") {
-      // mat_students is not yet populated/reconciled. Keep every leaderboard
-      // period on the canonical Students source through the bounded gateway.
-      const response = await legacyFallback(request,payload,action);
-      const body = await response.text();
-      return new Response(body,{status:response.status,headers:{"Content-Type":response.headers.get("Content-Type") || "application/json","Cache-Control":"no-store",...cors(origin)}});
+      const period = String(payload.period || "monthly").toLowerCase();
+      const parseIds = (value: unknown) => Array.isArray(value)
+        ? value.map(v=>String(v||"").trim()).filter(Boolean).slice(0,500)
+        : String(value||"").split(",").map(v=>v.trim()).filter(Boolean).slice(0,500);
+      const userIds = parseIds(payload.userIds || payload.ids);
+      const includeUserIds = parseIds(payload.includeUserIds || payload.includeIds);
+      const { data, error } = await supabase.rpc("mat_get_leaderboard", {
+        p_period: period === "weekly" ? "weekly" : "monthly",
+        p_user_ids: userIds.length ? userIds : null,
+        p_include_user_ids: includeUserIds.length ? includeUserIds : null
+      });
+      if (error) throw error;
+      return json(data,200,origin);
     }
 
     if (action === "presenceHeartbeat") {
@@ -475,10 +374,15 @@ Deno.serve(async (request: Request) => {
       return json(reward,200,origin);
     }
 
-    // Keep not-yet-migrated features working against their existing authoritative API.
-    const response = await legacyFallback(request,payload,action);
-    const body = await response.text();
-    return new Response(body,{status:response.status,headers:{"Content-Type":response.headers.get("Content-Type") || "application/json", "Cache-Control":"no-store",...cors(origin)}});
+    // Never proxy website traffic to Apps Script. Historical records can be
+    // imported separately; unsupported actions fail fast instead of hanging
+    // the whole website on a quota-limited legacy service.
+    return json({
+      success:false,
+      error:"This feature is not yet migrated to the Supabase backend.",
+      code:"FEATURE_NOT_MIGRATED",
+      action
+    },501,origin);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unexpected backend error.";
     const status = /timed out after \d+ms/i.test(message) ? 504 : 400;
