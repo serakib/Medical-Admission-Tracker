@@ -16,8 +16,10 @@ assert.match(config, /window\.MED_LEADERBOARD_API_URL\s*=\s*'https:\/\/script\.g
 assert.match(config, /window\.MED_SUPABASE_API_URL\s*=\s*'https:\/\/[^']+\/functions\/v1\/mat-api'/,
   'The Supabase Edge Function URL must remain configured.');
 
-assert.match(adapter, /var useSupabaseLeaderboard\s*=\s*\(actionName === 'leaderboard' \|\| actionName === 'getleaderboard'\) &&\s*requestedPeriod !== 'friends';/,
-  'Only non-Friends leaderboard reads are selected for direct Supabase routing.');
+assert.match(adapter, /var useSupabaseLeaderboard\s*=\s*false;/,
+  'Leaderboard reads must remain on the canonical legacy source until mat_students import is verified.');
+assert.match(adapter, /TEMPORARY SAFETY GATE: mat_students is not yet populated\/reconciled/,
+  'The temporary leaderboard safety gate must document its removal condition.');
 assert.match(adapter, /var useSupabasePresence\s*=\s*actionName === 'presenceheartbeat';/,
   'Presence heartbeat must use the direct Supabase route.');
 assert.match(adapter, /var useSupabaseApi\s*=\s*useSupabaseLeaderboard \|\| useSupabasePresence;/,
