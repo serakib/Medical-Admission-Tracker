@@ -77,7 +77,7 @@ assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v26/);
+assert.match(worker, /shell-v27/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -200,35 +200,35 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v26'/,
-  'The Study URL history fix must activate a fresh shell cache for existing PWA installs.');
-assert.match(app, /history\.pushState\(\{ app: true, matStudyRoute: true, view: 'question-bank', category: item\.id \}/,
-  'Selecting a Question Bank category must update the URL to its matching Study route.');
-assert.match(app, /window\.addEventListener\('popstate', event =>[\s\S]*?state\.matStudyRoute[\s\S]*?this\.renderQuestionBank\(\)/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v27'/,
+  'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
+assert.match(app, /history\.pushState\(\{ app: true, matPreparationRoute: true, view: 'question-bank', category: item\.id \}/,
+  'Selecting a Question Bank category must update the URL to its matching Preparation route.');
+assert.match(app, /window\.addEventListener\('popstate', event =>[\s\S]*?state\.matPreparationRoute[\s\S]*?this\.renderQuestionBank\(\)/,
   'Browser Back and Forward must restore the selected Question Bank category and view.');
 for (const route of [
-  './study/',
-  './study/admission/',
-  './study/admission/medical/',
-  './study/admission/dhaka-university/a-unit/',
-  './study/question-bank/',
-  './study/previous-year-questions/',
-  './study/previous-year-questions/medical/',
-  './study/previous-year-questions/dhaka-university-a-unit/',
-  './study/practice/',
-  './study/model-tests/',
-  './study/syllabus/',
-  './study/medical-info/',
-  './study/personal-study/',
-  './study/subjects/'
+  './preparation/',
+  './preparation/admission/',
+  './preparation/admission/medical/',
+  './preparation/admission/dhaka-university/a-unit/',
+  './preparation/question-bank/',
+  './preparation/previous-year-questions/',
+  './preparation/previous-year-questions/medical/',
+  './preparation/previous-year-questions/dhaka-university-a-unit/',
+  './preparation/practice/',
+  './preparation/model-tests/',
+  './preparation/syllabus/',
+  './preparation/medical-info/',
+  './preparation/personal-study/',
+  './preparation/subjects/'
 ]) {
-  assert.ok(worker.includes("'" + route + "'"), 'Study route must be precached for offline navigation: ' + route);
+  assert.ok(worker.includes("'" + route + "'"), 'Preparation route must be precached for offline navigation: ' + route);
 }
 assert.match(worker, /url\.pathname\.endsWith\('\/'\)/,
   'Service worker must treat directory-style Study URLs as app documents.');
-assert.ok(app.includes('Deep links from the public Study pages'), 'Main app must support Study Hub deep links.');
-assert.ok(!html.includes("window.location.href='./study/'"), 'Study URL routing must not add a visible Study item to the main app.');
-assert.ok(!offline.includes("window.location.href='./study/'"), 'Study URL routing must not add a visible Study item to the offline app.');
+assert.ok(app.includes('Deep links from the public Preparation pages'), 'Main app must support Preparation routes deep links.');
+assert.ok(!html.includes("window.location.href='./preparation/'"), 'Study URL routing must not add a visible Study item to the main app.');
+assert.ok(!offline.includes("window.location.href='./preparation/'"), 'Study URL routing must not add a visible Study item to the offline app.');
 assert.match(worker, /Never substitute the main app shell for a real route such as \/login\//,
   'Service-worker navigation must preserve the dedicated same-origin login route.');
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
