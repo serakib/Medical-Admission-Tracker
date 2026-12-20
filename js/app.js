@@ -113,10 +113,10 @@ class MedicalExamApp {
             }
             const state = event.state && typeof event.state === 'object' ? event.state : {};
             const snapshot = state.matAppSnapshot;
-            const category = state.matStudyRoute && ['medical', 'du-ka'].includes(state.category)
+            const category = state.matPreparationRoute && ['medical', 'du-ka'].includes(state.category)
                 ? state.category
                 : snapshot && ['medical', 'du-ka'].includes(snapshot.bankCategory) ? snapshot.bankCategory : null;
-            if (state.matStudyRoute || snapshot?.view === 'question-bank') {
+            if (state.matPreparationRoute || snapshot?.view === 'question-bank') {
                 this.openQuestionBank('view');
                 const restore = () => {
                     if (!this.questionsLoaded) return;
@@ -163,7 +163,7 @@ class MedicalExamApp {
             throw error;
         });
 
-        // Deep links from the public Study pages open the existing MAT views.
+        // Deep links from the public Preparation pages open the existing MAT views.
         // Only the two categories already present in Question Bank are accepted.
         const studyRoute = new URLSearchParams(window.location.search);
         const studyView = studyRoute.get('mat-view');
@@ -1191,9 +1191,9 @@ class MedicalExamApp {
                     }
                 }, '', window.location.href);
                 const route = item.id === 'medical'
-                    ? '/study/admission/medical/'
-                    : '/study/admission/dhaka-university/a-unit/';
-                history.pushState({ app: true, matStudyRoute: true, view: 'question-bank', category: item.id }, '', route);
+                    ? '/preparation/admission/medical/'
+                    : '/preparation/admission/dhaka-university/a-unit/';
+                history.pushState({ app: true, matPreparationRoute: true, view: 'question-bank', category: item.id }, '', route);
                 this.bankCategory=item.id;this.bankSubject='all';this.bankYear='all';this.updateQuestionBankFilters();picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();
             });}
             const heading=document.createElement('div'); heading.className='text-base sm:text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
