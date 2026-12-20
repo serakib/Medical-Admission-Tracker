@@ -411,7 +411,7 @@ class MedicalExamApp {
                 throw new Error('Live leaderboard data could not be verified');
             }
             return result;
-        });
+        }, 30000);
         const profilePromise = runSection('profile', async () => {
             await authReadyPromise;
             if (!this.authStateResolved) throw new Error('Authentication/profile state was not resolved');
@@ -423,7 +423,7 @@ class MedicalExamApp {
             const notifications = window.MedActivityNotifications;
             if (!notifications || typeof notifications.refresh !== 'function') throw new Error('Notifications service did not initialize');
             return notifications.refresh();
-        });
+        }, 30000);
         const redemptionPromise = runSection('redemption', async () => {
             const initialPromoReady = window.MedPromoInitialReady || new Promise(resolve => {
                 window.addEventListener('mat-promo-initial-ready', event => resolve(event.detail || { success: false }), { once: true });
@@ -431,7 +431,7 @@ class MedicalExamApp {
             const result = await initialPromoReady;
             if (result?.success === false) throw new Error(result.error || 'Redemption Center data could not be verified');
             return result;
-        });
+        }, 30000);
         const studyPromise = questionPromise.then(result => {
             if (result?.__initialLoadFailed) throw result.error || new Error('Question Bank unavailable');
             this.updateSetupUI();
@@ -446,7 +446,7 @@ class MedicalExamApp {
             if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('Account data could not be verified for Exchange');
             if (this.getLocalIdentityKey() === 'visitor') return { __notApplicable: true, message: 'Sign in to load account-specific exchange balance' };
             return this.getAccountProgress();
-        });
+        }, 50000);
         const otherPromise = runSection('other', async () => {
             const dependencies = await Promise.all([
                 dashboardPromise, profilePromise, leaderboardPromise, notificationsPromise,
@@ -471,7 +471,7 @@ class MedicalExamApp {
                     serviceCheckTimer = window.setTimeout(checkServices, 50);
                 };
                 checkServices();
-            });
+            }, 52000);
             try {
                 await withTimeout(servicesPromise, 'Other Features', 20000);
             } finally {
