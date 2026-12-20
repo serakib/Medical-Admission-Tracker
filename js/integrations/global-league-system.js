@@ -162,16 +162,17 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     options = options || {};
     var actionName = String(payload.action || '').trim().toLowerCase();
     var requestedPeriod = String(payload.period || '').trim().toLowerCase();
-    // Public Monthly/Weekly leaderboard reads use Supabase directly. Keep legacy
-    // account, profile, friend and write operations on their existing API until
-    // each workflow has been migrated and verified independently.
+    // Route only verified, implemented actions directly to Supabase.
+    // All other workflows retain their legacy path until independently migrated.
     var useSupabaseLeaderboard = (actionName === 'leaderboard' || actionName === 'getleaderboard') &&
       requestedPeriod !== 'friends';
-    var endpoint = useSupabaseLeaderboard
+    var useSupabasePresence = actionName === 'presenceheartbeat';
+    var useSupabaseApi = useSupabaseLeaderboard || useSupabasePresence;
+    var endpoint = useSupabaseApi
       ? String(window.MED_SUPABASE_API_URL || '').trim()
       : API_URL();
-    if (!endpoint) throw new Error(useSupabaseLeaderboard
-      ? 'Supabase leaderboard backend URL is not configured.'
+    if (!endpoint) throw new Error(useSupabaseApi
+      ? 'Supabase backend URL is not configured.'
       : 'Medical Sheets API URL is not configured.');
     var method = String(options.method || 'POST').toUpperCase();
     var url = endpoint;
@@ -226,7 +227,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var data;
     try { data = JSON.parse(body); }
     catch (_) {
-      throw new Error((useSupabaseLeaderboard ? 'Supabase leaderboard backend' : 'Medical API') + ' did not return JSON (HTTP ' + response.status + ').');
+      throw new Error((useSupabaseApi ? 'Supabase backend' : 'Medical API') + ' did not return JSON (HTTP ' + response.status + ').');
     }
     if (!response.ok) throw new Error(data.error || data.message || ('Medical API HTTP ' + response.status));
     if (data && data.success === false) throw new Error(data.error || data.message || 'Medical API request failed.');
