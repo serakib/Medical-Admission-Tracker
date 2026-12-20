@@ -125,7 +125,7 @@ assert.match(app, /startBackgroundQuestionRefresh/);
 assert.match(app, /refreshQuestionBankInBackground/);
 assert.match(app, /X-MAT-Background-Refresh/);
 assert.match(html, /minimumDisplayMs\s*=\s*700/, 'Startup splash must remain visible briefly after app readiness.');
-assert.match(html, /setInterval\(updateProgress,\s*120\)/);
+assert.match(html, /setInterval\(updateProgress,\s*180\)/);
 assert.match(app, /this\.__initialQuestionBankPromise\s*=\s*this\.loadQuestionBank\(\{ forceNetwork: true \}\)/,
   'Initial Question Bank data must be fetched from the network rather than accepted from an old browser cache.');
 assert.match(app, /runSection\('dashboard'/);
@@ -161,7 +161,7 @@ assert.match(promoUi, /mat-promo-initial-ready/,
   'Redemption Center must signal the actual initial promo-data request result.');
 assert.match(browserSmokeTest, /splashDurationMs >= 6500/, 'Browser smoke test must allow the deliberately delayed essential Question Bank request to complete before splash exit.');
 assert.match(browserSmokeTest, /questionRequestWasPendingAtSplashExit, false/, 'Browser smoke test must reject splash exit while Question Bank data is still pending.');
-assert.match(app, /document\.readyState === 'complete'/);
+assert.match(app, /medical-sections-ready/);
 assert.match(tools, /medical-admission-pro-progress-backup/);
 assert.match(tools, /identityFingerprint/);
 assert.match(tools, /med_history_/);
