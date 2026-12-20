@@ -22,9 +22,9 @@ assert.ok(categoryMethod.includes("return 'medical';") && categoryMethod.include
   'Admission category resolution must explicitly recognize Medical and DU metadata.');
 assert.ok(!categoryMethod.includes('unit\\\\s*'),
   'A generic Unit A phrase must never classify Medical questions as DU.');
-assert.match(app, /q\\.year===this\\.previousSelectedYear&&q\\.isPreviousYear&&\\(!this\\.previousCategory\\|\\|this\\.getQuestionCategory\\(q\\)===this\\.previousCategory\\)/,
+assert.ok(app.includes('q=>q.year===this.previousSelectedYear&&q.isPreviousYear&&(!this.previousCategory||this.getQuestionCategory(q)===this.previousCategory)'),
   'The selected Previous Year category must constrain the displayed paper.');
-assert.match(app, /q\\.year === selectedYear && q\\.isPreviousYear && \\(!this\\.previousCategory \\|\\| this\\.getQuestionCategory\\(q\\) === this\\.previousCategory\\)/,
+assert.ok(app.includes('q.year === selectedYear && q.isPreviousYear && (!this.previousCategory || this.getQuestionCategory(q) === this.previousCategory)'),
   'The selected Previous Year category must constrain the quiz question pool.');
 assert.ok(app.includes('renderQuestionBankCategoryPicker()'), 'Question Bank must use a category-first picker.');
 assert.ok(app.includes('updateQuestionBankFilters()'), 'Question Bank filters must be rebuilt for the selected admission category.');
