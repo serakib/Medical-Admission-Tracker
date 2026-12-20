@@ -4,7 +4,7 @@
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v26';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v27';
 const DATA_CACHE = CACHE_PREFIX + 'data-v9';
 const CORE_ASSETS = [
   './',
@@ -19,20 +19,20 @@ const CORE_ASSETS = [
   './data/questions.json',
   './data/du-ka-questions.json',
   './data/question-bank-info.json',
-  './study/',
-  './study/admission/',
-  './study/admission/medical/',
-  './study/admission/dhaka-university/a-unit/',
-  './study/question-bank/',
-  './study/previous-year-questions/',
-  './study/previous-year-questions/medical/',
-  './study/previous-year-questions/dhaka-university-a-unit/',
-  './study/practice/',
-  './study/model-tests/',
-  './study/syllabus/',
-  './study/medical-info/',
-  './study/personal-study/',
-  './study/subjects/'
+  './preparation/',
+  './preparation/admission/',
+  './preparation/admission/medical/',
+  './preparation/admission/dhaka-university/a-unit/',
+  './preparation/question-bank/',
+  './preparation/previous-year-questions/',
+  './preparation/previous-year-questions/medical/',
+  './preparation/previous-year-questions/dhaka-university-a-unit/',
+  './preparation/practice/',
+  './preparation/model-tests/',
+  './preparation/syllabus/',
+  './preparation/medical-info/',
+  './preparation/personal-study/',
+  './preparation/subjects/'
 ];
 const STATIC_FILE_RE = /\.(?:m?js|css|json|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|otf|avif)$/i;
 const DATA_FILE_RE = /\/data\/(?:questions|du-ka-questions|question-bank-info)\.json$/i;
