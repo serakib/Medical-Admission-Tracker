@@ -164,8 +164,10 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var requestedPeriod = String(payload.period || '').trim().toLowerCase();
     // Route only verified, implemented actions directly to Supabase.
     // All other workflows retain their legacy path until independently migrated.
-    var useSupabaseLeaderboard = (actionName === 'leaderboard' || actionName === 'getleaderboard') &&
-      requestedPeriod !== 'friends';
+    // TEMPORARY SAFETY GATE: mat_students is not yet populated/reconciled.
+    // Keep leaderboard reads on the canonical legacy Students source until
+    // the one-time import is verified; otherwise Supabase returns empty rows.
+    var useSupabaseLeaderboard = false;
     var useSupabasePresence = actionName === 'presenceheartbeat';
     var useSupabaseApi = useSupabaseLeaderboard || useSupabasePresence;
     var endpoint = useSupabaseApi
