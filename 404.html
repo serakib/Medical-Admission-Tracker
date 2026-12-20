@@ -852,6 +852,25 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         }
         window.addEventListener('error',function(event){var source=String(event.filename||event.target&&event.target.src||'');if(/app\.bundle\.js|firebase-compat\.js/.test(source)){if(status)status.textContent='Main application failed to load. Please refresh.';if(icon)icon.className='fa-solid fa-triangle-exclamation';}},true);
       })();
+      // Independent recovery guard: even if a feature script prevents the coordinator
+      // from settling, never leave the full-screen loader covering the app indefinitely.
+      window.setTimeout(function(){
+        var stuckLoader=document.getElementById('mat-initial-entry-loader');
+        if(!stuckLoader)return;
+        stuckLoader.querySelectorAll('[data-loader-section]').forEach(function(item){
+          var state=item.querySelector('b');
+          if(!state||['Ready','Failed','N/A'].includes(state.textContent))return;
+          item.classList.remove('is-loading');
+          item.classList.add('is-failed');
+          state.textContent='Failed';
+          item.title='Still loading in background. Unverified data is not displayed.';
+        });
+        var message=document.getElementById('mat-entry-loader-status-text');
+        var icon=document.getElementById('mat-entry-loader-icon');
+        if(message)message.textContent='Some features are still loading in background. Unverified data is hidden.';
+        if(icon)icon.className='fa-solid fa-triangle-exclamation';
+        window.setTimeout(function(){if(stuckLoader.parentNode)stuckLoader.parentNode.removeChild(stuckLoader);},900);
+      },18000);
     </script>
 
     <!-- Desktop navigation inspired by the supplied centered-header reference. -->
