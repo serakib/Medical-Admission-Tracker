@@ -210,6 +210,20 @@ self.addEventListener('fetch', event => {
       const requestedUrl = new URL(request.url);
       const isAppRoot = requestedUrl.pathname === appRootUrl.pathname ||
         requestedUrl.pathname === new URL('./index.html', self.registration.scope).pathname;
+      const isOfflineDocument = requestedUrl.pathname === new URL('./offline.html', self.registration.scope).pathname;
+      // Keep the dedicated offline entry fresh whenever the network is available.
+      // If the network is unavailable, fall back to the last cached offline shell.
+      if (isOfflineDocument) {
+        try {
+          return await fetchAndStore(cache, request, cacheKey, 'no-cache');
+        } catch (_) {
+          const offlineCached = await cache.match(request) || await cache.match(request, { ignoreSearch: true });
+          return offlineCached || new Response('Offline page is not available in this cache yet. Open the main website online once.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
+        }
+      }
       // Never substitute the main app shell for a real route such as /login/.
       // Doing so prevents same-origin Firebase login pages from loading for PWA users.
       const cached = await cache.match(request) || await cache.match(request, { ignoreSearch: true });
