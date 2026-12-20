@@ -857,6 +857,15 @@ class MedicalExamApp {
         const years=[...new Set(this.questionBank.filter(q=>q.year && q.isPreviousYear && this.getQuestionCategory(q)===this.previousCategory).map(q=>q.year))]
             .sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
         const fragment=document.createDocumentFragment();
+        const backButton=document.createElement('button');
+        backButton.type='button'; backButton.className='col-span-full justify-self-start text-sm font-bold text-medical-600 hover:underline';
+        backButton.textContent='← ক্যাটাগরি নির্বাচন';
+        backButton.addEventListener('click',()=>{this.previousCategory=null;this.renderPreviousYearList();});
+        fragment.appendChild(backButton);
+        if (!years.length) {
+            const empty=document.createElement('p'); empty.className='col-span-full rounded-xl border border-dashed border-gray-300 dark:border-gray-700 p-5 text-sm text-gray-500';
+            empty.textContent='এই ক্যাটাগরিতে এখনো কোনো Previous Year প্রশ্ন যোগ করা হয়নি।'; fragment.appendChild(empty);
+        }
         years.forEach(year => {
             const count=this.questionBank.filter(q=>q.year===year&&q.isPreviousYear&&this.getQuestionCategory(q)===this.previousCategory).length;
             const button=document.createElement('button');
@@ -3622,6 +3631,7 @@ window.handleAccountDeletion = function() {
       const selectedCount = modelCounts.includes(Number(count)) ? Number(count) : 50;
       this.setup.questionsCount = selectedCount;
       this.setup.durationMins = durationFor(selectedCount, 0.6);
+      this.setup.examCategory = this.setup.examCategory || 'both';
       this.setup.subject = 'all';
       const subjectSelect = document.getElementById('setup-subject');
       if (subjectSelect) subjectSelect.value = 'all';
@@ -3643,6 +3653,10 @@ window.handleAccountDeletion = function() {
     const subtitle = document.getElementById('setup-subtitle');
     const countLabel = document.getElementById('setup-question-count-label');
     const note = document.getElementById('model-test-fixed-note');
+    const modelCategoryArea = document.getElementById('model-category-area');
+    const modelCategorySelect = document.getElementById('setup-model-category');
+    if (modelCategoryArea) modelCategoryArea.classList.toggle('hidden', mode !== 'model');
+    if (modelCategorySelect) modelCategorySelect.value = this.setup.examCategory || 'both';
     if (modeArea) modeArea.classList.toggle('hidden', mode === 'model');
     if (subjectArea) subjectArea.classList.toggle('hidden', mode === 'model');
     if (yearArea) yearArea.classList.toggle('hidden', mode === 'model');
@@ -3658,6 +3672,7 @@ window.handleAccountDeletion = function() {
     if (note) {
       note.classList.toggle('hidden', mode !== 'model');
       if (mode === 'model') {
+        this.setup.examCategory = this.setup.examCategory || 'both';
         this.setup.questionsCount = modelCounts.includes(Number(this.setup.questionsCount)) ? Number(this.setup.questionsCount) : 50;
         this.setup.subject = 'all';
         this.setup.durationMins = durationFor(this.setup.questionsCount, 0.6);
@@ -3673,6 +3688,7 @@ window.handleAccountDeletion = function() {
   app.prepareExamFromSetup = function() {
     if (this.setup.mode === 'model') {
       this.setup.questionsCount = modelCounts.includes(Number(this.setup.questionsCount)) ? Number(this.setup.questionsCount) : 50;
+      this.setup.examCategory = this.setup.examCategory || 'both';
       this.setup.subject = 'all';
       const subjectSelect = document.getElementById('setup-subject');
       if (subjectSelect) subjectSelect.value = 'all';
