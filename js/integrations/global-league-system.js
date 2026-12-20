@@ -1,5 +1,5 @@
-/* Medical Admission Tracker — Firebase + dedicated Google Sheets API adapter.
- * Medical profiles, exam rewards, ranks and leaderboard use this site's own backend.
+/* Medical Admission Tracker — Firebase identity + Supabase data adapter.
+ * New profiles, exam rewards, ranks and leaderboard records are stored in Supabase.
  */
 
 // Capture the page entry before waiting for app/auth initialization.
@@ -492,7 +492,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     profile.rankPoints = Math.max(0, Number(user.rankPoints != null ? user.rankPoints : user.rp) || 0);
     profile.weeklyRP = Math.max(0, Number(user.weeklyRP != null ? user.weeklyRP : (user.weeklyRankPoints != null ? user.weeklyRankPoints : profile.weeklyRP)) || 0);
     if (user.weeklyRP == null && user.weeklyRankPoints == null) {
-      // Older Apps Script deployments omit Weekly RP from the profile action.
+      // Some profile snapshots omit weekly RP; use the normalized leaderboard record.
       // The weekly leaderboard still exposes the authoritative current-week total.
       refreshOwnWeeklyRPFromLeaderboard();
     }
@@ -3720,7 +3720,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
           status.removeAttribute('title');
         }
         try {
-          // Google Sheets is the canonical profile store for both Guest and registered users.
+          // Supabase is the canonical profile store for new Guest and registered users.
           // applyProfile mirrors the saved data to Firebase in the background for registered users.
           var profileChanges = {
             college: submittedCollege,
