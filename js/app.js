@@ -785,8 +785,11 @@ class MedicalExamApp {
                 <p class="mat-option-analysis__explanation">${this.escapeHtml(this.getQuestionOptionExplanation(q,index))}</p>
             </article>`;
         }).join('');
-        const preparationNote = String(q.preparationNote || '').trim();
-        return `<section class="mat-option-analysis" aria-label="প্রতিটি Option-এর ব্যাখ্যা ও টপিক রিভিশন">
+        return `<section class="mat-option-analysis" aria-label="মূল ব্যাখ্যা ও প্রতিটি Option-এর বিশ্লেষণ">
+            <div class="mat-option-analysis__main">
+                <span class="mat-option-analysis__main-label">ব্যাখ্যা</span>
+                <p>${this.escapeHtml(q?.explanation_bn || q?.explanation || 'এই প্রশ্নের বিস্তারিত ব্যাখ্যা শিগগিরই যুক্ত করা হবে।')}</p>
+            </div>
             <div class="mat-option-analysis__heading">
                 <div>
                     <span class="mat-option-analysis__eyebrow">OPTION ANALYSIS</span>
@@ -795,10 +798,6 @@ class MedicalExamApp {
                 <p>কেন সঠিক বা ভুল—সঙ্গে একই topic-এর গুরুত্বপূর্ণ related facts।</p>
             </div>
             <div class="mat-option-analysis__list">${rows}</div>
-            ${preparationNote ? `<aside class="mat-option-analysis__prep">
-                <span class="mat-option-analysis__prep-label">আরও প্রস্তুতি · QUICK REVISION</span>
-                <p>${this.escapeHtml(preparationNote)}</p>
-            </aside>` : ''}
         </section>`;
     }
 
