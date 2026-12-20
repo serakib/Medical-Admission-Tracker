@@ -1,38 +1,41 @@
-# Google Apps Script backend
+# Legacy Google Apps Script backend and migration reference
 
-The standalone backend source is in [Medical_Admission_Tracker_Backend.gs](./Medical_Admission_Tracker_Backend.gs).
+> **Runtime status (21 December 2026):** The core website Medical API no longer falls back to this Apps Script Web App. Supported application actions use Supabase `mat-api`; unsupported actions fail fast with HTTP 501. This folder is retained as historical source and for controlled legacy-data inspection/import. Do not redeploy it merely to make the current website work.
 
-## What it handles
+The standalone historical backend source is [Medical_Admission_Tracker_Backend.gs](./Medical_Admission_Tracker_Backend.gs). The Drive-to-Supabase bridge and its preview/verify helpers are migration tooling, not a routine website runtime dependency.
 
-- Medical student profiles and exam attempts in the two configured Google Sheets.
-- Medical XP, current RP, lifetime RP, level, and sequential subrank progression.
-- Exam RP is always the full server-calculated reward (`max(0, round(final score × 5))`) in every exam mode and at every question count. The separate Practice-mode XP rule is unchanged.
-- Weighted PB is calculated by the backend only for exams with 30+ questions. It recomputes `finalScore = max(0, correct - 0.25 × wrong)`. Scores up to 40% earn no PB; only score portions above 40% earn PB, with multipliers `2× / 3× / 4× / 5× / 6×` across the 40–50%, 50–60%, 60–70%, 70–79%, and 79–100% bands. The weighted sum is rounded directly to PB, with no extra multiplier. Client-supplied XP, RP, or PB amounts are not used. Exam-earned PB is stored separately and automatically converts to RP exactly two hours after earning. PB from every non-exam source is permanent and never auto-converts.
-- All Time and Weekly leaderboard results, plus Friends queries by explicit user IDs.
-- Leaderboard rows expose each Registered and Guest account's server-recorded last-seen timestamp, displayed in Bangladesh time. Anonymous Visitors without a server-side leaderboard account are not leaderboard entries.
-- Public student profiles show Last Active only inside the profile, not in leaderboard rows. Bio and Address are owner-editable and private by default; only the account owner can change their visibility. A shared profile Note is public for 24 hours.
-- Registered and Guest accounts send an authenticated presence heartbeat while the site is visible. Leaderboard and student profile names show a Messenger-style green dot when the last heartbeat is within two minutes; Visitors without a server account do not get an online dot.
-- Friends and friend requests for both registered Firebase accounts and persistent Google Sheets guest sessions. The matching guest token or Firebase ID token is required for each Friends action; the server stores requests centrally in the `StudentFriends` tab.
-- Daily visit streaks, counted once per Asia/Dhaka calendar day (00:00–23:59:59), with offline activity history merged idempotently into the Students sheet. Current streak, highest streak, last activity date, and up to 366 activity dates are returned in profile and leaderboard payloads; committed exam dates are only a legacy fallback until a daily streak is saved.
-- A daily Weekly Promotion Zone review at about 01:00 Asia/Dhaka. Sunday–Friday checks the current Saturday–Friday week's RP and may promote by one subrank when the 70% Promotion Zone threshold is reached. On Saturday, after the completed week is recorded in HighestWeeklyRP, every existing account is unconditionally reset to Bronze V and 0 current RP, even if it was in a Safe Zone. XP, lifetime TotalRP, PB, streaks, profile data, and historical exam records are preserved. Weekly rank promotion uses only the current week's RP; month-to-date RP cannot re-promote a student after the reset.
-- The existing persistent FIFO leaderboard-activity notification queue and the separate signup notification.
-- A shared site-like counter. The `SiteLikes` tab stores a hashed identity and each identity's current like state. Registered accounts (including Admin/Super Admin) are identified by their verified Firebase account, Guest accounts by their authenticated Guest session, and anonymous Visitors by a browser-specific visitor ID. Different accounts on the same device therefore have separate Like states; only the matching identity can remove its own Like. `siteLikes` reads the global count and the active identity state through an authenticated POST request; `setSiteLike` updates only that identity. Firebase ID tokens are sent in the POST body, not exposed in the request URL.
-- Scheduled Guest cleanup: permanently removes server-side Guest profile, exam/activity records, and friend/request records after the configured inactivity period. Registered accounts are excluded.
+## What this legacy source contains
 
-## Deploying an updated backend
+The Apps Script source documents and preserves older workflows, including:
+- Google Sheets-backed student profile and exam-attempt records.
+- Historical XP/RP/PB and rank/reward calculations.
+- Legacy leaderboard, Friends, profile, guest lifecycle and maintenance handlers.
+- Historical notification/Telegram queue and scheduled cleanup/review triggers.
+- Compatibility behavior needed to understand and reconcile existing records.
 
-Committing this file to GitHub does **not** change the live Apps Script deployment automatically. To activate changes on the website:
+These descriptions explain the legacy source; they do not certify that these handlers are currently called by the production website.
 
-1. Open the existing Medical Admission Tracker Apps Script project—the one connected to the currently configured Web App URL. Keep that same project so its Script Properties and spreadsheet permissions remain available.
-2. Replace the editor's backend source with the contents of `Medical_Admission_Tracker_Backend.gs`, then save.
-3. Check that the Script Properties already used by the project remain configured (including Firebase verification and Telegram notification settings). Do not paste secrets into this repository.
-4. Run `setupBackend()` once from the Apps Script editor and approve requested permissions. It verifies the Students and ExamAttempts tabs, adds missing headers without clearing existing records, creates the SiteLikes tab, and ensures the notification, one-minute exam PB-to-RP settlement, daily Weekly Promotion Zone review, monthly Main Rank Safe Zone review, and monthly activity-log cleanup triggers exist.
-5. Open **Deploy → Manage deployments**, edit the existing Web App deployment, choose **New version**, and deploy it using the same access settings as the current working deployment. Keep the Web App URL configured in `js/config/leaderboard-config.js` unchanged unless the deployment URL itself has changed.
-6. Guest Friends support specifically requires this new backend version: `matFriendAuthenticate_` must accept validated `guestToken` sessions, and the send-request action must allow any existing guest or registered student as a target. A GitHub commit does not publish Apps Script by itself. The monthly cleanup deletes only prior-month `ACTIVITY` notification/log rows from `ExamAttempts`; it preserves `EXAM` history, `Students` profile/balance data, friendships, and RP ledgers.
-7. Verify the execution log, then open `.../exec?action=health` or `.../exec?action=capabilities`. For the current repository source, the response must include `apiVersion: "2026.12.18.1"` and `owner-profile-data-sync-and-privacy-safe-leaderboard` (as well as the existing capabilities). The backend source now fixes exam-earned PB to RP after two hours; PB from other sources is permanent. The monthly cleanup removes only prior-month `ACTIVITY` rows, never `EXAM` history or `Students` data. The repository regression test `npm run test:profile-sync` checks that the authenticated owner gets all saved Bio/Address/privacy/Interests/Status/Study Summary/Note values, public leaderboard and directory responses do not expose private values, frontend account state accepts the complete server snapshot, and older refreshes cannot overwrite newer profile data. The separate Live service health monitor checks the deployed backend version/capabilities; it must pass before treating the backend update as live. Then test `.../exec?action=siteLikes` returns a count, and test the feedback modal's like/unlike behavior from two browsers. Also test profile updates, exam reward sync, duplicate-attempt handling, PB conversion, All Time/Weekly/Friends leaderboards, friend requests, streak sync, account deletion, the daily activity queue, monthly cleanup of prior-month ACTIVITY rows (while preserving EXAM and Students data), Promo Code redemption and per-period limits, Super Admin master Promo Code edits/reward changes/enable-disable, and the next scheduled weekly review.
+## Current Supabase runtime
 
-## Weekly hard reset and review behavior
+The current runtime API is the Supabase Edge Function:
+- Project: `fdxyuutghjhnwoyntbmi`
+- Function: `mat-api`
+- Last verified API version: `2026.12.21.7`
+- Health: `https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api?action=health`
 
-Weekly Promotion Zone threshold is 70% of the next subrank's promotion cost. Sunday-Friday daily review may promote using only the current Saturday-Friday week's RP. At the Saturday week boundary, the backend records the completed week's HighestWeeklyRP and unconditionally sets every existing account's Rank to `Bronze V` and current `RP` to `0`, regardless of Safe Zone status. `LastWeeklyRankResetWeek` makes the reset idempotent. Lifetime `TotalRP`, XP, PB, streaks, profile fields, and historical exam records are preserved. The weekly leaderboard score is independently calculated from committed RP events inside the current Saturday-Friday date window, so the new week starts at 0. Monthly Safe Zone review remains a separate monthly rule. Rank changes do not award a 30% starting bonus. Lifetime TotalRP remains unchanged by rank changes.
+See [backend action inventory](../docs/backend-action-migration-inventory.md) for implemented actions and remaining gaps.
 
-Guest cleanup runs hourly. `LastSeenAt` is refreshed by Guest creation/reuse and authenticated API requests. Guests with zero Weekly RP are removed after 21 days of inactivity, anchored to the later of `GuestZeroRPAt` and `LastSeenAt`; Guests with non-zero Weekly RP are removed after 90 days since `LastSeenAt`. Registered accounts are excluded. The backend source should be syntax-checked and tested in Apps Script before redeployment. The GitHub commit itself cannot verify a live Apps Script deployment or Firebase Firestore security rules.
+## Historical data migration safety
+
+- Do not clear, delete or rewrite Google Sheets as part of documentation or routine deployment.
+- Do not run a bulk sync without a read-only preview and explicit source/target reconciliation.
+- Preserve Firebase UID, Guest identity/token mapping and all existing balances/ledgers.
+- Import must be idempotent and must not overwrite operational balances with stale profile snapshots.
+- Apps Script UrlFetch daily quota was previously exhausted. Do not repeatedly retry a failed sync while the quota is unavailable.
+- Never paste Script Properties, service-role keys, Firebase credentials or Telegram secrets into GitHub issues, documentation or chat.
+
+The repository contains migration preview/sync/verify helpers. Run preview first only when authorized and when Apps Script quota is available. Proceed only if the preview explicitly reports ready-to-sync and a reviewed backup exists. The user's historical data import is intentionally a separate later step.
+
+## Legacy deployment notes
+
+A GitHub commit does not update an Apps Script Web App deployment. If a legacy source deployment is specifically required for a controlled migration or archive operation, use the existing project and preserve its Script Properties and spreadsheet permissions. This is not required for the current Supabase-first website API.
