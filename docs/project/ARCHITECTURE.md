@@ -1,36 +1,40 @@
 # System Architecture
 
-This file is a high-level entry point to the technical architecture documentation. It describes the repository's documented components; deployment details can differ from the latest source until the relevant service is separately deployed.
+This file is a high-level entry point to the current production architecture. A handler existing in source is not proof that a complete user-facing workflow has passed end-to-end testing; see the action inventory for exact coverage.
 
 ## Main components
 
-- **Browser frontend:** `index.html`, `css/style.css`, `js/app.js` and supporting files provide the student-facing application. The site is published through GitHub Pages.
-- **Question data:** `data/questions.json` contains the question-bank data consumed by the frontend. `data/question-bank-info.json` provides related question-bank metadata.
-- **Authentication:** the frontend integrates Firebase Authentication for account sign-in.
-- **Application backend:** `apps-script/Medical_Admission_Tracker_Backend.gs` contains the Google Apps Script backend. The application uses this service for server-side operations and data access.
-- **Data storage:** the current project documentation describes Google Sheets-backed application records and Firebase services. Exact responsibilities and deployed configuration are documented in the backend and operations guides.
-- **Automation:** `.github/workflows/` contains repository validation, static-site and release-related workflows.
+- **Static frontend:** `index.html`, `css/`, `js/` and public assets are served from Cloudflare Pages at https://medical-admission-tracker.pages.dev/.
+- **Question data:** `data/` contains question-bank data and metadata served as static assets.
+- **Authentication:** Firebase Authentication remains the registered-user identity provider.
+- **Application API:** Supabase Edge Function `mat-api` handles supported API actions and verifies Firebase identity where applicable.
+- **Data storage:** Supabase Postgres stores new student records and supported operational data. Historical Google Sheets data has not been automatically imported.
+- **Legacy source:** `apps-script/` preserves the previous Apps Script implementation and controlled migration helpers; it is not a fallback for core website API requests.
+- **Automation:** `.github/workflows/` contains validation, build, deployment and backup-related workflows.
 
-## Request and data flow (conceptual)
+## Request and data flow
 
-1. A student opens the GitHub Pages frontend.
-2. The frontend loads static application assets and question-bank files.
-3. Account-dependent features use the configured authentication provider.
-4. Operations requiring shared application data communicate with the configured Apps Script backend.
-5. The backend performs the configured data operations and returns a response for the frontend to display.
+1. A student opens the Cloudflare Pages frontend.
+2. Static HTML, CSS, JavaScript, question-bank files and assets load from Pages.
+3. Registered identity is established by Firebase Auth; Guest identity uses the supported Guest token flow.
+4. Supported application API requests go directly to the Supabase `mat-api` Edge Function.
+5. Supabase validates identity and performs supported reads/writes against Postgres.
+6. An action not yet migrated returns a structured HTTP 501 `FEATURE_NOT_MIGRATED`; it is not proxied to Apps Script.
 
-This is a conceptual overview, not a guarantee that every feature follows an identical request path. Never place private service credentials in browser-delivered files.
+## Current data boundary
+
+New records use Supabase. Legacy Google Sheets data remains untouched and is not visible in the new Supabase-backed views until a separately authorized, identity-preserving import/reconciliation is completed. This is intentional; no historical import or deletion is implied by the current deployment.
 
 ## Detailed documentation
 
-- [Architecture and data model](./docs/wiki/Architecture-and-Data.md)
-- [Deployment and operations](./docs/wiki/Deployment-and-Operations.md)
-- [Backend setup](./apps-script/README.md)
-- [Firebase setup](./FIREBASE_SETUP.md)
-- [Firestore friends rules](./FIRESTORE_FRIENDS_RULES.md)
-- [Global leaderboard API](./GLOBAL_LEADERBOARD_API.md)
-- [Security policy](./SECURITY.md)
+- [Backend action inventory](../backend-action-migration-inventory.md)
+- [Backend data mapping](../backend-data-mapping.md)
+- [Free-tier architecture](../free-tier-architecture.md)
+- [Deployment and operations](../wiki/Deployment-and-Operations.md)
+- [Legacy Apps Script notes](../../apps-script/README.md)
+- [Firebase setup](../guides/FIREBASE_SETUP.md)
+- [Security policy](../../.github/SECURITY.md)
 
 ## Deployment boundary
 
-A Git commit and a GitHub Pages publication do not automatically deploy every external service. Google Apps Script deployments, Firebase configuration and security rules may require separate administrative publication. Confirm the live version of each service before assuming a backend change is active.
+Cloudflare Pages and Supabase Edge Functions deploy independently. Firebase configuration and Firestore security rules are separate again. A Git commit or successful Pages deployment does not automatically deploy every external service; confirm the Supabase health version and Pages deployment commit independently.
