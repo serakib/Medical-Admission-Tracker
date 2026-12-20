@@ -803,6 +803,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         if(silentRouteRefresh&&overlay){overlay.remove();overlay=null;}
         function updateProgress(){
           var keys=Object.keys(sectionNames),now=Date.now(),weightedProgress=0;
+          var allSettled=keys.every(function(key){return ['ready','failed','na'].includes(sectionStates[key]);});
           keys.forEach(function(key){
             var state=sectionStates[key];
             if(state==='ready'||state==='failed'||state==='na'){weightedProgress+=1;return;}
@@ -812,14 +813,15 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
             }
           });
           var target=Math.min(94,(weightedProgress/keys.length)*94);
-          // Ease toward the real readiness target on every tick. This avoids a
-          // sudden jump when one request completes and never reaches 100 early.
-          displayedProgress=Math.max(displayedProgress,displayedProgress+(target-displayedProgress)*.16);
+          // Ease toward the real readiness target; once every request settles,
+          // finish the last few percent smoothly instead of snapping to 100%.
+          var remaining=target-displayedProgress;
+          displayedProgress=Math.min(target,displayedProgress+Math.max(allSettled?.9:.08,remaining*(allSettled?.42:.16)));
           if(fill)fill.style.width=displayedProgress.toFixed(1)+'%';
           if(percent)percent.textContent=Math.floor(displayedProgress)+'%';
           if(status){
             var active=keys.find(function(k){return sectionStates[k]==='loading';});
-            status.textContent=active?('Loading '+sectionNames[active]+'...'):(keys.every(function(k){return ['ready','failed','na'].includes(sectionStates[k]);})?'Checking final app state...':'Preparing essential website data...');
+            status.textContent=active?('Loading '+sectionNames[active]+'...'):(allSettled?'Checking final app state...':'Preparing essential website data...');
           }
         }
         function setSection(id,state,message){
@@ -846,6 +848,10 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           }
           var keys=Object.keys(sectionNames);
           if(keys.some(function(k){return !['ready','failed','na'].includes(sectionStates[k]);}))return;
+          if(displayedProgress<93.5){
+            if(!finishTimer)finishTimer=window.setTimeout(function(){finishTimer=0;updateProgress();finishIfSettled(detail);},180);
+            return;
+          }
           var failures=keys.filter(function(k){return sectionStates[k]==='failed';});
           var message=failures.length?('Some data could not be verified: '+failures.map(function(k){return sectionNames[k];}).join(', ')):'All essential sections are ready.';
           var remaining=minimumDisplayMs-(Date.now()-startedAt);
@@ -876,7 +882,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
               }
             });
             finishIfSettled({success:false,timeout:true});
-          },26000);
+          },35000);
         }
         window.addEventListener('error',function(event){var source=String(event.filename||event.target&&event.target.src||'');if(/app\.bundle\.js|firebase-compat\.js/.test(source)){if(status)status.textContent='Main application failed to load. Please refresh.';if(icon)icon.className='fa-solid fa-triangle-exclamation';}},true);
       })();
