@@ -143,7 +143,14 @@ assert.match(app, /medical-section-status/);
 assert.match(app, /requiredServices = \['MedGlobalLeague', 'MedStudentFriends', 'MedStudentProfile', 'MedActivityNotifications'\]/);
 assert.match(app, /__initialProfileLoadError/);
 assert.match(app, /Live leaderboard data could not be verified/);
+assert.match(app, /medical-app-instance-ready/);
+assert.match(app, /medical-leaderboard-adapter-ready/);
+assert.match(globalLeague, /medical-app-instance-ready/);
+assert.match(globalLeague, /medical-leaderboard-adapter-ready/);
 assert.match(globalLeague, /Do not paint a cached leaderboard as if it were current/);
+assert.match(globalLeague, /Keep the skeleton visible while the latest server response is still pending/);
+assert.match(globalLeague, /Latest leaderboard data আসতে সময় লাগছে/);
+assert.match(globalLeague, /requestTimedOut after 90 seconds/);
 assert.match(globalLeague, /পুরোনো ranking দেখানো হচ্ছে না/);
 assert.doesNotMatch(globalLeague, /Saved data দেখানো হচ্ছে/);
 assert.match(html, /data-loader-section="dashboard"/);
@@ -192,8 +199,8 @@ assert.match(globalLeague, /data-open-daily-review-popup[\s\S]*?data-open-week-p
   'Weekly view must contain Daily Review and Weekly Hard Reset.');
 assert.match(globalLeague, /data-open-month-reset-popup[\s\S]*?data-open-month-weekly-popup/,
   'Monthly view must contain Monthly Hard Reset and Weekly Review only.');
-assert.match(globalLeague, /requestController\.abort\(\);\s*\}, 25000\)/,
-  'Leaderboard requests must have a bounded 25-second timeout.');
+assert.match(globalLeague, /requestController\.abort\(\);\s*\}, 90000\)/,
+  'Leaderboard requests must allow slow live data to arrive before timing out.');
 assert.doesNotMatch(globalLeague, /setTimeout\(function\s*\(\)\s*\{[\s\S]{0,120}?\}, 60000\)/,
   'Leaderboard must not retain a 60-second loading wait.');
 assert.doesNotMatch(globalLeague, /await new Promise\(function \(resolve\) \{ setTimeout\(resolve, 1800\)/,
