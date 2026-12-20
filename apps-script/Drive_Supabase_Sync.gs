@@ -281,6 +281,9 @@ function MAT_driveSyncVerify() {
     const expectedProfile = expected.public_profile || {};
     const actualProfile = actual.public_profile || {};
     return Object.keys(expectedProfile).every(function(key) {
+      if (key === 'noteExpiresAt' || key === 'statusExpiresAt') {
+        return MAT_driveSyncSameTimestamp_(expectedProfile[key], actualProfile[key]);
+      }
       return MAT_driveSyncSameValue_(expectedProfile[key], actualProfile[key]);
     });
   }, function(row) { return Number(row._rowNumber || 0); });
@@ -290,7 +293,7 @@ function MAT_driveSyncVerify() {
       expected.status === String(actual.status || '').toUpperCase() &&
       MAT_driveSyncSameValue_(expected.added_by, actual.added_by) &&
       MAT_driveSyncSameValue_(expected.suspended_until, actual.suspended_until) &&
-      (!expected.added_at || MAT_driveSyncSameValue_(expected.added_at, actual.added_at));
+      (!expected.added_at || MAT_driveSyncSameTimestamp_(expected.added_at, actual.added_at));
   }, function() { return null; }, function(actual) {
     return String(actual.status || '').toUpperCase() === 'REMOVED';
   });
@@ -300,7 +303,7 @@ function MAT_driveSyncVerify() {
       MAT_driveSyncSameValue_(expected.email, actual.email) &&
       MAT_driveSyncSameValue_(expected.name, actual.name_snapshot) &&
       MAT_driveSyncSameValue_(expected.granted_by, actual.granted_by) &&
-      (!expected.granted_at || MAT_driveSyncSameValue_(expected.granted_at, actual.granted_at));
+      (!expected.granted_at || MAT_driveSyncSameTimestamp_(expected.granted_at, actual.granted_at));
   }, function(row) { return Number(row._rowNumber || 0); }, function(actual) {
     return String(actual.status || '').toUpperCase() === 'REVOKED';
   });
@@ -430,6 +433,15 @@ function MAT_driveSyncCompareRows_(expectedRows, actualRows, keyField, compare, 
     targetOnlyCount: targetOnlyKeys.length,
     targetOnlyUnexpectedCount: targetOnlyUnexpectedCount
   };
+}
+
+function MAT_driveSyncSameTimestamp_(expected, actual) {
+  if (expected === null || expected === undefined || expected === '') {
+    return actual === null || actual === undefined || actual === '';
+  }
+  const expectedTime = new Date(expected).getTime();
+  const actualTime = new Date(actual).getTime();
+  return !isNaN(expectedTime) && !isNaN(actualTime) && expectedTime === actualTime;
 }
 
 function MAT_driveSyncCanonicalJson_(value) {
