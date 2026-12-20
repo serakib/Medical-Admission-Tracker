@@ -51,6 +51,76 @@ async function authenticate(payload: Record<string, unknown>) {
   await supabase.from("mat_students").update({ email: String(claims.email || data.email || ""), last_seen_at: new Date().toISOString() }).eq("user_id", uid);
   return data;
 }
+async function resolveSiteLikeIdentity(payload: Record<string, unknown>) {
+  const guestToken = String(payload.guestToken || "").trim();
+  if (guestToken) {
+    const tokenHash = await sha256(guestToken);
+    const { data, error } = await supabase.from("mat_user_state")
+      .select("user_id").eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
+    if (error) throw error;
+    if (!data?.user_id) throw new Error("Guest session expired or invalid. Create a new Guest session.");
+    return await sha256("account:GUEST:" + String(data.user_id));
+  }
+
+  const idToken = String(payload.idToken || payload.firebaseIdToken || "").trim();
+  if (idToken) {
+    const { payload: claims } = await jwtVerify(idToken, firebaseJwks, {
+      issuer: "https://securetoken.google.com/" + PROJECT_ID,
+      audience: PROJECT_ID
+    });
+    const uid = String(claims.sub || "");
+    if (!uid) throw new Error("Firebase identity could not be verified.");
+    // Students.UserID is the Firebase localId for registered accounts.
+    return await sha256("account:REGISTERED:" + uid);
+  }
+
+  const visitorId = String(payload.visitorId || "").trim();
+  if (!/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(visitorId)) {
+    throw new Error("A valid visitor identifier is required.");
+  }
+  return await sha256(visitorId);
+}
+
+async function getSiteLikes(payload: Record<string, unknown>) {
+  const identityHash = await resolveSiteLikeIdentity(payload);
+  const [{ count, error: countError }, { data, error: ownError }] = await Promise.all([
+    supabase.from("mat_site_likes").select("visitor_hash", { count: "exact", head: true }).eq("liked", true),
+    supabase.from("mat_site_likes").select("liked").eq("visitor_hash", identityHash).maybeSingle()
+  ]);
+  if (countError) throw countError;
+  if (ownError) throw ownError;
+  return { success: true, count: Number(count || 0), liked: data?.liked === true };
+}
+
+async function setSiteLike(payload: Record<string, unknown>) {
+  if (typeof payload.liked !== "boolean") throw new Error("Like state must be true or false.");
+  const identityHash = await resolveSiteLikeIdentity(payload);
+  const { data: existing, error: readError } = await supabase.from("mat_site_likes")
+    .select("created_at").eq("visitor_hash", identityHash).maybeSingle();
+  if (readError) throw readError;
+  const now = new Date().toISOString();
+  const { error: writeError } = await supabase.from("mat_site_likes").upsert({
+    visitor_hash: identityHash,
+    liked: payload.liked,
+    created_at: existing?.created_at || now,
+    updated_at: now
+  }, { onConflict: "visitor_hash" });
+  if (writeError) throw writeError;
+  return await getSiteLikes({ visitorId: "00000000-0000-4000-8000-000000000000" }).catch(async (error) => {
+    // Count is global; do not derive the caller's identity from a second request.
+    if (error) {
+      const [{ count, error: countError }, { data, error: ownError }] = await Promise.all([
+        supabase.from("mat_site_likes").select("visitor_hash", { count: "exact", head: true }).eq("liked", true),
+        supabase.from("mat_site_likes").select("liked").eq("visitor_hash", identityHash).maybeSingle()
+      ]);
+      if (countError) throw countError;
+      if (ownError) throw ownError;
+      return { success: true, count: Number(count || 0), liked: data?.liked === true };
+    }
+    return { success: true, count: 0, liked: payload.liked };
+  });
+}
+
 function publicProfile(row: Record<string, any>, privateFields = true) {
   const extra = row.public_profile || {};
   const out: Record<string, unknown> = {
@@ -229,11 +299,11 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.20.2",
+        apiVersion: "2026.12.21.2",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback","bounded-legacy-fallback-timeout","legacy-circuit-breaker"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback","bounded-legacy-fallback-timeout","legacy-circuit-breaker","supabase-site-likes","firebase-verified-like-identity"]
       }, healthy ? 200 : 503, origin);
     }
 
@@ -256,6 +326,13 @@ Deno.serve(async (request: Request) => {
       });
       if (error) throw error;
       return json(data,200,origin);
+    }
+
+    if (action === "siteLikes") {
+      return json(await getSiteLikes(payload), 200, origin);
+    }
+    if (action === "setSiteLike") {
+      return json(await setSiteLike(payload), 200, origin);
     }
 
     if (action === "registerUser" || action === "signup" || action === "login") {
