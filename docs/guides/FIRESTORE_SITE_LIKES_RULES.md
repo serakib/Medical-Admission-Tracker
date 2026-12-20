@@ -1,17 +1,12 @@
-# Realtime Feedback Like Counter
+# Legacy Firestore Like Counter — historical reference only
 
-The Feedback modal uses a separate Firebase app with **Anonymous Authentication**. This keeps its visitor identity independent from the student's main account session.
+> **Updated 21 December 2026:** The production Like counter now reads and writes through Supabase `mat-api` and the `mat_site_likes` table. This Firestore `siteLikeVotes` design is retained only to explain the older implementation. Do not enable it as a second active source of truth or configure new Like writes to Firestore.
 
-## One-time Firebase setup
+## Historical implementation
 
-1. In Firebase Console, open **Authentication → Sign-in method** and enable **Anonymous**.
-2. Open **Firestore Database → Rules**.
-3. Merge the rule below inside the existing match /databases/{database}/documents block. Do not replace existing students/{uid} or notification-state rules.
-4. Publish the rules.
+The previous Feedback modal used a separate Firebase app with Anonymous Authentication. Its `siteLikeVotes` documents stored anonymous Firebase UID, boolean vote, legacy-state marker and timestamps. The collection was publicly readable and each visitor could create/update only their own document.
 
-The siteLikeVotes documents contain only an anonymous Firebase UID, the current boolean vote, the legacy-state marker and timestamps. The collection is publicly readable so every connected browser can subscribe to the same live count; each visitor can create or update only their own document. Documents are retained as tombstones when a visitor unlikes so the migrated starting count remains accurate.
-
-## Rule to merge
+The old rules below are not required by the current Like flow. Keep them only if another explicitly identified legacy client still depends on them; otherwise do not broaden or replace existing Firestore rules as part of the Supabase migration.
 
 ```javascript
 match /siteLikeVotes/{uid} {
@@ -37,16 +32,15 @@ match /siteLikeVotes/{uid} {
     && request.resource.data.createdAt == resource.data.createdAt
     && request.resource.data.updatedAt == request.time;
 
-  // Keep unlike records so the legacy-count adjustment remains stable.
   allow delete: if false;
 }
 ```
 
-## Count migration and realtime behavior
+## Current source of truth
 
-- The existing Google Sheets SiteLikes counter remains the starting baseline; its rows are not deleted.
-- On first use, the browser reads its previous Like state from the existing siteLikes endpoint and signs in to the separate Anonymous Auth app.
-- Firestore stores each browser's post-migration state. onSnapshot() streams every change to open Feedback panels, so the count updates without 30-second polling.
-- The old Apps Script read-only endpoint remains as the starting-count source. New Like/Unlike writes go to Firestore.
+- Supabase Edge Function: `mat-api`
+- Supabase table: `mat_site_likes`
+- Frontend: `js/features/site-feedback.js`
+- API actions: `siteLikes` and `setSiteLike`
 
-Firestore rules and Authentication provider settings are Firebase Console changes. They are not changed by merging the GitHub PR.
+Do not delete historical Firestore documents as part of this documentation update. Any retirement/cleanup requires a separate review of remaining consumers and explicit approval.
