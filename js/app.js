@@ -130,6 +130,59 @@ class MedicalExamApp {
             throw error;
         });
 
+        // Deep links from the public Study pages open the existing MAT views.
+        // Only the two categories already present in Question Bank are accepted.
+        const studyRoute = new URLSearchParams(window.location.search);
+        const studyView = studyRoute.get('mat-view');
+        const studyCategory = studyRoute.get('mat-category');
+        const studyYear = studyRoute.get('mat-year');
+        const validStudyCategory = ['medical', 'du-ka'].includes(studyCategory);
+        if (studyView === 'question-bank') {
+            this.openQuestionBank('view');
+            if (validStudyCategory) {
+                this.__initialQuestionBankPromise.then(() => {
+                    if (!this.questionsLoaded) return;
+                    this.bankCategory = studyCategory;
+                    this.bankSubject = 'all';
+                    this.bankYear = 'all';
+                    this.updateQuestionBankFilters();
+                    document.getElementById('question-bank-category-picker')?.classList.add('hidden');
+                    document.getElementById('question-bank-content')?.classList.remove('hidden');
+                    this.renderQuestionBank();
+                }).catch(() => {});
+            }
+        } else if (studyView === 'previous') {
+            this.showPreviousYears();
+            if (validStudyCategory) {
+                this.__initialQuestionBankPromise.then(() => {
+                    if (!this.questionsLoaded) return;
+                    this.previousCategory = studyCategory;
+                    this.renderPreviousYearList();
+                    if (studyYear && this.questionBank.some(q => q.year === studyYear && q.isPreviousYear && this.getQuestionCategory(q) === studyCategory)) {
+                        this.selectPreviousYear(studyYear);
+                    }
+                }).catch(() => {});
+            }
+        } else if (studyView === 'practice') {
+            this.openPracticeBrowser();
+        } else if (studyView === 'model-test') {
+            this.setupExamQuick('model');
+        } else if (studyView === 'syllabus') {
+            this.showView('syllabus');
+        } else if (studyView === 'medical-info') {
+            this.showView('medical-hsc-info');
+        } else if (studyView === 'personal-study') {
+            this.showView('home');
+            const focusStudyPanel = () => {
+                const panel = document.getElementById('mat-study-command');
+                if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            if (document.getElementById('mat-study-command')) focusStudyPanel();
+            else window.addEventListener('mat-study-command-ready', focusStudyPanel, { once: true });
+        } else if (studyView === 'home') {
+            this.showView('home');
+        }
+
         this.__initialQuestionBankPromise.then(
             () => window.dispatchEvent(new CustomEvent('medical-initial-data-ready', { detail: { success: true } })),
             error => window.dispatchEvent(new CustomEvent('medical-initial-data-ready', { detail: { success: false, message: error?.message || 'Question Bank could not be loaded' } }))

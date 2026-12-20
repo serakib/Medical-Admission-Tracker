@@ -245,6 +245,405 @@
           ]
         }
       ]
+    },
+    {
+      "path": "study/index.html",
+      "urlPath": "study/",
+      "title": "Study & Admission Preparation Center | Medical Admission Pro",
+      "description": "MAT-এর Question Bank, Medical ও Dhaka University A Unit admission questions, previous-year questions, practice, model tests, syllabus এবং personal study tools এক জায়গায়।",
+      "summary": "MAT-এর বিদ্যমান learning ও admission preparation ফিচারগুলোর কেন্দ্রীয় navigation page।",
+      "heading": "Study & Admission Center",
+      "intro": "এই Study section নতুন আলাদা platform নয়। Medical Admission Pro-তে আগে থেকেই থাকা Question Bank, Previous Year Questions, Practice, Model Tests, Syllabus, Medical Info এবং Personal Study সুবিধাগুলোকে সহজ URL-এ সাজানো হয়েছে।",
+      "sections": [
+        {
+          "heading": "বিদ্যমান Study tools",
+          "paragraphs": [
+            "নিচের প্রতিটি পৃষ্ঠা সরাসরি MAT-এর বর্তমান ফিচারের সঙ্গে যুক্ত। নতুন প্রশ্নব্যাংক বা পরীক্ষার ব্যবস্থা আলাদাভাবে তৈরি করা হয়নি।"
+          ],
+          "bullets": [
+            "Question Bank: https://medical-admission-tracker.pages.dev/study/question-bank/",
+            "Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/",
+            "Practice: https://medical-admission-tracker.pages.dev/study/practice/",
+            "Model Tests: https://medical-admission-tracker.pages.dev/study/model-tests/",
+            "Syllabus & Guidelines: https://medical-admission-tracker.pages.dev/study/syllabus/",
+            "Medical Information & HSC resources: https://medical-admission-tracker.pages.dev/study/medical-info/",
+            "Personal Study Command Center: https://medical-admission-tracker.pages.dev/study/personal-study/"
+          ]
+        },
+        {
+          "heading": "বর্তমানে থাকা Admission question collections",
+          "paragraphs": [
+            "বর্তমান Question Bank-এ Medical এবং Dhaka University A (Ka) Unit—এই দুইটি category রয়েছে। সেগুলো থেকেই admission navigation তৈরি করা হয়েছে।"
+          ],
+          "bullets": [
+            "Medical Admission Questions: https://medical-admission-tracker.pages.dev/study/admission/medical/",
+            "Dhaka University A (Ka) Unit Questions: https://medical-admission-tracker.pages.dev/study/admission/dhaka-university/a-unit/"
+          ]
+        },
+        {
+          "heading": "Subject guides",
+          "paragraphs": [
+            "Biology, Chemistry, Physics, English এবং General Knowledge-এর existing preparation guides-ও ব্যবহার করতে পারবেন।"
+          ],
+          "bullets": [
+            "Biology: https://medical-admission-tracker.pages.dev/subjects/biology.html",
+            "Chemistry: https://medical-admission-tracker.pages.dev/subjects/chemistry.html",
+            "Physics: https://medical-admission-tracker.pages.dev/subjects/physics.html",
+            "English: https://medical-admission-tracker.pages.dev/subjects/english.html",
+            "General Knowledge: https://medical-admission-tracker.pages.dev/subjects/general-knowledge.html"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=home",
+      "appLabel": "মূল MAT Dashboard খুলুন"
+    },
+    {
+      "path": "study/admission/index.html",
+      "urlPath": "study/admission/",
+      "title": "Admission Question Collections | Medical Admission Pro",
+      "description": "MAT-এর বর্তমান Question Bank-এ থাকা Medical এবং Dhaka University A (Ka) Unit question collections-এর admission preparation navigation।",
+      "summary": "বর্তমানে সংরক্ষিত Medical ও Dhaka University A Unit প্রশ্ন সংগ্রহের প্রবেশপথ।",
+      "heading": "Admission Question Collections",
+      "intro": "এই Admission section-এ কেবল MAT-এর বর্তমান Question Bank-এ থাকা category-গুলো দেখানো হয়েছে। যেসব বিশ্ববিদ্যালয় বা unit-এর প্রশ্ন/ফিচার নেই, সেগুলোর জন্য placeholder page তৈরি করা হয়নি।",
+      "sections": [
+        {
+          "heading": "Available admission collections",
+          "paragraphs": [
+            "দুইটি category-র প্রশ্নই মূল MAT Question Bank থেকে লোড হয়। category বেছে নিলে মূল app-এ সংশ্লিষ্ট প্রশ্নগুলো দেখা যাবে।"
+          ],
+          "bullets": [
+            "Medical Admission: https://medical-admission-tracker.pages.dev/study/admission/medical/",
+            "Dhaka University A (Ka) Unit: https://medical-admission-tracker.pages.dev/study/admission/dhaka-university/a-unit/"
+          ]
+        },
+        {
+          "heading": "Previous-year archive",
+          "paragraphs": [
+            "প্রতিটি category-র Previous Year Questions আলাদা করে দেখা যায়। বছর নির্বাচন, উত্তর প্রকাশ এবং ব্যাখ্যা দেখার কাজ মূল app-এর Previous Year browser-এ হবে।"
+          ],
+          "bullets": [
+            "Medical Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/medical/",
+            "DU A Unit Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/dhaka-university-a-unit/"
+          ]
+        }
+      ],
+      "navGroup": "study"
+    },
+    {
+      "path": "study/admission/medical/index.html",
+      "urlPath": "study/admission/medical/",
+      "title": "Medical Admission Question Bank | Medical Admission Pro",
+      "description": "Medical Admission Pro-এর বর্তমান Medical question collection, Biology, Chemistry, Physics, English ও General Knowledge বিষয়ভিত্তিক প্রশ্নসহ।",
+      "summary": "Medical category-র বিদ্যমান প্রশ্নব্যাংক ও বিগত বছরের প্রশ্নে যাওয়ার landing page।",
+      "heading": "Medical Admission Questions",
+      "intro": "Medical category-র প্রশ্নগুলো MAT-এর মূল Question Bank-এ সংরক্ষিত। এখানে subject filter ব্যবহার করে Biology, Chemistry, Physics, English এবং General Knowledge-এর প্রশ্ন বেছে নেওয়া যায়।",
+      "sections": [
+        {
+          "heading": "Medical question collection",
+          "paragraphs": [
+            "মূল app-এ Medical category খুলে subject ও year filter দিয়ে প্রশ্ন বাছাই করুন। প্রতিটি প্রশ্নের উত্তর ও explanation মূল Question Bank-এর মধ্যেই থাকবে।"
+          ],
+          "bullets": [
+            "Medical Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/medical/"
+          ]
+        },
+        {
+          "heading": "Subjects available",
+          "bullets": [
+            "Biology",
+            "Chemistry",
+            "Physics",
+            "English",
+            "General Knowledge"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=question-bank&mat-category=medical",
+      "appLabel": "Medical Question Bank খুলুন"
+    },
+    {
+      "path": "study/admission/dhaka-university/a-unit/index.html",
+      "urlPath": "study/admission/dhaka-university/a-unit/",
+      "title": "Dhaka University A (Ka) Unit Question Bank | Medical Admission Pro",
+      "description": "MAT-এর বিদ্যমান Dhaka University A (Ka) Unit question collection-এর বছর ও বিষয়ভিত্তিক প্রশ্ন।",
+      "summary": "DU A (Ka) Unit-এর বিদ্যমান প্রশ্নব্যাংক এবং বিগত বছরের প্রশ্নের প্রবেশপথ।",
+      "heading": "Dhaka University A (Ka) Unit Questions",
+      "intro": "এই পৃষ্ঠাটি MAT-এর বর্তমান Dhaka University A (Ka) Unit dataset-কে নির্দেশ করে। dataset-এ Physics, Chemistry, Higher Mathematics, Biology, English, Bangla এবং Mathematics-এর প্রশ্ন রয়েছে।",
+      "sections": [
+        {
+          "heading": "Open the DU A Unit collection",
+          "paragraphs": [
+            "মূল Question Bank-এ Dhaka University A (Ka) Unit category নির্বাচন করলে এই dataset-এর প্রশ্নগুলো দেখা যাবে। বছর ও subject filter app-এর ভেতরেই ব্যবহার করা যাবে।"
+          ],
+          "bullets": [
+            "DU A Unit Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/dhaka-university-a-unit/",
+            "All Question Bank categories: https://medical-admission-tracker.pages.dev/study/question-bank/"
+          ]
+        },
+        {
+          "heading": "Dataset coverage",
+          "paragraphs": [
+            "বর্তমান dataset-এ 2016–17 থেকে 2026–27 পর্যন্ত session label রয়েছে। কোন বছরে কত প্রশ্ন আছে, তা মূল app-এর year filter থেকে দেখা যাবে।"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=question-bank&mat-category=du-ka",
+      "appLabel": "DU A Unit Question Bank খুলুন"
+    },
+    {
+      "path": "study/question-bank/index.html",
+      "urlPath": "study/question-bank/",
+      "title": "Question Bank | Medical Admission Pro",
+      "description": "MAT-এর বর্তমান Medical এবং Dhaka University A (Ka) Unit MCQ collections-এ subject ও year filter দিয়ে প্রশ্ন অনুশীলন করুন।",
+      "summary": "মূল Question Bank-এর category selector-এ যাওয়ার SEO-friendly landing page।",
+      "heading": "Question Bank",
+      "intro": "Question Bank-এ Medical এবং Dhaka University A (Ka) Unit—দুইটি বিদ্যমান collection রয়েছে। প্রতিটি collection-এ থাকা প্রশ্ন, উত্তর এবং ব্যাখ্যা মূল MAT app থেকেই ব্যবহার করা হবে।",
+      "sections": [
+        {
+          "heading": "Choose a question collection",
+          "bullets": [
+            "Medical Question Bank: https://medical-admission-tracker.pages.dev/study/admission/medical/",
+            "Dhaka University A (Ka) Unit Question Bank: https://medical-admission-tracker.pages.dev/study/admission/dhaka-university/a-unit/"
+          ]
+        },
+        {
+          "heading": "Question Bank features",
+          "paragraphs": [
+            "মূল app-এ category নির্বাচন করার পর subject, year এবং search filter ব্যবহার করে প্রশ্ন খুঁজুন। প্রশ্নের answer ও explanation expand করে দেখা যায়।"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=question-bank",
+      "appLabel": "MAT Question Bank খুলুন"
+    },
+    {
+      "path": "study/previous-year-questions/index.html",
+      "urlPath": "study/previous-year-questions/",
+      "title": "Previous Year Questions | Medical Admission Pro",
+      "description": "MAT-এর Medical এবং Dhaka University A (Ka) Unit collection থেকে বছরভিত্তিক previous-year questions, answers ও explanations দেখুন।",
+      "summary": "বর্তমান Previous Year browser-এর category selector-এ যাওয়ার landing page।",
+      "heading": "Previous Year Questions",
+      "intro": "MAT-এর Previous Year Questions browser-এ প্রথমে collection নির্বাচন করা যায়, এরপর উপলভ্য বছর বেছে প্রশ্ন দেখা যায়। উত্তর ও ব্যাখ্যা দেখানো বা লুকানোর সুবিধা মূল app-এ রয়েছে。",
+      "sections": [
+        {
+          "heading": "Select a question collection",
+          "bullets": [
+            "Medical Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/medical/",
+            "Dhaka University A (Ka) Unit Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/dhaka-university-a-unit/"
+          ]
+        },
+        {
+          "heading": "What happens in the app",
+          "paragraphs": [
+            "বছর নির্বাচন করলে সেই বছরের প্রশ্নগুলো read-only browser-এ দেখা যায়। উত্তর ও ব্যাখ্যা প্রকাশের control মূল app-এর মধ্যেই থাকবে।"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=previous",
+      "appLabel": "Previous Year browser খুলুন"
+    },
+    {
+      "path": "study/previous-year-questions/medical/index.html",
+      "urlPath": "study/previous-year-questions/medical/",
+      "title": "Medical Previous Year Questions | Medical Admission Pro",
+      "description": "MAT-এর Medical question collection থেকে উপলভ্য admission years-এর প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যা দেখুন।",
+      "summary": "Medical category-র Previous Year browser-এ সরাসরি যাওয়ার landing page।",
+      "heading": "Medical Previous Year Questions",
+      "intro": "Medical Previous Year Questions মূল MAT dataset থেকে বছর অনুযায়ী সাজানো হয়। এখানে কেবল ডেটাসেটে থাকা এবং app-এ Previous Year হিসেবে চিহ্নিত প্রশ্নই দেখানো হবে।",
+      "sections": [
+        {
+          "heading": "Browse by year",
+          "paragraphs": [
+            "মূল app-এ Medical category নির্বাচন করলে dataset-এ থাকা বছরগুলো স্বয়ংক্রিয়ভাবে তালিকাভুক্ত হবে। একটি বছর বেছে সেই বছরের প্রশ্ন দেখুন।"
+          ],
+          "bullets": [
+            "Medical Question Bank: https://medical-admission-tracker.pages.dev/study/admission/medical/",
+            "All Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=previous&mat-category=medical",
+      "appLabel": "Medical Previous Year Questions খুলুন"
+    },
+    {
+      "path": "study/previous-year-questions/dhaka-university-a-unit/index.html",
+      "urlPath": "study/previous-year-questions/dhaka-university-a-unit/",
+      "title": "Dhaka University A Unit Previous Year Questions | Medical Admission Pro",
+      "description": "MAT-এর Dhaka University A (Ka) Unit dataset থেকে বছরভিত্তিক প্রশ্ন ও উত্তর দেখুন।",
+      "summary": "DU A Unit-এর Previous Year browser-এ সরাসরি যাওয়ার landing page।",
+      "heading": "Dhaka University A (Ka) Unit Previous Year Questions",
+      "intro": "DU A (Ka) Unit dataset-এ বিভিন্ন admission session-এর প্রশ্ন রয়েছে। মূল app-এর Previous Year browser-এ এই category নির্বাচন করলে উপলভ্য বছরগুলো দেখা যাবে।",
+      "sections": [
+        {
+          "heading": "Browse DU A Unit years",
+          "paragraphs": [
+            "বছর নির্বাচন ও প্রশ্ন দেখার জন্য মূল MAT app ব্যবহার করুন। dataset-এ নেই এমন বছর বা প্রশ্ন এখানে অনুমান করে যোগ করা হয়নি।"
+          ],
+          "bullets": [
+            "DU A Unit Question Bank: https://medical-admission-tracker.pages.dev/study/admission/dhaka-university/a-unit/",
+            "All Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=previous&mat-category=du-ka",
+      "appLabel": "DU A Unit Previous Year Questions খুলুন"
+    },
+    {
+      "path": "study/practice/index.html",
+      "urlPath": "study/practice/",
+      "title": "MCQ Practice | Medical Admission Pro",
+      "description": "MAT-এর existing Practice browser দিয়ে question bank থেকে অনুশীলন, practice mode নির্বাচন এবং নিজের ভুল ও reviewed questions পুনরায় চর্চা করুন।",
+      "summary": "বর্তমান Practice browser-এর সরাসরি প্রবেশপথ।",
+      "heading": "Practice",
+      "intro": "Practice হলো MAT-এর বর্তমান question practice feature। এটি নতুন question dataset তৈরি করে না; মূল Question Bank থেকেই প্রশ্ন ব্যবহার করে।",
+      "sections": [
+        {
+          "heading": "Practice with existing questions",
+          "paragraphs": [
+            "মূল app-এর Practice browser-এ available practice modes এবং question selection ব্যবহার করুন। Practice history ও reviewed/wrong question tracking-ও app-এর existing workflow-এর অংশ।"
+          ],
+          "bullets": [
+            "Question Bank: https://medical-admission-tracker.pages.dev/study/question-bank/",
+            "Personal Study Command Center: https://medical-admission-tracker.pages.dev/study/personal-study/"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=practice",
+      "appLabel": "Practice browser খুলুন"
+    },
+    {
+      "path": "study/model-tests/index.html",
+      "urlPath": "study/model-tests/",
+      "title": "Model Tests | Medical Admission Pro",
+      "description": "MAT-এর existing timed Model Test setup থেকে question count নির্বাচন করে exam simulation দিন এবং শেষে result ও performance review দেখুন।",
+      "summary": "বর্তমান Model Test setup-এ যাওয়ার landing page।",
+      "heading": "Model Tests",
+      "intro": "Model Test feature মূল MAT Question Bank ব্যবহার করে। প্রশ্নসংখ্যা ও test instructions app-এ দেখানো বর্তমান options অনুযায়ী নির্বাচন করুন।",
+      "sections": [
+        {
+          "heading": "Start a Model Test",
+          "paragraphs": [
+            "মূল app-এ Model Test setup খুলে উপলভ্য question count নির্বাচন করুন। পরীক্ষা শেষ হলে result ও review view-তে নিজের performance দেখুন।"
+          ],
+          "bullets": [
+            "Question Bank: https://medical-admission-tracker.pages.dev/study/question-bank/",
+            "Previous Year Questions: https://medical-admission-tracker.pages.dev/study/previous-year-questions/"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=model-test",
+      "appLabel": "Model Test setup খুলুন"
+    },
+    {
+      "path": "study/syllabus/index.html",
+      "urlPath": "study/syllabus/",
+      "title": "Medical Admission Syllabus & Guidelines | Medical Admission Pro",
+      "description": "MAT-এর existing Syllabus view-তে থাকা subject-wise marks distribution ও exam guidelines দেখুন; session-specific নিয়ম official circular দিয়ে যাচাই করুন।",
+      "summary": "বর্তমান Syllabus & Guidelines view-এর সরাসরি প্রবেশপথ।",
+      "heading": "Medical Admission Syllabus & Guidelines",
+      "intro": "MAT-এর Syllabus view-তে subject-wise marks distribution এবং exam guidelines দেখানো হয়। ভর্তি পরীক্ষার নিয়ম session অনুযায়ী বদলাতে পারে, তাই চূড়ান্ত তথ্য সর্বশেষ official circular থেকে যাচাই করুন।",
+      "sections": [
+        {
+          "heading": "Open the existing Syllabus view",
+          "paragraphs": [
+            "মূল app-এ Syllabus খুলে প্রদর্শিত subject-wise marks distribution ও exam format পড়ুন। পুরোনো বা অনানুষ্ঠানিক তথ্যকে চলতি session-এর official rule হিসেবে ধরে নেবেন না।"
+          ],
+          "bullets": [
+            "DGME public portal: https://portal.dgme.gov.bd/public",
+            "DGME website: https://dgme.gov.bd/"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=syllabus",
+      "appLabel": "Syllabus & Guidelines খুলুন"
+    },
+    {
+      "path": "study/medical-info/index.html",
+      "urlPath": "study/medical-info/",
+      "title": "Medical Admission Information & HSC Study Resources | Medical Admission Pro",
+      "description": "MAT-এর existing Medical Info view-তে থাকা HSC books, syllabus resources এবং HSC + Medical study checklist ব্যবহার করুন।",
+      "summary": "Medical Info ও HSC study resources view-এর সরাসরি প্রবেশপথ।",
+      "heading": "Medical Information & HSC Resources",
+      "intro": "এই পৃষ্ঠাটি MAT-এর বর্তমান Medical Info feature-কে নির্দেশ করে, যেখানে HSC Books & Syllabus resources এবং HSC + Medical Study Checklist রয়েছে।",
+      "sections": [
+        {
+          "heading": "Existing Medical Info tools",
+          "paragraphs": [
+            "মূল app-এ Medical Info view খুলে HSC books ও syllabus resources এবং study checklist ব্যবহার করুন। resource availability app-এর বর্তমান interface অনুযায়ী থাকবে।"
+          ],
+          "bullets": [
+            "Syllabus & Guidelines: https://medical-admission-tracker.pages.dev/study/syllabus/",
+            "Personal Study Command Center: https://medical-admission-tracker.pages.dev/study/personal-study/"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=medical-info",
+      "appLabel": "Medical Info খুলুন"
+    },
+    {
+      "path": "study/personal-study/index.html",
+      "urlPath": "study/personal-study/",
+      "title": "Personal Study Command Center | Medical Admission Pro",
+      "description": "MAT dashboard-এর Personal Study Command Center-এ daily question goal, last seven days activity এবং data-based subject focus দেখুন।",
+      "summary": "Dashboard-এ থাকা existing personal study panel-এর landing page।",
+      "heading": "Personal Study Command Center",
+      "intro": "Personal Study Command Center আলাদা account বা dataset নয়। এটি MAT dashboard-এ practice history থেকে daily goal, recent activity এবং subject focus দেখায়।",
+      "sections": [
+        {
+          "heading": "Your personal study activity",
+          "paragraphs": [
+            "Dashboard-এ daily question goal পরিবর্তন করা, শেষ সাত দিনের activity দেখা এবং পর্যাপ্ত attempt history থাকলে data-based subject focus পাওয়া যায়। এই panel আপনার existing practice history ব্যবহার করে।"
+          ],
+          "bullets": [
+            "Practice browser: https://medical-admission-tracker.pages.dev/study/practice/",
+            "Model Tests: https://medical-admission-tracker.pages.dev/study/model-tests/"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=personal-study",
+      "appLabel": "Personal Study Dashboard খুলুন"
+    },
+    {
+      "path": "study/subjects/index.html",
+      "urlPath": "study/subjects/",
+      "title": "Subject-wise MCQ Study Guides | Medical Admission Pro",
+      "description": "Medical Admission Pro-এর Biology, Chemistry, Physics, English ও General Knowledge subject preparation guides এবং Question Bank filters ব্যবহার করুন।",
+      "summary": "বর্তমান subject guides ও Question Bank-এর subject filters-এর index page।",
+      "heading": "Subject-wise Study Guides",
+      "intro": "MAT Question Bank-এ Biology, Chemistry, Physics, English এবং General Knowledge subject filters রয়েছে। একই সঙ্গে এই বিষয়গুলোর জন্য existing public preparation guides প্রকাশিত আছে।",
+      "sections": [
+        {
+          "heading": "Available subject guides",
+          "bullets": [
+            "Biology: https://medical-admission-tracker.pages.dev/subjects/biology.html",
+            "Chemistry: https://medical-admission-tracker.pages.dev/subjects/chemistry.html",
+            "Physics: https://medical-admission-tracker.pages.dev/subjects/physics.html",
+            "English: https://medical-admission-tracker.pages.dev/subjects/english.html",
+            "General Knowledge: https://medical-admission-tracker.pages.dev/subjects/general-knowledge.html"
+          ]
+        },
+        {
+          "heading": "Practise by subject",
+          "paragraphs": [
+            "Question Bank খুলে category নির্বাচন করুন, তারপর subject filter ব্যবহার করে নির্দিষ্ট বিষয়ের প্রশ্ন বেছে নিন।"
+          ]
+        }
+      ],
+      "navGroup": "study",
+      "appUrl": "/?mat-view=question-bank",
+      "appLabel": "Subject-wise Question Bank খুলুন"
     }
   ]
 }

@@ -48,11 +48,11 @@ const styles = [
   'article section{padding:1.2rem 0;border-top:1px solid var(--line)}article section:first-of-type{border-top:0}',
   'h2{font-size:1.35rem;line-height:1.35;margin:.2rem 0 .65rem}p,li{color:var(--muted)}ul{padding-left:1.3rem}',
   '.note{margin:1.2rem 0;padding:1rem;border-left:4px solid var(--green);background:color-mix(in srgb,var(--green) 8%,var(--surface));border-radius:8px}',
-  '.related{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.5rem 0}.related a,.home-link{display:inline-block;padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;text-decoration:none}',
+  '.related{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.5rem 0}.related a,.home-link{display:inline-block;padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;text-decoration:none}.app-link{background:linear-gradient(120deg,#047857,#0369a1);border-color:transparent!important;color:#fff!important;font-weight:800}',
   'footer{padding:0 0 2.5rem;color:var(--muted);font-size:.92rem}footer p{margin:.5rem 0}'
 ].join('\n');
 
-const allGuideLinks = (config.programmaticPages ?? []).map(page =>
+const allGuideLinks = (config.programmaticPages ?? []).filter(page => page.navGroup !== 'study').map(page =>
   '<a href="' + escapeHtml(new URL(page.urlPath ?? page.path, siteUrl).href) + '">' + escapeHtml(page.heading) + '</a>'
 ).join('\n');
 const renderSections = sections => (sections ?? []).map(section => {
@@ -60,9 +60,10 @@ const renderSections = sections => (sections ?? []).map(section => {
   const bullets = (section.bullets ?? []).length
     ? '<ul>' + section.bullets.map(item => {
         const match = String(item).match(/^(.*?):\s*(https?:\/\/\S+)$/);
-        return match
-          ? '<li>' + escapeHtml(match[1]) + ' <a href="' + escapeHtml(match[2]) + '" rel="external noopener">' + escapeHtml(match[2]) + '</a></li>'
-          : '<li>' + escapeHtml(item) + '</li>';
+        if (!match) return '<li>' + escapeHtml(item) + '</li>';
+        const target = new URL(match[2], siteUrl);
+        const rel = target.origin === siteUrl.origin ? '' : ' rel="external noopener"';
+        return '<li>' + escapeHtml(match[1]) + ' <a href="' + escapeHtml(target.href) + '"' + rel + '>' + escapeHtml(match[2]) + '</a></li>';
       }).join('') + '</ul>'
     : '';
   return '<section><h2>' + escapeHtml(section.heading) + '</h2>' + paragraphs + bullets + '</section>';
@@ -134,12 +135,13 @@ const renderProgrammaticPage = page => {
     '<p class="eyebrow">Medical Admission Learning Guide</p>',
     '<h1>' + escapeHtml(page.heading) + '</h1>',
     '<p>' + escapeHtml(page.intro) + '</p>',
-    '<nav aria-label="বিষয়ভিত্তিক গাইড">' + allGuideLinks + '</nav>',
+    '<nav aria-label="বিষয়ভিত্তিক গাইড"><a href="' + escapeHtml(new URL('study/', siteUrl).href) + '">Study Hub</a>' + allGuideLinks + '</nav>',
     '</div></header>',
     '<main id="main-content" class="wrap">',
     '<article>',
     renderSections(page.sections),
     '<p class="note"><strong>গুরুত্বপূর্ণ:</strong> এই পৃষ্ঠার বিষয়ভিত্তিক তালিকা সাধারণ revision সহায়তা; এটি official admission syllabus, circular বা marks distribution নয়। চলতি session-এর নিয়ম ও syllabus সংশ্লিষ্ট সরকারি notice থেকে যাচাই করুন।</p>',
+    (page.appUrl ? '<div class="related"><a class="home-link app-link" href="' + escapeHtml(new URL(page.appUrl, siteUrl).href) + '">' + escapeHtml(page.appLabel || 'মূল অ্যাপে খুলুন') + '</a></div>' : ''),
     '<div class="related"><a class="home-link" href="' + escapeHtml(siteUrl.href) + '">মূল ওয়েবসাইটে ফিরে যান</a></div>',
     '</article>',
     '</main>',

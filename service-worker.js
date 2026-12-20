@@ -4,7 +4,7 @@
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v24';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v25';
 const DATA_CACHE = CACHE_PREFIX + 'data-v9';
 const CORE_ASSETS = [
   './',
@@ -18,7 +18,21 @@ const CORE_ASSETS = [
   './css/site-feedback.css',
   './data/questions.json',
   './data/du-ka-questions.json',
-  './data/question-bank-info.json'
+  './data/question-bank-info.json',
+  './study/',
+  './study/admission/',
+  './study/admission/medical/',
+  './study/admission/dhaka-university/a-unit/',
+  './study/question-bank/',
+  './study/previous-year-questions/',
+  './study/previous-year-questions/medical/',
+  './study/previous-year-questions/dhaka-university-a-unit/',
+  './study/practice/',
+  './study/model-tests/',
+  './study/syllabus/',
+  './study/medical-info/',
+  './study/personal-study/',
+  './study/subjects/'
 ];
 const STATIC_FILE_RE = /\.(?:m?js|css|json|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|otf|avif)$/i;
 const DATA_FILE_RE = /\/data\/(?:questions|du-ka-questions|question-bank-info)\.json$/i;
@@ -47,6 +61,7 @@ async function addDiscoveredAsset(value, baseUrl, assets, cssQueue) {
     // Fragments identify in-document SVG symbols, not separate network assets.
     url.hash = '';
     const isAppDocument = /\.html?$/i.test(url.pathname) ||
+      url.pathname.endsWith('/') ||
       url.href === new URL('./', self.registration.scope).href;
     if (url.origin !== self.location.origin || (!STATIC_FILE_RE.test(url.pathname) && !isAppDocument)) return;
     if (assets.has(url.href)) return;
