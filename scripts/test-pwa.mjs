@@ -60,7 +60,7 @@ assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanat
 assert.ok(worker.includes('STATIC_FILE_RE'));
 assert.ok(worker.includes('discoverAppAssets'));
 assert.ok(worker.includes('url.hash ='));
-assert.ok(worker.includes('const concurrency = 6'));
+assert.ok(worker.includes('const concurrency = 4'));
 assert.ok(worker.includes('cache.match(request, { ignoreSearch: true })'));
 assert.match(worker, /cache\.match\(request\) \|\| await cache\.match\(request, \{ ignoreSearch: true \}\)/);
 assert.ok(worker.includes('X-MAT-Background-Refresh'));
