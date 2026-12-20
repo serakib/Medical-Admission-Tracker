@@ -128,7 +128,7 @@ try {
   let questionRequestFinishedAt = 0;
   await page.route('**/data/questions.json*', async route => {
     questionRequestStartedAt = questionRequestStartedAt || Date.now();
-    // Deliberately delay the data response to prove the startup screen does not wait for it.
+    // Deliberately delay the data response to prove the startup screen waits for essential Question Bank data.
     await new Promise(resolve => setTimeout(resolve, 7000));
     await route.continue();
   });
@@ -212,10 +212,12 @@ try {
     'The main application never created window.app. Inspect browser errors and failed requests above.');
   assert.equal(appState.loaderVisible, false,
     'The initial splash overlay remained visible after startup or its recovery timeout.');
-  assert.ok(splashDurationMs < 2900,
-    'The startup splash should close without an artificial three-second delay; observed ' + splashDurationMs + 'ms.');
-  assert.equal(questionRequestWasPendingAtSplashExit, true,
-    'The startup splash should close while the deliberately delayed Question Bank request is still pending.');
+  assert.ok(splashDurationMs >= 6500 && splashDurationMs < 20000,
+    'The startup splash should remain visible until the deliberately delayed Question Bank data is ready; observed ' + splashDurationMs + 'ms.');
+  assert.equal(questionRequestWasPendingAtSplashExit, false,
+    'The startup splash must not close while the essential Question Bank request is still pending.');
+  assert.ok(questionRequestFinishedAt > 0 && questionRequestFinishedAt <= splashHiddenAt,
+    'The Question Bank request must finish before the initial splash closes.');
   assert.equal(appState.questionBankLoaded, true,
     'Question Bank should finish loading in the background after the splash closes.');
   assert.ok(appState.questionCount > 0, 'Question Bank must contain questions after background loading completes.');
