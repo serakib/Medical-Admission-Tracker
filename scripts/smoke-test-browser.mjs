@@ -250,8 +250,16 @@ try {
     appExists: Boolean(window.app),
     loaderExists: Boolean(document.getElementById('mat-initial-entry-loader')),
     dashboardNavigationExists: Boolean(document.querySelector('[data-nav-view="home"]')),
-    leaderboardReady: typeof window.MedGlobalLeague?.getRanks === 'function'
+    leaderboardReady: typeof window.MedGlobalLeague?.getRanks === 'function',
+    sections: Array.from(document.querySelectorAll('[data-loader-section]')).map(item => ({
+      section: item.getAttribute('data-loader-section'),
+      state: item.querySelector('b')?.textContent || 'unknown'
+    })),
+    integrationsReady: Boolean(window.__matIntegrationsReady),
+    notificationServiceReady: typeof window.MedActivityNotifications?.refresh === 'function',
+    authStateResolved: Boolean(window.app?.authStateResolved)
   }));
+  console.log('Offline entry browser state: ' + JSON.stringify(offlineState));
   assert.equal(offlineState.offlineEntry, true, 'Direct offline.html navigation must activate offline-entry mode.');
   assert.equal(offlineState.appExists, true, 'Direct offline.html navigation must create the main app.');
   assert.equal(offlineState.loaderExists, false, 'Direct offline.html navigation must finish its startup loader.');
