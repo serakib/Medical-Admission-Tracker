@@ -1,9 +1,12 @@
-# Firebase Firestore rules used by the current Medical Admission Tracker
+# Firestore rules: notification-state sync only
+
+> **Updated 21 December 2026:** Friends, friend requests, public profiles and site Likes now use the Supabase `mat-api` service. The old Firestore Friends collections are historical and are not the current Friends source of truth. This document only covers the separate in-site notification-state document that may still sync for registered users.
 
 ## Current implementation
 
-- **Friend requests and accepted friendships:** handled by the Medical Apps Script API and stored in the private `StudentFriends` tab. The old `studentFriendRequests` and `studentFriendships` Firestore matches below were for an earlier implementation and are not required by the current Friends UI. Do not replace existing Firestore rules with this document.
-- **In-site activity notification state:** registered, signed-in users may sync private state at `studentActivityNotificationStates/{uid}`. Guest users use browser-local storage. This state is separate from Apps Script's Telegram activity queue and does not create OS/browser push notifications.
+- **Friends and friend requests:** Supabase `mat_friend_connections`; no Firestore friend collection rule is required by the current Friends API.
+- **Site Likes:** Supabase `mat_site_likes`; the old Firestore `siteLikeVotes` flow is no longer the current Like source of truth.
+- **In-site notification state:** registered, signed-in users may sync private state at `studentActivityNotificationStates/{uid}`. Guest users may use browser-local storage. This state is separate from backend activity events and does not create OS/browser push notifications.
 
 ## Notification-state rule to merge
 
@@ -27,9 +30,10 @@ match /studentActivityNotificationStates/{uid} {
       'lastSnapshot', 'dayKey', 'dayBaseline', 'trophyEvents', 'stateUpdatedAt'
     ]);
 
-  // Account deletion must be able to remove its own cross-device notification state.
   allow delete: if request.auth != null && request.auth.uid == uid;
 }
 ```
 
-The app falls back to browser-local storage if the rules are missing or reject a request, so cross-device state sync only works after the rule is merged and deployed. Deploy Firestore rules separately from GitHub Pages and the Google Apps Script Web App.
+The app may fall back to browser-local storage if rules are missing or reject a request, so cross-device notification-state sync only works after the rule is merged and deployed. Deploy Firestore rules separately from Cloudflare Pages and Supabase.
+
+Do not add broad Firestore access for Friends or Likes to make the current Supabase API work.
