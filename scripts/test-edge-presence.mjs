@@ -44,6 +44,6 @@ assert.ok(writes.some(w => w.table === 'mat_user_presence' && w.operation === 'u
 assert.ok(writes.some(w => w.table === 'mat_user_state' && w.operation === 'update' && w.filters.user_id === 'firebase-user-1'),
   'Heartbeat must update the operational last-seen timestamp.');
 assert.ok(source.includes('if (action === "presenceHeartbeat")') &&
-  source.indexOf('if (action === "presenceHeartbeat")') < source.indexOf('const response = await legacyFallback(request,payload,action)'),
+  source.indexOf('if (action === "presenceHeartbeat")') < source.indexOf('// Keep not-yet-migrated features working against their existing authoritative API.'),
   'Presence heartbeat must be routed before the legacy fallback.');
 console.log('Supabase presence regression tests passed: Firebase/guest auth, expiring presence lease, operational last-seen update, direct route.');
