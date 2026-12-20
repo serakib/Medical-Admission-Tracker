@@ -191,7 +191,19 @@ class MedicalExamApp {
             '/preparation/syllabus': { view: 'syllabus' },
             '/preparation/medical-information': { view: 'medical-hsc-info' },
             '/preparation/admission/medical': { view: 'question-bank', category: 'medical' },
-            '/preparation/admission/dhaka-university/a-unit': { view: 'question-bank', category: 'du-ka' }
+            '/preparation/admission/dhaka-university/a-unit': { view: 'question-bank', category: 'du-ka' },
+            '/exams/model-tests': { action: 'model-test' },
+            '/exams/previous-year-questions': { action: 'previous' },
+            '/community/discussions': { action: 'coming-soon', feature: 'Discussions' },
+            '/community/refer-earn': { action: 'coming-soon', feature: 'Refer & Earn' },
+            '/community/leaderboard': { action: 'leaderboard' },
+            '/community/notifications': { action: 'notifications' },
+            '/more/exchange': { action: 'view', view: 'exchange' },
+            '/more/rewards': { action: 'coming-soon', feature: 'Rewards' },
+            '/more/redemption-center': { action: 'view', view: 'redemption-center' },
+            '/more/feedback': { action: 'feedback' },
+            '/more/contact': { action: 'contact' },
+            '/more/admin-management': { action: 'admin-management' }
         };
         const preparationPathRoute = preparationPathRoutes[preparationPath] || null;
         const studyView = preparationParams.get('mat-view') || preparationPathRoute?.view;
@@ -242,6 +254,8 @@ class MedicalExamApp {
             else window.addEventListener('mat-study-command-ready', focusStudyPanel, { once: true });
         } else if (studyView === 'home') {
             this.showView('home');
+        } else if (preparationPathRoute?.action) {
+            this.activateAppRoute(preparationPathRoute);
         }
 
         this.__initialQuestionBankPromise.then(
@@ -1187,6 +1201,37 @@ class MedicalExamApp {
         // Refresh the document for the latest app/data without replaying the first-entry splash.
         try { sessionStorage.setItem('mat-silent-route-refresh', '1'); } catch (_) {}
         window.location.reload();
+    }
+
+    navigateAppRoute(path, route) {
+        const normalizedPath = path.endsWith('/') ? path : path + '/';
+        if (window.location.pathname === normalizedPath) {
+            this.activateAppRoute(route);
+            return;
+        }
+        this.setPreparationRoute(normalizedPath, route.view || route.action);
+    }
+
+    activateAppRoute(route) {
+        if (!route) return;
+        switch (route.action) {
+            case 'model-test': this.setupExamQuick('model'); break;
+            case 'previous': this.showPreviousYears(); break;
+            case 'leaderboard': this.openLeaderboard(); break;
+            case 'notifications': document.getElementById('mat-notifications-nav')?.click(); break;
+            case 'view': this.showView(route.view); break;
+            case 'coming-soon': if (typeof window.matShowComingSoon === 'function') window.matShowComingSoon(route.feature); break;
+            case 'feedback': document.querySelector('[data-open-site-feedback]')?.click(); break;
+            case 'contact':
+                this.showView('home');
+                window.setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+                break;
+            case 'admin-management':
+                if (typeof window.openMatAdminManagementDashboard === 'function') window.openMatAdminManagementDashboard();
+                else this.showView('home');
+                break;
+            default: if (route.view) this.showView(route.view);
+        }
     }
 
     navigateHome() {
