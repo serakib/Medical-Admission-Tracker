@@ -54,7 +54,7 @@ async function resolvePresenceIdentity(payload: Record<string, unknown>) {
   const guestToken = String(payload.guestToken || "").trim();
   if (guestToken) {
     const tokenHash = await sha256(guestToken);
-    const { data, error } = await supabase.from("mat_user_state")
+    const { data, error } = await supabase.from("mat_students")
       .select("user_id").eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
     if (error) throw error;
     if (!data?.user_id) throw new Error("Guest session expired or invalid. Create a new Guest session.");
@@ -82,7 +82,7 @@ async function recordPresenceHeartbeat(payload: Record<string, unknown>) {
       user_id: userId, last_seen_at: lastActiveAt, expires_at: expiresAt,
       metadata: { source: "web" }, updated_at: lastActiveAt
     }, { onConflict: "user_id" }),
-    supabase.from("mat_user_state").update({
+    supabase.from("mat_students").update({
       last_seen_at: lastActiveAt, updated_at: lastActiveAt
     }).eq("user_id", userId)
   ]);
@@ -95,7 +95,7 @@ async function resolveSiteLikeIdentity(payload: Record<string, unknown>) {
   const guestToken = String(payload.guestToken || "").trim();
   if (guestToken) {
     const tokenHash = await sha256(guestToken);
-    const { data, error } = await supabase.from("mat_user_state")
+    const { data, error } = await supabase.from("mat_students")
       .select("user_id").eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
     if (error) throw error;
     if (!data?.user_id) throw new Error("Guest session expired or invalid. Create a new Guest session.");
@@ -267,7 +267,7 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.6",
+        apiVersion: "2026.12.21.7",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
