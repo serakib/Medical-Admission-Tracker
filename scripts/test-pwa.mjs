@@ -261,9 +261,9 @@ for (const [route, behavior] of appSectionRoutes) {
   assert.ok(app.includes(behavior), 'Section route must restore the correct destination: ' + route);
 }
 assert.match(app, /navigateAppRoute\\(path, route\\)/, 'Section navigation must share seamless route refresh behavior.');
-assert.match(html, /menuPaths=\\{exams:'\\/exams\\/',community:'\\/community\\/',more:'\\/more\\/'\\}/,
+assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more:'/more/'}"),
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
-assert.match(html, /initialMenuPaths=\\{'\\/exams\\/':'exams','\\/community\\/':'community','\\/more\\/':'more'\\}/,
+assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
 assert.match(worker, /shell-v36/, 'Top-level section URLs must be available in a fresh PWA shell cache.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
