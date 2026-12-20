@@ -14431,5 +14431,2555 @@
     "source": "Dhaka University A (Ka) Unit 2018-2019",
     "difficulty": "medium",
     "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_001",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "যদি A = B^n C^m এবং A, B ও C এর মাত্রা যথাক্রমে LT, L²T⁻¹ এবং LT² হয় তবে n ও m এর মান হবে-",
+    "options": {
+      "A": "2/3, 1/3",
+      "B": "2, 3",
+      "C": "4/5, -1/5",
+      "D": "1/5, 3/5"
+    },
+    "correctAnswer": "D",
+    "explanation": "2n + m = 1 এবং -n + 2m = 1 ⇒ n = 1/5, m = 3/5।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_002",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "শক্তির মাত্রা কী হবে?",
+    "options": {
+      "A": "MLT⁻²",
+      "B": "ML²T⁻¹",
+      "C": "M²LT⁻²",
+      "D": "ML²T⁻²"
+    },
+    "correctAnswer": "D",
+    "explanation": "কাজের মাত্রা = বল × সরণ = MLT⁻² × L = ML²T⁻²।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_003",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "ভেক্টর A, B ও C এর মান 12, 5, 13 এবং A + B = C হলে A ও B এর মধ্যবর্তী কোণ কত?",
+    "options": {
+      "A": "π/2",
+      "B": "π/3",
+      "C": "π/4",
+      "D": "π/6"
+    },
+    "correctAnswer": "A",
+    "explanation": "13² = 12² + 5² ⇒ θ = 90° = π/2।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_004",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "সমবেগে চলমান গাড়ির ব্রেক কষার পর সমমন্দনে থামলে s এর সাথে v এর পরিবর্তন নির্দেশ করে-",
+    "options": {
+      "A": "প্রথমে অনুভূমিক (ধ্রুব), তারপর উপরের দিকে উত্তল বক্ররেখায় কমে s-অক্ষে খাড়াভাবে শূন্যে মেশে",
+      "B": "প্রথমে অনুভূমিক (ধ্রুব), তারপর ঢালু সরলরেখায় কমে শূন্য হয়",
+      "C": "প্রথমে অনুভূমিক (ধ্রুব), তারপর অবতল বক্ররেখায় কমে",
+      "D": "প্রথমে অনুভূমিক (ধ্রুব), তারপর খাড়াভাবে শূন্যে নেমে যায়"
+    },
+    "correctAnswer": "A",
+    "explanation": "v = √(u² - 2as) একটি পরাবৃত্তীয়/উত্তল বক্ররেখা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_005",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "72 km/h দ্রুতিতে চলমান গাড়ির কেন্দ্রমুখী ত্বরণ 1 m/s² হলে বৃত্তাকার পথের ব্যাসার্ধ কত?",
+    "options": {
+      "A": "150 m",
+      "B": "200 m",
+      "C": "300 m",
+      "D": "400 m"
+    },
+    "correctAnswer": "C",
+    "explanation": "v = 20 m/s ⇒ r = v²/a = 400/1 = 400 m।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_006",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "স্বাভাবিক তাপমাত্রায় P-টাইপ অর্ধপরিবাহীর আধান পরিবাহী কোনটি?",
+    "options": {
+      "A": "শুধুমাত্র হোল",
+      "B": "শুধুমাত্র ইলেকট্রন",
+      "C": "ধনাত্মক আয়ন",
+      "D": "হোল এবং ইলেকট্রন"
+    },
+    "correctAnswer": "D",
+    "explanation": "গরিষ্ঠ বাহক হোল এবং লঘিষ্ঠ বাহক ইলেকট্রন।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_007",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "Y = 4 × 10¹¹ N/m² হলে তারের দৈর্ঘ্য 7.5% বাড়াতে কী পরিমাণ পীড়ন লাগবে?",
+    "options": {
+      "A": "7.5 × 10¹¹ N/m²",
+      "B": "3 × 10¹⁰ N/m²",
+      "C": "5.33 × 10¹⁰ N/m²",
+      "D": "4 × 10¹⁰ N/m²"
+    },
+    "correctAnswer": "B",
+    "explanation": "পীড়ন = Y × বিকৃতি = 4 × 10¹¹ × 0.075 = 3 × 10¹⁰ N/m²।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_008",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "F = (10î + 10ĵ + 10k̂) N ও r = (2î + 2ĵ - 2k̂) m হলে সম্পাদিত কাজ কত?",
+    "options": {
+      "A": "20 J",
+      "B": "30 J",
+      "C": "10 J",
+      "D": "40 J"
+    },
+    "correctAnswer": "A",
+    "explanation": "W = F · r = 20 + 20 - 20 = 20 J।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_009",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "সরল দোলকের বিস্তার দ্বিগুণ করলে পর্যায়কাল-",
+    "options": {
+      "A": "দ্বিগুণ হবে",
+      "B": "অর্ধেক হবে",
+      "C": "চারগুণ হবে",
+      "D": "অপরিবর্তিত হবে"
+    },
+    "correctAnswer": "D",
+    "explanation": "ক্ষুদ্র বিস্তারে T বিস্তারের উপর নির্ভর করে না।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_010",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "মুক্তভাবে পড়ন্ত পাথরের গতি প্রকাশ করে-",
+    "options": {
+      "A": "x-t লেখ: মূলবিন্দুগামী সরলরেখা",
+      "B": "v-t লেখ: বাঁকা বক্ররেখা",
+      "C": "v-t লেখ: মূলবিন্দুগামী সরলরেখা",
+      "D": "a-t লেখ: মূলবিন্দুগামী বক্ররেখা"
+    },
+    "correctAnswer": "C",
+    "explanation": "v = gt ⇒ v ∝ t।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_011",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "টানা তারে টান 4 গুণ করলে কম্পাঙ্ক কত গুণ হবে?",
+    "options": {
+      "A": "16",
+      "B": "4",
+      "C": "3",
+      "D": "2"
+    },
+    "correctAnswer": "D",
+    "explanation": "f ∝ √T ⇒ √4 = 2 গুণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_012",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "রুদ্ধতাপীয় প্রক্রিয়ায় কোন রাশি স্থির থাকে?",
+    "options": {
+      "A": "তাপমাত্রা",
+      "B": "চাপ",
+      "C": "এনট্রপি",
+      "D": "অভ্যন্তরীণ শক্তি"
+    },
+    "correctAnswer": "C",
+    "explanation": "dQ = 0 ⇒ dS = 0।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_013",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "পৃথিবীপৃষ্ঠের 1h সময় চন্দ্রপৃষ্ঠে হবে- (g_e = 9.8, g_m = 1.6 m/s²)",
+    "options": {
+      "A": "9.8/1.6 h",
+      "B": "√(1.6/9.8) h",
+      "C": "√(9.8/1.6) h",
+      "D": "1.6/9.8 h"
+    },
+    "correctAnswer": "C",
+    "explanation": "T_m / T_e = √(g_e / g_m)।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_014",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "105 Hz, 315 Hz ও 525 Hz কম্পাঙ্কের শব্দের তরঙ্গদৈর্ঘ্যের অনুপাত-",
+    "options": {
+      "A": "1:3:5",
+      "B": "3:5:15",
+      "C": "15:5:3",
+      "D": "5:3:1"
+    },
+    "correctAnswer": "C",
+    "explanation": "λ ∝ 1/f ⇒ 1 : 1/3 : 1/5 = 15:5:3।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_015",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "সাম্যাবস্থার বস্তু বিস্ফোরিত হয়ে M₁ ও M₂ ভরে v₁ ও v₂ বেগে গেলে v₁/v₂ = ?",
+    "options": {
+      "A": "M₁/M₂",
+      "B": "M₂/M₁",
+      "C": "√(M₁/M₂)",
+      "D": "√(M₂/M₁)"
+    },
+    "correctAnswer": "B",
+    "explanation": "M₁v₁ = M₂v₂।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_016",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "বর্তনীতে I₂ কত হবে? (9V কোষ, 20Ω শ্রেণিতে, 12Ω ও 10Ω সমান্তরালে)",
+    "options": {
+      "A": "0.16 A",
+      "B": "0.26 A",
+      "C": "0.36 A",
+      "D": "0.46 A"
+    },
+    "correctAnswer": "A",
+    "explanation": "কার্শফের সূত্র প্রয়োগে I₂ ≈ 0.16 A।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_017",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "220 Hz ও 210 Hz এর বীট সংখ্যা-",
+    "options": {
+      "A": "220",
+      "B": "210",
+      "C": "430",
+      "D": "10"
+    },
+    "correctAnswer": "D",
+    "explanation": "|f₁ - f₂| = 10।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_018",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "কোন তাপমাত্রায় সেন্টিগ্রেড ও ফারেনহাইট সমান?",
+    "options": {
+      "A": "-40°",
+      "B": "40°",
+      "C": "0°",
+      "D": "100°"
+    },
+    "correctAnswer": "A",
+    "explanation": "C = F = -40°।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_019",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "100°C এর 373 kg পানিকে বাষ্পে পরিণত করলে এনট্রপির পরিবর্তন- (L = 2.26 × 10⁶ J/kg)",
+    "options": {
+      "A": "2.26 × 10⁶ J/K",
+      "B": "842.98 × 10⁶ J/K",
+      "C": "165.04 × 10⁶ J/K",
+      "D": "847.01 × 10⁶ J/K"
+    },
+    "correctAnswer": "A",
+    "explanation": "ΔS = mL/T = 2.26 × 10⁶ J/K।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_020",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "সংকট কোণ 60° হলে প্রতিসরাঙ্ক-",
+    "options": {
+      "A": "1/√2",
+      "B": "√2",
+      "C": "√3/2",
+      "D": "2/√3"
+    },
+    "correctAnswer": "D",
+    "explanation": "μ = 1/sin 60° = 2/√3।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_021",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "F ফোকাস দূরত্বের দুটি উত্তল লেন্স সংস্পর্শে রাখলে মিলিত ফোকাস দূরত্ব-",
+    "options": {
+      "A": "4F",
+      "B": "2F",
+      "C": "F/2",
+      "D": "F"
+    },
+    "correctAnswer": "C",
+    "explanation": "1/f = 2/F ⇒ f = F/2।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_022",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "E = 12 V, r = 0.1 Ω, V = 7.0 V হলে প্রবাহ-",
+    "options": {
+      "A": "50 A",
+      "B": "70 A",
+      "C": "120 A",
+      "D": "190 A"
+    },
+    "correctAnswer": "A",
+    "explanation": "I = (E - V)/r = 5/0.1 = 50 A।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_023",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "দূরত্ব ও চার্জ উভয়ই অর্ধেক করলে বল-",
+    "options": {
+      "A": "অর্ধেক হবে",
+      "B": "দ্বিগুণ হবে",
+      "C": "অপরিবর্তিত থাকবে",
+      "D": "চারগুণ হবে"
+    },
+    "correctAnswer": "C",
+    "explanation": "(1/2 × 1/2) / (1/2)² = 1।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_024",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "কোনটি তড়িৎচুম্বকীয় তরঙ্গ নয়?",
+    "options": {
+      "A": "Radio wave",
+      "B": "Microwave",
+      "C": "X-ray",
+      "D": "Ultrasound"
+    },
+    "correctAnswer": "D",
+    "explanation": "আল্ট্রাসাউন্ড যান্ত্রিক তরঙ্গ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_025",
+    "year": "2017-2018",
+    "subject": "physics",
+    "question": "একই বেগে চলমান ইলেকট্রন ও প্রোটন 90° কোণে চৌম্বক ক্ষেত্রে প্রবেশ করলে বল-",
+    "options": {
+      "A": "সমান ও একই দিকে",
+      "B": "সমান ও বিপরীত দিকে",
+      "C": "সমান ও লম্বভাবে",
+      "D": "ভিন্ন ও বিপরীত দিকে"
+    },
+    "correctAnswer": "B",
+    "explanation": "চার্জের মান সমান কিন্তু চিহ্ন বিপরীত।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_026",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "2NO + Cl₂ ⇌ 2NOCl এর K_p = 1.9 × 10³ atm⁻¹ হলে K_c কত?",
+    "options": {
+      "A": "4.6 × 10⁴",
+      "B": "5.9 × 10³",
+      "C": "10.2 × 10³",
+      "D": "3.2 × 10⁻³"
+    },
+    "correctAnswer": "A",
+    "explanation": "K_c = K_p RT ≈ 4.6 × 10⁴।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_027",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "C₆H₅CHO + CH₃NH₂ → Q + H₂O বিক্রিয়ায় Q এর সংকেত-",
+    "options": {
+      "A": "C₆H₅-CH=N-CH₃",
+      "B": "C₆H₅-CH=N-C₆H₅",
+      "C": "C₆H₅-CH₃-COOH",
+      "D": "C₆H₅-COOH"
+    },
+    "correctAnswer": "A",
+    "explanation": "শিফ ক্ষারক গঠিত হয়।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_028",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "গ্যাসীয় অবস্থায় ১ মোল পরমাণুতে ১ মোল ইলেকট্রন যোগে শক্তির পরিবর্তন-",
+    "options": {
+      "A": "ইলেকট্রনেগেটিভিটি",
+      "B": "২য় ইলেকট্রন আসক্তি",
+      "C": "১ম ইলেকট্রন আসক্তি",
+      "D": "১ম আয়নীকরণ শক্তি"
+    },
+    "correctAnswer": "C",
+    "explanation": "সংজ্ঞা অনুযায়ী।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_029",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "কোন যৌগটি optical isomerism দেখায়?",
+    "options": {
+      "A": "CH₂(NH₂)COOH",
+      "B": "CH₃CH(NH₂)COOH",
+      "C": "(CH₃)₂C=CHCl",
+      "D": "CH₃CH₂COOH"
+    },
+    "correctAnswer": "B",
+    "explanation": "কাইরাল কার্বন উপস্থিত।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_030",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "²³⁴₉₀Th থেকে ²³⁴₉₁Pa তৈরি হয় কোন প্রক্রিয়ায়?",
+    "options": {
+      "A": "α-emission",
+      "B": "β-emission",
+      "C": "γ-emission",
+      "D": "neutron-emission"
+    },
+    "correctAnswer": "B",
+    "explanation": "পারমাণবিক সংখ্যা 1 বৃদ্ধি পায়।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_031",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "কোনটি জ্বালানি নয়?",
+    "options": {
+      "A": "H₂",
+      "B": "O₂",
+      "C": "CH₄",
+      "D": "C"
+    },
+    "correctAnswer": "B",
+    "explanation": "O₂ দহনে সহায়তা করে, নিজে জ্বলে না।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_032",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "STP-তে 10.0 L মিথেনে অণুর সংখ্যা-",
+    "options": {
+      "A": "2.689 × 10²³",
+      "B": "26.89 × 10²³",
+      "C": "0.2689 × 10²³",
+      "D": "26.89 × 10²⁵"
+    },
+    "correctAnswer": "A",
+    "explanation": "(10/22.4) × 6.023 × 10²³।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_033",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "সিমেন্ট-ক্লিংকারের উপাদান নয়-",
+    "options": {
+      "A": "Calcium silicate",
+      "B": "Calcium aluminate",
+      "C": "Magnesium oxide",
+      "D": "Sodium oxide"
+    },
+    "correctAnswer": "D",
+    "explanation": "সাধারণ উপাদান নয়।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_034",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "HCHO + গাঢ় NaOH → উৎপাদ-",
+    "options": {
+      "A": "CH₃OH + CH₄",
+      "B": "CH₄",
+      "C": "CH₃OH + HCOONa",
+      "D": "HCOOH"
+    },
+    "correctAnswer": "C",
+    "explanation": "ক্যানিজারো বিক্রিয়া।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_035",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "[Co(NH₃)₄(H₂O)₂]Cl₃ এ সন্নিবেশ সংখ্যা-",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "6",
+      "D": "2"
+    },
+    "correctAnswer": "C",
+    "explanation": "4 + 2 = 6 লিগ্যান্ড।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_036",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "কোন দ্রবণের pH সবচেয়ে বেশি?",
+    "options": {
+      "A": "0.1 M NH₃",
+      "B": "0.1 M NaOH",
+      "C": "0.1 M NH₄Cl",
+      "D": "0.1 M CH₃COONa"
+    },
+    "correctAnswer": "B",
+    "explanation": "তীব্র ক্ষার (pH ≈ 13)।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_037",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "তাপোৎপাদী বিক্রিয়ায় তাপমাত্রা বাড়ালে কোনটি সত্য নয়?",
+    "options": {
+      "A": "বিক্রিয়ার হার কমে",
+      "B": "সাম্যাবস্থা বামে যায়",
+      "C": "বিক্রিয়ার হার বাড়ে",
+      "D": "সক্রিয়ণ শক্তি ধ্রুব থাকে"
+    },
+    "correctAnswer": "A",
+    "explanation": "তাপমাত্রায় হার বাড়ে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_038",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "লুইস এসিড কোনটি?",
+    "options": {
+      "A": "HNO₃",
+      "B": "H₂SO₄",
+      "C": "AlCl₃",
+      "D": "NH₃"
+    },
+    "correctAnswer": "C",
+    "explanation": "ইলেকট্রন জোড় গ্রহীতা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_039",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "ইলেক্ট্রোফাইল কোনটি?",
+    "options": {
+      "A": "PH₃",
+      "B": "H₂O",
+      "C": "BF₃",
+      "D": "NH₃"
+    },
+    "correctAnswer": "C",
+    "explanation": "অষ্টক অপূর্ণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_040",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "গলিত NaCl এ 1F তড়িৎ চালনায় ক্যাথোডে Na জমা হয়-",
+    "options": {
+      "A": "2.3 g",
+      "B": "23.0 g",
+      "C": "46.0 g",
+      "D": "11.5 g"
+    },
+    "correctAnswer": "B",
+    "explanation": "1 mol Na = 23 g।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_041",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "MnO₄⁻ বিজারিত হলে Mn এর জারণ মান-",
+    "options": {
+      "A": "7+",
+      "B": "4+",
+      "C": "2+",
+      "D": "3+"
+    },
+    "correctAnswer": "C",
+    "explanation": "+7 থেকে +2।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_042",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "সঠিক উক্তি কোনগুলো? (i) ট্যানারি থেকে Cr, (iii) ব্যাটারি থেকে Pb",
+    "options": {
+      "A": "i, ii",
+      "B": "ii, iii",
+      "C": "i, iii",
+      "D": "i, ii, iii"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রদত্ত তথ্য অনুযায়ী।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_043",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "CH₃-CH(CH₃)CH₂-C(CH₃)OH-CH₂-CH₃ এর IUPAC নাম-",
+    "options": {
+      "A": "2,4-Dimethylhexanol-4",
+      "B": "3,5-Dimethylhexanol-3",
+      "C": "1-Ethyl-1,3-Dimethylhexanol-1",
+      "D": "1,3-Dimethyl-1-ethylbutanol-1"
+    },
+    "correctAnswer": "B",
+    "explanation": "দীর্ঘতম শিকল 6 কার্বনের।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_044",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "কোনটি সঠিক নয়?",
+    "options": {
+      "A": "10⁻² M HCl এর pH 2",
+      "B": "0.01 M Na₂CO₃ এর pH > 7",
+      "C": "0.01 M NaOH এর pH 12",
+      "D": "10⁻⁹ M HCl এর pH 9"
+    },
+    "correctAnswer": "D",
+    "explanation": "এসিডের pH 7 এর বেশি হয় না।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_045",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "জারণ-বিজারণ বিক্রিয়া নয়-",
+    "options": {
+      "A": "2Na + Cl₂ → 2NaCl",
+      "B": "SnCl₂ + FeCl₃ → SnCl₄ + FeCl₂",
+      "C": "Cu + HNO₃ → ...",
+      "D": "NaCl + AgNO₃ → NaNO₃ + AgCl"
+    },
+    "correctAnswer": "D",
+    "explanation": "দ্বি-প্রতিস্থাপন অধঃক্ষেপণ বিক্রিয়া।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_046",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "CH₃-CH=CH₂ এ কার্বনের সংকরণ-",
+    "options": {
+      "A": "sp, sp²",
+      "B": "sp, sp³",
+      "C": "sp², sp³",
+      "D": "sp, sp², sp³"
+    },
+    "correctAnswer": "C",
+    "explanation": "দ্বিবন্ধন sp² ও একক বন্ধন sp³।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_047",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O এর ΔH (প্রশমন -57 kJ/mol হলে)-",
+    "options": {
+      "A": "-28.5 kJ",
+      "B": "-57.0 kJ",
+      "C": "+57.0 kJ",
+      "D": "-114 kJ"
+    },
+    "correctAnswer": "D",
+    "explanation": "2 × (-57) = -114 kJ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_048",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "জুইটার আয়ন তৈরি করে-",
+    "options": {
+      "A": "O₂N-C₆H₄-CO₂H",
+      "B": "H₂N-C₆H₄-CO₂H",
+      "C": "Cl-C₆H₄-CO₂H",
+      "D": "H₂N-C₆H₄-Cl"
+    },
+    "correctAnswer": "B",
+    "explanation": "অ্যামিনো ও কার্বক্সিল গ্রুপ উভয়ই আছে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_049",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "সঠিক সেল নোটেশন-",
+    "options": {
+      "A": "Zn²⁺|Zn ∥ Cu|Cu²⁺",
+      "B": "Zn(s)|Zn²⁺(aq) ∥ Cu²⁺(aq)|Cu(s)",
+      "C": "Zn²⁺|Zn ∥ Cu²⁺|Cu",
+      "D": "Zn²⁺|Zn ∥ Cu⁺|Cu²⁺"
+    },
+    "correctAnswer": "B",
+    "explanation": "বামে অ্যানোড, ডানে ক্যাথোড।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_050",
+    "year": "2017-2018",
+    "subject": "chemistry",
+    "question": "চতুস্তলকীয় আকৃতির নয়-",
+    "options": {
+      "A": "CCl₄",
+      "B": "NH₄⁺",
+      "C": "CH₄",
+      "D": "SF₄"
+    },
+    "correctAnswer": "D",
+    "explanation": "সি-স আকৃতি।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_051",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "বক্র প্রতিসম ম্যাট্রিক্সে a, b, c এর মান-",
+    "options": {
+      "A": "-2, -5, 3",
+      "B": "0, 0, 0",
+      "C": "1, 1, 1",
+      "D": "2, 5, 3"
+    },
+    "correctAnswer": "B",
+    "explanation": "মুখ্য কর্ণের ভুক্তি 0।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_052",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "নির্ণায়ক শূন্য হবে না k এর কোন মানে?",
+    "options": {
+      "A": "1",
+      "B": "-1",
+      "C": "3",
+      "D": "0"
+    },
+    "correctAnswer": "C",
+    "explanation": "0, 1, -1 এ শূন্য হয়।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_053",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "|5 - 2x| ≥ 4 এর সমাধান-",
+    "options": {
+      "A": "[1/2, 9/2]",
+      "B": "(-∞, 1/2] ∪ [9/2, ∞)",
+      "C": "[-∞, 1/2]",
+      "D": "[1/2, 9/2] ∪ [27/2, ∞)"
+    },
+    "correctAnswer": "B",
+    "explanation": "অসমতা সমাধান।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_054",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "z₁ = 1 - i, z₂ = √3 + i হলে arg(z₂/z₁) = ?",
+    "options": {
+      "A": "5π/12",
+      "B": "π/6",
+      "C": "-π/4",
+      "D": "-5π/12"
+    },
+    "correctAnswer": "A",
+    "explanation": "π/6 - (-π/4) = 5π/12।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_055",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "একটি মূল 1/(1 + i) হলে দ্বিঘাত সমীকরণ-",
+    "options": {
+      "A": "x² - x + 1 = 0",
+      "B": "2x² - 2x + 1 = 0",
+      "C": "x² + x + 1 = 0",
+      "D": "2x² + 2x + 1 = 0"
+    },
+    "correctAnswer": "B",
+    "explanation": "মূলদ্বয়ের যোগফল 1, গুণফল 1/2।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_056",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "RAJSHAHI এর বিন্যাস BARISAL এর কত গুণ?",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "correctAnswer": "C",
+    "explanation": "10080 / 2520 = 4।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_057",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "(x - 1/x)¹⁶ এর মধ্যপদ-",
+    "options": {
+      "A": "12780",
+      "B": "12708",
+      "C": "12870",
+      "D": "12807"
+    },
+    "correctAnswer": "C",
+    "explanation": "¹⁶C₈ = 12870।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_058",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "1 + 1/3 + 1/9 + ... = ?",
+    "options": {
+      "A": "2/3",
+      "B": "3/2",
+      "C": "1/3",
+      "D": "1/2"
+    },
+    "correctAnswer": "B",
+    "explanation": "1/(1 - 1/3) = 3/2।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_059",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "সন্নিহিত বাহু a ও b হলে সামান্তরিকের ক্ষেত্রফল-",
+    "options": {
+      "A": "3√3",
+      "B": "6√3",
+      "C": "6√6",
+      "D": "3√6"
+    },
+    "correctAnswer": "C",
+    "explanation": "|a × b| = √216 = 6√6।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_060",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "u = 2î + ĵ - 3k̂ ও v = 3î - 2ĵ - k̂ এর মধ্যবর্তী কোণ-",
+    "options": {
+      "A": "60°",
+      "B": "45°",
+      "C": "30°",
+      "D": "120°"
+    },
+    "correctAnswer": "A",
+    "explanation": "cos θ = 7/14 = 1/2।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_061",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "P(2,5), Q(5,9), S(6,8) রম্বসের শীর্ষ হলে R-",
+    "options": {
+      "A": "(12, 9)",
+      "B": "(7/2, 7)",
+      "C": "(4, 13/2)",
+      "D": "(9, 12)"
+    },
+    "correctAnswer": "D",
+    "explanation": "R = Q + S - P।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_062",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "মূলবিন্দুগামী বৃত্ত x ও y অক্ষে 4 ও 2 কাটলে সমীকরণ-",
+    "options": {
+      "A": "x² + y² - 4x - 2y = 0",
+      "B": "x² + y² + 4x + 2y = 0",
+      "C": "x² + y² + 2x + 4y = 0",
+      "D": "x² + y² - 2x - 4y = 0"
+    },
+    "correctAnswer": "A",
+    "explanation": "x(x - 4) + y(y - 2) = 0।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_063",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "25x² + 16y² = 400 এর উৎকেন্দ্রিকতা-",
+    "options": {
+      "A": "3/5",
+      "B": "3/4",
+      "C": "4/5",
+      "D": "2/3"
+    },
+    "correctAnswer": "A",
+    "explanation": "e = √(1 - 16/25) = 3/5।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_064",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "y-অক্ষের সমান্তরাল ও ছেদবিন্দুগামী রেখা-",
+    "options": {
+      "A": "13x - 23 = 0",
+      "B": "3x - 7 = 0",
+      "C": "7x - 3 = 0",
+      "D": "23x - 13 = 0"
+    },
+    "correctAnswer": "A",
+    "explanation": "y বর্জন করলে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_065",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "A + B = π/2 হলে cos²A - cos²B = ?",
+    "options": {
+      "A": "sin(A - B)",
+      "B": "sin(B - A)",
+      "C": "cos(B - A)",
+      "D": "-cos(A - B)"
+    },
+    "correctAnswer": "B",
+    "explanation": "sin(A + B) sin(B - A)।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_066",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "0° ≤ x ≤ 90° এ sin 3x = cos x এর সমাধান-",
+    "options": {
+      "A": "0°, 45°",
+      "B": "0°, 22.5°",
+      "C": "45°",
+      "D": "22.5°, 45°"
+    },
+    "correctAnswer": "D",
+    "explanation": "ত্রিকোণমিতিক সমীকরণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_067",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "sin⁻¹x + sin⁻¹y = π/2 হলে-",
+    "options": {
+      "A": "x² + y² = 1",
+      "B": "x² - y² = 1",
+      "C": "x + y = 1",
+      "D": "x - y = 1"
+    },
+    "correctAnswer": "A",
+    "explanation": "sin⁻¹x = cos⁻¹y।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_068",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "f(x) = 1/√|x| এর ডোমেন-",
+    "options": {
+      "A": "[0, +∞)",
+      "B": "(0, +∞)",
+      "C": "(-∞, +∞)",
+      "D": "(-∞, 0) ∪ (0, +∞)"
+    },
+    "correctAnswer": "D",
+    "explanation": "x ≠ 0।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_069",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "lim_{x→-∞} (2x² + 3x + 5)/(3x² + 5x - 6) = ?",
+    "options": {
+      "A": "3/5",
+      "B": "-5/6",
+      "C": "2/3",
+      "D": "-2/3"
+    },
+    "correctAnswer": "C",
+    "explanation": "মুখ্য সহগের অনুপাত।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_070",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "f(x) = √(x - 1) হলে f⁻¹(2) = ?",
+    "options": {
+      "A": "-1",
+      "B": "1",
+      "C": "3",
+      "D": "5"
+    },
+    "correctAnswer": "D",
+    "explanation": "√(x - 1) = 2 ⇒ x = 5।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_071",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "(4, 3) বিন্দুতে 3x² - 4y² = 12 এর স্পর্শকের ঢাল-",
+    "options": {
+      "A": "-1",
+      "B": "1",
+      "C": "3/4",
+      "D": "4/3"
+    },
+    "correctAnswer": "B",
+    "explanation": "dy/dx = 6x/8y = 1।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_072",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "x⁴ - 4x³ + 4x² + 5 এর লঘিষ্ঠ মান-",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "8"
+    },
+    "correctAnswer": "B",
+    "explanation": "(x² - 2x)² + 5 ≥ 5।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_073",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "∫₀⁶ f(t)dt = 8 হলে ∫₀³ f(2x)dx = ?",
+    "options": {
+      "A": "0",
+      "B": "6",
+      "C": "10",
+      "D": "4"
+    },
+    "correctAnswer": "D",
+    "explanation": "(1/2) × 8 = 4।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_074",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "∫ dx/(x√(x² - 1)) = f(x) + c হলে f(x) = ?",
+    "options": {
+      "A": "sin x",
+      "B": "sin⁻¹x",
+      "C": "cos x",
+      "D": "sec⁻¹x"
+    },
+    "correctAnswer": "D",
+    "explanation": "আদর্শ সমাকলন।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_075",
+    "year": "2017-2018",
+    "subject": "higher_math",
+    "question": "∫₋₁¹ |x| dx = ?",
+    "options": {
+      "A": "2",
+      "B": "-1",
+      "C": "1",
+      "D": "0"
+    },
+    "correctAnswer": "C",
+    "explanation": "2 × (1/2) = 1।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_076",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "ফ্লুইড মোজাইক মডেল প্রস্তাব করেন-",
+    "options": {
+      "A": "ড্যানিয়েলি ও ডেভসন",
+      "B": "লিনার্ড ও সিঙ্গার",
+      "C": "সিঙ্গার ও নিকলসন",
+      "D": "বেনসন"
+    },
+    "correctAnswer": "C",
+    "explanation": "১৯৭২ সালে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_077",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "DNA ডবল হেলিক্সের দুটি স্ট্র্যান্ডের দূরত্ব-",
+    "options": {
+      "A": "3.4 nm",
+      "B": "2 nm",
+      "C": "0.34 nm",
+      "D": "34 nm"
+    },
+    "correctAnswer": "B",
+    "explanation": "ব্যাস 20 Å = 2 nm।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_078",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "দাদরোগের জন্য দায়ী-",
+    "options": {
+      "A": "Phytophthora",
+      "B": "Alternaria",
+      "C": "Rhizopus",
+      "D": "Trichophyton"
+    },
+    "correctAnswer": "D",
+    "explanation": "ছত্রাকজনিত রোগ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_079",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "রেনডিয়ার মস-",
+    "options": {
+      "A": "Endocarpon",
+      "B": "Cladonia rangiferina",
+      "C": "Xanthoria",
+      "D": "Peltigera"
+    },
+    "correctAnswer": "B",
+    "explanation": "লাইকেন।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_080",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "র‍্যামেন্টাম থাকে-",
+    "options": {
+      "A": "Riccia",
+      "B": "Marchantia",
+      "C": "Pteris",
+      "D": "Drynaria"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফার্ন।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_081",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "ইনসুলিন জিন সংযোজন করা হয়েছে-",
+    "options": {
+      "A": "Bacillus",
+      "B": "Lactobacillus",
+      "C": "E. coli",
+      "D": "Agrobacterium"
+    },
+    "correctAnswer": "C",
+    "explanation": "রিকম্বিনেন্ট DNA প্রযুক্তি।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_082",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "লাইকেনে শৈবালের হার-",
+    "options": {
+      "A": "90-95%",
+      "B": "5-10%",
+      "C": "50-60%",
+      "D": "65-85%"
+    },
+    "correctAnswer": "B",
+    "explanation": "বাকি অংশ ছত্রাক।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_083",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "ইন-সিটু সংরক্ষণ-",
+    "options": {
+      "A": "উদ্ভিদ উদ্যান",
+      "B": "বন্যজীব অভয়ারণ্য",
+      "C": "বীজ ব্যাংক",
+      "D": "চিড়িয়াখানা"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রাকৃতিক আবাসে সংরক্ষণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_084",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "সিনোসাইটিক শৈবাল-",
+    "options": {
+      "A": "Ulothrix",
+      "B": "Botrydium",
+      "C": "Nostoc",
+      "D": "Polysiphonia"
+    },
+    "correctAnswer": "B",
+    "explanation": "বহু-নিউক্লিয়াসযুক্ত দেহ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_085",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "RNA ভাইরাস-",
+    "options": {
+      "A": "TIV",
+      "B": "T₂ virus",
+      "C": "Vaccinia",
+      "D": "HIV"
+    },
+    "correctAnswer": "D",
+    "explanation": "রেট্রোভাইরাস।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_086",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "সর্বমুখ পরাগধানী, ক্যারিঅপসিস ফল কোন গোত্রের?",
+    "options": {
+      "A": "Malvaceae",
+      "B": "Poaceae",
+      "C": "Liliaceae",
+      "D": "Tiliaceae"
+    },
+    "correctAnswer": "B",
+    "explanation": "ঘাস গোত্র।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_087",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "ডিপ্লয়েড পার্থেনোজেনেসিস-",
+    "options": {
+      "A": "Allium odorum",
+      "B": "Solanum nigrum",
+      "C": "Parthenium argentatum",
+      "D": "Hieracium"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রদত্ত উদাহরণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_088",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "হ্যাড্রোসেন্ট্রিক বান্ডল থাকে-",
+    "options": {
+      "A": "Pteris",
+      "B": "Dracaena",
+      "C": "Nymphaea",
+      "D": "Cynodon"
+    },
+    "correctAnswer": "A",
+    "explanation": "জাইলেমকে ফ্লোয়েম ঘিরে রাখে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_089",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "সর্ববৃহৎ শুক্রাণু-",
+    "options": {
+      "A": "Gnetum",
+      "B": "Ginkgo",
+      "C": "Pinus",
+      "D": "Cycas"
+    },
+    "correctAnswer": "D",
+    "explanation": "নগ্নবীজী উদ্ভিদ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_090",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "অ-প্রোটিনীয় অ্যামিনো এসিড-",
+    "options": {
+      "A": "লিউসিন",
+      "B": "লাইসিন",
+      "C": "অরনিথিন",
+      "D": "ভ্যালিন"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রোটিন গঠনে অংশ নেয় না।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_091",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "মাইটোকন্ড্রিয়ার দ্বিস্তরের মাঝে থাকে-",
+    "options": {
+      "A": "প্রোটিন",
+      "B": "লিপিড",
+      "C": "এনজাইম",
+      "D": "কো-এনজাইম"
+    },
+    "correctAnswer": "D",
+    "explanation": "পাঠ্যবইয়ের তথ্য।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_092",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "সিলোম ও হিমোসিল উভয়ের জন্য সঠিক-",
+    "options": {
+      "A": "দেহপ্রাচীর ও পরিপাক নালির মধ্যবর্তী ফাঁকা স্থান",
+      "B": "সকল উপাঙ্গ পর্যন্ত বিস্তৃত",
+      "C": "রক্ত সংবহনতন্ত্রের অংশ",
+      "D": "স্নায়ুতন্ত্রের অংশ"
+    },
+    "correctAnswer": "A",
+    "explanation": "সাধারণ বৈশিষ্ট্য।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_093",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "স্যুডোসিলোমেট-",
+    "options": {
+      "A": "পরিফেরা",
+      "B": "নিডারিয়া",
+      "C": "নেমাটোডা",
+      "D": "মলাস্কা"
+    },
+    "correctAnswer": "C",
+    "explanation": "ছদ্মসিলোমযুক্ত।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_094",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "তরুণাস্থিযুক্ত মাছে ফুলকা ছিদ্র-",
+    "options": {
+      "A": "এক জোড়া",
+      "B": "দুই-তিন জোড়া",
+      "C": "চার জোড়া",
+      "D": "পাঁচ-সাত জোড়া"
+    },
+    "correctAnswer": "D",
+    "explanation": "কানকোবিহীন।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_095",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "এপিডার্মাল আঁইশ থাকে-",
+    "options": {
+      "A": "কন্ড্রিকথিস",
+      "B": "অস্টিকথিস",
+      "C": "রেপটাইলিয়া",
+      "D": "মিক্সিনি"
+    },
+    "correctAnswer": "C",
+    "explanation": "সরীসৃপ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_096",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "SA নোড অবস্থিত-",
+    "options": {
+      "A": "ডান অলিন্দে",
+      "B": "বাম অলিন্দে",
+      "C": "ডান নিলয়ে",
+      "D": "বাম নিলয়ে"
+    },
+    "correctAnswer": "A",
+    "explanation": "পেসমেকার।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_097",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "জিহ্বা নাড়াতে সাহায্য করে-",
+    "options": {
+      "A": "ম্যাক্সিলারি",
+      "B": "ম্যান্ডিবুলার",
+      "C": "ভেগাস",
+      "D": "হাইপোগ্লোসাল"
+    },
+    "correctAnswer": "D",
+    "explanation": "১২তম করোটিক স্নায়ু।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_098",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "ওয়ালেস ও ওয়েবার লাইনের মধ্যবর্তী অঞ্চল-",
+    "options": {
+      "A": "ওয়ালেসিয়া",
+      "B": "ওয়েবারিয়া",
+      "C": "ইন্দোচীন",
+      "D": "ওয়ালেস-ওয়েবারিয়া"
+    },
+    "correctAnswer": "A",
+    "explanation": "অন্তর্বর্তী অঞ্চল।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_099",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "খাদ্য কর্তনে ব্যবহৃত উপাঙ্গ-",
+    "options": {
+      "A": "ল্যাব্রাম",
+      "B": "ম্যান্ডিবল",
+      "C": "ম্যাক্সিলা",
+      "D": "হাইপোফ্যারিংস"
+    },
+    "correctAnswer": "B",
+    "explanation": "ঘাসফড়িং।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_100",
+    "year": "2017-2018",
+    "subject": "biology",
+    "question": "তরুণাস্থির আবরণ-",
+    "options": {
+      "A": "পেরিকন্ড্রিয়াম",
+      "B": "কিউটিকল",
+      "C": "পেরিট্রফিক",
+      "D": "পেরিঅস্টিয়াম"
+    },
+    "correctAnswer": "A",
+    "explanation": "অস্থির আবরণ পেরিঅস্টিয়াম।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_101",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'আগুনের সম্মার্জনা' বলতে কী বোঝানো হয়েছে?",
+    "options": {
+      "A": "পরিষ্কার করা",
+      "B": "আগুনের ঝাড়ু",
+      "C": "আগুনের স্ফুলিঙ্গ",
+      "D": "ধূমকেতু"
+    },
+    "correctAnswer": "A",
+    "explanation": "প্রবন্ধের ব্যবহার।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_102",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'সেই অস্ত্র আমাকে ফিরিয়ে দাও'- 'সেই' কোন পদ?",
+    "options": {
+      "A": "বিশেষণ",
+      "B": "অব্যয়",
+      "C": "সর্বনাম",
+      "D": "ক্রিয়া-বিশেষণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "বিশেষ্যকে বিশেষিত করে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_103",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'বিড়াল' প্রবন্ধে অসামঞ্জস্যপূর্ণ-",
+    "options": {
+      "A": "খেতে পেলে কেউ চোর হয় না",
+      "B": "ধনীরাই সবচেয়ে বড় চোর",
+      "C": "অনেকের চুরি করার প্রয়োজন হয় না",
+      "D": "ধনীগণ চোর অপেক্ষা অধার্মিক"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রবন্ধের বক্তব্য নয়।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_104",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "সমার্থক শব্দ নয়-",
+    "options": {
+      "A": "ইন্দু",
+      "B": "বিধু",
+      "C": "সুধাংশু",
+      "D": "বীচি"
+    },
+    "correctAnswer": "D",
+    "explanation": "বীচি অর্থ ঢেউ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_105",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'ফেলো কড়ি, মাখো তেল'-",
+    "options": {
+      "A": "আত্মস্বার্থ হাসিল",
+      "B": "আবদারহীন নগদ কারবার",
+      "C": "অপ্রাসঙ্গিকতা",
+      "D": "প্রভাব প্রতিপত্তি"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রবাদ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_106",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'ঐকতান' বলতে বোঝানো হয়েছে-",
+    "options": {
+      "A": "ধনী-গরিবের মিলন",
+      "B": "বৃদ্ধ-তরুণের মিলন",
+      "C": "নারী-পুরুষের মিলন",
+      "D": "জীবনের সর্বপ্রান্তস্পর্শী সমন্বয়"
+    },
+    "correctAnswer": "D",
+    "explanation": "রবীন্দ্রনাথের কবিতা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_107",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'Everybody cried up her beauty' এর অনুবাদ-",
+    "options": {
+      "A": "প্রত্যেকে তার রূপে মুগ্ধ",
+      "B": "প্রত্যেকে তার সৌন্দর্যের ভূয়সী প্রশংসা করত",
+      "C": "ঈর্ষান্বিত",
+      "D": "নজর কেড়েছিল"
+    },
+    "correctAnswer": "B",
+    "explanation": "cry up = প্রশংসা করা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_108",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "উপসর্গযোগে গঠিত নয়-",
+    "options": {
+      "A": "হররোজ",
+      "B": "হরতাল",
+      "C": "হরহামেশা",
+      "D": "হরদম"
+    },
+    "correctAnswer": "B",
+    "explanation": "মৌলিক শব্দ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_109",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "ধ্বন্যাত্মক শব্দ-",
+    "options": {
+      "A": "ভয়টয়",
+      "B": "টুপটাপ",
+      "C": "কাছাকাছি",
+      "D": "চোখে চোখে"
+    },
+    "correctAnswer": "B",
+    "explanation": "ধ্বনির অনুকরণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_110",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "গী দ্য মোপাসাঁ জন্মগ্রহণ করেন-",
+    "options": {
+      "A": "ফ্রান্স",
+      "B": "ইতালি",
+      "C": "জার্মানি",
+      "D": "রাশিয়া"
+    },
+    "correctAnswer": "A",
+    "explanation": "নরম্যান্ডি।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_111",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "নজরুল সম্পাদিত পত্রিকা-",
+    "options": {
+      "A": "প্রগতি, কবিতা",
+      "B": "গণকণ্ঠ, শিখা",
+      "C": "নবযুগ, ধূমকেতু",
+      "D": "সওগাত, সমকাল"
+    },
+    "correctAnswer": "C",
+    "explanation": "ঐতিহাসিক তথ্য।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_112",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'ঘাটের মরা' অর্থ-",
+    "options": {
+      "A": "পরনির্ভরশীলতা",
+      "B": "অতিবৃদ্ধ",
+      "C": "অত্যন্ত গরিব",
+      "D": "নির্জীব"
+    },
+    "correctAnswer": "B",
+    "explanation": "বাগধারা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_113",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'শাক্যমুনি' কে?",
+    "options": {
+      "A": "গুরু নানক",
+      "B": "গৌতম বুদ্ধ",
+      "C": "মহাবীর",
+      "D": "যিশু"
+    },
+    "correctAnswer": "B",
+    "explanation": "শাক্য বংশজাত।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_114",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'উচাটন' এর বিপরীত-",
+    "options": {
+      "A": "ঊর্ধ্বটান",
+      "B": "প্রশান্ত",
+      "C": "উঁচু-নিচু",
+      "D": "উত্তাল"
+    },
+    "correctAnswer": "B",
+    "explanation": "বিপরীত শব্দ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_115",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "মাসি-পিসি গল্পে চৌকিদার-",
+    "options": {
+      "A": "কৈলেশ",
+      "B": "গোকুল",
+      "C": "বুড়ো রহমান",
+      "D": "কানাই"
+    },
+    "correctAnswer": "D",
+    "explanation": "গল্পের চরিত্র।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_116",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "নিপাতনে সিদ্ধ সন্ধি-",
+    "options": {
+      "A": "কুলটা",
+      "B": "প্রশান্ত",
+      "C": "গবেষণা",
+      "D": "ভাবুক"
+    },
+    "correctAnswer": "A",
+    "explanation": "কুল + অটা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_117",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "বাংলা কৃদন্ত শব্দ-",
+    "options": {
+      "A": "বহতা",
+      "B": "মৌন",
+      "C": "জ্যান্ত",
+      "D": "দাপট"
+    },
+    "correctAnswer": "A",
+    "explanation": "কৃৎ প্রত্যয়জাত।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_118",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "মৌলিক বিশেষণ-",
+    "options": {
+      "A": "গুণী",
+      "B": "ফুটন্ত",
+      "C": "সুপ্ত",
+      "D": "কালো"
+    },
+    "correctAnswer": "D",
+    "explanation": "অবিভাজ্য।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_119",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'আহ্বান' গল্পের বৃদ্ধা মারা যান-",
+    "options": {
+      "A": "শীতকালে",
+      "B": "বর্ষাকালে",
+      "C": "শরৎকালে",
+      "D": "বসন্তকালে"
+    },
+    "correctAnswer": "C",
+    "explanation": "গল্পের তথ্য।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_120",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'যা তার প্রাপ্তি তা-ই তার দান'- কার ক্ষেত্রে?",
+    "options": {
+      "A": "বৃক্ষ ও সৃজনশীল মানুষের",
+      "B": "বৃক্ষের",
+      "C": "মানুষের",
+      "D": "রবীন্দ্রনাথের"
+    },
+    "correctAnswer": "A",
+    "explanation": "'জীবন ও বৃক্ষ'।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_121",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'Cease fire' পরিভাষা-",
+    "options": {
+      "A": "আগুন নেভানো",
+      "B": "অগ্নিনির্বাপণ",
+      "C": "অস্ত্র-সংবরণ",
+      "D": "অস্ত্র বাজেয়াপ্তি"
+    },
+    "correctAnswer": "C",
+    "explanation": "যুদ্ধবিরতি।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_122",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "বিরাম নিতে হয় না-",
+    "options": {
+      "A": "হাইফেন",
+      "B": "ড্যাশ",
+      "C": "সেমিকোলন",
+      "D": "কোলন"
+    },
+    "correctAnswer": "A",
+    "explanation": "সংযোগ চিহ্ন।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_123",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'তস্কর' কে?",
+    "options": {
+      "A": "মেঘনাদ",
+      "B": "লক্ষ্মণ",
+      "C": "কুম্ভকর্ণ",
+      "D": "বিভীষণ"
+    },
+    "correctAnswer": "B",
+    "explanation": "'বিভীষণের প্রতি মেঘনাদ'।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_124",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'যুবজানি' এর ব্যাসবাক্য-",
+    "options": {
+      "A": "যুবতি জানি যার",
+      "B": "যুব জানি যার",
+      "C": "যুবতি জায়া যার",
+      "D": "যুবক পতি যার"
+    },
+    "correctAnswer": "C",
+    "explanation": "বহুব্রীহি সমাস।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_125",
+    "year": "2017-2018",
+    "subject": "bangla",
+    "question": "'শিক্ষায় আমাদের আগ্রহ বাড়ছে'- শিক্ষায় কোন কারক?",
+    "options": {
+      "A": "অধিকরণ",
+      "B": "কর্ম",
+      "C": "কর্তৃ",
+      "D": "করণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "বিষয়াধিকরণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_126",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "... plus ______ hundred thousand who own and repair them.",
+    "options": {
+      "A": "few",
+      "B": "a few",
+      "C": "little",
+      "D": "a little"
+    },
+    "correctAnswer": "B",
+    "explanation": "countable পরিমাণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_127",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "Many books ______ about success...",
+    "options": {
+      "A": "have written",
+      "B": "have been written",
+      "C": "had written",
+      "D": "has written"
+    },
+    "correctAnswer": "B",
+    "explanation": "passive voice।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_128",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "______ withstands testing, we may not conclude...",
+    "options": {
+      "A": "If a hypothesis",
+      "B": "That a hypothesis",
+      "C": "A hypothesis",
+      "D": "Hypothesis"
+    },
+    "correctAnswer": "A",
+    "explanation": "শর্তসূচক বাক্য।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_129",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "A strict vegetarian ______",
+    "options": {
+      "A": "rarely eats animal products",
+      "B": "sometimes eats eggs",
+      "C": "never eats any animal products",
+      "D": "never eats protein"
+    },
+    "correctAnswer": "C",
+    "explanation": "সংজ্ঞা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_130",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "... fly hundreds of miles to ______",
+    "options": {
+      "A": "flight",
+      "B": "settle",
+      "C": "submerge",
+      "D": "migrate"
+    },
+    "correctAnswer": "D",
+    "explanation": "অভিপ্রয়াণ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_131",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "Although she ______ a part..., she was not allowed to actively ______",
+    "options": {
+      "A": "is, working",
+      "B": "is, worked",
+      "C": "was, working",
+      "D": "was, work"
+    },
+    "correctAnswer": "D",
+    "explanation": "tense ও infinitive।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_132",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "... could not determine ______ it belonged to.",
+    "options": {
+      "A": "who",
+      "B": "whose",
+      "C": "who's",
+      "D": "who is"
+    },
+    "correctAnswer": "A",
+    "explanation": "object pronoun।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_133",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "... with ______ decomposition.",
+    "options": {
+      "A": "partial",
+      "B": "partly",
+      "C": "partially",
+      "D": "parting"
+    },
+    "correctAnswer": "A",
+    "explanation": "adjective।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_134",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "... more passengers than the buses ______ hold.",
+    "options": {
+      "A": "can",
+      "B": "could",
+      "C": "should",
+      "D": "would"
+    },
+    "correctAnswer": "C",
+    "explanation": "উচিত অর্থে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_135",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "I could not ______ laughing.",
+    "options": {
+      "A": "but",
+      "B": "assist",
+      "C": "help",
+      "D": "though"
+    },
+    "correctAnswer": "C",
+    "explanation": "cannot help + gerund।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_136",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "______ unless the government brings about...",
+    "options": {
+      "A": "The situation may not improve",
+      "B": "The situation do not improve",
+      "C": "The situation does not improve",
+      "D": "The situation is not improve"
+    },
+    "correctAnswer": "A",
+    "explanation": "সম্ভাবনা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_137",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "... there isn't much ______",
+    "options": {
+      "A": "I can make about it",
+      "B": "I can do about it",
+      "C": "can I do about it",
+      "D": "I can't do about it"
+    },
+    "correctAnswer": "B",
+    "explanation": "সঠিক গঠন।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_138",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "What does global warming have ______ overpopulation?",
+    "options": {
+      "A": "to do",
+      "B": "to do with",
+      "C": "made",
+      "D": "made up"
+    },
+    "correctAnswer": "B",
+    "explanation": "সম্পর্ক থাকা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_139",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "Antonym of 'tranquil':",
+    "options": {
+      "A": "serene",
+      "B": "calm",
+      "C": "agitated",
+      "D": "placid"
+    },
+    "correctAnswer": "C",
+    "explanation": "উত্তেজিত।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_140",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "Correct spelling:",
+    "options": {
+      "A": "nevigation",
+      "B": "navigetion",
+      "C": "navigation",
+      "D": "nevigetion"
+    },
+    "correctAnswer": "C",
+    "explanation": "বানান।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_141",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "______ getting a sun tan, I caught a cold.",
+    "options": {
+      "A": "in case of",
+      "B": "just as",
+      "C": "instead of",
+      "D": "no way"
+    },
+    "correctAnswer": "C",
+    "explanation": "পরিবর্তে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_142",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "... ______ you feel better, ______ your illness will return.",
+    "options": {
+      "A": "although, so that",
+      "B": "even if, otherwise",
+      "C": "so that, or",
+      "D": "unless, and"
+    },
+    "correctAnswer": "B",
+    "explanation": "অর্থগত সামঞ্জস্য।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_143",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "'Let the cat out of the bag':",
+    "options": {
+      "A": "to help the poor",
+      "B": "to solve problem",
+      "C": "to reveal secrets",
+      "D": "to throw out"
+    },
+    "correctAnswer": "C",
+    "explanation": "গোপন কথা ফাঁস।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_144",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "Correct sentence:",
+    "options": {
+      "A": "...you know... No, I don't Know.",
+      "B": "...you know... No. I don't know.",
+      "C": "...you know... \"No, I don't know.",
+      "D": "He used the phrase \"you know\" so often that I finally said, \"No, I don't know.\""
+    },
+    "correctAnswer": "D",
+    "explanation": "উদ্ধৃতি চিহ্ন।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_145",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "Translation of \"স্মার্টফোন এক সময় জনপ্রিয়তা হারাবে।\"",
+    "options": {
+      "A": "...someday.",
+      "B": "Smartphones will lose their popularity sometime.",
+      "C": "...once upon a time.",
+      "D": "Once upon a time..."
+    },
+    "correctAnswer": "B",
+    "explanation": "অনির্দিষ্ট ভবিষ্যৎ।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_146",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "According to wear-and-tear theory, ageing takes place due to:",
+    "options": {
+      "A": "biological and social consequences",
+      "B": "psychological and biological",
+      "C": "psychological and social",
+      "D": "biological, mental and social"
+    },
+    "correctAnswer": "A",
+    "explanation": "অনুচ্ছেদ অনুযায়ী।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_147",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "Gerontologists are:",
+    "options": {
+      "A": "mental state researchers",
+      "B": "people who study old age.",
+      "C": "nutritionists",
+      "D": "organ physiologists"
+    },
+    "correctAnswer": "B",
+    "explanation": "সংজ্ঞা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_148",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "'Cumulative' is a/an:",
+    "options": {
+      "A": "verb",
+      "B": "adverb",
+      "C": "adjective",
+      "D": "noun"
+    },
+    "correctAnswer": "C",
+    "explanation": "damage-কে বিশেষিত করে।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_149",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "'Metabolism' is:",
+    "options": {
+      "A": "process of ageing",
+      "B": "extract of toxins",
+      "C": "intake of toxins",
+      "D": "the chemical processes that occur within a living organism to maintain life."
+    },
+    "correctAnswer": "D",
+    "explanation": "সংজ্ঞা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2017_18_150",
+    "year": "2017-2018",
+    "subject": "english",
+    "question": "Synonym of 'prolong':",
+    "options": {
+      "A": "redeem",
+      "B": "protract",
+      "C": "curtail",
+      "D": "reduce"
+    },
+    "correctAnswer": "B",
+    "explanation": "দীর্ঘায়িত করা।",
+    "source": "Dhaka University A (Ka) Unit 2017-2018",
+    "difficulty": "medium",
+    "optionExplanations": {}
   }
 ]
