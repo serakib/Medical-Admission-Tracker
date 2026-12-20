@@ -323,13 +323,13 @@ class MedicalExamApp {
             }
         };
 
-        safeRun('progress stats', () => this.loadProgressStats());
+        // Performance data is loaded by its own readiness stage, not by an early background request.
         this.__initialLeaderboardPromise = new Promise((resolve, reject) => {
             if (window.MedGlobalLeague && typeof window.MedGlobalLeague.loadLeaderboard === 'function') {
                 resolve();
                 return;
             }
-            const timeout = window.setTimeout(() => reject(new Error('Leaderboard integration did not initialize')), 30000);
+            const timeout = window.setTimeout(() => reject(new Error('Leaderboard integration did not initialize')), 15000);
             window.addEventListener('medical-leaderboard-adapter-ready', () => {
                 window.clearTimeout(timeout);
                 resolve();
@@ -374,13 +374,18 @@ class MedicalExamApp {
         const emitSection = (section, status, message = '') => window.dispatchEvent(new CustomEvent('medical-section-status', {
             detail: { section, status, message }
         }));
-        const withTimeout = (promise, label, timeoutMs = 16000) => Promise.race([
-            Promise.resolve(promise),
-            new Promise((_, reject) => setTimeout(() => reject(new Error(label + ' timed out')), timeoutMs))
-        ]);
+        const withTimeout = (promise, label, timeoutMs = 16000) => {
+            let timeoutId = 0;
+            return Promise.race([
+                Promise.resolve(promise),
+                new Promise((_, reject) => {
+                    timeoutId = window.setTimeout(() => reject(new Error(label + ' timed out after ' + Math.round(timeoutMs / 1000) + ' seconds')), timeoutMs);
+                })
+            ]).finally(() => window.clearTimeout(timeoutId));
+        };
         const authReadyPromise = this.authStateResolved
             ? Promise.resolve()
-            : withTimeout(new Promise(resolve => window.addEventListener('student-auth-state-resolved', resolve, { once: true })), 'Profile data');
+            : withTimeout(new Promise(resolve => window.addEventListener('student-auth-state-resolved', resolve, { once: true })), 'Authentication state', 18000);
         const runSection = async (section, work, timeoutMs = 16000) => {
             emitSection(section, 'loading');
             try {
@@ -403,7 +408,7 @@ class MedicalExamApp {
                 }), 'Account progress service');
             }
             return this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== 'visitor' });
-        }, 45000);
+        }, 15000);
         const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise);
         const leaderboardPromise = runSection('leaderboard', async () => {
             const result = await this.__initialLeaderboardPromise;
@@ -411,19 +416,19 @@ class MedicalExamApp {
                 throw new Error('Live leaderboard data could not be verified');
             }
             return result;
-        }, 30000);
+        }, 15000);
         const profilePromise = runSection('profile', async () => {
             await authReadyPromise;
             if (!this.authStateResolved) throw new Error('Authentication/profile state was not resolved');
             if (this.__initialProfileLoadError) throw new Error(this.__initialProfileLoadError.message || 'Profile data could not be loaded');
             return this.profile || this.authUser || { visitor: true };
-        });
+        }, 18000);
         const notificationsPromise = runSection('notifications', async () => {
             await authReadyPromise;
             const notifications = window.MedActivityNotifications;
             if (!notifications || typeof notifications.refresh !== 'function') throw new Error('Notifications service did not initialize');
             return notifications.refresh();
-        }, 30000);
+        }, 18000);
         const redemptionPromise = runSection('redemption', async () => {
             const initialPromoReady = window.MedPromoInitialReady || new Promise(resolve => {
                 window.addEventListener('mat-promo-initial-ready', event => resolve(event.detail || { success: false }), { once: true });
@@ -431,7 +436,7 @@ class MedicalExamApp {
             const result = await initialPromoReady;
             if (result?.success === false) throw new Error(result.error || 'Redemption Center data could not be verified');
             return result;
-        }, 30000);
+        }, 15000);
         const studyPromise = questionPromise.then(result => {
             if (result?.__initialLoadFailed) throw result.error || new Error('Question Bank unavailable');
             this.updateSetupUI();
@@ -439,14 +444,14 @@ class MedicalExamApp {
             this.updateSubjectCountsUI();
             return true;
         });
-        const modelTestPromise = runSection('model-test', () => studyPromise);
-        const practicePromise = runSection('practice', () => studyPromise);
+        const modelTestPromise = runSection('model-test', () => studyPromise, 20000);
+        const practicePromise = runSection('practice', () => studyPromise, 20000);
         const exchangePromise = runSection('exchange', async () => {
             const dependencies = await Promise.all([profilePromise, dashboardPromise]);
             if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('Account data could not be verified for Exchange');
             if (this.getLocalIdentityKey() === 'visitor') return { __notApplicable: true, message: 'Sign in to load account-specific exchange balance' };
             return this.getAccountProgress();
-        }, 50000);
+        }, 15000);
         const otherPromise = runSection('other', async () => {
             const dependencies = await Promise.all([
                 dashboardPromise, profilePromise, leaderboardPromise, notificationsPromise,
@@ -483,7 +488,7 @@ class MedicalExamApp {
                 throw new Error('Feature services not initialized: ' + missingServices.join(', '));
             }
             return true;
-        }, 24000);
+        }, 20000);
         // Verify the attempt-history snapshot after the account/performance sync.
         const examHistoryPromise = (async () => {
             const performanceResult = await dashboardPromise;
@@ -507,6 +512,7 @@ class MedicalExamApp {
             { stage: 'remaining', promises: [modelTestPromise, practicePromise, otherPromise] }
         ];
         for (const stage of initialLoadingStages) {
+            const stageStartedAt = Date.now();
             window.dispatchEvent(new CustomEvent('medical-initial-loading-stage', {
                 detail: { stage: stage.stage, status: 'loading' }
             }));
@@ -517,8 +523,12 @@ class MedicalExamApp {
             window.dispatchEvent(new CustomEvent('medical-initial-loading-stage', {
                 detail: { stage: stage.stage, status: failed ? 'failed' : 'ready' }
             }));
-            // Keep "Load failed" visible before advancing to the next stage.
-            await new Promise(resolve => window.setTimeout(resolve, failed ? 700 : 140));
+            // Keep each real stage visible briefly; slow requests retain their full natural wait.
+            const minimumStageDisplayMs = failed ? 900 : 550;
+            const stageElapsedMs = Date.now() - stageStartedAt;
+            if (stageElapsedMs < minimumStageDisplayMs) {
+                await new Promise(resolve => window.setTimeout(resolve, minimumStageDisplayMs - stageElapsedMs));
+            }
         }
 
         const sectionResults = await Promise.all([
@@ -1300,12 +1310,13 @@ class MedicalExamApp {
             this.profile = snap.exists()
                 ? snap.data()
                 : { name: this.authUser.displayName || '', email: this.authUser.email || '' };
-            this.loadProgressStats();
+            this.__initialProfileLoadError = null;
             try { window.dispatchEvent(new CustomEvent('student-profile-loaded', { detail: { uid: this.authUser.uid } })); } catch (_) {}
             return this.profile;
         } catch (e) {
+            this.__initialProfileLoadError = e;
             console.warn('Profile load failed', e);
-            return null;
+            throw e;
         }
     }
 
@@ -3186,7 +3197,6 @@ window.addEventListener('student-auth-state-resolved', function () {
     if (!appInstance) return;
     appInstance.resetServerProgressForIdentity();
     appInstance.renderAccountProfile();
-    appInstance.loadProgressStats();
 });
 
 // The app instance dispatches medical-app-ready after the section readiness coordinator settles.
