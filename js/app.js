@@ -209,7 +209,7 @@ class MedicalExamApp {
         // Start the initial data refresh immediately and keep it independent from navigation.
         // The same in-flight question request is reused if the user opens Q.Bank meanwhile.
         let loadError = null;
-        this.__initialQuestionBankPromise = this.loadQuestionBank();
+        this.__initialQuestionBankPromise = this.loadQuestionBank({ forceNetwork: true });
         this.__initialQuestionBankPromise = this.__initialQuestionBankPromise.catch(error => {
             loadError = error;
             console.error('Question bank loading failed:', error);
