@@ -150,8 +150,9 @@ const driveWriteStart = driveBridge.indexOf('function MAT_driveSyncNow()');
 const driveWriteEnd = driveBridge.indexOf('\\nfunction MAT_driveSyncOpenSpreadsheet_', driveWriteStart);
 const driveWrite = driveBridge.slice(driveWriteStart, driveWriteEnd);
 assert.ok(driveWrite.includes('Duplicate Students UserID values found'), 'Write path must repeat duplicate Student ID validation.');
-assert.ok(driveWrite.includes('Duplicate PromoAdmins Email values found'), 'Write path must repeat duplicate admin validation.');
-assert.ok(driveWrite.includes('Duplicate PremiumNameAccess UserID values found'), 'Write path must repeat duplicate premium validation.');
+assert.ok(driveWrite.includes('MAT_driveSyncLatestBy_ intentionally keeps the latest row'), 'Repeated admin/premium control-list keys must use the established latest-row reconciliation rule.');
+assert.ok(driveWrite.includes('MAT_driveSyncLatestBy_(admins, function(r)'), 'Admin snapshot must collapse repeated emails to the latest row.');
+assert.ok(driveWrite.includes('MAT_driveSyncLatestBy_(premium, function(r)'), 'Premium snapshot must collapse repeated user IDs to the latest row.');
 assert.ok(driveWrite.includes('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC'), 'Write path must guard against accidental admin revocation.');
 assert.ok(driveWrite.includes('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC'), 'Write path must guard against accidental premium revocation.');
 
