@@ -17,10 +17,11 @@ const CORE_ASSETS = [
   './css/local-icons.css',
   './css/site-feedback.css',
   './data/questions.json',
+  './data/du-ka-questions.json',
   './data/question-bank-info.json'
 ];
 const STATIC_FILE_RE = /\.(?:m?js|css|json|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|otf|avif)$/i;
-const DATA_FILE_RE = /\/data\/(?:questions|question-bank-info)\.json$/i;
+const DATA_FILE_RE = /\/data\/(?:questions|du-ka-questions|question-bank-info)\.json$/i;
 
 function isQuestionData(url) {
   return DATA_FILE_RE.test(new URL(url, self.registration.scope).pathname);
