@@ -90,6 +90,7 @@ for (const [label, page] of [['main', html], ['offline', offline], ['404', fallb
   assert.match(page, /sectionStartedAt/, label + ' loader must track real section start times.');
   assert.match(page, /displayedProgress/, label + ' loader must ease progress between readiness events.');
   assert.match(page, /elapsed\/45000/, label + ' loader must continue moving gradually during slow requests.');
+  if (label !== '404') assert.match(page, /function showNextFailure\(\)/, label + ' loader must handle failed sections without breaking completion.');
 }
 assert.doesNotMatch(html, /},18\d{3}\);/, 'Main loader must not have an independent short timeout.');
 assert.doesNotMatch(offline, /},18\d{3}\);/, 'Offline loader must not have an independent short timeout.');
