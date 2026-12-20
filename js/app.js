@@ -399,6 +399,7 @@ class MedicalExamApp {
         const profilePromise = runSection('profile', async () => {
             await authReadyPromise;
             if (!this.authStateResolved) throw new Error('Authentication/profile state was not resolved');
+            if (this.__initialProfileLoadError) throw new Error(this.__initialProfileLoadError.message || 'Profile data could not be loaded');
             return this.profile || this.authUser || { visitor: true };
         });
         const notificationsPromise = runSection('notifications', async () => {
@@ -780,7 +781,8 @@ class MedicalExamApp {
                     this.setAuthState(user);
                     if (user) await this.loadUserProfile();
                 } catch (error) {
-                    // Auth readiness must resolve even if a secondary UI/profile step fails.
+                    // Resolve auth separately, but never report profile data as fresh after a failed profile fetch.
+                    if (user) this.__initialProfileLoadError = error;
                     console.error('Auth state UI update failed:', error);
                 } finally {
                     this.authStateResolved = true;
