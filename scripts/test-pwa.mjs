@@ -87,7 +87,7 @@ assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v32/);
+assert.match(worker, /shell-v33/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -121,7 +121,7 @@ assert.match(pwaScript, /setInterval/);
 assert.match(app, /startBackgroundQuestionRefresh/);
 assert.match(app, /refreshQuestionBankInBackground/);
 assert.match(app, /X-MAT-Background-Refresh/);
-assert.match(html, /minimumDisplayMs\s*=\s*0/, 'Startup splash must close immediately after app readiness.');
+assert.match(html, /minimumDisplayMs\s*=\s*700/, 'Startup splash must remain visible briefly after app readiness.');
 assert.match(html, /setInterval\(updateProgress,\s*120\)/);
 assert.match(app, /this\.__initialQuestionBankPromise\s*=\s*this\.loadQuestionBank\(\)/);
 assert.match(app, /matDocumentAssetsReady\.then\(\(\) => window\.dispatchEvent\(new Event\('medical-app-ready'\)\)\)/);
@@ -210,7 +210,7 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v32'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v33'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.ok(app.includes("this.setPreparationRoute(route, 'question-bank', item.id)"),
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -269,7 +269,7 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=preparation-route-reload-20261220-1/, 'Main app bundle must bypass stale browser and PWA cache entries.');
-assert.match(offline, /app\.bundle\.js\?v=preparation-route-reload-20261220-1/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=preparation-loader-visible-20261220-2/, 'Main app bundle must bypass stale browser and PWA cache entries.');
+assert.match(offline, /app\.bundle\.js\?v=preparation-loader-visible-20261220-2/, 'Offline app must use the same fresh app bundle version.');
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
