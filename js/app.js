@@ -484,6 +484,43 @@ class MedicalExamApp {
             }
             return true;
         }, 24000);
+        // Verify the attempt-history snapshot after the account/performance sync.
+        const examHistoryPromise = (async () => {
+            const performanceResult = await dashboardPromise;
+            if (performanceResult?.__initialLoadFailed) throw performanceResult.error || new Error('Performance data could not be verified');
+            const localHistory = JSON.parse(localStorage.getItem(this.getHistoryKey()) || '[]');
+            if (!Array.isArray(localHistory)) throw new Error('Exam history data is not a valid list');
+            const hasCurrentServerHistory = this.__serverProgressOwner === this.getLocalIdentityKey() &&
+                Array.isArray(this.serverExamHistory);
+            return { count: hasCurrentServerHistory ? this.serverExamHistory.length : localHistory.length };
+        })();
+
+        // Requests remain concurrent, while the visible progress follows the
+        // seven requested stages and their fixed percentage ranges.
+        const initialLoadingStages = [
+            { stage: 'leaderboard', promises: [leaderboardPromise] },
+            { stage: 'questions', promises: [questionPromise] },
+            { stage: 'records', promises: [profilePromise, notificationsPromise] },
+            { stage: 'performance', promises: [dashboardPromise] },
+            { stage: 'history', promises: [examHistoryPromise] },
+            { stage: 'rewards', promises: [redemptionPromise, exchangePromise] },
+            { stage: 'remaining', promises: [modelTestPromise, practicePromise, otherPromise] }
+        ];
+        for (const stage of initialLoadingStages) {
+            window.dispatchEvent(new CustomEvent('medical-initial-loading-stage', {
+                detail: { stage: stage.stage, status: 'loading' }
+            }));
+            const settled = await Promise.allSettled(stage.promises);
+            const failed = settled.some(result =>
+                result.status === 'rejected' || result.value?.__initialLoadFailed === true
+            );
+            window.dispatchEvent(new CustomEvent('medical-initial-loading-stage', {
+                detail: { stage: stage.stage, status: failed ? 'failed' : 'ready' }
+            }));
+            // Keep "Load failed" visible before advancing to the next stage.
+            await new Promise(resolve => window.setTimeout(resolve, failed ? 700 : 140));
+        }
+
         const sectionResults = await Promise.all([
             dashboardPromise, questionPromise, leaderboardPromise, notificationsPromise,
             redemptionPromise, exchangePromise, profilePromise, modelTestPromise,
@@ -491,6 +528,7 @@ class MedicalExamApp {
         ]);
         const sectionSuccess = sectionResults.every(result => !result?.__initialLoadFailed);
         window.dispatchEvent(new CustomEvent('medical-sections-ready', { detail: { success: sectionSuccess } }));
+        window.dispatchEvent(new CustomEvent('medical-initial-loading-complete', { detail: { success: sectionSuccess } }));
         window.dispatchEvent(new CustomEvent('medical-app-ready', { detail: { success: sectionSuccess } }));
 
         this.__initialQuestionBankPromise.then(
