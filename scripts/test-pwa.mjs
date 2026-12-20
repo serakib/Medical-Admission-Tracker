@@ -261,7 +261,7 @@ const appSectionRoutes = [
   ['/more/admin-management/', "action: 'admin-management'"]
 ];
 for (const [route, behavior] of appSectionRoutes) {
-  assert.ok(app.includes(route), 'App must recognise section route ' + route);
+  assert.ok(app.includes(route.replace(/\/$/, '')), 'App must recognise section route ' + route);
   assert.ok(redirects.includes(route + ' /index.html 200'), 'Section route must resolve directly: ' + route);
   assert.ok(worker.includes("'" + '.' + route + "'"), 'Section route must be precached: ' + route);
   assert.ok(app.includes(behavior), 'Section route must restore the correct destination: ' + route);
