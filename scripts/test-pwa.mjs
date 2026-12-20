@@ -230,7 +230,7 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=study-category-history-20261220-1/, 'Main app bundle must bypass stale browser and PWA cache entries.');
-assert.match(offline, /app\.bundle\.js\?v=study-category-history-20261220-1/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=preparation-category-history-20261220-2/, 'Main app bundle must bypass stale browser and PWA cache entries.');
+assert.match(offline, /app\.bundle\.js\?v=preparation-category-history-20261220-2/, 'Offline app must use the same fresh app bundle version.');
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
