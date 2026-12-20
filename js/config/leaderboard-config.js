@@ -1,7 +1,6 @@
 /* Medical Admission Tracker API routing.
- * Public Monthly/Weekly leaderboard reads use Supabase Edge Functions.
- * Legacy account/profile/friends/write workflows remain on the existing API
- * until their migration is independently verified.
+ * All new website writes and reads use Supabase Edge Functions.
+ * Apps Script is retained only as a separate historical/import tool, never as a runtime dependency.
  */
-window.MED_LEADERBOARD_API_URL = 'https://script.google.com/macros/s/AKfycbz6QTW_MW2cb--RJti96Wv0hQpCOQPZZ8XUpmrBN3W-Nzi1xGuIs-M0TtBmo29_he2ITg/exec';
+window.MED_LEADERBOARD_API_URL = 'https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api';
 window.MED_SUPABASE_API_URL = 'https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api';
