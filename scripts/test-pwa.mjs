@@ -87,10 +87,24 @@ assert.match(html, /readiness coordinator owns completion/);
 assert.match(offline, /readiness coordinator owns completion/);
 assert.match(fallback404, /readiness coordinator owns completion/);
 for (const [label, page] of [['main', html], ['offline', offline], ['404', fallback404]]) {
-  assert.match(page, /sectionStartedAt/, label + ' loader must track real section start times.');
-  assert.match(page, /displayedProgress/, label + ' loader must ease progress between readiness events.');
-  assert.match(page, /elapsed\/45000/, label + ' loader must continue moving gradually during slow requests.');
-  if (label !== '404') assert.match(page, /function showNextFailure\(\)/, label + ' loader must handle failed sections without breaking completion.');
+  if (label === 'main') {
+    assert.match(page, /medical-initial-loading-stage/, 'Main loader must follow explicit startup stages.');
+    assert.match(page, /leaderboard:\{label:'Leaderboard',start:0,end:10\}/, 'Leaderboard must occupy 0% to 10%.');
+    assert.match(page, /questions:\{label:'Questions Bank',start:10,end:20\}/, 'Questions Bank must occupy 10% to 20%.');
+    assert.match(page, /records:\{label:'User Records',start:20,end:35\}/, 'User Records must occupy 20% to 35%.');
+    assert.match(page, /performance:\{label:'Performance',start:35,end:50\}/, 'Performance must occupy 35% to 50%.');
+    assert.match(page, /history:\{label:'Exam History',start:50,end:70\}/, 'Exam History must occupy 50% to 70%.');
+    assert.match(page, /rewards:\{label:'RP & Rewards',start:70,end:85\}/, 'RP & Rewards must occupy 70% to 85%.');
+    assert.match(page, /remaining:\{label:'Remaining data',start:85,end:100\}/, 'Remaining data must occupy 85% to 100%.');
+    assert.match(page, /Load failed/, 'Failed stages must display Load failed.');
+    assert.match(page, /function showNextFailure\(\)/, 'Failed stages must be visibly reported before continuing.');
+    assert.match(page, /mat-entry-loader-status\{display:flex!important/, 'The active stage label must be visible.');
+  } else {
+    assert.match(page, /sectionStartedAt/, label + ' fallback loader must track section start times.');
+    assert.match(page, /displayedProgress/, label + ' fallback loader must ease progress between readiness events.');
+    assert.match(page, /elapsed\/45000/, label + ' fallback loader must continue moving gradually during slow requests.');
+    if (label !== '404') assert.match(page, /function showNextFailure\(\)/, label + ' fallback loader must handle failed sections.');
+  }
 }
 assert.doesNotMatch(html, /},18\d{3}\);/, 'Main loader must not have an independent short timeout.');
 assert.doesNotMatch(offline, /},18\d{3}\);/, 'Offline loader must not have an independent short timeout.');
