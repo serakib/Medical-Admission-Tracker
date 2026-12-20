@@ -34,16 +34,12 @@ assert.match(feedback, /action: 'siteLikes'/,
 assert.match(feedback, /action: 'setSiteLike'/,
   'Site like writes must use the Supabase action.');
 
-for (const action of ['leaderboard','presenceHeartbeat','siteLikes','setSiteLike','registerUser','createGuest','profile','progress','updateProfile','submitExam']) {
-  assert.ok(edge.includes('action === "' + action + '"') || edge.includes('"' + action + '"].includes(action)'),
-    'Edge Function handler missing: ' + action);
-}
 const fallbackMarker = edge.indexOf('// Keep not-yet-migrated features working against their existing authoritative API.');
 assert.ok(fallbackMarker > 0, 'Expected compatibility fallback boundary in Edge Function.');
-for (const action of ['registerUser','createGuest','profile','progress','updateProfile','submitExam']) {
-  assert.ok(edge.indexOf('action === "' + action + '"') < fallbackMarker ||
-    edge.slice(0, fallbackMarker).includes('"' + action + '"'),
-    'Implemented Supabase handler must be before compatibility fallback: ' + action);
+const edgeDispatch = edge.slice(0, fallbackMarker);
+for (const action of ['leaderboard','presenceHeartbeat','siteLikes','setSiteLike','registerUser','createGuest','profile','progress','updateProfile','submitExam']) {
+  assert.ok(edgeDispatch.includes('"' + action + '"'),
+    'Edge Function handler missing before compatibility fallback: ' + action);
 }
 assert.match(friends, /const endpoint = String\(window\.MED_LEADERBOARD_API_URL/,
   'Friends actions must remain on the existing API until their migration is verified.');
