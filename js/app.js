@@ -112,6 +112,41 @@ class MedicalExamApp {
                 return;
             }
             const state = event.state && typeof event.state === 'object' ? event.state : {};
+            const currentPath = (window.location.pathname.replace(/\\/+$/, '') || '/');
+            const sectionRoutes = {
+                '/exams': { action: 'menu', menu: 'exams' },
+                '/exams/model-tests': { action: 'model-test' },
+                '/exams/previous-year-questions': { action: 'previous' },
+                '/community': { action: 'menu', menu: 'community' },
+                '/community/discussions': { action: 'coming-soon', feature: 'Discussions' },
+                '/community/refer-earn': { action: 'coming-soon', feature: 'Refer & Earn' },
+                '/community/leaderboard': { action: 'leaderboard' },
+                '/community/notifications': { action: 'notifications' },
+                '/more': { action: 'menu', menu: 'more' },
+                '/more/exchange': { action: 'view', view: 'exchange' },
+                '/more/rewards': { action: 'coming-soon', feature: 'Rewards' },
+                '/more/redemption-center': { action: 'view', view: 'redemption-center' },
+                '/more/feedback': { action: 'feedback' },
+                '/more/contact': { action: 'contact' },
+                '/more/admin-management': { action: 'admin-management' }
+            };
+            const previousRouteMatch = currentPath.match(/^\\/exams\\/previous-year-questions\\/(medical|dhaka-university)(?:\\/(\\d{4}-\\d{4}))?$/);
+            if (previousRouteMatch) {
+                const previousCategory = previousRouteMatch[1] === 'medical' ? 'medical' : 'du-ka';
+                this.showPreviousYears();
+                this.__initialQuestionBankPromise?.then(() => {
+                    this.previousCategory = previousCategory;
+                    this.renderPreviousYearList();
+                    if (previousRouteMatch[2]) this.selectPreviousYear(previousRouteMatch[2], false);
+                }).catch(error => console.error('Previous-year history restore failed:', error));
+                return;
+            }
+            if (sectionRoutes[currentPath]) {
+                const route = sectionRoutes[currentPath];
+                if (route.action === 'menu') this.showView('home');
+                else this.activateAppRoute(route);
+                return;
+            }
             const snapshot = state.matAppSnapshot;
             const category = state.matPreparationRoute && ['medical', 'du-ka'].includes(state.category)
                 ? state.category
@@ -164,7 +199,7 @@ class MedicalExamApp {
         this.applyTheme();
         this.initButtonFeedback();
         this.applyLanguage();
-        history.replaceState({ app: true }, '', window.location.href);
+        history.replaceState({ ...(history.state && typeof history.state === 'object' ? history.state : {}), app: true }, '', window.location.href);
         this.showView('home');
         this.setDataStatus('loading');
 
@@ -994,7 +1029,12 @@ class MedicalExamApp {
                 const count=this.questionBank.filter(q=>q.isPreviousYear && this.getQuestionCategory(q)===item.id).length;
                 const button=document.createElement('button'); button.type='button';
                 button.className='p-5 text-right rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm';
-                button.addEventListener('click',()=>{this.previousCategory=item.id;this.renderPreviousYearList();});
+                button.addEventListener('click',()=>{
+                    this.previousCategory=item.id;
+                    const categoryPath=item.id==='medical'?'medical':'dhaka-university';
+                    this.setPreparationRoute('/exams/previous-year-questions/'+categoryPath+'/','previous',item.id,{action:'previous',category:item.id});
+                    this.renderPreviousYearList();
+                });
                 const heading=document.createElement('div'); heading.className='text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
                 const countLabel=document.createElement('div'); countLabel.className='text-xs text-medical-600 mt-2'; countLabel.textContent=count?`${count}টি প্রশ্ন`:'প্রশ্ন এখনো যোগ করা হয়নি';
                 button.append(heading,countLabel); return button;
@@ -1037,7 +1077,16 @@ class MedicalExamApp {
         });
         el.replaceChildren(fragment);
     }
-    selectPreviousYear(year) { this.previousSelectedYear=year; this.previousShowAnswers=false; document.getElementById('previous-browser')?.classList.remove('hidden'); this.renderPreviousQuestions(); }
+    selectPreviousYear(year, updateUrl = true) {
+        this.previousSelectedYear=year;
+        this.previousShowAnswers=false;
+        if(updateUrl&&this.previousCategory){
+            const categoryPath=this.previousCategory==='medical'?'medical':'dhaka-university';
+            this.setPreparationRoute('/exams/previous-year-questions/'+categoryPath+'/'+encodeURIComponent(year)+'/','previous',this.previousCategory,{action:'previous',category:this.previousCategory,year:String(year)});
+        }
+        document.getElementById('previous-browser')?.classList.remove('hidden');
+        this.renderPreviousQuestions();
+    }
     togglePreviousAnswers(){ this.previousShowAnswers=!this.previousShowAnswers; this.renderPreviousQuestions(); }
     renderPreviousQuestions(){
         if(!this.previousSelectedYear) return;
@@ -1200,10 +1249,17 @@ class MedicalExamApp {
                 bankYear: this.bankYear
             }
         }, '', window.location.href);
-        history.pushState({ app: true, matPreparationRoute: true, view, category }, '', normalizedPath);
-        // Refresh the document for the latest app/data without replaying the first-entry splash.
-        try { sessionStorage.setItem('mat-silent-route-refresh', '1'); } catch (_) {}
-        window.location.reload();
+        history.pushState({
+            app: true,
+            matPreparationRoute: true,
+            view,
+            category,
+            matRoute: arguments.length > 3 ? arguments[3] : null
+        }, '', normalizedPath);
+        // Keep navigation seamless: refresh shared data quietly without reloading the document.
+        if (typeof this.refreshQuestionBankInBackground === 'function') {
+            this.refreshQuestionBankInBackground();
+        }
     }
 
     navigateAppRoute(path, route) {
@@ -1212,7 +1268,8 @@ class MedicalExamApp {
             this.activateAppRoute(route);
             return;
         }
-        this.setPreparationRoute(normalizedPath, route.view || route.action);
+        this.setPreparationRoute(normalizedPath, route.view || route.action, null, route);
+        this.activateAppRoute(route);
     }
 
     triggerAppControl(selector) {
