@@ -238,6 +238,7 @@ for (const routeFile of preparationRouteFiles) {
   assert.ok(routeFile.includes('document.write(appHtml)'), 'Every Preparation menu route must preserve its requested URL.');
 }
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
+assert.match(app, /history\.pushState\(\{ app: true, matPreparationRoute: true, view, category \}, '', normalizedPath\);[\s\S]*?window\.location\.reload\(\)/, 'Every real Preparation URL change must trigger one full reload to fetch current app data.');
 assert.ok(app.includes("'/preparation/practice/'"), 'Practice must use its Preparation URL.');
 assert.ok(app.includes("'/preparation/syllabus/'"), 'Syllabus must use its Preparation URL.');
 assert.ok(app.includes("'/preparation/medical-information/'"), 'Medical Information must use its Preparation URL.');
