@@ -42,19 +42,42 @@ function MAT_driveSyncPreview() {
   }).length;
   const invalidAdmins = admins.rows.filter(function(r) { return !String(r.Email || '').trim(); }).length;
   const invalidPremium = premium.rows.filter(function(r) { return !String(r.UserID || '').trim(); }).length;
+  const duplicateStudentIds = MAT_driveSyncDuplicateKeys_(students.rows, function(r) {
+    return String(r.UserID || '').trim();
+  });
+  const duplicateAdminEmails = MAT_driveSyncDuplicateKeys_(admins.rows, function(r) {
+    return String(r.Email || '').trim().toLowerCase();
+  });
+  const duplicatePremiumIds = MAT_driveSyncDuplicateKeys_(premium.rows, function(r) {
+    return String(r.UserID || '').trim();
+  });
+  const props = PropertiesService.getScriptProperties();
+  const emptyAdminsConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC') || '') === 'YES';
+  const emptyPremiumConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC') || '') === 'YES';
   const warnings = [];
   if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
-  if (!premium.rows.length) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
+  if (duplicateStudentIds.length) warnings.push('Duplicate Students UserID values found; sync is blocked.');
+  if (duplicateAdminEmails.length) warnings.push('Duplicate PromoAdmins Email values found; sync is blocked.');
+  if (duplicatePremiumIds.length) warnings.push('Duplicate PremiumNameAccess UserID values found; sync is blocked.');
+  if (!admins.rows.length && !emptyAdminsConfirmed) warnings.push('PromoAdmins is empty; set MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES only if revoking all non-root admin access is intentional.');
+  if (!premium.rows.length && !emptyPremiumConfirmed) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
+  const readyToSync = students.rows.length > 0 &&
+    !invalidStudents && !invalidAdmins && !invalidPremium &&
+    !duplicateStudentIds.length && !duplicateAdminEmails.length && !duplicatePremiumIds.length &&
+    (admins.rows.length > 0 || emptyAdminsConfirmed) &&
+    (premium.rows.length > 0 || emptyPremiumConfirmed);
 
   return {
-    success: true, readOnly: true, spreadsheetId: ss.getId(),
+    success: true, readOnly: true, readyToSync: readyToSync, spreadsheetId: ss.getId(),
     counts: { students: students.rows.length, promoAdmins: admins.rows.length, premiumNameAccess: premium.rows.length },
     invalidRows: { students: invalidStudents, promoAdmins: invalidAdmins, premiumNameAccess: invalidPremium },
+    duplicateKeys: { studentUserIds: duplicateStudentIds, promoAdminEmails: duplicateAdminEmails, premiumUserIds: duplicatePremiumIds },
+    confirmations: { emptyAdminsConfirmed: emptyAdminsConfirmed, emptyPremiumConfirmed: emptyPremiumConfirmed },
     warnings: warnings,
     writesPerformed: 0,
-    nextStep: invalidStudents || invalidAdmins || invalidPremium
-      ? 'Fix invalid rows before running MAT_driveSyncNow().'
-      : 'Preview passed. Run MAT_driveSyncNow() to sync.'
+    nextStep: readyToSync
+      ? 'Preview passed. Run MAT_driveSyncNow() to sync.'
+      : 'Resolve every warning and validation issue before running MAT_driveSyncNow().'
   };
 }
 
@@ -83,6 +106,19 @@ function MAT_driveSyncNow() {
     const premium = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET,
       ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy']).rows;
 
+    const duplicateStudentIds = MAT_driveSyncDuplicateKeys_(students, function(r) {
+      return String(r.UserID || '').trim();
+    });
+    const duplicateAdminEmails = MAT_driveSyncDuplicateKeys_(admins, function(r) {
+      return String(r.Email || '').trim().toLowerCase();
+    });
+    const duplicatePremiumIds = MAT_driveSyncDuplicateKeys_(premium, function(r) {
+      return String(r.UserID || '').trim();
+    });
+    if (duplicateStudentIds.length) throw new Error('Duplicate Students UserID values found: ' + duplicateStudentIds.slice(0, 10).join(', ') + '. No sync was started.');
+    if (duplicateAdminEmails.length) throw new Error('Duplicate PromoAdmins Email values found: ' + duplicateAdminEmails.slice(0, 10).join(', ') + '. No sync was started.');
+    if (duplicatePremiumIds.length) throw new Error('Duplicate PremiumNameAccess UserID values found: ' + duplicatePremiumIds.slice(0, 10).join(', ') + '. No sync was started.');
+
     const profiles = students.map(MAT_driveSyncProfile_);
     profiles.forEach(function(p) {
       if (!p.user_id) throw new Error('Students contains a row without UserID. No sync was started.');
@@ -99,6 +135,9 @@ function MAT_driveSyncNow() {
     const rootEmail = String(props.getProperty('MAT_SUPER_ADMIN_EMAIL') || '').trim().toLowerCase();
     if (!profiles.length) throw new Error('Students sheet is empty. No data was synced.');
     if (!rootEmail || rootEmail.indexOf('@') < 1) throw new Error('MAT_SUPER_ADMIN_EMAIL is required. No data was synced.');
+    if (!adminSnapshot.length && String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC') || '') !== 'YES') {
+      throw new Error('PromoAdmins is empty. Set MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES only if all non-root admin access should be revoked. No data was synced.');
+    }
     if (!premiumSnapshot.length && String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC') || '') !== 'YES') {
       throw new Error('PremiumNameAccess is empty. Set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if all existing Premium Name access should be revoked. No data was synced.');
     }
@@ -169,6 +208,18 @@ function MAT_driveSyncReadSheet_(ss, name, requiredHeaders) {
     rows.push(row);
   }
   return { rows: rows, headers: headers };
+}
+
+function MAT_driveSyncDuplicateKeys_(rows, keyFn) {
+  const seen = Object.create(null);
+  const duplicates = Object.create(null);
+  rows.forEach(function(row) {
+    const key = String(keyFn(row) || '').trim();
+    if (!key) return;
+    if (seen[key]) duplicates[key] = true;
+    seen[key] = true;
+  });
+  return Object.keys(duplicates);
 }
 
 function MAT_driveSyncLatestBy_(rows, keyFn) {
