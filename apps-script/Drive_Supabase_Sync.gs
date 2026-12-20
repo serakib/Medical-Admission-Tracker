@@ -268,9 +268,9 @@ function MAT_driveSyncVerify() {
   const targetProfiles = MAT_driveSyncReadRestRows_(baseUrl, serviceKey, 'mat_students',
     'user_id,account_type,email,name,college,batch,avatar,public_profile', 'user_id');
   const targetAdmins = MAT_driveSyncReadRestRows_(baseUrl, serviceKey, 'mat_admin_members',
-    'email,role,status', 'email');
+    'email,role,status,added_at,added_by,suspended_until', 'email');
   const targetPremium = MAT_driveSyncReadRestRows_(baseUrl, serviceKey, 'mat_premium_name_access',
-    'user_id,email,name_snapshot,status', 'user_id');
+    'user_id,email,name_snapshot,status,granted_at,granted_by', 'user_id');
 
   const profileRows = MAT_driveSyncCompareRows_(expectedProfiles, targetProfiles, 'user_id', function(expected, actual) {
     const fields = ['account_type','email','name','college','batch','avatar'];
@@ -287,14 +287,23 @@ function MAT_driveSyncVerify() {
 
   const adminRows = MAT_driveSyncCompareRows_(expectedAdminRows, targetAdmins, 'email', function(expected, actual) {
     return expected.role === String(actual.role || '').toUpperCase() &&
-      expected.status === String(actual.status || '').toUpperCase();
-  }, function() { return null; });
+      expected.status === String(actual.status || '').toUpperCase() &&
+      MAT_driveSyncSameValue_(expected.added_by, actual.added_by) &&
+      MAT_driveSyncSameValue_(expected.suspended_until, actual.suspended_until) &&
+      (!expected.added_at || MAT_driveSyncSameValue_(expected.added_at, actual.added_at));
+  }, function() { return null; }, function(actual) {
+    return String(actual.status || '').toUpperCase() === 'REMOVED';
+  });
 
   const premiumRows = MAT_driveSyncCompareRows_(expectedPremium, targetPremium, 'user_id', function(expected, actual) {
     return expected.status === String(actual.status || '').toUpperCase() &&
       MAT_driveSyncSameValue_(expected.email, actual.email) &&
-      MAT_driveSyncSameValue_(expected.name, actual.name_snapshot);
-  }, function(row) { return Number(row._rowNumber || 0); });
+      MAT_driveSyncSameValue_(expected.name, actual.name_snapshot) &&
+      MAT_driveSyncSameValue_(expected.granted_by, actual.granted_by) &&
+      (!expected.granted_at || MAT_driveSyncSameValue_(expected.granted_at, actual.granted_at));
+  }, function(row) { return Number(row._rowNumber || 0); }, function(actual) {
+    return String(actual.status || '').toUpperCase() === 'REVOKED';
+  });
 
   const profileSourceRowsById = Object.create(null);
   students.forEach(function(row) { profileSourceRowsById[String(row.UserID || '').trim()] = Number(row._rowNumber || 0); });
@@ -307,9 +316,9 @@ function MAT_driveSyncVerify() {
   const mismatchProfileRows = profileRows.mismatchedKeys.map(function(key) { return profileSourceRowsById[key]; }).filter(Boolean);
   const mismatchPremiumRows = premiumRows.mismatchedKeys.map(function(key) { return premiumSourceRowsById[key]; }).filter(Boolean);
 
-  const issues = profileRows.missingKeys.length + profileRows.mismatchedKeys.length +
-    adminRows.missingKeys.length + adminRows.mismatchedKeys.length +
-    premiumRows.missingKeys.length + premiumRows.mismatchedKeys.length;
+  const issues = profileRows.missingKeys.length + profileRows.mismatchedKeys.length + profileRows.targetOnlyCount +
+    adminRows.missingKeys.length + adminRows.mismatchedKeys.length + adminRows.targetOnlyUnexpectedCount +
+    premiumRows.missingKeys.length + premiumRows.mismatchedKeys.length + premiumRows.targetOnlyUnexpectedCount;
 
   return {
     success: true,
@@ -344,6 +353,10 @@ function MAT_driveSyncVerify() {
       students: profileRows.targetOnlyCount,
       promoAdmins: adminRows.targetOnlyCount,
       premiumNameAccess: premiumRows.targetOnlyCount
+    },
+    unexpectedActiveTargetRows: {
+      promoAdmins: adminRows.targetOnlyUnexpectedCount,
+      premiumNameAccess: premiumRows.targetOnlyUnexpectedCount
     },
     warnings: profileRows.targetOnlyCount
       ? ['Supabase contains profile rows not present in the current Students sheet. They were not deleted; review them manually.']
@@ -385,7 +398,7 @@ function MAT_driveSyncReadRestRows_(baseUrl, serviceKey, table, select, orderFie
   throw new Error('Supabase verification exceeded the safe 50,000-row limit for ' + table + '.');
 }
 
-function MAT_driveSyncCompareRows_(expectedRows, actualRows, keyField, compare, rowNumber) {
+function MAT_driveSyncCompareRows_(expectedRows, actualRows, keyField, compare, rowNumber, targetOnlyIsValid) {
   const actualByKey = Object.create(null);
   actualRows.forEach(function(row) { actualByKey[String(row[keyField] || '').trim()] = row; });
   const expectedKeys = Object.create(null);
@@ -399,19 +412,34 @@ function MAT_driveSyncCompareRows_(expectedRows, actualRows, keyField, compare, 
     else if (!compare(row, actual)) mismatchedKeys.push(key);
   });
   const targetOnlyKeys = Object.keys(actualByKey).filter(function(key) { return !expectedKeys[key]; });
+  const targetOnlyUnexpectedCount = targetOnlyIsValid
+    ? targetOnlyKeys.filter(function(key) { return !targetOnlyIsValid(actualByKey[key]); }).length
+    : 0;
   return {
     missingKeys: missingKeys,
     mismatchedKeys: mismatchedKeys,
-    targetOnlyCount: targetOnlyKeys.length
+    targetOnlyCount: targetOnlyKeys.length,
+    targetOnlyUnexpectedCount: targetOnlyUnexpectedCount
   };
+}
+
+function MAT_driveSyncCanonicalJson_(value) {
+  if (Array.isArray(value)) return value.map(MAT_driveSyncCanonicalJson_);
+  if (value && typeof value === 'object') {
+    const result = {};
+    Object.keys(value).sort().forEach(function(key) { result[key] = MAT_driveSyncCanonicalJson_(value[key]); });
+    return result;
+  }
+  return value;
 }
 
 function MAT_driveSyncSameValue_(expected, actual) {
   if (expected === null || expected === undefined || expected === '') {
     return actual === null || actual === undefined || actual === '';
   }
-  if (Array.isArray(expected) || (expected && typeof expected === 'object')) {
-    return JSON.stringify(expected) === JSON.stringify(actual === null || actual === undefined ? (Array.isArray(expected) ? [] : {}) : actual);
+  if (expected && typeof expected === 'object') {
+    return JSON.stringify(MAT_driveSyncCanonicalJson_(expected)) ===
+      JSON.stringify(MAT_driveSyncCanonicalJson_(actual === null || actual === undefined ? (Array.isArray(expected) ? [] : {}) : actual));
   }
   return String(expected) === String(actual);
 }
