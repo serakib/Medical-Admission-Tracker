@@ -15,21 +15,25 @@
 - **Google Drive/Sheets** become one-time migration input and optional manually retained archive/export only. After verified cutover, no production request, scheduled job or authorization decision may require Drive/Apps Script.
 - **Free-tier only:** no paid plan upgrades, paid add-ons or new billable dependencies. Prefer fewer services and less duplicated data over using every available product.
 
-## Migration status and cutover gate
+## Runtime status and historical-data boundary (21 December 2026)
 
-The latest inspected production data audit found mat_students empty while other operational tables already contain data (mat_user_state 5, mat_exam_attempts 16, mat_reward_ledger 26, mat_activity_events 14, mat_friend_connections 4, mat_site_likes 6, mat_promo_redemptions 36). These are audit counts, not a substitute for source reconciliation.
+The core website API now routes to Supabase only. The shared frontend adapter does not use Apps Script as a fallback; unsupported actions return HTTP 501 `FEATURE_NOT_MIGRATED`. The deployed `mat-api` health endpoint returned HTTP 200, database `ok`, API version `2026.12.21.7`.
 
-**Do not cut over profile, signup/login, guest creation, exam submission/rewards, leaderboard identity resolution, friends or admin authorization until all of the following are true:**
+Implemented Supabase handler families include registered signup/login mapping, Guest creation/recovery, own profile/progress/update, exam submission through `mat_submit_exam`, account settings, Golden Name visibility, streak sync, leaderboard, presence, site likes, student search, Friends lifecycle, public profile and 24-hour note. See [backend action migration inventory](./backend-action-migration-inventory.md) for exact boundaries.
+
+The latest historical data audit found `mat_students` empty while other operational tables already contained rows (`mat_user_state` 5, `mat_exam_attempts` 16, `mat_reward_ledger` 26, `mat_activity_events` 14, `mat_friend_connections` 4, `mat_site_likes` 6, `mat_promo_redemptions` 36). These are prior audit counts, not a current live count and not proof of source reconciliation. The historical Students sheet has not been imported. New Supabase views can therefore be empty or contain only new records. No old data was deleted.
+
+**The following data/feature areas remain gated or incomplete:**
 
 1. A complete, stable export of the current canonical Students source and the small access-control lists is available.
 2. A read-only preview passes: no duplicate user IDs, invalid rows, unexplained empty privileged lists or missing required configuration.
 3. A non-destructive, idempotent import completes; source and target counts and profile-owned fields reconcile. Operational balances and ledgers are reconciled independently and must not be overwritten by profile sync.
 4. Firebase UID and Guest token mappings are preserved; existing accounts are not silently recreated or assigned new IDs.
-5. The Edge Function and frontend route every relevant workflow to Supabase, and the old Apps Script fallback is no longer needed for those workflows.
+5. The core frontend adapter routes supported actions to Supabase and fails fast for unsupported actions; no Apps Script fallback is used.
 6. Automated and safe production smoke tests pass for registered and guest flows, profile privacy, exam/reward idempotency, PB timing, leaderboard periods, friend lifecycle, likes, promo/admin controls, account deletion and scheduled jobs.
 7. A verified encrypted backup exists and a restore drill succeeds in a separate empty database before legacy source retirement.
 
-Until then, keep the legacy API available as a compatibility path. Do not delete Sheets, Supabase rows, accounts or old operational tabs as part of this preparation.
+Keep legacy Sheets and Apps Script source intact as historical migration input; do not route normal core website API requests back to it. Do not delete Sheets, Supabase rows, accounts or old operational tabs as part of this preparation.
 
 ## Ordered implementation plan
 
@@ -45,7 +49,7 @@ Until then, keep the legacy API available as a compatibility path. Do not delete
 
 - The Students source has not yet been imported/reconciled into mat_students; the last audited target count was zero.
 - The Apps Script sync bridge is present but the user's Apps Script UrlFetch daily quota was exhausted. Do not repeatedly call it or treat the bridge as executed.
-- The production Edge Function still contains a legacy Apps Script fallback for actions not fully migrated.
+- Unsupported Supabase actions return FEATURE_NOT_MIGRATED; remaining work includes PB conversion/settlement, account/Guest deletion, promo/admin, complete notification processing and scheduled rank/PB workflows.
 - The current Worker proxy has a known production-origin CORS gap and no-store behavior; do not route production traffic through it until both CORS and a safe cache/rate-limit policy are reviewed.
 - R2 is disabled and no backup upload/restore drill has been verified.
 - Do not describe the Drive migration as complete until the cutover gate above is satisfied.
@@ -62,14 +66,14 @@ Supabase project: `fdxyuutghjhnwoyntbmi`
 
 The intended final storage boundary is:
 
-- Google Drive: the canonical `Students` profile/identity sheet plus the small, manually managed `PromoAdmins` and `PremiumNameAccess` control lists.
-- Supabase: transactional and high-write operational records, including balances, exam/reward history, PB lifecycle, activity, friends, site likes, presence, ranking, promo configuration/redemptions, guest-deletion workflow/audit and system snapshots. Supabase also holds server-maintained runtime mirrors of the Drive-managed admin and premium-access lists; those mirrors are not independently editable sources of truth.
+- Google Drive/Sheets: historical source records retained for a later, user-authorized migration/reconciliation. No current core API request depends on reading them.
+- Supabase: new student profiles and supported runtime application records, including exam/reward history, activity, friends, site likes, presence and leaderboard data. Promo/admin/deletion and some scheduled workflows remain incomplete; do not assume every target table is populated or active.
 - Firebase remains the registered-user identity provider. Firebase tokens are verified by the Edge Function.
 - Secrets (service-role key, Firebase private credentials, Telegram bot credentials and other API secrets) stay in Supabase Function secrets, never in browser code or ordinary database rows.
 
 The Apps Script source currently configures two spreadsheets and code-defined tabs. These are code-defined storage surfaces; access to the live Drive files was not available for direct inspection in this mapping pass.
 
-## Current Google Sheets storage surfaces
+## Legacy Google Sheets storage surfaces (historical migration input; not core runtime authority)
 
 | Existing surface | Current purpose / record content | Target |
 |---|---|---|
@@ -356,3 +360,10 @@ The archive covers the `public` schema (MAT operational tables and database func
 Cloudflare R2 is not enabled on the account yet: the read-only bucket-list request returned Cloudflare error 10042 ("Please enable R2 through the Cloudflare Dashboard"). R2 must be enabled in the Dashboard and a private bucket created before the backup workflow can run. No paid subscription or database plan upgrade was made.
 
 Regression coverage: `npm run test:backup-safety`.
+
+
+## Current production routing note
+
+As of 21 December 2026, the browser's shared core API adapter, Friends integration and Likes integration point to Supabase. The deployed Edge Function reports `2026.12.21.7`. Unsupported actions return HTTP 501 and are not proxied to Apps Script. This is a runtime decoupling milestone, not a declaration that every historical dataset or feature has been migrated.
+
+New student data is written to `mat_students`. Historical Students/profile/attempt/reward data remains a separate import task. When that import is authorized, use an idempotent preview/reconcile/import/verify process and preserve Firebase UID, Guest token mapping, all balances and ledgers. Never overwrite current operational state with a stale profile snapshot.
