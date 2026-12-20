@@ -153,7 +153,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
   function apiErrorMessage(error) {
     var msg = String(error && error.message || error || 'Unknown error');
     if (/failed to fetch|networkerror|load failed|cors|redirect/i.test(msg)) {
-      return 'Google Apps Script response browser-এ পড়া যায়নি। Apps Script Web App deployment access, URL এবং browser CORS/redirect response পরীক্ষা করুন।';
+      return 'Backend response browser-এ পড়া যায়নি। Network, CORS এবং Supabase Edge Function availability পরীক্ষা করুন।';
     }
     return msg;
   }
@@ -226,7 +226,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var data;
     try { data = JSON.parse(body); }
     catch (_) {
-      throw new Error('Medical API did not return JSON (HTTP ' + response.status + '). Check the Apps Script deployment and redirect response.');
+      throw new Error((useSupabaseLeaderboard ? 'Supabase leaderboard backend' : 'Medical API') + ' did not return JSON (HTTP ' + response.status + ').');
     }
     if (!response.ok) throw new Error(data.error || data.message || ('Medical API HTTP ' + response.status));
     if (data && data.success === false) throw new Error(data.error || data.message || 'Medical API request failed.');
@@ -2655,9 +2655,10 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         console.warn('[Friends] Background connection refresh failed:', friendError);
       });
     }
-    if (!API_URL()) {
+    var activeLeaderboardEndpoint = periodForRequest === 'friends' ? API_URL() : String(window.MED_SUPABASE_API_URL || '').trim();
+    if (!activeLeaderboardEndpoint) {
       renderRows([]);
-      setStatus('Medical Sheets API URL সেট করা নেই; live leaderboard data verify করা যায়নি।', true);
+      setStatus('Leaderboard backend URL সেট করা নেই; live data verify করা যায়নি।', true);
       setLeaderboardRefreshBusy(false);
       setBackgroundSyncIndicator(false, false);
       return false;
@@ -2736,16 +2737,16 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       });
       var explicitWrongPeriod = !!responsePeriod && responsePeriod !== 'weekly';
       if (periodForRequest === 'weekly' && response && explicitWrongPeriod) {
-        throw new Error('Weekly tab-এ API থেকে Monthly data এসেছে। Apps Script deployment-এর period handling যাচাই করুন।');
+        throw new Error('Weekly tab-এ API থেকে Monthly data এসেছে। Backend period handling যাচাই করুন।');
       }
       if (periodForRequest === 'monthly' && response && responsePeriod && responsePeriod !== 'monthly') {
-        throw new Error('Monthly tab-এ API থেকে ভুল period-এর data এসেছে। Apps Script deployment-এর period handling যাচাই করুন।');
+        throw new Error('Monthly tab-এ API থেকে ভুল period-এর data এসেছে। Backend period handling যাচাই করুন।');
       }
       // An empty weekly board is a valid result. Legacy deployments may omit period
       // metadata, so only reject populated rows that contain no weekly/period score.
       if (periodForRequest === 'weekly' && entries.length > 0 &&
           response.weekly !== true && !hasWeeklyScores) {
-        throw new Error('Weekly RP fields পাওয়া যায়নি। Apps Script leaderboard response-এর weekly score fields যাচাই করুন।');
+        throw new Error('Weekly RP fields পাওয়া যায়নি। Supabase leaderboard response-এর weekly score fields যাচাই করুন।');
       }
       rawRows = entries.slice();
       var rows = normalizeRows(entries);
