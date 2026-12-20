@@ -275,11 +275,8 @@ assert.equal(driftDriveVerify.missingInSupabase.premiumNameAccess, 1, 'Missing p
 assert.equal(driftDriveVerify.unexpectedActiveTargetRows.promoAdmins, 1, 'Target-only active admins must be flagged.');
 assert.equal(driftDriveVerify.sourceRowsToReview.mismatchedStudents[0], 2, 'Profile mismatch must map to its original sheet row.');
 assert.equal(driftDriveVerify.sourceRowsToReview.missingPremiumNameAccess[0], 2, 'Missing premium row must map to its original sheet row.');
-assert.deepEqual(
-  driveVerifyFixtures.canonical({z:1,a:{y:2,x:3}}),
-  {a:{x:3,y:2},z:1},
-  'Canonical JSON normalization must make object-key order deterministic.'
-);
+assert.equal(JSON.stringify(driveVerifyFixtures.canonical({z:1,a:{y:2,x:3}})), '{"a":{"x":3,"y":2},"z":1}',
+  'Canonical JSON normalization must make object-key order deterministic.');
 
 
 
