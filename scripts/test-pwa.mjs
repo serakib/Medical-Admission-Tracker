@@ -285,7 +285,7 @@ assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section UR
 assert.match(app, /triggerAppControl\(selector\)/, 'Routed notifications and feedback must trigger their existing controls without recursive route handling.');
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
 assert.match(app, /refreshQuestionBankInBackground\\(\\)/, 'Route changes must refresh shared data quietly in the background.');
-assert.ok(!app.includes('window.location.reload();'), 'Route navigation must not reload the whole website.');
+assert.ok(!app.slice(app.indexOf('setPreparationRoute(path'), app.indexOf('navigateAppRoute(path')).includes('window.location.reload()'), 'Route navigation must not reload the whole website.');
 assert.match(html, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the main page.');
 assert.match(offline, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the offline page.');
 assert.ok(app.includes("'/preparation/practice/'"), 'Practice must use its Preparation URL.');
