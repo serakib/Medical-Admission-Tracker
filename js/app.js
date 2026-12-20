@@ -1242,7 +1242,7 @@ class MedicalExamApp {
         showLeaderboardStatus(msg,error){const el=document.getElementById('leaderboard-status');if(!el)return;el.textContent=msg;el.className=`mb-4 rounded-xl p-3 text-sm ${error?'bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300':'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300'}`;}
 
     // Question Bank + Practice
-    setPreparationRoute(path, view, category = null) {
+    setPreparationRoute(path, view, category = null, route = null) {
         const normalizedPath = path.endsWith('/') ? path : path + '/';
         if (window.location.pathname === normalizedPath) return;
         const previousState = history.state && typeof history.state === 'object' ? history.state : {};
@@ -1260,7 +1260,7 @@ class MedicalExamApp {
             matPreparationRoute: true,
             view,
             category,
-            matRoute: arguments.length > 3 ? arguments[3] : null
+            matRoute: route
         }, '', normalizedPath);
         // Keep navigation seamless: refresh shared data quietly without reloading the document.
         if (typeof this.refreshQuestionBankInBackground === 'function') {
