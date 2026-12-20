@@ -1908,7 +1908,7 @@ function toggleAppSidebarCollapse(){
 
                 <div id="model-category-area" class="hidden space-y-2">
                     <label for="setup-model-category" class="block text-sm font-bold text-gray-700 dark:text-gray-300">প্রশ্নের ক্যাটাগরি</label>
-                    <select id="setup-model-category" onchange="window.app.setup.examCategory=this.value" class="w-full bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-xl py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-medical-500 focus:outline-none">
+                    <select id="setup-model-category" onchange="window.app.setSetupCategory(this.value)" class="w-full bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-xl py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-medical-500 focus:outline-none">
                         <option value="both">Both — সব প্রশ্ন</option>
                         <option value="du-ka">ঢাবি (ক) ইউনিট</option>
                         <option value="medical">মেডিকেল</option>
