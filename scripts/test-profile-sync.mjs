@@ -125,6 +125,8 @@ assert.ok(progressStats.includes('this.__serverProgressPromise'), 'Concurrent pr
 assert.ok(progressStats.includes('options.awaitServer'), 'Initial readiness must be able to await verified server exam history.');
 assert.ok(progressStats.includes('appInstance.loadProgressStats({ skipServerRefresh: true })'), 'Server history must be rendered before the progress request resolves.');
 assert.ok(progressStats.includes('response.attempts'), 'Server progress response must be validated before rendering exam statistics.');
+assert.ok(progressStats.includes('const progressVerified = !hasServerIdentity || hasCurrentServerHistory'), 'Account metrics must not render false zeros before server progress is verified.');
+assert.ok(progressStats.includes("const metric = value => progressVerified ? value : '—'"), 'Unverified account metrics must use an unknown placeholder instead of zero.');
 assert.ok(app.includes('await authReadyPromise;\n            if (!this.authStateResolved) throw new Error(\'Account identity was not resolved before loading progress.\');'),
   'Dashboard readiness must wait for the resolved account identity.');
 assert.ok(app.includes('this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== \'visitor\' })'),
