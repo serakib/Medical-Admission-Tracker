@@ -1,3 +1,5 @@
+> **Current migration status (21 December 2026):** This document describes the legacy Apps Script API contract and remains useful for compatibility behavior. It is not the target architecture. The browser currently sends only non-Friends leaderboard reads and presence heartbeats through the Supabase Edge Function via the shared adapter; site Likes independently use Supabase. Friends and the registered/Guest profile, exam and reward flows still use Apps Script. Several corresponding Edge Function handlers exist but are not yet frontend cutovers. The last data audit found `mat_students` empty, so those handlers must not be activated until Students and identity data are imported and reconciled. See [the backend action migration inventory](../backend-action-migration-inventory.md) and [the free-tier architecture runbook](../free-tier-architecture.md).
+
 # Medical Admission Tracker API
 
 ## Architecture and source of truth
