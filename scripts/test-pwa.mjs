@@ -80,7 +80,7 @@ assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v29/);
+assert.match(worker, /shell-v30/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -203,7 +203,7 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v29'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v30'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.match(app, /this\\.setPreparationRoute\\(route, 'question-bank', item\\.id\\)/,
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -230,6 +230,10 @@ assert.ok(app.includes("'/preparation/practice/'"), 'Practice must use its Prepa
 assert.ok(app.includes("'/preparation/syllabus/'"), 'Syllabus must use its Preparation URL.');
 assert.ok(app.includes("'/preparation/medical-information/'"), 'Medical Information must use its Preparation URL.');
 assert.ok(html.includes("setPreparationRoute('/preparation/','home')"), 'Opening the Preparation menu must update the URL.');
+assert.ok(app.includes('navigateHome()'), 'Dashboard navigation must restore the root URL.');
+assert.ok(html.includes("navigateHome();matCloseHeaderMenus()"), 'Desktop Dashboard must update the URL.');
+assert.ok(html.includes("navigatePreparationView('syllabus');closeAppSidebar()"), 'Mobile Syllabus must update the URL.');
+assert.ok(html.includes("navigatePreparationView('medical-hsc-info');closeAppSidebar()"), 'Mobile Medical Information must update the URL.');
 assert.ok(html.includes("navigatePreparationView('syllabus')"), 'Syllabus menu item must update the URL.');
 assert.ok(html.includes("navigatePreparationView('medical-hsc-info')"), 'Medical Information menu item must update the URL.');
 for (const route of [
@@ -252,7 +256,7 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=preparation-menu-url-20261220-1/, 'Main app bundle must bypass stale browser and PWA cache entries.');
-assert.match(offline, /app\.bundle\.js\?v=preparation-menu-url-20261220-1/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=preparation-menu-url-20261220-2/, 'Main app bundle must bypass stale browser and PWA cache entries.');
+assert.match(offline, /app\.bundle\.js\?v=preparation-menu-url-20261220-2/, 'Offline app must use the same fresh app bundle version.');
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
