@@ -166,7 +166,7 @@ class MedicalExamApp {
         // Deep links from the public Preparation pages open the existing MAT views.
         // Only the two categories already present in Question Bank are accepted.
         const preparationParams = new URLSearchParams(window.location.search);
-        const preparationPath = window.location.pathname.replace(/\\/+$/, '') || '/';
+        const preparationPath = (window.location.pathname.endsWith('/') ? window.location.pathname.slice(0, -1) : window.location.pathname) || '/';
         const preparationPathRoutes = {
             '/preparation/admission/medical': { view: 'question-bank', category: 'medical' },
             '/preparation/admission/dhaka-university/a-unit': { view: 'question-bank', category: 'du-ka' }
