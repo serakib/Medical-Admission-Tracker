@@ -266,6 +266,21 @@ assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
 assert.match(worker, /shell-v36/, 'Top-level section URLs must be available in a fresh PWA shell cache.');
+assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
+assert.match(app, /history\\.pushState\\(\\{[\\s\\S]*matPreparationRoute: true/,
+  'App route changes must create browser history entries.');
+assert.ok(app.includes('this.activateAppRoute(route);'), 'Navigating to an app section must activate its view without a document reload.');
+assert.ok(!app.includes("window.location.reload();"), 'In-app route changes must not hard reload or replay the startup UI.');
+assert.ok(app.includes('/exams/previous-year-questions/'+ 'categoryPath'), 'Previous-year category and year selections must create nested URLs.');
+assert.match(app, /previous-year-questions\\\\\\/(medical\\|dhaka-university)/,
+  'Browser Back must restore nested previous-year category routes.');
+assert.match(html, /window\\.history\\.pushState[\\s\\S]*matHeaderMenu/,
+  'Top-level menu clicks must create browser history entries so Back restores the previous URL.');
+assert.match(html, /window\\.addEventListener\\('popstate'/,
+  'Top-level menus must restore or close when browser history changes.');
+assert.match(worker, /shell-v37/, 'The silent route/history update must use a fresh PWA shell cache.');
+assert.ok(redirects.includes('/exams/previous-year-questions/* /index.html 200'),
+  'Nested previous-year routes must resolve directly.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
 assert.match(app, /triggerAppControl\(selector\)/, 'Routed notifications and feedback must trigger their existing controls without recursive route handling.');
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
