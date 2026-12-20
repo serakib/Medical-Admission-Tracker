@@ -1173,13 +1173,13 @@ class MedicalExamApp {
             const options=q.options.map((_,j)=>`<div class="bank-option"><b>${'ABCD'[j]}</b><span>${this.escapeHtml(this.getLocalizedOption(q,j))}</span></div>`).join('');
             const explanation=this.language==='en'?(q.explanation_en||q.explanation||''):(q.explanation_bn||q.explanation||'');
             const optionAnalysis=this.getQuestionOptionAnalysisHTML(q);
-            card.innerHTML=`<div class="bank-meta"><span>${this.escapeHtml(this.localizedSubject(q.subject))}</span><span>${this.escapeHtml(q.year||this.t('Practice','প্র্যাকটিস'))}</span></div><h3>${i+1}. ${this.escapeHtml(this.getLocalizedQuestionText(q))}</h3><div class="bank-options">${options}</div><button class="bank-answer-btn" type="button">${this.t('Show Answer','উত্তর দেখুন')}</button><div class="bank-answer hidden"><strong>${this.t('Correct Answer','সঠিক উত্তর')}:</strong> ${this.escapeHtml(q.correctAnswer)}${optionAnalysis|| (explanation?`<br>${this.escapeHtml(explanation)}`: '')}</div>`;
+            card.innerHTML=`<div class="bank-meta"><span>${this.escapeHtml(this.localizedSubject(q.subject))}</span><span>${this.escapeHtml(q.year||this.t('Practice','প্র্যাকটিস'))}</span></div><h3>${i+1}. ${this.escapeHtml(this.getLocalizedQuestionText(q))}</h3><div class="bank-options">${options}</div><button class="bank-answer-btn" type="button">${this.t('Show Answers & Explanations','উত্তর ও ব্যাখ্যা দেখুন')}</button><div class="bank-answer hidden"><strong>${this.t('Correct Answer','সঠিক উত্তর')}:</strong> ${this.escapeHtml(q.correctAnswer)}${optionAnalysis|| (explanation?`<br>${this.escapeHtml(explanation)}`: '')}</div>`;
             const answer=card.querySelector('.bank-answer');
             const button=card.querySelector('.bank-answer-btn');
             button.addEventListener('click',()=>{
                 const opening=answer.classList.contains('hidden');
                 answer.classList.toggle('hidden',!opening);
-                button.textContent=opening?this.t('Hide Answer','উত্তর লুকান'):this.t('Show Answer','উত্তর দেখুন');
+                button.textContent=opening?this.t('Hide Answers & Explanations','উত্তর ও ব্যাখ্যা লুকান'):this.t('Show Answers & Explanations','উত্তর ও ব্যাখ্যা দেখুন');
             });
             frag.appendChild(card);
         });
