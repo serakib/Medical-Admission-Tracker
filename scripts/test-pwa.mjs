@@ -86,6 +86,11 @@ assert.match(offline, /Continuing without unverified data/);
 assert.match(html, /readiness coordinator owns completion/);
 assert.match(offline, /readiness coordinator owns completion/);
 assert.match(fallback404, /readiness coordinator owns completion/);
+for (const [label, page] of [['main', html], ['offline', offline], ['404', fallback404]]) {
+  assert.match(page, /sectionStartedAt/, label + ' loader must track real section start times.');
+  assert.match(page, /displayedProgress/, label + ' loader must ease progress between readiness events.');
+  assert.match(page, /elapsed\/45000/, label + ' loader must continue moving gradually during slow requests.');
+}
 assert.doesNotMatch(html, /},18\d{3}\);/, 'Main loader must not have an independent short timeout.');
 assert.doesNotMatch(offline, /},18\d{3}\);/, 'Offline loader must not have an independent short timeout.');
 assert.doesNotMatch(fallback404, /},18\d{3}\);/, '404 loader must not have an independent short timeout.');
