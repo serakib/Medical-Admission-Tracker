@@ -2623,7 +2623,6 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
 
     // Do not paint a cached leaderboard as if it were current.
     // Keep the skeleton until a live response is validated for this exact period.
-    var cache = getCache(periodForRequest);
     setBackgroundSyncIndicator(true, false);
     rawRows = [];
     renderLeaderboardLoadingSkeleton();
@@ -2687,11 +2686,11 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         if (myId) friendIds.push(String(myId));
         leaderboardPayload.userIds = Array.from(new Set(friendIds)).slice(0, 500);
         if (!leaderboardPayload.userIds.length) {
-          if (!cache.length) renderRows([]);
+          renderRows([]);
           setStatus('Friends Leaderboard-এর জন্য account connection load হচ্ছে।', false);
           setLeaderboardRefreshBusy(false);
           setBackgroundSyncIndicator(false, false);
-          return;
+          return false;
         }
       }
       var requestController = typeof AbortController !== 'undefined' ? new AbortController() : null;
