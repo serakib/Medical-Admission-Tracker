@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const questions = JSON.parse(fs.readFileSync(path.join(root, 'data/questions.json'), 'utf8'));
+const duKaQuestions = JSON.parse(fs.readFileSync(path.join(root, 'data/du-ka-questions.json'), 'utf8'));
+assert.ok(Array.isArray(duKaQuestions), 'DU Ka dataset must be a separate JSON array.');
 const app = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
 const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
 
@@ -12,6 +14,9 @@ const setupInitialization = app.indexOf('this.setup = {');
 assert.ok(setupInitialization >= 0, 'Exam setup must be initialized in the constructor.');
 assert.ok(app.indexOf('examCategory: \'both\'', setupInitialization) > setupInitialization,
   'Default exam category must be initialized inside the setup object.');
+assert.ok(app.includes("fetchDataset('./data/questions.json', true)"), 'Medical questions must load from the Medical dataset.');
+assert.ok(app.includes("fetchDataset('./data/du-ka-questions.json', false)"), 'DU Ka questions must load from their own optional dataset.');
+assert.ok(app.includes('this.medicalQuestionBank = medical;') && app.includes('this.duKaQuestionBank = duKa;'), 'Admission datasets must remain separately addressable.');
 assert.ok(app.includes('renderQuestionBankCategoryPicker()'), 'Question Bank must use a category-first picker.');
 assert.ok(app.includes('updateQuestionBankFilters()'), 'Question Bank filters must be rebuilt for the selected admission category.');
 assert.ok(app.includes('const categoryQuestions=this.questionBank.filter'), 'Subject and year filters must use only the selected category questions.');
