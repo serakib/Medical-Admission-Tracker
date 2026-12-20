@@ -144,7 +144,7 @@ assert.ok(drivePreview.includes('readyToSync: readyToSync'), 'Drive preview must
 assert.ok(drivePreview.includes('MAT_driveSyncValidateRows_'), 'Drive preview must run the same row transformations as the write path.');
 assert.ok(drivePreview.includes('validationErrors:'), 'Drive preview must report row numbers and validation reasons.');
 assert.ok(drivePreview.includes('!invalidStudents && !invalidAdmins && !invalidPremium'), 'Any invalid row must block Drive sync readiness.');
-const driveValidationHarness = runInNewContext(driveBridge + '\\n;({ validate: MAT_driveSyncValidateRows_, profile: MAT_driveSyncProfile_, admin: MAT_driveSyncAdmin_, premium: MAT_driveSyncPremium_ })');
+const driveValidationHarness = runInNewContext(driveBridge + '\n;({ validate: MAT_driveSyncValidateRows_, profile: MAT_driveSyncProfile_, admin: MAT_driveSyncAdmin_, premium: MAT_driveSyncPremium_ })');
 const invalidStudentRows = driveValidationHarness.validate([
   { _rowNumber: 4, UserID: 'u1', AccountType: 'UNKNOWN' },
   { _rowNumber: 7, UserID: 'u2', AccountType: 'REGISTERED', ProfileNoteExpiresAt: 'not-a-date' },
