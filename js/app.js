@@ -112,7 +112,8 @@ class MedicalExamApp {
                 return;
             }
             const state = event.state && typeof event.state === 'object' ? event.state : {};
-            const currentPath = (window.location.pathname.replace(/\/+$/, '') || '/');
+            let currentPath = window.location.pathname || '/';
+            while (currentPath.length > 1 && currentPath.endsWith('/')) currentPath = currentPath.slice(0, -1);
             const sectionRoutes = {
                 '/exams': { action: 'menu', menu: 'exams' },
                 '/exams/model-tests': { action: 'model-test' },
