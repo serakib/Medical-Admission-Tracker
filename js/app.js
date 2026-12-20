@@ -56,6 +56,9 @@ class MedicalExamApp {
         this.preparedExam = null;
         this.bankMode = 'view';
         this.bankSubject = 'all';
+        this.bankCategory = 'all';
+        this.previousCategory = null;
+        this.setup.examCategory = 'both';
         this.bankYear = '2026-2027';
         this.bankSearch = '';
         this.bankPageSize = 25;
@@ -411,6 +414,12 @@ class MedicalExamApp {
                 : null,
             isPreviousYear: Boolean(year) && !/^practice$/i.test(year) || /previous\s*year|বিগত|past\s*year|verified previous/i.test(source)
         };
+    }
+
+    getQuestionCategory(q) {
+        const source = String(q?.source || '').toLowerCase();
+        if (/ঢাবি|ঢাকা বিশ্ববিদ্যালয়|dhaka university|\bdu\b|unit\s*\(?a\)?/i.test(source)) return 'du-ka';
+        return 'medical';
     }
 
     populateQuestionBankYearFilter(){
@@ -828,16 +837,28 @@ class MedicalExamApp {
 
         renderQuestionIfCurrent(idx){ if(this.examState.currentIndex===idx && this.examActive) this.renderQuestion(); else if(!document.getElementById('view-previous')?.classList.contains('hidden')) this.renderPreviousQuestions(); }
 
-    showPreviousYears() { this.showView('previous'); this.renderPreviousYearList(); }
+    showPreviousYears() { this.previousCategory=null; this.previousSelectedYear=null; document.getElementById('previous-browser')?.classList.add('hidden'); this.showView('previous'); this.renderPreviousYearList(); }
     renderPreviousYearList() {
-        const years=[...new Set(this.questionBank.filter(q=>q.year && q.isPreviousYear).map(q=>q.year))]
-            .sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
         const el=document.getElementById('previous-year-list');
         if(!el) return;
-
+        if(!this.previousCategory) {
+            const categories=[{id:'du-ka',title:'ঢাবি (ক) ইউনিট প্রশ্ন'},{id:'medical',title:'Medical Questions'}];
+            el.replaceChildren(...categories.map(item=>{
+                const count=this.questionBank.filter(q=>q.isPreviousYear && this.getQuestionCategory(q)===item.id).length;
+                const button=document.createElement('button'); button.type='button';
+                button.className='p-5 text-right rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm';
+                button.addEventListener('click',()=>{this.previousCategory=item.id;this.renderPreviousYearList();});
+                const heading=document.createElement('div'); heading.className='text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
+                const countLabel=document.createElement('div'); countLabel.className='text-xs text-medical-600 mt-2'; countLabel.textContent=`${count}টি প্রশ্ন`;
+                button.append(heading,countLabel); return button;
+            }));
+            return;
+        }
+        const years=[...new Set(this.questionBank.filter(q=>q.year && q.isPreviousYear && this.getQuestionCategory(q)===this.previousCategory).map(q=>q.year))]
+            .sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
         const fragment=document.createDocumentFragment();
         years.forEach(year => {
-            const count=this.questionBank.filter(q=>q.year===year&&q.isPreviousYear).length;
+            const count=this.questionBank.filter(q=>q.year===year&&q.isPreviousYear&&this.getQuestionCategory(q)===this.previousCategory).length;
             const button=document.createElement('button');
             button.type='button';
             button.className='p-4 text-right rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm';
@@ -864,7 +885,7 @@ class MedicalExamApp {
     togglePreviousAnswers(){ this.previousShowAnswers=!this.previousShowAnswers; this.renderPreviousQuestions(); }
     renderPreviousQuestions(){
         if(!this.previousSelectedYear) return;
-        const qs=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear);
+        const qs=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear&&(!this.previousCategory||this.getQuestionCategory(q)===this.previousCategory));
         document.getElementById('previous-selected-year').textContent=this.t(`Previous Year ${this.previousSelectedYear}`,`বিগত বছর ${this.previousSelectedYear}`);
         document.getElementById('previous-count').textContent=this.t(`${qs.length} questions — read-only mode`,`${qs.length}টি প্রশ্ন — শুধু দেখার জন্য`);
         document.getElementById('previous-answer-toggle').textContent=this.previousShowAnswers?this.t('Hide Answers & Explanations','উত্তর ও ব্যাখ্যা লুকান'):this.t('Show Answers & Explanations','উত্তর ও ব্যাখ্যা দেখুন');
@@ -1039,6 +1060,7 @@ class MedicalExamApp {
     }
     getFilteredBank(){
         let qs=[...this.questionBank];
+        if(this.bankCategory!=='all') qs=qs.filter(q=>this.getQuestionCategory(q)===this.bankCategory);
         if(this.bankSubject!=='all')qs=qs.filter(q=>q.subject===this.bankSubject);
         if(this.bankYear!=='all')qs=qs.filter(q=>q.year===this.bankYear);
         if(this.bankSearch.trim()){const s=this.bankSearch.trim().toLowerCase();qs=qs.filter(q=>[q.question,q.question_bn,q.question_en,q.source,q.subject,q.year].join(' ').toLowerCase().includes(s));}
@@ -1707,6 +1729,9 @@ class MedicalExamApp {
             // Do not let stale setup dropdown filters silently reduce the paper.
             filtered = filtered.filter(q => q.year === this.previousSelectedYear);
         } else {
+            if (this.setup.mode === 'model' && this.setup.examCategory && this.setup.examCategory !== 'both') {
+                filtered = filtered.filter(q => this.getQuestionCategory(q) === this.setup.examCategory);
+            }
             const subjectSelect = document.getElementById('setup-subject');
             const selectedSubject = subjectSelect ? subjectSelect.value : this.setup.subject;
             const yearSelect = document.getElementById('setup-year');
@@ -1736,8 +1761,11 @@ class MedicalExamApp {
         // year was saved only as metadata while questions were shuffled from the
         // entire bank, allowing questions from other sessions to appear.
         let eligibleQuestions = this.setup.mode === 'previousQuiz'
-            ? this.questionBank.filter(q => q.year === selectedYear && q.isPreviousYear)
+            ? this.questionBank.filter(q => q.year === selectedYear && q.isPreviousYear && (!this.previousCategory || this.getQuestionCategory(q) === this.previousCategory))
             : [...this.questionBank];
+        if (this.setup.mode === 'model' && this.setup.examCategory && this.setup.examCategory !== 'both') {
+            eligibleQuestions = eligibleQuestions.filter(q => this.getQuestionCategory(q) === this.setup.examCategory);
+        }
         if (this.setup.mode !== 'challenge' && selectedYear !== 'all') {
             eligibleQuestions = eligibleQuestions.filter(q => q.year === selectedYear);
         }
