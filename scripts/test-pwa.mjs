@@ -87,7 +87,7 @@ assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v33/);
+assert.match(worker, /shell-v34/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -210,7 +210,7 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v33'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v34'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.ok(app.includes("this.setPreparationRoute(route, 'question-bank', item.id)"),
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -238,7 +238,9 @@ for (const routeFile of preparationRouteFiles) {
   assert.ok(routeFile.includes('document.write(appHtml)'), 'Every Preparation menu route must preserve its requested URL.');
 }
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
-assert.match(app, /history\.pushState\(\{ app: true, matPreparationRoute: true, view, category \}, '', normalizedPath\);[\s\S]*?window\.location\.reload\(\)/, 'Every real Preparation URL change must trigger one full reload to fetch current app data.');
+assert.match(app, /sessionStorage\.setItem\('mat-silent-route-refresh', '1'\)[\s\S]*?window\.location\.reload\(\)/, 'Every real Preparation URL change must refresh once without replaying the entry loader.');
+assert.match(html, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the main page.');
+assert.match(offline, /silentRouteRefresh&&overlay[\s\S]*?overlay\.remove\(\)/, 'Route refresh must suppress the startup splash on the offline page.');
 assert.ok(app.includes("'/preparation/practice/'"), 'Practice must use its Preparation URL.');
 assert.ok(app.includes("'/preparation/syllabus/'"), 'Syllabus must use its Preparation URL.');
 assert.ok(app.includes("'/preparation/medical-information/'"), 'Medical Information must use its Preparation URL.');
