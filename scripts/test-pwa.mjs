@@ -122,7 +122,7 @@ assert.match(worker, /const isOfflineDocument = requestedUrl\.pathname === new U
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v40/);
+assert.match(worker, /shell-v41/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -156,11 +156,16 @@ assert.match(pwaScript, /setInterval/);
 assert.match(app, /startBackgroundQuestionRefresh/);
 assert.match(app, /refreshQuestionBankInBackground/);
 assert.match(app, /X-MAT-Background-Refresh/);
-assert.match(html, /minimumDisplayMs\s*=\s*700/, 'Startup splash must remain visible briefly after app readiness.');
+assert.match(html, /minimumDisplayMs\s*=\s*1200/, 'Startup splash must remain visible briefly after app readiness.');
 assert.match(html, /setInterval\(updateProgress,\s*180\)/);
 assert.match(app, /this\.__initialQuestionBankPromise\s*=\s*this\.loadQuestionBank\(\{ forceNetwork: true \}\)/,
   'Initial Question Bank data must be fetched from the network rather than accepted from an old browser cache.');
 assert.match(app, /runSection\('dashboard'/);
+assert.match(app, /runSection\('question-bank', \(\) => this\.__initialQuestionBankPromise, 25000\)/, 'Question Bank may take longer to fetch and is bounded at 25 seconds.');
+assert.match(app, /\}, 15000\);/, 'Performance and exchange startup requests must have bounded 15-second timeouts.');
+assert.match(app, /minimumStageDisplayMs = failed \? 900 : 550/, 'Each startup stage must remain visible briefly, with a longer failed-stage notice.');
+assert.match(app, /finally\(\(\) => window\.clearTimeout\(timeoutId\)\)/, 'Successful requests must clear their timeout timers.');
+assert.match(app, /this\.__initialProfileLoadError = e;[\s\S]*?throw e;/, 'A failed profile request must not be reported as a successful profile load.');
 assert.match(app, /runSection\('leaderboard'/);
 assert.match(app, /runSection\('notifications'/);
 assert.match(app, /runSection\('redemption'/);
@@ -187,7 +192,7 @@ assert.match(globalLeague, /medical-leaderboard-adapter-ready/);
 assert.match(globalLeague, /Do not paint a cached leaderboard as if it were current/);
 assert.match(globalLeague, /Keep the skeleton visible while the latest server response is still pending/);
 assert.match(globalLeague, /Latest leaderboard data আসতে সময় লাগছে/);
-assert.match(globalLeague, /Leaderboard request timed out after 90 seconds/);
+assert.match(globalLeague, /Leaderboard request timed out after 15 seconds/);
 assert.match(globalLeague, /Medical leaderboard data could not be verified/);
 assert.doesNotMatch(globalLeague, /Saved data দেখানো হচ্ছে/);
 assert.match(html, /data-loader-section="dashboard"/);
@@ -236,7 +241,7 @@ assert.match(globalLeague, /data-open-daily-review-popup[\s\S]*?data-open-week-p
   'Weekly view must contain Daily Review and Weekly Hard Reset.');
 assert.match(globalLeague, /data-open-month-reset-popup[\s\S]*?data-open-month-weekly-popup/,
   'Monthly view must contain Monthly Hard Reset and Weekly Review only.');
-assert.match(globalLeague, /Leaderboard request timed out after 90 seconds[\s\S]*?\}, 90000\)/,
+assert.match(globalLeague, /Leaderboard request timed out after 15 seconds[\s\S]*?\}, 15000\)/,
   'Leaderboard requests must allow slow live data to arrive before timing out.');
 assert.doesNotMatch(globalLeague, /setTimeout\(function\s*\(\)\s*\{[\s\S]{0,120}?\}, 60000\)/,
   'Leaderboard must not retain a 60-second loading wait.');
