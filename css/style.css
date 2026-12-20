@@ -3754,3 +3754,53 @@ html.dark .mat-option-analysis__prep p { color: #d7e2ee; }
   visibility: visible;
   pointer-events: auto;
 }
+
+
+/* Weekly leaderboard countdown: keep Daily Review and Weekly Reset balanced. */
+.leaderboard-week-countdown.mat-weekly-countdown-row{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  width:100%;
+  min-width:0;
+}
+.leaderboard-week-countdown.mat-weekly-countdown-row>.mat-weekly-countdown-capsule{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:42px;
+  padding:9px 11px!important;
+  border-radius:13px!important;
+  white-space:normal!important;
+  text-align:left;
+  line-height:1.35;
+}
+.leaderboard-week-countdown.mat-weekly-countdown-row>.mat-weekly-countdown-capsule span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.leaderboard-week-countdown.mat-weekly-countdown-row>.mat-weekly-countdown-capsule strong{
+  flex:0 0 auto;
+  font-size:10px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.leaderboard-week-countdown.mat-weekly-countdown-row>.mat-weekly-countdown-capsule .fa-chevron-right{
+  flex:0 0 auto;
+  margin-left:0;
+}
+@media(max-width:560px){
+  .leaderboard-week-countdown.mat-weekly-countdown-row{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:7px!important;
+  }
+  .leaderboard-week-countdown.mat-weekly-countdown-row>.mat-weekly-countdown-capsule{
+    min-height:40px;
+    padding:8px 10px!important;
+  }
+}
