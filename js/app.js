@@ -116,8 +116,9 @@ class MedicalExamApp {
             const category = state.matPreparationRoute && ['medical', 'du-ka'].includes(state.category)
                 ? state.category
                 : snapshot && ['medical', 'du-ka'].includes(snapshot.bankCategory) ? snapshot.bankCategory : null;
-            if (state.matPreparationRoute || snapshot?.view === 'question-bank') {
-                this.openQuestionBank('view');
+            const routeView = state.matPreparationRoute ? state.view : snapshot?.view;
+            if (routeView === 'question-bank' || (!state.matPreparationRoute && snapshot?.view === 'question-bank')) {
+                this.openQuestionBank('history');
                 const restore = () => {
                     if (!this.questionsLoaded) return;
                     if (category) {
@@ -134,6 +135,18 @@ class MedicalExamApp {
                 };
                 if (this.questionsLoaded) restore();
                 else this.__initialQuestionBankPromise?.then(restore).catch(error => console.error('Question Bank history restore failed:', error));
+                return;
+            }
+            if (routeView === 'practice') {
+                this.openPracticeBrowser('history');
+                return;
+            }
+            if (routeView === 'syllabus') {
+                this.showView('syllabus');
+                return;
+            }
+            if (routeView === 'medical-hsc-info') {
+                this.showView('medical-hsc-info');
                 return;
             }
             if (snapshot?.view) this.showView(snapshot.view);
@@ -168,6 +181,11 @@ class MedicalExamApp {
         const preparationParams = new URLSearchParams(window.location.search);
         const preparationPath = (window.location.pathname.endsWith('/') ? window.location.pathname.slice(0, -1) : window.location.pathname) || '/';
         const preparationPathRoutes = {
+            '/preparation': { view: 'home' },
+            '/preparation/question-bank': { view: 'question-bank' },
+            '/preparation/practice': { view: 'practice' },
+            '/preparation/syllabus': { view: 'syllabus' },
+            '/preparation/medical-information': { view: 'medical-hsc-info' },
             '/preparation/admission/medical': { view: 'question-bank', category: 'medical' },
             '/preparation/admission/dhaka-university/a-unit': { view: 'question-bank', category: 'du-ka' }
         };
@@ -208,7 +226,7 @@ class MedicalExamApp {
             this.setupExamQuick('model');
         } else if (studyView === 'syllabus') {
             this.showView('syllabus');
-        } else if (studyView === 'medical-info') {
+        } else if (studyView === 'medical-info' || studyView === 'medical-hsc-info') {
             this.showView('medical-hsc-info');
         } else if (studyView === 'personal-study') {
             this.showView('home');
@@ -1148,7 +1166,40 @@ class MedicalExamApp {
         showLeaderboardStatus(msg,error){const el=document.getElementById('leaderboard-status');if(!el)return;el.textContent=msg;el.className=`mb-4 rounded-xl p-3 text-sm ${error?'bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300':'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300'}`;}
 
     // Question Bank + Practice
+    setPreparationRoute(path, view, category = null) {
+        const normalizedPath = path.endsWith('/') ? path : path + '/';
+        if (window.location.pathname === normalizedPath) return;
+        const previousState = history.state && typeof history.state === 'object' ? history.state : {};
+        history.replaceState({
+            ...previousState,
+            matAppSnapshot: {
+                view: this.currentView,
+                bankCategory: this.bankCategory,
+                bankSubject: this.bankSubject,
+                bankYear: this.bankYear
+            }
+        }, '', window.location.href);
+        history.pushState({ app: true, matPreparationRoute: true, view, category }, '', normalizedPath);
+    }
+
+    navigatePreparationView(view) {
+        const routes = {
+            home: '/preparation/',
+            'question-bank': '/preparation/question-bank/',
+            practice: '/preparation/practice/',
+            syllabus: '/preparation/syllabus/',
+            'medical-hsc-info': '/preparation/medical-information/'
+        };
+        const route = routes[view];
+        if (!route) return;
+        this.setPreparationRoute(route, view);
+        if (view === 'question-bank') this.openQuestionBank('history');
+        else if (view === 'practice') this.openPracticeBrowser('history');
+        else this.showView(view);
+    }
+
     openQuestionBank(mode='view'){
+        if (mode === 'view') this.setPreparationRoute('/preparation/question-bank/', 'question-bank');
         this.bankMode=mode; this.bankCategory=null; this.bankSearch=''; this.bankSubject='all'; this.bankYear=this.questionBank.some(q=>q.year==='2026-2027')?'2026-2027':'all';
         this.bankVisibleCount=this.bankPageSize; this.bankRenderedCount=0; this.__bankFilterSignature=null;
         const searchInput=document.getElementById('question-bank-search'); if(searchInput)searchInput.value='';
@@ -1186,20 +1237,10 @@ class MedicalExamApp {
             const button=document.createElement('button'); button.type='button';
             button.className='p-3 sm:p-4 text-left rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm transition-colors';
             if(count===0){button.disabled=true;button.classList.add('opacity-60','cursor-not-allowed');}else{button.addEventListener('click',()=>{
-                const previousState = history.state && typeof history.state === 'object' ? history.state : {};
-                history.replaceState({
-                    ...previousState,
-                    matAppSnapshot: {
-                        view: this.currentView,
-                        bankCategory: this.bankCategory,
-                        bankSubject: this.bankSubject,
-                        bankYear: this.bankYear
-                    }
-                }, '', window.location.href);
                 const route = item.id === 'medical'
                     ? '/preparation/admission/medical/'
                     : '/preparation/admission/dhaka-university/a-unit/';
-                history.pushState({ app: true, matPreparationRoute: true, view: 'question-bank', category: item.id }, '', route);
+                this.setPreparationRoute(route, 'question-bank', item.id);
                 this.bankCategory=item.id;this.bankSubject='all';this.bankYear='all';this.updateQuestionBankFilters();picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();
             });}
             const heading=document.createElement('div'); heading.className='text-base sm:text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
@@ -1375,7 +1416,8 @@ class MedicalExamApp {
         list.replaceChildren(frag);
     }
 
-    openPracticeBrowser(){
+    openPracticeBrowser(mode='view'){
+        if (mode === 'view') this.setPreparationRoute('/preparation/practice/', 'practice');
         if(this.practiceTimerInterval){clearInterval(this.practiceTimerInterval);this.practiceTimerInterval=null;}
         this.practiceSession=null;
         const browser=document.getElementById('practice-browser');
