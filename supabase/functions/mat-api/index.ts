@@ -100,23 +100,97 @@ async function fetchLegacy(url: string, init: RequestInit) {
   }
 }
 
-async function legacyFallback(request: Request, payload: Record<string, unknown>, action: string) {
-  const incoming = new URL(request.url);
-  let upstream = LEGACY_API;
-  if (request.method === "GET") {
-    const params = new URLSearchParams();
-    for (const [key, value] of incoming.searchParams.entries()) params.set(key, value);
-    upstream += "?" + params.toString();
-    const response = await fetchLegacy(upstream, { method: "GET", redirect: "follow", headers: { "Accept": "application/json,text/plain,*/*" } });
-    return new Response(response.body, { status: response.status, headers: { "Content-Type": response.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store" } });
+let legacyCircuitFailures = 0;
+let legacyCircuitOpenUntil = 0;
+let legacyCircuitProbeInFlight = false;
+const LEGACY_CIRCUIT_FAILURE_THRESHOLD = 2;
+const LEGACY_CIRCUIT_COOLDOWN_MS = 30000;
+
+function legacyCircuitFailure() {
+  legacyCircuitFailures += 1;
+  if (legacyCircuitFailures >= LEGACY_CIRCUIT_FAILURE_THRESHOLD) {
+    legacyCircuitOpenUntil = Date.now() + LEGACY_CIRCUIT_COOLDOWN_MS;
   }
-  const response = await fetchLegacy(upstream, {
-    method: "POST", redirect: "follow",
-    headers: { "Content-Type": "text/plain;charset=utf-8", "Accept": "application/json,text/plain,*/*" },
-    body: JSON.stringify(payload)
-  });
-  return new Response(response.body, { status: response.status, headers: { "Content-Type": response.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store" } });
 }
+
+function legacyCircuitSuccess() {
+  legacyCircuitFailures = 0;
+  legacyCircuitOpenUntil = 0;
+}
+
+async function legacyFallback(request: Request, payload: Record<string, unknown>, action: string) {
+  const origin = request.headers.get("Origin") || "";
+  const now = Date.now();
+  const halfOpen = legacyCircuitOpenUntil > 0 && now >= legacyCircuitOpenUntil;
+
+  if (legacyCircuitOpenUntil > now) {
+    return json({
+      success: false,
+      error: "Legacy backend is temporarily unavailable. Please retry shortly.",
+      fallback: "legacy-circuit-open",
+      retryAfterSeconds: Math.ceil((legacyCircuitOpenUntil - now) / 1000)
+    }, 503, origin);
+  }
+  if (halfOpen && legacyCircuitProbeInFlight) {
+    return json({
+      success: false,
+      error: "Legacy backend recovery is being checked. Please retry shortly.",
+      fallback: "legacy-circuit-half-open"
+    }, 503, origin);
+  }
+  if (halfOpen) legacyCircuitProbeInFlight = true;
+
+  try {
+    const incoming = new URL(request.url);
+    let upstream = LEGACY_API;
+    let response: Response;
+    if (request.method === "GET") {
+      const params = new URLSearchParams();
+      for (const [key, value] of incoming.searchParams.entries()) params.set(key, value);
+      upstream += "?" + params.toString();
+      response = await fetchLegacy(upstream, {
+        method: "GET",
+        redirect: "follow",
+        headers: { "Accept": "application/json,text/plain,*/*" }
+      });
+    } else {
+      response = await fetchLegacy(upstream, {
+        method: "POST",
+        redirect: "follow",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+          "Accept": "application/json,text/plain,*/*"
+        },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    if (response.status === 429 || response.status >= 500) {
+      legacyCircuitFailure();
+    } else {
+      legacyCircuitSuccess();
+    }
+    return new Response(response.body, {
+      status: response.status,
+      headers: {
+        "Content-Type": response.headers.get("Content-Type") || "application/json",
+        "Cache-Control": "no-store"
+      }
+    });
+  } catch (error) {
+    legacyCircuitFailure();
+    const message = error instanceof Error ? error.message : "Legacy backend request failed.";
+    const status = /timed out after \\d+ms/i.test(message) ? 504 : 502;
+    return json({
+      success: false,
+      error: message,
+      fallback: legacyCircuitOpenUntil > Date.now() ? "legacy-circuit-open" : "legacy-unavailable"
+    }, status, origin);
+  } finally {
+    if (halfOpen) legacyCircuitProbeInFlight = false;
+  }
+}
+
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("Origin") || "";
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
@@ -159,7 +233,7 @@ Deno.serve(async (request: Request) => {
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback","bounded-legacy-fallback-timeout"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","legacy-api-compatibility-fallback","bounded-legacy-fallback-timeout","legacy-circuit-breaker"]
       }, healthy ? 200 : 503, origin);
     }
 
@@ -304,7 +378,7 @@ Deno.serve(async (request: Request) => {
     return new Response(body,{status:response.status,headers:{"Content-Type":response.headers.get("Content-Type") || "application/json", "Cache-Control":"no-store",...cors(origin)}});
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unexpected backend error.";
-    const status = /timed out after \\d+ms/i.test(message) ? 504 : 400;
+    const status = /timed out after \d+ms/i.test(message) ? 504 : 400;
     return json({ success:false,error:message },status,origin);
   }
 });
