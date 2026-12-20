@@ -226,7 +226,39 @@ try {
   assert.equal(appState.globalLeagueReady, true,
     'The global leaderboard integration did not initialize.');
 
-  console.log('Chromium browser startup test passed.');
+  // Directly open offline.html too; it must not remain a blank page or
+  // a permanent splash when feature adapters initialize asynchronously.
+  const offlineResponse = await withTimeout(
+    page.goto(localOrigin + '/offline.html', { waitUntil: 'commit', timeout: 15000 }),
+    18000,
+    'Offline entry navigation'
+  );
+  assert.ok(offlineResponse?.ok(), 'Offline entry navigation failed: HTTP ' + (offlineResponse?.status() ?? 'no response'));
+  await page.waitForFunction(
+    () => !document.getElementById('mat-initial-entry-loader'),
+    undefined,
+    { timeout: 20000 }
+  ).catch(error => errors.push('OFFLINE ENTRY SPLASH DID NOT CLOSE: ' + error.message));
+  await page.waitForFunction(
+    () => Boolean(window.app && typeof window.app.showView === 'function' &&
+      window.MedGlobalLeague && typeof window.MedGlobalLeague.getRanks === 'function'),
+    undefined,
+    { timeout: 15000 }
+  ).catch(error => errors.push('OFFLINE ENTRY APP DID NOT INITIALIZE: ' + error.message));
+  const offlineState = await page.evaluate(() => ({
+    offlineEntry: window.MAT_OFFLINE_ENTRY === true,
+    appExists: Boolean(window.app),
+    loaderExists: Boolean(document.getElementById('mat-initial-entry-loader')),
+    dashboardNavigationExists: Boolean(document.querySelector('[data-nav-view="home"]')),
+    leaderboardReady: typeof window.MedGlobalLeague?.getRanks === 'function'
+  }));
+  assert.equal(offlineState.offlineEntry, true, 'Direct offline.html navigation must activate offline-entry mode.');
+  assert.equal(offlineState.appExists, true, 'Direct offline.html navigation must create the main app.');
+  assert.equal(offlineState.loaderExists, false, 'Direct offline.html navigation must finish its startup loader.');
+  assert.equal(offlineState.dashboardNavigationExists, true, 'Direct offline.html navigation must render dashboard navigation.');
+  assert.equal(offlineState.leaderboardReady, true, 'Direct offline.html navigation must initialize the leaderboard integration.');
+
+  console.log('Chromium main and offline-entry startup tests passed.');
 } catch (error) {
   console.error('Chromium browser startup test failed: ' + (error?.stack || error));
   if (errors.length) console.error('Browser errors:\n' + errors.join('\n'));
