@@ -183,4 +183,18 @@ assert.ok(driveWrite.includes('MAT_driveSyncLatestBy_(premium, function(r)'), 'P
 assert.ok(driveWrite.includes('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC'), 'Write path must guard against accidental admin revocation.');
 assert.ok(driveWrite.includes('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC'), 'Write path must guard against accidental premium revocation.');
 
+assert.ok(driveBridge.includes('function MAT_driveSyncVerify()'), 'Drive bridge must expose a read-only post-sync reconciliation.');
+assert.ok(driveBridge.includes('function MAT_driveSyncReadRestRows_'), 'Verification must read all Supabase rows with bounded pagination.');
+assert.ok(driveBridge.includes('writesPerformed: 0') && driveBridge.includes('deletionsPerformed: 0'), 'Verification must explicitly guarantee no writes or deletions.');
+assert.ok(driveBridge.includes('sourceRowsToReview'), 'Verification must report source row numbers without exposing user identifiers.');
+assert.ok(driveBridge.includes('targetOnlyRows'), 'Verification must flag target-only rows without deleting them.');
+const verifyStart = driveBridge.indexOf('function MAT_driveSyncVerify()');
+const verifyEnd = driveBridge.indexOf('\nfunction MAT_driveSyncReadRestRows_', verifyStart);
+assert.ok(verifyStart >= 0 && verifyEnd > verifyStart, 'Verification function must be independently testable.');
+const verifyCode = driveBridge.slice(verifyStart, verifyEnd);
+assert.ok(verifyCode.includes("'mat_students'"), 'Verification must reconcile canonical profile rows.');
+assert.ok(verifyCode.includes("'mat_admin_members'"), 'Verification must reconcile admin mirror rows.');
+assert.ok(verifyCode.includes("'mat_premium_name_access'"), 'Verification must reconcile premium access rows.');
+
+
 console.log('Profile/background refresh and Drive sync regression tests passed: privacy-safe snapshots, throttled refresh, offline recovery, read-only preflight, duplicate-key protection and explicit empty-snapshot guards.');
