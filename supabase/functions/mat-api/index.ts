@@ -188,7 +188,7 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
   if (!privateFields) delete out.email;
   return out;
 }
-const LEGACY_REQUEST_TIMEOUT_MS = 9000;
+const LEGACY_REQUEST_TIMEOUT_MS = 6500;
 
 async function fetchLegacy(url: string, init: RequestInit) {
   const controller = new AbortController();
@@ -334,7 +334,7 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.3",
+        apiVersion: "2026.12.21.4",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
@@ -343,24 +343,11 @@ Deno.serve(async (request: Request) => {
     }
 
     if (action === "leaderboard" || action === "getLeaderboard") {
-      const period = String(payload.period || "monthly").toLowerCase();
-      if (period === "friends") {
-        const response = await legacyFallback(request,payload,action);
-        const body = await response.text();
-        return new Response(body,{status:response.status,headers:{"Content-Type":response.headers.get("Content-Type") || "application/json","Cache-Control":"no-store",...cors(origin)}});
-      }
-      const parseIds = (value: unknown) => Array.isArray(value)
-        ? value.map(v=>String(v||"").trim()).filter(Boolean)
-        : String(value||"").split(",").map(v=>v.trim()).filter(Boolean);
-      const userIds = parseIds(payload.userIds || payload.ids);
-      const includeUserIds = parseIds(payload.includeUserIds || payload.includeIds);
-      const { data, error } = await supabase.rpc("mat_get_leaderboard", {
-        p_period: period === "weekly" ? "weekly" : "monthly",
-        p_user_ids: userIds.length ? userIds : null,
-        p_include_user_ids: includeUserIds.length ? includeUserIds : null
-      });
-      if (error) throw error;
-      return json(data,200,origin);
+      // mat_students is not yet populated/reconciled. Keep every leaderboard
+      // period on the canonical Students source through the bounded gateway.
+      const response = await legacyFallback(request,payload,action);
+      const body = await response.text();
+      return new Response(body,{status:response.status,headers:{"Content-Type":response.headers.get("Content-Type") || "application/json","Cache-Control":"no-store",...cors(origin)}});
     }
 
     if (action === "presenceHeartbeat") {
