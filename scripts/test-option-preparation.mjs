@@ -7,6 +7,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const questions = JSON.parse(fs.readFileSync(path.join(root, 'data/questions.json'), 'utf8'));
 const app = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
 const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+
+const setupInitialization = app.indexOf('this.setup = {');
+assert.ok(setupInitialization >= 0, 'Exam setup must be initialized in the constructor.');
+assert.ok(app.indexOf('examCategory: \'both\'', setupInitialization) > setupInitialization,
+  'Default exam category must be initialized inside the setup object.');
+assert.ok(!/this\\.setup\\.examCategory\\s*=/.test(app.slice(0, setupInitialization)),
+  'Do not access this.setup before the constructor initializes it.');
 const metadata = JSON.parse(fs.readFileSync(path.join(root, 'data/question-bank-info.json'), 'utf8'));
 
 assert.equal(questions.length, metadata.totalQuestions, 'Question Bank total must match its metadata.');
