@@ -26,6 +26,7 @@ GitHub help: https://docs.github.com/en/code-security/how-tos/report-and-fix-vul
 
 কখনো public repository-তে commit কোরো না:
 - Firebase service-account private key
+- Supabase service-role / secret key
 - Telegram bot token
 - API secret বা access token
 - Private spreadsheet data/export
