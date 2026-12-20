@@ -2,33 +2,32 @@
 
 ## Friends
 
-Friends feature দিয়ে available student directory-তে শিক্ষার্থী search করা এবং friend request পাঠানো যায়।
+Friends feature দিয়ে available Supabase student directory-তে শিক্ষার্থী search করা এবং friend request পাঠানো যায়।
 
-যে action-গুলো available:
+Supported actions:
 - Student search
 - Friend request পাঠানো
 - Incoming request accept/reject
 - Pending request cancel
 - Existing friend remove
-- Friends leaderboard দেখা
+- Friends leaderboard
+- Public profile ও 24-hour profile note (supported public fields)
 
-Current backend Guest ও registered session—দুই ধরনের authenticated session সমর্থন করে।
+Registered Firebase identity বা authenticated Guest token verify করে Supabase Edge Function Friends actions পরিচালনা করে।
 
 ## Data storage
 
-বর্তমান implementation-এ friend request ও accepted friendship dedicated Google Sheets backend-এর StudentFriends tab-এ সংরক্ষিত হয়। পুরোনো Firestore friend collections current Friends UI-এর source of truth নয়।
+নতুন friend request ও connection state Supabase `mat_friend_connections` table-এ রাখা হয়। Friend-request activity event `mat_activity_events`-এ তৈরি করার handler আছে। পুরোনো Google Sheets `StudentFriends` data স্বয়ংক্রিয়ভাবে import করা হয়নি।
 
-## In-site Notifications
+## In-site notifications
 
-Bell/notification center browser-side leaderboard ও friend activity snapshot থেকে activity/trophy notification তৈরি করে।
+Notification center-এর presentation, read/unread state এবং cross-device sync আলাদা frontend/Firestore/local-storage integration-এর ওপর নির্ভর করতে পারে। Friend-request event database-এ লেখা হওয়া মানেই সব client-এ notification UI end-to-end verified—এমন নয়। Push notification service হিসেবেও এটিকে ধরে নিও না।
 
-- Registered signed-in user-এর read/unread state Firestore-এ sync হতে পারে।
-- Guest notification state browser localStorage-এ থাকে।
-- এটি OS/browser push notification service নয়।
-- Firestore sync-এর জন্য existing rules-এর মধ্যে notification-state rule merge ও deploy করতে হয়।
+- Registered signed-in user-এর notification state configured Firestore integration-এ sync হতে পারে।
+- Guest notification state browser local storage ব্যবহার করতে পারে।
+- Firestore sync-এর জন্য existing rules-এর মধ্যে প্রয়োজনীয় notification-state rule merge ও deploy করতে হয়।
+- Full notification feed/processing migration এখনও বাকি; [backend action inventory](../backend-action-migration-inventory.md) দেখো।
 
-বিস্তারিত: [FIRESTORE_FRIENDS_RULES.md](https://github.com/serakib/Medical-Admission-Tracker/blob/main/docs/guides/FIRESTORE_FRIENDS_RULES.md)।
+## Historical data and privacy
 
-## Privacy reminder
-
-Student search বা leaderboard-এ কেবল public-facing fields ব্যবহার করা উচিত। Public issue, screenshot বা recording-এ অন্য শিক্ষার্থীর private information প্রকাশ কোরো না।
+পুরোনো Friends list import/reconcile করা হয়নি। Student search ও public profile-এ কেবল public-facing fields ব্যবহার করা উচিত। Screenshot বা public report-এ অন্য শিক্ষার্থীর private information প্রকাশ কোরো না।
