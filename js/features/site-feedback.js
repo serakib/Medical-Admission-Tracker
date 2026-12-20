@@ -87,7 +87,7 @@
         loadingLikes = true;
         likeToggle.disabled = true;
         try {
-            const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
+            const endpoint = String(window.MED_SUPABASE_API_URL || window.MED_LEADERBOARD_API_URL || '').trim();
             if (!endpoint) throw new Error('Shared like-count API is not configured.');
             const credentials = await getLikeCredentials();
             visitorId = credentials.visitorId || '';
