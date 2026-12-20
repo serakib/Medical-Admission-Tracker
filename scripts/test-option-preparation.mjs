@@ -17,6 +17,14 @@ assert.ok(app.indexOf('examCategory: \'both\'', setupInitialization) > setupInit
 assert.ok(app.includes("fetchDataset('./data/questions.json', true)"), 'Medical questions must load from the Medical dataset.');
 assert.ok(app.includes("fetchDataset('./data/du-ka-questions.json', false)"), 'DU Ka questions must load from their own optional dataset.');
 assert.ok(app.includes('this.medicalQuestionBank = medical;') && app.includes('this.duKaQuestionBank = duKa;'), 'Admission datasets must remain separately addressable.');
+assert.match(app, /getQuestionCategory\\(q\\) \\{[\\s\\S]*?return 'medical';[\\s\\S]*?return 'du-ka';/,
+  'Admission category resolution must explicitly recognize Medical and DU metadata.');
+assert.doesNotMatch(app.match(/getQuestionCategory\\(q\\) \\{([\\s\\S]*?)\\n    \\}/)?.[1] || '', /unit\\\\s\\*/,
+  'A generic Unit A phrase must never classify Medical questions as DU.');
+assert.match(app, /q\\.year===this\\.previousSelectedYear&&q\\.isPreviousYear&&\\(!this\\.previousCategory\\|\\|this\\.getQuestionCategory\\(q\\)===this\\.previousCategory\\)/,
+  'The selected Previous Year category must constrain the displayed paper.');
+assert.match(app, /q\\.year === selectedYear && q\\.isPreviousYear && \\(!this\\.previousCategory \\|\\| this\\.getQuestionCategory\\(q\\) === this\\.previousCategory\\)/,
+  'The selected Previous Year category must constrain the quiz question pool.');
 assert.ok(app.includes('renderQuestionBankCategoryPicker()'), 'Question Bank must use a category-first picker.');
 assert.ok(app.includes('updateQuestionBankFilters()'), 'Question Bank filters must be rebuilt for the selected admission category.');
 assert.ok(app.includes('const categoryQuestions=this.questionBank.filter'), 'Subject and year filters must use only the selected category questions.');
