@@ -408,8 +408,10 @@ class MedicalExamApp {
             return notifications.refresh();
         });
         const redemptionPromise = runSection('redemption', async () => {
-            if (!window.MedPromoInitialReady) throw new Error('Redemption Center data loader did not initialize');
-            const result = await window.MedPromoInitialReady;
+            const initialPromoReady = window.MedPromoInitialReady || new Promise(resolve => {
+                window.addEventListener('mat-promo-initial-ready', event => resolve(event.detail || { success: false }), { once: true });
+            });
+            const result = await initialPromoReady;
             if (result?.success === false) throw new Error(result.error || 'Redemption Center data could not be verified');
             return result;
         });
