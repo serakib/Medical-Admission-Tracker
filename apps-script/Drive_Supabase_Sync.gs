@@ -264,3 +264,125 @@ function MAT_driveSyncRequest_(baseUrl, serviceKey, path, method, body) {
   if (!text) return { success: true };
   try { return JSON.parse(text); } catch (e) { return { success: true, response: text.slice(0, 300) }; }
 }
+
+/**
+ * Read-only diagnostic for Drive -> Supabase setup.
+ *
+ * Run MAT_driveSyncDiagnostics() when Preview/Sync reports an error.
+ * It prints the selected workbook, configured property status (never values
+ * or secrets), available tab names, near-matches, and required-header checks.
+ * It performs no writes and does not call Supabase/UrlFetch.
+ */
+function MAT_driveSyncDiagnostics() {
+  const startedAt = new Date();
+  const props = PropertiesService.getScriptProperties();
+  const configuredId = String(props.getProperty('MAT_DRIVE_PROFILE_SPREADSHEET_ID') || '').trim();
+  const spreadsheetId = configuredId || MAT_DRIVE_SYNC_CONFIG.DEFAULT_SPREADSHEET_ID;
+  const report = {
+    diagnostic: 'MAT Drive Sync Diagnostics',
+    checkedAt: startedAt.toISOString(),
+    readOnly: true,
+    externalRequests: 0,
+    properties: {
+      MAT_DRIVE_PROFILE_SPREADSHEET_ID: configuredId ? 'SET (override)' : 'NOT SET (using code default)',
+      MAT_DRIVE_SUPABASE_URL: props.getProperty('MAT_DRIVE_SUPABASE_URL') ? 'SET' : 'MISSING',
+      MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY: props.getProperty('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY') ? 'SET (value hidden)' : 'MISSING',
+      MAT_SUPER_ADMIN_EMAIL: props.getProperty('MAT_SUPER_ADMIN_EMAIL') ? 'SET (value hidden)' : 'MISSING'
+    },
+    spreadsheet: { id: spreadsheetId, opened: false, name: null, url: null },
+    sheets: [],
+    checks: [],
+    errors: [],
+    warnings: [],
+    nextAction: ''
+  };
+
+  try {
+    if (!spreadsheetId) throw new Error('Spreadsheet ID is blank. Set MAT_DRIVE_PROFILE_SPREADSHEET_ID.');
+    const ss = SpreadsheetApp.openById(spreadsheetId);
+    report.spreadsheet.opened = true;
+    report.spreadsheet.name = ss.getName();
+    report.spreadsheet.url = ss.getUrl();
+
+    const allSheets = ss.getSheets();
+    const names = allSheets.map(function(sheet) { return sheet.getName(); });
+    report.sheets = allSheets.map(function(sheet) {
+      return {
+        name: sheet.getName(),
+        rows: sheet.getLastRow(),
+        columns: sheet.getLastColumn(),
+        hidden: sheet.isSheetHidden()
+      };
+    });
+
+    const required = [
+      { name: MAT_DRIVE_SYNC_CONFIG.STUDENTS_SHEET, headers: [
+        'UserID','Name','AccountType','Email','College','Batch','Avatar',
+        'Bio','Address','ShowBio','ShowAddress','ProfileNote','ProfileNoteExpiresAt',
+        'Interests','ProfileStatus','ProfileStatusExpiresAt','ShowStudySummary','ShowGoldName'
+      ] },
+      { name: MAT_DRIVE_SYNC_CONFIG.ADMINS_SHEET, headers:
+        ['Email','Role','Status','AddedAt','AddedBy','SuspendedUntil','UpdatedAt','UpdatedBy'] },
+      { name: MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET, headers:
+        ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy'] }
+    ];
+
+    required.forEach(function(item) {
+      const exact = ss.getSheetByName(item.name);
+      const normalized = names.find(function(n) {
+        return String(n).trim().toLowerCase() === item.name.toLowerCase();
+      });
+      if (!exact) {
+        const message = 'Required tab "' + item.name + '" was not found.';
+        const detail = normalized
+          ? 'A tab named "' + normalized + '" exists but has different spacing/capitalization.'
+          : 'Available tabs: ' + (names.length ? names.join(' | ') : '(none)');
+        report.checks.push({ item: item.name, status: 'FAIL', detail: detail });
+        report.errors.push(message + ' ' + detail);
+        return;
+      }
+      const lastRow = exact.getLastRow();
+      const lastColumn = exact.getLastColumn();
+      if (lastRow < 1 || lastColumn < 1) {
+        report.checks.push({ item: item.name, status: 'FAIL', detail: 'Tab is empty; header row is missing.' });
+        report.errors.push('Tab "' + item.name + '" has no header row.');
+        return;
+      }
+      const headers = exact.getRange(1, 1, 1, lastColumn).getDisplayValues()[0]
+        .map(function(v) { return String(v || '').trim(); });
+      const missing = item.headers.filter(function(h) { return headers.indexOf(h) < 0; });
+      if (missing.length) {
+        report.checks.push({ item: item.name, status: 'FAIL', detail: 'Missing headers: ' + missing.join(', ') });
+        report.errors.push('Tab "' + item.name + '" is missing required columns: ' + missing.join(', '));
+      } else {
+        report.checks.push({ item: item.name, status: 'PASS', detail: 'Required headers found; data rows=' + Math.max(0, lastRow - 1) });
+      }
+    });
+
+    if (report.properties.MAT_DRIVE_SUPABASE_URL === 'MISSING') {
+      report.warnings.push('MAT_DRIVE_SUPABASE_URL is missing. Preview can still inspect Drive, but Sync cannot run.');
+    }
+    if (report.properties.MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY === 'MISSING') {
+      report.warnings.push('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY is missing. Sync cannot run.');
+    }
+    if (report.properties.MAT_SUPER_ADMIN_EMAIL === 'MISSING') {
+      report.warnings.push('MAT_SUPER_ADMIN_EMAIL is missing. Sync cannot run.');
+    }
+  } catch (error) {
+    const message = error && error.message ? error.message : String(error);
+    report.errors.push(message);
+    if (/permission|access|not found|does not exist|invalid argument/i.test(message)) {
+      report.warnings.push('Check that the spreadsheet ID points to the canonical workbook and that this Apps Script account has access.');
+    }
+  }
+
+  report.success = report.errors.length === 0;
+  report.nextAction = report.success
+    ? 'All required tabs and headers are present. Run MAT_driveSyncPreview() next; do not run Sync until its output is reviewed.'
+    : 'Fix the reported workbook/tab/header/configuration issue, then run MAT_driveSyncDiagnostics() again. Do not run MAT_driveSyncNow().';
+
+  Logger.log('========== MAT DRIVE SYNC DIAGNOSTICS ==========');
+  Logger.log(JSON.stringify(report, null, 2));
+  Logger.log('========== END MAT DIAGNOSTICS ==========');
+  return report;
+}
