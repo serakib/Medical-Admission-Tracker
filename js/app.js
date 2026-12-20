@@ -785,9 +785,10 @@ class MedicalExamApp {
             ? `<aside class="mat-option-analysis__prep"><span>টপিক রিভিশন</span><p>${this.escapeHtml(preparationNote)}</p></aside>`
             : '';
 
-        const correctIndex = Number.isInteger(q?.answer)
-            ? q.answer
-            : letters.indexOf(String(q?.correctAnswer || '').toUpperCase());
+        const answerValue = q?.answer ?? q?.correctAnswer;
+        const correctIndex = Number.isInteger(answerValue)
+            ? answerValue
+            : letters.indexOf(String(answerValue || '').toUpperCase());
 
         const rows = hasCompleteOptionAnalysis
             ? (q.options || [])
