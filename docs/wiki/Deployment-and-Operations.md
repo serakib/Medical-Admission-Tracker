@@ -1,43 +1,50 @@
 # 🚀 Deployment & Operations
 
-এই project-এর deployment এক জায়গায় হয় না। তিনটি আলাদা অংশ মনে রাখতে হবে।
+এই project-এর static website, API ও authentication আলাদা service-এ deploy/configure হয়।
 
-## 1. GitHub Pages frontend
+## 1. Cloudflare Pages frontend
 
-Frontend-এর HTML, CSS, JavaScript ও public assets repository-তে থাকে। Default branch-এর configured GitHub Pages workflow অনুযায়ী website update হয়।
+- Production site: https://medical-admission-tracker.pages.dev/
+- Repository: `serakib/Medical-Admission-Tracker`
+- Main branch-এর successful deployment-ই production source।
+- সর্বশেষ যাচাইকৃত deployment commit: `9e6e6f71d29c460ccf0c6faf2d2baf322fd35868` (21 December 2026)।
+- GitHub Actions build/validation, live smoke test ও Chromium startup test সফল হয়েছে।
 
-Live site: https://medical-admission-tracker.pages.dev/
+## 2. Supabase API
 
-## 2. Google Apps Script backend
+- Project: `fdxyuutghjhnwoyntbmi`
+- Function: `mat-api`
+- Last verified API version: `2026.12.21.7`
+- Health endpoint: `https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api?action=health`
 
-Backend source: **apps-script/Medical_Admission_Tracker_Backend.gs**
+Health response-এ `success: true`, `database: "ok"` এবং API version যাচাই করো। Health 200 মানে service/database reachable; এটি প্রতিটি feature-এর end-to-end correctness প্রমাণ করে না।
 
-নতুন backend update activate করতে:
-
-1. Existing Apps Script project খোলো।
-2. Repository-র updated backend source বসিয়ে save করো।
-3. Existing Script Properties, spreadsheet IDs ও permissions অক্ষত রাখো।
-4. প্রয়োজন হলে setupBackend() একবার run করে execution log যাচাই করো।
-5. Deploy → Manage deployments → Edit → New version নির্বাচন করে deploy করো।
-6. একই Web App URL দিয়ে health/capabilities response যাচাই করো।
-7. Profile, exam attempt, rewards, PB, leaderboard, Friends ও সংশ্লিষ্ট flow test করো।
-
-**শুধু GitHub commit করলে Apps Script deployment update হয় না।**
+Core website API Apps Script fallback ব্যবহার করে না। Supabase-এ এখনো migrate না হওয়া action HTTP 501 `FEATURE_NOT_MIGRATED` দিতে পারে। কোন action ready তা [backend action inventory](../backend-action-migration-inventory.md)-তে দেখো।
 
 ## 3. Firebase configuration
 
-Firebase Authentication configuration এবং Firestore Security Rules আলাদাভাবে Firebase Console-এ manage/deploy হয়।
+Firebase Authentication registered account-এর identity provider হিসেবে থাকে।
 
-- Registered account authentication Firebase ID token ব্যবহার করে।
-- Notification-state cross-device sync-এর জন্য প্রয়োজনীয় Firestore rule merge ও deploy করতে হয়।
-- Existing private student rules replace না করে প্রয়োজনীয় rule merge করতে হবে।
+- Firebase ID token Supabase Edge Function-এ verify হয়।
+- Firestore Security Rules notification-state sync-এর মতো আলাদা integration-এর জন্য প্রয়োজন হতে পারে।
+- Existing private rules replace না করে প্রয়োজনীয় rule merge করতে হবে।
+- Firebase Auth configuration ও Firestore rules GitHub Pages/Supabase deployment থেকে আলাদাভাবে manage হয়।
+
+## 4. Legacy Apps Script and historical data
+
+Source: `apps-script/Medical_Admission_Tracker_Backend.gs`
+
+Apps Script/Google Sheets পুরোনো profile ও operational data-এর historical source এবং controlled migration/import-এর জন্য রাখা হয়েছে। Core Medical API request Apps Script-এ fallback করে না। Historical data import-এর আগে read-only preview, identity reconciliation, backup এবং idempotent import plan দরকার। Apps Script UrlFetch quota exhausted হলে বারবার sync চেষ্টা কোরো না।
+
+GitHub-এ Apps Script source commit করলেই তার Web App deployment update হয় না; legacy source-এর আলাদা deployment কেবল প্রয়োজন হলে এবং migration plan অনুযায়ী করো।
 
 ## Operational checks
 
-- Apps Script execution log-এ error দেখো।
-- API health endpoint ও API version যাচাই করো।
-- Duplicate exam submission বা reward mismatch আছে কি না পরীক্ষা করো।
-- Cached leaderboard stale হলে refresh করে current server response যাচাই করো।
-- Private Sheets/Script Properties-এর access সীমিত রাখো।
+1. Supabase `health` endpoint ও API version যাচাই করো।
+2. GitHub Actions-এর latest build/validation এবং deployment status দেখো।
+3. Cloudflare Pages latest deployment commit ও stage `success` কি না যাচাই করো।
+4. Safe test identity দিয়ে registration/Guest, profile, exam idempotency, Friends ও likes পরীক্ষা করো।
+5. Unsupported action-এ HTTP 501 এলে সেটিকে Apps Script-এ reroute কোরো না; migration inventory update করে Supabase implementation complete করো।
+6. কোনো পুরোনো student record বা ledger test-এর নামে delete/overwrite কোরো না।
 
-বিস্তারিত technical steps: [apps-script/README.md](https://github.com/serakib/Medical-Admission-Tracker/blob/main/apps-script/README.md)।
+বিস্তারিত: [Backend action inventory](../backend-action-migration-inventory.md), [Free-tier architecture](../free-tier-architecture.md), [Apps Script historical notes](../../apps-script/README.md)।
