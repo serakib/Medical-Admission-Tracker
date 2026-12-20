@@ -47,7 +47,7 @@ assert.equal(calls.length, 3, 'The next execution must re-fetch after write inva
 assert.deepEqual(calls.map(call => call.method), ['get', 'post', 'get']);
 
 const verifyStart = backend.indexOf('function matVerifyFirebaseIdToken_(idToken)');
-const verifyEnd = backend.indexOf('\\nfunction matAuthenticate_', verifyStart);
+const verifyEnd = backend.indexOf('\nfunction matAuthenticate_', verifyStart);
 assert.ok(verifyStart >= 0 && verifyEnd > verifyStart, 'Firebase token verifier must exist.');
 const verifyHelper = backend.slice(verifyStart, verifyEnd);
 const firebaseCache = new Map();
@@ -60,9 +60,9 @@ const firebaseCacheApi = {
 let identityToolkitCalls = 0;
 function createFirebaseRuntime() {
   return runInNewContext(
-    'function matScriptProperty_(key) { return key === "FIREBASE_API_KEY" ? "test-api-key" : ""; }\\n' +
-    'function matSha256_(value) { return "hashed-" + value.length; }\\n' +
-    verifyHelper + '\\n;matVerifyFirebaseIdToken_',
+    'function matScriptProperty_(key) { return key === "FIREBASE_API_KEY" ? "test-api-key" : ""; }\n' +
+    'function matSha256_(value) { return "hashed-" + value.length; }\n' +
+    verifyHelper + '\n;matVerifyFirebaseIdToken_',
     {
       CacheService: { getScriptCache: () => firebaseCacheApi },
       UrlFetchApp: { fetch: () => {
@@ -84,4 +84,4 @@ assert.deepEqual(firebaseCacheTtls, [60], 'Verified Firebase identities must use
 assert.ok([...firebaseCache.keys()].every(key => !key.includes('same-firebase-id-token')),
   'Raw Firebase ID tokens must never appear in cache keys.');
 
-console.log('Apps Script shared Supabase read-cache tests passed: cross-execution reuse, short TTL and write invalidation.');
+console.log('Apps Script UrlFetch cache tests passed: shared Supabase snapshots, Firebase token reuse, short TTL and write invalidation.');
