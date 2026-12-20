@@ -922,8 +922,8 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     var menuPaths={exams:'/exams/',community:'/community/',more:'/more/'};
     var menuKey=trigger.getAttribute('data-mat-menu-trigger');
     var menuPath=menuPaths[menuKey];
-    if(menuPath&&window.location.pathname!==menuPath){
-      window.history.replaceState(Object.assign({},window.history.state||{},{matHeaderMenu:menuKey}),'',menuPath);
+    if(menuPath&&window.location.pathname!==menuPath&&arguments[1]===true){
+      window.history.pushState(Object.assign({},window.history.state||{},{matHeaderMenu:menuKey}),'',menuPath);
     }
     var key=trigger.getAttribute('data-mat-menu-trigger');
     var panel=document.querySelector('[data-mat-menu-panel="'+key+'"]');
@@ -945,9 +945,9 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
   }
   document.querySelectorAll('[data-mat-menu-trigger]').forEach(function(trigger){
     trigger.addEventListener('pointerenter',function(event){
-      if(event.pointerType==='mouse'&&window.matchMedia('(min-width:1024px) and (hover:hover)').matches)openHeaderMenu(trigger);
+      if(event.pointerType==='mouse'&&window.matchMedia('(min-width:1024px) and (hover:hover)').matches)openHeaderMenu(trigger,false);
     });
-    trigger.addEventListener('focus',function(){if(window.matchMedia('(min-width:1024px)').matches)openHeaderMenu(trigger);});
+    trigger.addEventListener('focus',function(){if(window.matchMedia('(min-width:1024px)').matches)openHeaderMenu(trigger,false);});
   });
   var desktopHeader=document.getElementById('mat-desktop-header');
   if(desktopHeader){
@@ -957,15 +957,26 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
   document.addEventListener('click',function(event){
     var trigger=event.target.closest('[data-mat-menu-trigger]');
     if(trigger){
-      if(window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:1024px)').matches){openHeaderMenu(trigger);return;}
+      if(window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:1024px)').matches){openHeaderMenu(trigger,true);return;}
       var wasOpen=trigger.getAttribute('aria-expanded')==='true';
-      if(wasOpen)window.matCloseHeaderMenus();else openHeaderMenu(trigger);
+      if(wasOpen)window.matCloseHeaderMenus();else openHeaderMenu(trigger,true);
       return;
     }
     if(event.target.closest('[data-mat-menu-item]')){window.matCloseHeaderMenus();return;}
     if(!event.target.closest('#mat-desktop-header'))window.matCloseHeaderMenus();
   });
   document.addEventListener('keydown',function(event){if(event.key==='Escape')window.matCloseHeaderMenus();});
+  window.addEventListener('popstate',function(){
+    var currentPath=window.location.pathname;
+    var routeMenus={'/exams/':'exams','/community/':'community','/more/':'more'};
+    var key=routeMenus[currentPath];
+    if(key){
+      var trigger=document.querySelector('[data-mat-menu-trigger="'+key+'"]');
+      if(trigger)openHeaderMenu(trigger,false);
+    }else{
+      window.matCloseHeaderMenus();
+    }
+  });
   window.addEventListener('resize',function(){if(window.innerWidth<1024)window.matCloseHeaderMenus();});
   var initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'};
   var initialMenuKey=initialMenuPaths[window.location.pathname];
