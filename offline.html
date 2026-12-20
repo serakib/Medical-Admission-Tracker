@@ -720,25 +720,8 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
       <div class="mat-entry-loader-footer">Medical Admission Preparation · Practice · Model Tests · Progress</div>
     </div>
     <script id="mat-initial-loader-runtime">
-      // Schedule this before the coordinator IIFE so it still runs if an inline
-      // readiness handler throws before finishing initialization.
-      window.setTimeout(function(){
-        var stuckLoader=document.getElementById('mat-initial-entry-loader');
-        if(!stuckLoader)return;
-        stuckLoader.querySelectorAll('[data-loader-section]').forEach(function(item){
-          var state=item.querySelector('b');
-          if(!state||['Ready','Failed','N/A'].includes(state.textContent))return;
-          item.classList.remove('is-loading');
-          item.classList.add('is-failed');
-          state.textContent='Failed';
-          item.title='Still loading in background. Unverified data is not displayed.';
-        });
-        var message=document.getElementById('mat-entry-loader-status-text');
-        var icon=document.getElementById('mat-entry-loader-icon');
-        if(message)message.textContent='Some features are still loading in background. Unverified data is hidden.';
-        if(icon)icon.className='fa-solid fa-triangle-exclamation';
-        window.setTimeout(function(){if(stuckLoader.parentNode)stuckLoader.parentNode.removeChild(stuckLoader);},1000);
-      },18000);
+      // The readiness coordinator owns completion; no independent timer may hide
+      // the loader while verified data requests are still running.
       (function(){
         if(window.__MATInitialLoaderInstalled)return;
         window.__MATInitialLoaderInstalled=true;
@@ -748,40 +731,36 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
         var minimumDisplayMs=700, startedAt=Date.now(), finished=false, finishTimer=0, progressTimer=0, startupFailsafeTimer=0;
-        var silentRouteRefresh=false, sectionStates=Object.create(null), failureQueue=[], failureNoticeActive=false, failureNoticeTimer=0, sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
+        var silentRouteRefresh=false, sectionStates=Object.create(null), sectionStartedAt=Object.create(null), displayedProgress=0;
+        var failureQueue=[], failureNoticeActive=false, failureNoticeTimer=0, sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
         try{silentRouteRefresh=sessionStorage.getItem('mat-silent-route-refresh')==='1';if(silentRouteRefresh)sessionStorage.removeItem('mat-silent-route-refresh');}catch(_){}
         if(silentRouteRefresh&&overlay){overlay.remove();overlay=null;}
         function updateProgress(){
-          var keys=Object.keys(sectionNames),done=keys.filter(function(k){return sectionStates[k]==='ready'||sectionStates[k]==='failed'||sectionStates[k]==='na';}).length;
-          var value=Math.round(done/keys.length*94);
-          if(fill)fill.style.width=value+'%';
-          if(percent)percent.textContent=value+'%';
-          if(status&&!failureNoticeActive){
-            var active=keys.find(function(k){return sectionStates[k]==='loading';});
-            status.textContent=active?(sectionNames[active]+' loading...'):(done===keys.length?'Checking final app state...':'Preparing essential website data...');
-          }
-        }
-        function showNextFailure(){
-          if(failureNoticeActive||!failureQueue.length)return;
-          failureNoticeActive=true;
-          var failedSection=failureQueue.shift();
-          if(status)status.textContent=sectionNames[failedSection]+' Load Failed';
-          if(icon)icon.className='fa-solid fa-triangle-exclamation';
-          failureNoticeTimer=window.setTimeout(function(){
-            failureNoticeActive=false;
-            failureNoticeTimer=0;
-            if(failureQueue.length)showNextFailure();
-            else{
-              if(icon)icon.className='fa-solid fa-spinner fa-spin';
-              updateProgress();
-              finishIfSettled();
+          var keys=Object.keys(sectionNames),now=Date.now(),weightedProgress=0;
+          keys.forEach(function(key){
+            var state=sectionStates[key];
+            if(state==='ready'||state==='failed'||state==='na'){weightedProgress+=1;return;}
+            if(state==='loading'){
+              var elapsed=Math.max(0,now-(sectionStartedAt[key]||now));
+              weightedProgress+=Math.min(.92,(elapsed/9000)*.92);
             }
-          },650);
+          });
+          var target=Math.min(94,(weightedProgress/keys.length)*94);
+          // Ease toward the real readiness target on every tick. This avoids a
+          // sudden jump when one request completes and never reaches 100 early.
+          displayedProgress=Math.max(displayedProgress,displayedProgress+(target-displayedProgress)*.16);
+          if(fill)fill.style.width=displayedProgress.toFixed(1)+'%';
+          if(percent)percent.textContent=Math.floor(displayedProgress)+'%';
+          if(status){
+            var active=keys.find(function(k){return sectionStates[k]==='loading';});
+            status.textContent=active?('Loading '+sectionNames[active]+'...'):(keys.every(function(k){return ['ready','failed','na'].includes(sectionStates[k]);})?'Checking final app state...':'Preparing essential website data...');
+          }
         }
         function setSection(id,state,message){
           if(!sectionNames[id])return;
           var previousState=sectionStates[id];
           sectionStates[id]=state;
+          if(state==='loading'&&!sectionStartedAt[id])sectionStartedAt[id]=Date.now();
           var item=document.querySelector('[data-loader-section="'+id+'"]');
           if(item){item.classList.remove('is-loading','is-ready','is-failed','is-na');item.classList.add('is-'+state);var b=item.querySelector('b');if(b)b.textContent=state==='ready'?'Ready':state==='failed'?'Failed':state==='na'?'N/A':state==='loading'?'Loading':'Waiting';if(message)item.title=message;}
           updateProgress();
@@ -831,7 +810,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
               }
             });
             finishIfSettled({success:false,timeout:true});
-          },17000);
+          },26000);
         }
         window.addEventListener('error',function(event){var source=String(event.filename||event.target&&event.target.src||'');if(/app\.bundle\.js|firebase-compat\.js/.test(source)){if(status)status.textContent='Main application failed to load. Please refresh.';if(icon)icon.className='fa-solid fa-triangle-exclamation';}},true);
       })();
@@ -2963,7 +2942,7 @@ main > .view-section.hidden { display: none !important; }
 <script src="./js/avatar/avataaars-local-definition.js?v=local-svg-renderer-20261111-1"></script>
 <script src="./js/avatar/avatar-creator-extended.js?v=avatar-best-face-body-type-20261218-1"></script>
 <script type="module" src="./js/features/student-ai.js?v=instant-response-20261219-1"></script>
-<script type="module" src="./js/vendor/app.bundle.js?v=section-routes-seamless-20261220-1"></script>
+<script type="module" src="./js/vendor/app.bundle.js?v=verified-progress-loading-20261220-1"></script>
 <script type="module" src="./js/integrations/integrated-features.js?v=question-year-exact-filter-20261219-1"></script>
 <script src="./js/avatar/avatar-profile-modal.js?v=single-source-ui-icons-20261111-1" defer></script>
 <script src="./js/features/final-trophy-practice.js?v=immortal-single-rank-20261101-1" defer></script>
