@@ -418,7 +418,8 @@ class MedicalExamApp {
 
     getQuestionCategory(q) {
         const source = String(q?.source || '').toLowerCase();
-        if (/ঢাবি|ঢাকা বিশ্ববিদ্যালয়|dhaka university|\bdu\b|unit\s*\(?a\)?/i.test(source)) return 'du-ka';
+        const explicit = String(q?.category || q?.examCategory || q?.admissionCategory || '').toLowerCase();
+        if (/ঢাবি|ঢাকা বিশ্ববিদ্যালয়|dhaka university|\bdu\b|unit\s*\(?a\)?/.test(source) || /du[-_ ]?ka|dhaka[-_ ]?university|ঢাবি/.test(explicit)) return 'du-ka';
         return 'medical';
     }
 
