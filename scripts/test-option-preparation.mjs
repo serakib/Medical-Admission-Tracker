@@ -7,8 +7,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const questions = JSON.parse(fs.readFileSync(path.join(root, 'data/questions.json'), 'utf8'));
 const app = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
 const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+const metadata = JSON.parse(fs.readFileSync(path.join(root, 'data/question-bank-info.json'), 'utf8'));
 
-assert.equal(questions.length, 785, 'The complete Question Bank must remain available.');
+assert.equal(questions.length, metadata.totalQuestions, 'Question Bank total must match its metadata.');
+assert.ok(questions.length >= 785, 'The complete Question Bank must remain available.');
 for (const q of questions) {
   assert.ok(['A','B','C','D'].includes(q.correctAnswer), q.id + ': invalid correct answer');
   assert.ok(q.explanation?.trim().length >= 10 || q.explanation_bn?.trim().length >= 10,
@@ -16,6 +18,17 @@ for (const q of questions) {
   for (const letter of ['A','B','C','D']) {
     assert.ok(String(q.options?.[letter] || '').trim(), q.id + ': missing option ' + letter);
   }
+}
+
+const previousSession = questions.filter(q => q.year === '2025-2026');
+assert.equal(previousSession.length, 100, 'The 2025-2026 previous-year paper must contain 100 questions.');
+const previousCounts = Object.fromEntries(['biology','chemistry','physics','english','gk'].map(s =>
+  [s, previousSession.filter(q => q.subject === s).length]
+));
+assert.deepEqual(previousCounts, {biology:30,chemistry:25,physics:15,english:15,gk:15});
+for (const q of previousSession) {
+  assert.ok(q.explanation?.trim().length >= 30, q.id + ': no main explanation');
+  assert.ok(['A','B','C','D'].includes(q.correctAnswer), q.id + ': invalid 2025-2026 answer');
 }
 
 const session = questions.filter(q => q.year === '2026-2027');
@@ -51,4 +64,4 @@ assert.ok(!app.includes('প্রতিটি ভুল Option কেন ভু
 assert.ok(styles.includes('.mat-option-analysis__main'));
 assert.ok(styles.includes('.mat-option-analysis__explanation'));
 
-console.log('[option-preparation] 785 questions with main explanations validated; 100 current-session questions retain all 400 detailed option explanations.');
+console.log(`[option-preparation] ${questions.length} questions with main explanations validated; both 2025-2026 and 2026-2027 papers contain 100 questions, and the current-session paper retains all 400 detailed option explanations.`);
