@@ -36,12 +36,17 @@ function MAT_driveSyncPreview() {
   const premium = MAT_driveSyncReadSheet_(ss, MAT_DRIVE_SYNC_CONFIG.PREMIUM_SHEET,
     ['UserID','Email','Name','Status','GrantedAt','GrantedBy','UpdatedAt','UpdatedBy']);
 
-  const invalidStudents = students.rows.filter(function(r) {
-    return !String(r.UserID || '').trim() ||
-      !['REGISTERED','GUEST'].includes(String(r.AccountType || '').trim().toUpperCase());
-  }).length;
-  const invalidAdmins = admins.rows.filter(function(r) { return !String(r.Email || '').trim(); }).length;
-  const invalidPremium = premium.rows.filter(function(r) { return !String(r.UserID || '').trim(); }).length;
+  // Validate the same transformations used by the write path before reporting readiness.
+  // This catches invalid enum values and malformed dates without making any network calls.
+  const studentValidationErrors = MAT_driveSyncValidateRows_(students.rows, 'UserID', function(r) {
+    const profile = MAT_driveSyncProfile_(r);
+    if (!['REGISTERED','GUEST'].includes(profile.account_type)) throw new Error('Invalid AccountType.');
+  });
+  const adminValidationErrors = MAT_driveSyncValidateRows_(admins.rows, 'Email', MAT_driveSyncAdmin_);
+  const premiumValidationErrors = MAT_driveSyncValidateRows_(premium.rows, 'UserID', MAT_driveSyncPremium_);
+  const invalidStudents = studentValidationErrors.length;
+  const invalidAdmins = adminValidationErrors.length;
+  const invalidPremium = premiumValidationErrors.length;
   const duplicateStudentIds = MAT_driveSyncDuplicateKeys_(students.rows, function(r) {
     return String(r.UserID || '').trim();
   });
@@ -56,6 +61,9 @@ function MAT_driveSyncPreview() {
   const emptyPremiumConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC') || '') === 'YES';
   const warnings = [];
   if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
+  if (invalidStudents || invalidAdmins || invalidPremium) {
+    warnings.push('Invalid rows were found. Review validationErrors and correct the listed source rows before syncing.');
+  }
   if (duplicateStudentIds.length) warnings.push('Duplicate Students UserID values found; sync is blocked.');
   if (duplicateAdminEmails.length) warnings.push('Repeated PromoAdmins emails will be collapsed using the latest sheet row.');
   if (duplicatePremiumIds.length) warnings.push('Repeated PremiumNameAccess UserIDs will be collapsed using the latest sheet row.');
@@ -71,6 +79,11 @@ function MAT_driveSyncPreview() {
     success: true, readOnly: true, readyToSync: readyToSync, spreadsheetId: ss.getId(),
     counts: { students: students.rows.length, promoAdmins: admins.rows.length, premiumNameAccess: premium.rows.length },
     invalidRows: { students: invalidStudents, promoAdmins: invalidAdmins, premiumNameAccess: invalidPremium },
+    validationErrors: {
+      students: studentValidationErrors,
+      promoAdmins: adminValidationErrors,
+      premiumNameAccess: premiumValidationErrors
+    },
     duplicateKeys: { studentUserIds: duplicateStudentIds, promoAdminEmails: duplicateAdminEmails, premiumUserIds: duplicatePremiumIds },
     confirmations: { emptyAdminsConfirmed: emptyAdminsConfirmed, emptyPremiumConfirmed: emptyPremiumConfirmed },
     warnings: warnings,
@@ -208,6 +221,21 @@ function MAT_driveSyncReadSheet_(ss, name, requiredHeaders) {
     rows.push(row);
   }
   return { rows: rows, headers: headers };
+}
+
+function MAT_driveSyncValidateRows_(rows, keyField, mapper) {
+  return rows.map(function(row, index) {
+    try {
+      if (!String(row[keyField] || '').trim()) throw new Error('Missing ' + keyField + '.');
+      mapper(row);
+      return null;
+    } catch (error) {
+      return {
+        rowNumber: Number(row._rowNumber || index + 2),
+        reason: error && error.message ? String(error.message) : 'Invalid row.'
+      };
+    }
+  }).filter(function(result) { return result !== null; });
 }
 
 function MAT_driveSyncDuplicateKeys_(rows, keyFn) {
