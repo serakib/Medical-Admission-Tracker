@@ -814,7 +814,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
         var minimumDisplayMs=700, startedAt=Date.now(), finished=false, finishTimer=0, progressTimer=0, startupFailsafeTimer=0;
-        var silentRouteRefresh=false, sectionStates=Object.create(null), sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
+        var silentRouteRefresh=false, sectionStates=Object.create(null), failureQueue=[], failureNoticeActive=false, failureNoticeTimer=0, sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
         try{silentRouteRefresh=sessionStorage.getItem('mat-silent-route-refresh')==='1';if(silentRouteRefresh)sessionStorage.removeItem('mat-silent-route-refresh');}catch(_){}
         if(silentRouteRefresh&&overlay){overlay.remove();overlay=null;}
         function updateProgress(){
@@ -822,7 +822,27 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           var value=Math.round(done/keys.length*94);
           if(fill)fill.style.width=value+'%';
           if(percent)percent.textContent=value+'%';
-          if(status){var active=keys.find(function(k){return sectionStates[k]==='loading';});status.textContent=active?('Loading '+sectionNames[active]+'...'):(done===keys.length?'Checking final app state...':'Preparing essential website data...');}
+          if(status&&!failureNoticeActive){
+            var active=keys.find(function(k){return sectionStates[k]==='loading';});
+            status.textContent=active?(sectionNames[active]+' loading...'):(done===keys.length?'Checking final app state...':'Preparing essential website data...');
+          }
+        }
+        function showNextFailure(){
+          if(failureNoticeActive||!failureQueue.length)return;
+          failureNoticeActive=true;
+          var failedSection=failureQueue.shift();
+          if(status)status.textContent=sectionNames[failedSection]+' Load Failed';
+          if(icon)icon.className='fa-solid fa-triangle-exclamation';
+          failureNoticeTimer=window.setTimeout(function(){
+            failureNoticeActive=false;
+            failureNoticeTimer=0;
+            if(failureQueue.length)showNextFailure();
+            else{
+              if(icon)icon.className='fa-solid fa-spinner fa-spin';
+              updateProgress();
+              finishIfSettled();
+            }
+          },650);
         }
         function setSection(id,state,message){
           if(!sectionNames[id])return;
@@ -830,11 +850,19 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
           var item=document.querySelector('[data-loader-section="'+id+'"]');
           if(item){item.classList.remove('is-loading','is-ready','is-failed','is-na');item.classList.add('is-'+state);var b=item.querySelector('b');if(b)b.textContent=state==='ready'?'Ready':state==='failed'?'Failed':state==='na'?'N/A':state==='loading'?'Loading':'Waiting';if(message)item.title=message;}
           updateProgress();
+          if(state==='failed'){
+            failureQueue.push(id);
+            showNextFailure();
+          }
         }
         Object.keys(sectionNames).forEach(function(k){setSection(k,'waiting');});
         var minimumTimer=0;
         function finishIfSettled(detail){
           if(finished||!overlay)return;
+          if(failureNoticeActive||failureQueue.length){
+            if(!finishTimer)finishTimer=window.setTimeout(function(){finishTimer=0;finishIfSettled(detail);},700);
+            return;
+          }
           var keys=Object.keys(sectionNames);
           if(keys.some(function(k){return !['ready','failed','na'].includes(sectionStates[k]);}))return;
           var failures=keys.filter(function(k){return sectionStates[k]==='failed';});
