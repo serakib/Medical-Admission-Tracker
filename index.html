@@ -660,6 +660,14 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       #mat-initial-entry-loader .mat-entry-loader-subtitle{margin-top:-9px;color:#5eead4;font-size:16px;font-weight:600;letter-spacing:.04em}
       #mat-initial-entry-loader .mat-entry-loader-features{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:2px}
       #mat-initial-entry-loader .mat-entry-loader-features span{padding:5px 9px;border:1px solid rgba(148,163,184,.16);border-radius:999px;background:rgba(15,23,42,.42);color:#b8c7d5;font-size:12px}
+      #mat-initial-entry-loader .mat-entry-loader-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;max-height:min(31vh,260px);overflow:auto;padding:2px 3px;scrollbar-width:thin}
+      #mat-initial-entry-loader .mat-entry-loader-sections span{display:flex;align-items:center;gap:7px;min-width:0;padding:8px 9px;border:1px solid rgba(148,163,184,.16);border-radius:10px;background:rgba(15,23,42,.48);color:#cbd5e1;font-size:11px;text-align:left}
+      #mat-initial-entry-loader .mat-entry-loader-sections span>i{width:14px;color:#7dd3fc;text-align:center}
+      #mat-initial-entry-loader .mat-entry-loader-sections b{margin-left:auto;color:#94a3b8;font-size:10px;font-weight:700;white-space:nowrap}
+      #mat-initial-entry-loader .mat-entry-loader-sections span.is-loading b{color:#fbbf24}
+      #mat-initial-entry-loader .mat-entry-loader-sections span.is-ready b{color:#6ee7b7}
+      #mat-initial-entry-loader .mat-entry-loader-sections span.is-failed b{color:#fca5a5}
+      #mat-initial-entry-loader .mat-entry-loader-sections span.is-na b{color:#94a3b8}
       #mat-initial-entry-loader .mat-entry-loader-progress{width:100%;margin-top:15px}
       #mat-initial-entry-loader .mat-entry-loader-track{height:12px;overflow:hidden;padding:1px;border:1px solid rgba(148,163,184,.17);border-radius:999px;background:rgba(2,6,23,.58);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
       #mat-initial-entry-loader .mat-entry-loader-fill{width:0%;height:100%;border-radius:999px;background:linear-gradient(90deg,#0d9488,#34d399,#67e8f9);box-shadow:0 0 14px rgba(45,212,191,.55);transition:width .42s ease}
@@ -757,7 +765,18 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <span class="mat-entry-loader-mark"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
         <strong class="mat-entry-loader-title">Medical Admission Preparation</strong>
         <span class="mat-entry-loader-subtitle">with Rakib</span>
-        <div class="mat-entry-loader-features" aria-hidden="true"><span><i class="fa-solid fa-book-medical"></i> Question Bank</span><span><i class="fa-solid fa-clipboard-check"></i> Model Tests</span><span><i class="fa-solid fa-trophy"></i> Leaderboard</span></div>
+        <div id="mat-entry-loader-sections" class="mat-entry-loader-sections" aria-label="Initial data loading status">
+          <span data-loader-section="dashboard"><i class="fa-solid fa-house"></i> Dashboard <b>Waiting</b></span>
+          <span data-loader-section="leaderboard"><i class="fa-solid fa-trophy"></i> Leaderboard <b>Waiting</b></span>
+          <span data-loader-section="notifications"><i class="fa-solid fa-bell"></i> Notifications <b>Waiting</b></span>
+          <span data-loader-section="redemption"><i class="fa-solid fa-gift"></i> Redemption Center <b>Waiting</b></span>
+          <span data-loader-section="exchange"><i class="fa-solid fa-arrow-right-arrow-left"></i> Exchange <b>Waiting</b></span>
+          <span data-loader-section="profile"><i class="fa-solid fa-user"></i> Profile <b>Waiting</b></span>
+          <span data-loader-section="model-test"><i class="fa-solid fa-clipboard-check"></i> Model Test <b>Waiting</b></span>
+          <span data-loader-section="practice"><i class="fa-solid fa-bullseye"></i> Practice <b>Waiting</b></span>
+          <span data-loader-section="question-bank"><i class="fa-solid fa-book-medical"></i> Question Bank <b>Waiting</b></span>
+          <span data-loader-section="other"><i class="fa-solid fa-layer-group"></i> Other Features <b>Waiting</b></span>
+        </div>
         <div class="mat-entry-loader-progress">
           <div class="mat-entry-loader-track"><div id="mat-entry-loader-fill" class="mat-entry-loader-fill"></div></div>
           <div class="mat-entry-loader-status"><i id="mat-entry-loader-icon" class="fa-solid fa-gear" aria-hidden="true"></i><span id="mat-entry-loader-status-text">Question Bank loading...</span></div>
@@ -775,76 +794,49 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         var status=document.getElementById('mat-entry-loader-status-text');
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
-        var minimumDisplayMs=700;
-        var silentRouteRefresh=false;
-        try {
-          silentRouteRefresh=sessionStorage.getItem('mat-silent-route-refresh')==='1';
-          if(silentRouteRefresh)sessionStorage.removeItem('mat-silent-route-refresh');
-        } catch (_) {}
-        if(silentRouteRefresh&&overlay){
-          overlay.remove();
-          overlay=null;
-        }
-        var startedAt=Date.now();
-        var finished=false;
-        var finishTimer=0;
-        var progressTimer=0;
-        var pendingMessage='Dashboard is ready...';
+        var minimumDisplayMs=700, startedAt=Date.now(), finished=false, finishTimer=0, progressTimer=0;
+        var silentRouteRefresh=false, sectionStates=Object.create(null), sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
+        try{silentRouteRefresh=sessionStorage.getItem('mat-silent-route-refresh')==='1';if(silentRouteRefresh)sessionStorage.removeItem('mat-silent-route-refresh');}catch(_){}
+        if(silentRouteRefresh&&overlay){overlay.remove();overlay=null;}
         function updateProgress(){
-          var elapsed=Date.now()-startedAt;
-          var progress=Math.min(88,Math.round(88*(1-Math.exp(-elapsed/1150))));
-          if(fill)fill.style.width=progress+'%';
-          if(percent)percent.textContent=progress+'%';
+          var keys=Object.keys(sectionNames),done=keys.filter(function(k){return sectionStates[k]==='ready'||sectionStates[k]==='failed'||sectionStates[k]==='na';}).length;
+          var value=Math.round(done/keys.length*94);
+          if(fill)fill.style.width=value+'%';
+          if(percent)percent.textContent=value+'%';
+          if(status){var active=keys.find(function(k){return sectionStates[k]==='loading';});status.textContent=active?('Loading '+sectionNames[active]+'...'):(done===keys.length?'Checking final app state...':'Preparing essential website data...');}
         }
-        if(overlay){
+        function setSection(id,state,message){
+          if(!sectionNames[id])return;
+          sectionStates[id]=state;
+          var item=document.querySelector('[data-loader-section="'+id+'"]');
+          if(item){item.classList.remove('is-loading','is-ready','is-failed','is-na');item.classList.add('is-'+state);var b=item.querySelector('b');if(b)b.textContent=state==='ready'?'Ready':state==='failed'?'Failed':state==='na'?'N/A':state==='loading'?'Loading':'Waiting';if(message)item.title=message;}
           updateProgress();
-          progressTimer=window.setInterval(updateProgress,120);
         }
-        function finish(message){
+        Object.keys(sectionNames).forEach(function(k){setSection(k,'waiting');});
+        var minimumTimer=0;
+        function finishIfSettled(detail){
           if(finished||!overlay)return;
-          pendingMessage=message||pendingMessage;
+          var keys=Object.keys(sectionNames);
+          if(keys.some(function(k){return !['ready','failed','na'].includes(sectionStates[k]);}))return;
+          var failures=keys.filter(function(k){return sectionStates[k]==='failed';});
+          var message=failures.length?('Some data could not be verified: '+failures.map(function(k){return sectionNames[k];}).join(', ')):'All essential sections are ready.';
           var remaining=minimumDisplayMs-(Date.now()-startedAt);
-          if(remaining>0){
-            if(!finishTimer)finishTimer=window.setTimeout(function(){finish(pendingMessage);},remaining);
-            return;
-          }
-          finished=true;
-          if(progressTimer)window.clearInterval(progressTimer);
-          if(finishTimer)window.clearTimeout(finishTimer);
-          if(fill)fill.style.width='100%';
-          if(percent)percent.textContent='100%';
-          if(status)status.textContent=pendingMessage;
-          if(icon)icon.className='fa-solid fa-circle-check';
-          overlay.classList.add('is-leaving');
-          window.setTimeout(function(){
-            if(overlay.parentNode)overlay.parentNode.removeChild(overlay);
-          },360);
-        }
-        function showStartupError(message){
-          if(finished||!overlay)return;
+          if(remaining>0){if(!finishTimer)finishTimer=window.setTimeout(function(){finishIfSettled(detail);},remaining);return;}
+          finished=true;if(progressTimer)clearInterval(progressTimer);if(finishTimer)clearTimeout(finishTimer);
+          if(fill)fill.style.width='100%';if(percent)percent.textContent=failures.length?'Check status':'100%';
           if(status)status.textContent=message;
-          if(icon)icon.className='fa-solid fa-triangle-exclamation';
-          console.error('[Medical Admission Tracker] Startup error:',message);
+          if(icon)icon.className=failures.length?'fa-solid fa-triangle-exclamation':'fa-solid fa-circle-check';
+          window.setTimeout(function(){if(overlay.parentNode)overlay.parentNode.removeChild(overlay);},failures.length?1800:360);
         }
-        window.MATInitialLoader={hide:function(){finish('Dashboard is ready...');}};
-        window.addEventListener('medical-initial-data-ready',function(event){
-          var ready=!!(event.detail&&event.detail.success);
-          if(status)status.textContent=ready?'Question Bank ready. Preparing your dashboard...':'Question Bank could not load. Preparing a retry option...';
-          if(icon)icon.className=ready?'fa-solid fa-circle-check':'fa-solid fa-triangle-exclamation';
+        function onSection(event){var d=event.detail||{};setSection(String(d.section||''),d.status||'failed',d.message||'');finishIfSettled();}
+        window.addEventListener('medical-section-status',onSection);
+        window.addEventListener('medical-sections-ready',function(event){
+          var d=event.detail||{};
+          Object.keys(sectionNames).forEach(function(k){if(!sectionStates[k]||sectionStates[k]==='waiting')setSection(k,'failed','No readiness result was reported.');});
+          finishIfSettled(d);
         },{once:true});
-        window.addEventListener('medical-app-ready',function(event){
-          var ready=!(event.detail&&event.detail.success===false);
-          finish(ready?'Question Bank ready. Dashboard is ready...':'Question Bank could not load. Please retry from Question Bank.');
-        },{once:true});
-        window.addEventListener('error',function(event){
-          var source=String(event.filename||event.target&&event.target.src||'');
-          if(/app\.bundle\.js|firebase-compat\.js/.test(source)){
-            showStartupError('The main application file failed to load: '+(event.message||'script loading error'));
-          }
-        },true);
-        window.addEventListener('unhandledrejection',function(event){
-          console.error('[Medical Admission Tracker] Unhandled promise rejection:',event.reason);
-        });
+        if(overlay){updateProgress();progressTimer=window.setInterval(updateProgress,180);}
+        window.addEventListener('error',function(event){var source=String(event.filename||event.target&&event.target.src||'');if(/app\.bundle\.js|firebase-compat\.js/.test(source)){if(status)status.textContent='Main application failed to load. Please refresh.';if(icon)icon.className='fa-solid fa-triangle-exclamation';}},true);
       })();
     </script>
 
