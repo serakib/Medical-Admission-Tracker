@@ -43,6 +43,28 @@ for (const required of [
   assert.ok(offline.includes(required), 'offline page must include main website element ' + required);
 }
 assert.ok(offline.includes('window.MAT_OFFLINE_ENTRY = true;'));
+
+const indexScriptSources = [...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
+const offlineScriptSources = [...offline.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
+for (const source of indexScriptSources.filter(value => value.startsWith('./'))) {
+  assert.ok(offlineScriptSources.includes(source), 'Offline page must load the same current app script: ' + source);
+}
+for (const required of [
+  'id="mat-mobile-community-more-styles"',
+  'id="mat-mobile-ux-final"',
+  'class="mat-mobile-menu-item"',
+  'Redemption Center',
+  'Refer &amp; Earn',
+  'class="mat-live-dashboard',
+  'id="question-bank-list"',
+  'id="previous-year-list"',
+  'id="mat-offline-mode-notice"'
+]) {
+  assert.ok(offline.includes(required), 'Offline page must include the current responsive app shell element ' + required);
+}
+assert.ok(html.includes('js/features/study-command-center.js'), 'Main app must load the study command center feature.');
+assert.ok(offline.includes('js/features/study-command-center.js'), 'Offline app must load the study command center feature.');
+
 assert.ok(offline.includes('id="mat-initial-entry-loader"'));
 assert.ok(!offline.includes('offline-hero'), 'The old standalone quiz-only UI must not remain.');
 assert.doesNotMatch(offline, /<script[^>]+https?:\/\//i, 'Offline page must not load remote scripts.');
@@ -53,8 +75,8 @@ assert.match(worker, /addEventListener\(['"]activate['"]/);
 assert.match(worker, /addEventListener\(['"]fetch['"]/);
 assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
-assert.match(worker, /shell-v21/);
-assert.match(worker, /data-v6/);
+assert.match(worker, /shell-v22/);
+assert.match(worker, /data-v7/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
 assert.ok(worker.includes('STATIC_FILE_RE'));
