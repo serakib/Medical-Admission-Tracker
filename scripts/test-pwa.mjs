@@ -126,9 +126,12 @@ assert.match(app, /X-MAT-Background-Refresh/);
 assert.match(html, /minimumDisplayMs\s*=\s*700/, 'Startup splash must remain visible briefly after app readiness.');
 assert.match(html, /setInterval\(updateProgress,\s*120\)/);
 assert.match(app, /this\.__initialQuestionBankPromise\s*=\s*this\.loadQuestionBank\(\)/);
-assert.match(app, /matDocumentAssetsReady\.then\(\(\) => window\.dispatchEvent\(new Event\('medical-app-ready'\)\)\)/);
-assert.doesNotMatch(app, /Promise\.all\(\[\s*Promise\.resolve\(window\.app\.__initialQuestionBankPromise\)/,
-  'The initial splash screen must not wait for Question Bank data.');
+assert.match(app, /Promise\.allSettled\(\[[\s\S]*?matDocumentAssetsReady[\s\S]*?window\.app\?\.__initialQuestionBankPromise[\s\S]*?medical-app-ready/);
+assert.match(html, /Question Bank loading\.\.\./, 'The initial loader must explicitly show that essential Question Bank data is loading.');
+assert.match(html, /medical-initial-data-ready/, 'The initial loader must report Question Bank readiness or failure.');
+assert.match(offline, /Question Bank loading\.\.\./, 'Offline entry must also wait for essential Question Bank data.');
+assert.match(offline, /medical-initial-data-ready/);
+assert.match(app, /questionBankReady = results\[1\]\.status === 'fulfilled'/, 'The initial loader must wait for Question Bank data and expose failure state.');
 assert.match(app, /document\.readyState === 'complete'/);
 assert.match(tools, /medical-admission-pro-progress-backup/);
 assert.match(tools, /identityFingerprint/);
