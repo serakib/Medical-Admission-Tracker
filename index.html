@@ -846,11 +846,13 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         }
         function setSection(id,state,message){
           if(!sectionNames[id])return;
+          var previousState=sectionStates[id];
           sectionStates[id]=state;
           var item=document.querySelector('[data-loader-section="'+id+'"]');
           if(item){item.classList.remove('is-loading','is-ready','is-failed','is-na');item.classList.add('is-'+state);var b=item.querySelector('b');if(b)b.textContent=state==='ready'?'Ready':state==='failed'?'Failed':state==='na'?'N/A':state==='loading'?'Loading':'Waiting';if(message)item.title=message;}
           updateProgress();
-          if(state==='failed'){
+          // Queue one notice per transition into failure, not once per repeated event.
+          if(state==='failed'&&previousState!=='failed'){
             failureQueue.push(id);
             showNextFailure();
           }
