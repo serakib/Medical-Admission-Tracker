@@ -737,7 +737,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
         var icon=document.getElementById('mat-entry-loader-icon');
         if(message)message.textContent='Some features are still loading in background. Unverified data is hidden.';
         if(icon)icon.className='fa-solid fa-triangle-exclamation';
-        window.setTimeout(function(){if(stuckLoader.parentNode)stuckLoader.parentNode.removeChild(stuckLoader);},900);
+        window.setTimeout(function(){if(stuckLoader.parentNode)stuckLoader.parentNode.removeChild(stuckLoader);},1000);
       },18000);
       (function(){
         if(window.__MATInitialLoaderInstalled)return;
@@ -748,7 +748,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
         var icon=document.getElementById('mat-entry-loader-icon');
         var percent=document.getElementById('mat-entry-loader-percent');
         var minimumDisplayMs=700, startedAt=Date.now(), finished=false, finishTimer=0, progressTimer=0, startupFailsafeTimer=0;
-        var silentRouteRefresh=false, sectionStates=Object.create(null), sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
+        var silentRouteRefresh=false, sectionStates=Object.create(null), failureQueue=[], failureNoticeActive=false, failureNoticeTimer=0, sectionNames={dashboard:'Dashboard',leaderboard:'Leaderboard',notifications:'Notifications',redemption:'Redemption Center',exchange:'Exchange',profile:'Profile', 'model-test':'Model Test',practice:'Practice','question-bank':'Question Bank',other:'Other Features'};
         try{silentRouteRefresh=sessionStorage.getItem('mat-silent-route-refresh')==='1';if(silentRouteRefresh)sessionStorage.removeItem('mat-silent-route-refresh');}catch(_){}
         if(silentRouteRefresh&&overlay){overlay.remove();overlay=null;}
         function updateProgress(){
@@ -756,19 +756,49 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
           var value=Math.round(done/keys.length*94);
           if(fill)fill.style.width=value+'%';
           if(percent)percent.textContent=value+'%';
-          if(status){var active=keys.find(function(k){return sectionStates[k]==='loading';});status.textContent=active?('Loading '+sectionNames[active]+'...'):(done===keys.length?'Checking final app state...':'Preparing essential website data...');}
+          if(status&&!failureNoticeActive){
+            var active=keys.find(function(k){return sectionStates[k]==='loading';});
+            status.textContent=active?(sectionNames[active]+' loading...'):(done===keys.length?'Checking final app state...':'Preparing essential website data...');
+          }
+        }
+        function showNextFailure(){
+          if(failureNoticeActive||!failureQueue.length)return;
+          failureNoticeActive=true;
+          var failedSection=failureQueue.shift();
+          if(status)status.textContent=sectionNames[failedSection]+' Load Failed';
+          if(icon)icon.className='fa-solid fa-triangle-exclamation';
+          failureNoticeTimer=window.setTimeout(function(){
+            failureNoticeActive=false;
+            failureNoticeTimer=0;
+            if(failureQueue.length)showNextFailure();
+            else{
+              if(icon)icon.className='fa-solid fa-spinner fa-spin';
+              updateProgress();
+              finishIfSettled();
+            }
+          },650);
         }
         function setSection(id,state,message){
           if(!sectionNames[id])return;
+          var previousState=sectionStates[id];
           sectionStates[id]=state;
           var item=document.querySelector('[data-loader-section="'+id+'"]');
           if(item){item.classList.remove('is-loading','is-ready','is-failed','is-na');item.classList.add('is-'+state);var b=item.querySelector('b');if(b)b.textContent=state==='ready'?'Ready':state==='failed'?'Failed':state==='na'?'N/A':state==='loading'?'Loading':'Waiting';if(message)item.title=message;}
           updateProgress();
+          // Queue one notice per transition into failure, not once per repeated event.
+          if(state==='failed'&&previousState!=='failed'){
+            failureQueue.push(id);
+            showNextFailure();
+          }
         }
         Object.keys(sectionNames).forEach(function(k){setSection(k,'waiting');});
         var minimumTimer=0;
         function finishIfSettled(detail){
           if(finished||!overlay)return;
+          if(failureNoticeActive||failureQueue.length){
+            if(!finishTimer)finishTimer=window.setTimeout(function(){finishTimer=0;finishIfSettled(detail);},700);
+            return;
+          }
           var keys=Object.keys(sectionNames);
           if(keys.some(function(k){return !['ready','failed','na'].includes(sectionStates[k]);}))return;
           var failures=keys.filter(function(k){return sectionStates[k]==='failed';});
@@ -779,7 +809,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
           if(fill)fill.style.width='100%';if(percent)percent.textContent=failures.length?'Check status':'100%';
           if(status)status.textContent=message;
           if(icon)icon.className=failures.length?'fa-solid fa-triangle-exclamation':'fa-solid fa-circle-check';
-          window.setTimeout(function(){if(overlay.parentNode)overlay.parentNode.removeChild(overlay);},failures.length?1800:360);
+          window.setTimeout(function(){if(overlay.parentNode)overlay.parentNode.removeChild(overlay);},failures.length?1000:360);
         }
         function onSection(event){var d=event.detail||{};setSection(String(d.section||''),d.status||'failed',d.message||'');finishIfSettled();}
         window.addEventListener('medical-section-status',onSection);
