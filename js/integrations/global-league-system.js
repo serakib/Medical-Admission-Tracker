@@ -167,10 +167,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     // Route leaderboard requests through the Edge Function gateway.
     // Until mat_students is imported and reconciled, the gateway proxies the
     // canonical legacy Students source with a bounded timeout and circuit breaker.
-    var useSupabaseLeaderboard = (actionName === 'leaderboard' || actionName === 'getleaderboard') &&
-      ['weekly', 'monthly', 'friends'].indexOf(requestedPeriod) !== -1;
-    var useSupabasePresence = actionName === 'presenceheartbeat';
-    var useSupabaseApi = useSupabaseLeaderboard || useSupabasePresence;
+    // Supabase is the only runtime backend for all new website activity.
+    // Historical Apps Script data is intentionally not fetched during normal use.
+    var useSupabaseApi = true;
     var endpoint = useSupabaseApi
       ? String(window.MED_SUPABASE_API_URL || '').trim()
       : API_URL();
@@ -193,7 +192,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     else if (typeof AbortController !== 'undefined') {
       requestController = new AbortController();
       init.signal = requestController.signal;
-      var requestTimeoutMs = useSupabaseApi ? 12000 : 25000;
+      var requestTimeoutMs = 12000;
       requestTimeout = setTimeout(function () { requestController.abort(); }, requestTimeoutMs);
     }
     if (method === 'GET') {
