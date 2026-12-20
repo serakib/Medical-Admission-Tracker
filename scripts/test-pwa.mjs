@@ -77,7 +77,7 @@ assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v24/);
+assert.match(worker, /shell-v25/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -200,14 +200,37 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v24'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v25'/,
   'The navigation fix must activate a fresh shell cache for existing PWA installs.');
+for (const route of [
+  './study/',
+  './study/admission/',
+  './study/admission/medical/',
+  './study/admission/dhaka-university/a-unit/',
+  './study/question-bank/',
+  './study/previous-year-questions/',
+  './study/previous-year-questions/medical/',
+  './study/previous-year-questions/dhaka-university-a-unit/',
+  './study/practice/',
+  './study/model-tests/',
+  './study/syllabus/',
+  './study/medical-info/',
+  './study/personal-study/',
+  './study/subjects/'
+]) {
+  assert.ok(worker.includes("'" + route + "'"), 'Study route must be precached for offline navigation: ' + route);
+}
+assert.match(worker, /url\.pathname\.endsWith\('\/'\)/,
+  'Service worker must treat directory-style Study URLs as app documents.');
+assert.ok(app.includes('Deep links from the public Study pages'), 'Main app must support Study Hub deep links.');
+assert.ok(html.includes("window.location.href='./study/'"), 'Main app navigation must expose Study Hub.');
+assert.ok(offline.includes("window.location.href='./study/'"), 'Offline app navigation must expose Study Hub too.');
 assert.match(worker, /Never substitute the main app shell for a real route such as \/login\//,
   'Service-worker navigation must preserve the dedicated same-origin login route.');
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=separate-admission-banks-20261220-1/, 'Main app bundle must bypass stale browser and PWA cache entries.');
-assert.match(offline, /app\.bundle\.js\?v=separate-admission-banks-20261220-1/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=study-url-routing-20261220-1/, 'Main app bundle must bypass stale browser and PWA cache entries.');
+assert.match(offline, /app\.bundle\.js\?v=study-url-routing-20261220-1/, 'Offline app must use the same fresh app bundle version.');
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
