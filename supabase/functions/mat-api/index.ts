@@ -106,19 +106,13 @@ async function setSiteLike(payload: Record<string, unknown>) {
     updated_at: now
   }, { onConflict: "visitor_hash" });
   if (writeError) throw writeError;
-  return await getSiteLikes({ visitorId: "00000000-0000-4000-8000-000000000000" }).catch(async (error) => {
-    // Count is global; do not derive the caller's identity from a second request.
-    if (error) {
-      const [{ count, error: countError }, { data, error: ownError }] = await Promise.all([
-        supabase.from("mat_site_likes").select("visitor_hash", { count: "exact", head: true }).eq("liked", true),
-        supabase.from("mat_site_likes").select("liked").eq("visitor_hash", identityHash).maybeSingle()
-      ]);
-      if (countError) throw countError;
-      if (ownError) throw ownError;
-      return { success: true, count: Number(count || 0), liked: data?.liked === true };
-    }
-    return { success: true, count: 0, liked: payload.liked };
-  });
+  const [{ count, error: countError }, { data, error: ownError }] = await Promise.all([
+    supabase.from("mat_site_likes").select("visitor_hash", { count: "exact", head: true }).eq("liked", true),
+    supabase.from("mat_site_likes").select("liked").eq("visitor_hash", identityHash).maybeSingle()
+  ]);
+  if (countError) throw countError;
+  if (ownError) throw ownError;
+  return { success: true, count: Number(count || 0), liked: data?.liked === true };
 }
 
 function publicProfile(row: Record<string, any>, privateFields = true) {
