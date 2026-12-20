@@ -11,6 +11,13 @@ const offline = read('offline.html');
 const redirects = read('_redirects');
 const medicalPreparationRoute = read('preparation/admission/medical/index.html');
 const duPreparationRoute = read('preparation/admission/dhaka-university/a-unit/index.html');
+const preparationRouteFiles = [
+  read('preparation/index.html'),
+  read('preparation/question-bank/index.html'),
+  read('preparation/practice/index.html'),
+  read('preparation/syllabus/index.html'),
+  read('preparation/medical-information/index.html')
+];
 const worker = read('service-worker.js');
 const pwaScript = read('js/features/pwa.js');
 const app = read('js/app.js');
@@ -225,6 +232,11 @@ assert.ok(medicalPreparationRoute.includes("fetch(appBase + 'index.html'"), 'Med
 assert.ok(duPreparationRoute.includes("fetch(appBase + 'index.html'"), 'DU A Unit Preparation direct URL must load the existing app shell.');
 assert.ok(medicalPreparationRoute.includes('document.write(appHtml)'), 'Medical Preparation route must preserve its URL while loading the app.');
 assert.ok(duPreparationRoute.includes('document.write(appHtml)'), 'DU A Unit Preparation route must preserve its URL while loading the app.');
+assert.equal(preparationRouteFiles.length, 5, 'Every top-level Preparation menu URL must have a direct route entry.');
+for (const routeFile of preparationRouteFiles) {
+  assert.ok(routeFile.includes("fetch(appBase + 'index.html'"), 'Every Preparation menu route must load the existing app shell directly.');
+  assert.ok(routeFile.includes('document.write(appHtml)'), 'Every Preparation menu route must preserve its requested URL.');
+}
 assert.ok(app.includes("'/preparation/question-bank/'"), 'Question Bank must use its Preparation URL.');
 assert.ok(app.includes("'/preparation/practice/'"), 'Practice must use its Preparation URL.');
 assert.ok(app.includes("'/preparation/syllabus/'"), 'Syllabus must use its Preparation URL.');
