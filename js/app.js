@@ -165,10 +165,16 @@ class MedicalExamApp {
 
         // Deep links from the public Preparation pages open the existing MAT views.
         // Only the two categories already present in Question Bank are accepted.
-        const studyRoute = new URLSearchParams(window.location.search);
-        const studyView = studyRoute.get('mat-view');
-        const studyCategory = studyRoute.get('mat-category');
-        const studyYear = studyRoute.get('mat-year');
+        const preparationParams = new URLSearchParams(window.location.search);
+        const preparationPath = window.location.pathname.replace(/\\/+$/, '') || '/';
+        const preparationPathRoutes = {
+            '/preparation/admission/medical': { view: 'question-bank', category: 'medical' },
+            '/preparation/admission/dhaka-university/a-unit': { view: 'question-bank', category: 'du-ka' }
+        };
+        const preparationPathRoute = preparationPathRoutes[preparationPath] || null;
+        const studyView = preparationParams.get('mat-view') || preparationPathRoute?.view;
+        const studyCategory = preparationParams.get('mat-category') || preparationPathRoute?.category;
+        const studyYear = preparationParams.get('mat-year');
         const validStudyCategory = ['medical', 'du-ka'].includes(studyCategory);
         if (studyView === 'question-bank') {
             this.openQuestionBank('view');
