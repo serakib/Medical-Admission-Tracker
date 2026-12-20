@@ -8,11 +8,11 @@ This project does not currently maintain a public semantic-version release matri
 
 | Component | Support scope |
 |---|---|
-| Website frontend | Latest code on the default branch (main) and the currently published GitHub Pages site |
-| Google Apps Script API | The latest backend version explicitly deployed by the maintainer |
+| Website frontend | Latest code on the default branch (main) and the currently published Cloudflare Pages site |
+| Supabase Edge Function (`mat-api`) | The latest API version explicitly deployed by the maintainer and confirmed by its health endpoint |
 | Firebase configuration and Firestore rules | The latest configuration explicitly deployed by the maintainer |
 
-Older commits or deployments are not guaranteed to receive security fixes. A commit to GitHub does **not** automatically update the Apps Script Web App or Firebase rules. The live backend version must be checked independently.
+Older commits or deployments are not guaranteed to receive security fixes. A commit to GitHub does **not** automatically update the Supabase Edge Function or Firebase rules. The live API version must be checked independently. Apps Script is retained only as historical migration source, not as the core website runtime.
 
 ## Reporting a vulnerability
 
@@ -56,7 +56,7 @@ Never commit or publish:
 - Passwords, verification codes, session tokens, or personal account data.
 - Production credentials in frontend JavaScript, screenshots, logs, or issue attachments.
 
-Use protected backend configuration (for example, Apps Script Script Properties) for backend secrets. Treat all values shipped to the public website as public.
+Use protected server-side configuration (especially Supabase Edge Function secrets) for backend secrets. Legacy Apps Script Script Properties may remain for controlled historical migration only. Treat all values shipped to the public website as public.
 
 ## Security advisories
 
