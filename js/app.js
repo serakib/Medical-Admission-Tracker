@@ -394,9 +394,15 @@ class MedicalExamApp {
             }
         };
         const dashboardPromise = runSection('dashboard', async () => {
-            const result = this.loadProgressStats();
-            await Promise.resolve(result);
-            return result;
+            await authReadyPromise;
+            if (!this.authStateResolved) throw new Error('Account identity was not resolved before loading progress.');
+            if (this.getLocalIdentityKey() !== 'visitor' && !window.MedGlobalLeague) {
+                await withTimeout(new Promise(resolve => {
+                    if (window.MedGlobalLeague) return resolve(true);
+                    window.addEventListener('medical-leaderboard-adapter-ready', () => resolve(true), { once: true });
+                }), 'Account progress service');
+            }
+            return this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== 'visitor' });
         });
         const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise);
         const leaderboardPromise = runSection('leaderboard', async () => {
@@ -2843,7 +2849,7 @@ class MedicalExamApp {
         this.loadProgressStats();
     }
 
-    loadProgressStats() {
+    loadProgressStats(options = {}) {
         const localHistory = JSON.parse(localStorage.getItem(this.getHistoryKey()) || '[]');
         let hasGuestServerSession = false;
         try {
@@ -2971,53 +2977,82 @@ class MedicalExamApp {
             }
             tbody.appendChild(tr);
         });}
-        // Visitor progress is local-only. Fetch server history only for a verified
-        // Registered identity or an active Medical Sheets Guest token.
+        // Visitor progress is local-only. For an authenticated/guest identity,
+        // expose the in-flight server request so the initial readiness barrier can
+        // wait until the canonical exam history and account snapshot are rendered.
         const league = window.MedGlobalLeague;
-        if (hasServerIdentity && league && typeof league.getProgress === 'function' &&
-            !this.__serverProgressLoading &&
-            (!this.__serverProgressFetchedAt || Date.now() - this.__serverProgressFetchedAt > 30000)) {
-            const appInstance = this;
-            const requestIdentity = identity;
-            const requestSequence = (Number(this.__serverProgressRequestSequence) || 0) + 1;
-            this.__serverProgressRequestSequence = requestSequence;
-            this.__serverProgressRequestOwner = requestIdentity;
-            this.__serverProgressLoading = true;
-            league.getProgress().then(response => {
-                if (requestSequence !== appInstance.__serverProgressRequestSequence ||
-                    appInstance.getLocalIdentityKey() !== requestIdentity) return;
-                if (!response || !Array.isArray(response.attempts)) throw new Error('Server progress response is incomplete.');
-                const serverAttempts = response.attempts;
-                const localAttempts = JSON.parse(localStorage.getItem(appInstance.getHistoryKey()) || '[]');
-                const normalizeAttemptId = value => String(value ?? '').split('-').pop();
-                const serverIds = new Set(serverAttempts.map(item => normalizeAttemptId(item?.attemptId)).filter(Boolean));
-                const unsyncedLocalAttempts = localAttempts.filter(item => item && item.attemptId &&
-                    !serverIds.has(normalizeAttemptId(item.attemptId)));
-                const mergedById = new Map();
-                [...serverAttempts, ...unsyncedLocalAttempts].forEach(item => {
-                    if (!item) return;
-                    const key = normalizeAttemptId(item.attemptId) || JSON.stringify([item.date, item.mode, item.score, item.total]);
-                    const existing = mergedById.get(key);
-                    if (!existing || (!existing.reviewData && item.reviewData)) mergedById.set(key, item);
-                });
-                appInstance.serverExamHistory = Array.from(mergedById.values())
-                    .sort((a, b) => Number(normalizeAttemptId(b.attemptId)) - Number(normalizeAttemptId(a.attemptId)));
-                appInstance.__serverProgressOwner = requestIdentity;
-                appInstance.__serverProgressFetchedAt = Date.now();
-                appInstance.loadProgressStats();
-            }).catch(error => {
-                if (requestSequence !== appInstance.__serverProgressRequestSequence ||
-                    appInstance.getLocalIdentityKey() !== requestIdentity) return;
-                console.warn('[Account progress] Server sync failed; showing available local history.', error);
-                appInstance.__serverProgressFetchedAt = Date.now();
-            }).finally(() => {
-                if (requestSequence === appInstance.__serverProgressRequestSequence &&
-                    appInstance.__serverProgressRequestOwner === requestIdentity) {
-                    appInstance.__serverProgressLoading = false;
-                    appInstance.__serverProgressRequestOwner = '';
+        let serverProgressPromise = null;
+        if (hasServerIdentity && league && typeof league.getProgress === 'function') {
+            const serverSnapshotIsFresh = this.__serverProgressOwner === identity &&
+                Array.isArray(this.serverExamHistory) && this.__serverProgressFetchedAt &&
+                Date.now() - this.__serverProgressFetchedAt <= 30000;
+            if (!options.skipServerRefresh && !serverSnapshotIsFresh) {
+                if (this.__serverProgressPromise && this.__serverProgressPromiseOwner === identity) {
+                    serverProgressPromise = this.__serverProgressPromise;
+                } else {
+                    const appInstance = this;
+                    const requestIdentity = identity;
+                    const requestSequence = (Number(this.__serverProgressRequestSequence) || 0) + 1;
+                    this.__serverProgressRequestSequence = requestSequence;
+                    this.__serverProgressRequestOwner = requestIdentity;
+                    this.__serverProgressPromiseOwner = requestIdentity;
+                    this.__serverProgressLoading = true;
+                    serverProgressPromise = Promise.resolve().then(() => league.getProgress()).then(response => {
+                        if (requestSequence !== appInstance.__serverProgressRequestSequence ||
+                            appInstance.getLocalIdentityKey() !== requestIdentity) {
+                            throw new Error('Account identity changed while progress was loading.');
+                        }
+                        if (!response || !Array.isArray(response.attempts)) {
+                            throw new Error('Server progress response is incomplete.');
+                        }
+                        const serverAttempts = response.attempts;
+                        const localAttempts = JSON.parse(localStorage.getItem(appInstance.getHistoryKey()) || '[]');
+                        const normalizeAttemptId = value => String(value ?? '').split('-').pop();
+                        const serverIds = new Set(serverAttempts.map(item => normalizeAttemptId(item?.attemptId)).filter(Boolean));
+                        const unsyncedLocalAttempts = localAttempts.filter(item => item && item.attemptId &&
+                            !serverIds.has(normalizeAttemptId(item.attemptId)));
+                        const mergedById = new Map();
+                        [...serverAttempts, ...unsyncedLocalAttempts].forEach(item => {
+                            if (!item) return;
+                            const key = normalizeAttemptId(item.attemptId) || JSON.stringify([item.date, item.mode, item.score, item.total]);
+                            const existing = mergedById.get(key);
+                            if (!existing || (!existing.reviewData && item.reviewData)) mergedById.set(key, item);
+                        });
+                        appInstance.serverExamHistory = Array.from(mergedById.values())
+                            .sort((a, b) => Number(normalizeAttemptId(b.attemptId)) - Number(normalizeAttemptId(a.attemptId)));
+                        appInstance.__serverProgressOwner = requestIdentity;
+                        appInstance.__serverProgressFetchedAt = Date.now();
+                        appInstance.loadProgressStats({ skipServerRefresh: true });
+                        return { attempts: appInstance.serverExamHistory, user: appInstance.profile || null };
+                    }).catch(error => {
+                        if (requestSequence === appInstance.__serverProgressRequestSequence &&
+                            appInstance.getLocalIdentityKey() === requestIdentity) {
+                            console.warn('[Account progress] Server sync failed; available local history remains visible.', error);
+                        }
+                        throw error;
+                    }).finally(() => {
+                        if (requestSequence === appInstance.__serverProgressRequestSequence &&
+                            appInstance.__serverProgressRequestOwner === requestIdentity) {
+                            appInstance.__serverProgressLoading = false;
+                            appInstance.__serverProgressRequestOwner = '';
+                            appInstance.__serverProgressPromise = null;
+                            appInstance.__serverProgressPromiseOwner = '';
+                        }
+                    });
+                    this.__serverProgressPromise = serverProgressPromise;
                 }
-            });
+            } else if (serverSnapshotIsFresh) {
+                serverProgressPromise = Promise.resolve({ attempts: this.serverExamHistory, user: this.profile || null });
+            }
         }
+        if (options.awaitServer && hasServerIdentity) {
+            if (!serverProgressPromise) {
+                return Promise.reject(new Error('Account progress service is unavailable; server history could not be verified.'));
+            }
+            return serverProgressPromise.then(() => ({ success: true, source: 'server' }));
+        }
+        if (serverProgressPromise) serverProgressPromise.catch(() => {});
+        return Promise.resolve({ success: true, source: hasCurrentServerHistory ? 'server' : 'local' });
     }
 
     clearStorageHistory() {
