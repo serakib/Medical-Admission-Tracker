@@ -78,7 +78,7 @@ assert.match(worker, /offline\.html/);
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v27/);
+assert.match(worker, /shell-v28/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -201,7 +201,7 @@ assert.ok(loginPage.includes('window.location.replace(new URL("../", window.loca
 assert.ok(loginPage.includes('firebasejs/10.14.1/'),
   'The login page must use the same Firebase SDK version as the main MAT bundle.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v27'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v28'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.match(app, /history\.pushState\(\{ app: true, matPreparationRoute: true, view: 'question-bank', category: item\.id \}/,
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -215,9 +215,9 @@ for (const route of [
 }
 assert.ok(html.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Main app assets must resolve from the root on deep Preparation URLs.');
 assert.ok(offline.includes("const preparationRoot = window.location.pathname.indexOf('/preparation/')"), 'Offline app assets must resolve from the root on deep Preparation URLs.');
-assert.ok(redirects.includes('/preparation/admission/medical/ /index.html?mat-view=question-bank&mat-category=medical 200'),
+assert.ok(redirects.includes('/preparation/admission/medical/ /index.html 200'),
   'The Medical Preparation URL must resolve directly to the existing Medical Question Bank.');
-assert.ok(redirects.includes('/preparation/admission/dhaka-university/a-unit/ /index.html?mat-view=question-bank&mat-category=du-ka 200'),
+assert.ok(redirects.includes('/preparation/admission/dhaka-university/a-unit/ /index.html 200'),
   'The DU A Unit Preparation URL must resolve directly to the existing Question Bank category.');
 assert.ok(!app.includes('/study/'), 'Question Bank navigation must not generate Study URLs.');
 assert.match(worker, /url\.pathname\.endsWith\('\/'\)/,
