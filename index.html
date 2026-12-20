@@ -919,6 +919,12 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
   var hoverCloseTimer;
   function openHeaderMenu(trigger){
     window.clearTimeout(hoverCloseTimer);
+    var menuPaths={exams:'/exams/',community:'/community/',more:'/more/'};
+    var menuKey=trigger.getAttribute('data-mat-menu-trigger');
+    var menuPath=menuPaths[menuKey];
+    if(menuPath&&window.location.pathname!==menuPath){
+      window.history.replaceState(Object.assign({},window.history.state||{},{matHeaderMenu:menuKey}),'',menuPath);
+    }
     var key=trigger.getAttribute('data-mat-menu-trigger');
     var panel=document.querySelector('[data-mat-menu-panel="'+key+'"]');
     window.matCloseHeaderMenus();
@@ -961,6 +967,12 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
   });
   document.addEventListener('keydown',function(event){if(event.key==='Escape')window.matCloseHeaderMenus();});
   window.addEventListener('resize',function(){if(window.innerWidth<1024)window.matCloseHeaderMenus();});
+  var initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'};
+  var initialMenuKey=initialMenuPaths[window.location.pathname];
+  if(initialMenuKey){
+    var initialTrigger=document.querySelector('[data-mat-menu-trigger="'+initialMenuKey+'"]');
+    if(initialTrigger)openHeaderMenu(initialTrigger);
+  }
 })();
 </script>
 
