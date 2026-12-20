@@ -56,7 +56,7 @@ class MedicalExamApp {
         this.preparedExam = null;
         this.bankMode = 'view';
         this.bankSubject = 'all';
-        this.bankCategory = 'all';
+        this.bankCategory = null;
         this.previousCategory = null;
         this.bankYear = '2026-2027';
         this.bankSearch = '';
@@ -1043,7 +1043,7 @@ class MedicalExamApp {
 
     // Question Bank + Practice
     openQuestionBank(mode='view'){
-        this.bankMode=mode; this.bankSearch=''; this.bankSubject='all'; this.bankYear=this.questionBank.some(q=>q.year==='2026-2027')?'2026-2027':'all';
+        this.bankMode=mode; this.bankCategory=null; this.bankSearch=''; this.bankSubject='all'; this.bankYear=this.questionBank.some(q=>q.year==='2026-2027')?'2026-2027':'all';
         this.bankVisibleCount=this.bankPageSize; this.bankRenderedCount=0; this.__bankFilterSignature=null;
         const searchInput=document.getElementById('question-bank-search'); if(searchInput)searchInput.value='';
         const subjectFilter=document.getElementById('question-bank-subject'); if(subjectFilter)subjectFilter.value='all';
@@ -1052,12 +1052,12 @@ class MedicalExamApp {
         if(mode==='practice'){ this.startPractice(); return; }
         // Startup already refreshes the bank globally. Reuse that result instead of
         // showing a second loading cycle every time the user visits Q.Bank.
-        if(this.questionsLoaded){ this.renderQuestionBank(); return; }
+        if(this.questionsLoaded){ this.renderQuestionBankCategoryPicker(); return; }
         if(this.__initialQuestionBankPromise){
             this.__initialQuestionBankPromise.then(()=>{
                 if(this.questionsLoaded){
                     this.updateSubjectCountsUI(); this.updateSetupUI();
-                    this.renderPracticeBrowser(); this.renderQuestionBank();
+                    this.renderPracticeBrowser(); this.renderQuestionBankCategoryPicker();
                 }
             }).catch(error=>{
                 this.setDataStatus('error',error.message||'Question Bank could not be loaded।');
@@ -1069,9 +1069,25 @@ class MedicalExamApp {
         }
         this.refreshQuestionBank();
     }
+    renderQuestionBankCategoryPicker(){
+        const picker=document.getElementById('question-bank-category-picker');
+        const content=document.getElementById('question-bank-content');
+        if(!picker||!content) return;
+        picker.classList.remove('hidden'); content.classList.add('hidden');
+        const categories=[{id:'du-ka',title:'ঢাবি (ক) ইউনিট প্রশ্ন'},{id:'medical',title:'মেডিকেল প্রশ্ন'}];
+        picker.replaceChildren(...categories.map(item=>{
+            const count=this.questionBank.filter(q=>this.getQuestionCategory(q)===item.id).length;
+            const button=document.createElement('button'); button.type='button';
+            button.className='p-3 sm:p-4 text-left rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm transition-colors';
+            button.addEventListener('click',()=>{this.bankCategory=item.id;picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();});
+            const heading=document.createElement('div'); heading.className='text-base sm:text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
+            const countLabel=document.createElement('div'); countLabel.className='text-xs text-medical-600 mt-1'; countLabel.textContent=`${count}টি প্রশ্ন`;
+            button.append(heading,countLabel); return button;
+        }));
+    }
     getFilteredBank(){
         let qs=[...this.questionBank];
-        if(this.bankCategory!=='all') qs=qs.filter(q=>this.getQuestionCategory(q)===this.bankCategory);
+        if(this.bankCategory && this.bankCategory!=='all') qs=qs.filter(q=>this.getQuestionCategory(q)===this.bankCategory);
         if(this.bankSubject!=='all')qs=qs.filter(q=>q.subject===this.bankSubject);
         if(this.bankYear!=='all')qs=qs.filter(q=>q.year===this.bankYear);
         if(this.bankSearch.trim()){const s=this.bankSearch.trim().toLowerCase();qs=qs.filter(q=>[q.question,q.question_bn,q.question_en,q.source,q.subject,q.year].join(' ').toLowerCase().includes(s));}
@@ -1082,7 +1098,7 @@ class MedicalExamApp {
         if (!list) return;
 
         const questions = this.getFilteredBank();
-        const filterSignature = [this.bankSubject, this.bankYear, this.bankSearch.trim().toLowerCase()].join('|');
+        const filterSignature = [this.bankCategory, this.bankSubject, this.bankYear, this.bankSearch.trim().toLowerCase()].join('|');
         if (filterSignature !== this.__bankFilterSignature) {
             this.__bankFilterSignature = filterSignature;
             this.bankVisibleCount = this.bankPageSize;
