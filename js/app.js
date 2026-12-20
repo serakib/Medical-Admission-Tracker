@@ -2673,24 +2673,22 @@ class MedicalExamApp {
         }
     }
 
-    showReviewAnswersView() {
+    showReviewAnswersView(reviewData = null) {
         const container = document.getElementById('review-list-container');
         if (!container) {
             console.error('[Answer Review] review-list-container is missing from the page.');
             return;
         }
-        container.innerHTML = '';
+        container.replaceChildren();
 
-        // Prefer the active exam state, but recover from the immutable submission
-        // snapshot if a background progress refresh replaced or cleared that state.
-        let reviewQuestions = Array.isArray(this.examState?.questions) ? this.examState.questions : [];
-        let reviewAnswers = Array.isArray(this.examState?.userAnswers) ? this.examState.userAnswers : [];
-        if (!reviewQuestions.length && Array.isArray(this.__lastSubmittedReviewData?.questions) &&
-            this.__lastSubmittedReviewData.questions.length) {
-            reviewQuestions = this.__lastSubmittedReviewData.questions;
-            reviewAnswers = this.__lastSubmittedReviewData.userAnswers || [];
-            console.warn('[Answer Review] Restored questions from the submitted review snapshot.');
-        }
+        // Explicit saved-attempt data wins. For a just-submitted exam, use the
+        // immutable submission snapshot before mutable UI/progress state.
+        const source = reviewData ||
+            this.__lastSubmittedReviewData ||
+            this.examState ||
+            {};
+        const reviewQuestions = Array.isArray(source.questions) ? source.questions : [];
+        const reviewAnswers = Array.isArray(source.userAnswers) ? source.userAnswers : [];
         if (!reviewQuestions.length) {
             container.innerHTML = '<div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">এই পরীক্ষার প্রশ্নগুলোর Review data পাওয়া যায়নি। নতুন পরীক্ষা শেষ হলে Review data সংরক্ষণ করা হবে।</div>';
             this.showView('review');
@@ -2699,57 +2697,68 @@ class MedicalExamApp {
         }
 
         const optionLabels = ['A', 'B', 'C', 'D'];
+        let renderedCards = 0;
 
         reviewQuestions.forEach((q, idx) => {
-            if (!q || typeof q !== 'object') return;
-            const userAns = reviewAnswers[idx] ?? null;
-            const isCorrect = userAns === q.answer;
-            const isSkipped = userAns === null;
-
-            const card = document.createElement('div');
+            const card = document.createElement('article');
             card.className = "bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4 shadow-sm";
+            const userAns = reviewAnswers[idx] ?? null;
+            const answerValue = q?.answer ?? q?.correctAnswer;
+            const correctIndex = Number.isInteger(answerValue)
+                ? answerValue
+                : ['A', 'B', 'C', 'D'].indexOf(String(answerValue || '').toUpperCase());
+            const isCorrect = userAns !== null && userAns === correctIndex;
+            const isSkipped = userAns === null;
             card.dataset.reviewStatus = isSkipped ? 'skipped' : (isCorrect ? 'correct' : 'wrong');
             card.dataset.reviewAnswered = isSkipped ? 'false' : 'true';
 
-            let statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">সঠিক</span>`;
-            if (isSkipped) {
-                statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300">উত্তর দেওয়া হয়নি</span>`;
-            } else if (!isCorrect) {
-                statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300">ভুল উত্তর</span>`;
-            }
+            try {
+                const statusBadge = isSkipped
+                    ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300">উত্তর দেওয়া হয়নি</span>'
+                    : isCorrect
+                        ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">সঠিক</span>'
+                        : '<span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300">ভুল উত্তর</span>';
 
-            let optionsHTML = (Array.isArray(q.options) ? q.options : []).map((opt, optIdx) => {
-                let optStyle = "bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600";
-                if (optIdx === q.answer) {
-                    optStyle = "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-800 dark:text-emerald-300 font-bold";
-                } else if (optIdx === userAns && !isCorrect) {
-                    optStyle = "bg-red-50 dark:bg-red-950/40 border-red-500 text-red-800 dark:text-red-300 font-bold";
-                }
-
-                return `
-                    <div class="p-3 rounded-xl border text-sm flex items-center justify-between ${optStyle}">
-                        <span>${optionLabels[optIdx]}. ${this.escapeHtml(opt)}</span>
-                        ${optIdx === q.answer ? '<i class="fa-solid fa-check text-emerald-600"></i>' : ''}
+                const optionsHTML = (Array.isArray(q?.options) ? q.options : []).map((opt, optIdx) => {
+                    let optStyle = "bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600";
+                    if (optIdx === correctIndex) {
+                        optStyle = "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-800 dark:text-emerald-300 font-bold";
+                    } else if (optIdx === userAns && !isCorrect) {
+                        optStyle = "bg-red-50 dark:bg-red-950/40 border-red-500 text-red-800 dark:text-red-300 font-bold";
+                    }
+                    return `<div class="p-3 rounded-xl border text-sm flex items-center justify-between ${optStyle}">
+                        <span>${optionLabels[optIdx] || ''}. ${this.escapeHtml(opt)}</span>
+                        ${optIdx === correctIndex ? '<i class="fa-solid fa-check text-emerald-600"></i>' : ''}
                         ${optIdx === userAns && !isCorrect ? '<i class="fa-solid fa-xmark text-red-600"></i>' : ''}
-                    </div>
-                `;
-            }).join('');
+                    </div>`;
+                }).join('');
 
-            const optionAnalysis=this.getQuestionOptionAnalysisHTML(q);
-            card.innerHTML = `
-                <div class="flex justify-between items-center">
-                    <span class="text-xs font-bold text-medical-600 uppercase">${this.escapeHtml(this.localizedSubject(q.subject))}</span>
-                    ${statusBadge}
-                </div>
-                <h4 class="font-bold text-gray-900 dark:text-white text-base">${idx + 1}. ${this.escapeHtml(q.question)}</h4>
-                <div class="space-y-2">${optionsHTML}</div>
-                ${optionAnalysis || `<div class="p-3 bg-medical-50 dark:bg-medical-900/30 rounded-xl text-xs text-medical-800 dark:text-medical-300 border border-medical-100 dark:border-medical-800">
-                    <strong>${this.t('Explanation:','ব্যাখ্যা:')}</strong> ${this.escapeHtml(q.explanation || 'এই প্রশ্নের কোনো ব্যাখ্যা দেওয়া হয়নি।')}
-                </div>`}
-            `;
+                let optionAnalysis = '';
+                try { optionAnalysis = this.getQuestionOptionAnalysisHTML(q) || ''; }
+                catch (analysisError) { console.warn('[Answer Review] Option analysis unavailable for question', idx + 1, analysisError); }
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-medical-600 uppercase">${this.escapeHtml(this.localizedSubject(q?.subject || ''))}</span>
+                        ${statusBadge}
+                    </div>
+                    <h4 class="font-bold text-gray-900 dark:text-white text-base">${idx + 1}. ${this.escapeHtml(q?.question || 'প্রশ্নের লেখা পাওয়া যায়নি।')}</h4>
+                    <div class="space-y-2">${optionsHTML}</div>
+                    ${optionAnalysis || `<div class="p-3 bg-medical-50 dark:bg-medical-900/30 rounded-xl text-xs text-medical-800 dark:text-medical-300 border border-medical-100 dark:border-medical-800">
+                        <strong>${this.t('Explanation:','ব্যাখ্যা:')}</strong> ${this.escapeHtml(q?.explanation_bn || q?.explanation_en || q?.explanation || 'এই প্রশ্নের কোনো ব্যাখ্যা দেওয়া হয়নি।')}
+                    </div>`}
+                `;
+            } catch (renderError) {
+                console.error('[Answer Review] Question card rendering failed:', idx + 1, renderError);
+                card.innerHTML = `<h4 class="font-bold text-gray-900 dark:text-white">${idx + 1}. ${this.escapeHtml(q?.question || 'প্রশ্নের লেখা পাওয়া যায়নি।')}</h4>
+                    <p class="text-sm text-amber-700 dark:text-amber-300">এই প্রশ্নের পূর্ণ বিশ্লেষণ দেখাতে সমস্যা হয়েছে; পরের প্রশ্নগুলো দেখানো হচ্ছে।</p>`;
+            }
             container.appendChild(card);
+            renderedCards += 1;
         });
 
+        if (!renderedCards) {
+            container.innerHTML = '<div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">Review data পাওয়া গেছে, কিন্তু প্রদর্শনযোগ্য প্রশ্ন নেই।</div>';
+        }
         this.showView('review');
         this.setupAnswerReviewFilters();
     }
@@ -2786,7 +2795,7 @@ class MedicalExamApp {
         };
         this.examActive = false;
         this.preparedExam = null;
-        this.showReviewAnswersView();
+        this.showReviewAnswersView(saved.reviewData);
     }
 
     returnFromAnswerReview() {
