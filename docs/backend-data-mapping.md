@@ -274,3 +274,29 @@ This is **not** the final API cutover. The legacy Apps Script backend remains un
 The `presenceHeartbeat` action is handled directly by `mat-api` before the legacy fallback. Registered users are authenticated by Firebase ID-token verification; Guests are resolved by hashing the supplied guest token and matching `mat_user_state.guest_token_hash`. The handler upserts a two-minute presence lease in `mat_user_presence` and updates the operational last-seen timestamp in `mat_user_state`. This removes the 45-second foreground heartbeat from Apps Script UrlFetch once the Edge Function version is deployed. It does not read or write the canonical Drive Students profile sheet and does not create or delete account records.
 
 Regression coverage: `npm run test:edge-presence`. The source change alone does not activate the route in production; the Supabase `mat-api` Edge Function must be deployed separately.
+
+
+## Encrypted Supabase backup and recovery
+
+The current Supabase organization is on the Free plan. Supabase's current backup documentation states that automatic daily database backups are included on Pro, Team and Enterprise plans; Free projects should export data regularly with `supabase db dump` and keep off-site backups. We will not upgrade the plan.
+
+A manual GitHub Actions workflow has been added at `.github/workflows/backup-supabase.yml`. It creates a PostgreSQL custom-format export of the `public` schema, encrypts it with OpenPGP AES-256 before upload, stores it in a private Cloudflare R2 bucket, and verifies the uploaded object's SHA-256 metadata. It does not configure automatic object deletion or retention cleanup. The workflow is manual-only until R2 is enabled and the required GitHub Actions secrets/variables are configured; do not treat it as an active recurring backup yet.
+
+Required GitHub repository Actions secrets:
+- `SUPABASE_DB_URL`: direct PostgreSQL connection string for the project; keep it private and URL-encode special characters in the password.
+- `MAT_BACKUP_ENCRYPTION_KEY`: a strong, unique backup encryption passphrase; store a separate offline copy securely.
+- `MAT_R2_ACCESS_KEY_ID` and `MAT_R2_SECRET_ACCESS_KEY`: an R2 S3 token scoped only to the dedicated backup bucket.
+
+Required GitHub Actions variables:
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID.
+- `MAT_BACKUP_R2_BUCKET`: private R2 bucket name.
+
+Scripts:
+- `scripts/backup-supabase.sh`: creates, encrypts, uploads and checksum-verifies a backup.
+- `scripts/restore-supabase-backup.sh`: decrypts and restores to an explicitly supplied empty PostgreSQL database. It intentionally does not use `DROP`, `--clean`, or destructive replacement.
+
+The archive covers the `public` schema (MAT operational tables and database functions), not Cloudflare R2 objects, external Firebase Auth accounts, Google Sheets/Drive source files, or Cloudflare configuration. Those need separate recovery procedures. A successful upload plus `pg_restore --list` verifies archive integrity; a full restore drill into a separate empty target is still required before declaring recovery tested.
+
+Cloudflare R2 is not enabled on the account yet: the read-only bucket-list request returned Cloudflare error 10042 ("Please enable R2 through the Cloudflare Dashboard"). R2 must be enabled in the Dashboard and a private bucket created before the backup workflow can run. No paid subscription or database plan upgrade was made.
+
+Regression coverage: `npm run test:backup-safety`.
