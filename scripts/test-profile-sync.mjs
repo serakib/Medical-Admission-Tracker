@@ -218,7 +218,7 @@ const driveVerifyFixtures = (() => {
     getId: () => 'fixture-workbook',
     getSheetByName: name => ({ getDataRange: () => ({ getValues: () => sheetData[name] }) })
   };
-  const helpers = runInNewContext(driveBridge + '\n;({ profile: MAT_driveSyncProfile_, admin: MAT_driveSyncAdmin_, premium: MAT_driveSyncPremium_, canonical: MAT_driveSyncCanonicalJson_ })');
+  const helpers = runInNewContext(driveBridge + '\n;({ profile: MAT_driveSyncProfile_, admin: MAT_driveSyncAdmin_, premium: MAT_driveSyncPremium_, canonical: MAT_driveSyncCanonicalJson_, sameTimestamp: MAT_driveSyncSameTimestamp_ })');
   const profile = helpers.profile({
     UserID:'u1',Name:'Student One',AccountType:'REGISTERED',Email:'student@example.com',
     College:'College',Batch:'2026',Avatar:'',Bio:'Bio',Address:'',ShowBio:true,ShowAddress:false,
@@ -277,7 +277,11 @@ assert.equal(driftDriveVerify.sourceRowsToReview.mismatchedStudents[0], 2, 'Prof
 assert.equal(driftDriveVerify.sourceRowsToReview.missingPremiumNameAccess[0], 2, 'Missing premium row must map to its original sheet row.');
 assert.equal(JSON.stringify(driveVerifyFixtures.canonical({z:1,a:{y:2,x:3}})), '{"a":{"x":3,"y":2},"z":1}',
   'Canonical JSON normalization must make object-key order deterministic.');
+assert.equal(driveVerifyFixtures.sameTimestamp('2026-12-21T00:00:00+06:00', '2026-12-20T18:00:00.000Z'), true,
+  'Timestamp comparisons must normalize equivalent timezone representations.');
+assert.equal(driveVerifyFixtures.sameTimestamp('2026-12-21T00:00:00+06:00', '2026-12-21T00:00:00.000Z'), false,
+  'Timestamp comparisons must detect genuinely different instants.');
 
 
 
-console.log('Profile/background refresh and Drive sync regression tests passed: privacy-safe snapshots, throttled refresh, offline recovery, read-only preflight, duplicate-key protection and explicit empty-snapshot guards.');
+console.log('Profile/background refresh and Drive sync regression tests passed: privacy-safe snapshots, throttled refresh, offline recovery, read-only preflight, duplicate-key protection, post-sync reconciliation and empty-snapshot guards.');
