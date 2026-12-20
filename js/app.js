@@ -375,7 +375,7 @@ class MedicalExamApp {
             emitSection(section, 'loading');
             try {
                 const value = await withTimeout(work(), sectionNamesForLoader[section] || section);
-                emitSection(section, 'ready');
+                emitSection(section, value?.__notApplicable ? 'na' : 'ready', value?.message || '');
                 return value;
             } catch (error) {
                 console.warn('[Initial readiness] ' + section + ' failed:', error);
@@ -425,11 +425,14 @@ class MedicalExamApp {
         const modelTestPromise = runSection('model-test', () => studyPromise);
         const practicePromise = runSection('practice', () => studyPromise);
         const exchangePromise = runSection('exchange', async () => {
-            await Promise.all([profilePromise, dashboardPromise]);
-            return this.getLocalIdentityKey() === 'visitor' ? { visitor: true } : this.getAccountProgress();
+            const dependencies = await Promise.all([profilePromise, dashboardPromise]);
+            if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('Account data could not be verified for Exchange');
+            if (this.getLocalIdentityKey() === 'visitor') return { __notApplicable: true, message: 'Sign in to load account-specific exchange balance' };
+            return this.getAccountProgress();
         });
         const otherPromise = runSection('other', async () => {
-            await Promise.all([dashboardPromise, profilePromise]);
+            const dependencies = await Promise.all([dashboardPromise, profilePromise]);
+            if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('Core account data could not be verified');
             if (!document.getElementById('mat-desktop-header') || !document.getElementById('app-sidebar')) {
                 throw new Error('Core navigation shell is incomplete');
             }
