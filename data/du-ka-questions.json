@@ -10368,5 +10368,1518 @@
     "source": "Dhaka University A (Ka) Unit 2020-2021",
     "difficulty": "medium",
     "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_001",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "দুটি ভেক্টর A = 3î - 3ĵ এবং B = 5î + 5k̂ এর মধ্যবর্তী কোণ কত?",
+    "options": {
+      "A": "60°",
+      "B": "30°",
+      "C": "45°",
+      "D": "90°"
+    },
+    "correctAnswer": "A",
+    "explanation": "cos θ = (A · B) / (|A| |B|) = 15 / (3√2 · 5√2) = 1/2 ⇒ θ = 60°。",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_002",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "স্থির অবস্থায় থাকা একটি বস্তু বিস্ফোরিত হয়ে m₁ ও m₂ ভরের দুইটি বস্তুতে পরিণত হয়ে যথাক্রমে v₁ ও v₂ বেগে বিপরীত দিকে চলমান। v₁/v₂ এর অনুপাত কত?",
+    "options": {
+      "A": "m₁/m₂",
+      "B": "-m₂/m₁",
+      "C": "m₂/m₁",
+      "D": "√(m₂/m₁)"
+    },
+    "correctAnswer": "C",
+    "explanation": "ভরবেগ সংরক্ষণে m₁v₁ = m₂v₂ (মানে) ⇒ v₁/v₂ = m₂/m₁।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_003",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "একটি গাড়ি স্থির অবস্থা (P বিন্দু) হতে সোজা রাস্তায় যাত্রা শুরু করল। কিছু সময় পরে গাড়িটি মন্দনের ফলে থেমে গেল এবং একইভাবে আবার যাত্রা শুরু করে P বিন্দুতে ফিরে আসলো। নিচের কোন লেখচিত্রটি গাড়ির গতিকে প্রকাশ করে? (x-t লেখচিত্র)",
+    "options": {
+      "A": "সরলরৈখিক দাঁতের মতো (করাত আকৃতি) লেখচিত্র",
+      "B": "সরলরেখায় ওঠা, তারপর অনুভূমিক",
+      "C": "x-অক্ষের উপরে-নিচে দোলায়মান বক্ররেখা",
+      "D": "মসৃণভাবে উঠে চূড়ায় থেমে আবার মসৃণভাবে নেমে আসা ঘণ্টাকৃতি বক্ররেখা"
+    },
+    "correctAnswer": "D",
+    "explanation": "থামার মুহূর্তে বেগ (ঢাল) শূন্য এবং একমুখী সরণ বিবেচনায় মসৃণ ঘণ্টাকৃতি বক্ররেখা সঠিক।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_004",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "নিচের কোনটি ভরের একক নয়?",
+    "options": {
+      "A": "amu",
+      "B": "N m⁻¹ s²",
+      "C": "MeV",
+      "D": "MeV/c²"
+    },
+    "correctAnswer": "C",
+    "explanation": "MeV শক্তির একক; বাকি তিনটি ভরের একক।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_005",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "সরল ছন্দিত গতিতে স্পন্দনরত দুটি কণার সরণ x₁ = A sin ωt এবং x₂ = A cos ωt, যেকোনো সময়ে এদের মধ্যে দশা পার্থক্য কত হবে?",
+    "options": {
+      "A": "π/3",
+      "B": "π",
+      "C": "π/2",
+      "D": "π/4"
+    },
+    "correctAnswer": "C",
+    "explanation": "A cos ωt = A sin(ωt + π/2) ⇒ দশা পার্থক্য π/2।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_006",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "ব্যতিচারের ক্ষেত্রে উজ্জ্বল বা গঠনমূলক ঝালরের শর্ত কোনটি?",
+    "options": {
+      "A": "a sin θ = (2n + 1)λ/2",
+      "B": "a sin θ = nλ",
+      "C": "a sin θ = nλ/2",
+      "D": "a sin θ = (2n + 1)λ"
+    },
+    "correctAnswer": "B",
+    "explanation": "পথপার্থক্য তরঙ্গদৈর্ঘ্যের পূর্ণ গুণিতক হলে গঠনমূলক ব্যতিচার ঘটে।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_007",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "বর্তনীতে 9 V উৎসের সাথে 5 Ω রোধ শ্রেণিতে এবং R ও 30 Ω রোধ সমান্তরালে যুক্ত; মূল প্রবাহ 0.6 A। R-এর মধ্য দিয়ে তড়িৎপ্রবাহ I₁ এর মান কত?",
+    "options": {
+      "A": "0.2 A",
+      "B": "0.4 A",
+      "C": "0.6 A",
+      "D": "2 A"
+    },
+    "correctAnswer": "B",
+    "explanation": "R_eq = 9 / 0.6 = 15 Ω ⇒ সমান্তরাল অংশ = 10 Ω ⇒ R = 15 Ω ⇒ I₁ = 0.6 × 30 / (15 + 30) = 0.4 A।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_008",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "একটি কার্নো ইঞ্জিন 500 K এবং 250 K তাপমাত্রার দুইটি আধারের মাঝে পরিচালিত হয়। প্রত্যেক চক্রে ইঞ্জিন যদি উৎস থেকে 1 kcal তাপ গ্রহণ করে তাহলে প্রত্যেক চক্রে তাপ গ্রাহকে তাপ বর্জনের পরিমাণ কত?",
+    "options": {
+      "A": "500 kcal",
+      "B": "1000 cal",
+      "C": "500 cal",
+      "D": "10 kcal"
+    },
+    "correctAnswer": "C",
+    "explanation": "Q₂/Q₁ = T₂/T₁ ⇒ Q₂ = 1000 × (250/500) = 500 cal।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_009",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "q পরিমাণ আধান একটি চৌম্বক ক্ষেত্র B এর সাথে সমান্তরালে v বেগে গতিশীল। উক্ত স্থানে একটি তড়িৎক্ষেত্র E থাকলে আধানের উপর ক্রিয়াশীল বল কত হবে?",
+    "options": {
+      "A": "q(E + v × B)",
+      "B": "q(E + v · B)",
+      "C": "qE",
+      "D": "q(E + B)"
+    },
+    "correctAnswer": "C",
+    "explanation": "v ∥ B হলে v × B = 0, তাই মোট বল শুধু qE।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_010",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "কাগজের ভার হিসাবে ব্যবহৃত একটি পুরু কাচ (প্রতিসরাঙ্ক 1.5) খণ্ডের উপর থেকে খাড়া নিচের দিকে তাকালে কাগজের উপর একটি দাগ কাচের উপর প্রান্ত থেকে 6 cm নিচে দেখা যায়। কাচ খণ্ডটির পুরুত্ব কত?",
+    "options": {
+      "A": "4 cm",
+      "B": "6 cm",
+      "C": "9 cm",
+      "D": "12 cm"
+    },
+    "correctAnswer": "C",
+    "explanation": "μ = প্রকৃত গভীরতা / আপাত গভীরতা ⇒ 1.5 = x / 6 ⇒ x = 9 cm।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_011",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "একটি বস্তু π m ব্যাসার্ধের বৃত্তাকার পথে 4.0 m s⁻¹ সমদ্রুতিতে ঘুরছে। একবার ঘুরে আসতে বস্তুটির কত সময় লাগবে?",
+    "options": {
+      "A": "2/π² s",
+      "B": "π²/2 s",
+      "C": "π/2 s",
+      "D": "π²/4 s"
+    },
+    "correctAnswer": "B",
+    "explanation": "T = 2πr/v = (2π · π) / 4 = π²/2 s।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_012",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "5 m উচ্চতা হতে একটি বলকে 20 m s⁻¹ বেগে অনুভূমিকের সাথে 30° কোণে উপরের দিকে নিক্ষেপ করা হলো। তাহলে বলটির বিচরণকাল কত?",
+    "options": {
+      "A": "(10 + √198)/9.8 s",
+      "B": "(10√198)/9.8 s",
+      "C": "(10 ± √198)/9.8 s",
+      "D": "(10 ± √2)/9.8 s"
+    },
+    "correctAnswer": "A",
+    "explanation": "-5 = 20 sin 30° · t - (1/2)(9.8)t² ⇒ 9.8t² - 20t - 10 = 0 ⇒ t = (10 + √198)/9.8 s।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_013",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "10 cm লম্বা ও 0.5 cm ব্যাসার্ধ বিশিষ্ট একটি তামা ও একটি লোহার তারকে জোড়া লাগিয়ে দৈর্ঘ্য 20 cm করা হল। লোহার ইয়ংয়ের গুণাঙ্ক তামার ইয়ংয়ের গুণাঙ্কের দুইগুণ হলে লোহার দৈর্ঘ্য বৃদ্ধি ও তামার দৈর্ঘ্য বৃদ্ধির অনুপাত কত?",
+    "options": {
+      "A": "1:8",
+      "B": "1:6",
+      "C": "1:4",
+      "D": "1:2"
+    },
+    "correctAnswer": "D",
+    "explanation": "l = FL/(AY) ∝ 1/Y ⇒ l_লোহা : l_তামা = Y_তামা : Y_লোহা = 1 : 2।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_014",
+    "year": "2019-2020",
+    "subject": "physics",
+    "question": "একটি স্থির তরঙ্গে, পরপর দুটি নিস্পন্দ বিন্দুর মধ্যবর্তী দূরত্ব 1 m, এর তরঙ্গদৈর্ঘ্য কত?",
+    "options": {
+      "A": "25 cm",
+      "B": "50 cm",
+      "C": "100 cm",
+      "D": "200 cm"
+    },
+    "correctAnswer": "D",
+    "explanation": "λ/2 = 1 m ⇒ λ = 2 m = 200 cm।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_015",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "প্রোটিন অণুর মধ্যে অ্যামাইনো এসিডের অণুসমূহ যে বন্ধন দ্বারা যুক্ত থাকে-",
+    "options": {
+      "A": "Glycosidic bond",
+      "B": "Peptide bond",
+      "C": "Hydrogen bond",
+      "D": "Metallic bond"
+    },
+    "correctAnswer": "B",
+    "explanation": "-COOH ও -NH₂ যুক্ত হয়ে -CO-NH- পেপটাইড বন্ধন তৈরি করে।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_016",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "নিম্নের কোনটিকে সাধারণত তরল-তরল ক্রোমাটোগ্রাফি বলে?",
+    "options": {
+      "A": "গ্যাস ক্রোমাটোগ্রাফি",
+      "B": "কাগজ ক্রোমাটোগ্রাফি",
+      "C": "কলাম ক্রোমাটোগ্রাফি",
+      "D": "পাতলা স্তর ক্রোমাটোগ্রাফি"
+    },
+    "correctAnswer": "B",
+    "explanation": "কাগজ ক্রোমাটোগ্রাফিতে স্থির দশা ও চলমান দশা উভয়ই তরল।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_017",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "Fe(s) | Fe²⁺(aq) || Br₂(l) | Br⁻(aq); Pt(s) তড়িৎ রাসায়নিক কোষের সঠিক কোষ-বিক্রিয়া কোনটি?",
+    "options": {
+      "A": "Fe + Br₂ → Fe²⁺ + 2Br⁻",
+      "B": "Fe + 2Br⁻ → Fe²⁺ + Br₂",
+      "C": "Fe²⁺ + Br₂ → Fe + 2Br⁻",
+      "D": "Fe + Br₂ → Fe³⁺ + 2Br⁻"
+    },
+    "correctAnswer": "A",
+    "explanation": "অ্যানোডে Fe → Fe²⁺ + 2e⁻ এবং ক্যাথোডে Br₂ + 2e⁻ → 2Br⁻।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_018",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "নিম্নের কোন যৌগটি জ্যামিতিক সমাণুতা প্রদর্শন করে?",
+    "options": {
+      "A": "(CH₃)₃N",
+      "B": "CH₃CH=CH₂",
+      "C": "(CH₃)₂NH",
+      "D": "CH₃CH=CHCH₃"
+    },
+    "correctAnswer": "D",
+    "explanation": "2-বিউটিনে cis ও trans জ্যামিতিক সমাণুতা দেখা যায়।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_019",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "আর্দ্র বাতাসের সংস্পর্শে ক্যালসিয়াম কার্বাইড নিম্নের কোন যৌগটি উৎপন্ন করে?",
+    "options": {
+      "A": "Ethanal",
+      "B": "Ethane",
+      "C": "Ethyne",
+      "D": "Ethene"
+    },
+    "correctAnswer": "C",
+    "explanation": "CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_020",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "CH₃CH(C₂H₅)CH₂-CHBr-CHCl-CH₃ যৌগটির IUPAC নাম হলো-",
+    "options": {
+      "A": "2-ক্লোরো-3-ব্রোমো-5-ইথাইলহেক্সেন",
+      "B": "2-ক্লোরো-3-ব্রোমো-5-মিথাইলহেপটেন",
+      "C": "3-ব্রোমো-2-ক্লোরো-5-ইথাইলহেক্সেন",
+      "D": "3-ব্রোমো-2-ক্লোরো-5-মিথাইলহেপটেন"
+    },
+    "correctAnswer": "D",
+    "explanation": "দীর্ঘতম শিকল 7 কার্বনের (হেপটেন); বর্ণানুক্রমিক নামকরণে ঘ সঠিক।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_021",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "উত্তেজিত অবস্থায় হাইড্রোজেন পরমাণুর কোয়ান্টাম সংখ্যা n = 4, l = 1 বিশিষ্ট অরবিটালটি কি?",
+    "options": {
+      "A": "s orbital",
+      "B": "p orbital",
+      "C": "d_z² orbital",
+      "D": "d_x²-y² orbital"
+    },
+    "correctAnswer": "B",
+    "explanation": "l = 1 মানে p অরবিটাল (4p)।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_022",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "কার্বন মৌল হীরা ও গ্রাফাইট-এর ভিন্নরূপ। এদের ক্ষেত্রে কোন উক্তিটি সত্য নয়?",
+    "options": {
+      "A": "উভয়েই কার্বন মৌল দ্বারা গঠিত",
+      "B": "হীরা ও গ্রাফাইটে কার্বন পরমাণুর সংকরায়ন হলো যথাক্রমে sp³ ও sp²",
+      "C": "উভয়ের বিদ্যুৎ পরিবাহিতা ভিন্ন",
+      "D": "উভয়ের দহন তাপ একই"
+    },
+    "correctAnswer": "D",
+    "explanation": "গঠন ও অভ্যন্তরীণ শক্তি ভিন্ন হওয়ায় দহন তাপ এক নয়।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_023",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "MRI যন্ত্রের সাহায্যে মানবদেহের রোগ নির্ণয়ে কোন মৌলটির ভূমিকা রয়েছে?",
+    "options": {
+      "A": "Neon",
+      "B": "Oxygen",
+      "C": "Hydrogen",
+      "D": "Silicon"
+    },
+    "correctAnswer": "C",
+    "explanation": "MRI-তে প্রোটন (হাইড্রোজেন নিউক্লিয়াস)-এর চৌম্বকীয় অনুনাদ ব্যবহৃত হয়।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_024",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "নিম্নের কোন পরীক্ষাটি সালফিউরিক এসিড ও নাইট্রিক এসিডের মধ্যে পার্থক্য করতে ব্যবহার করা যায়?",
+    "options": {
+      "A": "সার্বজনীন নির্দেশক দিয়ে পরীক্ষা",
+      "B": "সোডিয়াম কার্বনেট গুড়া যোগে",
+      "C": "ম্যাগনেশিয়াম ফিতা যোগে",
+      "D": "বেরিয়াম নাইট্রেট দ্রবণ যোগে"
+    },
+    "correctAnswer": "D",
+    "explanation": "Ba(NO₃)₂ যোগে H₂SO₄ সাদা BaSO₄ অধঃক্ষেপ দেয়, HNO₃ দেয় না।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_025",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "নাইট্রেট অ্যানায়নে কয়টি ইলেকট্রন রয়েছে?",
+    "options": {
+      "A": "19",
+      "B": "31",
+      "C": "23",
+      "D": "32"
+    },
+    "correctAnswer": "D",
+    "explanation": "NO₃⁻ এ N (7) + 3×O (24) + 1 = 32 ইলেকট্রন।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_026",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "50 mL তরল পরিমাপ করতে নিম্নের কোনটির ব্যবহার যথার্থ?",
+    "options": {
+      "A": "পিপেট",
+      "B": "মাপন সিলিন্ডার",
+      "C": "ব্যুরেট",
+      "D": "আয়তনিক ফ্লাস্ক"
+    },
+    "correctAnswer": "B",
+    "explanation": "নির্দিষ্ট পরিমাণ তরল দ্রুত মাপতে মাপন সিলিন্ডার উপযোগী।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_027",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "0.98 g H₂SO₄ ব্যবহার করে 1.0 L জলীয় দ্রবণ তৈরি করা হল। দ্রবণটির ঘনমাত্রা কত?",
+    "options": {
+      "A": "0.1 M",
+      "B": "0.1 m",
+      "C": "0.01 M",
+      "D": "0.01 m"
+    },
+    "correctAnswer": "C",
+    "explanation": "মোল = 0.98/98 = 0.01; আয়তন 1.0 L ⇒ মোলারিটি 0.01 M।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_028",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "BaMnF₄ এবং Li₂MgFeF₆ যৌগদ্বয়ে Mn ও Fe এর জারণ সংখ্যা যথাক্রমে-",
+    "options": {
+      "A": "+2, +2",
+      "B": "+5, +2",
+      "C": "+4, +3",
+      "D": "+5, +3"
+    },
+    "correctAnswer": "A",
+    "explanation": "উভয় যৌগেই ধাতুগুলোর জারণ সংখ্যা +2।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_029",
+    "year": "2019-2020",
+    "subject": "chemistry",
+    "question": "কোনটি অম্লীয় জলীয় দ্রবণ তৈরি করে?",
+    "options": {
+      "A": "Na₂O",
+      "B": "ZnO",
+      "C": "Al₂O₃",
+      "D": "CO₂"
+    },
+    "correctAnswer": "D",
+    "explanation": "CO₂ + H₂O → H₂CO₃ (কার্বনিক এসিড)।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_030",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "A = [[3, -4], [2, -3]] হলে det(2A⁻¹) এর মান হলো-",
+    "options": {
+      "A": "1/4",
+      "B": "-4",
+      "C": "4",
+      "D": "-1/4"
+    },
+    "correctAnswer": "B",
+    "explanation": "|A| = -1; |2A⁻¹| = 2²/|A| = 4/(-1) = -4।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_031",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "যদি f(x) = x² - 2|x| এবং g(x) = x² + 1, তাহলে g(f(-2)) এর মান কত?",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "-1",
+      "D": "5"
+    },
+    "correctAnswer": "B",
+    "explanation": "f(-2) = 4 - 4 = 0 ⇒ g(0) = 1।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_032",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "(1 + i)/(1 - i) এর পরম মান হলো-",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "√2",
+      "D": "i"
+    },
+    "correctAnswer": "B",
+    "explanation": "(1 + i)/(1 - i) = i ⇒ |i| = 1।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_033",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "lim_{x→-∞} √(x² + 2x) / (-x) এর মান হলো-",
+    "options": {
+      "A": "1",
+      "B": "∞",
+      "C": "-∞",
+      "D": "-1"
+    },
+    "correctAnswer": "A",
+    "explanation": "x < 0 হলে √(x²) = -x ⇒ সীমা = 1।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_034",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "(4, 3) কেন্দ্র বিশিষ্ট এবং 5x - 12y + 3 = 0 সরলরেখাকে স্পর্শ করে এমন বৃত্তের সমীকরণ কোনটি?",
+    "options": {
+      "A": "x² + y² + 8x - 6y + 24 = 0",
+      "B": "x² + y² - 8x - 6y + 24 = 0",
+      "C": "x² + y² + 8x + 6y + 24 = 0",
+      "D": "x² + y² - 8x - 6y - 24 = 0"
+    },
+    "correctAnswer": "B",
+    "explanation": "r = |20 - 36 + 3|/13 = 1 ⇒ (x - 4)² + (y - 3)² = 1।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_035",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "b = 6î + 7ĵ - 6k̂ ভেক্টর বরাবর a = 2î - 2ĵ + k̂ ভেক্টরের উপাংশ হলো-",
+    "options": {
+      "A": "(8/121) b",
+      "B": "(-8/121) b",
+      "C": "(8/121) a",
+      "D": "(-8/121) a"
+    },
+    "correctAnswer": "B",
+    "explanation": "a · b = -8, |b|² = 121 ⇒ উপাংশ ভেক্টর = (-8/121) b।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_036",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "'Geometry' শব্দটির বর্ণগুলির সবগুলি একত্রে নিয়ে কত প্রকারে সাজানো যায় যেন প্রথম ও শেষ অক্ষর 'e' থাকে?",
+    "options": {
+      "A": "360",
+      "B": "20160",
+      "C": "720",
+      "D": "30"
+    },
+    "correctAnswer": "C",
+    "explanation": "দুটি 'e' স্থির থাকলে বাকি 6টি ভিন্ন বর্ণ 6! = 720 উপায়ে সাজানো যায়।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_037",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "(2x + 1/(8x))⁸ এর বিস্তৃতিতে x বর্জিত পদের মান হলো-",
+    "options": {
+      "A": "70/81",
+      "B": "520",
+      "C": "35/128",
+      "D": "7/512"
+    },
+    "correctAnswer": "C",
+    "explanation": "r = 4 ⇒ ⁸C₄ · 2⁴ · 8⁻⁴ = 70 × 16 / 4096 = 35/128।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_038",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "25x² + 16y² = 400 উপবৃত্তের উৎকেন্দ্রিকতা কত?",
+    "options": {
+      "A": "2/3",
+      "B": "4/5",
+      "C": "3/4",
+      "D": "3/5"
+    },
+    "correctAnswer": "D",
+    "explanation": "x²/16 + y²/25 = 1 ⇒ e = √(1 - 16/25) = 3/5।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_039",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "[0, 2] ব্যবধিতে y = x - 1 এবং y = 0 রেখা দ্বারা আবদ্ধ অঞ্চলের মোট ক্ষেত্রফল কত?",
+    "options": {
+      "A": "∫₀² (x - 1) dx",
+      "B": "∫₀² |x - 1| dx",
+      "C": "2 ∫₁² (1 - x) dx",
+      "D": "2 ∫₀¹ (x - 1) dx"
+    },
+    "correctAnswer": "B",
+    "explanation": "ক্ষেত্রফল ধনাত্মক রাখতে পরমমান নিয়ে সমাকলন করতে হয়।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_040",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "cot(sin⁻¹(1/2)) = ?",
+    "options": {
+      "A": "1/√3",
+      "B": "√3/2",
+      "C": "√3",
+      "D": "2/√3"
+    },
+    "correctAnswer": "C",
+    "explanation": "sin⁻¹(1/2) = 30° ⇒ cot 30° = √3।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_041",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "1/|3x - 1| > 1 এর সমাধান হলো-",
+    "options": {
+      "A": "(-∞, 1/3) ∪ (1, ∞)",
+      "B": "x > 1/3",
+      "C": "0 < x < 2/3",
+      "D": "(0, 1/3) ∪ (1/3, 2/3)"
+    },
+    "correctAnswer": "D",
+    "explanation": "|3x - 1| < 1 ও x ≠ 1/3 ⇒ 0 < x < 2/3, x ≠ 1/3।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_042",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "∫ dx / (e^x + e^{-x})² = ?",
+    "options": {
+      "A": "1 / (2(e^{2x} + 1)) + c",
+      "B": "-1 / (2(e^{2x} + 1)) + c",
+      "C": "1 / (2e^{2x}) + c",
+      "D": "-1 / (2e^{2x}) + c"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রতিস্থাপন z = e^{2x} + 1 ব্যবহার করলে সমাকলন -1 / (2(e^{2x} + 1)) + c হয়।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_043",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "f(x) = √(2 - √(2 - x)) এর ডোমেইন হলো-",
+    "options": {
+      "A": "(-∞, 2)",
+      "B": "(-∞, ∞)",
+      "C": "(-2, ∞)",
+      "D": "[-2, 2]"
+    },
+    "correctAnswer": "D",
+    "explanation": "2 - x ≥ 0 এবং √(2 - x) ≤ 2 ⇒ -2 ≤ x ≤ 2।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_044",
+    "year": "2019-2020",
+    "subject": "higher_math",
+    "question": "কোন একটি বিন্দুতে ক্রিয়ারত P ও 2P বলদ্বয়ের লব্ধি √7 P হলে তাদের মধ্যবর্তী কোণ কত?",
+    "options": {
+      "A": "30°",
+      "B": "90°",
+      "C": "60°",
+      "D": "180°"
+    },
+    "correctAnswer": "C",
+    "explanation": "7P² = 5P² + 4P² cos α ⇒ cos α = 1/2 ⇒ α = 60°।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_045",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "পনির তৈরিতে ব্যবহৃত এনজাইমের নাম-",
+    "options": {
+      "A": "পেপেইন",
+      "B": "রেনিন",
+      "C": "ক্যাটালেজ",
+      "D": "পেকটিন"
+    },
+    "correctAnswer": "B",
+    "explanation": "রেনিন দুধের কেসিনকে জমাট বাঁধায়।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_046",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "শিখাকোষ যে পর্বের বৈশিষ্ট্য-",
+    "options": {
+      "A": "আর্থ্রোপোডা",
+      "B": "অ্যানিলিডা",
+      "C": "মলাস্কা",
+      "D": "প্লাটিহেলমিনথেস"
+    },
+    "correctAnswer": "D",
+    "explanation": "শিখাকোষ চ্যাপ্টা কৃমির রেচন অঙ্গ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_047",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "মানবদেহে মোট ইম্যুনোগ্লোবিউলিনের কত ভাগ IgG?",
+    "options": {
+      "A": "75%",
+      "B": "15%",
+      "C": "10%",
+      "D": "5%"
+    },
+    "correctAnswer": "A",
+    "explanation": "IgG প্রায় 75%।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_048",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "কোনটি পত্রঝরা উদ্ভিদ?",
+    "options": {
+      "A": "Pongamia pinnata",
+      "B": "Heritiera fomes",
+      "C": "Shorea robusta",
+      "D": "Ceriops decandra"
+    },
+    "correctAnswer": "C",
+    "explanation": "শাল (Shorea robusta) পত্রঝরা উদ্ভিদ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_049",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "কোন হরমোনের উৎস পিটুইটারি গ্রন্থি নয়?",
+    "options": {
+      "A": "ভ্যাসোপ্রেসিন",
+      "B": "প্রোজেস্টেরন",
+      "C": "প্রোল্যাক্টিন",
+      "D": "অক্সিটোসিন"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রোজেস্টেরন ডিম্বাশয়ের কর্পাস লুটিয়াম থেকে নিঃসৃত হয়।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_050",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "মানব জিনোমে ক্ষারক-যুগলের সংখ্যা-",
+    "options": {
+      "A": "3 মিলিয়ন",
+      "B": "30 মিলিয়ন",
+      "C": "300 মিলিয়ন",
+      "D": "3000 মিলিয়ন"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রায় 3 বিলিয়ন (3000 মিলিয়ন) ক্ষারক-যুগল।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_051",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "কোন উদ্ভিদটি বাংলাদেশে বিলুপ্ত প্রায়?",
+    "options": {
+      "A": "Pteris vittata",
+      "B": "Podocarpus nerifolia",
+      "C": "Cycas revoluta",
+      "D": "Nerium indicum"
+    },
+    "correctAnswer": "B",
+    "explanation": "বাঁশপাতা বাংলাদেশে বিলুপ্তপ্রায় নগ্নবীজী উদ্ভিদ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_052",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "কোন অ্যামাইনো অ্যাসিডের জন্য 4 টি কোড রয়েছে?",
+    "options": {
+      "A": "লিউসিন",
+      "B": "আরজিনিন",
+      "C": "ভ্যালিন",
+      "D": "ট্রিপটোফেন"
+    },
+    "correctAnswer": "C",
+    "explanation": "ভ্যালিনের কোডন 4টি (GUU, GUC, GUA, GUG)।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_053",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "কোন অঙ্গাণুতে অক্সিসোম দেখা যায়?",
+    "options": {
+      "A": "মাইটোকন্ড্রিয়া",
+      "B": "নিউক্লিয়াস",
+      "C": "রাইবোসোম",
+      "D": "লাইসোসোম"
+    },
+    "correctAnswer": "A",
+    "explanation": "মাইটোকন্ড্রিয়ার অন্তঃঝিল্লিতে অক্সিসোম থাকে।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_054",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "Poaceae গোত্রের উদ্ভিদের ফলকে বলা হয়-",
+    "options": {
+      "A": "বেরি",
+      "B": "ক্যারিওপসিস",
+      "C": "পড",
+      "D": "ক্যাপসুল"
+    },
+    "correctAnswer": "B",
+    "explanation": "ঘাস গোত্রের ফল ক্যারিওপসিস।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_055",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "মানুষের মস্তিষ্ক ও সুষুম্নাকাণ্ডের আবরণ কোনটি?",
+    "options": {
+      "A": "মেনিনজেস",
+      "B": "পেরিকার্ডিয়াম",
+      "C": "পেরিটোনিয়াম",
+      "D": "নিউরোকারডিয়াম"
+    },
+    "correctAnswer": "A",
+    "explanation": "মস্তিষ্ক ও সুষুম্নাকাণ্ড মেনিনজেস দিয়ে আবৃত।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_056",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "কোন প্রাণীতে প্লাকয়েড আঁইশ রয়েছে?",
+    "options": {
+      "A": "হাঙ্গর",
+      "B": "কইমাছ",
+      "C": "তারামাছ",
+      "D": "কাতল মাছ"
+    },
+    "correctAnswer": "A",
+    "explanation": "প্লাকয়েড আঁইশ তরুণাস্থিময় মাছের (হাঙ্গর) বৈশিষ্ট্য।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_057",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "এড্রেনাল গ্রন্থি থেকে কোন হরমোন নিঃসৃত হয়?",
+    "options": {
+      "A": "গ্লুকোকরটিকয়েড",
+      "B": "প্যারাথরমোন",
+      "C": "গোনাডোট্রপিন",
+      "D": "ক্যালসিটোনিন"
+    },
+    "correctAnswer": "A",
+    "explanation": "অ্যাড্রিনাল কর্টেক্স গ্লুকোকরটিকয়েড নিঃসরণ করে।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_058",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "কোনটির পরিবহন তন্ত্র আছে, কিন্তু ফুল হয় না?",
+    "options": {
+      "A": "থ্যালোফাইটা",
+      "B": "টেরিডোফাইটা",
+      "C": "ব্রায়োফাইটা",
+      "D": "স্পার্মাটোফাইটা"
+    },
+    "correctAnswer": "B",
+    "explanation": "টেরিডোফাইটা ভাস্কুলার ক্রিপ্টোগ্যাম।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_059",
+    "year": "2019-2020",
+    "subject": "biology",
+    "question": "পলিজিন এর প্রভাব-",
+    "options": {
+      "A": "সমপ্রকট",
+      "B": "পুঞ্জিভূত",
+      "C": "প্রকট",
+      "D": "প্রচ্ছন্ন"
+    },
+    "correctAnswer": "B",
+    "explanation": "একাধিক জিনের প্রভাব যোগ হয়ে পুঞ্জিভূত প্রভাব সৃষ্টি করে।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_060",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'আজব' শব্দটি কোন বিদেশি শব্দ?",
+    "options": {
+      "A": "আরবি",
+      "B": "ফারসি",
+      "C": "হিন্দি",
+      "D": "উর্দু"
+    },
+    "correctAnswer": "A",
+    "explanation": "'আজব' আরবি শব্দ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_061",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "ণ-ত্ব বিধান অনুযায়ী কোনটি অশুদ্ধ?",
+    "options": {
+      "A": "দুর্নীতি",
+      "B": "মূল্যায়ন",
+      "C": "দারুণ",
+      "D": "বর্ণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "'দুর্নীতি' ব্যতিক্রম/অশুদ্ধ হিসেবে চিহ্নিত।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_062",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'মাসি-পিসি' গল্পে আহ্লাদির মুখে কে দেখতে পায় নিজ মেয়ের মুখের ছাপ?",
+    "options": {
+      "A": "কৈলেশ",
+      "B": "রহমান",
+      "C": "জগু",
+      "D": "কানাই"
+    },
+    "correctAnswer": "B",
+    "explanation": "মানিক বন্দ্যোপাধ্যায়ের 'মাসি-পিসি' গল্পের প্রসঙ্গ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_063",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'বিভীষণের প্রতি মেঘনাদ' কবিতায় কাকে বাসবত্রাস বলা হয়েছে?",
+    "options": {
+      "A": "বিভীষণকে",
+      "B": "মেঘনাদকে",
+      "C": "রামকে",
+      "D": "রাবণকে"
+    },
+    "correctAnswer": "B",
+    "explanation": "ইন্দ্রকে পরাজিত করায় মেঘনাদকে বাসবত্রাস বলা হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_064",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'সমুদ্র' শব্দটির প্রতিশব্দ -",
+    "options": {
+      "A": "রত্নাকর",
+      "B": "জলদ",
+      "C": "অম্বুজ",
+      "D": "বরুণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "সমুদ্র = রত্নাকর।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_065",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'নৈয়ায়িক' কাকে বলা হয়?",
+    "options": {
+      "A": "নীতিবানকে",
+      "B": "যিনি ন্যায়শাস্ত্র জানেন",
+      "C": "পন্ডিতকে",
+      "D": "তার্কিককে"
+    },
+    "correctAnswer": "B",
+    "explanation": "ন্যায়শাস্ত্রে পারদর্শী ব্যক্তি নৈয়ায়িক।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_066",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "কোন শব্দগুচ্ছ শুদ্ধ?",
+    "options": {
+      "A": "সমীচীন, কন্ঠ, মাষ্টার",
+      "B": "সহযোগী, শিরশ্ছেদ, গুঞ্জরণ",
+      "C": "প্রতিযোগিতা, স্বাদেশীক, সন্তরণ",
+      "D": "অঞ্জুলি, দন্ডনীয়, কিংকর্তব্যবিমূঢ়"
+    },
+    "correctAnswer": "B",
+    "explanation": "শুদ্ধ বানানগুচ্ছ খ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_067",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'বৈশিষ্ট্য' শব্দটি গঠিত হয়েছে-",
+    "options": {
+      "A": "সন্ধিযোগে",
+      "B": "প্রত্যয়যোগে",
+      "C": "সমাসযোগে",
+      "D": "উপসর্গযোগে"
+    },
+    "correctAnswer": "B",
+    "explanation": "বিশিষ্ট + য = বৈশিষ্ট্য।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_068",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'আঠারো বছর বয়স' কবিতার মূলসুর-",
+    "options": {
+      "A": "নৈতিকতা",
+      "B": "অদম্য তারুণ্যশক্তি",
+      "C": "বিবেকবোধ",
+      "D": "ভীরুতা"
+    },
+    "correctAnswer": "B",
+    "explanation": "সুকান্তের কবিতার মূল সুর তারুণ্যের অদম্য শক্তি।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_069",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "কোনটি ধ্বন্যাত্মক শব্দের উদাহরণ?",
+    "options": {
+      "A": "শীত-শীত",
+      "B": "টুপটাপ",
+      "C": "ঘুম-ঘুম",
+      "D": "জ্বর-জ্বর"
+    },
+    "correctAnswer": "B",
+    "explanation": "ধ্বনির অনুকরণে গঠিত শব্দ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_070",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "কোন উপসর্গটি ভিন্নার্থে প্রযুক্ত?",
+    "options": {
+      "A": "প্রতিপক্ষ",
+      "B": "প্রতিবিম্ব",
+      "C": "প্রতিদ্বন্দ্বী",
+      "D": "প্রতিবাদ"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রতিবিম্বে 'প্রতি' সাদৃশ্য অর্থে ব্যবহৃত।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_071",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'তোমার কথাগুলি ভারি সোশিয়ালিস্টিক' এ উক্তি কার উদ্দেশ্যে উচ্চারিত হয়েছে?",
+    "options": {
+      "A": "কমলাকান্ত",
+      "B": "মার্জার",
+      "C": "বঙ্কিমচন্দ্র",
+      "D": "প্রসন্ন"
+    },
+    "correctAnswer": "B",
+    "explanation": "বঙ্কিমচন্দ্রের 'বিড়াল' রচনার উক্তি।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_072",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "কারমাইকেলের অনুসন্ধানে রেশমি রুমাল তৈরির ক্ষেত্র হিসেবে কোন এলাকা আবিষ্কৃত হয়েছে?",
+    "options": {
+      "A": "বীরভূম",
+      "B": "মুর্শিদাবাদ",
+      "C": "বর্ধমান",
+      "D": "রাজশাহী"
+    },
+    "correctAnswer": "B",
+    "explanation": "রেশম শিল্পের ঐতিহাসিক কেন্দ্র মুর্শিদাবাদ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_073",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "কোনটি অপপ্রয়োগের দৃষ্টান্ত?",
+    "options": {
+      "A": "পুনঃপুন",
+      "B": "ভৌগলিক",
+      "C": "গ্রথিত",
+      "D": "প্রোথিত"
+    },
+    "correctAnswer": "B",
+    "explanation": "শুদ্ধ রূপ 'ভৌগোলিক'।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_074",
+    "year": "2019-2020",
+    "subject": "bangla",
+    "question": "'আমার পথ' প্রবন্ধে পথপ্রদর্শক কে?",
+    "options": {
+      "A": "ধর্ম",
+      "B": "সত্য",
+      "C": "দেশ",
+      "D": "নেতা"
+    },
+    "correctAnswer": "B",
+    "explanation": "'আমার পথ দেখাবে আমার সত্য'।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_075",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "What is the topic of this passage?",
+    "options": {
+      "A": "Three major types of bacteria",
+      "B": "How bacteria is used for research in genetics",
+      "C": "How microscopic organisms are measured",
+      "D": "Diseases caused by bacteria"
+    },
+    "correctAnswer": "A",
+    "explanation": "অনুচ্ছেদে ব্যাকটেরিয়ার তিনটি প্রধান প্রকার আলোচিত হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_076",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "A similar word for 'tumble' is",
+    "options": {
+      "A": "order",
+      "B": "spill",
+      "C": "arrange",
+      "D": "organize"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রদত্ত অনুচ্ছেদ ও বিকল্প অনুযায়ী নিকটতম অর্থ spill।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_077",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "According to the passage, bacilli are responsible for",
+    "options": {
+      "A": "polluting air",
+      "B": "spoiling food",
+      "C": "causing throat diseases",
+      "D": "spoiling soil"
+    },
+    "correctAnswer": "B",
+    "explanation": "অনুচ্ছেদে bacilli-কে খাদ্য নষ্ট হওয়ার জন্য দায়ী বলা হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_078",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "According to the text, which characteristic is common in bacteria?",
+    "options": {
+      "A": "They have one cell",
+      "B": "They die when exposed to air",
+      "C": "They are harmful to humans",
+      "D": "They die quickly"
+    },
+    "correctAnswer": "A",
+    "explanation": "ব্যাকটেরিয়া এককোষী অণুজীব।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_079",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "Why are bacteria used in the research study?",
+    "options": {
+      "A": "Bacteria live harmlessly",
+      "B": "Bacteria are similar to other life forms",
+      "C": "Bacteria cause many diseases",
+      "D": "Bacteria have unusual cell formations"
+    },
+    "correctAnswer": "B",
+    "explanation": "ব্যাকটেরিয়ার কোষ অন্যান্য জীবনরূপের কোষের সাথে সাদৃশ্যপূর্ণ।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_080",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "Nutritionists still do not understand the nutritional ______ of jackfruits.",
+    "options": {
+      "A": "favours",
+      "B": "benefits",
+      "C": "goods",
+      "D": "helps"
+    },
+    "correctAnswer": "B",
+    "explanation": "Nutritional benefits।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_081",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "A synonym for 'compassion' is",
+    "options": {
+      "A": "indifference",
+      "B": "yearning",
+      "C": "cruelty",
+      "D": "heartlessness"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রদত্ত বিকল্পগুলোর মধ্যে সমাধান অনুযায়ী yearning গৃহীত।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_082",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "As for ______, I prefer to let people make up ______ minds.",
+    "options": {
+      "A": "myself, each other's",
+      "B": "me, their own",
+      "C": "my, theirs",
+      "D": "mine, one another"
+    },
+    "correctAnswer": "B",
+    "explanation": "As for me, their own minds।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_083",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "The noun of 'excite' is",
+    "options": {
+      "A": "excitable",
+      "B": "excitement",
+      "C": "exciting",
+      "D": "excited"
+    },
+    "correctAnswer": "B",
+    "explanation": "Excite (verb) → excitement (noun)।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_084",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "Kalam found it hard to get up from bed after the alarm clock ______ at six a.m.",
+    "options": {
+      "A": "sent out",
+      "B": "went off",
+      "C": "threw out",
+      "D": "took out"
+    },
+    "correctAnswer": "B",
+    "explanation": "Alarm goes off।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_085",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "Which one is the incorrect spelling?",
+    "options": {
+      "A": "deportation",
+      "B": "depriciation",
+      "C": "denunciation",
+      "D": "denomination"
+    },
+    "correctAnswer": "B",
+    "explanation": "শুদ্ধ বানান depreciation।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_086",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "What is the antonym of 'latent'?",
+    "options": {
+      "A": "lurking",
+      "B": "obvious",
+      "C": "hidden",
+      "D": "concealed"
+    },
+    "correctAnswer": "B",
+    "explanation": "Latent-এর বিপরীত obvious।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_087",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "Monir is sitting ______ the desk ______ front of the door.",
+    "options": {
+      "A": "at, in",
+      "B": "in, on",
+      "C": "on, on",
+      "D": "at, at"
+    },
+    "correctAnswer": "A",
+    "explanation": "sit at a desk, in front of।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_088",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "Sleeplessness causes problems with our ______ clock.",
+    "options": {
+      "A": "botanical",
+      "B": "biological",
+      "C": "natural",
+      "D": "rhythmical"
+    },
+    "correctAnswer": "B",
+    "explanation": "Biological clock।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2019_20_089",
+    "year": "2019-2020",
+    "subject": "english",
+    "question": "The person who has committed such an ______ crime must be severely punished.",
+    "options": {
+      "A": "injurious",
+      "B": "abominable",
+      "C": "unworthy",
+      "D": "uncharitable"
+    },
+    "correctAnswer": "B",
+    "explanation": "Abominable = ঘৃণ্য/অতি জঘন্য।",
+    "source": "Dhaka University A (Ka) Unit 2019-2020",
+    "difficulty": "medium",
+    "optionExplanations": {}
   }
 ]
