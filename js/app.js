@@ -1212,16 +1212,25 @@ class MedicalExamApp {
         this.setPreparationRoute(normalizedPath, route.view || route.action);
     }
 
+    triggerAppControl(selector) {
+        const control = document.querySelector(selector);
+        if (!control) return;
+        const inlineHandler = control.getAttribute('onclick');
+        if (inlineHandler) control.removeAttribute('onclick');
+        control.click();
+        if (inlineHandler) control.setAttribute('onclick', inlineHandler);
+    }
+
     activateAppRoute(route) {
         if (!route) return;
         switch (route.action) {
             case 'model-test': this.setupExamQuick('model'); break;
             case 'previous': this.showPreviousYears(); break;
             case 'leaderboard': this.openLeaderboard(); break;
-            case 'notifications': document.getElementById('mat-notifications-nav')?.click(); break;
+            case 'notifications': this.triggerAppControl('#mat-notifications-nav'); break;
             case 'view': this.showView(route.view); break;
             case 'coming-soon': if (typeof window.matShowComingSoon === 'function') window.matShowComingSoon(route.feature); break;
-            case 'feedback': document.querySelector('[data-open-site-feedback]')?.click(); break;
+            case 'feedback': this.triggerAppControl('[data-open-site-feedback]'); break;
             case 'contact':
                 this.showView('home');
                 window.setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
