@@ -195,7 +195,7 @@ class MedicalExamApp {
         const studyYear = preparationParams.get('mat-year');
         const validStudyCategory = ['medical', 'du-ka'].includes(studyCategory);
         if (studyView === 'question-bank') {
-            this.openQuestionBank('view');
+            this.openQuestionBank(preparationPathRoute ? 'history' : 'view');
             if (validStudyCategory) {
                 this.__initialQuestionBankPromise.then(() => {
                     if (!this.questionsLoaded) return;
