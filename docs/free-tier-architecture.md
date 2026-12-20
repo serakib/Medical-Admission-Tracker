@@ -35,19 +35,20 @@ Move Medical Admission Tracker to a near-zero Google Drive/Sheets runtime depend
 7. Keep scheduled jobs idempotent and bounded; monthly cleanup may remove only eligible old activity-log rows, never user profiles, balances, exam attempts or ledgers.
 8. No paid upgrades, no unapproved data deletion, and no secrets in source control or chat.
 
-## Current implementation snapshot
+## Current implementation snapshot (21 December 2026)
 
-- mat-api Edge Function is deployed and its health endpoint has previously returned HTTP 200 with database status ok.
-- Confirmed frontend direct-to-Supabase cutovers currently include public weekly/monthly leaderboard, presence heartbeat and site likes.
-- The deployed Edge Function also contains handler code for registered signup/login, Guest creation, profile/progress, profile updates and exam submission. **Handler code is not proof of a production frontend cutover or safe activation**: the frontend must be checked per action, and these paths depend on mat_students, which was empty in the last audit.
-- The remaining Apps Script dispatcher still exposes profile, search, friend, account settings, promo/admin, deletion, notification-queue and scheduled rank/PB actions. Treat each as legacy until the frontend route, server implementation, data parity and tests are verified together.
-- Other workflows still use the Apps Script compatibility path; do not infer full migration from the three direct routes or from the mere presence of an Edge Function handler.
-- mat_students was empty in the last read-only audit, while operational tables already contained records. Profile/auth/exam/reward cutover is therefore blocked.
-- The Apps Script Drive-to-Supabase bridge exists for a controlled, one-time import but has not completed live source reconciliation. The Apps Script UrlFetch daily quota was exhausted at last report.
-- The current Worker proxy was found to omit the production Pages origin from its CORS allowlist and returns Cache-Control: no-store. Do not route production traffic through it until reviewed and fixed.
-- Cloudflare R2 was not enabled during the last account audit. The encrypted backup workflow is manual-only and has not completed a live upload or restore drill.
+- Production Cloudflare Pages site is reachable; the latest deployment for commit `9e6e6f71d29c460ccf0c6faf2d2baf322fd35868` reached stage `success`.
+- Supabase `mat-api` is deployed at API version `2026.12.21.7`; its health endpoint returned HTTP 200 with database status `ok`.
+- The shared frontend API adapter and Friends integration now route supported core API actions to Supabase. Site Likes also use Supabase directly.
+- Implemented handler families include registration/Guest creation, profile/progress/update, exam submission via `mat_submit_exam`, account settings, Golden Name visibility, streak sync, leaderboard, presence, likes, student search, Friends lifecycle and public profile/note.
+- A handler being present does not prove complete user-facing parity. PB conversion, account/Guest deletion, promo redemption/admin workflows, full notification processing and scheduled rank/PB jobs remain incomplete or require explicit end-to-end verification.
+- The Edge Function does not proxy unsupported actions to Apps Script. It returns HTTP 501 with `FEATURE_NOT_MIGRATED`; the core website API therefore does not wait on the legacy Apps Script service.
+- The previous data audit found `mat_students` empty while some operational tables contained historical rows. No legacy Students/history import has been performed; new views can be empty or contain only new Supabase records until later reconciliation.
+- The Apps Script Drive-to-Supabase bridge remains a controlled migration tool. Its prior UrlFetch daily quota exhaustion means do not repeatedly retry it; historical import is a separate authorized task.
+- Cloudflare Worker proxy is not used by the frontend. Keep it out of the production request path unless CORS, cache and rate-limit behavior are reviewed and measured.
+- R2 was not enabled in the last account audit; encrypted backup workflow remains manual-only and no successful upload/restore drill has been recorded.
 
-For exact action ownership and the current cutover gate, see [backend data mapping](./backend-data-mapping.md).
+For exact action coverage and test boundaries, see [backend action inventory](./backend-action-migration-inventory.md) and [backend data mapping](./backend-data-mapping.md).
 
 ## Migration phases and release gates
 
@@ -72,7 +73,7 @@ Migrate and test profile read/update, signup/login mapping, Guest lifecycle, stu
 
 ### Phase D — incremental frontend cutover
 
-Switch one action family at a time after parity tests pass. Keep legacy fallback for untouched actions. Remove fallback only after static search and runtime telemetry show no remaining caller.
+Keep the Supabase-only core adapter. Complete each unsupported action on Supabase and test it before enabling the feature; do not restore Apps Script fallback. Keep legacy source only for controlled historical-data reconciliation.
 
 ### Phase E — Drive runtime retirement
 
@@ -84,7 +85,7 @@ Enable R2, create a private bucket and bucket-scoped token, configure GitHub Act
 
 ## Definition of done
 
-- No production browser request or scheduled job calls Apps Script or reads Google Sheets.
+- No core Medical API browser request falls back to Apps Script. Separately configured contact/feedback and controlled migration utilities must be audited independently.
 - Supabase is the only source of truth for all mutable MAT records.
 - All existing registered and Guest identities are preserved and reconciled.
 - Exam/reward/PB, rank, friend, notification, promo/admin and deletion workflows pass regression tests.
