@@ -144,6 +144,8 @@ assert.ok(drivePreview.includes('readyToSync: readyToSync'), 'Drive preview must
 assert.ok(drivePreview.includes('MAT_driveSyncValidateRows_'), 'Drive preview must run the same row transformations as the write path.');
 assert.ok(drivePreview.includes('validationErrors:'), 'Drive preview must report row numbers and validation reasons.');
 assert.ok(drivePreview.includes('!invalidStudents && !invalidAdmins && !invalidPremium'), 'Any invalid row must block Drive sync readiness.');
+assert.ok(drivePreview.includes('configurationIssues.length === 0'), 'Missing Supabase URL/key or root-admin email must block sync readiness.');
+assert.ok(drivePreview.includes('configuration: { ready: configurationIssues.length === 0, issues: configurationIssues }'), 'Preview must report configuration readiness without exposing secret values.');
 const driveValidationHarness = runInNewContext(driveBridge + '\n;({ validate: MAT_driveSyncValidateRows_, profile: MAT_driveSyncProfile_, admin: MAT_driveSyncAdmin_, premium: MAT_driveSyncPremium_ })');
 const invalidStudentRows = driveValidationHarness.validate([
   { _rowNumber: 4, UserID: 'u1', AccountType: 'UNKNOWN' },
