@@ -137,6 +137,10 @@ class MedicalExamApp {
                 else this.__initialQuestionBankPromise?.then(restore).catch(error => console.error('Question Bank history restore failed:', error));
                 return;
             }
+            if (routeView === 'home' && state.matPreparationRoute) {
+                this.showView('home');
+                return;
+            }
             if (routeView === 'practice') {
                 this.openPracticeBrowser('history');
                 return;
