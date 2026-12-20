@@ -905,7 +905,8 @@ async function refresh(){
    if(!adminPanelReady)revealAdminManagementButtons();
    await loadAdmin();
   }else{adminAccessConfirmed=false;adminPanelReady=false;revealAdminManagementButtons();const b=$('mat-admin-management-nav'),headerButton=$('mat-admin-management-header-item'),mobileButton=$('mat-admin-management-mobile-item'),dash=$('mat-admin-dashboard');if(b)b.classList.add('hidden');if(headerButton)headerButton.hidden=true;if(mobileButton){mobileButton.hidden=true;mobileButton.setAttribute('aria-hidden','true');}if(dash&&!dash.classList.contains('hidden')){dash.classList.add('hidden');window.dispatchEvent(new CustomEvent('mat:admin-management-close'));}}
- }catch(e){$('mat-promo-public-code').textContent='Public code load হয়নি';$('mat-promo-message').textContent=e.message;}
+  return { success: true };
+ }catch(e){$('mat-promo-public-code').textContent='Public code load হয়নি';$('mat-promo-message').textContent=e.message;return { success: false, error: e.message || 'Promo data could not be loaded' };}
  finally{refreshInFlight=false;if(refreshPending){refreshPending=false;Promise.resolve().then(refresh);}}
 }
 window.addEventListener('student-progress-updated',event=>{const p=event.detail||{};const appProfile=window.app&&window.app.profile||{};const currentId=String(appProfile.userId||appProfile.uid||'');const eventId=String(p.userId||p.uid||p.playerId||'');if(currentId&&eventId===currentId&&p.promoPB!=null&&$('mat-promo-balance'))$('mat-promo-balance').textContent=Number(p.promoPB||0).toLocaleString()+' PB';});
@@ -914,7 +915,7 @@ function mount(){
   if(adminAccessConfirmed)ensureAdminDashboard();
   // Auth events can fire before this deferred script mounts the promo card.
   // Run the initial status check after the card exists; later auth events still refresh it.
-  Promise.resolve().then(refresh);
+  window.MedPromoInitialReady=Promise.resolve().then(refresh);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 window.addEventListener('mat:firebase-auth-ready',()=>{if($('mat-promo-card'))refresh();});
