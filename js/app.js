@@ -381,10 +381,10 @@ class MedicalExamApp {
         const authReadyPromise = this.authStateResolved
             ? Promise.resolve()
             : withTimeout(new Promise(resolve => window.addEventListener('student-auth-state-resolved', resolve, { once: true })), 'Profile data');
-        const runSection = async (section, work) => {
+        const runSection = async (section, work, timeoutMs = 16000) => {
             emitSection(section, 'loading');
             try {
-                const value = await withTimeout(work(), sectionNamesForLoader[section] || section);
+                const value = await withTimeout(work(), sectionNamesForLoader[section] || section, timeoutMs);
                 emitSection(section, value?.__notApplicable ? 'na' : 'ready', value?.message || '');
                 return value;
             } catch (error) {
@@ -403,7 +403,7 @@ class MedicalExamApp {
                 }), 'Account progress service');
             }
             return this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== 'visitor' });
-        }, 28000);
+        }, 45000);
         const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise);
         const leaderboardPromise = runSection('leaderboard', async () => {
             const result = await this.__initialLeaderboardPromise;
@@ -483,7 +483,7 @@ class MedicalExamApp {
                 throw new Error('Feature services not initialized: ' + missingServices.join(', '));
             }
             return true;
-        });
+        }, 24000);
         const sectionResults = await Promise.all([
             dashboardPromise, questionPromise, leaderboardPromise, notificationsPromise,
             redemptionPromise, exchangePromise, profilePromise, modelTestPromise,
