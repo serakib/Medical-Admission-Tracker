@@ -2769,5 +2769,1484 @@
     "source": "Dhaka University A (Ka) Unit 2025-2026",
     "difficulty": "medium",
     "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_001",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "n=2→1 ধাপান্তরে ক্ষুদ্রতম তরঙ্গদৈর্ঘ্যের ফোটন কোনটি উৎপন্ন করে?",
+    "options": {
+      "A": "H",
+      "B": "D",
+      "C": "He",
+      "D": "Li²⁺"
+    },
+    "correctAnswer": "D",
+    "explanation": "হাইড্রোজেন-সদৃশ আয়নে শক্তি Z²-এর সমানুপাতিক; Li²⁺-এর শক্তি সর্বোচ্চ, তাই তরঙ্গদৈর্ঘ্য ক্ষুদ্রতম।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_002",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "পোস্ট অফিস বক্সের P,Q,R বাহুতে যথাক্রমে 1000 Ω, 10 Ω, 2000 Ω প্লাগ উঠালে S বাহুতে সমান্তরালে যুক্ত একই ধাতুর 1.0 m দৈর্ঘ্য ও 1×10⁻⁶ m² প্রস্থচ্ছেদের দুটি তারে গ্যালভানোমিটার শূন্য বিক্ষেপ দেয়। আপেক্ষিক রোধ কত?",
+    "options": {
+      "A": "20×10⁻⁶ Ω·m",
+      "B": "40×10⁻⁶ Ω·m",
+      "C": "20×10⁶ Ω·m",
+      "D": "40×10⁶ Ω·m"
+    },
+    "correctAnswer": "B",
+    "explanation": "S=QR/P=20 Ω; দুটি সমান তারের প্রতিটির রোধ 40 Ω। ρ=RA/L=40×10⁻⁶ Ω·m।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_003",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "একটি আদর্শ গ্যাসের চাপ দ্বিগুণ করা হয় এবং গ্যাস কর্তৃক ত্যাগকৃত তাপ এর উপর কৃত কাজের সমান। আয়তনের কী হবে?",
+    "options": {
+      "A": "দ্বিগুণ হবে",
+      "B": "অর্ধেক হবে",
+      "C": "অপরিবর্তিত থাকবে",
+      "D": "আরও তথ্য প্রয়োজন"
+    },
+    "correctAnswer": "B",
+    "explanation": "ত্যাগকৃত তাপ ও কৃত কাজ সমান হলে ΔU=0; তাপমাত্রা স্থির, PV ধ্রুব। চাপ দ্বিগুণ হলে আয়তন অর্ধেক।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_004",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "পৃথিবীর পৃষ্ঠ থেকে বস্তু উল্লম্বভাবে নিক্ষেপ করে সর্বোচ্চ r_m উচ্চতায় উঠলে আদিবেগ কত? পৃথিবীর ব্যাসার্ধ R_E ও ভর M_E।",
+    "options": {
+      "A": "√[2GM_E(1/R_E−1/(R_E+r_m))]",
+      "B": "√[2GM_E(1/R_E+1/(R_E+r_m))]",
+      "C": "√[2g(R_E+r_m)]",
+      "D": "√[2GM_E(1/(R_E+r_m)−1/R_E)]"
+    },
+    "correctAnswer": "A",
+    "explanation": "শক্তি সংরক্ষণ থেকে ½mv²−GM_E m/R_E=−GM_E m/(R_E+r_m); সেখান থেকে প্রদত্ত মান।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_005",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "একটি বুলেট সোজা উপরে নিক্ষেপের 10 s পর প্রারম্ভিক বিন্দুতে ফিরে আসে। বায়ুর বাধা উপেক্ষা করলে চূড়ান্ত গতিবেগের মান কত?",
+    "options": {
+      "A": "9.8 m/s",
+      "B": "25.0 m/s",
+      "C": "49.0 m/s",
+      "D": "98.0 m/s"
+    },
+    "correctAnswer": "C",
+    "explanation": "উঠতে সময় 5 s; আদিবেগ=9.8×5=49 m/s। ফিরে আসার সময় গতিবেগের মানও 49 m/s।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_006",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "একটি প্রোটনের গতিশক্তি মোট শক্তির 75%। দ্রুতি কত?",
+    "options": {
+      "A": "(√15/4)c",
+      "B": "(3/4)c",
+      "C": "(9/16)c",
+      "D": "(15/16)c"
+    },
+    "correctAnswer": "A",
+    "explanation": "স্থির শক্তি মোট শক্তির 25%, তাই γ=4; v=c√(1−1/16)=(√15/4)c।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_007",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "2-input XOR গেটের ক্ষেত্রে কোন বিবৃতিটি সত্য?",
+    "options": {
+      "A": "উভয় ইনপুট 1 হলে আউটপুট 1",
+      "B": "উভয় ইনপুট 0 হলে আউটপুট 1",
+      "C": "ইনপুট ভিন্ন হলে আউটপুট 1",
+      "D": "ইনপুট ভিন্ন হলে আউটপুট 0"
+    },
+    "correctAnswer": "C",
+    "explanation": "XOR গেটের দুই ইনপুট ভিন্ন হলেই আউটপুট 1 হয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_008",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "একটি তাপগতীয় সিস্টেমকে দুটি ভিন্ন পথে A থেকে B-তে নেওয়া হয়। তাপ শোষণ Q₁,Q₂ এবং সিস্টেম কর্তৃক কৃত কাজ W₁,W₂ হলে কোনটি সত্য?",
+    "options": {
+      "A": "Q₁=Q₂",
+      "B": "W₁=W₂",
+      "C": "Q₁+W₁=Q₂+W₂",
+      "D": "Q₁−W₁=Q₂−W₂"
+    },
+    "correctAnswer": "D",
+    "explanation": "ΔU=Q−W অবস্থা-অপেক্ষক; তাই দুই পথেই Q−W সমান।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_009",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "A=6î−8ĵ, B=−8î+3ĵ, C=26î+19ĵ। aA+bB+C=0 হলে a,b কত?",
+    "options": {
+      "A": "a=7,b=5",
+      "B": "a=5,b=7",
+      "C": "a=5,b=8",
+      "D": "a=3,b=7"
+    },
+    "correctAnswer": "B",
+    "explanation": "6a−8b+26=0 এবং −8a+3b+19=0 সমাধানে a=5,b=7।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_010",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "গ্রেটিং, উৎস ও পর্দা 1.33 প্রতিসরাঙ্কের তরলে নিমজ্জিত করলে পর্দার আলোর ডোরাগুলোর কী হবে?",
+    "options": {
+      "A": "অপরিবর্তিত",
+      "B": "ছড়িয়ে যায়",
+      "C": "কাছাকাছি আসে",
+      "D": "এক পাশে সরে যায়"
+    },
+    "correctAnswer": "C",
+    "explanation": "তরলে তরঙ্গদৈর্ঘ্য λ/1.33 হয়; অপবর্তন কোণ কমে, ডোরাগুলো কাছাকাছি আসে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_011",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "x=e⁻²ᵗ, y=2cos3t, z=2sin2t দ্বারা বর্ণিত পথে t=0-তে বেগ কত?",
+    "options": {
+      "A": "−2î+4k̂",
+      "B": "−2î−6ĵ+4k̂",
+      "C": "−î+2ĵ",
+      "D": "2î+6ĵ+4k̂"
+    },
+    "correctAnswer": "A",
+    "explanation": "t=0-তে dx/dt=−2, dy/dt=0, dz/dt=4; তাই v=−2î+4k̂।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_012",
+    "year": "2024-2025",
+    "subject": "physics",
+    "question": "1.1 m দৈর্ঘ্য ও 2.0 cm ব্যাসের আনুভূমিক রডের এক প্রান্ত দেয়ালে আটকানো। অপর প্রান্তে 31.4 kg ভর ঝোলালে কৌণিক বিকৃতি 0.01 rad। দৃঢ়তার গুণাঙ্ক কত? (g=10 m/s²)",
+    "options": {
+      "A": "0.25 MPa",
+      "B": "0.025 GPa",
+      "C": "1.0 MPa",
+      "D": "0.1 GPa"
+    },
+    "correctAnswer": "D",
+    "explanation": "টর্ক ও বৃত্তাকার প্রস্থচ্ছেদের মেরু জড়তার ভ্রামক ব্যবহার করলে দৃঢ়তার গুণাঙ্ক 10⁸ Pa=0.1 GPa।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_013",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "সমুদ্রপৃষ্ঠ থেকে 15–50 km পর্যন্ত বায়ুমণ্ডলের স্তর কোনটি?",
+    "options": {
+      "A": "তাপমণ্ডল",
+      "B": "মেসোমণ্ডল",
+      "C": "স্ট্র্যাটোমণ্ডল",
+      "D": "ট্রপোমণ্ডল"
+    },
+    "correctAnswer": "C",
+    "explanation": "ট্রপোমণ্ডলের উপরে প্রায় 15–50 km পর্যন্ত স্ট্র্যাটোমণ্ডল; এখানে ওজোন স্তর রয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_014",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "নির্দেশকের pK_In=9.3 হলে কোন টাইট্রেশনের জন্য এটি সর্বোত্তম?",
+    "options": {
+      "A": "HCl+NH₄OH",
+      "B": "HCOOH+NaOH",
+      "C": "CH₃COOH+NH₄OH",
+      "D": "HCOOH+Na₂CO₃"
+    },
+    "correctAnswer": "B",
+    "explanation": "pK_In=9.3 ক্ষারীয় সমতুল্য বিন্দুর দুর্বল এসিড-তীব্র ক্ষার টাইট্রেশনে উপযোগী।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_015",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "নিচের কোন অণুটির সামগ্রিক ডাইপোল সর্বাধিক?",
+    "options": {
+      "A": "Br₂C=CBr₂",
+      "B": "COCl₂",
+      "C": "HCHO",
+      "D": "BF₃"
+    },
+    "correctAnswer": "C",
+    "explanation": "Br₂C=CBr₂ ও BF₃ প্রতিসম; COCl₂-তে ডাইপোল আংশিক বিপরীতমুখী। HCHO-এর ডাইপোল সর্বাধিক।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_016",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "কোন যৌগটি জলীয় ব্রোমিন দ্রবণের সাথে বিক্রিয়া করে না?",
+    "options": {
+      "A": "CH₃CH=CH₂",
+      "B": "C₆H₅OH",
+      "C": "C₆H₅NH₂",
+      "D": "C₆H₅CH₃"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রোপিন যুত বিক্রিয়া এবং ফেনল ও অ্যানিলিন প্রতিস্থাপন বিক্রিয়া দেয়; টলুইন ব্রোমিন পানির সাথে বিক্রিয়া করে না।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_017",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "Zn(s)|Zn²⁺(aq)||Fe³⁺(aq),Fe²⁺(aq)|Pt(s) সেলের বিভব প্রমাণ সেল বিভবের চেয়ে বেশি হবে কোন অবস্থায়? (অন্যান্য আয়ন 1 M)",
+    "options": {
+      "A": "[Zn²⁺]=1.0 M",
+      "B": "[Zn²⁺]=1.1 M",
+      "C": "[Fe³⁺]=1.1 M",
+      "D": "[Fe²⁺]=1.1 M"
+    },
+    "correctAnswer": "C",
+    "explanation": "নার্নস্ট সমীকরণে Fe³⁺ বাড়ালে বিক্রিয়া ভাগফল Q কমে, ফলে E>E°।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_018",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "(NH₄)₂CO₃→2NH₃+CO₂+H₂O বিক্রিয়ায় CO₃²⁻ কী হিসেবে কাজ করে?",
+    "options": {
+      "A": "জারক",
+      "B": "বিজারক",
+      "C": "এসিড",
+      "D": "ক্ষার"
+    },
+    "correctAnswer": "D",
+    "explanation": "CO₃²⁻, NH₄⁺ থেকে প্রোটন গ্রহণ করে; তাই ব্রনস্টেড ক্ষারক।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_019",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "কোন যৌগটি সবচেয়ে বেশি অ্যাসিডিক?",
+    "options": {
+      "A": "CH≡CH",
+      "B": "CH₂=CH₂",
+      "C": "C₆H₆",
+      "D": "CH₄"
+    },
+    "correctAnswer": "A",
+    "explanation": "sp কার্বনে s-বৈশিষ্ট্য 50%; তাই অ্যাসিটিলিনের হাইড্রোজেন সবচেয়ে অম্লীয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_020",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "হাইড্রাজিন (N₂H₄) অণুতে ∠HNH বন্ধন কোণ কত?",
+    "options": {
+      "A": "105°",
+      "B": "107°",
+      "C": "109.5°",
+      "D": "120°"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রতিটি N sp³ সংকরিত ও একটি নিঃসঙ্গ জোড়যুক্ত; বন্ধন কোণ প্রায় 107°।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_021",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "CH₃CONH₂+Br₂+4KOH→CH₃NH₂+2KBr+K₂CO₃+2H₂O বিক্রিয়াটির নাম কী?",
+    "options": {
+      "A": "হফম্যান ক্ষুদ্রাংশকরণ",
+      "B": "স্যান্ডমেয়ার বিক্রিয়া",
+      "C": "উর্টজ-ফিটিগ বিক্রিয়া",
+      "D": "ক্লিমেনসেন বিজারণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "অ্যামাইড থেকে এক কার্বন কম প্রাইমারি অ্যামিন উৎপন্ন হয়; এটি হফম্যান ক্ষুদ্রাংশকরণ।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_022",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "সর্বনিম্ন কত কার্বনের অ্যালকিন আলোক সমাণুতা প্রদর্শন করে?",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "4"
+    },
+    "correctAnswer": "B",
+    "explanation": "৩-মিথাইল-১-পেন্টিনে কাইরাল কার্বন থাকে; এতে ৬টি কার্বন।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_023",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "কোন যৌগটি টোটোমারিজম দেখায়?",
+    "options": {
+      "A": "CH₃COCH₃",
+      "B": "CH₃CH₂CH₂OH",
+      "C": "CH₃CH=CH₂",
+      "D": "CH₃CH₂COOH"
+    },
+    "correctAnswer": "A",
+    "explanation": "অ্যাসিটোনে α-হাইড্রোজেন থাকায় কিটো-ইনল টোটোমারিজম ঘটে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_024",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "নির্দিষ্ট আয়তনের প্রমাণ দ্রবণ তৈরিতে কোনটি ব্যবহৃত হয়?",
+    "options": {
+      "A": "ব্যুরেট",
+      "B": "পিপেট",
+      "C": "মেজারিং সিলিন্ডার",
+      "D": "আয়তনিক ফ্লাস্ক"
+    },
+    "correctAnswer": "D",
+    "explanation": "নির্দিষ্ট আয়তনের প্রমাণ দ্রবণ তৈরিতে আয়তনিক ফ্লাস্ক ব্যবহৃত হয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_025",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "কোন আয়নটিতে শুধুমাত্র একটি নিঃসঙ্গ ইলেকট্রন জোড় আছে?",
+    "options": {
+      "A": "CH₃⁺",
+      "B": "CH₃⁻",
+      "C": "NH₂⁻",
+      "D": "NH₄⁺"
+    },
+    "correctAnswer": "B",
+    "explanation": "CH₃⁻-এ কার্বনে একটি নিঃসঙ্গ জোড়; NH₂⁻-এ দুটি এবং CH₃⁺, NH₄⁺-এ নেই।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_026",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "কোন d-অরবিটালগুলোর লোব অক্ষ বরাবর অবস্থিত?",
+    "options": {
+      "A": "d(x²−y²), d(z²)",
+      "B": "d(xy), d(z²)",
+      "C": "d(yz), d(x²−y²)",
+      "D": "d(xy), d(xz)"
+    },
+    "correctAnswer": "A",
+    "explanation": "d(x²−y²) ও d(z²)-এর লোব অক্ষ বরাবর; অন্যগুলো অক্ষের মাঝখানে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_027",
+    "year": "2024-2025",
+    "subject": "chemistry",
+    "question": "একই তাপমাত্রা ও চাপে কোন গ্যাসের 1.0 g সবচেয়ে বেশি আয়তন দখল করে?",
+    "options": {
+      "A": "N₂",
+      "B": "O₂",
+      "C": "NH₃",
+      "D": "Ar"
+    },
+    "correctAnswer": "C",
+    "explanation": "সমান ভরে আণবিক ভর কম হলে মোল বেশি; NH₃-এর আণবিক ভর সর্বনিম্ন।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_028",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "lim(x→0) ln(1+x)/x = ?",
+    "options": {
+      "A": "0",
+      "B": "1/2",
+      "C": "−1",
+      "D": "1"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রমিত সীমা; ln(1+x)≈x, তাই মান 1।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_029",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "ছাদ থেকে মুক্তভাবে পড়ন্ত বস্তু 5 s-এ মাটিতে পড়ে। ভবনের উচ্চতা কত? (g=9.8 m/s²)",
+    "options": {
+      "A": "245 m",
+      "B": "24.5 m",
+      "C": "122.5 m",
+      "D": "150.5 m"
+    },
+    "correctAnswer": "C",
+    "explanation": "h=½gt²=½×9.8×25=122.5 m।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_030",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "f(x)=√(1−√x) হলে df/dx কত?",
+    "options": {
+      "A": "1/[4√x√(1−√x)]",
+      "B": "−1/[2√x√(1−√x)]",
+      "C": "1/[2√x√(1−√x)]",
+      "D": "−1/[4√x√(1−√x)]"
+    },
+    "correctAnswer": "D",
+    "explanation": "শৃঙ্খল নিয়মে df/dx=−1/[4√x√(1−√x)]।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_031",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "নির্ণায়ক |bc ca ab; 1/a 1/b 1/c; a b c| এর মান কত?",
+    "options": {
+      "A": "1",
+      "B": "0",
+      "C": "1/2",
+      "D": "abc"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রথম সারি=abc×দ্বিতীয় সারি; সারি দুটি সমানুপাতিক, তাই নির্ণায়ক 0।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_032",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "ω³=1 হলে (1+ω−ω²)(ω+ω²−1)(ω²+1−ω)= কত?",
+    "options": {
+      "A": "0",
+      "B": "4",
+      "C": "−8",
+      "D": "1"
+    },
+    "correctAnswer": "C",
+    "explanation": "1+ω+ω²=0 থেকে গুণনীয়কগুলো −2ω², −2ω, −2; গুণফল −8ω³=−8।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_033",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "9x²+25y²=225 কনিকের নিয়ামকদ্বয়ের মধ্যবর্তী দূরত্ব কত?",
+    "options": {
+      "A": "25/2",
+      "B": "25",
+      "C": "15/2",
+      "D": "5"
+    },
+    "correctAnswer": "A",
+    "explanation": "x²/25+y²/9=1; a=5,e=4/5। দূরত্ব=2a/e=25/2।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_034",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "3x+7y=21 এবং ax−3by+6=0 একই সরলরেখা হলে a,b কত?",
+    "options": {
+      "A": "a=1,b=2",
+      "B": "a=−3/7,b=2/3",
+      "C": "a=0,b=1",
+      "D": "a=1/2,b=4"
+    },
+    "correctAnswer": "B",
+    "explanation": "সহগগুলোর অনুপাত সমান করলে a=−3/7,b=2/3।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_035",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "x²+3x−4=0-এর মূল a,b হলে 1/a+1/b+ab কত?",
+    "options": {
+      "A": "−12/5",
+      "B": "13/4",
+      "C": "12/5",
+      "D": "−13/4"
+    },
+    "correctAnswer": "D",
+    "explanation": "a+b=−3, ab=−4; (a+b)/ab+ab=3/4−4=−13/4।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_036",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "sec⁻¹x=cosec⁻¹y হলে কোনটি সত্য?",
+    "options": {
+      "A": "x²+y²=1",
+      "B": "1/x²+1/y²=1",
+      "C": "1/x+1/y=π/2",
+      "D": "x+y=π/2"
+    },
+    "correctAnswer": "B",
+    "explanation": "উভয়কে θ ধরলে x=secθ,y=cosecθ; cos²θ+sin²θ=1।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_037",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "∫₀⁵f(x)dx=4 হলে ∫₋₁⁴f(x+1)dx কত?",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "4",
+      "D": "9"
+    },
+    "correctAnswer": "C",
+    "explanation": "t=x+1 বসালে সীমা 0 থেকে 5 হয়; মান 4।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_038",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "y=2x−x² এবং x-অক্ষ দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+    "options": {
+      "A": "4/3",
+      "B": "2/3",
+      "C": "8/3",
+      "D": "1"
+    },
+    "correctAnswer": "A",
+    "explanation": "ছেদবিন্দু x=0,2; ∫₀²(2x−x²)dx=4/3।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_039",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "x²+y²−4x−6y+c=0 বৃত্তটি x-অক্ষকে স্পর্শ করলে c কত?",
+    "options": {
+      "A": "0",
+      "B": "4",
+      "C": "1",
+      "D": "12"
+    },
+    "correctAnswer": "B",
+    "explanation": "কেন্দ্র (2,3), ব্যাসার্ধ 3; 4+9−c=9, তাই c=4।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_040",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "√14 এককের দুটি সমান বল 120° কোণে কাজ করলে লব্ধির মান কত?",
+    "options": {
+      "A": "2√14",
+      "B": "4√14",
+      "C": "√14",
+      "D": "12√14"
+    },
+    "correctAnswer": "C",
+    "explanation": "R=2P cos60°=P=√14।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_041",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "ত্রিভুজের বাহু a,b,c যথাক্রমে 3,5,7 হলে ∠C কত?",
+    "options": {
+      "A": "120°",
+      "B": "cos⁻¹(11/14)",
+      "C": "cos⁻¹(13/14)",
+      "D": "sin⁻¹(11/14)"
+    },
+    "correctAnswer": "A",
+    "explanation": "cosC=(3²+5²−7²)/(2·3·5)=−1/2; C=120°।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_042",
+    "year": "2024-2025",
+    "subject": "higher_math",
+    "question": "f(x)=1/√(4−x²) ফাংশনের ডোমেন কোনটি?",
+    "options": {
+      "A": "−2≤x≤2",
+      "B": "−2<x<2",
+      "C": "0≤x≤2",
+      "D": "−2≤x≤0"
+    },
+    "correctAnswer": "B",
+    "explanation": "হর শূন্য হতে পারে না এবং 4−x²>0; তাই −2<x<2।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_043",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "মানবদেহের ‘রবিন হুড’ বলা হয় কাকে?",
+    "options": {
+      "A": "গ্লুকাগন",
+      "B": "ইনসুলিন",
+      "C": "হিমোগ্লোবিন",
+      "D": "সিক্রেটিন"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রকাশিত সমাধান অনুযায়ী হিমোগ্লোবিন ফুসফুস থেকে অক্সিজেন টিস্যুতে পৌঁছে দেয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_044",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "হেপাটাইটিস নির্ণয়ে কোন পরীক্ষা করা হয়?",
+    "options": {
+      "A": "HBsAg",
+      "B": "প্লাটিলেট",
+      "C": "অ্যান্টিবডি",
+      "D": "সবগুলোই"
+    },
+    "correctAnswer": "A",
+    "explanation": "হেপাটাইটিস B শনাক্তকরণে HBsAg পরীক্ষা করা হয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_045",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "নিচের কোনটি অমেরুদণ্ডী প্রাণীর রেচন অঙ্গ নয়?",
+    "options": {
+      "A": "মালপিজিয়ান নালিকা",
+      "B": "মালপিজিয়ান বডি",
+      "C": "নেফ্রিডিয়াম",
+      "D": "ইউরেট কোষ"
+    },
+    "correctAnswer": "B",
+    "explanation": "মালপিজিয়ান বডি মেরুদণ্ডীদের বৃক্কের নেফ্রনের অংশ।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_046",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "সর্বমুখ পরাগধানী কোন পরিবারে দেখা যায়?",
+    "options": {
+      "A": "সাইপেরাসি",
+      "B": "মালভাসি",
+      "C": "পোয়াসি",
+      "D": "ফেবাসি"
+    },
+    "correctAnswer": "C",
+    "explanation": "পোয়াসি বা ঘাস পরিবারে পরাগধানী versatile বা সর্বমুখ।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_047",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "রুই মাছের বায়ুথলির সাথে কোনটি সম্পর্কিত নয়?",
+    "options": {
+      "A": "ওয়েবেরিয়ান অসিক্যাল",
+      "B": "নিউম্যাটিক নালি",
+      "C": "রেটি মিরাবাইল",
+      "D": "পার্শ্বরেখা নালি"
+    },
+    "correctAnswer": "D",
+    "explanation": "পার্শ্বরেখা নালি সংবেদী তন্ত্রের অংশ, বায়ুথলির নয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_048",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "গাঠনিক, প্রোমোটর, অপারেটর ও রেগুলেটর জিনকে একত্রে কী বলে?",
+    "options": {
+      "A": "মিউটন",
+      "B": "লিংকড জিন",
+      "C": "অপেরন",
+      "D": "লিথাল জিন"
+    },
+    "correctAnswer": "C",
+    "explanation": "একসাথে নিয়ন্ত্রিত জিন-সমষ্টিকে অপেরন বলে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_049",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "বর্ণান্ধ পুরুষ ও স্বাভাবিক মহিলার বিয়েতে সন্তানদের কী হবে?",
+    "options": {
+      "A": "পুত্র বর্ণান্ধ",
+      "B": "পুত্র 50% বর্ণান্ধ",
+      "C": "পুত্র-কন্যা উভয়েই স্বাভাবিক দৃষ্টিসম্পন্ন",
+      "D": "কন্যা বর্ণান্ধ বাহক"
+    },
+    "correctAnswer": "D",
+    "explanation": "বাবার X ক্রোমোসোম কন্যা পায়; সব কন্যা বাহক, পুত্ররা স্বাভাবিক (মা স্বাভাবিক ও বাহক নন ধরে)।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_050",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "কোন গ্রুপের উদ্ভিদসমূহ উভচর?",
+    "options": {
+      "A": "ব্রায়োফাইটা",
+      "B": "টেরিডোফাইটা",
+      "C": "জিমনোস্পার্ম",
+      "D": "সবগুলো"
+    },
+    "correctAnswer": "A",
+    "explanation": "ব্রায়োফাইট স্থলে জন্মালেও নিষেকের জন্য পানি প্রয়োজন; তাই উদ্ভিদজগতের উভচর।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_051",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "ভুট্টাকে খরা-প্রতিরোধী করতে কোন জিন ব্যবহার করা হয়?",
+    "options": {
+      "A": "Cry1Ac",
+      "B": "PDH45",
+      "C": "AtNHX1",
+      "D": "cspB"
+    },
+    "correctAnswer": "D",
+    "explanation": "ব্যাকটেরিয়ার cspB জিন দিয়ে খরা-সহিষ্ণু ভুট্টা MON 87460 তৈরি হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_052",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "গ্লাইকোলাইসিসে একমুখী বিক্রিয়ার সংখ্যা কত?",
+    "options": {
+      "A": "দুটি",
+      "B": "তিনটি",
+      "C": "চারটি",
+      "D": "ছয়টি"
+    },
+    "correctAnswer": "B",
+    "explanation": "হেক্সোকাইনেজ, ফসফোফ্রুক্টোকাইনেজ ও পাইরুভেট কাইনেজের ধাপ তিনটি একমুখী।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_053",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "সারফেকট্যান্ট কোথায় পাওয়া যায়?",
+    "options": {
+      "A": "অ্যালভিওলাসে",
+      "B": "ব্রঙ্কাসে",
+      "C": "ট্রাকিয়ায়",
+      "D": "নাসারন্ধ্রে"
+    },
+    "correctAnswer": "A",
+    "explanation": "অ্যালভিওলাসের কোষ সারফেকট্যান্ট নিঃসরণ করে; এটি পৃষ্ঠটান কমায়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_054",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "বিশ্বের সর্বোচ্চ উদ্ভিদ কোনটি?",
+    "options": {
+      "A": "Shorea faguetiana",
+      "B": "Sequoia sempervirens",
+      "C": "Eucalyptus",
+      "D": "Swietenia floribunda"
+    },
+    "correctAnswer": "B",
+    "explanation": "ক্যালিফোর্নিয়ার রেডউড Sequoia sempervirens সবচেয়ে উঁচু উদ্ভিদ।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_055",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "কোন প্রাণীর জীবনচক্রে প্রতীপ রূপান্তর দেখা যায়?",
+    "options": {
+      "A": "ইউরোকর্ডেট",
+      "B": "সেফালোকর্ডেট",
+      "C": "স্তন্যপায়ী",
+      "D": "উভচর"
+    },
+    "correctAnswer": "A",
+    "explanation": "Herdmania-র মতো ইউরোকর্ডেটে লার্ভার কিছু উন্নত বৈশিষ্ট্য পূর্ণাঙ্গে হারায়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_056",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "বাংলাদেশে কোন GMO ফসল সরকার অনুমোদন দিয়েছে?",
+    "options": {
+      "A": "Bt Maize",
+      "B": "Bt Brinjal",
+      "C": "Bt Cotton",
+      "D": "Bt Corn"
+    },
+    "correctAnswer": "B",
+    "explanation": "বাংলাদেশ সরকার ২০১৩ সালে Bt বেগুন চাষের অনুমোদন দেয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_057",
+    "year": "2024-2025",
+    "subject": "biology",
+    "question": "উইসাং নালি মানবদেহের কোন অঙ্গে পাওয়া যায়?",
+    "options": {
+      "A": "কোলন",
+      "B": "যকৃত",
+      "C": "অগ্ন্যাশয়",
+      "D": "ফুসফুস"
+    },
+    "correctAnswer": "C",
+    "explanation": "উইসাং নালি অগ্ন্যাশয়ের প্রধান নালি; অগ্ন্যাশয় রস ডিওডেনামে বহন করে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_058",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘মানব-কল্যাণ’ প্রবন্ধ অনুসারে মানব-কল্যাণের পথে প্রধান অন্তরায় কী?",
+    "options": {
+      "A": "রাষ্ট্র, জাতি, সম্প্রদায় ও গোষ্ঠীগত চেতনা",
+      "B": "দুস্থ, অবহেলিত, বাস্তুহারা, স্বদেশ-বিতাড়িত মানুষ",
+      "C": "অনুগ্রহকারী ও অনুগৃহীতের ব্যবধান",
+      "D": "মুক্ত বিচারবুদ্ধির অভাব"
+    },
+    "correctAnswer": "A",
+    "explanation": "আবুল ফজলের ‘মানব-কল্যাণ’ প্রবন্ধে রাষ্ট্র, জাতি, সম্প্রদায় ও গোষ্ঠীগত চেতনাকে প্রধান অন্তরায় বলা হয়েছে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_059",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘তাঁর পিঠে রক্তজবার মতো ক্ষত ছিল’, কারণ—",
+    "options": {
+      "A": "তিনি কিংবদন্তীর কথা বলতেন",
+      "B": "তিনি অরণ্য ও শ্বাপদের কথা বলতেন",
+      "C": "তাঁর করতলে পলিমাটির সৌরভ ছিল",
+      "D": "তিনি ক্রীতদাস ছিলেন"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘আমি কিংবদন্তীর কথা বলছি’ কবিতায় তিনি ক্রীতদাস ছিলেন বলে পিঠে ক্ষত ছিল।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_060",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘Footnote’ পরিভাষার বাংলা প্রতিশব্দ কোনটি?",
+    "options": {
+      "A": "পত্রবাহক",
+      "B": "পাদটীকা",
+      "C": "পদলেহন",
+      "D": "পদচিহ্ন"
+    },
+    "correctAnswer": "B",
+    "explanation": "Footnote-এর বাংলা প্রতিশব্দ পাদটীকা।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_061",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "প্রমিত বাংলায় তাড়নজাত ধ্বনি কয়টি?",
+    "options": {
+      "A": "২টি",
+      "B": "৩টি",
+      "C": "৪টি",
+      "D": "৫টি"
+    },
+    "correctAnswer": "A",
+    "explanation": "ড় ও ঢ়—এ দুটি তাড়নজাত ধ্বনি।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_062",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "কোন শব্দটি উপসর্গ যোগে গঠিত নয়?",
+    "options": {
+      "A": "উপদ্বীপ",
+      "B": "নাচার",
+      "C": "বেকার",
+      "D": "পঙ্কজ"
+    },
+    "correctAnswer": "D",
+    "explanation": "পঙ্কজ অর্থ পঙ্কে জন্মে যা; এটি উপপদ তৎপুরুষ সমাসে গঠিত।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_063",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘আমার পথ’ প্রবন্ধ অনুসারে সত্যকে কিসের মধ্যে পাওয়া যায়?",
+    "options": {
+      "A": "পরিশ্রমের",
+      "B": "সাধনার",
+      "C": "ভুলের",
+      "D": "চেষ্টার"
+    },
+    "correctAnswer": "C",
+    "explanation": "নজরুলের বক্তব্য: ভুলের মধ্য দিয়ে গিয়েই সত্যকে পাওয়া যায়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_064",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘খাস তালুকের প্রজা’ প্রবাদটির অর্থ কী?",
+    "options": {
+      "A": "খুব অনুগত ব্যক্তি",
+      "B": "সৎ ব্যক্তি",
+      "C": "তোষামোদকারী",
+      "D": "নিঃস্ব ব্যক্তি"
+    },
+    "correctAnswer": "A",
+    "explanation": "‘খাস তালুকের প্রজা’ অর্থ একান্ত অনুগত ব্যক্তি।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_065",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "নিচের কোনটি ‘অ’ ধ্বনির সংবৃত উচ্চারণ নয়?",
+    "options": {
+      "A": "প্রতিভা",
+      "B": "অটল",
+      "C": "প্রত্যয়",
+      "D": "অতীত"
+    },
+    "correctAnswer": "B",
+    "explanation": "‘অটল’-এর ‘অ’ বিবৃত; অন্যগুলোর ‘অ’ সংবৃত উচ্চারিত হয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_066",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "আভিধানিক ক্রমে সাজানো শব্দগুচ্ছ কোনটি?",
+    "options": {
+      "A": "তাল, তমাল, তেঁতুল",
+      "B": "দেশ, দ্বেষ, দোকান",
+      "C": "বাতাস, বাতায়ন, বিদ্যুৎ",
+      "D": "লিখন, লিপি, লেখক"
+    },
+    "correctAnswer": "D",
+    "explanation": "বর্ণ ও কারচিহ্নের আভিধানিক ক্রমে ‘লিখন, লিপি, লেখক’ সঠিক।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_067",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "নিচের কোন শব্দজোড় বিপরীতার্থক?",
+    "options": {
+      "A": "নিরত-বিরত",
+      "B": "নিথর-নিস্পন্দ",
+      "C": "তট-তীর",
+      "D": "বিরাগ-অবজ্ঞা"
+    },
+    "correctAnswer": "A",
+    "explanation": "নিরত অর্থ নিযুক্ত; এর বিপরীত বিরত।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_068",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘জিলাপি’ কোন ভাষা থেকে আগত শব্দ?",
+    "options": {
+      "A": "ফরাসি",
+      "B": "তুর্কি",
+      "C": "হিন্দি",
+      "D": "জাপানি"
+    },
+    "correctAnswer": "C",
+    "explanation": "বাংলা ব্যাকরণে জিলাপি হিন্দি থেকে আগত শব্দ হিসেবে তালিকাভুক্ত।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_069",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘শোনেন, মিলিটারি যাদের ধরে, মিছেমিছি ধরে না’—‘রেইনকোট’ গল্পে উক্তিটি কার?",
+    "options": {
+      "A": "আকবর সাজিদ",
+      "B": "আবদুস সাত্তার মৃধা",
+      "C": "নুরুল হুদা",
+      "D": "আফাজ আহমদ"
+    },
+    "correctAnswer": "D",
+    "explanation": "আখতারুজ্জামান ইলিয়াসের ‘রেইনকোট’ গল্পে উক্তিটি আফাজ আহমদের।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_070",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "শুদ্ধ বানানগুচ্ছ কোনটি?",
+    "options": {
+      "A": "লবন, জিলাপী",
+      "B": "রানী, দাসি",
+      "C": "নিশ্বাস, শিরশ্ছেদ",
+      "D": "ব্যবসা, ব্যাক্তি"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘নিশ্বাস’ ও ‘শিরশ্ছেদ’ শুদ্ধ বানান।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_071",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘ফেব্রুয়ারি ১৯৬৯’ কবিতায় ‘কমলবন’ কিসের প্রতীক?",
+    "options": {
+      "A": "গণ-অভ্যুত্থান",
+      "B": "মানবিকতা",
+      "C": "মাতৃভাষা",
+      "D": "প্রকৃতি"
+    },
+    "correctAnswer": "B",
+    "explanation": "কবিতায় কমলবন মানবিকতার প্রতীক হিসেবে ব্যবহৃত।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_072",
+    "year": "2024-2025",
+    "subject": "bangla",
+    "question": "‘এক থেকে শুরু করে ক্রমাগত’ বাক্যের সংক্ষিপ্ত রূপ কী?",
+    "options": {
+      "A": "একাধিক্রমে",
+      "B": "একাহারে",
+      "C": "একাদিক্রমে",
+      "D": "একের পর এক"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘এক থেকে শুরু করে ক্রমাগত’ অর্থ একাদিক্রমে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_073",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "By next month, Shraboni ______ in the bank for five years.",
+    "options": {
+      "A": "may work",
+      "B": "has worked",
+      "C": "will have worked",
+      "D": "works"
+    },
+    "correctAnswer": "C",
+    "explanation": "‘By next month’ ও সময়কাল বোঝাতে future perfect: will have worked।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_074",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "Which one is correct?",
+    "options": {
+      "A": "I am to blame for the lapses.",
+      "B": "I is to blame for the lapses.",
+      "C": "It is me who is to blame.",
+      "D": "It is me who am to blame."
+    },
+    "correctAnswer": "A",
+    "explanation": "‘I’ subject-এর সঙ্গে ‘am’ ব্যবহৃত হয়; বাক্যটি সঠিক।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_075",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "I cannot be subservient ______ him.",
+    "options": {
+      "A": "on",
+      "B": "by",
+      "C": "over",
+      "D": "to"
+    },
+    "correctAnswer": "D",
+    "explanation": "‘Subservient’ adjective-এর পরে preposition ‘to’ ব্যবহৃত হয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_076",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "We didn't win the match, we were happy with our team's performance ______",
+    "options": {
+      "A": "although",
+      "B": "though",
+      "C": "also",
+      "D": "despite"
+    },
+    "correctAnswer": "B",
+    "explanation": "বাক্যের শেষে ‘though’ adverb হিসেবে ‘however’ অর্থে ব্যবহৃত হতে পারে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_077",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "You sat for the IELTS examination this year, ______",
+    "options": {
+      "A": "have you?",
+      "B": "can't you?",
+      "C": "weren't you?",
+      "D": "didn't you?"
+    },
+    "correctAnswer": "D",
+    "explanation": "Positive past-simple statement-এর tag question: didn’t you?",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_078",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "The synonym of ‘concord’ is",
+    "options": {
+      "A": "animosity",
+      "B": "amity",
+      "C": "variance",
+      "D": "discord"
+    },
+    "correctAnswer": "B",
+    "explanation": "Concord অর্থ harmony/agreement; amity অর্থ বন্ধুত্বপূর্ণ সম্পর্ক।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_079",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "Identify the error: ‘Each of the students are responsible for their homework.’",
+    "options": {
+      "A": "are",
+      "B": "their",
+      "C": "students",
+      "D": "homework"
+    },
+    "correctAnswer": "A",
+    "explanation": "‘Each’ singular; তাই ‘are’-এর বদলে ‘is’ হবে।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_080",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "An entomologist ______",
+    "options": {
+      "A": "specializes in the study of soil classification",
+      "B": "studies insects",
+      "C": "specializes in providing health care for animals",
+      "D": "advocates for the protection of the environment"
+    },
+    "correctAnswer": "B",
+    "explanation": "Entomology হলো কীটপতঙ্গের বৈজ্ঞানিক অধ্যয়ন।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_081",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "______ you mind closing the window, please? It's very cold outside.",
+    "options": {
+      "A": "Could",
+      "B": "Should",
+      "C": "Would",
+      "D": "Can"
+    },
+    "correctAnswer": "C",
+    "explanation": "ভদ্র অনুরোধে ‘Would you mind + -ing’ ব্যবহৃত হয়।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_082",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "The antonym of ‘detrimental’ is",
+    "options": {
+      "A": "conservative",
+      "B": "disproportionate",
+      "C": "mischievous",
+      "D": "beneficial"
+    },
+    "correctAnswer": "D",
+    "explanation": "Detrimental অর্থ ক্ষতিকর; বিপরীত beneficial।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_083",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "If you are ‘empathetic’, you ______",
+    "options": {
+      "A": "have the ability to understand the feelings of others",
+      "B": "feel pity for others",
+      "C": "are unable to forgive someone",
+      "D": "are elated"
+    },
+    "correctAnswer": "A",
+    "explanation": "Empathetic অর্থ অন্যের অনুভূতি বুঝতে ও ভাগ করে নিতে সক্ষম।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_084",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "The auditorium is not available for use this week. It ______",
+    "options": {
+      "A": "is refurbished",
+      "B": "is being refurbished",
+      "C": "refurbished",
+      "D": "has refurbished"
+    },
+    "correctAnswer": "B",
+    "explanation": "কাজটি বর্তমানে চলছে; present continuous passive ‘is being refurbished’।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_085",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "Meditation ______ anxiety and ______ a state of calmness.",
+    "options": {
+      "A": "relaxes, releases",
+      "B": "retains, brings",
+      "C": "releases, brings",
+      "D": "drains, purifies"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রদত্ত বাক্যে ‘releases anxiety’ এবং ‘brings calmness’ সঠিক collocation।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_086",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "That's the man ______ I spoke about the job.",
+    "options": {
+      "A": "whom",
+      "B": "to whom",
+      "C": "which",
+      "D": "whose"
+    },
+    "correctAnswer": "B",
+    "explanation": "‘Speak to someone about something’; তাই ‘to whom’।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
+  },
+  {
+    "id": "du_ka_2024_25_087",
+    "year": "2024-2025",
+    "subject": "english",
+    "question": "The word with incorrect spelling is —",
+    "options": {
+      "A": "intervension",
+      "B": "intoxicate",
+      "C": "intertwine",
+      "D": "intestine"
+    },
+    "correctAnswer": "A",
+    "explanation": "সঠিক বানান intervention; ‘intervension’ ভুল।",
+    "source": "Dhaka University A (Ka) Unit 2024-2025",
+    "difficulty": "medium",
+    "optionExplanations": {}
   }
 ]
