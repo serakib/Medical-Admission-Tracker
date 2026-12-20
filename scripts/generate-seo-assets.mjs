@@ -63,7 +63,7 @@ const renderSections = sections => (sections ?? []).map(section => {
         if (!match) return '<li>' + escapeHtml(item) + '</li>';
         const target = new URL(match[2], siteUrl);
         const rel = target.origin === siteUrl.origin ? '' : ' rel="external noopener"';
-        return '<li>' + escapeHtml(match[1]) + ' <a href="' + escapeHtml(target.href) + '"' + rel + '>' + escapeHtml(match[2]) + '</a></li>';
+        return '<li><a href="' + escapeHtml(target.href) + '"' + rel + '>' + escapeHtml(match[1]) + '</a></li>';
       }).join('') + '</ul>'
     : '';
   return '<section><h2>' + escapeHtml(section.heading) + '</h2>' + paragraphs + bullets + '</section>';
