@@ -1079,11 +1079,29 @@ class MedicalExamApp {
             const count=this.questionBank.filter(q=>this.getQuestionCategory(q)===item.id).length;
             const button=document.createElement('button'); button.type='button';
             button.className='p-3 sm:p-4 text-left rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm transition-colors';
-            button.addEventListener('click',()=>{this.bankCategory=item.id;picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();});
+            button.addEventListener('click',()=>{this.bankCategory=item.id;this.bankSubject='all';this.bankYear='all';this.updateQuestionBankFilters();picker.classList.add('hidden');content.classList.remove('hidden');this.renderQuestionBank();});
             const heading=document.createElement('div'); heading.className='text-base sm:text-lg font-extrabold text-gray-900 dark:text-white'; heading.textContent=item.title;
             const countLabel=document.createElement('div'); countLabel.className='text-xs text-medical-600 mt-1'; countLabel.textContent=`${count}টি প্রশ্ন`;
             button.append(heading,countLabel); return button;
         }));
+    }
+    updateQuestionBankFilters(){
+        const categoryQuestions=this.questionBank.filter(q=>!this.bankCategory||this.getQuestionCategory(q)===this.bankCategory);
+        const subjectFilter=document.getElementById('question-bank-subject');
+        const yearFilter=document.getElementById('question-bank-year');
+        if(subjectFilter){
+            const subjects=[...new Set(categoryQuestions.map(q=>q.subject).filter(Boolean))].sort();
+            subjectFilter.replaceChildren(new Option(this.t('All Subjects','সব বিষয়'),'all'));
+            subjects.forEach(subject=>subjectFilter.add(new Option(this.localizedSubject(subject),subject)));
+            subjectFilter.value=this.bankSubject='all';
+        }
+        if(yearFilter){
+            const years=[...new Set(categoryQuestions.map(q=>q.year).filter(Boolean))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+            yearFilter.replaceChildren(new Option(this.t('All Years','সকল বছর'),'all'));
+            years.forEach(year=>yearFilter.add(new Option(year,year)));
+            yearFilter.value=this.bankYear='all';
+        }
+        this.__bankFilterSignature=null;
     }
     getFilteredBank(){
         let qs=[...this.questionBank];
