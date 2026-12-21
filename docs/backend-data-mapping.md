@@ -391,3 +391,8 @@ The current Drive bridge is Drive → Supabase, whereas the final target is Supa
 - Registered account deletion and Guest self-deletion request/cancel now use Supabase. Scheduled Guest cleanup runs every 15 minutes after the 72-hour grace period.
 - Automatic exam PB conversion uses a normalized ledger and a one-minute scheduled job. Manual conversion of permanent PB remains to be migrated.
 - Live audit: 22 MAT tables, all RLS-enabled and no direct `anon`/`authenticated` table grants. The repository has 15 migration SQL files versus 21 applied in Supabase; six historical migration definitions still need recovery.
+
+
+## Referential integrity and reproducibility
+
+The live database has 22 user/profile foreign keys marked `NOT VALID` so all new/updated rows must reference a real Supabase student profile while existing orphaned legacy rows remain untouched. The current orphan counts and required reconciliation are recorded in the [backend audit](./audits/2026-12-21-backend-audit.md). Supabase reports 22 applied migrations but only 15 repository SQL files; version mismatches must be reconciled before any CLI-based rebuild or migration push.
