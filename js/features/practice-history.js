@@ -1,4 +1,4 @@
-/* Persistent attempted-question history for Practice. Skipped questions are intentionally excluded. */
+/* Persistent attempted-question history across Practice and submitted exams. Skipped questions are intentionally excluded. */
 (function () {
   'use strict';
   const ready = () => {
@@ -33,14 +33,17 @@
       const map=new Map();Object.values(attempts).filter(e=>e&&e.attempted).forEach(e=>{const r=reviews[e.key]||{};map.set(e.key,{...e,reviewed:!!r.reviewed,wrong:r.wrong===undefined?!e.correct:!!r.wrong});});
       Object.values(reviews).filter(e=>e&&(e.reviewed||e.wrong)).forEach(e=>{const p=map.get(e.key)||{};map.set(e.key,{...e,...p,key:e.key,question:p.question||e.question,reviewed:!!e.reviewed,wrong:!!e.wrong});});
       const entries=[...map.values()],wrong=entries.filter(e=>e.wrong),reviewed=entries.filter(e=>e.reviewed),shown=filter==='wrong'?wrong:reviewed;
-      panel.innerHTML='<h3>Practice History <span class="practice-history-total">('+entries.length+' saved questions)</span></h3><p class="text-sm opacity-75">প্রশ্ন, উত্তর ও ব্যাখ্যা review করার জন্য এখানে সংরক্ষিত থাকে।</p><div class="practice-history-toolbar" role="group" aria-label="Practice history filters"><button type="button" data-practice-history-filter="wrong" class="'+(filter==='wrong'?'active':'')+'">Wrong ('+wrong.length+')</button><button type="button" data-practice-history-filter="reviewed" class="'+(filter==='reviewed'?'active':'')+'">Reviewed ('+reviewed.length+')</button><button type="button" id="practice-history-clear" '+(entries.length?'':'disabled')+'>Clear History</button></div><div class="practice-history-list">'+(shown.length?shown.sort((a,b)=>Number(b.updatedAt||0)-Number(a.updatedAt||0)).map(e=>{const q=e.question||{},ui=e.userAnswerIndex,ci=e.correctAnswerIndex!=null?e.correctAnswerIndex:Number(q.answer),has=ui!==null&&ui!==undefined&&ui!=='';return '<article class="practice-history-card"><div class="practice-history-meta"><span>'+esc(e.subject||q.subject||'Medical')+' · '+(e.wrong?'Wrong':'Reviewed')+' · '+Number(e.attempts||1)+' attempt(s)</span></div><h4>'+esc(questionText(q))+'</h4>'+(Array.isArray(q.options)&&q.options.length?'<div class="practice-history-options"><strong>Options:</strong><ol>'+q.options.map((o,i)=>'<li class="'+(i===Number(ci)?'is-correct-option ':'')+(has&&i===Number(ui)?'is-selected-option':'')+'"><span class="practice-history-option-letter">'+String.fromCharCode(65+i)+'.</span> '+esc(o)+(has&&i===Number(ui)?' <span class="practice-history-option-tag">Your answer</span>':'')+(i===Number(ci)?' <span class="practice-history-option-tag">Correct answer</span>':'')+'</li>').join('')+'</ol></div>':'')+'<div class="practice-history-answer '+(e.wrong?'is-wrong':'is-correct')+'"><strong>Your answer:</strong> '+esc(has?answerText(q,ui):'আগের উত্তর সংরক্ষিত নেই')+'<br><strong>Correct answer:</strong> '+esc(answerText(q,ci))+'</div><section class="practice-history-explanation"><h5>ব্যাখ্যা (Explanation)</h5><p>'+esc(explanationText(q)||'এই প্রশ্নের ডেটায় এখনো ব্যাখ্যা যোগ করা হয়নি।')+'</p></section></article>';}).join(''):'<div class="enhanced-empty">'+(filter==='wrong'?'এখনো কোনো ভুল উত্তর নেই।':'এখনো কোনো reviewed প্রশ্ন নেই।')+'</div>')+'</div>';
+      panel.innerHTML='<h3>Practice History <span class="practice-history-total">('+entries.length+' saved questions)</span></h3><p class="text-sm opacity-75">প্রশ্ন, উত্তর ও ব্যাখ্যা review করার জন্য এখানে সংরক্ষিত থাকে।</p><div class="practice-history-toolbar" role="group" aria-label="Practice history filters"><button type="button" data-practice-history-filter="wrong" class="'+(filter==='wrong'?'active':'')+'">Wrong ('+wrong.length+')</button><button type="button" data-practice-history-filter="reviewed" class="'+(filter==='reviewed'?'active':'')+'">Reviewed ('+reviewed.length+')</button><button type="button" id="practice-history-clear" '+(entries.length?'':'disabled')+'>Clear History</button></div><div class="practice-history-list">'+(shown.length?shown.sort((a,b)=>Number(b.updatedAt||0)-Number(a.updatedAt||0)).map(e=>{const q=e.question||{},ui=e.userAnswerIndex,ci=e.correctAnswerIndex!=null?e.correctAnswerIndex:Number(q.answer),has=ui!==null&&ui!==undefined&&ui!=='';return '<article class="practice-history-card"><div class="practice-history-meta"><span>'+esc(e.subject||q.subject||'Medical')+' · '+(e.wrong?'Wrong':'Reviewed')+' · '+Number(e.wrongAttempts ?? (e.wrong ? 1 : 0))+' wrong attempt(s)</span></div><h4>'+esc(questionText(q))+'</h4>'+(Array.isArray(q.options)&&q.options.length?'<div class="practice-history-options"><strong>Options:</strong><ol>'+q.options.map((o,i)=>'<li class="'+(i===Number(ci)?'is-correct-option ':'')+(has&&i===Number(ui)?'is-selected-option':'')+'"><span class="practice-history-option-letter">'+String.fromCharCode(65+i)+'.</span> '+esc(o)+(has&&i===Number(ui)?' <span class="practice-history-option-tag">Your answer</span>':'')+(i===Number(ci)?' <span class="practice-history-option-tag">Correct answer</span>':'')+'</li>').join('')+'</ol></div>':'')+'<div class="practice-history-answer '+(e.wrong?'is-wrong':'is-correct')+'"><strong>Your answer:</strong> '+esc(has?answerText(q,ui):'আগের উত্তর সংরক্ষিত নেই')+'<br><strong>Correct answer:</strong> '+esc(answerText(q,ci))+'</div><section class="practice-history-explanation"><h5>ব্যাখ্যা (Explanation)</h5><p>'+esc(explanationText(q)||'এই প্রশ্নের ডেটায় এখনো ব্যাখ্যা যোগ করা হয়নি।')+'</p></section></article>';}).join(''):'<div class="enhanced-empty">'+(filter==='wrong'?'এখনো কোনো ভুল উত্তর নেই।':'এখনো কোনো reviewed প্রশ্ন নেই।')+'</div>')+'</div>';
       panel.querySelectorAll('[data-practice-history-filter]').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.practiceHistoryFilter;renderHistory();}));
       panel.querySelector('#practice-history-clear').addEventListener('click',()=>{if(!entries.length||!window.confirm('এই account-এর Practice History মুছে ফেলবেন?'))return;safeWrite({});try{localStorage.removeItem(rk);}catch(_){}renderHistory();});
     }
     const originalSubmit = app.submitExam.bind(app);
     app.submitExam = function (autoSubmitted) {
       const state = this.examState;
-      if (state && String(state.mode || '').toLowerCase() === 'practice' && Array.isArray(state.questions) && Array.isArray(state.userAnswers)) {
+      // Count every submitted exam mode, not only Practice mode. Students also
+      // repeat the same question in model/random exams and expect one cumulative
+      // wrong-attempt total in Practice History.
+      if (state && Array.isArray(state.questions) && Array.isArray(state.userAnswers)) {
         const history = safeRead();
         const now = Date.now();
         state.questions.forEach((question, index) => {
@@ -51,6 +54,11 @@
           const previous = history[key];
           const correctIndex = Number(question && question.answer);
           const correct = Number(answerIndex) === correctIndex;
+          const priorRecords = Array.isArray(previous && previous.attemptRecords) ? previous.attemptRecords : [];
+          const knownWrongAttempts = priorRecords.filter(record => record && record.correct === false).length;
+          const previousWrongAttempts = Number.isFinite(Number(previous && previous.wrongAttempts))
+            ? Math.max(0, Number(previous.wrongAttempts))
+            : (priorRecords.length ? knownWrongAttempts : (previous && previous.correct === false ? 1 : 0));
           const attemptTimestamps = Array.isArray(previous && previous.attemptTimestamps)
             ? previous.attemptTimestamps.slice()
             : [previous && previous.firstAttemptAt, previous && previous.updatedAt]
@@ -72,7 +80,9 @@
           history[key] = {
             key, question, subject: question && question.subject || 'Medical',
             userAnswerIndex: Number(answerIndex), correctAnswerIndex: correctIndex,
-            correct, attempted: true, attempts: Math.max(0, Number(previous && previous.attempts) || 0) + 1,
+            correct, attempted: true, attempts: Math.max(0, Number(previous && previous.attempts) || priorRecords.length) + 1,
+            wrongAttempts: previousWrongAttempts + (correct ? 0 : 1),
+            lastAttemptMode: String(state.mode || 'exam'),
             attemptTimestamps, attemptRecords, leaderboardStatusBefore,
             firstAttemptAt: previous && previous.firstAttemptAt || now, updatedAt: now
           };
