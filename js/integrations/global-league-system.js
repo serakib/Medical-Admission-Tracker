@@ -1008,6 +1008,11 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var creds = await credentialsForCurrentUser();
     return await request(Object.assign({action:'getNotificationState'},creds));
   }
+  async function getActivityNotifications(limit) {
+    await syncIdentity();
+    var creds = await credentialsForCurrentUser();
+    return await request(Object.assign({action:'getActivityNotifications',limit:limit || 50},creds));
+  }
   async function saveNotificationState(payload) {
     await syncIdentity();
     var creds = await credentialsForCurrentUser();
@@ -3826,6 +3831,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     getPromoInfo: getPromoInfo,
     redeemPromoCode: redeemPromoCode,
     getNotificationState: getNotificationState,
+    getActivityNotifications: getActivityNotifications,
     saveNotificationState: saveNotificationState,
     deleteNotificationState: deleteNotificationState,
     deleteAccount: deleteAccount,
