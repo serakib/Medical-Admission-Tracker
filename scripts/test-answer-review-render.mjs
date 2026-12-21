@@ -34,7 +34,7 @@ assert.ok(reveal.includes(':not(#review-list-container)'),
   'The long Answer Review list must be excluded from viewport-threshold scroll reveal.');
 assert.ok(reveal.includes("reviewList.classList.remove('mat-scroll-reveal', 'mat-scroll-revealed')"),
   'Opening Answer Review must clear any stale hidden reveal state from its list container.');
-assert.ok(styles.includes('#review-list-container.mat-scroll-reveal {') && /#review-list-container\\.mat-scroll-reveal\\s*\\{[^}]*opacity:\\s*1/s.test(styles),
+assert.ok(styles.includes('#review-list-container.mat-scroll-reveal {\n  opacity: 1;'),
   'Answer Review must remain visible even if an older reveal class is already present.');
 
 console.log('Answer Review rendering regression checks passed.');
