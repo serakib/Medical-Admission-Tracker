@@ -1168,8 +1168,13 @@ class MedicalExamApp {
             ? answerValue
             : letters.indexOf(String(answerValue || '').toUpperCase());
 
+        // Question Bank stores options as an A/B/C/D object, while older
+        // question sources may use an array. Normalize both formats before rendering.
+        const reviewOptions = Array.isArray(q?.options)
+            ? q.options
+            : letters.map(letter => q?.options?.[letter] ?? '');
         const rows = hasCompleteOptionAnalysis
-            ? (q.options || [])
+            ? reviewOptions
                 .map((option, index) => ({ option, index }))
                 .filter(({ index }) => index !== correctIndex)
                 .map(({ index }) => {
@@ -2810,7 +2815,10 @@ class MedicalExamApp {
                         ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">সঠিক</span>'
                         : '<span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300">ভুল উত্তর</span>';
 
-                const optionsHTML = (Array.isArray(q?.options) ? q.options : []).map((opt, optIdx) => {
+                const reviewOptions = Array.isArray(q?.options)
+                    ? q.options
+                    : optionLabels.map(letter => q?.options?.[letter] ?? '');
+                const optionsHTML = reviewOptions.map((opt, optIdx) => {
                     let optStyle = "bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600";
                     if (optIdx === correctIndex) {
                         optStyle = "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-800 dark:text-emerald-300 font-bold";
