@@ -267,11 +267,11 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.11",
+        apiVersion: "2026.12.21.12",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync"]
       }, healthy ? 200 : 503, origin);
     }
 
@@ -441,6 +441,42 @@ Deno.serve(async (request: Request) => {
         if (updateError) throw updateError;
         return json(await connectionSnapshot(user.user_id),200,origin);
       }
+    }
+
+    if (["getNotificationState","saveNotificationState","deleteNotificationState"].includes(action)) {
+      const user = await authenticate(payload);
+      if (action === "getNotificationState") {
+        const { data, error } = await supabase.from("mat_user_notification_states")
+          .select("state,updated_at").eq("user_id",user.user_id).maybeSingle();
+        if (error) throw error;
+        return json({success:true,userId:user.user_id,state:data?.state || null,updatedAt:data?.updated_at || null},200,origin);
+      }
+      if (action === "deleteNotificationState") {
+        const { error } = await supabase.from("mat_user_notification_states").delete().eq("user_id",user.user_id);
+        if (error) throw error;
+        return json({success:true,deleted:true},200,origin);
+      }
+      const input = payload.state;
+      if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("A notification state object is required.");
+      if (new TextEncoder().encode(JSON.stringify(input)).length > 512 * 1024) {
+        throw new Error("Notification state exceeds the 512 KB account limit.");
+      }
+      const state = {...input};
+      for (const key of ["notifications","trash"]) {
+        if (state[key] != null && !Array.isArray(state[key])) throw new Error("Invalid notification state: " + key);
+        state[key] = Array.isArray(state[key]) ? state[key].slice(0,250) : [];
+      }
+      for (const key of ["deletedIds","restoredIds","purgedIds"]) {
+        if (state[key] != null && !Array.isArray(state[key])) throw new Error("Invalid notification state: " + key);
+        state[key] = Array.isArray(state[key]) ? state[key].map((v:any)=>String(v||"").slice(0,180)).filter(Boolean).slice(-1000) : [];
+      }
+      if (!state.trophyEvents || typeof state.trophyEvents !== "object" || Array.isArray(state.trophyEvents)) state.trophyEvents = {};
+      const now = new Date().toISOString();
+      const { error } = await supabase.from("mat_user_notification_states").upsert({
+        user_id:user.user_id,state,updated_at:now
+      },{onConflict:"user_id"});
+      if (error) throw error;
+      return json({success:true,saved:true,userId:user.user_id,updatedAt:now},200,origin);
     }
 
     if (["profile","getProfile","progress","getProgress","updateProfile","saveProfile","submitExam","recordExam","gameEnd","getAccountSettings","saveAccountSettings","setGoldNameVisibility","syncStreak"].includes(action)) {
