@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [migration, edge, adapter] = await Promise.all([
+const [migration, followup, edge, adapter] = await Promise.all([
   readFile(new URL('../supabase/migrations/20261221053000_add_atomic_pb_conversion.sql', import.meta.url), 'utf8'),
+  readFile(new URL('../supabase/migrations/20261221053600_preserve_consumed_pb_source_amount.sql', import.meta.url), 'utf8'),
   readFile(new URL('../supabase/functions/mat-api/index.ts', import.meta.url), 'utf8'),
   readFile(new URL('../js/integrations/global-league-system.js', import.meta.url), 'utf8')
 ]);
