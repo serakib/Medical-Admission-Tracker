@@ -1,6 +1,9 @@
 name: Encrypted Supabase backup (free GitHub artifact)
 
 on:
+  push:
+    paths:
+      - '.github/workflows/backup-supabase-artifact.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 2 * * *' # 08:00 Bangladesh time
