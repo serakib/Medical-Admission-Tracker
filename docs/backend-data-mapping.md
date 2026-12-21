@@ -17,7 +17,7 @@
 
 ## Runtime status and historical-data boundary (21 December 2026)
 
-The core website API now routes to Supabase only. The shared frontend adapter does not use Apps Script as a fallback; unsupported actions return HTTP 501 `FEATURE_NOT_MIGRATED`. The deployed `mat-api` health endpoint returned HTTP 200, database `ok`, API version `2026.12.21.7`.
+The core website API now routes to Supabase only. The shared frontend adapter does not use Apps Script as a fallback; unsupported actions return HTTP 501 `FEATURE_NOT_MIGRATED`. The deployed `mat-api` health endpoint returned HTTP 200, database `ok`, API version `2026.12.21.15`.
 
 Implemented Supabase handler families include registered signup/login mapping, Guest creation/recovery, own profile/progress/update, exam submission through `mat_submit_exam`, account settings, Golden Name visibility, streak sync, leaderboard, presence, site likes, student search, Friends lifecycle, public profile and 24-hour note. See [backend action migration inventory](./backend-action-migration-inventory.md) for exact boundaries.
 
@@ -382,3 +382,12 @@ New student data is written to `mat_students`. Historical Students/profile/attem
 The frontend still uses Firestore for `students/{uid}` profile reads/writes and `studentActivityNotificationStates/{uid}` cross-device notification state. Registered account deletion also directly calls the legacy API and removes those Firestore documents. Firebase Auth may remain as identity provider, but Firestore operational/profile storage still needs a Supabase migration. See [the live audit](./audits/2026-12-21-backend-audit.md).
 
 The current Drive bridge is Drive → Supabase, whereas the final target is Supabase-authoritative with a one-way human-readable Supabase → Drive mirror for only User Data, Admin Management Data and Golden Name/Subscriber data. Do not enable a new mirror direction until the sync conflict, retry and deletion semantics are reviewed.
+
+
+## 21 December 2026 live migration corrections
+
+- `mat-api` deployment version 15 is healthy. Supabase stores the operational profile and notification state; private mobile/blood-group fields are not returned by public profile reads.
+- Firestore is no longer a profile write mirror or notification-state store. It is temporarily read for one-time legacy profile import and best-effort cleanup after account deletion. Remove that last read/cleanup path only after legacy profile import is verified.
+- Registered account deletion and Guest self-deletion request/cancel now use Supabase. Scheduled Guest cleanup runs every 15 minutes after the 72-hour grace period.
+- Automatic exam PB conversion uses a normalized ledger and a one-minute scheduled job. Manual conversion of permanent PB remains to be migrated.
+- Live audit: 22 MAT tables, all RLS-enabled and no direct `anon`/`authenticated` table grants. The repository has 15 migration SQL files versus 21 applied in Supabase; six historical migration definitions still need recovery.
