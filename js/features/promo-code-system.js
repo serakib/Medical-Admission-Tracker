@@ -57,6 +57,15 @@ async function credentials(action){
 }
 const REQUEST_TIMEOUT_MS=30000;
 async function api(action,fields){
+ if(action==='getPromoInfo'||action==='redeemPromoCode'){
+  const auth=await credentials(action);
+  if(!window.MedGlobalLeague)throw new Error('Supabase API service পাওয়া যায়নি।');
+  const result=action==='getPromoInfo'
+   ? await window.MedGlobalLeague.getPromoInfo(auth)
+   : await window.MedGlobalLeague.redeemPromoCode(fields&&fields.code,auth);
+  if(!result||result.success!==true)throw new Error(result&&result.error||'Promo request failed.');
+  return result;
+ }
  const endpoint=String(window.MED_LEADERBOARD_API_URL||'').trim();if(!endpoint)throw new Error('Backend URL পাওয়া যায়নি।');
  const controller=typeof AbortController!=='undefined'?new AbortController():null;
  let timedOut=false,timeoutId=0;
