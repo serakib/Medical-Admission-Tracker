@@ -168,6 +168,7 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
     rank: row.rank, rp: Number(row.rp || 0), rankPoints: Number(row.rp || 0),
     totalRP: Number(row.total_rp || 0), lifetimeRP: Number(row.total_rp || 0),
     pb: Number(row.pb || 0), pendingPB: Number(row.pb || 0),
+    promoPB: privateFields ? Number(row.promo_pb || 0) : undefined,
     streak: Number(row.streak || 0), highestStreak: Number(row.highest_streak || 0),
     createdAt: row.created_at, updatedAt: row.updated_at,
     isAdmin: row.admin_metadata?.isAdmin === true,
