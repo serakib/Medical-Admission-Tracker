@@ -20,4 +20,12 @@ assert.ok(app.includes("optionLabels.map(letter => q?.options?.[letter] ?? '')")
 assert.ok(app.includes('const rows = hasCompleteOptionAnalysis\n            ? reviewOptions'),
   'Detailed option analysis must iterate over normalized options and not throw on object data.');
 
-console.log('Answer Review keyed-option rendering regression checks passed.');
+
+assert.ok(app.includes("document.createElement('div')") && app.includes("card.setAttribute('role', 'article')"),
+  'Answer Review cards must use the styled visible card element while retaining article semantics.');
+assert.ok(app.includes("typeof question?.options === 'object' ? { ...question.options } : []"),
+  'Saved review snapshots must preserve keyed A/B/C/D option objects.');
+assert.ok(app.includes("card.style.cssText = 'display:block; visibility:visible; opacity:1; width:100%; min-width:0; color:var(--text-primary, #e5e7eb);';"),
+  'Answer Review cards must not inherit a hidden or invisible display state.');
+
+console.log('Answer Review rendering regression checks passed.');
