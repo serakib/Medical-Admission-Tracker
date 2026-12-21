@@ -18,10 +18,10 @@ This is an evidence-based progress estimate for roadmap steps 1–7 only. Scores
 - GitHub Actions build, validation, live smoke test and Chromium startup test passed for commit `b4d840ffc4dad0598b05e83d3d319c3c3e83bf2f`.
 - `adminBootstrapStatus` was added to v18. A request without Firebase ID token or Guest token was rejected. Real authenticated Admin/Non-Admin verification remains untested.
 - Activity notifications now have a recipient-scoped Supabase feed endpoint and frontend hydration. Real account round-trip and read/archive/delete cross-device tests remain untested.
-- All 22 current MAT tables have RLS enabled. Direct table grants to `anon` and `authenticated` are zero.
+- All 22 current MAT tables have RLS enabled. Direct table grants to `anon` and `authenticated` are zero. The security advisor reports 22 informational RLS/no-policy findings, consistent with the server-only table access model. The performance advisor reports 23 unused-index findings and one duplicate-index warning; no index was dropped because workload/load-test evidence is not yet sufficient.
 - The current schema has 24 foreign keys; 23 remain `NOT VALID` pending identity reconciliation.
 - `mat_students` currently has 1 row. The checked joins still show 4 orphaned `mat_user_state`, 4 `mat_exam_attempts`, 13 `mat_reward_ledger`, 10 activity actor and 3 friend-sender rows.
-- Supabase has 23 applied migrations; repository has 17 migration SQL files. Fifteen applied versions lack exact filename matches; nine repo filenames do not exactly match applied versions and one additional duplicate promo migration is unapplied. Do not run `supabase db push` or reset until a reviewed migration baseline is restored.
+- Supabase has 23 applied migrations; repository has 17 migration SQL files. Fifteen applied versions lack exact filename matches: eight repository files have timestamp-mismatched equivalents, seven applied definitions are missing from the repository, and one repository file is an extra unapplied duplicate promo migration. Do not run `supabase db push` or reset until a reviewed migration baseline is restored.
 - The Supabase → Drive owner mirror code is committed but not installed/populated in the owner's Apps Script project.
 - The free encrypted GitHub artifact backup failed PostgreSQL password authentication. No verified encrypted artifact or restore drill exists. R2 remains disabled; no paid service or billing authorization was enabled.
 
