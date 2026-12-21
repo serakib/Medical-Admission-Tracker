@@ -1019,7 +1019,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       var message = String(error && error.message || error || '');
       // A transport/5xx failure may happen after the database transaction committed.
       // Keep the same idempotency key so retrying cannot spend the wallet twice.
-      if (!/HTTP 4\\d\\d|not enough PB|wallet provenance|valid conversionId|target must be|whole number between/i.test(message)) {
+      if (!/HTTP 4\d\d|not enough PB|wallet provenance|valid conversionId|target must be|whole number between/i.test(message)) {
         throw error;
       }
       try { localStorage.removeItem(pending.storageKey); } catch (_) {}
