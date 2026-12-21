@@ -28,8 +28,8 @@ const shellCheck = spawnSync('bash', ['-n', new URL('./backup-supabase-artifact.
 assert.equal(shellCheck.status, 0, 'Free backup script must pass bash -n: ' + (shellCheck.stderr || ''));
 
 assert.match(artifactBackup, /--schema=public/);
-assert.match(artifactBackup, /pooler\\.supabase\\.com/);
-assert.match(artifactBackup, /postgres\\.<project-ref>/);
+assert.match(artifactBackup, /pooler\.supabase\.com/);
+assert.match(artifactBackup, /postgres\.<project-ref>/);
 assert.match(artifactBackup, /--cipher-algo AES256/);
 assert.match(artifactBackup, /temporary local PostgreSQL 17 container/);
 assert.match(artifactBackup, /--exit-on-error --single-transaction/);
