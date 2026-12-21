@@ -401,3 +401,32 @@ The live database has 22 user/profile foreign keys marked `NOT VALID` so all new
 ## Promo PB data flow
 
 New promo redemptions are handled by the Supabase Edge Function and atomic `mat_redeem_promo_atomic` RPC. The RPC updates `mat_students.pb` and `mat_students.promo_pb`, writes a permanent `mat_pb_entries` row with `source_type='PROMO'`, and creates matching `mat_promo_redemptions` and `mat_reward_ledger` records. The automatic two-hour settlement job only processes `source_type='EXAM'`, so promo PB remains permanent. Admin configuration and member override writes still need migration.
+
+
+## Final owner storage contract and Step 4/5 implementation status — 21 December 2026
+
+### Authoritative storage boundary
+
+- Supabase is the only authoritative website database for all application data, including profile/user records, Admin Management, Golden Name access, operational state, exams, rewards/PB, notifications/activity, Friends, Likes and Promo records.
+- Google Drive is only a private owner-facing mirror of three categories: User Data profile fields, Admin Management membership/audit, and Golden Name/subscriber grants.
+- All other operational records remain Supabase-only. The mirror excludes XP/RP/PB, exam attempts, rewards, activity/notifications, Friends, Likes, Promo settings/redemptions, guest tokens and secrets.
+- The website does not call the Drive mirror. The owner mirror is manually refreshed from Supabase; no Apps Script time trigger is installed.
+- Historical Drive sheets remain intact for later reconciliation. The old Drive → Supabase bridge is disabled by default and requires `MAT_DRIVE_TO_SUPABASE_IMPORT_ENABLED=YES` to run. Do not delete historical tabs or run a backfill without source/target reconciliation.
+
+See [Supabase → Drive owner mirror guide](./guides/SUPABASE_DRIVE_OWNER_MIRROR.md).
+
+### Backup and availability boundary
+
+- Added a free GitHub Actions encrypted artifact backup path with daily scheduling, a 25 MB encrypted archive cap, 7-day retention, and a temporary PostgreSQL restore drill.
+- Required private repository secrets: `SUPABASE_DB_URL` and `MAT_BACKUP_ENCRYPTION_KEY`. The workflow skips safely until both are present. It has not yet been proven operational until a successful artifact/restore-drill run exists.
+- Cloudflare R2 remains disabled because the owner does not want billing authorization. Do not activate R2 or any paid service.
+- The existing stable backup branch protects source-code history, not database records. GitHub Actions encrypted artifacts protect database exports for a short retention window. The owner should download a verified artifact periodically for a separate offline copy.
+- Cloudflare Pages and the PWA cache static study content; they do not provide live write failover. The primary Supabase database remains the only write authority. A second active MAT database and automatic active-active failover are not configured.
+
+### Free-tier operating target
+
+The live database is about 13 MB, far below Supabase Free's 500 MB database quota. Supabase Free includes 50,000 MAU and 5 GB egress; 100 daily users is a plausible target if API payloads stay small, static question-bank assets remain on Pages/PWA cache, and monthly egress remains below quota. This is a capacity target, not a load-test guarantee or uptime SLA. Monitor database size, egress and function errors before increasing traffic.
+
+### Outstanding work
+
+The Drive mirror must still be installed and run by the owner. The encrypted backup must still be activated by adding the two repository secrets and verifying one workflow run. Legacy Apps Script notification and rank jobs, Admin Management handlers, historical identity reconciliation and migration-history repair remain open. Do not call the full backend cutover or disaster recovery complete yet.
