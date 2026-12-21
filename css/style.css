@@ -578,8 +578,8 @@ button[onclick*="toggleTheme"] .theme-toggle-icon {
   font-size: 12px;
   box-shadow: 0 6px 16px rgba(220, 53, 69, .18);
 }
-#review-list-container { display: grid; gap: 16px !important; }
-#review-list-container > div {
+#review-list-container { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 16px !important; width: 100%; min-width: 0; }
+#review-list-container > .answer-review-card, #review-list-container > div {
   position: relative;
   overflow: hidden;
   padding: clamp(16px, 2.6vw, 26px) !important;
