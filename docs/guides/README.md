@@ -22,3 +22,4 @@ Technical setup, backend integration, API behaviour and question-bank maintenanc
 ## Reliability and offline tools
 
 - [PWA, Offline Practice, Live Health and Local Backup](./PWA_OFFLINE_HEALTH_BACKUP.md)
+- [Supabase → Google Drive owner mirror](./SUPABASE_DRIVE_OWNER_MIRROR.md)
