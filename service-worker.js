@@ -4,12 +4,13 @@
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v41';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v42';
 const DATA_CACHE = CACHE_PREFIX + 'data-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
   './offline.html',
+  './legal.html',
   './manifest.webmanifest',
   './public/assets/favicon.svg',
   './public/assets/pwa-icon.svg',
@@ -228,7 +229,7 @@ self.addEventListener('fetch', event => {
       // Doing so prevents same-origin Firebase login pages from loading for PWA users.
       const cached = await cache.match(request) || await cache.match(request, { ignoreSearch: true });
       if (cached) {
-        event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
+        void refreshCachedEntry(cache, request, cacheKey);
         return cached;
       }
       try {
@@ -267,7 +268,7 @@ self.addEventListener('fetch', event => {
 
       const cached = await cache.match(cacheKey) || await cache.match(request, { ignoreSearch: true });
       if (cached) {
-        event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
+        void refreshCachedEntry(cache, request, cacheKey);
         return cached;
       }
 
@@ -291,7 +292,7 @@ self.addEventListener('fetch', event => {
     const cacheKey = request;
     const cached = await cache.match(request) || await cache.match(request, { ignoreSearch: true });
     if (cached) {
-      event.waitUntil(refreshCachedEntry(cache, request, cacheKey));
+      void refreshCachedEntry(cache, request, cacheKey);
       return cached;
     }
 
