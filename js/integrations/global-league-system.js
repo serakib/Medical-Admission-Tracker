@@ -1003,6 +1003,22 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       user: response.user || currentProfile
     };
   }
+  async function getNotificationState() {
+    await syncIdentity();
+    var creds = await credentialsForCurrentUser();
+    return await request(Object.assign({action:'getNotificationState'},creds));
+  }
+  async function saveNotificationState(payload) {
+    await syncIdentity();
+    var creds = await credentialsForCurrentUser();
+    var state = payload && payload.state && typeof payload.state === 'object' ? payload.state : payload;
+    return await request(Object.assign({action:'saveNotificationState',state:state},creds));
+  }
+  async function deleteNotificationState() {
+    await syncIdentity();
+    var creds = await credentialsForCurrentUser();
+    return await request(Object.assign({action:'deleteNotificationState'},creds));
+  }
   // Deduplicate concurrent streak synchronizations. applyProfile() dispatches
   // student-progress-updated before syncDailyStreak clears the pending flag, so
   // without this guard that event can recursively start another API sync.
@@ -3794,6 +3810,9 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     getProgress: getServerProgress,
     applyAccountSnapshot: applyProfile,
     convertPB: convertPB,
+    getNotificationState: getNotificationState,
+    saveNotificationState: saveNotificationState,
+    deleteNotificationState: deleteNotificationState,
     getAccountSettings: getAccountSettings,
     requestGuestDeletion: requestGuestDeletion,
     cancelGuestDeletion: cancelGuestDeletion,
