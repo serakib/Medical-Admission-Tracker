@@ -446,6 +446,31 @@ Deno.serve(async (request: Request) => {
       }
     }
 
+    if (action === "deleteAccount") {
+      const idToken = String(payload.idToken || payload.firebaseIdToken || "").trim();
+      if (!idToken) throw new Error("Reauthentication is required before account deletion.");
+      const { payload: claims } = await jwtVerify(idToken,firebaseJwks,{
+        issuer:"https://securetoken.google.com/"+PROJECT_ID,audience:PROJECT_ID
+      });
+      const uid = String(claims.sub || "");
+      if (!uid) throw new Error("Firebase identity could not be verified.");
+      const authTime = Number(claims.auth_time || 0);
+      if (!authTime || Date.now()/1000-authTime > 600) {
+        throw new Error("Please reauthenticate and retry account deletion.");
+      }
+      const { data: profile,error: profileError } = await supabase.from("mat_students")
+        .select("user_id,account_type,email").eq("user_id",uid).maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile) throw new Error("Registered profile not found.");
+      if (profile.account_type !== "REGISTERED") throw new Error("A registered account is required for this deletion flow.");
+      if (claims.email && profile.email && String(claims.email).toLowerCase() !== String(profile.email).toLowerCase()) {
+        throw new Error("Authenticated email does not match the stored profile.");
+      }
+      const { data: result,error } = await supabase.rpc("mat_delete_user_operational_data",{p_user_id:uid});
+      if (error) throw error;
+      return json({...result,success:true,deleted:true},200,origin);
+    }
+
     if (["getNotificationState","saveNotificationState","deleteNotificationState"].includes(action)) {
       const user = await authenticate(payload);
       if (action === "getNotificationState") {
