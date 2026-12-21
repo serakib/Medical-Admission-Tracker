@@ -1,4 +1,4 @@
-> **Status (21 December 2026):** This file is a historical Apps Script API contract for compatibility and data-reconciliation reference only. The production core website API now uses Supabase `mat-api` (last verified version `2026.12.21.7`). The browser does not fall back to Apps Script. Unsupported actions return HTTP 501 `FEATURE_NOT_MIGRATED`. Do not use the legacy deployment checklist below to troubleshoot current website availability. See [backend action inventory](../backend-action-migration-inventory.md), [architecture](../wiki/Architecture-and-Data.md) and [operations](../wiki/Deployment-and-Operations.md).
+> **Status (21 December 2026):** This file is a historical Apps Script API contract for compatibility and data-reconciliation reference only. The production core website API now uses Supabase `mat-api` (last verified version `2026.12.21.19`). The browser does not fall back to Apps Script. Unsupported actions return HTTP 501 `FEATURE_NOT_MIGRATED`. Do not use the legacy deployment checklist below to troubleshoot current website availability. See [backend action inventory](../backend-action-migration-inventory.md), [architecture](../wiki/Architecture-and-Data.md) and [operations](../wiki/Deployment-and-Operations.md).
 
 # Legacy Medical Admission Tracker Apps Script API contract
 
@@ -7,7 +7,7 @@
 - Supabase project: `fdxyuutghjhnwoyntbmi`
 - Edge Function: `mat-api`
 - Health endpoint: `https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api?action=health`
-- Last verified health: HTTP 200, database `ok`, API version `2026.12.21.7`.
+- Last verified health: HTTP 200, database `ok`, API version `2026.12.21.19`; it includes the authenticated `convertPB` action backed by atomic Supabase wallet/source-ledger conversion.
 - Supported actions are listed in [backend action inventory](../backend-action-migration-inventory.md).
 
 ## Historical Apps Script contract
