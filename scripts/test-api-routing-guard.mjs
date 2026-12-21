@@ -2,12 +2,15 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [config, adapter, edge, friends, feedback] = await Promise.all([
+const [config, adapter, edge, friends, feedback, systemTools, promoUi, app] = await Promise.all([
   read('js/config/leaderboard-config.js'),
   read('js/integrations/global-league-system.js'),
   read('supabase/functions/mat-api/index.ts'),
   read('js/integrations/leaderboard-experience.js'),
-  read('js/features/site-feedback.js')
+  read('js/features/site-feedback.js'),
+  read('js/features/system-tools.js'),
+  read('js/features/promo-code-system.js'),
+  read('js/app.js')
 ]);
 
 assert.ok(config.includes("window.MED_LEADERBOARD_API_URL = 'https://fdxyuutghjhnwoyntbmi.supabase.co/functions/v1/mat-api'"),
@@ -46,3 +49,8 @@ for (const action of requiredActions) {
 }
 assert.ok(!config.includes('medical-admission-api'), 'Do not route through the unreviewed Worker proxy.');
 console.log('MAT API routing guard passed: new core website activity uses Supabase; Apps Script is not a runtime dependency.');
+
+assert.ok(systemTools.includes("add('Supabase API'"), 'Health checks must test Supabase, not mislabel the API as Apps Script.');
+assert.ok(!systemTools.includes("add('Apps Script API'"), 'Apps Script must not appear as a core health dependency.');
+assert.ok(app.includes('One-time compatibility import') && app.includes('Firestore is never updated'), 'Legacy Firestore access must remain read-only and one-time.');
+assert.ok(promoUi.includes('Supabase Admin API') && !promoUi.includes('Apps Script execution logs'), 'Admin errors must refer to the Supabase API boundary.');
