@@ -6,7 +6,7 @@
 - Audited branch: `main`
 - Audited repository commit before this report: `1ec143c2a4652d7a0efd9825287698e7bb067cc3`
 - Supabase project: `fdxyuutghjhnwoyntbmi` (`ACTIVE_HEALTHY`, PostgreSQL 17.12)
-- Deployed Edge Function: `mat-api`, version 10
+- Deployed Edge Function: `mat-api`, version 15
 - Production site: https://medical-admission-tracker.pages.dev/
 
 This is a read-only inventory except for the separately recorded default-privilege hardening migration. No application records were changed or deleted during the audit.
@@ -22,14 +22,14 @@ This is a read-only inventory except for the separately recorded default-privile
 
 ## 2. Supabase schema inventory
 
-The live `public` schema contains 21 MAT tables:
+The live `public` schema contains 22 MAT tables:
 
 - `mat_students`, `mat_user_state`
 - `mat_exam_attempts`, `mat_reward_ledger`, `mat_pb_entries`, `mat_rank_history`
 - `mat_friend_connections`, `mat_activity_events`, `mat_user_presence`, `mat_site_likes`
 - `mat_admin_members`, `mat_admin_audit`, `mat_premium_name_access`
 - `mat_promo_configs`, `mat_member_promos`, `mat_promo_redemptions`
-- `mat_guest_deletion_requests`, `mat_guest_deletion_audit`
+- `mat_guest_deletion_requests`, `mat_guest_deletion_audit`, `mat_user_notification_states`
 - `mat_idempotency_keys`, `mat_system_state`, `mat_leaderboard_snapshots`
 
 Primary keys, unique constraints and validation checks exist across these tables. PB source lifecycle constraints require exam PB to have a two-hour conversion timestamp and non-exam PB to remain permanent.
@@ -86,13 +86,13 @@ Verification confirmed the defaults now contain only owner and `service_role`, a
 
 ## 4. Migration reproducibility gap
 
-Supabase reports 14 applied migrations, while the repository currently contains only 8 migration SQL files. Six applied migrations are not represented as files in `supabase/migrations`. This means a clean project cannot yet reproduce the live schema from repository migrations alone. Recover the missing migration definitions or create a reviewed baseline snapshot before calling the database foundation fully reproducible.
+Supabase reports 21 applied migrations, while the repository currently contains 15 migration SQL files. Six applied migrations are not represented as files in `supabase/migrations`. This means a clean project cannot yet reproduce the live schema from repository migrations alone. Recover the missing migration definitions or create a reviewed baseline snapshot before calling the database foundation fully reproducible.
 
 ## 5. Additional legacy storage dependencies found
 
 - `js/app.js` still reads and writes Firestore `students/{uid}` for profile data, including mobile and blood-group fields.
-- The notification UI persists its full cross-device state in Firestore `studentActivityNotificationStates/{uid}`.
-- Registered account deletion still calls the legacy `MED_LEADERBOARD_API_URL` directly and then deletes those Firestore documents.
+- Cross-device notification state now persists in Supabase `mat_user_notification_states`; the old Firestore collection is no longer read or written by the current notification adapter.
+- Registered account deletion now calls the Supabase Edge Function and a server-side cleanup RPC; the old Firestore profile document is best-effort legacy cleanup only.
 - Firebase Auth is still used for identity and may remain. Firestore data storage is not yet fully migrated to Supabase.
 - Apps Script still contains legacy spreadsheet accessors, time-based triggers, and Admin/promo configuration paths. The shared Medical API does not use Apps Script as a runtime fallback, but old Apps Script triggers/deployments must be audited and retired only after their Supabase replacements are verified.
 - `MAT_driveSyncPreview/Now` currently implements Drive → Supabase for Students, Admin and Premium Name Access. The user's target is Supabase-authoritative with Supabase → Drive human-readable mirroring of only User Data, Admin Management Data and Golden Name/Subscriber data. The direction and sync semantics must be redesigned before enabling this bridge.
@@ -106,11 +106,11 @@ Health/capabilities, leaderboard, presence, likes, registered signup/login, Gues
 
 ### Known missing or incomplete Supabase workflows
 
-- PB conversion/settlement. The current exam RPC still writes the legacy `mat_students.pb_entries` JSON and uses configurable `pb_settings`; it does not yet create corresponding `mat_pb_entries` ledger rows. This does not yet enforce the fixed user rule that exam PB converts after exactly two hours and all non-exam PB remains permanent end-to-end.
+- Manual conversion of permanent PB into XP/RP remains unsupported. Automatic exam PB settlement is implemented for new attempts: fixed two-hour maturity, normalized `mat_pb_entries` provenance, idempotent reward ledger and a one-minute `pg_cron` job. Existing historical PB JSON has not been rewritten.
 - Promo information, redemption, per-code/per-period limits and Admin promo configuration.
 - Admin bootstrap, member management, Guest deletion review/audit and Premium/Golden Name access management.
-- Registered account deletion and Guest deletion request/cancel/approval/scheduled execution.
-- Complete notification feed, read/unread state, delete/archive state and cross-device synchronization. Friend-request event writes exist, but the current notification feature still has a local/Firestore synchronization path.
+- Admin review/approval/rejection workflows for Guest deletion remain incomplete. Guest self-request and cancellation are now Supabase-backed with a 72-hour grace period and a 15-minute scheduled cleanup job.
+- Notification state storage now syncs through Supabase for signed-in users, with local browser fallback. A complete server-side notification feed and full read/archive/delete cross-device conflict reconciliation still need end-to-end verification.
 - Scheduled PB conversion, weekly/monthly rank review and other legacy maintenance jobs.
 - Real authenticated end-to-end parity tests for registered and Guest identities.
 
@@ -132,7 +132,7 @@ Still required before Step 2 can be called fully complete:
 - Resolve the overlapping `mat_students` / `mat_user_state` authority model.
 - Add/validate appropriate foreign keys after reconciliation.
 - Manual permanent-PB conversion remains to be migrated; automatic exam PB conversion is implemented and transaction-tested.
-- Migrate Firestore profile and notification-state storage to Supabase, and remove the direct legacy account-deletion request path.
+- Complete the remaining one-time legacy Firestore profile import and remove Firestore read/cleanup dependencies after migration verification.
 - Run authenticated registered/Guest integration tests and re-run all advisors after changes.
 
 ## 8. Next work
@@ -142,3 +142,16 @@ Still required before Step 2 can be called fully complete:
 3. Complete Step 3 handlers in small, testable feature groups, starting with PB conversion/settlement and account lifecycle.
 4. Keep Drive outside runtime. Its eventual role is a human-readable mirror of only User Data, Admin Management Data and Golden Name/Subscriber data; Supabase remains authoritative.
 5. No historical import, destructive cleanup, billing activation or paid service is performed without the user's explicit approval.
+
+
+## Latest verification update — 21 December 2026
+
+- Current `mat-api` is deployed as function version 15 and health returns HTTP 200 with database `ok`.
+- `mat_user_notification_states` is the Supabase store for signed-in users' cross-device notification state. The table has RLS enabled, no browser-role table grants and currently contains 0 rows (no real authenticated sync has yet been verified).
+- `mat_students.mobile` and `mat_students.blood_group` now store private contact fields; the Edge Function returns them only in owner/private profile responses, not public profile responses.
+- New registered profile writes go to Supabase. A one-time read-only Firestore compatibility import copies missing legacy profile fields to Supabase; new profile writes do not mirror back to Firestore.
+- Registered account deletion now uses a recent Firebase reauthentication token and a server-side Supabase cleanup RPC. A transaction-scoped fixture test verified deletion of profile, notification state, friend link, activity event, idempotency record and site-like identity; all fixture changes were rolled back.
+- Guest self-deletion request/cancel is Supabase-backed with a 72-hour cancellation window. A 15-minute cron job processes due Guest deletions. A transaction-scoped fixture verified cleanup; all fixture changes were rolled back.
+- Cron inventory: monthly activity cleanup (`0 0 1 * *`), exam PB settlement (`* * * * *`), Guest deletion cleanup (`*/15 * * * *`).
+- Security advisor now shows 22 informational RLS/no-policy findings; all 22 MAT tables have RLS enabled, and direct `anon`/`authenticated` table grants remain zero. The service role has the required grants. Performance advisor shows 11 informational unused-index findings; no indexes were dropped before load testing.
+- API authentication endpoints were checked without credentials and correctly rejected access. Real registered/Guest authenticated browser flows remain unverified.
