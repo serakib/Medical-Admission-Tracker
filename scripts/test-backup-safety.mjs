@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 
 const backup = await readFile(new URL('./backup-supabase.sh', import.meta.url), 'utf8');
 const artifactBackup = await readFile(new URL('./backup-supabase-artifact.sh', import.meta.url), 'utf8');
@@ -22,6 +23,9 @@ assert.doesNotMatch(workflow, /^\s+schedule:/m);
 assert.match(workflow, /MAT_BACKUP_ENCRYPTION_KEY/);
 assert.match(workflow, /MAT_R2_ACCESS_KEY_ID/);
 assert.match(workflow, /MAT_R2_SECRET_ACCESS_KEY/);
+
+const shellCheck = spawnSync('bash', ['-n', new URL('./backup-supabase-artifact.sh', import.meta.url).pathname], { encoding: 'utf8' });
+assert.equal(shellCheck.status, 0, 'Free backup script must pass bash -n: ' + (shellCheck.stderr || ''));
 
 assert.match(artifactBackup, /--schema=public/);
 assert.match(artifactBackup, /--cipher-algo AES256/);
