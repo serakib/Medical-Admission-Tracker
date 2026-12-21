@@ -34,7 +34,7 @@ assert.match(artifactWorkflow, /retention-days: 7/);
 assert.match(artifactWorkflow, /upload-artifact@v4/);
 assert.match(artifactWorkflow, /SUPABASE_DB_URL/);
 assert.match(artifactWorkflow, /MAT_BACKUP_ENCRYPTION_KEY/);
-assert.match(artifactWorkflow, /No R2, no paid service/);
+assert.match(artifactWorkflow, /no R2, no paid service/i);
 
 assert.match(mirror, /Supabase -> Google Sheets/);
 assert.match(mirror, /mat_students/);
