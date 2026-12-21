@@ -267,11 +267,11 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.12",
+        apiVersion: "2026.12.21.13",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc"]
       }, healthy ? 200 : 503, origin);
     }
 
