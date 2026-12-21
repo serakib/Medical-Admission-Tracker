@@ -233,7 +233,6 @@
       const loaded = Boolean(app?.questionsLoaded && Array.isArray(app.questionBank) && app.questionBank.length);
       add('Question Bank', loaded ? 'ok' : 'fail', loaded ? app.questionBank.length + 'টি প্রশ্ন loaded' : 'প্রশ্নব্যাংক load হয়নি');
       const auth = app?.auth;
-      const firestore = app?.firestore;
       const user = auth?.currentUser || app?.authUser;
       if (user?.uid && typeof user.getIdToken === 'function') {
         try {
@@ -246,22 +245,16 @@
         add('Firebase Auth', app?.authStateResolved && auth ? 'warn' : 'fail',
           app?.authStateResolved ? 'Auth SDK ready · live token test-এর জন্য login প্রয়োজন' : 'Auth state এখনো resolve হয়নি');
       }
-      if (user?.uid && firestore) {
+      if (navigator.onLine && window.MED_SUPABASE_API_URL) {
         try {
-          const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-          await getDoc(doc(firestore, 'students', user.uid));
-          add('Firestore', 'ok', 'নিজের student profile read সফল');
-        } catch (error) { add('Firestore', 'fail', String(error?.code || error?.message || 'Read failed').slice(0, 120)); }
-      } else add('Firestore', 'warn', 'নিজের profile read যাচাই করতে login প্রয়োজন');
-      if (navigator.onLine && window.MED_LEADERBOARD_API_URL) {
-        try {
-          const url = new URL(window.MED_LEADERBOARD_API_URL); url.searchParams.set('action', 'health');
+          const url = new URL(window.MED_SUPABASE_API_URL); url.searchParams.set('action', 'health');
           const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
           const data = await response.json();
-          add('Apps Script API', response.ok && data.success && data.status === 'ok' ? 'ok' : 'fail',
-            'API ' + String(data.apiVersion || 'unknown'));
-        } catch (error) { add('Apps Script API', 'fail', String(error?.message || 'Request failed').slice(0, 120)); }
-      } else add('Apps Script API', 'warn', navigator.onLine ? 'API URL পাওয়া যায়নি' : 'Offline · check skipped');
+          const healthy = response.ok && data.success === true && data.status === 'ok' && data.database === 'ok';
+          add('Supabase API', healthy ? 'ok' : 'fail',
+            'API ' + String(data.apiVersion || 'unknown') + (data.database ? ' · DB ' + String(data.database) : ''));
+        } catch (error) { add('Supabase API', 'fail', String(error?.message || 'Request failed').slice(0, 120)); }
+      } else add('Supabase API', 'warn', navigator.onLine ? 'API URL পাওয়া যায়নি' : 'Offline · check skipped');
       add('Network', navigator.onLine ? 'ok' : 'warn', navigator.onLine ? 'Online' : 'Offline');
     } finally {
       container.replaceChildren(...records);
