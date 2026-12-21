@@ -29,7 +29,7 @@ The live `public` schema contains 22 MAT tables:
 - `mat_friend_connections`, `mat_activity_events`, `mat_user_presence`, `mat_site_likes`
 - `mat_admin_members`, `mat_admin_audit`, `mat_premium_name_access`
 - `mat_promo_configs`, `mat_member_promos`, `mat_promo_redemptions`
-- `mat_guest_deletion_requests`, `mat_guest_deletion_audit`, `mat_user_notification_states`
+- `mat_guest_deletion_requests`, `mat_guest_deletion_audit`, `mat_user_notification_states`, `mat_user_notification_states`
 - `mat_idempotency_keys`, `mat_system_state`, `mat_leaderboard_snapshots`
 
 Primary keys, unique constraints and validation checks exist across these tables. PB source lifecycle constraints require exam PB to have a two-hour conversion timestamp and non-exam PB to remain permanent.
@@ -51,7 +51,7 @@ Primary keys, unique constraints and validation checks exist across these tables
 
 These counts are snapshots, not migration-completion evidence. No record values or personal information are reproduced here.
 
-### Referential-integrity blockers
+### Referential-integrity status
 
 The following existing rows currently have no matching `mat_students` profile:
 
@@ -61,7 +61,7 @@ The following existing rows currently have no matching `mat_students` profile:
 - `mat_activity_events.user_id`: 10
 - `mat_friend_connections` (checked user side): 4
 
-These are existing records and were not deleted. Foreign keys were not added because doing so without identity reconciliation could reject valid historical rows or break account cleanup. Resolve/import the identities first, then add and validate the appropriate foreign keys.
+These are existing records and were not deleted. A set of `NOT VALID` foreign keys now enforces that new/updated rows reference a real `mat_students` profile while deliberately preserving historical orphans. The constraints remain unvalidated until those identities are reconciled; then validate them.
 
 ### Duplicate state surfaces
 
@@ -86,7 +86,7 @@ Verification confirmed the defaults now contain only owner and `service_role`, a
 
 ## 4. Migration reproducibility gap
 
-Supabase reports 21 applied migrations, while the repository currently contains 15 migration SQL files. Six applied migrations are not represented as files in `supabase/migrations`. This means a clean project cannot yet reproduce the live schema from repository migrations alone. Recover the missing migration definitions or create a reviewed baseline snapshot before calling the database foundation fully reproducible.
+Supabase reports 22 applied migrations, while the repository contains 15 migration SQL files. Only 7 filenames exactly match applied migration versions; 8 repository migration filenames have timestamps that differ from Supabase history, and 7 applied versions have no matching file. Do not run `supabase db push` or attempt a clean-project rebuild until the migration history is reconciled. This means a clean project cannot yet reproduce the live schema from repository migrations alone. Recover the missing migration definitions or create a reviewed baseline snapshot before calling the database foundation fully reproducible.
 
 ## 5. Additional legacy storage dependencies found
 
@@ -155,3 +155,12 @@ Still required before Step 2 can be called fully complete:
 - Cron inventory: monthly activity cleanup (`0 0 1 * *`), exam PB settlement (`* * * * *`), Guest deletion cleanup (`*/15 * * * *`).
 - Security advisor now shows 22 informational RLS/no-policy findings; all 22 MAT tables have RLS enabled, and direct `anon`/`authenticated` table grants remain zero. The service role has the required grants. Performance advisor shows 11 informational unused-index findings; no indexes were dropped before load testing.
 - API authentication endpoints were checked without credentials and correctly rejected access. Real registered/Guest authenticated browser flows remain unverified.
+
+
+## Referential integrity update — 21 December 2026
+
+A migration now adds 22 user/profile foreign-key relationships with `NOT VALID`, plus supporting indexes. This preserves the existing orphan rows but rejects new writes that reference nonexistent users. A transaction test verified that deleting a test profile cascades to its notification state, and a separate orphan insert was rejected with PostgreSQL FK error 23503. The existing historical orphan counts remain: `mat_user_state` 4, `mat_exam_attempts` 4, `mat_reward_ledger` 13, `mat_activity_events` 10, `mat_friend_connections` 4, `mat_promo_redemptions` 6, and `mat_guest_deletion_requests` 20. No historical row was deleted or rewritten.
+
+## Migration history reconciliation requirement
+
+The repository currently has 15 SQL migration files but Supabase has 22 applied versions. Exact matches are only 7; 8 repository filenames use different version timestamps from the live history, and 7 applied versions have no matching file. The mismatch includes the two December 18 legacy migration names and several December 21 additions. This is a deployment/reproducibility blocker: do not run Supabase CLI migration push/reset or recreate a clean project from these files until the exact version mapping is repaired. The live database is working; this is a repository migration-history problem, not evidence that current production tables are missing.
