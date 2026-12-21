@@ -14,7 +14,7 @@ assert.match(migration, /create or replace function public\.mat_convert_pb/);
 assert.match(migration, /pg_advisory_xact_lock\(hashtext\(p_user_id\)\)/);
 assert.match(migration, /pb-manual-conversion:/);
 assert.match(migration, /manualConversionHistory/);
-assert.match(migration, /Promo PB is spent before other PB/);
+assert.match(migration, /promo PB is spent before other PB/);
 assert.match(migration, /wallet provenance does not match its source ledger/);
 assert.match(migration, /rank history compares|mat_rank_history/);
 assert.match(migration, /grant execute on function public\.mat_convert_pb\(text,text,bigint,text\) to service_role/);
