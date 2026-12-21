@@ -178,3 +178,33 @@ The repository currently has 15 SQL migration files but Supabase has 22 applied 
 ## Migration filename reconciliation note
 
 Current repository files include the correct applied promo migration `20261221043904_add_atomic_promo_redemption.sql` plus an extra duplicate `20261221045000_add_atomic_promo_redemption.sql` that is not applied. Several other files have timestamps different from the applied Supabase migration versions. Do not run CLI migration push until the duplicate/mismatched files are renamed or removed and the seven missing applied versions are recovered. No migration file was deleted in this pass.
+
+
+## Recheck after owner-mirror and free-backup work — 21 December 2026
+
+### Live database snapshot
+
+A fresh read-only query returned 22 MAT tables, RLS enabled on every MAT table, zero direct table grants to `anon` or `authenticated`, 23 unvalidated foreign keys, and a 13 MB database. Current selected row counts: `mat_students` 1, `mat_user_state` 5, `mat_exam_attempts` 16, `mat_reward_ledger` 27, `mat_activity_events` 14, `mat_friend_connections` 4, `mat_site_likes` 6, `mat_promo_redemptions` 37, `mat_admin_members` 0, `mat_admin_audit` 0, `mat_premium_name_access` 0. These counts are a snapshot only; operational rows without profile identity remain unresolved and were not deleted.
+
+Active Supabase scheduled jobs are currently limited to monthly activity cleanup, matured exam-PB settlement every minute, and due Guest deletion every 15 minutes. Legacy notification and weekly/monthly rank processing still require migration and verification before old Apps Script triggers can be retired.
+
+### Owner Drive mirror
+
+A new manual-only Apps Script exporter has been added at `apps-script/Supabase_Drive_Mirror.gs`. It exports only User Data profile fields, Admin Management membership/audit, and Golden Name access from Supabase to a private owner workbook. It excludes operational balances, exam history, rewards, tokens, Friends, Likes, notifications and Promo redemption/configuration. No trigger is installed and no website request calls it.
+
+The reverse Drive → Supabase importer is now disabled by default and requires the explicit Script Property `MAT_DRIVE_TO_SUPABASE_IMPORT_ENABLED=YES` before a historical import can run. No Drive workbook or row was deleted. The owner must install the mirror script in Apps Script, create the workbook, review the read-only preview and run the manual sync; until then, the mirror is not populated or verified.
+
+### Free encrypted database backup
+
+A second backup path has been added: `.github/workflows/backup-supabase-artifact.yml` and `scripts/backup-supabase-artifact.sh`. It is scheduled daily at 08:00 Bangladesh time and can also be run manually. It creates a public-schema PostgreSQL custom dump, encrypts it with OpenPGP AES256 before upload, caps the encrypted archive at 25 MB, verifies decryption, and performs a restore drill in a temporary PostgreSQL 17 container. The encrypted artifact is retained for 7 days. The workflow uses only GitHub Actions and requires repository secrets `SUPABASE_DB_URL` and `MAT_BACKUP_ENCRYPTION_KEY`; if either is missing, the run skips backup creation with a warning.
+
+This is not yet an operational backup until the two secrets are configured and at least one workflow run uploads an artifact with a passing restore drill. R2 remains disabled; no card, PayPal authorization or paid service was activated. GitHub Free currently includes 500 MB Actions artifact storage; the 25 MB per-backup cap and 7-day retention limit storage exposure, but other repository artifacts share that allowance.
+
+### Remaining cutover/recovery blockers
+
+- Migration reproducibility is still blocked: 23 applied migrations vs 17 repository SQL files; 8 filename mismatches, 7 applied versions missing from the repository, and one extra unapplied duplicate Promo migration. Do not run Supabase CLI migration push/reset until reconciled.
+- The owner Drive mirror is not yet installed or populated.
+- Admin Management/Promo Admin workflows and Golden Name administration still need full Supabase API handler coverage and real-account tests.
+- Legacy Apps Script notification and weekly/monthly rank triggers are not yet safe to retire.
+- There is no second active MAT database or live database failover. Cloudflare Pages and the PWA can continue serving cached/static study content during an API outage, but authenticated writes still depend on the primary Supabase database. Encrypted backups provide disaster recovery, not active-active failover.
+- No authenticated real Registered/Guest end-to-end test was performed during this recheck.
