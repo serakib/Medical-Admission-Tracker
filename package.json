@@ -2,7 +2,7 @@
   "name": "medical-admission-tracker",
   "version": "1.0.0",
   "private": true,
-  "description": "Static GitHub Pages application for the Medical Admission Tracker.",
+  "description": "Cloudflare Pages static application for the Medical Admission Tracker.",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=20"
