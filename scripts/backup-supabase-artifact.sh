@@ -4,6 +4,16 @@ set -euo pipefail
 : "${SUPABASE_DB_URL:?Set the Supabase PostgreSQL connection string as a GitHub Actions secret.}"
 : "${BACKUP_ENCRYPTION_KEY:?Set MAT_BACKUP_ENCRYPTION_KEY as a GitHub Actions secret.}"
 
+# Fail fast on the common Session Pooler username mistake without printing the secret URL.
+node --input-type=module -e '
+  const url = new URL(process.env.SUPABASE_DB_URL);
+  const username = decodeURIComponent(url.username);
+  if (url.hostname.endsWith(".pooler.supabase.com") && username === "postgres") {
+    console.error("Invalid Supabase Session Pooler username: use postgres.<project-ref> from the Connect dialog. The password and URL were not printed.");
+    process.exit(2);
+  }
+'
+
 command -v docker >/dev/null
 command -v gpg >/dev/null
 command -v sha256sum >/dev/null
