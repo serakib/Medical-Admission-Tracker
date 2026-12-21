@@ -161,6 +161,8 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
     userId: row.user_id, uid: row.user_id, playerId: row.user_id,
     name: row.name, username: row.name, accountType: row.account_type,
     email: privateFields ? row.email : undefined,
+    mobile: privateFields ? String(row.mobile || "") : undefined,
+    bloodGroup: privateFields ? String(row.blood_group || "") : undefined,
     college: row.college, batch: row.batch, avatar: row.avatar,
     xp: Number(row.xp || 0), level: Number(row.level || 1),
     rank: row.rank, rp: Number(row.rp || 0), rankPoints: Number(row.rp || 0),
@@ -185,7 +187,7 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
     guestDeletionReason: row.guest_deletion_reason || "",
     lastActiveAt: row.last_seen_at || ""
   };
-  if (!privateFields) delete out.email;
+  if (!privateFields) { delete out.email; delete out.mobile; delete out.bloodGroup; }
   return out;
 }
 
@@ -317,7 +319,8 @@ Deno.serve(async (request: Request) => {
         const { error } = await supabase.from("mat_students").insert({
           user_id: uid, account_type: "REGISTERED", email, name: display,
           college: String(payload.college || "").slice(0,120), batch: String(payload.batch || "").slice(0,40),
-          avatar: String(payload.avatar || "").slice(0,500), last_seen_at: new Date().toISOString()
+          avatar: String(payload.avatar || "").slice(0,500), mobile: String(payload.mobile || "").slice(0,24),
+          blood_group: String(payload.bloodGroup || "").slice(0,20), last_seen_at: new Date().toISOString()
         });
         if (error && error.code !== "23505") throw error;
       } else {
@@ -560,6 +563,16 @@ Deno.serve(async (request: Request) => {
             if (key==="name" && value.length<2) throw new Error("Name must contain at least 2 characters.");
             update[key] = value;
           }
+        }
+        if (Object.prototype.hasOwnProperty.call(payload,"mobile")) {
+          update.mobile = String(payload.mobile ?? "").replace(/[^0-9+() -]/g,"").trim().slice(0,24);
+        }
+        if (Object.prototype.hasOwnProperty.call(payload,"bloodGroup")) {
+          const bloodGroup = String(payload.bloodGroup ?? "").trim().toUpperCase().slice(0,20);
+          if (bloodGroup && !["A+","A-","B+","B-","AB+","AB-","O+","O-"].includes(bloodGroup)) {
+            throw new Error("Choose a valid blood group or leave it blank.");
+          }
+          update.blood_group = bloodGroup;
         }
         const fieldMap: Record<string,string> = { bio:"bio",address:"address",showBio:"showBio",showAddress:"showAddress",interests:"interests",status:"status",statusExpiresAt:"statusExpiresAt",showStudySummary:"showStudySummary" };
         for (const [input,output] of Object.entries(fieldMap)) {
