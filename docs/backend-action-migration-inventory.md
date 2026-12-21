@@ -96,7 +96,7 @@ The database now has hardened default privileges for future `postgres`-owned obj
 ## Database identity constraints and migration history
 
 - 22 user/profile foreign keys have been added as `NOT VALID`, with supporting indexes. New records are now checked against `mat_students`; legacy orphan rows are preserved until identity reconciliation. The constraints must be validated after historical data is reconciled.
-- Supabase currently records 22 applied migrations, while the repository contains 15 migration files. Only 7 timestamps match exactly; 8 file timestamps differ and 7 applied versions have no matching file. Do not use Supabase CLI migration push/reset until this history is repaired.
+- Supabase currently records 23 applied migrations, while the repository contains 17 migration files. Only 8 timestamps match exactly; 8 file timestamps differ, 7 applied versions have no matching file, and one extra duplicate promo migration file is not applied. No migration files were deleted in this pass. Do not use Supabase CLI migration push/reset until this history is repaired.
 
 
 ## Promo redemption update — 21 December 2026
