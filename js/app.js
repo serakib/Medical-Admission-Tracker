@@ -1047,13 +1047,7 @@ class MedicalExamApp {
                     email: email, college: college || '', batch: studentClass || '',
                     class: studentClass || '', mobile: mobile || '', bloodGroup: bloodGroup || ''
                 });
-                if (this.firestore && result.user) {
-                    await setDoc(doc(this.firestore, 'students', result.user.uid), {
-                        uid: result.user.uid, name: name || '', college: college || '', mobile: mobile || '',
-                        email: email, class: studentClass || '', batch: studentClass || '', bloodGroup: bloodGroup || '',
-                        updatedAt: serverTimestamp(), createdAt: serverTimestamp()
-                    }, { merge: true });
-                }
+                // Supabase is the canonical profile store; new registrations are not written to Firestore.
             } else {
                 result = await signInWithEmailAndPassword(this.auth, email, password);
                 this.profile = { uid: result.user.uid, name: result.user.displayName || email.split('@')[0], email: email };
@@ -1304,52 +1298,67 @@ class MedicalExamApp {
     startPreviousYearQuiz(){ if(!this.previousSelectedYear) return; this.setup.mode='previousQuiz'; this.setup.subject='all'; this.setup.questionsCount=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear).length; this.setup.durationMins=Math.max(1,Math.ceil(this.setup.questionsCount*0.6)); const ss=document.getElementById('setup-subject'); if(ss) ss.value='all'; const ys=document.getElementById('setup-year'); if(ys) ys.value=this.previousSelectedYear; this.prepareExamFromSetup(); }
 
     async loadUserProfile(){
-        if (!this.firestore || !this.authUser) return null;
+        if (!this.authUser) return null;
         try {
-            const snap = await getDoc(doc(this.firestore, 'students', this.authUser.uid));
-            this.profile = snap.exists()
-                ? snap.data()
-                : { name: this.authUser.displayName || '', email: this.authUser.email || '' };
+            let loaded = null;
+            if (window.MedGlobalLeague && typeof window.MedGlobalLeague.getProfile === 'function') {
+                const response = await window.MedGlobalLeague.getProfile();
+                loaded = response && response.user ? response.user : null;
+            }
+            this.profile = loaded || { name: this.authUser.displayName || '', email: this.authUser.email || '' };
+
+            // One-time compatibility import: read the old Firestore profile only when
+            // Supabase is available but the local migration marker is absent. New writes
+            // always go to Supabase; Firestore is never updated by this path.
+            const migrationKey = 'mat_supabase_profile_import_v1_' + this.authUser.uid;
+            let migrated = false;
+            try { migrated = localStorage.getItem(migrationKey) === '1'; } catch (_) {}
+            if (!migrated && this.firestore) {
+                try {
+                    const snap = await getDoc(doc(this.firestore, 'students', this.authUser.uid));
+                    if (snap && snap.exists()) {
+                        const legacy = snap.data() || {};
+                        const patch = {};
+                        ['name','college','batch','avatar','mobile','bloodGroup'].forEach(key => {
+                            const oldValue = legacy[key] || (key === 'batch' ? legacy.class : '');
+                            if (oldValue && !this.profile[key]) patch[key] = String(oldValue);
+                        });
+                        if (Object.keys(patch).length && window.MedGlobalLeague?.updateProfile) {
+                            const updated = await window.MedGlobalLeague.updateProfile(patch);
+                            if (updated) this.profile = updated;
+                        }
+                    }
+                    try { localStorage.setItem(migrationKey, '1'); } catch (_) {}
+                } catch (legacyError) {
+                    // Supabase remains available; retry the one-time import on a later login.
+                    console.warn('[Profile migration] Legacy Firestore import deferred:', legacyError);
+                }
+            }
             this.__initialProfileLoadError = null;
             try { window.dispatchEvent(new CustomEvent('student-profile-loaded', { detail: { uid: this.authUser.uid } })); } catch (_) {}
             return this.profile;
         } catch (e) {
             this.__initialProfileLoadError = e;
-            console.warn('Profile load failed', e);
+            console.warn('Supabase profile load failed', e);
             throw e;
         }
     }
 
     async syncFirebaseStudentProfile(fields = {}) {
-        if (!this.authUser) {
-            const error = new Error('No authenticated user. Please sign in and try again.');
-            error.code = 'auth/not-authenticated';
-            throw error;
-        }
-        if (!this.firestore) {
-            const error = new Error('Firebase Firestore is not initialized. Check your Firebase configuration.');
-            error.code = 'firestore/not-initialized';
-            throw error;
-        }
+        // Backward-compatible method name only. Supabase is canonical and no
+        // new profile writes are sent to Firestore.
+        if (!this.authUser) return false;
         const safeFields = {};
-        ['name', 'college', 'batch', 'class', 'mobile', 'bloodGroup', 'avatar'].forEach(key => {
-            if (Object.prototype.hasOwnProperty.call(fields, key)) safeFields[key] = fields[key];
+        ['name','college','batch','class','mobile','bloodGroup','avatar'].forEach(key => {
+            if (Object.prototype.hasOwnProperty.call(fields,key)) safeFields[key] = fields[key];
         });
         if (safeFields.name && String(this.authUser.displayName || '') !== String(safeFields.name)) {
-            await updateProfile(this.authUser, { displayName: String(safeFields.name).slice(0, 80) });
+            await updateProfile(this.authUser,{displayName:String(safeFields.name).slice(0,80)});
         }
-        await setDoc(doc(this.firestore, 'students', this.authUser.uid), {
-            uid: this.authUser.uid,
-            email: this.authUser.email || '',
-            ...safeFields,
-            updatedAt: serverTimestamp()
-        }, { merge: true });
         this.__profileMirrorPending = false;
-        this.profile = Object.assign({}, this.profile || {}, safeFields, {
-            uid: this.authUser.uid,
-            email: this.authUser.email || (this.profile && this.profile.email) || ''
+        this.profile = Object.assign({},this.profile||{},safeFields,{
+            uid:this.authUser.uid,email:this.authUser.email||(this.profile&&this.profile.email)||''
         });
-        this.renderAccountProfile();
         return true;
     }
 
