@@ -757,6 +757,45 @@
       }
     });
   }
+  async function refreshSupabaseActivityEvents() {
+    const api = window.MedGlobalLeague;
+    if (!signedInUid() || !api || typeof api.getActivityNotifications !== 'function') return;
+    const response = await api.getActivityNotifications(50);
+    const events = Array.isArray(response && response.events) ? response.events : [];
+    events.forEach(function (event) {
+      const eventId = safeText(event && event.event_id, 180);
+      const type = safeText(event && event.event_type, 60);
+      if (!eventId || !type) return;
+      const createdAt = Date.parse(event.created_at || '') || localTimestamp();
+      if (type === 'friend_request') {
+        const requestId = safeText(event.source_event_key || eventId, 120);
+        const senderId = safeText(event.user_id, 160);
+        if (!requestId) return;
+        upsertNotification({
+          id: 'friend-request:' + requestId,
+          type: 'friend_request',
+          title: 'New friend request',
+          message: safeText(event.message || 'You received a new friend request. Open Friends to accept or reject it.', 300),
+          friendId: senderId,
+          requestId: requestId,
+          createdAt: createdAt,
+          sourceEventId: eventId
+        });
+        return;
+      }
+      if (type === 'friend_request_accepted') {
+        upsertNotification({
+          id: 'activity:' + eventId,
+          type: 'friend',
+          title: 'Friend request accepted',
+          message: safeText(event.message || 'Your friend request was accepted.', 300),
+          createdAt: createdAt,
+          sourceEventId: eventId
+        });
+      }
+    });
+  }
+
   async function refreshActivity(force) {
     ensureAccountState();
     if (refreshPromise) return refreshPromise;
@@ -781,6 +820,7 @@
     refreshPromise = (async function () {
       try {
         await restoreCloudState(true);
+        await refreshSupabaseActivityEvents();
         const friendsData = await acceptedFriendData();
         addIncomingFriendRequestNotifications(friendsData);
         friendRequestCheckAt = localTimestamp();
