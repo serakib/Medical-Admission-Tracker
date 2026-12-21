@@ -1,0 +1,68 @@
+name: Encrypted Supabase backup (free GitHub artifact)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *' # 08:00 Bangladesh time
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mat-supabase-free-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SUPABASE_DB_URL: \${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_ENCRYPTION_KEY: \${{ secrets.MAT_BACKUP_ENCRYPTION_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check private backup configuration
+        id: preflight
+        shell: bash
+        run: |
+          if [[ -z "\${SUPABASE_DB_URL:-}" || -z "\${BACKUP_ENCRYPTION_KEY:-}" ]]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No backup was created. Add repository secrets SUPABASE_DB_URL and MAT_BACKUP_ENCRYPTION_KEY."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create encrypted backup and verify temporary restore
+        if: steps.preflight.outputs.configured == 'true'
+        shell: bash
+        run: bash scripts/backup-supabase-artifact.sh
+
+      - name: Upload encrypted backup artifact
+        if: steps.preflight.outputs.configured == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mat-supabase-encrypted-backup-\${{ github.run_id }}
+          path: \${{ runner.temp }}/mat-backup-artifact/*
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Write backup summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## MAT encrypted database backup"
+            if [[ "\${{ steps.preflight.outputs.configured }}" != "true" ]]; then
+              echo "- Result: skipped — required repository secrets are not configured."
+            elif [[ "\${{ job.status }}" == "success" ]]; then
+              echo "- Result: encrypted backup and temporary PostgreSQL restore drill passed."
+              echo "- Scope: public schema (MAT application tables, functions and policies)."
+              echo "- Artifact retention: 7 days; encrypted archive only."
+              echo "- Maximum encrypted archive size: 25 MB."
+            else
+              echo "- Result: failed; no verified backup should be relied on."
+            fi
+            echo "- Billing: no R2, no paid service, no card authorization."
+          } >> "$GITHUB_STEP_SUMMARY"
