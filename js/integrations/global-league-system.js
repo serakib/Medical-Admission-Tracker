@@ -557,23 +557,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     if (typeof app.renderAccountProfile === 'function') {
       try { app.renderAccountProfile(); } catch (profileUiError) { console.warn('[Profile UI] Could not refresh account controls:', profileUiError); }
     }
-    // Medical Sheets is the canonical shared profile for name, college, batch and avatar.
-    // Keep Firebase Auth/Firestore as a synchronized mirror for every app surface.
-    profileMirrorPromise = options.skipMirror ? Promise.resolve(true)
-      : app.authUser && typeof app.syncFirebaseStudentProfile === 'function'
-      ? app.syncFirebaseStudentProfile({
-          name: profile.name,
-          college: profile.college,
-          batch: profile.batch,
-          avatar: profile.avatar || ''
-        }).then(function (synced) {
-          if (!synced) console.warn('[Profile sync] Firebase mirror is pending and will retry on the next profile sync.');
-          return synced;
-        }).catch(function (error) {
-          console.warn('[Profile sync] Firebase mirror could not be updated:', error);
-          return false;
-        })
-      : Promise.resolve(true);
+    // Supabase is the only writable profile store. Firestore is read-only legacy
+    // import until the remaining historical profile migration is complete.
+    profileMirrorPromise = Promise.resolve(true);
     var storageKey = 'med_sheet_profile_v1_' + accountKey();
     if (!options.skipStorage) {
       try { localStorage.setItem(storageKey, JSON.stringify(profile)); } catch (_) {}
@@ -1150,8 +1136,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var response = await request(Object.assign({ action: 'updateProfile' }, creds, allowed));
     if (!response.user) throw new Error('Updated profile was not returned by the API.');
     var updatedProfile = applyProfile(response.user);
-    // Medical Sheets is the authoritative profile store. Firebase Auth/Firestore
-    // mirroring runs in the background and must never hold the Save button open.
+    // Supabase is the authoritative profile store; no Firestore profile mirror is written.
     Promise.resolve(profileMirrorPromise).catch(function (error) {
       console.warn('[Profile sync] Secondary Firebase mirror remains pending:', error);
     });
