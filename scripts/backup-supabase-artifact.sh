@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "\${SUPABASE_DB_URL:?Set the Supabase PostgreSQL connection string as a GitHub Actions secret.}"
-: "\${BACKUP_ENCRYPTION_KEY:?Set MAT_BACKUP_ENCRYPTION_KEY as a GitHub Actions secret.}"
+: "${SUPABASE_DB_URL:?Set the Supabase PostgreSQL connection string as a GitHub Actions secret.}"
+: "${BACKUP_ENCRYPTION_KEY:?Set MAT_BACKUP_ENCRYPTION_KEY as a GitHub Actions secret.}"
 
 command -v docker >/dev/null
 command -v gpg >/dev/null
@@ -21,7 +21,7 @@ trap cleanup EXIT
 
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 archive="$workdir/mat-public.dump"
-encrypted="$workdir/mat-public-\${stamp}.dump.gpg"
+encrypted="$workdir/mat-public-${stamp}.dump.gpg"
 
 echo "Creating a PostgreSQL custom-format export of the MAT public schema."
 docker run --rm --env SUPABASE_DB_URL --volume "$workdir:/backup" postgres:17-alpine sh -ec \
@@ -88,8 +88,8 @@ cat > "$workdir/manifest.json" <<EOF
 }
 EOF
 
-mkdir -p "\${RUNNER_TEMP:-/tmp}/mat-backup-artifact"
-cp "$encrypted" "$workdir/backup.sha256" "$workdir/manifest.json" "\${RUNNER_TEMP:-/tmp}/mat-backup-artifact/"
+mkdir -p "${RUNNER_TEMP:-/tmp}/mat-backup-artifact"
+cp "$encrypted" "$workdir/backup.sha256" "$workdir/manifest.json" "${RUNNER_TEMP:-/tmp}/mat-backup-artifact/"
 
 echo "Encrypted backup ready. SHA-256: $sha"
 echo "Temporary restore drill passed with $table_count MAT tables."
