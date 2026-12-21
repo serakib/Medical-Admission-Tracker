@@ -3212,15 +3212,21 @@ window.MedActivityNotificationStore = Object.freeze({
         if (!user || !uid || user.uid !== String(uid)) {
             throw new Error('Activity notification storage requires the matching signed-in user.');
         }
-        const snapshot = await getDoc(doc(db, 'studentActivityNotificationStates', String(uid)));
-        return snapshot && snapshot.exists() ? snapshot.data() : null;
+        if (!window.MedGlobalLeague || typeof window.MedGlobalLeague.getNotificationState !== 'function') {
+            throw new Error('Supabase notification storage is not initialized.');
+        }
+        const result = await window.MedGlobalLeague.getNotificationState();
+        return result && result.state ? { userId: String(uid), state: result.state, updatedAt: result.updatedAt || null } : null;
     },
     async set(uid, payload) {
         const user = auth.currentUser;
         if (!user || !uid || user.uid !== String(uid)) {
             throw new Error('Activity notification storage requires the matching signed-in user.');
         }
-        await setDoc(doc(db, 'studentActivityNotificationStates', String(uid)), payload, { merge: true });
+        if (!window.MedGlobalLeague || typeof window.MedGlobalLeague.saveNotificationState !== 'function') {
+            throw new Error('Supabase notification storage is not initialized.');
+        }
+        return await window.MedGlobalLeague.saveNotificationState(payload);
     }
 });
 
@@ -3946,14 +3952,7 @@ window.handleAccountDeletion = function() {
               throw new Error(apiError);
             }
 
-            // Remove private cross-device notification state while the user is still authenticated.
-            // If the matching Firestore rule has not been deployed, log the issue but do not
-            // strand the account after its Medical Sheets data has already been deleted.
-            try {
-              await deleteDoc(doc(db, 'studentActivityNotificationStates', liveUser.uid));
-            } catch (notificationStateError) {
-              console.warn('[Account deletion] Could not remove activity notification state; merge the owner-delete rule:', notificationStateError);
-            }
+            // Supabase account deletion owns notification-state cleanup; no Firestore notification write remains.
 
             // 3. Remove the user's Firestore profile, then remove Firebase Auth access.
             try {
