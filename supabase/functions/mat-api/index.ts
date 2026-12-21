@@ -270,11 +270,11 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.18",
+        apiVersion: "2026.12.21.19",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-atomic-pb-conversion"]
       }, healthy ? 200 : 503, origin);
     }
 
@@ -357,6 +357,36 @@ Deno.serve(async (request: Request) => {
       return json({ success: true, user: publicProfile(user), guestToken, existing: false }, 200, origin);
     }
 
+
+    if (action === "convertPB") {
+      const user = await authenticate(payload);
+      const amount = Number(payload.amount);
+      const kind = String(payload.kind || payload.target || "").trim().toLowerCase();
+      const conversionId = String(payload.conversionId || "").trim();
+      if (!Number.isSafeInteger(amount) || amount < 1 || amount > 1000000000) {
+        throw new Error("PB amount must be a whole number between 1 and 1,000,000,000.");
+      }
+      if (kind !== "xp" && kind !== "rp") {
+        throw new Error("Conversion target must be xp or rp.");
+      }
+      if (!/^[A-Za-z0-9_-]{8,100}$/.test(conversionId)) {
+        throw new Error("A valid conversionId is required for safe retries.");
+      }
+      const { data: conversion, error: conversionError } = await supabase.rpc("mat_convert_pb", {
+        p_user_id: user.user_id,
+        p_conversion_id: conversionId,
+        p_amount: amount,
+        p_kind: kind
+      });
+      if (conversionError) throw conversionError;
+      if (!conversion || conversion.success !== true) {
+        return json(conversion || { success:false, error:"PB conversion could not be completed." }, 409, origin);
+      }
+      const { data: latest, error: profileError } = await supabase.from("mat_students")
+        .select("*").eq("user_id", user.user_id).single();
+      if (profileError) throw profileError;
+      return json({ ...conversion, user: publicProfile(latest, true) }, 200, origin);
+    }
 
     if (action === "getPublicProfile") {
       const targetId = String(payload.userId || payload.uid || "").trim();
