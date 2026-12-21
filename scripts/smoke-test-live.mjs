@@ -192,8 +192,8 @@ console.log(`OK live question bank: ${questions.length} questions across ${Objec
 // Check the read-only backend health endpoint so stale Apps Script deployments are visible.
 if (!siteOnly) {
   const backendSource = await readFile(new URL('../supabase/functions/mat-api/index.ts', import.meta.url), 'utf8');
-  const sourceVersion = backendSource.match(/apiVersion:\\s*['"]([^'"]+)['"]/);
-  const sourceCapabilitiesBlock = backendSource.match(/capabilities:\\s*\\[([\\s\\S]*?)\\]/);
+  const sourceVersion = backendSource.match(/apiVersion:\s*['"]([^'"]+)['"]/);
+  const sourceCapabilitiesBlock = backendSource.match(/capabilities:\s*\[([\s\S]*?)\]/);
   assert.ok(sourceVersion, 'Supabase Edge Function source API version is missing.');
   assert.ok(sourceCapabilitiesBlock, 'Supabase Edge Function source capability list is missing.');
   const expectedCapabilities = [...sourceCapabilitiesBlock[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
