@@ -1558,7 +1558,7 @@ function toggleAppSidebarCollapse(){
                     <div><span class="eyebrow text-red-600 dark:text-red-300">Account actions</span><h3 id="account-danger-zone-title" class="text-red-700 dark:text-red-300">Danger Zone</h3></div>
                     <i class="fa-solid fa-triangle-exclamation text-red-600 dark:text-red-300" aria-hidden="true"></i>
                 </div>
-                <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification. Guest account deletion is a separate request that stays pending for 24 hours and can be cancelled during that period.</p>
+                <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification. Guest account deletion is a separate request that stays pending for 72 hours and can be cancelled during that period.</p>
             <article id="account-logout-card" class="account-action-card hidden border border-red-200 dark:border-red-900/70">
                 <span class="account-action-icon text-red-600 dark:text-red-300"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
                 <div class="flex-1 min-w-0"><h3 class="text-red-700 dark:text-red-300">Log out</h3><p>Safely sign out of this account. Your account and saved data will not be deleted.</p></div>
@@ -1571,7 +1571,7 @@ function toggleAppSidebarCollapse(){
             </article>
             <article id="account-guest-delete-card" hidden class="account-action-card hidden border border-amber-200 dark:border-amber-900/70">
                 <span class="account-action-icon text-amber-600 dark:text-amber-300"><i class="fa-solid fa-user-clock" aria-hidden="true"></i></span>
-                <div class="flex-1 min-w-0"><h3 class="text-amber-700 dark:text-amber-300">Delete Guest Account</h3><p>A guest account deletion request remains pending for 24 hours. You can continue using the account and cancel the request during this period. After that, deletion becomes permanent.</p></div>
+                <div class="flex-1 min-w-0"><h3 class="text-amber-700 dark:text-amber-300">Delete Guest Account</h3><p>A guest account deletion request remains pending for 72 hours. You can continue using the account and cancel the request during this period. After that, deletion becomes permanent.</p></div>
                 <button id="account-guest-delete-start" class="ghost-btn border border-amber-500/50 text-amber-700 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-amber-950/30" type="button" onclick="window.handleAccountDeletion()"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete Guest account</button>
             </article>
             </section>
