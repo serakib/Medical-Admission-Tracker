@@ -2739,10 +2739,36 @@ class MedicalExamApp {
 
         // Explicit saved-attempt data wins. For a just-submitted exam, use the
         // immutable submission snapshot before mutable UI/progress state.
-        const source = reviewData ||
-            this.__lastSubmittedReviewData ||
-            this.examState ||
-            {};
+        // Prefer the explicitly selected snapshot, then the immutable just-submitted
+        // snapshot, current exam state, and finally the newest locally saved review.
+        // A background progress refresh can replace examState between submission and
+        // opening this view, so an empty current state must never mask a valid snapshot.
+        let recentSavedReview = null;
+        try {
+            const history = JSON.parse(localStorage.getItem(this.getHistoryKey()) || '[]');
+            if (Array.isArray(history)) {
+                recentSavedReview = history.find(item =>
+                    item?.reviewData &&
+                    Array.isArray(item.reviewData.questions) &&
+                    item.reviewData.questions.length > 0 &&
+                    Array.isArray(item.reviewData.userAnswers)
+                )?.reviewData || null;
+            }
+        } catch (historyError) {
+            console.warn('[Answer Review] Could not read saved review history:', historyError);
+        }
+        const candidates = [
+            reviewData,
+            this.__lastSubmittedReviewData,
+            this.examState,
+            recentSavedReview
+        ];
+        const source = candidates.find(candidate =>
+            candidate &&
+            Array.isArray(candidate.questions) &&
+            candidate.questions.length > 0 &&
+            Array.isArray(candidate.userAnswers)
+        ) || {};
         const reviewQuestions = Array.isArray(source.questions) ? source.questions : [];
         const reviewAnswers = Array.isArray(source.userAnswers) ? source.userAnswers : [];
         if (!reviewQuestions.length) {
@@ -2758,11 +2784,20 @@ class MedicalExamApp {
         reviewQuestions.forEach((q, idx) => {
             const card = document.createElement('article');
             card.className = "bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4 shadow-sm";
-            const userAns = reviewAnswers[idx] ?? null;
-            const answerValue = q?.answer ?? q?.correctAnswer;
+            const rawUserAnswer = reviewAnswers[idx] ?? null;
+            const userAns = rawUserAnswer === null || rawUserAnswer === undefined || rawUserAnswer === ''
+                ? null
+                : (Number.isInteger(rawUserAnswer) ? rawUserAnswer
+                    : (Number.isInteger(Number(rawUserAnswer)) && String(rawUserAnswer).trim() !== ''
+                        ? Number(rawUserAnswer)
+                        : ['A', 'B', 'C', 'D'].indexOf(String(rawUserAnswer).trim().toUpperCase())));
+            const answerValue = q?.answer ?? q?.correctAnswer ?? q?.correct_answer ?? q?.correctOption;
+            const answerText = String(answerValue ?? '').trim().toUpperCase();
             const correctIndex = Number.isInteger(answerValue)
                 ? answerValue
-                : ['A', 'B', 'C', 'D'].indexOf(String(answerValue || '').toUpperCase());
+                : (answerText !== '' && Number.isInteger(Number(answerText))
+                    ? Number(answerText)
+                    : ['A', 'B', 'C', 'D'].indexOf(answerText));
             const isCorrect = userAns !== null && userAns === correctIndex;
             const isSkipped = userAns === null;
             card.dataset.reviewStatus = isSkipped ? 'skipped' : (isCorrect ? 'correct' : 'wrong');
