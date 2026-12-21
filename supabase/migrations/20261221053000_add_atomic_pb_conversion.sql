@@ -54,6 +54,8 @@ declare
   v_rp_after bigint;
   v_total_after bigint;
   v_rank_after text;
+  v_rank_before text;
+  v_rp_before bigint;
   v_inserted integer;
   v_processed integer := 0;
   v_limit integer := greatest(1,least(500,coalesce(p_limit,500)));
@@ -92,9 +94,11 @@ begin
     for update skip locked
   loop
     v_event_key := 'pb-conversion:' || v_entry.entry_id::text;
-    v_rank_index := coalesce(array_position(v_ranks,coalesce(v_student.rank,'Bronze V'))-1,0);
+    v_rank_before := coalesce(v_student.rank,'Bronze V');
+    v_rp_before := coalesce(v_student.rp,0);
+    v_rank_index := coalesce(array_position(v_ranks,v_rank_before)-1,0);
     v_rank_after := v_ranks[v_rank_index+1];
-    v_rp_after := coalesce(v_student.rp,0) + round(v_entry.amount)::bigint;
+    v_rp_after := v_rp_before + round(v_entry.amount)::bigint;
 
     if v_rank_index < 50 then
       v_next_index := v_rank_index + 1;
@@ -136,7 +140,7 @@ begin
             from jsonb_array_elements(coalesce(mat_students.pb_entries,'[]'::jsonb))
               with ordinality as e(value,ordinality)
             where case
-              when coalesce(e.value->>'convertsAt','') ~ '^[0-9]+(\\.[0-9]+)?$'
+              when coalesce(e.value->>'convertsAt','') ~ '^[0-9]+(\.[0-9]+)?$'
                 then (e.value->>'convertsAt')::numeric > floor(extract(epoch from v_now)*1000)
               else true
             end
@@ -145,12 +149,13 @@ begin
       where user_id = p_user_id
       returning * into v_student;
 
-      if v_rank_after is distinct from v_entry.user_id then
-        -- No-op placeholder avoided below; rank history compares the pre-update rank snapshot.
-        null;
-      end if;
-      if v_rank_after is distinct from (select rank from public.mat_students where user_id=p_user_id) then
-        null;
+      if v_rank_after is distinct from v_rank_before then
+        insert into public.mat_rank_history
+          (user_id,event_key,reason,rank_before,rank_after,rp_before,rp_after,metadata)
+        values
+          (p_user_id,v_event_key,'PB_EXAM_CONVERSION',v_rank_before,v_rank_after,
+           v_rp_before,v_rp_after,jsonb_build_object('pbEntryId',v_entry.entry_id))
+        on conflict (event_key) do nothing;
       end if;
     end if;
 
@@ -364,7 +369,7 @@ begin
         converted_to_reward_event_key=case when v_new_amount=0 then v_source_event_key else null end,
         metadata=metadata || jsonb_build_object(
           'originalAmount',case
-            when coalesce(metadata->>'originalAmount','') ~ '^[0-9]+(\\.[0-9]+)?$'
+            when coalesce(metadata->>'originalAmount','') ~ '^[0-9]+(\.[0-9]+)?$'
               then (metadata->>'originalAmount')::numeric
             else v_entry.amount
           end,
@@ -416,7 +421,7 @@ begin
         converted_to_reward_event_key=case when v_new_amount=0 then v_source_event_key else null end,
         metadata=metadata || jsonb_build_object(
           'originalAmount',case
-            when coalesce(metadata->>'originalAmount','') ~ '^[0-9]+(\\.[0-9]+)?$'
+            when coalesce(metadata->>'originalAmount','') ~ '^[0-9]+(\.[0-9]+)?$'
               then (metadata->>'originalAmount')::numeric
             else v_entry.amount
           end,
