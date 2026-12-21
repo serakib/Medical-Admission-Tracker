@@ -17,7 +17,7 @@
 
 ## Runtime status and historical-data boundary (21 December 2026)
 
-The core website API now routes to Supabase only. The shared frontend adapter does not use Apps Script as a fallback; unsupported actions return HTTP 501 `FEATURE_NOT_MIGRATED`. The deployed `mat-api` health endpoint returned HTTP 200, database `ok`, API version `2026.12.21.15`.
+The core website API now routes to Supabase only. The shared frontend adapter does not use Apps Script as a fallback; unsupported actions return HTTP 501 `FEATURE_NOT_MIGRATED`. The deployed `mat-api` health endpoint returned HTTP 200, database `ok`, API version `2026.12.21.16`.
 
 Implemented Supabase handler families include registered signup/login mapping, Guest creation/recovery, own profile/progress/update, exam submission through `mat_submit_exam`, account settings, Golden Name visibility, streak sync, leaderboard, presence, site likes, student search, Friends lifecycle, public profile and 24-hour note. See [backend action migration inventory](./backend-action-migration-inventory.md) for exact boundaries.
 
@@ -396,3 +396,8 @@ The current Drive bridge is Drive → Supabase, whereas the final target is Supa
 ## Referential integrity and reproducibility
 
 The live database has 22 user/profile foreign keys marked `NOT VALID` so all new/updated rows must reference a real Supabase student profile while existing orphaned legacy rows remain untouched. The current orphan counts and required reconciliation are recorded in the [backend audit](./audits/2026-12-21-backend-audit.md). Supabase reports 22 applied migrations but only 15 repository SQL files; version mismatches must be reconciled before any CLI-based rebuild or migration push.
+
+
+## Promo PB data flow
+
+New promo redemptions are handled by the Supabase Edge Function and atomic `mat_redeem_promo_atomic` RPC. The RPC updates `mat_students.pb` and `mat_students.promo_pb`, writes a permanent `mat_pb_entries` row with `source_type='PROMO'`, and creates matching `mat_promo_redemptions` and `mat_reward_ledger` records. The automatic two-hour settlement job only processes `source_type='EXAM'`, so promo PB remains permanent. Admin configuration and member override writes still need migration.
