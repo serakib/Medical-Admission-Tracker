@@ -530,6 +530,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       if (user.streak != null && Number.isFinite(Number(user.streak))) profile.streak = Math.max(0, Number(user.streak) || 0);
     }
     profile.rank = RANKS.indexOf(user.rank) >= 0 ? user.rank : RANKS[0];
+    if (user.promoPB != null) profile.promoPB = Math.max(0,Number(user.promoPB)||0);
     profile.includePendingFriends = user.includePendingFriends === true;
     if (user.mobile != null) profile.mobile = safeText(user.mobile,24);
     if (user.bloodGroup != null) profile.bloodGroup = safeText(user.bloodGroup,20);
@@ -992,6 +993,12 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       expiredPBToRP: Number(response.expiredPBToRP || 0),
       user: response.user || currentProfile
     };
+  }
+  async function getPromoInfo(credentials) {
+    return await request(Object.assign({action:'getPromoInfo'},credentials||{}));
+  }
+  async function redeemPromoCode(code,credentials) {
+    return await request(Object.assign({action:'redeemPromoCode',code:String(code||'').trim()},credentials||{}));
   }
   async function getProfile() {
     await syncIdentity();
@@ -3820,6 +3827,8 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     applyAccountSnapshot: applyProfile,
     convertPB: convertPB,
     getProfile: getProfile,
+    getPromoInfo: getPromoInfo,
+    redeemPromoCode: redeemPromoCode,
     getNotificationState: getNotificationState,
     saveNotificationState: saveNotificationState,
     deleteNotificationState: deleteNotificationState,
