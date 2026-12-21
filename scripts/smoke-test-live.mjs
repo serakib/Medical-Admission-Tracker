@@ -186,6 +186,26 @@ assert.ok(profileUi.includes('name="interests"'), 'Profile owner must be able to
 assert.ok(profileUi.includes('name="statusExpiresAt"'), 'Profile owner must be able to choose status expiry.');
 assert.ok(profileUi.includes('name="showStudySummary"'), 'Profile owner must control study summary visibility.');
 assert.ok(profileUi.includes('Completed Quiz'), 'Public study summary must show completed quizzes.');
+assert.ok(supabaseApi.includes('if (["getNotificationState","saveNotificationState","deleteNotificationState"].includes(action))'),
+  'Supabase API must expose the account-scoped notification-state routes.');
+assert.ok(supabaseApi.includes('mat_user_notification_states'),
+  'Notification state must be stored in Supabase, not a browser-only or Firestore-only store.');
+assert.ok(supabaseApi.includes('if (action === "getNotificationState")') &&
+  supabaseApi.includes('if (action === "deleteNotificationState")'),
+  'Notification state read and deletion routes must remain available.');
+assert.ok(supabaseApi.includes('createFriendNotification(user.user_id,targetId,"friend_request"'),
+  'Sending a friend request must create a recipient activity event.');
+assert.ok(supabaseApi.includes('createFriendNotification(user.user_id,request.from_user_id,"friend_request_accepted"'),
+  'Accepting a friend request must notify its original sender.');
+assert.ok(presenceUi.includes("action:'getNotificationState'") &&
+  presenceUi.includes("action:'saveNotificationState'"),
+  'Frontend must read and persist notification state through the Supabase API.');
+const notificationUi = await readFile(new URL('../js/features/activity-notifications.js', import.meta.url), 'utf8');
+assert.ok(notificationUi.includes('function addIncomingFriendRequestNotifications(friendsData)'),
+  'Notification center must convert incoming friend requests into visible notifications.');
+assert.ok(notificationUi.includes('refreshFriendRequestNotifications(false)'),
+  'Notification center must refresh incoming friend requests while the user is browsing.');
+
 
 console.log(`OK live question bank: ${questions.length} questions across ${Object.keys(subjectCounts).length} subjects.`);
 
