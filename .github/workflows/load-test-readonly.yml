@@ -1,0 +1,38 @@
+name: MAT bounded read-only load test
+
+on:
+  workflow_dispatch:
+    inputs:
+      virtual_visitors:
+        description: Number of simulated public read-only visitor sessions (1–250)
+        required: true
+        default: "100"
+        type: string
+      concurrency:
+        description: Maximum concurrent HTTP requests (1–30)
+        required: true
+        default: "25"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mat-readonly-load-test
+  cancel-in-progress: false
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@1e60f620b9541d5f8b9c3b5c0b4fbb2b1d5e7e1b # v4.0.3
+        with:
+          node-version: "20"
+      - name: Run bounded read-only public load probe
+        run: npm run load-test:readonly -- --users="${{ inputs.virtual_visitors }}" --concurrency="${{ inputs.concurrency }}"
