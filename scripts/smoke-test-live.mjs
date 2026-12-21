@@ -158,21 +158,19 @@ assert.ok(leaderboardSource.includes('function formatLastActive(value)'), 'Leade
 assert.ok(leaderboardSource.includes('lastActiveAt: safeText('), 'Leaderboard rows must normalize last-active timestamps.');
 assert.ok(!leaderboardSource.includes('শেষ সক্রিয়:'), 'Last Active must not be displayed directly on leaderboard rows; it belongs inside the public profile.');
 
-const presenceBackend = await readFile(new URL('../apps-script/Medical_Admission_Tracker_Backend.gs', import.meta.url), 'utf8');
+const supabaseApi = await readFile(new URL('../supabase/functions/mat-api/index.ts', import.meta.url), 'utf8');
 const presenceUi = await readFile(new URL('../js/integrations/global-league-system.js', import.meta.url), 'utf8');
-const profilePresenceUi = await readFile(new URL('../js/integrations/leaderboard-experience.js', import.meta.url), 'utf8');
-assert.ok(presenceBackend.includes("case 'presenceHeartbeat'"), 'Backend must expose authenticated presence heartbeat.');
-assert.ok(presenceBackend.includes('function matPresenceHeartbeat_(p)'), 'Backend presence heartbeat handler must exist.');
-assert.ok(presenceBackend.includes('messenger-style-live-presence-heartbeat'), 'Backend health must advertise live presence support.');
+const profileUi = await readFile(new URL('../js/integrations/leaderboard-experience.js', import.meta.url), 'utf8');
+assert.ok(supabaseApi.includes('async function recordPresenceHeartbeat(payload:'), 'Supabase API must implement authenticated presence heartbeat.');
+assert.ok(supabaseApi.includes('if (action === "presenceHeartbeat")'), 'Supabase API must route presence heartbeat.');
+assert.ok(supabaseApi.includes('async function resolvePresenceIdentity(payload:'), 'Presence must resolve verified Firebase or Guest identity.');
 assert.ok(presenceUi.includes('function isRecentlyOnline(lastActiveAt)'), 'Leaderboard must calculate fresh online presence.');
 assert.ok(presenceUi.includes('mat-online-indicator'), 'Leaderboard must render Messenger-style online indicators.');
 assert.ok(presenceUi.includes("action: 'presenceHeartbeat'"), 'Frontend must send authenticated presence heartbeats.');
-assert.ok(profilePresenceUi.includes("onlineDot.className = 'mat-online-indicator'"), 'Student profile must show the online indicator.');
-const profileBackend = await readFile(new URL('../apps-script/Medical_Admission_Tracker_Backend.gs', import.meta.url), 'utf8');
-const profileUi = await readFile(new URL('../js/integrations/leaderboard-experience.js', import.meta.url), 'utf8');
-assert.ok(profileBackend.includes('function matGetPublicProfile_(p)'), 'Public profile read endpoint must exist.');
-assert.ok(profileBackend.includes('function matPublishProfileNote_(p)'), '24-hour profile note endpoint must exist.');
-assert.ok(profileBackend.includes('ProfileNoteExpiresAt'), 'Profile notes must have an expiry timestamp.');
+assert.ok(profileUi.includes("onlineDot.className = 'mat-online-indicator'"), 'Student profile must show the online indicator.');
+assert.ok(supabaseApi.includes('if (action === "getPublicProfile")'), 'Supabase API must expose public profile reads.');
+assert.ok(supabaseApi.includes('if (action === "publishProfileNote")'), 'Supabase API must expose 24-hour profile note writes.');
+assert.ok(supabaseApi.includes('noteExpiresAt'), 'Supabase profile notes must have an expiry timestamp.');
 assert.ok(profileUi.includes('Last Active: '), 'Last Active must be shown on the public profile.');
 assert.ok(profileUi.includes('function renderProfilePresence(row, profile)'), 'Public profile must render Messenger-style presence.');
 assert.ok(profileUi.includes("active.textContent = online ? '● Active now'"), 'Public profile must show Active now or last active text.');
@@ -181,9 +179,9 @@ assert.ok(profileUi.includes('inline-block max-w-full rounded-2xl rounded-tl-sm'
 assert.ok(profileUi.includes('student-profile-status-line'), 'Public profile must show the separate profile status beneath the name.');
 assert.ok(profileUi.includes('student-profile-privacy-form'), 'Profile owner must have privacy controls.');
 assert.ok(profileUi.includes('student-profile-note-form'), 'Profile owner must be able to share a note.');
-assert.ok(profileBackend.includes('public-profile-interests-and-expiring-status'), 'Backend must advertise profile interests and expiring status.');
-assert.ok(profileBackend.includes('owner-controlled-public-study-activity-summary'), 'Backend must advertise owner-controlled study summary privacy.');
-assert.ok(profileBackend.includes('ProfileStatusExpiresAt'), 'Profile status must support a user-selected expiry.');
+assert.ok(supabaseApi.includes('interests'), 'Supabase profile must support interests.');
+assert.ok(supabaseApi.includes('statusExpiresAt'), 'Supabase profile must support expiring status.');
+assert.ok(supabaseApi.includes('showStudySummary'), 'Supabase profile must support study-summary privacy.');
 assert.ok(profileUi.includes('name="interests"'), 'Profile owner must be able to edit interests.');
 assert.ok(profileUi.includes('name="statusExpiresAt"'), 'Profile owner must be able to choose status expiry.');
 assert.ok(profileUi.includes('name="showStudySummary"'), 'Profile owner must control study summary visibility.');
@@ -193,11 +191,11 @@ console.log(`OK live question bank: ${questions.length} questions across ${Objec
 
 // Check the read-only backend health endpoint so stale Apps Script deployments are visible.
 if (!siteOnly) {
-  const backendSource = await readFile(new URL('../apps-script/Medical_Admission_Tracker_Backend.gs', import.meta.url), 'utf8');
-  const sourceVersion = backendSource.match(/const MAT_API_VERSION\s*=\s*['"]([^'"]+)['"]/);
-  const sourceCapabilitiesBlock = backendSource.match(/const MAT_API_CAPABILITIES\s*=\s*Object\.freeze\(\[([\s\S]*?)\]\);/);
-  assert.ok(sourceVersion, 'Backend source API version is missing.');
-  assert.ok(sourceCapabilitiesBlock, 'Backend source capability list is missing.');
+  const backendSource = await readFile(new URL('../supabase/functions/mat-api/index.ts', import.meta.url), 'utf8');
+  const sourceVersion = backendSource.match(/apiVersion:\\s*['"]([^'"]+)['"]/);
+  const sourceCapabilitiesBlock = backendSource.match(/capabilities:\\s*\\[([\\s\\S]*?)\\]/);
+  assert.ok(sourceVersion, 'Supabase Edge Function source API version is missing.');
+  assert.ok(sourceCapabilitiesBlock, 'Supabase Edge Function source capability list is missing.');
   const expectedCapabilities = [...sourceCapabilitiesBlock[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
 
   const leaderboardConfigResponse = await requestWithRetry(new URL('js/config/leaderboard-config.js', baseUrl));
@@ -207,7 +205,8 @@ if (!siteOnly) {
 
   const apiUrl = new URL(apiUrlMatch[1]);
   assert.equal(apiUrl.protocol, 'https:', 'Leaderboard API must use HTTPS.');
-  assert.equal(apiUrl.hostname, 'script.google.com', 'Leaderboard API must use the expected Google Apps Script host.');
+  assert.equal(apiUrl.hostname, 'fdxyuutghjhnwoyntbmi.supabase.co', 'Medical API must use the configured Supabase project host.');
+  assert.equal(apiUrl.pathname, '/functions/v1/mat-api', 'Medical API must use the deployed Supabase Edge Function route.');
   apiUrl.searchParams.set('action', 'health');
 
   const backendResponse = await requestWithRetry(apiUrl);
@@ -215,9 +214,10 @@ if (!siteOnly) {
   console.log('Backend health payload:', JSON.stringify(backendHealth));
   assert.equal(backendHealth.success, true, 'Medical backend health endpoint did not report success.');
   assert.equal(backendHealth.status, 'ok', 'Medical backend is not healthy.');
-  assert.equal(backendHealth.service, 'Medical Admission Tracker API', 'Unexpected backend service response.');
+  assert.equal(backendHealth.backend, 'Supabase Postgres + Edge Functions', 'Unexpected backend service response.');
+  assert.equal(backendHealth.database, 'ok', 'Supabase database health is not ok.');
   assert.equal(backendHealth.apiVersion, sourceVersion[1],
-    'Live backend version ' + (backendHealth.apiVersion || 'unknown') + ' does not match repository source ' + sourceVersion[1] + '. Redeploy the existing Apps Script Web App.');
+    'Live backend version ' + (backendHealth.apiVersion || 'unknown') + ' does not match repository source ' + sourceVersion[1] + '. Deploy the matching Supabase Edge Function version.');
 
   const backendCapabilities = new Set(Array.isArray(backendHealth.capabilities) ? backendHealth.capabilities : []);
   const missingCapabilities = expectedCapabilities.filter(capability => !backendCapabilities.has(capability));
