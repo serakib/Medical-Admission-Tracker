@@ -2787,8 +2787,10 @@ class MedicalExamApp {
         let renderedCards = 0;
 
         reviewQuestions.forEach((q, idx) => {
-            const card = document.createElement('article');
-            card.className = "bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4 shadow-sm";
+            const card = document.createElement('div');
+            card.setAttribute('role', 'article');
+            card.className = "answer-review-card bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4 shadow-sm";
+            card.style.cssText = 'display:block; visibility:visible; opacity:1; width:100%; min-width:0; color:var(--text-primary, #e5e7eb);';
             const rawUserAnswer = reviewAnswers[idx] ?? null;
             const userAns = rawUserAnswer === null || rawUserAnswer === undefined || rawUserAnswer === ''
                 ? null
@@ -2981,7 +2983,7 @@ class MedicalExamApp {
             this.__lastSubmittedReviewData = {
                 questions: attempt.reviewData.questions.map(question => ({
                     ...question,
-                    options: Array.isArray(question?.options) ? question.options.slice() : []
+                    options: Array.isArray(question?.options) ? question.options.slice() : (question?.options && typeof question.options === 'object' ? { ...question.options } : [])
                 })),
                 userAnswers: attempt.reviewData.userAnswers.slice()
             };
