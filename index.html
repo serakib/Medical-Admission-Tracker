@@ -1249,6 +1249,11 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
             </div>
             <label class="site-feedback-message-label" for="site-feedback-message">Message</label>
             <textarea id="site-feedback-message" name="message" maxlength="5000" placeholder="Tell us what you liked or what could be better" required></textarea>
+            <div class="site-feedback-field site-feedback-attachment">
+              <label class="site-feedback-message-label" for="site-feedback-screenshot">Screenshot <span>(optional, PNG/JPG/WebP, max 5 MB)</span></label>
+              <input id="site-feedback-screenshot" name="screenshot" type="file" accept="image/png,image/jpeg,image/webp">
+              <p id="site-feedback-screenshot-status" class="site-feedback-privacy-note" role="status" aria-live="polite">Attach a screenshot to help us understand the issue.</p>
+            </div>
             <p class="site-feedback-privacy-note">Please don’t include sensitive, confidential, or personal data. Your feedback helps us improve our services in line with our <a href="./legal.html#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
             <p id="site-feedback-status" class="site-feedback-status" role="status" aria-live="polite"></p>
           </form>
