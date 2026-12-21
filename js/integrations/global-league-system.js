@@ -1016,6 +1016,17 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     var creds = await credentialsForCurrentUser();
     return await request(Object.assign({action:'deleteNotificationState'},creds));
   }
+  async function deleteAccount() {
+    if (!app.authUser || typeof app.authUser.getIdToken !== 'function') {
+      throw new Error('Registered sign-in is required for account deletion.');
+    }
+    const idToken = await app.authUser.getIdToken(true);
+    const response = await request({action:'deleteAccount',idToken:idToken});
+    if (!response || response.success !== true || response.deleted !== true) {
+      throw new Error(response && response.error || 'Account deletion was not confirmed by Supabase.');
+    }
+    return response;
+  }
   // Deduplicate concurrent streak synchronizations. applyProfile() dispatches
   // student-progress-updated before syncDailyStreak clears the pending flag, so
   // without this guard that event can recursively start another API sync.
@@ -3812,6 +3823,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     getNotificationState: getNotificationState,
     saveNotificationState: saveNotificationState,
     deleteNotificationState: deleteNotificationState,
+    deleteAccount: deleteAccount,
     getAccountSettings: getAccountSettings,
     requestGuestDeletion: requestGuestDeletion,
     cancelGuestDeletion: cancelGuestDeletion,
