@@ -12,6 +12,8 @@
     const likeCountTwo = $('site-feedback-like-count-two');
     const likeStatus = $('site-feedback-like-status');
     const formStatus = $('site-feedback-status');
+    const screenshotInput = $('site-feedback-screenshot');
+    const screenshotStatus = $('site-feedback-screenshot-status');
     const closeButton = $('site-feedback-close');
     const cancelButton = $('site-feedback-cancel');
     const ratingOptions = Array.from(document.querySelectorAll('[data-feedback-rating]'));
@@ -171,6 +173,8 @@
             option.tabIndex = index === 0 ? 0 : -1;
         });
         setStatus(formStatus, '', false);
+        if (screenshotInput) screenshotInput.value = '';
+        if (screenshotStatus) screenshotStatus.textContent = 'Attach a screenshot to help us understand the issue.';
     }
 
     ratingOptions.forEach((option, index) => {
@@ -245,9 +249,9 @@
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
         const button = $('site-feedback-submit');
-        const endpoint = String(window.MED_CONTACT_ENDPOINT || '').trim();
+        const endpoint = String(window.MED_SUPABASE_API_URL || '').trim();
         if (!endpoint) {
-            setStatus(formStatus, 'The existing contact endpoint is not configured.', true);
+            setStatus(formStatus, 'The issue-report service is not configured.', true);
             return;
         }
         const message = $('site-feedback-message').value.trim();
@@ -259,21 +263,48 @@
         button.disabled = true;
         setStatus(formStatus, 'Sending your feedback…', false);
         try {
-            await fetch(endpoint, {
+            const screenshot = screenshotInput && screenshotInput.files && screenshotInput.files[0] || null;
+            let screenshotBase64 = '';
+            if (screenshot) {
+                const allowedTypes = ['image/png', 'image/jpeg', 'image/webp'];
+                if (!allowedTypes.includes(screenshot.type)) throw new Error('Choose a PNG, JPG, or WebP screenshot.');
+                if (screenshot.size > 5 * 1024 * 1024) throw new Error('Screenshot must be 5 MB or smaller.');
+                screenshotBase64 = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+                    reader.onerror = () => reject(new Error('Could not read the selected screenshot.'));
+                    reader.readAsDataURL(screenshot);
+                });
+            }
+            const credentials = await getLikeCredentials();
+            const payload = Object.assign({
+                action: 'submitIssueReport',
+                visitorId: credentials.visitorId || getVisitorId(),
+                name: $('site-feedback-name').value.trim() || 'Website Feedback',
+                email: $('site-feedback-email').value.trim(),
+                phone: $('site-feedback-phone').value.trim(),
+                rating: feedbackRating || null,
+                message,
+                screenshotBase64,
+                screenshotMimeType: screenshot ? screenshot.type : '',
+                screenshotName: screenshot ? screenshot.name : ''
+            }, credentials);
+            const response = await fetch(endpoint, {
                 method: 'POST',
-                mode: 'no-cors',
+                mode: 'cors',
+                credentials: 'omit',
+                cache: 'no-store',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                    name: $('site-feedback-name').value.trim() || 'Website Feedback',
-                    email: $('site-feedback-email').value.trim(),
-                    message: '[Website Feedback]' + (feedbackRating ? '\nRating: ' + feedbackRating + '/4 — ' + ratingLabels[feedbackRating - 1] : '') +
-                        '\nPhone: ' + ($('site-feedback-phone').value.trim() || 'Not provided') + '\n\n' + message
-                })
+                body: JSON.stringify(payload)
             });
+            const data = await response.json();
+            if (!response.ok || !data || data.success !== true) {
+                throw new Error(data && data.error || 'Could not send the issue report.');
+            }
             clearFeedback();
-            setStatus(formStatus, 'Your feedback was sent through the existing contact channel.', false);
+            setStatus(formStatus, 'Your report was sent to the MAT team. Thank you!', false);
         } catch (error) {
-            setStatus(formStatus, 'Could not send feedback. Please try again or use Get in Touch.', true);
+            setStatus(formStatus, error && error.message || 'Could not send feedback. Please try again.', true);
         } finally {
             button.disabled = false;
         }
