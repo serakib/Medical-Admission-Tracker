@@ -741,7 +741,7 @@ async function loadAdmin(){
     loadingStyle.textContent='@keyframes matRequestDotPulse{0%,65%,100%{opacity:.2;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}.mat-request-loading-dots{display:inline-flex;gap:1px;margin-left:2px}.mat-request-loading-dots i{font-style:normal;animation:matRequestDotPulse 1s infinite}.mat-request-loading-dots i:nth-child(2){animation-delay:.15s}.mat-request-loading-dots i:nth-child(3){animation-delay:.3s}';
     document.head.appendChild(loadingStyle);
    }
-   try{const result=await api('adminCreateGuestDeletionRequest',{userId,reason});if(!result||result.success!==true||result.verified!==true)throw new Error('Backend request save verify করেনি। Latest Apps Script deployment check করে আবার চেষ্টা করুন।');$('mat-guest-delete-target').value='';$('mat-guest-delete-reason').value='';if(members.canManage){await loadAdmin();const refreshedStatus=$('mat-guest-delete-status');if(refreshedStatus)refreshedStatus.textContent='কারণসহ request Pending Approval queue-তে save ও verify হয়েছে।';}else{status.textContent='কারণসহ request Pending Approval queue-তে save ও verify হয়েছে।';}}
+   try{const result=await api('adminCreateGuestDeletionRequest',{userId,reason});if(!result||result.success!==true||result.verified!==true)throw new Error('Backend request save verify করেনি। Supabase Admin API migration status পরীক্ষা করুন।');$('mat-guest-delete-target').value='';$('mat-guest-delete-reason').value='';if(members.canManage){await loadAdmin();const refreshedStatus=$('mat-guest-delete-status');if(refreshedStatus)refreshedStatus.textContent='কারণসহ request Pending Approval queue-তে save ও verify হয়েছে।';}else{status.textContent='কারণসহ request Pending Approval queue-তে save ও verify হয়েছে।';}}
    catch(error){status.textContent=error.message||'Request failed.';}
    finally{button.disabled=false;button.innerHTML=previousButtonContent;}
   };
@@ -757,7 +757,7 @@ async function loadAdmin(){
      try{await api('adminResolveGuestDeletionRequest',{requestId,decision:approve?'APPROVE':'REJECT'});await loadAdmin();}
      catch(error){$('mat-admin-message').textContent=error.message||'Approval update failed.';button.disabled=false;}
     });
-   }catch(error){const message=String(error&&error.message||'');$('mat-guest-delete-requests').textContent=/getLastRow|undefined/i.test(message)?'Approval queue load করা যায়নি। Deployed backend ও Apps Script execution logs পরীক্ষা করুন।':'Approval queue unavailable: '+(message||'Unknown error');}
+   }catch(error){const message=String(error&&error.message||'');$('mat-guest-delete-requests').textContent=/getLastRow|undefined/i.test(message)?'Approval queue load করা যায়নি। Supabase Admin API ও Edge Function status পরীক্ষা করুন।':'Approval queue unavailable: '+(message||'Unknown error');}
    // Super Admin: manage already-approved deletion deadlines and inspect audit history.
    if(members.canManage){
     try{
