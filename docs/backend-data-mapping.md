@@ -395,7 +395,7 @@ The current Drive bridge is Drive → Supabase, whereas the final target is Supa
 
 ## Referential integrity and reproducibility
 
-The live database has 22 user/profile foreign keys marked `NOT VALID` so all new/updated rows must reference a real Supabase student profile while existing orphaned legacy rows remain untouched. The current orphan counts and required reconciliation are recorded in the [backend audit](./audits/2026-12-21-backend-audit.md). Supabase reports 22 applied migrations but only 15 repository SQL files; version mismatches must be reconciled before any CLI-based rebuild or migration push.
+The live database has 22 user/profile foreign keys marked `NOT VALID` so all new/updated rows must reference a real Supabase student profile while existing orphaned legacy rows remain untouched. The current orphan counts and required reconciliation are recorded in the [backend audit](./audits/2026-12-21-backend-audit.md). Supabase reports 23 applied migrations but only 17 repository SQL files; 8 filenames mismatch, 7 applied versions are missing, and one duplicate promo file is not applied. Reconcile before any CLI-based rebuild or migration push.
 
 
 ## Promo PB data flow
