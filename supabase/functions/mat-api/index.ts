@@ -270,11 +270,11 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.21.17",
+        apiVersion: "2026.12.21.18",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap"]
       }, healthy ? 200 : 503, origin);
     }
 
@@ -684,6 +684,33 @@ Deno.serve(async (request: Request) => {
       },{onConflict:"user_id"});
       if (error) throw error;
       return json({success:true,saved:true,userId:user.user_id,updatedAt:now},200,origin);
+    }
+
+    if (action === "adminBootstrapStatus") {
+      const user = await authenticate(payload);
+      const email = String(user.email || "").trim().toLowerCase();
+      const rootEmail = String(Deno.env.get("MAT_SUPER_ADMIN_EMAIL") || "").trim().toLowerCase();
+      if (email && rootEmail && email === rootEmail) {
+        return json({success:true,isAdmin:true,isSuperAdmin:true,role:"SUPER_ADMIN"},200,origin);
+      }
+      if (!email) {
+        return json({success:true,isAdmin:false,isSuperAdmin:false,role:null},200,origin);
+      }
+      const {data,error} = await supabase.from("mat_admin_members")
+        .select("role,status,suspended_until,user_id")
+        .eq("email",email).maybeSingle();
+      if (error) throw error;
+      const status = String(data?.status || "").toUpperCase();
+      const suspendedUntil = data?.suspended_until ? Date.parse(data.suspended_until) : 0;
+      const active = status === "ACTIVE" ||
+        (status === "SUSPENDED" && Number.isFinite(suspendedUntil) && suspendedUntil > 0 && suspendedUntil <= Date.now());
+      const role = active ? String(data?.role || "ADMIN").toUpperCase() : "";
+      return json({
+        success:true,
+        isAdmin:!!role,
+        isSuperAdmin:role === "SUPER_ADMIN",
+        role:role || null
+      },200,origin);
     }
 
     if (action === "getActivityNotifications") {
