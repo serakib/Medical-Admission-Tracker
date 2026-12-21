@@ -66,11 +66,11 @@ function MAT_driveSyncPreview() {
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(syncUrl)) configurationIssues.push('MAT_DRIVE_SUPABASE_URL is missing or invalid.');
   if (serviceKey.length < 40) configurationIssues.push('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY is missing or invalid (value is never displayed).');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rootEmail)) configurationIssues.push('MAT_SUPER_ADMIN_EMAIL is missing or invalid.');
+  const warnings = [];
   const importEnabled = String(props.getProperty('MAT_DRIVE_TO_SUPABASE_IMPORT_ENABLED') || '') === 'YES';
   if (!importEnabled) warnings.push('Legacy Drive -> Supabase import is disabled by default; enable only for a separately approved historical import.');
   const emptyAdminsConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC') || '') === 'YES';
   const emptyPremiumConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC') || '') === 'YES';
-  const warnings = [];
   if (configurationIssues.length) warnings.push('Sync configuration is incomplete. Review configurationIssues before running Sync.');
   if (!students.rows.length) warnings.push('Students sheet is empty; sync is blocked.');
   if (invalidStudents || invalidAdmins || invalidPremium) {
