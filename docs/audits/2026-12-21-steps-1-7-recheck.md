@@ -64,3 +64,16 @@ This is not the completion percentage for the entire 12-step roadmap. The remain
 - No service-role key, database password or backup encryption key is included in this report.
 - No Cloudflare billing, R2 subscription, card or PayPal authorization was enabled.
 - The production website remains Cloudflare Pages: `https://medical-admission-tracker.pages.dev/`.
+
+
+## Follow-up verification — Guest deletion copy and latest production deployment
+
+**Follow-up commit:** `fd668e4c9b223363f53c6f26b0229b845ae407e5`  
+**Cloudflare production deployment:** `b48f36c4-bed8-4d85-b84d-576653d7bf4b` — deployment stage `success`  
+**GitHub Actions run:** `50736013923` — build, validation, GitHub Pages deployment, live smoke test and Chromium startup test all `success`.
+
+A consistency defect was found: the Supabase Guest deletion workflow enforces a 72-hour grace period, while the static account-deletion text still said 24 hours. The wording was corrected in `index.html`, `offline.html` and `404.html`. All three files were re-read from `main` and verified to contain `72 hours` and no longer contain `24 hours`.
+
+A fresh production scrape (`maxAge: 0`) then returned HTTP 200 for the homepage, `/offline.html` and `/404.html`. All three production responses contained the 72-hour wording and did not contain the obsolete 24-hour wording. This supersedes any stale cached crawl that still displays the earlier copy.
+
+The underlying database/migration, account E2E, Drive mirror, encrypted backup/restore and other outstanding gates in the main report remain open. No database migration, reset, data import, deletion, paid service or billing change was performed in this follow-up.
