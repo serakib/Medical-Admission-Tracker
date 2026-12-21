@@ -22,6 +22,52 @@
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="apple-touch-icon" href="./public/assets/favicon.svg?v=medical-mark-20261110-1">
     <title>Medical Admission Preparation &amp; MCQ Practice | Medical Admission Pro</title>
+    
+<style id="mat-facing-issues-styles">
+    #mat-facing-issues { padding-top: 2.5rem; }
+    #mat-facing-issues .mat-info-heading > p {
+        max-width: 760px; margin: 1rem auto 0; color: #64748b;
+        font-size: .98rem; line-height: 1.8; text-align: center;
+    }
+    #mat-facing-issues .mat-issues-action {
+        display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        max-width: 980px; margin: 1.6rem auto 0; padding: 20px 22px;
+        border: 1px solid rgba(5,150,105,.22); border-radius: 20px;
+        background: linear-gradient(120deg, rgba(5,150,105,.055), rgba(2,132,199,.055));
+    }
+    #mat-facing-issues .mat-issues-promise { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    #mat-facing-issues .mat-issues-icon {
+        display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px;
+        border-radius: 14px; color: #059669; background: rgba(5,150,105,.11); font-size: 1.1rem;
+    }
+    #mat-facing-issues .mat-issues-promise strong { display: block; color: #1e293b; font-weight: 800; }
+    #mat-facing-issues .mat-issues-promise small { display: block; margin-top: 4px; color: #64748b; line-height: 1.6; }
+    #mat-facing-issues .mat-issues-report-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        flex: 0 0 auto; min-height: 46px; padding: 0 19px; border: 0; border-radius: 999px;
+        color: #fff; background: linear-gradient(135deg,#059669,#0284c7);
+        font-weight: 750; cursor: pointer; box-shadow: 0 8px 20px rgba(5,150,105,.16);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    #mat-facing-issues .mat-issues-report-btn:hover { transform: translateY(-2px); box-shadow: 0 11px 24px rgba(5,150,105,.22); }
+    #mat-facing-issues .mat-issues-thanks { margin: 13px 0 0; color: #64748b; text-align: center; font-size: .86rem; }
+    #mat-facing-issues .mat-issues-thanks i { margin-right: 5px; color: #059669; }
+    html.dark #mat-facing-issues .mat-info-heading > p,
+    body.dark #mat-facing-issues .mat-info-heading > p,
+    html.dark #mat-facing-issues .mat-issues-promise small,
+    body.dark #mat-facing-issues .mat-issues-promise small,
+    html.dark #mat-facing-issues .mat-issues-thanks,
+    body.dark #mat-facing-issues .mat-issues-thanks { color: #9ca3af; }
+    html.dark #mat-facing-issues .mat-issues-action,
+    body.dark #mat-facing-issues .mat-issues-action { border-color: rgba(52,211,153,.2); background: linear-gradient(120deg,rgba(16,185,129,.08),rgba(14,165,233,.07)); }
+    html.dark #mat-facing-issues .mat-issues-promise strong,
+    body.dark #mat-facing-issues .mat-issues-promise strong { color: #e5e7eb; }
+    @media (max-width: 620px) {
+        #mat-facing-issues .mat-issues-action { align-items: stretch; flex-direction: column; padding: 16px; }
+        #mat-facing-issues .mat-issues-report-btn { width: 100%; }
+    }
+</style>
+
     <!-- Search engine metadata -->
     <meta name="author" content="MD. Rakib Hasan">
     <meta name="description" content="বাংলাদেশের মেডিকেল ভর্তি পরীক্ষার প্রস্তুতিতে Biology, Chemistry, Physics, English ও GK-এর MCQ Question Bank, Model Test এবং Previous Year Questions অনুশীলন করুন।">
@@ -1805,6 +1851,24 @@ function toggleAppSidebarCollapse(){
             <details class="mat-faq-item" name="medical-faq"><summary>Can I practise without an internet connection?</summary><p>Previously cached questions are available in Offline Practice. An internet connection is needed to load new questions, sync your account, and use online features.</p></details>
             <details class="mat-faq-item" name="medical-faq"><summary>Where can I see my test results and preparation progress?</summary><p>Review your result summary after each test. Your Profile shows your best score, average accuracy, attempt history, and question coverage.</p></details>
         </div>
+    </section>
+
+    <section id="mat-facing-issues" class="mat-info-section mat-issues-section" aria-labelledby="mat-facing-issues-title">
+        <div class="mat-info-heading mat-faq-heading">
+            <span class="mat-info-eyebrow"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> WE’RE HERE TO HELP</span>
+            <h2 id="mat-facing-issues-title">Facing <span>Issues?</span></h2>
+            <p>Noticed a bug, a display problem, or anything that isn’t working as expected? Take a screenshot of the issue and send us a report. We’ll review it and do our best to resolve it as soon as possible.</p>
+        </div>
+        <div class="mat-issues-action">
+            <div class="mat-issues-promise">
+                <span class="mat-issues-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
+                <div><strong>Help us understand the problem</strong><small>Capture the screen, then describe what happened and where you noticed the issue.</small></div>
+            </div>
+            <button type="button" class="mat-issues-report-btn" data-open-site-feedback>
+                <i class="fa-solid fa-flag" aria-hidden="true"></i><span>Report an Issue</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+        </div>
+        <p class="mat-issues-thanks"><i class="fa-solid fa-heart" aria-hidden="true"></i> Thank you for helping us make Medical Admission Pro better.</p>
     </section>
 
     <div class="profile-home-shortcut mat-dashboard-profile-shortcut">
