@@ -6,7 +6,7 @@
 - Audited branch: `main`
 - Audited repository commit before this report: `1ec143c2a4652d7a0efd9825287698e7bb067cc3`
 - Supabase project: `fdxyuutghjhnwoyntbmi` (`ACTIVE_HEALTHY`, PostgreSQL 17.12)
-- Deployed Edge Function: `mat-api`, version 15
+- Deployed Edge Function: `mat-api`, version 16
 - Production site: https://medical-admission-tracker.pages.dev/
 
 This is a read-only inventory except for the separately recorded default-privilege hardening migration. No application records were changed or deleted during the audit.
@@ -106,8 +106,8 @@ Health/capabilities, leaderboard, presence, likes, registered signup/login, Gues
 
 ### Known missing or incomplete Supabase workflows
 
-- Manual conversion of permanent PB into XP/RP remains unsupported. Automatic exam PB settlement is implemented for new attempts: fixed two-hour maturity, normalized `mat_pb_entries` provenance, idempotent reward ledger and a one-minute `pg_cron` job. Existing historical PB JSON has not been rewritten.
-- Promo information, redemption, per-code/per-period limits and Admin promo configuration.
+- Manual conversion of permanent PB into XP/RP remains unsupported. Automatic exam PB settlement is implemented for new attempts: fixed two-hour maturity, normalized `mat_pb_entries` provenance, idempotent reward ledger and a one-minute `pg_cron` job. Promo PB redemption is now Supabase-backed and creates permanent `PROMO` PB ledger entries. Existing historical PB JSON has not been rewritten.
+- Admin promo configuration, custom/member promo code administration and full Admin management workflows remain incomplete. Public daily/weekly promo info and member redemption are now Supabase-backed with an atomic PB ledger and per-user/per-period limits.
 - Admin bootstrap, member management, Guest deletion review/audit and Premium/Golden Name access management.
 - Admin review/approval/rejection workflows for Guest deletion remain incomplete. Guest self-request and cancellation are now Supabase-backed with a 72-hour grace period and a 15-minute scheduled cleanup job.
 - Notification state storage now syncs through Supabase for signed-in users, with local browser fallback. A complete server-side notification feed and full read/archive/delete cross-device conflict reconciliation still need end-to-end verification.
@@ -164,3 +164,12 @@ A migration now adds 22 user/profile foreign-key relationships with `NOT VALID`,
 ## Migration history reconciliation requirement
 
 The repository currently has 15 SQL migration files but Supabase has 22 applied versions. Exact matches are only 7; 8 repository filenames use different version timestamps from the live history, and 7 applied versions have no matching file. The mismatch includes the two December 18 legacy migration names and several December 21 additions. This is a deployment/reproducibility blocker: do not run Supabase CLI migration push/reset or recreate a clean project from these files until the exact version mapping is repaired. The live database is working; this is a repository migration-history problem, not evidence that current production tables are missing.
+
+
+## Promo redemption update — 21 December 2026
+
+- Public daily/weekly promo information now comes from the Supabase Edge Function. Visitor requests return only public code/reward information.
+- Member promo redemption now calls the Supabase API and an atomic SQL RPC. The RPC enforces per-user/per-code/per-period limits under a database lock, updates the PB wallet, writes a permanent `PROMO` PB entry and reward-ledger record, and uses an idempotent redemption key.
+- A transaction-scoped test redeemed a fixture promo, verified PB/promoPB balances and permanent ledger records, and rolled back all fixture rows.
+- The browser promo UI routes public promo information and member redemption through Supabase. Admin promo configuration and Admin member overrides still use legacy actions and remain to be migrated.
+- Live `mat-api` version 16 returns HTTP 200; public promo info returns HTTP 200; unauthenticated redemption is rejected.
