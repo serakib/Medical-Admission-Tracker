@@ -18,6 +18,63 @@
       try { localStorage.setItem(storageKey(), JSON.stringify(value)); }
       catch (error) { console.warn('[Practice history] Could not save local history:', error); }
     };
+    // Reconcile the counter with the recent saved exam snapshots as well. This
+    // backfills model/random exams completed before this tracker counted all modes.
+    const syncSavedExamHistory = () => {
+      let saved = [];
+      try {
+        const value = JSON.parse(localStorage.getItem(app.getHistoryKey()) || '[]');
+        if (Array.isArray(value)) saved = value;
+      } catch (_) {}
+      if (!saved.length) return;
+      const summary = new Map();
+      saved.forEach(attempt => {
+        const questions = Array.isArray(attempt?.reviewData?.questions) ? attempt.reviewData.questions : [];
+        const answers = Array.isArray(attempt?.reviewData?.userAnswers) ? attempt.reviewData.userAnswers : [];
+        const attemptId = String(attempt?.attemptId || attempt?.startedAt || attempt?.date || '');
+        questions.forEach((question, index) => {
+          const answer = answers[index];
+          if (answer === null || answer === undefined || answer === '') return;
+          const key = questionKey(question);
+          if (!key) return;
+          const rawCorrect = question?.answer ?? question?.correctAnswer;
+          const correctIndex = Number.isInteger(rawCorrect) ? rawCorrect
+            : (Number.isInteger(Number(rawCorrect)) && String(rawCorrect).trim() !== ''
+              ? Number(rawCorrect) : 'ABCD'.indexOf(String(rawCorrect || '').toUpperCase()));
+          const row = summary.get(key) || { question, subject: question?.subject || 'Medical', attempts: 0, wrongAttempts: 0, latestAttemptId: '' };
+          row.attempts++;
+          if (Number(answer) !== correctIndex) row.wrongAttempts++;
+          if (!row.latestAttemptId) {
+            row.latestAttemptId = attemptId;
+            row.latestAnswer = Number(answer);
+            row.latestCorrectIndex = correctIndex;
+            row.latestWrong = Number(answer) !== correctIndex;
+            row.updatedAt = Date.parse(attempt?.date || '') || Number(attempt?.startedAt) || Date.now();
+          }
+          summary.set(key, row);
+        });
+      });
+      if (!summary.size) return;
+      const history = safeRead();
+      let changed = false;
+      summary.forEach((row, key) => {
+        const previous = history[key] || {};
+        const records = Array.isArray(previous.attemptRecords) ? previous.attemptRecords : [];
+        const knownWrong = records.filter(record => record && record.correct === false).length;
+        const previousWrong = Number.isFinite(Number(previous.wrongAttempts))
+          ? Math.max(0, Number(previous.wrongAttempts))
+          : (records.length ? knownWrong : (previous.correct === false ? 1 : 0));
+        const attempts = Math.max(0, Number(previous.attempts) || records.length, row.attempts);
+        const wrongAttempts = Math.max(previousWrong, row.wrongAttempts);
+        if (attempts !== Number(previous.attempts || 0) || wrongAttempts !== previousWrong) changed = true;
+        history[key] = {
+          ...previous, key, question: previous.question || row.question,
+          subject: previous.subject || row.subject, attempts, wrongAttempts,
+          attempted: true
+        };
+      });
+      if (changed) safeWrite(history);
+    };
     const questionKey = q => String(q && q.id != null ? q.id : [
       q && q.subject || '', q && q.year || '', q && (q.question || q.questionText || q.question_bn) || ''
     ].join('|')).toLowerCase().replace(/\s+/g, ' ').trim();
@@ -29,6 +86,7 @@
     function renderHistory(){
       const view=document.getElementById('view-practice');if(!view)return;let panel=document.getElementById('practice-attempt-history');
       if(!panel){panel=document.createElement('section');panel.id='practice-attempt-history';panel.className='practice-attempt-history';const host=document.getElementById('enhanced-review-history')||document.getElementById('practice-browser')||view;host.insertAdjacentElement('afterend',panel);}
+      syncSavedExamHistory();
       const attempts=safeRead(),rk='med_review_history_v2_'+accountKey();let reviews={};try{reviews=JSON.parse(localStorage.getItem(rk)||'{}')||{};}catch(_){}
       const map=new Map();Object.values(attempts).filter(e=>e&&e.attempted).forEach(e=>{const r=reviews[e.key]||{};map.set(e.key,{...e,reviewed:!!r.reviewed,wrong:r.wrong===undefined?!e.correct:!!r.wrong});});
       Object.values(reviews).filter(e=>e&&(e.reviewed||e.wrong)).forEach(e=>{const p=map.get(e.key)||{};map.set(e.key,{...e,...p,key:e.key,question:p.question||e.question,reviewed:!!e.reviewed,wrong:!!e.wrong});});
