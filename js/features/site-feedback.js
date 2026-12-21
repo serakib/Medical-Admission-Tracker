@@ -268,7 +268,7 @@
             if (screenshot) {
                 const allowedTypes = ['image/png', 'image/jpeg', 'image/webp'];
                 if (!allowedTypes.includes(screenshot.type)) throw new Error('Choose a PNG, JPG, or WebP screenshot.');
-                if (screenshot.size > 5 * 1024 * 1024) throw new Error('Screenshot must be 5 MB or smaller.');
+                if (screenshot.size > 3 * 1024 * 1024) throw new Error('Screenshot must be 3 MB or smaller.');
                 screenshotBase64 = await new Promise((resolve, reject) => {
                     const reader = new FileReader();
                     reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
@@ -287,7 +287,8 @@
                 message,
                 screenshotBase64,
                 screenshotMimeType: screenshot ? screenshot.type : '',
-                screenshotName: screenshot ? screenshot.name : ''
+                screenshotName: screenshot ? screenshot.name : '',
+                pageUrl: window.location.href
             }, credentials);
             const response = await fetch(endpoint, {
                 method: 'POST',
