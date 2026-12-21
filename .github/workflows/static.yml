@@ -54,7 +54,7 @@ jobs:
         run: npm test
 
       - name: Install Chromium for real-browser startup test
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Prepare Pages artifact
         run: |
