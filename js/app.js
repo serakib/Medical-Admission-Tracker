@@ -3934,40 +3934,25 @@ window.handleAccountDeletion = function() {
               throw new Error('এই account-এর জন্য supported re-authentication provider পাওয়া যায়নি।');
             }
 
-            // 2. Delete server-side Medical profile, exam history, and friend links.
-            const endpoint = String(window.MED_LEADERBOARD_API_URL || '').trim();
-            if (!endpoint) throw new Error('Medical backend URL পাওয়া যায়নি। Account delete করা হয়নি।');
-            const token = await liveUser.getIdToken(true);
-            const response = await fetch(endpoint, {
-              method: 'POST',
-              mode: 'cors',
-              credentials: 'omit',
-              cache: 'no-store',
-              redirect: 'follow',
-              headers: { 'Accept': 'application/json,text/plain,*/*', 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: 'deleteAccount', idToken: token })
-            });
-            const raw = await response.text();
-            let data;
-            try { data = JSON.parse(raw); }
-            catch (_) { throw new Error('Medical backend JSON response দেয়নি। Latest Code.gs deploy না হওয়ায় account delete করা হয়নি।'); }
-            if (!response.ok || data.success === false || data.deleted !== true) {
-              const apiError = String(data.error || data.message || 'Medical account data delete হয়নি।');
-              if (/unknown action|unsupported action/i.test(apiError)) {
-                throw new Error('Live Apps Script-এ deleteAccount action নেই। Latest Medical_Admission_Tracker_Backend.gs deploy না হওয়া পর্যন্ত account delete করা হয়নি।');
+            // 2. Delete the canonical Supabase profile and all linked operational data.
+            if (!window.MedGlobalLeague || typeof window.MedGlobalLeague.deleteAccount !== 'function') {
+              throw new Error('Supabase account deletion service is not ready. Account data was not deleted.');
+            }
+            const deletion = await window.MedGlobalLeague.deleteAccount();
+            if (!deletion || deletion.deleted !== true) {
+              throw new Error('Supabase did not confirm account deletion. Account data was not deleted.');
+            }
+
+            // Best-effort cleanup of old Firestore documents from the pre-Supabase era.
+            // They are no longer read or written by the current profile/notification flows.
+            for (const legacyCollection of ['studentActivityNotificationStates','students']) {
+              try {
+                await deleteDoc(doc(db, legacyCollection, liveUser.uid));
+              } catch (legacyCleanupError) {
+                console.warn('[Account deletion] Legacy Firestore cleanup deferred:', legacyCleanupError);
               }
-              throw new Error(apiError);
             }
 
-            // Supabase account deletion owns notification-state cleanup; no Firestore notification write remains.
-
-            // 3. Remove the user's Firestore profile, then remove Firebase Auth access.
-            try {
-              await deleteDoc(doc(db, 'students', liveUser.uid));
-            } catch (firestoreError) {
-              console.error('[Account deletion] Firestore profile cleanup failed after Medical Sheets cleanup:', firestoreError);
-              throw new Error('Medical Sheets-এর account data delete হয়েছে, কিন্তু Firestore profile remove হয়নি। Account login এখনও delete করা হয়নি; আবার চেষ্টা করুন।');
-            }
             await deleteUser(liveUser);
 
             // Remove only this account's local records; app-wide preferences remain.
