@@ -21,7 +21,7 @@ The core website API now routes to Supabase only. The shared frontend adapter do
 
 Implemented Supabase handler families include registered signup/login mapping, Guest creation/recovery, own profile/progress/update, exam submission through `mat_submit_exam`, account settings, Golden Name visibility, streak sync, leaderboard, presence, site likes, student search, Friends lifecycle, public profile and 24-hour note. See [backend action migration inventory](./backend-action-migration-inventory.md) for exact boundaries.
 
-The latest historical data audit found `mat_students` empty while other operational tables already contained rows (`mat_user_state` 5, `mat_exam_attempts` 16, `mat_reward_ledger` 26, `mat_activity_events` 14, `mat_friend_connections` 4, `mat_site_likes` 6, `mat_promo_redemptions` 36). These are prior audit counts, not a current live count and not proof of source reconciliation. The historical Students sheet has not been imported. New Supabase views can therefore be empty or contain only new records. No old data was deleted.
+The 21 December live audit found `mat_students` contains 1 row while other operational tables already contained rows (`mat_user_state` 5, `mat_exam_attempts` 16, `mat_reward_ledger` 26, `mat_activity_events` 14, `mat_friend_connections` 4, `mat_site_likes` 6, `mat_promo_redemptions` 36). These are prior audit counts, not a current live count and not proof of source reconciliation. The historical Students sheet has not been imported. New Supabase views can therefore be empty or contain only new records. No old data was deleted.
 
 **The following data/feature areas remain gated or incomplete:**
 
@@ -367,3 +367,11 @@ Regression coverage: `npm run test:backup-safety`.
 As of 21 December 2026, the browser's shared core API adapter, Friends integration and Likes integration point to Supabase. The deployed Edge Function reports `2026.12.21.7`. Unsupported actions return HTTP 501 and are not proxied to Apps Script. This is a runtime decoupling milestone, not a declaration that every historical dataset or feature has been migrated.
 
 New student data is written to `mat_students`. Historical Students/profile/attempt/reward data remains a separate import task. When that import is authorized, use an idempotent preview/reconcile/import/verify process and preserve Firebase UID, Guest token mapping, all balances and ledgers. Never overwrite current operational state with a stale profile snapshot.
+
+
+## 21 December 2026 database security and PB corrections
+
+- All 21 MAT tables have RLS enabled and direct table grants restricted to `service_role`; no browser-role table policies are intended because the Edge Function is the only data access boundary.
+- Future public-schema table, sequence and function defaults created by `postgres` now revoke access from `PUBLIC`, `anon` and `authenticated`, granting the server role explicitly. See migration `20261221042445_harden_public_schema_default_privileges`.
+- Exam-earned PB now has a fixed two-hour maturity period independent of per-user PB settings. New exam attempts create normalized `mat_pb_entries` rows and a minute-scheduled settlement function credits RP exactly once. See migration `20261221042655_enforce_fixed_exam_pb_conversion_ledger`.
+- Historical PB rows and orphaned identity rows were not rewritten. Existing `mat_students` / `mat_user_state` overlap and missing foreign-key reconciliation remain open.
