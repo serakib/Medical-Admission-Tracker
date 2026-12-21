@@ -298,4 +298,11 @@ assert.equal(driveVerifyFixtures.sameTimestamp('2026-12-21T00:00:00+06:00', '202
 
 
 
-console.log('Profile/background refresh and Drive sync regression tests passed: privacy-safe snapshots, throttled refresh, offline recovery, read-only preflight, duplicate-key protection, post-sync reconciliation and empty-snapshot guards.');
+assert.ok(globalLeague.includes('profileMirrorPromise = Promise.resolve(true);'), 'Supabase profile updates must not write a Firestore mirror.');
+assert.ok(app.includes("action: 'profile'") || app.includes('MedGlobalLeague.getProfile'), 'Profile hydration must prefer the Supabase profile API.');
+assert.ok(app.includes('mat_supabase_profile_import_v1_'), 'Legacy Firestore profile data must be imported only once per account.');
+assert.ok(app.includes('window.MedGlobalLeague.updateProfile(patch)'), 'Legacy profile fields must be copied into Supabase before the migration marker is set.');
+assert.ok(!app.includes("setDoc(doc(this.firestore, 'students'"), 'New registrations must not write new Firestore profile documents.');
+assert.ok(app.includes("window.MedGlobalLeague.getNotificationState"), 'Cross-device notification state must use Supabase.');
+assert.ok(!app.includes("getDoc(doc(db, 'studentActivityNotificationStates'"), 'Notification state must no longer be read from Firestore.');
+console.log('Profile/background refresh and Drive sync regression tests passed: Supabase-canonical profiles, one-time legacy import, private fields, privacy-safe snapshots, Supabase notification state, throttled refresh, offline recovery, read-only preflight, duplicate-key protection, post-sync reconciliation and empty-snapshot guards.');
