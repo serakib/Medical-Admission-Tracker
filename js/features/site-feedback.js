@@ -298,9 +298,22 @@
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
             });
-            const data = await response.json();
+            const responseText = await response.text();
+            let data = null;
+            try {
+                data = responseText ? JSON.parse(responseText) : null;
+            } catch (_) {
+                const detail = responseText.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 220);
+                throw new Error(
+                    'Issue service returned an unreadable response (HTTP ' + response.status + ').' +
+                    (detail ? ' Details: ' + detail : ' Check that the Apps Script Web App is deployed as a new version.')
+                );
+            }
             if (!response.ok || !data || data.success !== true) {
-                throw new Error(data && data.error || 'Could not send the issue report.');
+                throw new Error(
+                    data && (data.error || data.message) ||
+                    'Issue service request failed (HTTP ' + response.status + ').'
+                );
             }
             clearFeedback();
             setStatus(formStatus, 'Your report was sent to the MAT team. Thank you!', false);
