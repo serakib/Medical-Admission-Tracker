@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const app = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
+const reveal = fs.readFileSync(path.join(root, 'js/features/scroll-reveal.js'), 'utf8');
+const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
 const questions = JSON.parse(fs.readFileSync(path.join(root, 'data/questions.json'), 'utf8'));
 const sample = questions.find(q => q && q.options && !Array.isArray(q.options) && q.explanation);
 
@@ -27,5 +29,12 @@ assert.ok(app.includes("question?.options && typeof question.options === 'object
   'Saved review snapshots must preserve keyed A/B/C/D option objects.');
 assert.ok(app.includes("card.style.cssText = 'display:block; visibility:visible; opacity:1; width:100%; min-width:0; color:var(--text-primary, #e5e7eb);';"),
   'Answer Review cards must not inherit a hidden or invisible display state.');
+
+assert.ok(reveal.includes(':not(#review-list-container)'),
+  'The long Answer Review list must be excluded from viewport-threshold scroll reveal.');
+assert.ok(reveal.includes("reviewList.classList.remove('mat-scroll-reveal', 'mat-scroll-revealed')"),
+  'Opening Answer Review must clear any stale hidden reveal state from its list container.');
+assert.ok(styles.includes('#review-list-container.mat-scroll-reveal {') && /#review-list-container\\.mat-scroll-reveal\\s*\\{[^}]*opacity:\\s*1/s.test(styles),
+  'Answer Review must remain visible even if an older reveal class is already present.');
 
 console.log('Answer Review rendering regression checks passed.');
