@@ -35,4 +35,7 @@ jobs:
         with:
           node-version: "20"
       - name: Run bounded read-only public load probe
-        run: npm run load-test:readonly -- --users="${{ inputs.virtual_visitors }}" --concurrency="${{ inputs.concurrency }}"
+        env:
+          VISITORS: ${{ inputs.virtual_visitors }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+        run: npm run load-test:readonly -- --users="$VISITORS" --concurrency="$CONCURRENCY"
