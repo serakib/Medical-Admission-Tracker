@@ -3,7 +3,7 @@
 **Reviewed:** 21 December 2026  
 **Production:** https://medical-admission-tracker.pages.dev/  
 **Latest verified frontend commit:** `9e6e6f71d29c460ccf0c6faf2d2baf322fd35868`  
-**Supabase API:** `mat-api`, version `2026.12.21.7`
+**Supabase API:** `mat-api`, version `2026.12.21.10`
 
 ## Important distinction
 
@@ -56,7 +56,7 @@ The Supabase gateway returns a structured HTTP 501 response for unsupported acti
 
 ## Operational verification recorded
 
-- Supabase health endpoint returned HTTP 200, `database: "ok"`, API version `2026.12.21.7`.
+- Supabase health endpoint returned HTTP 200, `database: "ok"`, API version `2026.12.21.10`.
 - Weekly and monthly leaderboard endpoints returned HTTP 200; empty results are expected until new student records exist.
 - Unsupported action probe returned HTTP 501 rather than attempting Apps Script fallback.
 - Latest GitHub Pages workflow passed build/validation, live smoke test and Chromium startup test.
@@ -75,3 +75,10 @@ These checks confirm deployment and endpoint availability, not complete real-acc
 ## Automated routing regression
 
 `npm run test:api-routing` verifies Supabase endpoint configuration, the shared adapter's Supabase-only routing, Friends and Likes routing, absence of Apps Script proxy/fallback code in the Edge Function, and the expected core action handlers. It is a routing guard, not a substitute for authenticated end-to-end tests.
+
+
+## Live audit correction — 21 December 2026
+
+The live Supabase project now reports `mat-api` deployment version 10. The source health response previously advertised version 7; the source has been corrected to report build identifier `2026.12.21.11` for the next deployment. Current live table counts and database security findings are recorded in [the 21 December backend audit](./audits/2026-12-21-backend-audit.md).
+
+The database now has hardened default privileges for future `postgres`-owned objects in `public`. Exam PB now uses a normalized `mat_pb_entries` provenance ledger and a minute-scheduled settlement function; its migration is `20261221042655_enforce_fixed_exam_pb_conversion_ledger`. A transaction-scoped test created an exam PB entry, advanced its maturity time, verified conversion into the reward ledger and student RP, and rolled back all test rows.
