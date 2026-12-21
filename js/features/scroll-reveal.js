@@ -9,7 +9,7 @@
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
   var selector = [
-    ':scope > div:not(#question-bank-list):not(#previous-browser)',
+    ':scope > div:not(#question-bank-list):not(#previous-browser):not(#review-list-container)',
     '.section-hero',
     '.profile-hero',
     '.profile-stat-card',
@@ -42,6 +42,11 @@
     var views = document.querySelectorAll('main .view-section:not(.hidden)');
     views.forEach(function (view) {
       if (view.id === 'view-exam') return;
+      var reviewList = view.querySelector('#review-list-container');
+      if (reviewList) {
+        reviewList.classList.remove('mat-scroll-reveal', 'mat-scroll-revealed');
+        reviewList.style.removeProperty('--mat-reveal-delay');
+      }
       var targets;
       try {
         targets = view.querySelectorAll(selector);
