@@ -15,6 +15,12 @@
       "urlPath": "legal.html",
       "title": "Privacy, Cookie & Terms | Medical Admission Tracker",
       "summary": "ওয়েবসাইটের privacy policy, cookie ও browser storage ব্যবহার, account data এবং terms of use সম্পর্কে নীতিমালা।"
+    },
+    {
+      "path": "student-guide.html",
+      "urlPath": "student-guide.html",
+      "title": "শিক্ষার্থী সহায়িকা | Medical Admission Pro",
+      "summary": "Medical Admission Pro-এর Account, Question Bank, Practice, Exam, Profile, Rewards, Community, Offline Practice ও troubleshooting ব্যবহারের বাংলা নির্দেশিকা।"
     }
   ],
   "excludedPaths": [
