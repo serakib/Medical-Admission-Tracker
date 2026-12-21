@@ -23,7 +23,7 @@ assert.ok(app.includes('const rows = hasCompleteOptionAnalysis\n            ? re
 
 assert.ok(app.includes("document.createElement('div')") && app.includes("card.setAttribute('role', 'article')"),
   'Answer Review cards must use the styled visible card element while retaining article semantics.');
-assert.ok(app.includes("typeof question?.options === 'object' ? { ...question.options } : []"),
+assert.ok(app.includes("question?.options && typeof question.options === 'object' ? { ...question.options } : []"),
   'Saved review snapshots must preserve keyed A/B/C/D option objects.');
 assert.ok(app.includes("card.style.cssText = 'display:block; visibility:visible; opacity:1; width:100%; min-width:0; color:var(--text-primary, #e5e7eb);';"),
   'Answer Review cards must not inherit a hidden or invisible display state.');
