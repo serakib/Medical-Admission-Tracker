@@ -8,8 +8,8 @@ const users = Number(args.get('users') || 100);
 const concurrency = Number(args.get('concurrency') || 25);
 const supplied = args.get('url') || 'https://medical-admission-tracker.pages.dev/';
 const base = new URL(supplied);
-assert.ok(users >= 1 && users <= 250, '--users must be between 1 and 250.');
-assert.ok(concurrency >= 1 && concurrency <= 30, '--concurrency must be between 1 and 30.');
+assert.ok(Number.isInteger(users) && users >= 1 && users <= 250, '--users must be an integer between 1 and 250.');
+assert.ok(Number.isInteger(concurrency) && concurrency >= 1 && concurrency <= 30, '--concurrency must be an integer between 1 and 30.');
 assert.ok(base.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(base.hostname), 'Use HTTPS or localhost.');
 assert.ok(base.hostname === 'medical-admission-tracker.pages.dev' || ['localhost', '127.0.0.1'].includes(base.hostname),
   'This read-only test is restricted to the MAT production host or localhost.');
@@ -41,7 +41,22 @@ async function worker() {
         headers: { 'user-agent': 'MAT-readonly-load-check/1.0' }
       });
       const body = await response.text();
-      results.push({ name: task.name, ms: performance.now() - began, status: response.status, ok: response.ok && body.length > 0 });
+      let validBody = body.length > 0;
+      let detail = '';
+      if (task.name !== 'homepage') {
+        try {
+          const data = JSON.parse(body);
+          if (task.name === 'api-health') {
+            validBody = validBody && data.success === true && data.status === 'ok' && data.database === 'ok';
+            if (!validBody) detail = 'Supabase health payload did not report success/ok.';
+          }
+        } catch {
+          validBody = false;
+          detail = 'Expected a valid JSON response.';
+        }
+      }
+      results.push({ name: task.name, ms: performance.now() - began, status: response.status,
+        ok: response.ok && validBody, ...(detail ? { error: detail } : {}) });
     } catch (error) {
       results.push({ name: task.name, ms: performance.now() - began, status: 0, ok: false, error: String(error) });
     }
