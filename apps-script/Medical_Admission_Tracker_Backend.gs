@@ -2489,7 +2489,15 @@ function matSubmitIssueReport_(p) {
   ].join('\\n');
   const screenshot = String(p.screenshotBase64 || '');
   if (screenshot) {
-    matTelegramSendPhoto_(screenshot, String(p.screenshotMimeType || ''), String(p.screenshotName || 'MAT-issue-screenshot'), details);
+    // Telegram photo captions are limited to 1024 characters. Keep the caption
+    // short and send the complete issue details as a separate text message.
+    matTelegramSendPhoto_(
+      screenshot,
+      String(p.screenshotMimeType || ''),
+      String(p.screenshotName || 'MAT-issue-screenshot'),
+      'New MAT issue report screenshot attached.'
+    );
+    matTelegramSend_(details);
   } else {
     matTelegramSend_(details);
   }
