@@ -2486,22 +2486,35 @@ function matSubmitIssueReport_(p) {
     '',
     'Issue:',
     message
-  ].join('\\n');
+  ].join('\n');
   const screenshot = String(p.screenshotBase64 || '');
+  let screenshotAttached = false;
+  let screenshotError = '';
   if (screenshot) {
-    // Telegram photo captions are limited to 1024 characters. Keep the caption
-    // short and send the complete issue details as a separate text message.
-    matTelegramSendPhoto_(
-      screenshot,
-      String(p.screenshotMimeType || ''),
-      String(p.screenshotName || 'MAT-issue-screenshot'),
-      'New MAT issue report screenshot attached.'
-    );
-    matTelegramSend_(details);
-  } else {
-    matTelegramSend_(details);
+    // Keep the issue report deliverable even if Telegram rejects the optional
+    // image. The text report includes the exact image-upload failure for follow-up.
+    try {
+      matTelegramSendPhoto_(
+        screenshot,
+        String(p.screenshotMimeType || ''),
+        String(p.screenshotName || 'MAT-issue-screenshot'),
+        'New MAT issue report screenshot attached.'
+      );
+      screenshotAttached = true;
+    } catch (photoError) {
+      screenshotError = matErrorText_(photoError);
+    }
   }
-  return { success: true, delivered: true, screenshotAttached: !!screenshot };
+  const reportText = details + (screenshotError
+    ? '\n\n⚠️ Screenshot upload failed: ' + screenshotError
+    : '');
+  matTelegramSend_(reportText);
+  return {
+    success: true,
+    delivered: true,
+    screenshotAttached: screenshotAttached,
+    screenshotError: screenshotError
+  };
 }
 
 function matTelegramSend_(message) {
