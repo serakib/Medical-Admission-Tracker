@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const edge = fs.readFileSync('supabase/functions/mat-api/index.ts', 'utf8');
+const ui = fs.readFileSync('js/features/promo-code-system.js', 'utf8');
+
+const actions = [
+  'adminListMembers',
+  'adminAddMember',
+  'adminRemoveMember',
+  'adminSuspendMember',
+  'adminReactivateMember',
+  'adminPromoStatus',
+  'adminGetPromoConfig',
+  'adminListPromoTargets',
+  'adminSavePromoConfig',
+  'adminSaveFixedPromoCode',
+  'adminSetUnlimitedEnabled',
+  'adminSaveMemberPromo',
+  'adminDeleteMemberPromo',
+  'adminListPremiumNameAccess',
+  'adminSetPremiumNameAccess'
+];
+
+const actionBlock = edge.match(/const adminActions = \[([\s\S]*?)\];/);
+assert.ok(actionBlock, 'Supabase Edge Function must declare its explicit Admin action allowlist.');
+for (const action of actions) {
+  assert.ok(actionBlock[1].includes('"' + action + '"'), 'Missing Edge Function Admin action: ' + action);
+  assert.ok(ui.includes("api('" + action + "'"), 'Admin UI action has no matching call site: ' + action);
+}
+
+const authStart = edge.indexOf('async function requireAdmin(');
+const authEnd = edge.indexOf('\n}', authStart);
+assert.ok(authStart >= 0 && authEnd > authStart, 'Missing shared server-side Admin authorization function.');
+const auth = edge.slice(authStart, authEnd + 2);
+for (const required of [
+  'jwtVerify',
+  'claims.email_verified !== true',
+  'account_type || "").toUpperCase() !== "REGISTERED"',
+  'user.email || "").trim().toLowerCase() !== email',
+  'activeAdminRole(email)'
+]) {
+  assert.ok(auth.includes(required), 'Admin authorization is missing required verification: ' + required);
+}
+
+const superBlock = edge.match(/const superActions = new Set\(\[([\s\S]*?)\]\);/);
+assert.ok(superBlock, 'Super Admin-only action allowlist is required.');
+for (const action of [
+  'adminAddMember','adminRemoveMember','adminSuspendMember','adminReactivateMember',
+  'adminSaveFixedPromoCode','adminSetUnlimitedEnabled',
+  'adminListPremiumNameAccess','adminSetPremiumNameAccess'
+]) {
+  assert.ok(superBlock[1].includes('"' + action + '"'), 'Sensitive action is not Super Admin-only: ' + action);
+}
+
+assert.match(edge, /apiVersion: "2026\.12\.21\.20"/, 'Health response must identify the current Edge API version.');
+console.log('MAT Admin API regression tests passed: frontend/backend action parity, verified registered identity, server-side role checks and Super Admin-only controls.');
