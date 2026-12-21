@@ -1,8 +1,10 @@
 /**
- * Medical Admission Tracker — safe, one-way Drive -> Supabase bridge.
+ * LEGACY, DISABLED BY DEFAULT: one-time historical Drive -> Supabase import.
  *
- * Drive is authoritative for Students, PromoAdmins and PremiumNameAccess.
- * This script mirrors those three sources to protected Supabase tables only.
+ * Supabase is now the website's authoritative source. Do not use this as a
+ * recurring sync. It can only run after MAT_DRIVE_TO_SUPABASE_IMPORT_ENABLED=YES
+ * is explicitly set for a separately reviewed historical import.
+ * The new owner-facing mirror is Supabase_Drive_Mirror.gs (Supabase -> Drive).
  * It never deletes Drive rows, never writes to ExamAttempts/PromoRedemptions,
  * and never modifies XP/RP/PB balances or operational ledgers.
  *
@@ -64,6 +66,8 @@ function MAT_driveSyncPreview() {
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(syncUrl)) configurationIssues.push('MAT_DRIVE_SUPABASE_URL is missing or invalid.');
   if (serviceKey.length < 40) configurationIssues.push('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY is missing or invalid (value is never displayed).');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rootEmail)) configurationIssues.push('MAT_SUPER_ADMIN_EMAIL is missing or invalid.');
+  const importEnabled = String(props.getProperty('MAT_DRIVE_TO_SUPABASE_IMPORT_ENABLED') || '') === 'YES';
+  if (!importEnabled) warnings.push('Legacy Drive -> Supabase import is disabled by default; enable only for a separately approved historical import.');
   const emptyAdminsConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC') || '') === 'YES';
   const emptyPremiumConfirmed = String(props.getProperty('MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC') || '') === 'YES';
   const warnings = [];
@@ -77,7 +81,7 @@ function MAT_driveSyncPreview() {
   if (duplicatePremiumIds.length) warnings.push('Repeated PremiumNameAccess UserIDs will be collapsed using the latest sheet row.');
   if (!admins.rows.length && !emptyAdminsConfirmed) warnings.push('PromoAdmins is empty; set MAT_DRIVE_CONFIRM_EMPTY_ADMINS_SYNC=YES only if revoking all non-root admin access is intentional.');
   if (!premium.rows.length && !emptyPremiumConfirmed) warnings.push('PremiumNameAccess is empty; set MAT_DRIVE_CONFIRM_EMPTY_PREMIUM_SYNC=YES only if revoking all Premium Name access is intentional.');
-  const readyToSync = configurationIssues.length === 0 &&
+  const readyToSync = importEnabled && configurationIssues.length === 0 &&
     students.rows.length > 0 &&
     !invalidStudents && !invalidAdmins && !invalidPremium &&
     !duplicateStudentIds.length &&
@@ -96,6 +100,7 @@ function MAT_driveSyncPreview() {
     },
     duplicateKeys: { studentUserIds: duplicateStudentIds, promoAdminEmails: duplicateAdminEmails, premiumUserIds: duplicatePremiumIds },
     confirmations: { emptyAdminsConfirmed: emptyAdminsConfirmed, emptyPremiumConfirmed: emptyPremiumConfirmed },
+    legacyImportEnabled: importEnabled,
     warnings: warnings,
     writesPerformed: 0,
     nextStep: readyToSync
@@ -111,6 +116,9 @@ function MAT_driveSyncNow() {
     const props = PropertiesService.getScriptProperties();
     const baseUrl = String(props.getProperty('MAT_DRIVE_SUPABASE_URL') || '').trim().replace(/\/$/, '');
     const serviceKey = String(props.getProperty('MAT_DRIVE_SUPABASE_SERVICE_ROLE_KEY') || '').trim();
+    if (String(props.getProperty('MAT_DRIVE_TO_SUPABASE_IMPORT_ENABLED') || '') !== 'YES') {
+      throw new Error('Legacy Drive -> Supabase import is disabled. Supabase is authoritative; enable only for a separately approved historical import.');
+    }
     if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(baseUrl)) {
       throw new Error('Set MAT_DRIVE_SUPABASE_URL in Script Properties.');
     }
