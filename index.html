@@ -999,6 +999,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.navigateAppRoute('/more/redemption-center/',{action:'view',view:'redemption-center'})"><span class="mat-menu-icon"><i class="fa-solid fa-gift"></i></span><span><strong>Redemption Center</strong><small>Redeem promo codes for Permanent PB</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" class="mat-menu-item" data-mat-menu-item data-open-site-feedback onclick="window.app.navigateAppRoute('/more/feedback/',{action:'feedback'})"><span class="mat-menu-icon"><i class="fa-solid fa-comment-dots"></i></span><span><strong>Feedback</strong><small>Share suggestions to improve the platform</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
         <button type="button" id="mat-admin-management-header-item" class="mat-menu-item" data-mat-menu-item hidden onclick="window.app.navigateAppRoute('/more/admin-management/',{action:'admin-management'});"><span class="mat-menu-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span><strong>Admin Management Panel</strong><small>Manage administrator access and platform settings</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
+        <a class="mat-menu-item" data-mat-menu-item href="./student-guide.html"><span class="mat-menu-icon"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></span><span><strong>Student Guide</strong><small>Learn how to use every part of Medical Admission Pro</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow" aria-hidden="true"></i></a>
         <button type="button" class="mat-menu-item" data-mat-menu-item onclick="window.app.navigateAppRoute('/more/contact/',{action:'contact'})"><span class="mat-menu-icon"><i class="fa-solid fa-envelope"></i></span><span><strong>Contact</strong><small>Find ways to get in touch</small></span><i class="fa-solid fa-arrow-up-right-from-square mat-menu-arrow"></i></button>
       </div>
     </div>
@@ -1163,6 +1164,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
         <button data-nav-view="redemption-center" class="mat-mobile-menu-item" type="button" onclick="window.app.navigateAppRoute('/more/redemption-center/',{action:'view',view:'redemption-center'});closeAppSidebar()"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Redemption Center</span></button>
         <button id="mat-admin-management-mobile-item" class="mat-mobile-menu-item" type="button" hidden onclick="closeAppSidebar();if(window.openMatAdminManagementDashboard)window.openMatAdminManagementDashboard()"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Admin Management Panel</span></button>
         <button data-open-site-feedback type="button" class="mat-mobile-menu-item" onclick="window.app.navigateAppRoute('/more/feedback/',{action:'feedback'})"><i class="fa-solid fa-comment-dots"></i><span>Feedback</span></button>
+        <a class="mat-mobile-menu-item" href="./student-guide.html"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i><span>Student Guide</span></a>
         <button type="button" class="mat-mobile-menu-item" onclick="closeAppSidebar();window.app.navigateAppRoute('/more/contact/',{action:'contact'})"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
         <button data-nav-view="syllabus" onclick="window.app.navigatePreparationView('syllabus');closeAppSidebar()" type="button"><i class="fa-solid fa-book-open"></i><span>Syllabus</span></button>
         <button data-feature-view="medical-hsc-info" data-nav-view="medical-hsc-info" type="button" aria-controls="view-medical-hsc-info" onclick="window.app.navigatePreparationView('medical-hsc-info');closeAppSidebar()"><i class="fa-solid fa-hospital"></i><span>Medical Info</span></button>
@@ -1840,6 +1842,16 @@ function toggleAppSidebarCollapse(){
             <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span><h3>Previous Year Questions</h3><p>Browse verified previous-year questions by year and use them for focused revision.</p></article>
             <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span><h3>Performance Tracking</h3><p>Track completed attempts, best score, average accuracy, progress, and question coverage in your Profile.</p></article>
             <article class="mat-feature-card"><span class="mat-info-icon"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span><h3>Offline Practice</h3><p>Use previously cached questions in Offline Practice. An internet connection is required to load new questions and use online features.</p></article>
+        </div>
+    </section>
+
+    <section class="mat-info-section" aria-labelledby="mat-student-guide-title">
+        <div class="mat-issues-action">
+            <div class="mat-issues-promise">
+                <span class="mat-issues-icon"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></span>
+                <div><strong id="mat-student-guide-title">New to Medical Admission Pro?</strong><small>Explore the complete student guide for step-by-step help with Question Bank, Practice, Exams, Profile, Rewards and troubleshooting.</small></div>
+            </div>
+            <a class="mat-issues-report-btn" href="./student-guide.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Open Student Guide</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
     </section>
 
