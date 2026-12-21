@@ -1389,15 +1389,16 @@ Deno.serve(async (request: Request) => {
           }).eq("user_id",req.target_user_id).eq("account_type","GUEST");
           if (updateStudentError) throw updateStudentError;
         }
-        const {error:updateRequestError}=await supabase.from("mat_guest_deletion_requests")
-          .update(requestUpdate).eq("request_id",requestId).eq("status","PENDING");
-        if (updateRequestError) {
+        const {data:updatedRequest,error:updateRequestError}=await supabase.from("mat_guest_deletion_requests")
+          .update(requestUpdate).eq("request_id",requestId).eq("status","PENDING").select("request_id").maybeSingle();
+        if (updateRequestError || !updatedRequest) {
           if (decision==="APPROVE") await supabase.from("mat_students").update({
             guest_deletion_requested_at:target.guest_deletion_requested_at || null,
             guest_deletion_scheduled_at:target.guest_deletion_scheduled_at || null,
             guest_deletion_reason:target.guest_deletion_reason || "",updated_at:nowIso
           }).eq("user_id",req.target_user_id);
-          throw updateRequestError;
+          if (updateRequestError) throw updateRequestError;
+          throw new Error("This Guest deletion request was already reviewed. Refresh the queue.");
         }
         try {
           const {error:auditError}=await supabase.from("mat_guest_deletion_audit").insert({
@@ -1441,8 +1442,8 @@ Deno.serve(async (request: Request) => {
         }).eq("user_id",userId).eq("account_type","GUEST");
         if (updateError) throw updateError;
         const {data:req,error:reqError}=await supabase.from("mat_guest_deletion_requests")
-          .select("request_id,scheduled_at").eq("target_user_id",userId).eq("status","APPROVED")
-          .order("reviewed_at",{ascending:false}).limit(1).maybeSingle();
+          .select("request_id,scheduled_at,status,decision").eq("target_user_id",userId)
+          .in("status",["APPROVED","PENDING"]).order("reviewed_at",{ascending:false}).limit(1).maybeSingle();
         if (reqError) throw reqError;
         if (req) {
           const {error:updateRequestError}=await supabase.from("mat_guest_deletion_requests")
@@ -1486,8 +1487,8 @@ Deno.serve(async (request: Request) => {
         }).eq("user_id",userId).eq("account_type","GUEST");
         if (updateError) throw updateError;
         const {data:req,error:reqError}=await supabase.from("mat_guest_deletion_requests")
-          .select("request_id").eq("target_user_id",userId).eq("status","APPROVED")
-          .order("reviewed_at",{ascending:false}).limit(1).maybeSingle();
+          .select("request_id,status,decision,scheduled_at").eq("target_user_id",userId)
+          .in("status",["APPROVED","PENDING"]).order("reviewed_at",{ascending:false}).limit(1).maybeSingle();
         if (reqError) throw reqError;
         if (req) {
           const {error:updateRequestError}=await supabase.from("mat_guest_deletion_requests")
@@ -1514,7 +1515,7 @@ Deno.serve(async (request: Request) => {
             guest_deletion_reason:target.guest_deletion_reason || "",updated_at:nowIso
           }).eq("user_id",userId).eq("account_type","GUEST");
           if (req) await supabase.from("mat_guest_deletion_requests").update({
-            status:"APPROVED",decision:"APPROVE",scheduled_at:target.guest_deletion_scheduled_at,updated_at:nowIso
+            status:req.status,decision:req.decision,scheduled_at:req.scheduled_at,updated_at:nowIso
           }).eq("request_id",req.request_id);
           throw auditError;
         }
@@ -1537,9 +1538,10 @@ Deno.serve(async (request: Request) => {
 
       if (action === "adminDeleteGuestDeletionAudit") {
         const ids=Array.isArray(payload.eventIds)
-          ? Array.from(new Set(payload.eventIds.map((value:any)=>String(value || "").trim()).filter(Boolean))).slice(0,100)
+          ? Array.from(new Set(payload.eventIds.map((value:any)=>String(value || "").trim()).filter(Boolean)))
           : [];
         if (!ids.length) throw new Error("Select at least one audit event.");
+        if (ids.length>100) throw new Error("Remove no more than 100 audit events per request.");
         const {data,error}=await supabase.from("mat_guest_deletion_audit").delete()
           .in("event_id",ids).select("event_id");
         if (error) throw error;
