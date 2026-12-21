@@ -31,7 +31,8 @@
     "test:avatar": "node scripts/test-avatar-flow.mjs",
     "test:option-preparation": "node scripts/test-option-preparation.mjs",
     "test:backup-safety": "node scripts/test-backup-safety.mjs",
-    "test:api-routing": "node scripts/test-api-routing-guard.mjs"
+    "test:api-routing": "node scripts/test-api-routing-guard.mjs",
+    "load-test:readonly": "node scripts/load-test-readonly.mjs"
   },
   "devDependencies": {
     "@fortawesome/free-brands-svg-icons": "7.3.1",
