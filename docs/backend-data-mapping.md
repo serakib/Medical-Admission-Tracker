@@ -375,3 +375,10 @@ New student data is written to `mat_students`. Historical Students/profile/attem
 - Future public-schema table, sequence and function defaults created by `postgres` now revoke access from `PUBLIC`, `anon` and `authenticated`, granting the server role explicitly. See migration `20261221042445_harden_public_schema_default_privileges`.
 - Exam-earned PB now has a fixed two-hour maturity period independent of per-user PB settings. New exam attempts create normalized `mat_pb_entries` rows and a minute-scheduled settlement function credits RP exactly once. See migration `20261221042655_enforce_fixed_exam_pb_conversion_ledger`.
 - Historical PB rows and orphaned identity rows were not rewritten. Existing `mat_students` / `mat_user_state` overlap and missing foreign-key reconciliation remain open.
+
+
+## Additional legacy storage findings — 21 December 2026
+
+The frontend still uses Firestore for `students/{uid}` profile reads/writes and `studentActivityNotificationStates/{uid}` cross-device notification state. Registered account deletion also directly calls the legacy API and removes those Firestore documents. Firebase Auth may remain as identity provider, but Firestore operational/profile storage still needs a Supabase migration. See [the live audit](./audits/2026-12-21-backend-audit.md).
+
+The current Drive bridge is Drive → Supabase, whereas the final target is Supabase-authoritative with a one-way human-readable Supabase → Drive mirror for only User Data, Admin Management Data and Golden Name/Subscriber data. Do not enable a new mirror direction until the sync conflict, retry and deletion semantics are reviewed.
