@@ -3,7 +3,7 @@
 **Reviewed:** 21 December 2026  
 **Production:** https://medical-admission-tracker.pages.dev/  
 **Latest verified frontend commit:** `9e6e6f71d29c460ccf0c6faf2d2baf322fd35868`  
-**Supabase API:** `mat-api`, version `2026.12.21.11`
+**Supabase API:** `mat-api`, version `2026.12.21.15`
 
 ## Important distinction
 
@@ -82,3 +82,12 @@ These checks confirm deployment and endpoint availability, not complete real-acc
 The live Supabase project now reports `mat-api` deployment version 10. The source health response previously advertised version 7; the source has been corrected to report build identifier `2026.12.21.11` for the next deployment. Current live table counts and database security findings are recorded in [the 21 December backend audit](./audits/2026-12-21-backend-audit.md).
 
 The database now has hardened default privileges for future `postgres`-owned objects in `public`. Exam PB now uses a normalized `mat_pb_entries` provenance ledger and a minute-scheduled settlement function; its migration is `20261221042655_enforce_fixed_exam_pb_conversion_ledger`. A transaction-scoped test created an exam PB entry, verified the exact two-hour window, advanced maturity, confirmed reward-ledger/RP conversion, and rolled back all test rows. Firestore profile and notification state, manual permanent-PB conversion, admin/promo, and account deletion workflows remain migration gaps.
+
+
+## Account, profile and notification migration update — 21 December 2026
+
+- New profile writes use Supabase. Private `mobile` and `blood_group` fields are stored on `mat_students` and excluded from public profile responses. Existing Firestore profile documents are read once per browser/account only as a compatibility import; no new Firestore profile mirror is written.
+- Notification state uses `mat_user_notification_states` via authenticated Supabase API actions. Local browser state remains a fallback if the API is unavailable.
+- Registered account deletion uses recent Firebase reauthentication and the Supabase `mat_delete_user_operational_data` RPC; it no longer calls Apps Script. The client best-effort removes old Firestore profile/notification documents after Supabase confirms deletion.
+- Guest deletion request/cancel is now handled by Supabase. A 72-hour grace period is enforced and a 15-minute scheduled job processes due Guest deletions.
+- Admin promo management, promo redemption, permanent-PB manual conversion and full Admin review workflows remain incomplete. Real account-level end-to-end tests are still required.
