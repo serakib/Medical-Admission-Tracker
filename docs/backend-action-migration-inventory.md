@@ -91,3 +91,9 @@ The database now has hardened default privileges for future `postgres`-owned obj
 - Registered account deletion uses recent Firebase reauthentication and the Supabase `mat_delete_user_operational_data` RPC; it no longer calls Apps Script. The client best-effort removes old Firestore profile/notification documents after Supabase confirms deletion.
 - Guest deletion request/cancel is now handled by Supabase. A 72-hour grace period is enforced and a 15-minute scheduled job processes due Guest deletions.
 - Admin promo management, promo redemption, permanent-PB manual conversion and full Admin review workflows remain incomplete. Real account-level end-to-end tests are still required.
+
+
+## Database identity constraints and migration history
+
+- 22 user/profile foreign keys have been added as `NOT VALID`, with supporting indexes. New records are now checked against `mat_students`; legacy orphan rows are preserved until identity reconciliation. The constraints must be validated after historical data is reconciled.
+- Supabase currently records 22 applied migrations, while the repository contains 15 migration files. Only 7 timestamps match exactly; 8 file timestamps differ and 7 applied versions have no matching file. Do not use Supabase CLI migration push/reset until this history is repaired.
