@@ -3177,11 +3177,10 @@ main > .view-section.hidden { display: none !important; }
     if (status) status.textContent = 'Offline mode ready. Online features may continue loading.';
     loader.remove();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', matFinishOfflineEntryLoader, { once: true });
-  } else {
-    matFinishOfflineEntryLoader();
-  }
+  // This script is at the end of the parsed document, so the offline shell
+  // can dismiss its loader immediately instead of waiting for deferred scripts
+  // (or network-backed integrations) to finish before DOMContentLoaded.
+  matFinishOfflineEntryLoader();
 </script>
 </body>
 </html>
