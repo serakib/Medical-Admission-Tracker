@@ -686,6 +686,18 @@ Deno.serve(async (request: Request) => {
       return json({success:true,saved:true,userId:user.user_id,updatedAt:now},200,origin);
     }
 
+    if (action === "getActivityNotifications") {
+      const user = await authenticate(payload);
+      const limit = Math.min(100, Math.max(1, Number(payload.limit) || 50));
+      const { data, error } = await supabase.from("mat_activity_events")
+        .select("event_id,event_type,message,notification_status,metadata,source_event_key,created_at")
+        .eq("recipient_user_id", user.user_id)
+        .order("created_at", { ascending: false })
+        .limit(limit);
+      if (error) throw error;
+      return json({ success:true, events:data || [] }, 200, origin);
+    }
+
     if (["profile","getProfile","progress","getProgress","updateProfile","saveProfile","submitExam","recordExam","gameEnd","getAccountSettings","saveAccountSettings","setGoldNameVisibility","syncStreak"].includes(action)) {
       const user = await authenticate(payload);
       if (action === "profile" || action === "getProfile") {
