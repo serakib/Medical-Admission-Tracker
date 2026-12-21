@@ -690,7 +690,7 @@ Deno.serve(async (request: Request) => {
       const user = await authenticate(payload);
       const limit = Math.min(100, Math.max(1, Number(payload.limit) || 50));
       const { data, error } = await supabase.from("mat_activity_events")
-        .select("event_id,event_type,message,notification_status,metadata,source_event_key,created_at")
+        .select("event_id,user_id,event_type,message,notification_status,metadata,source_event_key,created_at")
         .eq("recipient_user_id", user.user_id)
         .order("created_at", { ascending: false })
         .limit(limit);
