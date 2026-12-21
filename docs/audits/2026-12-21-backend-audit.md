@@ -73,11 +73,11 @@ Both `mat_students` and `mat_user_state` contain overlapping balances, rank, str
 - No direct table policies exist. This is intentional for the current server-only access model: the live table grants show only `service_role` has table privileges; `anon` and `authenticated` have no MAT table grants.
 - Privileged RPCs (`mat_submit_exam`, `mat_get_leaderboard`, Drive sync and monthly cleanup) are executable only by `service_role` and database owner roles. Publicly executable rank/level helper functions are pure calculations and do not access private records.
 - Supabase's security advisor reports 21 informational `RLS enabled, no policy` findings. These are documented as server-only tables, not silently treated as unresolved public access.
-- The audit found a more important default-privilege issue: new objects created by the `postgres` role in `public` would inherit table/sequence/function grants for `anon` and `authenticated`, despite existing MAT tables having explicit revocations.
+- The audit found a default-privilege issue: new objects created by the `postgres` role in `public` would inherit table/sequence/function grants for `anon` and `authenticated`, despite existing MAT tables having explicit revocations. This has now been corrected.
 
 ### Applied database hardening
 
-Migration `20261221042445_harden_public_schema_default_privileges` was applied successfully and committed to the repository. It changes only future default privileges for objects created by `postgres` in `public`:
+Migration `20261221042445_harden_public_schema_default_privileges` was applied successfully and committed to the repository. Migration `20261221042655_enforce_fixed_exam_pb_conversion_ledger` was also applied and committed. It changes only future default privileges for objects created by `postgres` in `public`:
 
 - Future tables/sequences: revoke `PUBLIC`, `anon`, and `authenticated`; grant to `service_role`.
 - Future functions: revoke default execute from `PUBLIC`, `anon`, and `authenticated`; grant execute to `service_role`.
@@ -88,7 +88,17 @@ Verification confirmed the defaults now contain only owner and `service_role`, a
 
 Supabase reports 14 applied migrations, while the repository currently contains only 8 migration SQL files. Six applied migrations are not represented as files in `supabase/migrations`. This means a clean project cannot yet reproduce the live schema from repository migrations alone. Recover the missing migration definitions or create a reviewed baseline snapshot before calling the database foundation fully reproducible.
 
-## 5. Backend action coverage
+## 5. Additional legacy storage dependencies found
+
+- `js/app.js` still reads and writes Firestore `students/{uid}` for profile data, including mobile and blood-group fields.
+- The notification UI persists its full cross-device state in Firestore `studentActivityNotificationStates/{uid}`.
+- Registered account deletion still calls the legacy `MED_LEADERBOARD_API_URL` directly and then deletes those Firestore documents.
+- Firebase Auth is still used for identity and may remain. Firestore data storage is not yet fully migrated to Supabase.
+- Apps Script still contains legacy spreadsheet accessors, time-based triggers, and Admin/promo configuration paths. The shared Medical API does not use Apps Script as a runtime fallback, but old Apps Script triggers/deployments must be audited and retired only after their Supabase replacements are verified.
+- `MAT_driveSyncPreview/Now` currently implements Drive → Supabase for Students, Admin and Premium Name Access. The user's target is Supabase-authoritative with Supabase → Drive human-readable mirroring of only User Data, Admin Management Data and Golden Name/Subscriber data. The direction and sync semantics must be redesigned before enabling this bridge.
+- Apps Script's current `matPromoConfigSheets_` still refers to Drive-backed `PromoGlobalSettings` and `PromoMemberSettings`; these are not yet proven to fit the final three-category Drive scope.
+
+## 6. Backend action coverage
 
 ### Existing Supabase handlers
 
@@ -106,7 +116,7 @@ Health/capabilities, leaderboard, presence, likes, registered signup/login, Gues
 
 The frontend currently calls several of these actions, but the Edge Function returns `501 FEATURE_NOT_MIGRATED`. Do not report them as complete until handler, authorization, data model, frontend and regression tests all exist.
 
-## 6. Database foundation status
+## 7. Database foundation status
 
 Completed/verified:
 - 21-table operational schema exists.
@@ -121,10 +131,11 @@ Still required before Step 2 can be called fully complete:
 - Reconcile the orphaned identity/state rows without losing history.
 - Resolve the overlapping `mat_students` / `mat_user_state` authority model.
 - Add/validate appropriate foreign keys after reconciliation.
-- Align the exam PB RPC with the fixed two-hour ledger model.
+- Manual permanent-PB conversion remains to be migrated; automatic exam PB conversion is implemented and transaction-tested.
+- Migrate Firestore profile and notification-state storage to Supabase, and remove the direct legacy account-deletion request path.
 - Run authenticated registered/Guest integration tests and re-run all advisors after changes.
 
-## 7. Next work
+## 8. Next work
 
 1. Keep this report as the baseline for Step 1.
 2. Finish the reproducible database migration history and identity relationships.
