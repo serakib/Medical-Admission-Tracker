@@ -4,7 +4,7 @@
  * Firebase, Apps Script, Worker APIs and POST requests remain network-only.
  */
 const CACHE_PREFIX = 'mat-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v42';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v43';
 const DATA_CACHE = CACHE_PREFIX + 'data-v9';
 const CORE_ASSETS = [
   './',
@@ -227,18 +227,18 @@ self.addEventListener('fetch', event => {
       }
       // Never substitute the main app shell for a real route such as /login/.
       // Doing so prevents same-origin Firebase login pages from loading for PWA users.
-      const cached = await cache.match(request) || await cache.match(request, { ignoreSearch: true });
-      if (cached) {
-        void refreshCachedEntry(cache, request, cacheKey);
-        return cached;
-      }
+      // Network-first for document navigations: never let a stale or damaged
+      // cached HTML response block a page that is available on the live site.
       try {
         return await fetchAndStore(cache, request, cacheKey, 'no-cache');
       } catch (_) {
+        const cached = await cache.match(cacheKey) ||
+          await cache.match(request) ||
+          await cache.match(request, { ignoreSearch: true });
         const appShell = isAppRoot
           ? await cache.match(new URL('./index.html', self.registration.scope).href)
           : null;
-        return appShell ||
+        return cached || appShell ||
           (await cache.match(new URL('./offline.html', self.registration.scope).href)) ||
           new Response('This page is not available offline. Connect to the internet and try again.', {
             status: 503,
