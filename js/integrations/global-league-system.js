@@ -531,6 +531,8 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     }
     profile.rank = RANKS.indexOf(user.rank) >= 0 ? user.rank : RANKS[0];
     profile.includePendingFriends = user.includePendingFriends === true;
+    if (user.mobile != null) profile.mobile = safeText(user.mobile,24);
+    if (user.bloodGroup != null) profile.bloodGroup = safeText(user.bloodGroup,20);
     // Profile fields come from the authenticated Medical Sheets profile response.
     // Keep an explicit empty string/false/empty array when the server returns it so
     // cleared values and privacy changes replace stale browser snapshots.
@@ -857,7 +859,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       name: safeText(fields.name || existing.name || app.authUser.displayName || '', 80),
       college: safeText(fields.college || existing.college || '', 120),
       batch: safeText(fields.batch || existing.batch || existing.class || '', 40),
-      avatar: safeText(fields.avatar || existing.avatar || '', 20000)
+      avatar: safeText(fields.avatar || existing.avatar || '', 20000),
+      mobile: safeText(fields.mobile || existing.mobile || '', 24),
+      bloodGroup: safeText(fields.bloodGroup || existing.bloodGroup || '', 20)
     });
     if (!response.user) throw new Error('Medical API did not return the registered profile.');
     var registeredProfile = applyProfile(response.user);
@@ -1003,6 +1007,13 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       user: response.user || currentProfile
     };
   }
+  async function getProfile() {
+    await syncIdentity();
+    var creds = await credentialsForCurrentUser();
+    var response = await request(Object.assign({action:'profile'},creds));
+    if (response && response.user) applyProfile(response.user);
+    return response;
+  }
   async function getNotificationState() {
     await syncIdentity();
     var creds = await credentialsForCurrentUser();
@@ -1080,11 +1091,13 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
   async function updateProfile(fields) {
     fields = fields || {};
     var allowed = {};
-    ['name','college','batch','avatar','bio','address','status'].forEach(function (key) {
+    ['name','college','batch','avatar','mobile','bloodGroup','bio','address','status'].forEach(function (key) {
       if (Object.prototype.hasOwnProperty.call(fields, key)) {
         var maxLength = key === 'avatar' ? 20000
           : key === 'college' ? 120
           : key === 'batch' ? 40
+          : key === 'mobile' ? 24
+          : key === 'bloodGroup' ? 20
           : key === 'bio' || key === 'address' ? (key === 'bio' ? 500 : 160)
           : key === 'status' ? 160 : 80;
         allowed[key] = safeText(fields[key], maxLength);
@@ -3810,6 +3823,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     getProgress: getServerProgress,
     applyAccountSnapshot: applyProfile,
     convertPB: convertPB,
+    getProfile: getProfile,
     getNotificationState: getNotificationState,
     saveNotificationState: saveNotificationState,
     deleteNotificationState: deleteNotificationState,
