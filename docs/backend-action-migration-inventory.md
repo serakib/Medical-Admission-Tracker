@@ -3,7 +3,7 @@
 **Reviewed:** 21 December 2026  
 **Production:** https://medical-admission-tracker.pages.dev/  
 **Latest verified frontend commit:** `9e6e6f71d29c460ccf0c6faf2d2baf322fd35868`  
-**Supabase API:** `mat-api`, version `2026.12.21.15`
+**Supabase API:** `mat-api`, version `2026.12.21.16`
 
 ## Important distinction
 
@@ -97,3 +97,9 @@ The database now has hardened default privileges for future `postgres`-owned obj
 
 - 22 user/profile foreign keys have been added as `NOT VALID`, with supporting indexes. New records are now checked against `mat_students`; legacy orphan rows are preserved until identity reconciliation. The constraints must be validated after historical data is reconciled.
 - Supabase currently records 22 applied migrations, while the repository contains 15 migration files. Only 7 timestamps match exactly; 8 file timestamps differ and 7 applied versions have no matching file. Do not use Supabase CLI migration push/reset until this history is repaired.
+
+
+## Promo redemption update — 21 December 2026
+
+- Public daily/weekly promo info and member promo redemption are now Supabase-backed. The atomic RPC enforces per-user/per-code/per-period limits, adds permanent PB, and records redemption, PB provenance and reward ledger rows in one transaction.
+- The UI routes public promo info and member redemption through Supabase. Admin promo configuration/member override actions remain on the legacy path and are not yet migrated.
