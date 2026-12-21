@@ -2,8 +2,8 @@
 
 **Reviewed:** 21 December 2026  
 **Production:** https://medical-admission-tracker.pages.dev/  
-**Latest verified frontend commit:** `9e6e6f71d29c460ccf0c6faf2d2baf322fd35868`  
-**Supabase API:** `mat-api`, version `2026.12.21.16`
+**Latest rechecked repository commit:** `28b6e9a4ce16fa42752605d22e51df01ebdaa7c7`  
+**Supabase API:** `mat-api`, version `2026.12.21.18`
 
 ## Important distinction
 
@@ -29,7 +29,7 @@ Apps Script remains in the repository as a legacy source and controlled historic
 | Daily streak sync | Shared API adapter | `syncStreak` | Handler implemented |
 | Student search and Friends lifecycle | `js/integrations/leaderboard-experience.js` | `searchStudents`, `friendConnections`, send/accept/reject/cancel/remove | Supabase route |
 | Public profile and 24-hour note | Friends integration | `getPublicProfile`, `publishProfileNote` | Supabase route |
-| Friend-request event | Supabase friend handler | `mat_activity_events` insert | Event write implemented; full notification-center presentation/sync needs end-to-end verification |
+| Friend-request event | Supabase friend handler | `mat_activity_events` insert | Event write implemented; notification feed is now readable through recipient-scoped Supabase API |\n| Activity notification feed | Notification Center + shared adapter | `getActivityNotifications`, `mat_activity_events` | Implemented in API v17; recipient-scoped query; registered/Guest real-account E2E still pending |\n| Admin role bootstrap | Account deletion safety check | `adminBootstrapStatus`, `mat_admin_members`, `MAT_SUPER_ADMIN_EMAIL` | Implemented in API v18; no-credential probe correctly rejected; authenticated role E2E pending |
 
 ## Not yet migrated / not safe to claim complete
 
@@ -103,3 +103,16 @@ The database now has hardened default privileges for future `postgres`-owned obj
 
 - Public daily/weekly promo info and member promo redemption are now Supabase-backed. The atomic RPC enforces per-user/per-code/per-period limits, adds permanent PB, and records redemption, PB provenance and reward ledger rows in one transaction.
 - The UI routes public promo info and member redemption through Supabase. Admin promo configuration/member override actions remain on the legacy path and are not yet migrated.
+
+
+## Recheck — 21 December 2026 (API v18)
+
+- Cloudflare Pages production deployment was confirmed successful for commit `b4d840ffc4dad0598b05e83d3d319c3c3e83bf2f`; the production homepage returned HTTP 200.
+- Supabase `mat-api` v17 returned health HTTP 200 with database `ok`. v18 was then deployed with authenticated `adminBootstrapStatus`; the live health response now advertises `2026.12.21.18`.
+- An unauthenticated request to `adminBootstrapStatus` was rejected. This verifies the endpoint does not return role information to a Visitor; a real authenticated Admin/non-Admin browser test remains outstanding.
+- The activity feed now has an authenticated recipient-scoped read endpoint. A live registered/Guest event round-trip and read/archive/delete synchronization test remain outstanding.
+- The current Supabase database has 22 MAT tables with RLS enabled and zero direct `anon`/`authenticated` table grants. It has 24 foreign keys, of which 23 are intentionally `NOT VALID` pending identity reconciliation.
+- Current identity reconciliation remains blocked: `mat_students` has 1 profile, while orphaned operational records remain (4 user-state, 4 exam-attempt, 13 reward-ledger, 10 activity-actor and 3 friend-sender rows in the checked joins).
+- Migration reproducibility remains blocked: 23 migrations are applied in Supabase, while 17 SQL migration files are present in the repository. Fifteen applied versions do not have an exact filename match; do not run `db push` or reset.
+- The owner Drive mirror script is committed but not installed/executed in the owner's Apps Script project; no populated mirror has been verified.
+- The free encrypted GitHub artifact backup still fails PostgreSQL password authentication; no verified backup artifact or restore drill exists. R2 remains disabled, as required by the no-billing constraint.
