@@ -54,4 +54,19 @@ for (const action of [
 }
 
 assert.match(edge, /apiVersion: "2026\.12\.21\.20"/, 'Health response must identify the current Edge API version.');
+
+const guestActions = [
+  'adminListGuestDeletionTargets','adminCreateGuestDeletionRequest','adminListGuestDeletionRequests',
+  'adminResolveGuestDeletionRequest','adminExtendGuestDeletion','adminCancelGuestDeletion',
+  'adminListGuestDeletionAudit','adminDeleteGuestDeletionAudit'
+];
+const guestBlock = edge.match(/const guestAdminActions = \\[([\\s\\S]*?)\\];/);
+assert.ok(guestBlock, 'Guest deletion Admin API allowlist is required.');
+for (const action of guestActions) {
+  assert.ok(guestBlock[1].includes('"' + action + '"'), 'Missing Guest deletion Admin action: ' + action);
+  assert.ok(ui.includes("api('" + action + "'"), 'Guest deletion UI action has no matching API call: ' + action);
+}
+const guestAuth = edge.slice(edge.indexOf('const guestAdminActions = ['), edge.indexOf('// Never proxy website traffic to Apps Script.'));
+assert.match(guestAuth, /adminResolveGuestDeletionRequest.*adminExtendGuestDeletion.*adminCancelGuestDeletion[\\s\\S]*?const actor = await requireAdmin\(payload, superOnly\.has\(action\)\)/);
+
 console.log('MAT Admin API regression tests passed: frontend/backend action parity, verified registered identity, server-side role checks and Super Admin-only controls.');
