@@ -795,6 +795,323 @@ Deno.serve(async (request: Request) => {
       return json({success:true,saved:true,userId:user.user_id,updatedAt:now},200,origin);
     }
 
+    const adminActions = [
+      "adminListMembers","adminAddMember","adminRemoveMember","adminSuspendMember","adminReactivateMember",
+      "adminPromoStatus","adminGetPromoConfig","adminListPromoTargets","adminSavePromoConfig",
+      "adminSaveFixedPromoCode","adminSetUnlimitedEnabled","adminSaveMemberPromo","adminDeleteMemberPromo",
+      "adminListPremiumNameAccess","adminSetPremiumNameAccess"
+    ];
+    if (adminActions.includes(action)) {
+      const superActions = new Set([
+        "adminAddMember","adminRemoveMember","adminSuspendMember","adminReactivateMember",
+        "adminSaveFixedPromoCode","adminSetUnlimitedEnabled","adminListPremiumNameAccess","adminSetPremiumNameAccess"
+      ]);
+      const actor = await requireAdmin(payload, superActions.has(action));
+      const now = new Date().toISOString();
+      const rootEmail = String(Deno.env.get("MAT_SUPER_ADMIN_EMAIL") || "").trim().toLowerCase();
+
+      if (action === "adminListMembers") {
+        const { data: adminRows, error: adminError } = await supabase.from("mat_admin_members")
+          .select("email,user_id,role,status,added_at,added_by,suspended_until,updated_at")
+          .neq("status","REMOVED").order("added_at",{ascending:true});
+        if (adminError) throw adminError;
+        const emails = Array.from(new Set([rootEmail,...(adminRows||[]).map((row:any)=>String(row.email||"").trim().toLowerCase())].filter(Boolean)));
+        const { data: profiles, error: profileError } = emails.length
+          ? await supabase.from("mat_students").select("*").in("email",emails)
+          : { data:[], error:null };
+        if (profileError) throw profileError;
+        const byEmail = new Map((profiles||[]).map((row:any)=>[String(row.email||"").trim().toLowerCase(),row]));
+        const rootProfile = rootEmail ? byEmail.get(rootEmail) : null;
+        const members:any[] = [{
+          email:actor.isSuperAdmin ? rootEmail : "",
+          role:"SUPER_ADMIN",status:"ACTIVE",suspendedUntil:"",
+          userId:rootProfile?.user_id || "",websiteName:rootProfile?.name || "",
+          profile:rootProfile ? publicProfile(rootProfile,false) : null
+        }];
+        for (const row of adminRows||[]) {
+          const email = String(row.email||"").trim().toLowerCase();
+          const profile = byEmail.get(email) || null;
+          const storedStatus = String(row.status||"ACTIVE").toUpperCase();
+          const until = row.suspended_until ? Date.parse(row.suspended_until) : NaN;
+          const status = storedStatus==="SUSPENDED" && Number.isFinite(until) && until<=Date.now() ? "ACTIVE" : storedStatus;
+          members.push({
+            email:actor.isSuperAdmin ? email : "",
+            role:String(row.role||"ADMIN").toUpperCase(),
+            status,
+            suspendedUntil:status==="SUSPENDED" ? row.suspended_until : "",
+            userId:profile?.user_id || row.user_id || "",
+            websiteName:profile?.name || "",
+            profile:profile ? publicProfile(profile,false) : null
+          });
+        }
+        return json({success:true,canManage:actor.isSuperAdmin,members},200,origin);
+      }
+
+      if (action === "adminAddMember") {
+        const email = String(payload.email||"").trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Valid registered email required.");
+        if (email===rootEmail) throw new Error("Already Super Admin.");
+        const {data:target,error:targetError} = await supabase.from("mat_students")
+          .select("user_id,email,account_type").ilike("email",email).maybeSingle();
+        if (targetError) throw targetError;
+        if (!target || String(target.account_type||"").toUpperCase()!=="REGISTERED") {
+          throw new Error("এই email দিয়ে আগে website-এ একবার sign in করতে হবে।");
+        }
+        const {error} = await supabase.from("mat_admin_members").upsert({
+          email,user_id:target.user_id,role:"ADMIN",status:"ACTIVE",suspended_until:null,
+          added_by:actor.user.user_id,updated_by:actor.user.user_id,updated_at:now
+        },{onConflict:"email"});
+        if (error) throw error;
+        await recordAdminAudit(actor,"ADMIN_MEMBER_ADDED",target.user_id,{email});
+        return json({success:true,verified:true,email,status:"ACTIVE"},200,origin);
+      }
+
+      if (action === "adminRemoveMember" || action === "adminSuspendMember" || action === "adminReactivateMember") {
+        const email = String(payload.email||"").trim().toLowerCase();
+        if (!email || email===rootEmail) throw new Error("Super Admin cannot be changed.");
+        const {data:target,error:targetError} = await supabase.from("mat_admin_members")
+          .select("email,user_id,role,status").eq("email",email).maybeSingle();
+        if (targetError) throw targetError;
+        if (!target || String(target.role||"").toUpperCase()==="SUPER_ADMIN" || String(target.status||"").toUpperCase()==="REMOVED") {
+          throw new Error("Active Admin Member not found.");
+        }
+        let update:any = {updated_by:actor.user.user_id,updated_at:now};
+        let event = "";
+        if (action==="adminRemoveMember") {
+          update.status="REMOVED"; update.suspended_until=null; event="ADMIN_MEMBER_REMOVED";
+        } else if (action==="adminSuspendMember") {
+          const minutes = Number(payload.durationMinutes);
+          if (!Number.isSafeInteger(minutes) || minutes<1 || minutes>525600) {
+            throw new Error("Suspension must be between 1 minute and 365 days.");
+          }
+          update.status="SUSPENDED";
+          update.suspended_until=new Date(Date.now()+minutes*60000).toISOString();
+          event="ADMIN_MEMBER_SUSPENDED";
+        } else {
+          update.status="ACTIVE"; update.suspended_until=null; event="ADMIN_MEMBER_REACTIVATED";
+        }
+        const {error} = await supabase.from("mat_admin_members").update(update).eq("email",email);
+        if (error) throw error;
+        await recordAdminAudit(actor,event,target.user_id,{email,...update});
+        return json({
+          success:true,verified:true,email,status:update.status,
+          ...(update.suspended_until?{suspendedUntil:update.suspended_until}:{})
+        },200,origin);
+      }
+
+      if (action === "adminPromoStatus") {
+        const {count,error} = await supabase.from("mat_promo_redemptions")
+          .select("id",{count:"exact",head:true});
+        if (error) throw error;
+        const fixed = await supabase.from("mat_promo_configs").select("config")
+          .eq("config_key","fixed").maybeSingle();
+        if (fixed.error) throw fixed.error;
+        const fixedConfig:any = fixed.data?.config || {};
+        const parts = new Intl.DateTimeFormat("en-US",{
+          timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"
+        }).formatToParts(new Date());
+        const part = (name:string) => parts.find(x=>x.type===name)?.value || "";
+        const year=part("year"),month=part("month"),day=part("day"),weekday=part("weekday");
+        const names=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+        let publicCode="",publicType="daily",publicRewardPB=200;
+        if (weekday==="Sat") {
+          const end=new Date(year+"-"+month+"-"+day+"T00:00:00Z"); end.setUTCDate(end.getUTCDate()+6);
+          publicCode="WEEK "+day+" "+names[Number(month)-1]+" - "+String(end.getUTCDate()).padStart(2,"0")+" "+names[end.getUTCMonth()];
+          publicType="weekly"; publicRewardPB=800;
+        } else publicCode="DAILY "+day+"-"+month+"-"+year;
+        return json({success:true,publicCode,publicType,publicRewardPB,redemptions:Number(count||0),
+          unlimitedEnabled:fixedConfig.enabled!==false},200,origin);
+      }
+
+      if (action === "adminGetPromoConfig") {
+        const {data,error} = await supabase.from("mat_promo_configs").select("config_key,config");
+        if (error) throw error;
+        const configs = new Map((data||[]).map((row:any)=>[String(row.config_key),row.config||{}]));
+        const global:any = configs.get("global") || {};
+        const fixed:any = configs.get("fixed") || {};
+        return json({success:true,canManage:actor.isSuperAdmin,
+          global:{
+            code:String(global.code||""),
+            rewardPB:global.rewardPB==null?"":Number(global.rewardPB),
+            limitCount:global.limitCount==null?"":Number(global.limitCount),
+            limitPeriod:promoPeriod(global.limitPeriod,"DAILY"),
+            enabled:global.enabled!==false
+          },
+          fixedCode:actor.isSuperAdmin?String(fixed.code||""):"",
+          fixedRewardPB:actor.isSuperAdmin?Number(fixed.rewardPB??100000):null,
+          fixedLimitCount:actor.isSuperAdmin?Number(fixed.limitCount??0):null,
+          fixedLimitPeriod:actor.isSuperAdmin?promoPeriod(fixed.limitPeriod,"UNLIMITED"):"",
+          fixedEnabled:actor.isSuperAdmin?fixed.enabled!==false:false
+        },200,origin);
+      }
+
+      if (action === "adminListPromoTargets") {
+        const {data:students,error:studentError} = await supabase.from("mat_students")
+          .select("user_id,name,email,account_type").eq("account_type","REGISTERED")
+          .order("name",{ascending:true}).limit(2000);
+        if (studentError) throw studentError;
+        const ids=(students||[]).map((row:any)=>String(row.user_id));
+        const [{data:promos,error:promoError},{data:admins,error:adminError}] = await Promise.all([
+          ids.length ? supabase.from("mat_member_promos").select("user_id,promo_kind,config,active").in("user_id",ids).eq("active",true) : {data:[],error:null},
+          supabase.from("mat_admin_members").select("email,role,status,suspended_until").neq("status","REMOVED")
+        ]);
+        if (promoError) throw promoError; if (adminError) throw adminError;
+        const adminEmails=new Set((admins||[]).filter((row:any)=>{
+          const status=String(row.status||"").toUpperCase();
+          const until=row.suspended_until?Date.parse(row.suspended_until):NaN;
+          return status==="ACTIVE" || (status==="SUSPENDED" && Number.isFinite(until) && until<=Date.now());
+        }).map((row:any)=>String(row.email||"").toLowerCase()));
+        const promoByKey=new Map((promos||[]).map((row:any)=>[String(row.user_id)+":"+String(row.promo_kind||"MEMBER").toUpperCase(),row.config||{}]));
+        const members=(students||[]).map((student:any)=>{
+          const isAdmin=adminEmails.has(String(student.email||"").toLowerCase()) ||
+            (!!rootEmail && String(student.email||"").toLowerCase()===rootEmail);
+          const reveal=!isAdmin || actor.isSuperAdmin;
+          const config:any=promoByKey.get(String(student.user_id)+":"+(isAdmin?"ADMIN":"MEMBER"))||{};
+          const hasOverride=reveal && Object.keys(config).length>0;
+          return {
+            userId:String(student.user_id),name:String(student.name||""),email:String(student.email||""),
+            isAdmin,code:reveal?String(config.code||""):"",
+            rewardPB:reveal?(config.rewardPB==null?"":config.rewardPB):"",
+            limitCount:reveal?(config.limitCount==null?"":config.limitCount):"",
+            limitPeriod:reveal?String(config.limitPeriod||""):"",
+            enabled:reveal?config.enabled!==false:true,hasOverride
+          };
+        });
+        return json({success:true,members},200,origin);
+      }
+
+      if (action === "adminSavePromoConfig" || action === "adminSaveFixedPromoCode") {
+        if (action==="adminSaveFixedPromoCode" && !actor.isSuperAdmin) throw new Error("Only Super Admin can change the Admin-only Promo Code settings.");
+        const isFixed=action==="adminSaveFixedPromoCode";
+        const code=isFixed ? validateCustomPromoCode(payload.code,false) : validateCustomPromoCode(payload.code,true);
+        if (isFixed && (code.length<3 || code.length>80)) throw new Error("Admin-only Promo Code must be 3–80 characters.");
+        const rewardPB=promoNonNegativeInt(payload.rewardPB,isFixed?"Master Admin Reward PB":"Reward PB",!isFixed);
+        const limitCount=promoNonNegativeInt(payload.limitCount,isFixed?"Master Admin redemption limit":"Redemption limit",!isFixed);
+        const limitPeriod=promoPeriod(payload.limitPeriod,isFixed?"UNLIMITED":"DAILY");
+        const enabled=payload.enabled!==false && String(payload.enabled).toLowerCase()!=="false";
+        const configKey=isFixed?"fixed":"global";
+        const config={code,rewardPB,limitCount,limitPeriod,enabled};
+        const {error}=await supabase.from("mat_promo_configs").upsert({
+          config_key:configKey,config,updated_by:actor.user.user_id,updated_at:now
+        },{onConflict:"config_key"});
+        if (error) throw error;
+        await recordAdminAudit(actor,isFixed?"ADMIN_FIXED_PROMO_SAVED":"ADMIN_GLOBAL_PROMO_SAVED","",{configKey,...config});
+        return json({success:true,verified:true,config,...(isFixed?{code}:{global:config})},200,origin);
+      }
+
+      if (action === "adminSetUnlimitedEnabled") {
+        if (!actor.isSuperAdmin) throw new Error("Only Super Admin can change this setting.");
+        const enabled=payload.enabled===true || String(payload.enabled).toLowerCase()==="true";
+        const {data:old,error:readError}=await supabase.from("mat_promo_configs").select("config")
+          .eq("config_key","fixed").maybeSingle();
+        if (readError) throw readError;
+        const config={...(old?.config||{}),enabled};
+        const {error}=await supabase.from("mat_promo_configs").upsert({
+          config_key:"fixed",config,updated_by:actor.user.user_id,updated_at:now
+        },{onConflict:"config_key"});
+        if (error) throw error;
+        await recordAdminAudit(actor,"ADMIN_FIXED_PROMO_TOGGLED","",{enabled});
+        return json({success:true,verified:true,enabled},200,origin);
+      }
+
+      if (action === "adminSaveMemberPromo" || action === "adminDeleteMemberPromo") {
+        const userId=String(payload.userId||"").trim();
+        if (!userId) throw new Error("Select a registered member.");
+        const {data:target,error:targetError}=await supabase.from("mat_students")
+          .select("user_id,name,email,account_type").eq("user_id",userId).maybeSingle();
+        if (targetError) throw targetError;
+        if (!target || String(target.account_type||"").toUpperCase()!=="REGISTERED") {
+          throw new Error("Registered member not found.");
+        }
+        const targetRole=await activeAdminRole(target.email);
+        const promoKind=targetRole?"ADMIN":"MEMBER";
+        if (targetRole && !actor.isSuperAdmin) throw new Error("Only Super Admin can edit Admin-only Promo Code settings.");
+        const {data:existingRows,error:existingError}=await supabase.from("mat_member_promos")
+          .select("id,promo_code_hash,config,active").eq("user_id",userId).eq("promo_kind",promoKind)
+          .order("id",{ascending:false}).limit(10);
+        if (existingError) throw existingError;
+        const existing=(existingRows||[]).find((row:any)=>row.active) || (existingRows||[])[0] || null;
+        if (action==="adminDeleteMemberPromo") {
+          if (existing) {
+            const {error}=await supabase.from("mat_member_promos").update({
+              active:false,config:{},updated_by:actor.user.user_id,updated_at:now
+            }).eq("id",existing.id);
+            if (error) throw error;
+          }
+          await recordAdminAudit(actor,promoKind==="ADMIN"?"ADMIN_OVERRIDE_REMOVED":"MEMBER_PROMO_OVERRIDE_REMOVED",userId,{promoKind});
+          return json({success:true,verified:true,userId},200,origin);
+        }
+        const code=validateCustomPromoCode(payload.code,true);
+        const rewardPB=promoNonNegativeInt(payload.rewardPB,"Reward PB",true);
+        const limitCount=promoNonNegativeInt(payload.limitCount,"Redemption limit",true);
+        const period=String(payload.limitPeriod||"").trim()?promoPeriod(payload.limitPeriod):"";
+        const enabled=payload.enabled!==false && String(payload.enabled).toLowerCase()!=="false";
+        const config={code,rewardPB,limitCount,limitPeriod:period,enabled};
+        const codeHash=await sha256(code || ("mat-promo-override:"+promoKind+":"+userId));
+        if (existing) {
+          const {error}=await supabase.from("mat_member_promos").update({
+            promo_code_hash:codeHash,config,active:true,updated_by:actor.user.user_id,updated_at:now
+          }).eq("id",existing.id);
+          if (error) throw error;
+        } else {
+          const {error}=await supabase.from("mat_member_promos").insert({
+            user_id:userId,promo_kind:promoKind,promo_code_hash:codeHash,target_email:target.email,
+            config,active:true,updated_by:actor.user.user_id
+          });
+          if (error) throw error;
+        }
+        await recordAdminAudit(actor,promoKind==="ADMIN"?"ADMIN_OVERRIDE_SAVED":"MEMBER_PROMO_OVERRIDE_SAVED",userId,{promoKind,config});
+        return json({success:true,verified:true,userId,isAdmin:promoKind==="ADMIN"},200,origin);
+      }
+
+      if (action === "adminListPremiumNameAccess") {
+        if (!actor.isSuperAdmin) throw new Error("Only Super Admin can view Premium Name access.");
+        const {data:access,error} = await supabase.from("mat_premium_name_access")
+          .select("user_id,email,name_snapshot,status,granted_at,granted_by").eq("status","ACTIVE")
+          .order("granted_at",{ascending:false});
+        if (error) throw error;
+        return json({success:true,access:(access||[]).map((row:any)=>({
+          userId:row.user_id,email:row.email||"",name:row.name_snapshot||"Student",status:row.status
+        }))},200,origin);
+      }
+
+      if (action === "adminSetPremiumNameAccess") {
+        if (!actor.isSuperAdmin) throw new Error("Only Super Admin can manage Premium Name access.");
+        const userId=String(payload.userId||"").trim();
+        if (!userId) throw new Error("Select a registered member.");
+        const enabled=payload.enabled===true || String(payload.enabled).toLowerCase()==="true";
+        const {data:target,error:targetError}=await supabase.from("mat_students")
+          .select("user_id,email,name,account_type,public_profile").eq("user_id",userId).maybeSingle();
+        if (targetError) throw targetError;
+        if (!target || String(target.account_type||"").toUpperCase()!=="REGISTERED") throw new Error("Only registered members can receive Premium Name access.");
+        const targetRole=await activeAdminRole(target.email);
+        if (targetRole) throw new Error("Admin members already have automatic Golden Name access.");
+        const email=String(target.email||"").trim().toLowerCase();
+        if (!email) throw new Error("Member email is not available.");
+        if (enabled) {
+          const {data:duplicate,error:duplicateError}=await supabase.from("mat_premium_name_access")
+            .select("user_id").eq("status","ACTIVE").eq("email",email).neq("user_id",userId).maybeSingle();
+          if (duplicateError) throw duplicateError;
+          if (duplicate) throw new Error("Premium Name access is already assigned to another account with this email.");
+        }
+        const {data:previous,error:previousError}=await supabase.from("mat_premium_name_access")
+          .select("granted_at,granted_by").eq("user_id",userId).maybeSingle();
+        if (previousError) throw previousError;
+        const {error:accessError}=await supabase.from("mat_premium_name_access").upsert({
+          user_id:userId,email,name_snapshot:String(target.name||"Student"),status:enabled?"ACTIVE":"REVOKED",
+          granted_at:previous?.granted_at || now,granted_by:previous?.granted_by || actor.user.user_id,
+          updated_by:actor.user.user_id,updated_at:now
+        },{onConflict:"user_id"});
+        if (accessError) throw accessError;
+        const profile={...(target.public_profile||{}),isGoldName:enabled};
+        const {data:saved,error:profileError}=await supabase.from("mat_students")
+          .update({public_profile:profile,updated_at:now}).eq("user_id",userId).select("*").single();
+        if (profileError) throw profileError;
+        await recordAdminAudit(actor,enabled?"GOLDEN_NAME_GRANTED":"GOLDEN_NAME_REVOKED",userId,{email});
+        return json({success:true,verified:true,enabled,user:publicProfile(saved,true)},200,origin);
+      }
+    }
+
     if (action === "adminBootstrapStatus") {
       const user = await authenticate(payload);
       const email = String(user.email || "").trim().toLowerCase();
