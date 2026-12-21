@@ -194,6 +194,8 @@ function matDispatch_(action, p) {
       return matGetSiteLikes_(p || {});
     case 'setSiteLike':
       return matSetSiteLike_(p || {});
+    case 'submitIssueReport':
+      return matSubmitIssueReport_(p || {});
     case 'createGuest':
     case 'guestCreate':
       return matCreateGuest_(p || {});
@@ -2447,6 +2449,51 @@ function matDrainActivityQueue_() {
   } finally {
     lock.releaseLock();
   }
+}
+
+function matTelegramSendPhoto_(base64, mimeType, fileName, caption) {
+  const botToken = matScriptProperty_('TELEGRAM_BOT_TOKEN');
+  const chatId = matScriptProperty_('TELEGRAM_OWNER_CHAT_ID');
+  if (!botToken || !chatId) throw new Error('Existing Telegram bot is not configured in Script Properties.');
+  const allowed = ['image/png', 'image/jpeg', 'image/webp'];
+  if (allowed.indexOf(String(mimeType || '')) < 0) throw new Error('Screenshot must be PNG, JPG, or WebP.');
+  const bytes = Utilities.base64Decode(String(base64 || ''));
+  if (!bytes.length || bytes.length > 3 * 1024 * 1024) throw new Error('Screenshot must be 3 MB or smaller.');
+  const blob = Utilities.newBlob(bytes, mimeType, String(fileName || 'MAT-issue-screenshot').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100));
+  const response = UrlFetchApp.fetch('https://api.telegram.org/bot' + botToken + '/sendPhoto', {
+    method: 'post',
+    payload: { chat_id: chatId, caption: String(caption || '').slice(0, 1024), photo: blob },
+    muteHttpExceptions: true
+  });
+  let body = {};
+  try { body = JSON.parse(response.getContentText() || '{}'); } catch (_) {}
+  if (response.getResponseCode() < 200 || response.getResponseCode() >= 300 || body.ok !== true) {
+    throw new Error('Telegram screenshot delivery failed: ' + String(body.description || response.getResponseCode()));
+  }
+  return body;
+}
+
+function matSubmitIssueReport_(p) {
+  const message = String(p.message || '').trim().slice(0, 3500);
+  if (!message) throw new Error('Write a short description of the issue.');
+  const details = [
+    '🛠️ Medical Admission Tracker — New issue report',
+    'Name: ' + String(p.name || 'Website visitor').slice(0, 100),
+    'Email: ' + String(p.email || 'Not provided').slice(0, 180),
+    'Phone: ' + String(p.phone || 'Not provided').slice(0, 40),
+    'Rating: ' + (Number(p.rating) >= 1 && Number(p.rating) <= 4 ? Number(p.rating) + '/4' : 'Not provided'),
+    'Page: ' + String(p.pageUrl || 'Medical Admission Tracker').slice(0, 300),
+    '',
+    'Issue:',
+    message
+  ].join('\\n');
+  const screenshot = String(p.screenshotBase64 || '');
+  if (screenshot) {
+    matTelegramSendPhoto_(screenshot, String(p.screenshotMimeType || ''), String(p.screenshotName || 'MAT-issue-screenshot'), details);
+  } else {
+    matTelegramSend_(details);
+  }
+  return { success: true, delivered: true, screenshotAttached: !!screenshot };
 }
 
 function matTelegramSend_(message) {
