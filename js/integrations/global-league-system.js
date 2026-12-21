@@ -162,13 +162,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     options = options || {};
     var actionName = String(payload.action || '').trim().toLowerCase();
     var requestedPeriod = String(payload.period || '').trim().toLowerCase();
-    // Route only verified, implemented actions directly to Supabase.
-    // All other workflows retain their legacy path until independently migrated.
-    // Route leaderboard requests through the Edge Function gateway.
-    // Until mat_students is imported and reconciled, the gateway proxies the
-    // canonical legacy Students source with a bounded timeout and circuit breaker.
-    // Supabase is the only runtime backend for all new website activity.
-    // Historical Apps Script data is intentionally not fetched during normal use.
+    // Every website API request is sent only to Supabase.
+    // Unsupported actions return FEATURE_NOT_MIGRATED; never fall back to Apps Script.
+    // Legacy Firestore profile reads are isolated to the one-time historical import in app.js.
     var useSupabaseApi = true;
     var endpoint = useSupabaseApi
       ? String(window.MED_SUPABASE_API_URL || '').trim()
