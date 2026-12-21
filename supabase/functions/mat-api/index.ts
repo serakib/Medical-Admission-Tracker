@@ -187,7 +187,7 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
     guestDeletionReason: row.guest_deletion_reason || "",
     lastActiveAt: row.last_seen_at || ""
   };
-  if (!privateFields) { delete out.email; delete out.mobile; delete out.bloodGroup; }
+  if (!privateFields) { delete out.email; delete out.mobile; delete out.bloodGroup; delete out.promoPB; }
   return out;
 }
 
@@ -523,6 +523,130 @@ Deno.serve(async (request: Request) => {
       const { data: result,error } = await supabase.rpc("mat_delete_user_operational_data",{p_user_id:uid});
       if (error) throw error;
       return json({...result,success:true,deleted:true},200,origin);
+    }
+
+    if (action === "getPromoInfo" || action === "redeemPromoCode") {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US",{
+        timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"
+      }).formatToParts(now);
+      const part = (name:string) => parts.find(x=>x.type===name)?.value || "";
+      const year=part("year"),month=part("month"),day=part("day"),weekday=part("weekday");
+      const dateKey = year+"-"+month+"-"+day;
+      const monthNames=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+      const dynamicDate = new Date(dateKey+"T00:00:00Z");
+      let publicPromo:any;
+      if (weekday==="Sat") {
+        const endDate = new Date(dynamicDate);
+        endDate.setUTCDate(endDate.getUTCDate()+6);
+        const endDay=String(endDate.getUTCDate()).padStart(2,"0");
+        const endMonth=monthNames[endDate.getUTCMonth()];
+        publicPromo={code:"WEEK "+day+" "+monthNames[Number(month)-1]+" - "+endDay+" "+endMonth,type:"weekly",period:dateKey,reward:800};
+      } else {
+        publicPromo={code:"DAILY "+day+"-"+month+"-"+year,type:"daily",period:dateKey,reward:200};
+      }
+      const [{data:configRows,error:configError},{data:memberRows,error:memberError}] = await Promise.all([
+        supabase.from("mat_promo_configs").select("config_key,config"),
+        action==="getPromoInfo" ? supabase.from("mat_member_promos").select("user_id,promo_kind,config,active").eq("active",true) :
+          supabase.from("mat_member_promos").select("user_id,promo_kind,config,active").eq("active",true)
+      ]);
+      if(configError) throw configError;
+      if(memberError) throw memberError;
+      const configs = new Map((configRows||[]).map((row:any)=>[String(row.config_key),row.config||{}]));
+      let user:any=null;
+      try { user=await authenticate(payload); } catch (_) {}
+      const adminRole = async (candidate:any) => {
+        if(!candidate) return "";
+        const email=String(candidate.email||"").trim().toLowerCase();
+        const rootEmail=String(Deno.env.get("MAT_SUPER_ADMIN_EMAIL")||"").trim().toLowerCase();
+        if(email && rootEmail && email===rootEmail) return "SUPER_ADMIN";
+        if(!email) return "";
+        const {data,error}=await supabase.from("mat_admin_members").select("role,status,suspended_until")
+          .eq("email",email).maybeSingle();
+        if(error) throw error;
+        if(!data) return "";
+        const status=String(data.status||"").toUpperCase();
+        const suspendedUntil=data.suspended_until?Date.parse(data.suspended_until):0;
+        if(status==="ACTIVE" || (status==="SUSPENDED" && Number.isFinite(suspendedUntil) && suspendedUntil<=Date.now())) {
+          return String(data.role||"ADMIN").toUpperCase();
+        }
+        return "";
+      };
+      const memberFor = (candidate:any,kind:string) => (memberRows||[]).find((row:any)=>
+        String(row.user_id)===String(candidate?.user_id||"") && String(row.promo_kind||"MEMBER").toUpperCase()===kind
+      );
+      const globalConfig:any = configs.get("global") || {};
+      const fixedConfig:any = configs.get("fixed") || {};
+      const memberRow=user?memberFor(user,"MEMBER"):null;
+      const adminRow=user?memberFor(user,"ADMIN"):null;
+      const memberConfig:any=memberRow?.config||{};
+      const adminMemberConfig:any=adminRow?.config||{};
+      const role=user?await adminRole(user):"";
+      const isAdmin=!!role;
+      if(action==="getPromoInfo") {
+        if(!user) return json({success:true,visitor:true,publicCode:publicPromo.code,publicType:publicPromo.type,
+          rewardPB:publicPromo.reward,promoPB:null,isAdmin:false,adminCode:"",assignedCode:""},200,origin);
+        const effective = memberConfig.enabled!==false && memberConfig.code ? memberConfig :
+          globalConfig.enabled!==false && globalConfig.code ? globalConfig : {};
+        const fixed = isAdmin ? (adminMemberConfig.code?adminMemberConfig:fixedConfig) : {};
+        const fixedEnabled = isAdmin && fixed.enabled!==false && !!fixed.code;
+        return json({success:true,visitor:false,publicCode:publicPromo.code,publicType:publicPromo.type,
+          rewardPB:Number(effective.rewardPB ?? publicPromo.reward),promoPB:Number(user.promo_pb||0),
+          assignedCode:String(effective.code||""),assignedRewardPB:effective.rewardPB==null?null:Number(effective.rewardPB),
+          isAdmin,adminCode:fixedEnabled?String(fixed.code||""):"",
+          adminCodeEnabled:fixedEnabled,adminCodeRewardPB:fixedEnabled?Number(fixed.rewardPB||100000):null},200,origin);
+      }
+
+      const userForRedeem = await authenticate(payload);
+      const code=String(payload.code||"").trim().toUpperCase();
+      if(!code) throw new Error("Promo Code লিখুন।");
+      let type="",periodKey="",reward=0,limitCount=0,limitPeriod="UNLIMITED";
+      const memberCfg:any=memberFor(userForRedeem,"MEMBER")?.config||{};
+      const adminCfg:any=memberFor(userForRedeem,"ADMIN")?.config||{};
+      const roleForRedeem=await adminRole(userForRedeem);
+      const fixed:any=configs.get("fixed")||{};
+      const global:any=configs.get("global")||{};
+      const matches=(cfg:any)=>cfg && cfg.enabled!==false && String(cfg.code||"").trim().toUpperCase()===code;
+      if(code===publicPromo.code.toUpperCase()) {
+        type=publicPromo.type.toUpperCase();
+        periodKey=publicPromo.period;
+        reward=publicPromo.reward;
+        limitCount=1;
+        limitPeriod=publicPromo.type==="weekly"?"WEEKLY":"DAILY";
+      } else if(matches(memberCfg)) {
+        type="MEMBER";reward=Number(memberCfg.rewardPB||0);limitCount=Number(memberCfg.limitCount||0);
+        limitPeriod=String(memberCfg.limitPeriod||"DAILY").toUpperCase();
+      } else if(matches(global)) {
+        type="GLOBAL";reward=Number(global.rewardPB||0);limitCount=Number(global.limitCount||0);
+        limitPeriod=String(global.limitPeriod||"DAILY").toUpperCase();
+      } else if(roleForRedeem && (matches(adminCfg) || matches(fixed))) {
+        const selected=matches(adminCfg)?adminCfg:fixed;
+        type="ADMIN";reward=Number(selected.rewardPB||100000);limitCount=Number(selected.limitCount||0);
+        limitPeriod=String(selected.limitPeriod||"UNLIMITED").toUpperCase();
+      } else {
+        throw new Error("এই Promo Code এখন valid নয়।");
+      }
+      if(!Number.isSafeInteger(reward)||reward<1) throw new Error("এই Promo Code-এর reward configuration সঠিক নয়।");
+      if(!Number.isSafeInteger(limitCount)||limitCount<0) throw new Error("এই Promo Code-এর redemption limit সঠিক নয়।");
+      if(!["DAILY","WEEKLY","MONTHLY","UNLIMITED"].includes(limitPeriod)) throw new Error("এই Promo Code-এর limit period সঠিক নয়।");
+      const weekDay=new Date(dateKey+"T00:00:00Z").getUTCDay();
+      const weekStart=new Date(dateKey+"T00:00:00Z");
+      weekStart.setUTCDate(weekStart.getUTCDate()-((weekDay+1)%7));
+      const weekKey=weekStart.toISOString().slice(0,10);
+      const limitWindow=limitPeriod==="UNLIMITED"?"ALL":limitPeriod==="MONTHLY"?dateKey.slice(0,7):limitPeriod==="WEEKLY"?weekKey:dateKey;
+      const codeHash=await sha256(code);
+      const redemptionKey=crypto.randomUUID();
+      const {data:redeemed,error:redeemError}=await supabase.rpc("mat_redeem_promo_atomic",{
+        p_user_id:userForRedeem.user_id,p_code_hash:codeHash,p_redemption_key:redemptionKey,
+        p_promo_type:type,p_period_key:periodKey,p_limit_period:limitPeriod,p_limit_window:limitWindow,
+        p_limit_count:limitCount,p_reward_pb:reward,p_code:code
+      });
+      if(redeemError) throw redeemError;
+      const {data:updated,error:profileError}=await supabase.from("mat_students").select("*")
+        .eq("user_id",userForRedeem.user_id).single();
+      if(profileError) throw profileError;
+      return json({success:true,rewardPB:Number(redeemed.rewardPB||reward),promoPB:Number(redeemed.promoPB||0),
+        user:publicProfile(updated,true)},200,origin);
     }
 
     if (["getNotificationState","saveNotificationState","deleteNotificationState"].includes(action)) {
