@@ -1458,7 +1458,15 @@ Deno.serve(async (request: Request) => {
           previous_deadline:target.guest_deletion_scheduled_at,new_deadline:nextDeadline,
           notes:reason,metadata:{extensionMinutes:minutes}
         });
-        if (auditError) throw auditError;
+        if (auditError) {
+          await supabase.from("mat_students").update({
+            guest_deletion_scheduled_at:target.guest_deletion_scheduled_at,updated_at:nowIso
+          }).eq("user_id",userId).eq("account_type","GUEST");
+          if (req) await supabase.from("mat_guest_deletion_requests").update({
+            scheduled_at:req.scheduled_at,updated_at:nowIso
+          }).eq("request_id",req.request_id);
+          throw auditError;
+        }
         return json({success:true,verified:true,userId,scheduledAt:nextDeadline},200,origin);
       }
 
@@ -1499,7 +1507,17 @@ Deno.serve(async (request: Request) => {
           previous_deadline:target.guest_deletion_scheduled_at,new_deadline:null,
           notes:"Super Admin cancelled approved Guest deletion",metadata:{}
         });
-        if (auditError) throw auditError;
+        if (auditError) {
+          await supabase.from("mat_students").update({
+            guest_deletion_requested_at:target.guest_deletion_requested_at,
+            guest_deletion_scheduled_at:target.guest_deletion_scheduled_at,
+            guest_deletion_reason:target.guest_deletion_reason || "",updated_at:nowIso
+          }).eq("user_id",userId).eq("account_type","GUEST");
+          if (req) await supabase.from("mat_guest_deletion_requests").update({
+            status:"APPROVED",decision:"APPROVE",scheduled_at:target.guest_deletion_scheduled_at,updated_at:nowIso
+          }).eq("request_id",req.request_id);
+          throw auditError;
+        }
         return json({success:true,verified:true,userId,cancelled:true},200,origin);
       }
 
