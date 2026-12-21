@@ -205,6 +205,16 @@ assert.ok(notificationUi.includes('function addIncomingFriendRequestNotification
   'Notification center must convert incoming friend requests into visible notifications.');
 assert.ok(notificationUi.includes('refreshFriendRequestNotifications(false)'),
   'Notification center must refresh incoming friend requests while the user is browsing.');
+assert.ok(supabaseApi.includes('if (action === "getActivityNotifications")'),
+  'Supabase API must expose the authenticated activity notification feed.');
+assert.ok(supabaseApi.includes('.eq("recipient_user_id", user.user_id)'),
+  'Activity notification feed must be scoped to the authenticated recipient.');
+assert.ok(presenceUi.includes("action:'getActivityNotifications'"),
+  'Frontend adapter must request the Supabase activity notification feed.');
+assert.ok(notificationUi.includes('async function refreshSupabaseActivityEvents()') &&
+  notificationUi.includes('await refreshSupabaseActivityEvents();'),
+  'Notification center must hydrate persistent Supabase activity events.');
+
 
 
 console.log(`OK live question bank: ${questions.length} questions across ${Object.keys(subjectCounts).length} subjects.`);
