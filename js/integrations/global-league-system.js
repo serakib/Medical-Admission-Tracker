@@ -970,6 +970,38 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     try { await loadLeaderboard(true); } catch (_) {}
     return response.showGoldName === true;
   }
+  function pendingPBConversionStorageKey() {
+    var identity = String(currentUserId() || accountKey() || 'unknown')
+      .replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 100) || 'unknown';
+    return 'med_pb_conversion_pending_v1_' + identity;
+  }
+  function createPBConversionId() {
+    var bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    var hex = Array.from(bytes, function (value) { return value.toString(16).padStart(2, '0'); }).join('');
+    return hex.slice(0,8) + '-' + hex.slice(8,12) + '-' + hex.slice(12,16) + '-' +
+      hex.slice(16,20) + '-' + hex.slice(20);
+  }
+  function getOrCreatePBConversionId(amount, kind) {
+    var storageKey = pendingPBConversionStorageKey();
+    var pending = null;
+    try { pending = parseJson(localStorage.getItem(storageKey), null); } catch (_) {}
+    if (pending && pending.conversionId) {
+      if (Number(pending.amount) === amount && String(pending.kind || '') === kind) {
+        return { storageKey: storageKey, conversionId: String(pending.conversionId) };
+      }
+      throw new Error('আগের PB conversion request-এর ফল নিশ্চিত হয়নি। একই amount ও target দিয়ে আবার চেষ্টা করুন।');
+    }
+    var conversionId = createPBConversionId();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ amount: amount, kind: kind, conversionId: conversionId, createdAt: Date.now() }));
+    } catch (_) {
+      throw new Error('নিরাপদ retry key সংরক্ষণ করা যায়নি। PB conversion পাঠানো হয়নি; browser storage পরীক্ষা করুন।');
+    }
+    return { storageKey: storageKey, conversionId: conversionId };
+  }
   async function convertPB(amount, kind) {
     var points = Number(amount);
     var target = String(kind || '').toLowerCase();
@@ -977,7 +1009,26 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     if (target !== 'xp' && target !== 'rp') throw new Error('XP অথবা RP conversion বেছে নিন।');
     await syncIdentity();
     var creds = await credentialsForCurrentUser();
-    var response = await request(Object.assign({ action: 'convertPB', amount: points, kind: target }, creds));
+    var pending = getOrCreatePBConversionId(points, target);
+    var response;
+    try {
+      response = await request(Object.assign({
+        action: 'convertPB', amount: points, kind: target, conversionId: pending.conversionId
+      }, creds));
+    } catch (error) {
+      var message = String(error && error.message || error || '');
+      // A transport/5xx failure may happen after the database transaction committed.
+      // Keep the same idempotency key so retrying cannot spend the wallet twice.
+      if (!/HTTP 4\\d\\d|not enough PB|wallet provenance|valid conversionId|target must be|whole number between/i.test(message)) {
+        throw error;
+      }
+      try { localStorage.removeItem(pending.storageKey); } catch (_) {}
+      throw error;
+    }
+    try {
+      var stored = parseJson(localStorage.getItem(pending.storageKey), null);
+      if (stored && stored.conversionId === pending.conversionId) localStorage.removeItem(pending.storageKey);
+    } catch (_) {}
     if (response.user) applyProfile(response.user);
     // Refresh leaderboard after the server commits the canonical wallet conversion.
     try { await loadLeaderboard(true); } catch (_) {}
