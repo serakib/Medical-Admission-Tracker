@@ -40,3 +40,16 @@ Recent client-side JavaScript errors are stored locally on the current device (u
 ## CI and security checks
 
 Pull requests and main-branch pushes run the project validation, including PWA resource checks, CSS/bundle size budgets, syntax/integrity checks and npm audit. The security workflow runs CodeQL and reviews dependency changes on pull requests. Dependabot continues to propose compatible dependency updates.
+
+
+## Free encrypted database backup — no R2 billing
+
+The preferred no-billing backup path is [`.github/workflows/backup-supabase-artifact.yml`](../../.github/workflows/backup-supabase-artifact.yml). It runs daily at 08:00 Bangladesh time and supports manual dispatch. It creates a custom-format dump of the Supabase `public` schema, encrypts it with OpenPGP AES256 before upload, verifies decryption, and performs a restore drill in a temporary PostgreSQL 17 container.
+
+The encrypted archive is capped at 25 MB and retained as a GitHub Actions artifact for 7 days. Required repository Actions secrets are `SUPABASE_DB_URL` and `MAT_BACKUP_ENCRYPTION_KEY`. If either secret is missing, the workflow skips safely and warns that no backup was created. The owner must add both secrets privately and confirm one successful run with an uploaded artifact and passing restore drill.
+
+GitHub Free currently includes 500 MB of Actions artifact storage; artifacts and GitHub Packages share that allowance. The 25 MB per-backup cap and 7-day retention reduce storage use, but other repository artifacts consume the same quota. If a dump exceeds 25 MB, the workflow fails instead of silently increasing storage.
+
+The older `backup-supabase.yml` R2 workflow remains manual-only and is not the recommended path. R2 is disabled because activation may require billing authorization. Do not activate R2 or use paid services.
+
+The restore drill covers the Supabase `public` schema in a temporary PostgreSQL container. It is disaster recovery, not a second live database or active-active failover. Cloudflare Pages/PWA cached static study content can remain available during an API outage; authenticated writes still depend on the primary Supabase project.
