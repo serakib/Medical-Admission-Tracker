@@ -50,6 +50,85 @@ async function authenticate(payload: Record<string, unknown>) {
   await supabase.from("mat_students").update({ email: String(claims.email || data.email || ""), last_seen_at: new Date().toISOString() }).eq("user_id", uid);
   return data;
 }
+async function activeAdminRole(emailValue: unknown) {
+  const email = String(emailValue || "").trim().toLowerCase();
+  if (!email) return "";
+  const rootEmail = String(Deno.env.get("MAT_SUPER_ADMIN_EMAIL") || "").trim().toLowerCase();
+  if (rootEmail && email === rootEmail) return "SUPER_ADMIN";
+  const { data, error } = await supabase.from("mat_admin_members")
+    .select("role,status,suspended_until").eq("email",email).maybeSingle();
+  if (error) throw error;
+  if (!data) return "";
+  const status = String(data.status || "").trim().toUpperCase();
+  const suspendedUntil = data.suspended_until ? Date.parse(data.suspended_until) : NaN;
+  const active = status === "ACTIVE" ||
+    (status === "SUSPENDED" && Number.isFinite(suspendedUntil) && suspendedUntil <= Date.now());
+  return active ? String(data.role || "ADMIN").trim().toUpperCase() : "";
+}
+
+async function requireAdmin(payload: Record<string, unknown>, superOnly = false) {
+  const token = String(payload.idToken || payload.firebaseIdToken || "").trim();
+  if (!token) throw new Error("Registered Admin sign-in required.");
+  const { payload: claims } = await jwtVerify(token, firebaseJwks, {
+    issuer: "https://securetoken.google.com/" + PROJECT_ID,
+    audience: PROJECT_ID
+  });
+  if (claims.email_verified !== true) throw new Error("Admin account email must be verified in Firebase.");
+  const uid = String(claims.sub || "");
+  const email = String(claims.email || "").trim().toLowerCase();
+  if (!uid || !email) throw new Error("Verified Admin identity could not be resolved.");
+  const { data: user, error } = await supabase.from("mat_students").select("*").eq("user_id",uid).maybeSingle();
+  if (error) throw error;
+  if (!user || String(user.account_type || "").toUpperCase() !== "REGISTERED") {
+    throw new Error("A registered account is required for Admin operations.");
+  }
+  if (String(user.email || "").trim().toLowerCase() !== email) {
+    throw new Error("Authenticated email does not match the registered profile.");
+  }
+  const role = await activeAdminRole(email);
+  if (!role) throw new Error("Admin access required.");
+  const rootEmail = String(Deno.env.get("MAT_SUPER_ADMIN_EMAIL") || "").trim().toLowerCase();
+  const isSuperAdmin = !!rootEmail && email === rootEmail;
+  if (superOnly && !isSuperAdmin) throw new Error("Only Super Admin can perform this operation.");
+  return { user, email, role: isSuperAdmin ? "SUPER_ADMIN" : role, isSuperAdmin };
+}
+
+async function recordAdminAudit(actor: any, action: string, targetUserId = "", details: Record<string, unknown> = {}) {
+  const { error } = await supabase.from("mat_admin_audit").insert({
+    actor_user_id: actor.user.user_id,
+    target_user_id: targetUserId || null,
+    action,
+    details: { ...details, actorEmail: actor.email, actorRole: actor.role, source: "supabase-mat-api" }
+  });
+  if (error) throw error;
+}
+
+function promoPeriod(value: unknown, fallback = "DAILY") {
+  const period = String(value || fallback).trim().toUpperCase();
+  if (!["DAILY","WEEKLY","MONTHLY","UNLIMITED"].includes(period)) {
+    throw new Error("Choose a valid redemption limit period.");
+  }
+  return period;
+}
+function promoNonNegativeInt(value: unknown, label: string, allowBlank = false) {
+  if ((value === "" || value == null) && allowBlank) return null;
+  const number = Number(value);
+  if (!Number.isSafeInteger(number) || number < 0 || number > 1000000000) {
+    throw new Error(label + " must be a whole number between 0 and 1,000,000,000.");
+  }
+  return number;
+}
+function validateCustomPromoCode(value: unknown, allowEmpty = false) {
+  const code = String(value || "").trim().toUpperCase();
+  if (!code && allowEmpty) return "";
+  if (code.length < 3 || code.length > 80) throw new Error("Promo Code must be 3–80 characters.");
+  if (/^DAILY \\d{2}-\\d{2}-\\d{4}$/.test(code) ||
+      /^WEEK \\d{2} [A-Z]{3} - \\d{2} [A-Z]{3}$/.test(code)) {
+    throw new Error("This code format is reserved for the automatic Daily/Weekly promo.");
+  }
+  return code;
+}
+
 async function resolvePresenceIdentity(payload: Record<string, unknown>) {
   const guestToken = String(payload.guestToken || "").trim();
   if (guestToken) {
