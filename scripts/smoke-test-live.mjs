@@ -205,6 +205,11 @@ assert.ok(notificationUi.includes('function addIncomingFriendRequestNotification
   'Notification center must convert incoming friend requests into visible notifications.');
 assert.ok(notificationUi.includes('refreshFriendRequestNotifications(false)'),
   'Notification center must refresh incoming friend requests while the user is browsing.');
+assert.ok(supabaseApi.includes('if (action === "adminBootstrapStatus")'),
+  'Supabase API must expose authenticated server-side Admin/Super Admin role verification.');
+assert.ok(supabaseApi.includes('MAT_SUPER_ADMIN_EMAIL') &&
+  supabaseApi.includes('from("mat_admin_members")'),
+  'Admin role verification must use the private Super Admin bootstrap and Supabase admin membership.');
 assert.ok(supabaseApi.includes('if (action === "getActivityNotifications")'),
   'Supabase API must expose the authenticated activity notification feed.');
 assert.ok(supabaseApi.includes('.eq("recipient_user_id", user.user_id)'),
