@@ -249,9 +249,9 @@
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
         const button = $('site-feedback-submit');
-        const endpoint = String(window.MED_SUPABASE_API_URL || '').trim();
+        const endpoint = String(window.MED_CONTACT_ENDPOINT || '').trim();
         if (!endpoint) {
-            setStatus(formStatus, 'The issue-report service is not configured.', true);
+            setStatus(formStatus, 'The existing contact service is not configured.', true);
             return;
         }
         const message = $('site-feedback-message').value.trim();
