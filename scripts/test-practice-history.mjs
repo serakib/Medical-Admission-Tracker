@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 
 const source = await readFile(new URL('../js/features/practice-history.js', import.meta.url), 'utf8');
+let activeElements;
 
 class MockElement {
   constructor(id = '') {
@@ -12,7 +13,7 @@ class MockElement {
     this.innerHTML = '';
     this.classList = { add() {}, remove() {}, toggle() {}, contains() { return false; } };
   }
-  insertAdjacentElement(_position, element) { elements.set(element.id, element); }
+  insertAdjacentElement(_position, element) { activeElements.set(element.id, element); }
   querySelectorAll() { return []; }
   querySelector(selector) {
     return selector === '#practice-history-clear' ? { addEventListener() {} } : null;
@@ -21,6 +22,7 @@ class MockElement {
 
 function createHarness(savedHistory = []) {
   const elements = new Map();
+  activeElements = elements;
   elements.set('view-practice', new MockElement('view-practice'));
   const document = {
     readyState: 'complete',
