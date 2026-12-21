@@ -86,7 +86,7 @@ Verification confirmed the defaults now contain only owner and `service_role`, a
 
 ## 4. Migration reproducibility gap
 
-Supabase reports 22 applied migrations, while the repository contains 15 migration SQL files. Only 7 filenames exactly match applied migration versions; 8 repository migration filenames have timestamps that differ from Supabase history, and 7 applied versions have no matching file. Do not run `supabase db push` or attempt a clean-project rebuild until the migration history is reconciled. This means a clean project cannot yet reproduce the live schema from repository migrations alone. Recover the missing migration definitions or create a reviewed baseline snapshot before calling the database foundation fully reproducible.
+Supabase reports 23 applied migrations, while the repository contains 17 migration SQL files. Only 8 filenames exactly match applied migration versions; 8 repository migration filenames have timestamps that differ from Supabase history, 7 applied versions have no matching file, and one extra duplicate promo migration file (`20261221045000_add_atomic_promo_redemption.sql`) is not applied. Do not run `supabase db push` or attempt a clean-project rebuild until the migration history is reconciled. This means a clean project cannot yet reproduce the live schema from repository migrations alone. Recover the missing migration definitions or create a reviewed baseline snapshot before calling the database foundation fully reproducible.
 
 ## 5. Additional legacy storage dependencies found
 
@@ -159,7 +159,7 @@ Still required before Step 2 can be called fully complete:
 
 ## Referential integrity update — 21 December 2026
 
-A migration now adds 22 user/profile foreign-key relationships with `NOT VALID`, plus supporting indexes. This preserves the existing orphan rows but rejects new writes that reference nonexistent users. A transaction test verified that deleting a test profile cascades to its notification state, and a separate orphan insert was rejected with PostgreSQL FK error 23503. The existing historical orphan counts remain: `mat_user_state` 4, `mat_exam_attempts` 4, `mat_reward_ledger` 13, `mat_activity_events` 10, `mat_friend_connections` 4, `mat_promo_redemptions` 6, and `mat_guest_deletion_requests` 20. No historical row was deleted or rewritten.
+A migration now adds 22 user/profile foreign-key relationships with `NOT VALID`, plus supporting indexes; the live database reports 23 unvalidated MAT foreign keys in total (including a pre-existing relationship). This preserves the existing orphan rows but rejects new writes that reference nonexistent users. A transaction test verified that deleting a test profile cascades to its notification state, and a separate orphan insert was rejected with PostgreSQL FK error 23503. The existing historical orphan counts remain: `mat_user_state` 4, `mat_exam_attempts` 4, `mat_reward_ledger` 13, `mat_activity_events` 10, `mat_friend_connections` 4, `mat_promo_redemptions` 6, and `mat_guest_deletion_requests` 20. No historical row was deleted or rewritten.
 
 ## Migration history reconciliation requirement
 
@@ -173,3 +173,8 @@ The repository currently has 15 SQL migration files but Supabase has 22 applied 
 - A transaction-scoped test redeemed a fixture promo, verified PB/promoPB balances and permanent ledger records, and rolled back all fixture rows.
 - The browser promo UI routes public promo information and member redemption through Supabase. Admin promo configuration and Admin member overrides still use legacy actions and remain to be migrated.
 - Live `mat-api` version 16 returns HTTP 200; public promo info returns HTTP 200; unauthenticated redemption is rejected.
+
+
+## Migration filename reconciliation note
+
+Current repository files include the correct applied promo migration `20261221043904_add_atomic_promo_redemption.sql` plus an extra duplicate `20261221045000_add_atomic_promo_redemption.sql` that is not applied. Several other files have timestamps different from the applied Supabase migration versions. Do not run CLI migration push until the duplicate/mismatched files are renamed or removed and the seven missing applied versions are recovered. No migration file was deleted in this pass.
