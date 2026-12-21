@@ -303,20 +303,36 @@
             try {
                 data = responseText ? JSON.parse(responseText) : null;
             } catch (_) {
-                const detail = responseText.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 220);
+                const detail = responseText.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220);
                 throw new Error(
                     'Issue service returned an unreadable response (HTTP ' + response.status + ').' +
                     (detail ? ' Details: ' + detail : ' Check that the Apps Script Web App is deployed as a new version.')
                 );
             }
             if (!response.ok || !data || data.success !== true) {
+                const serviceError = data && (data.error || data.message || data.reason || data.description);
+                const responseDetails = data && typeof data === 'object'
+                    ? JSON.stringify(data).slice(0, 260)
+                    : String(data || '').slice(0, 260);
                 throw new Error(
-                    data && (data.error || data.message) ||
-                    'Issue service request failed (HTTP ' + response.status + ').'
+                    serviceError
+                        ? String(serviceError).slice(0, 320)
+                        : 'Issue service did not confirm delivery (HTTP ' + response.status + ').' +
+                          (responseDetails ? ' Response: ' + responseDetails : ' Check the deployed Apps Script version.')
                 );
             }
             clearFeedback();
-            setStatus(formStatus, 'Your report was sent to the MAT team. Thank you!', false);
+            if (screenshot && data.screenshotAttached !== true) {
+                const screenshotError = String(data.screenshotError || '').trim();
+                setStatus(
+                    formStatus,
+                    'Your report was sent, but Telegram could not attach the screenshot.' +
+                        (screenshotError ? ' ' + screenshotError : ''),
+                    true
+                );
+            } else {
+                setStatus(formStatus, 'Your report was sent to the MAT team. Thank you!', false);
+            }
         } catch (error) {
             setStatus(formStatus, error && error.message || 'Could not send feedback. Please try again.', true);
         } finally {
