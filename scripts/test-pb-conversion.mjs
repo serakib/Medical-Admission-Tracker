@@ -14,6 +14,7 @@ assert.match(migration, /create or replace function public\.mat_convert_pb/);
 assert.match(migration, /pg_advisory_xact_lock\(hashtext\(p_user_id\)\)/);
 assert.match(migration, /pb-manual-conversion:/);
 assert.match(migration, /manualConversionHistory/);
+assert.match(migration, /amount=case when v_new_amount=0 then v_entry\.amount else v_new_amount end/);
 assert.match(migration, /promo PB is spent before other PB/);
 assert.match(migration, /wallet provenance does not match its source ledger/);
 assert.match(migration, /rank history compares|mat_rank_history/);
@@ -34,7 +35,7 @@ const adapterFunction = adapter.slice(adapter.indexOf('function getOrCreatePBCon
 assert.match(adapterFunction, /localStorage\.setItem\(storageKey/);
 assert.match(adapterFunction, /localStorage\.removeItem\(pending\.storageKey\)/);
 assert.match(adapterFunction, /conversionId: pending\.conversionId/);
-assert.match(adapterFunction, /function createPBConversionId/);
+assert.match(adapter, /function createPBConversionId/);
 assert.match(adapterFunction, /আগের PB conversion request/);
 assert.match(adapterFunction, /HTTP 4\\d\\d/);
 
