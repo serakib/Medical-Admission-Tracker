@@ -150,7 +150,7 @@ The public Apps Script dispatcher currently defines these action families and al
 | `getAccountSettings`, `saveAccountSettings` | Operational settings in `mat_user_state.account_settings`; profile/privacy fields remain in Students when they are profile attributes |
 | `searchStudents` | Search the canonical Drive Students profile source; do not duplicate the profile directory as the authority |
 | `friendConnections`, `sendFriendRequest`, `acceptFriendRequest`, `rejectFriendRequest`, `cancelFriendRequest`, `removeFriend` | `mat_friend_connections`; public names/colleges are resolved from Students |
-| `requestGuestDeletion`, `cancelGuestDeletion`, `deleteAccount` | `mat_user_state`, `mat_guest_deletion_requests`, `mat_guest_deletion_audit`; deletion cleanup must preserve audit/data-retention rules |
+| `requestGuestDeletion`, `cancelGuestDeletion` | Permanently disabled; no Guest deletion action is accepted. Guest data is transferred to the verified Registered UID during sign-in. `deleteAccount` remains a separate Registered-account action. |
 | `getPromoInfo`, `redeemPromoCode` | `mat_promo_configs`, `mat_member_promos`, `mat_promo_redemptions`, `mat_user_state`, `mat_pb_entries`, `mat_reward_ledger` |
 | `adminBootstrapStatus`, `adminListMembers`, `adminAddMember`, `adminRemoveMember`, `adminSuspendMember`, `adminReactivateMember` | Drive `PromoAdmins` is the authoritative admin allowlist; sync changes to `mat_admin_members` for server-side authorization; audit in `mat_admin_audit`; verified Firebase identity required |
 | `adminListPremiumNameAccess`, `adminSetPremiumNameAccess` | Drive `PremiumNameAccess` is authoritative; sync to `mat_premium_name_access` for runtime checks; audit in `mat_admin_audit` |
