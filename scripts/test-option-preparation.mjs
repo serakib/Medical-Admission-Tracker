@@ -28,7 +28,7 @@ assert.ok(app.includes('q.year === selectedYear && q.isPreviousYear && (!this.pr
   'The selected Previous Year category must constrain the quiz question pool.');
 assert.ok(app.includes('renderQuestionBankCategoryPicker()'), 'Question Bank must use a category-first picker.');
 assert.ok(app.includes('updateQuestionBankFilters()'), 'Question Bank filters must be rebuilt for the selected admission category.');
-assert.ok(app.includes('const categoryQuestions=this.questionBank.filter'), 'Subject and year filters must use only the selected category questions.');
+assert.ok(app.includes('const categoryQuestions=this.getAccessibleQuestionBank().filter'), 'Subject and year filters must use only the selected category and logged-out access set.');
 assert.ok(app.includes('subjectFilter.replaceChildren'), 'Subject options must not remain hard-coded to Medical.');
 assert.ok(app.includes('yearFilter.replaceChildren'), 'Year options must be limited to the selected category.');
 assert.ok(app.includes('if(this.bankCategory && this.bankCategory!==\'all\')'), 'Question Bank must filter by selected admission category.');
