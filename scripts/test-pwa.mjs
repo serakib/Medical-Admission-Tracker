@@ -415,7 +415,6 @@ assert.match(html, /app\.bundle\.js\?v=guest-two-mode-20261222-2/, 'Main app bun
 assert.match(offline, /app\.bundle\.js\?v=guest-two-mode-20261222-2/, 'Offline app must use the same fresh app bundle version.');
 
 
-const guestRetentionMigration = read('supabase/migrations/20261222161000_guest_seven_day_retention.sql');
 const matApi = read('supabase/functions/mat-api/index.ts');
 
 assert.match(globalLeague, /return ensureGuest\(\)/,
@@ -426,8 +425,8 @@ assert.match(globalLeague, /data-va-google/,
   'The Guest invitation must expose the direct Google sign-in action.');
 assert.match(globalLeague, /data-va-later/,
   'The Guest invitation must allow the student to dismiss it.');
-assert.match(globalLeague, /Keep your registered account and future progress synced across devices/,
-  'The invitation must describe registered-account benefits without promising a Guest-data transfer.');
+assert.match(globalLeague, /move your Guest profile, exam history, rewards and progress into your Registered Account automatically/i,
+  'The invitation must explain automatic Guest-to-Registered data transfer.');
 assert.doesNotMatch(globalLeague, /med_sheet_profile_v1_visitor|isAccountFreeVisitor|Visitor mode/,
   'The legacy local-only Visitor identity must not remain in the active account flow.');
 assert.match(app, /signInWithGooglePopup\(\)/,
@@ -436,12 +435,22 @@ assert.match(app, /signInWithPopup/,
   'Google sign-in must use Firebase popup authentication.');
 assert.match(matApi, /Guest identity is created automatically on first entry/,
   'The API must permit automatic Guest creation without a profile form.');
-assert.match(guestRetentionMigration, /created_at <= now\(\) - interval '7 days'/,
-  'Guest retention must be measured from server-side account creation time.');
-assert.match(guestRetentionMigration, /account_type = 'GUEST'/,
-  'Automatic retention cleanup must target Guest accounts only.');
-assert.match(guestRetentionMigration, /cron\.schedule/,
-  'Guest cleanup must run on a recurring server-side schedule.');
+assert.match(globalLeague, /guestToken: guestToken/,
+  'Guest token must be sent with Registered account bootstrap.');
+assert.match(globalLeague, /response\.guestClaim\.claimed === true/,
+  'The browser must clear Guest credentials only after a successful server-side claim.');
+assert.match(matApi, /mat_claim_guest_account/,
+  'The API must transfer the Guest identity and operational data to the verified Registered UID.');
+assert.match(matApi, /Guest account deletion is permanently disabled/,
+  'Guest self-service deletion must remain disabled.');
+assert.match(matApi, /Guest account deletion management is permanently disabled/,
+  'Guest Admin deletion management must remain disabled.');
+assert.doesNotMatch(matApi, /supabase-guest-deletion-schedule|supabase-guest-deletion-review|supabase-guest-deletion-audit/,
+  'The API must not advertise Guest deletion capabilities.');
+assert.match(app, /card\.classList\.add\('hidden'\)/,
+  'The Guest deletion card must remain hidden.');
+assert.match(worker, /shell-v45/,
+  'The PWA shell cache must be invalidated for the new account flow.');
 assert.match(worker, /shell-v45/,
   'The PWA shell cache must be invalidated for the new account flow.');
 
