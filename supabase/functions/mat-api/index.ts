@@ -29,12 +29,15 @@ async function sha256(value: string) {
 async function authenticate(payload: Record<string, unknown>) {
   const guestToken = String(payload.guestToken || "").trim();
   if (guestToken) {
+    throw new Error("Guest Mode is temporarily disabled. Please sign in with a Registered Account.");
+    /* Reversible legacy Guest-token authentication retained below. */
     const tokenHash = await sha256(guestToken);
     const { data, error } = await supabase.from("mat_students").select("*")
       .eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
     if (error || !data) throw new Error("Guest session expired or invalid. Create a new Guest session.");
     await supabase.from("mat_students").update({ last_seen_at: new Date().toISOString() }).eq("user_id", data.user_id);
     return data;
+    */
   }
   const token = String(payload.idToken || payload.firebaseIdToken || "").trim();
   if (!token) throw new Error("Authentication required: send Firebase idToken or guestToken.");
@@ -432,6 +435,8 @@ Deno.serve(async (request: Request) => {
     }
 
     if (action === "createGuest" || action === "guestCreate") {
+      throw new Error("Guest Mode is temporarily disabled. Please use a Registered Account.");
+      /* Reversible legacy Guest restore/create implementation retained below.
       const token = String(payload.guestToken || "").trim();
       if (token) {
         const { data: existing, error } = await supabase.from("mat_students").select("*").eq("guest_token_hash", await sha256(token)).eq("account_type","GUEST").maybeSingle();
@@ -454,6 +459,7 @@ Deno.serve(async (request: Request) => {
       }).select("*").single();
       if (error) throw error;
       return json({ success: true, user: publicProfile(user), guestToken, existing: false }, 200, origin);
+      */
     }
 
 
