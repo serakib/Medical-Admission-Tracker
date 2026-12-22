@@ -82,9 +82,9 @@
     <p class="empty" id="no-results">এই search-এর সঙ্গে মেলে এমন কোনো বিষয় পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করো।</p>
 
     <section class="guide-section" id="start" data-guide-section>
-      <div class="section-head"><span class="section-icon"><i class="fa-solid fa-door-open"></i></span><div><h2>১. শুরু করা ও Account</h2><p>Guest, Registration, Login এবং নিরাপদ account ব্যবহার</p></div></div>
-      <h3>Website খোলা</h3><ol><li><a href="./index.html">Medical Admission Pro</a> website খুলবে।</li><li>Question Bank বা Practice-এর মতো public feature ব্যবহার শুরু করতে পারো।</li><li>নিজের progress ধারাবাহিকভাবে রাখতে Guest বা Registered account ব্যবহার করো।</li></ol>
-      <div class="grid"><div class="mini"><strong>Guest Account</strong><p>দ্রুত practice শুরু করা যায়। Guest session browser-এর local identity/token-এর সঙ্গে যুক্ত; browser storage clear বা device বদলালে session ফেরত পাওয়া কঠিন হতে পারে।</p></div><div class="mini"><strong>Registered Account</strong><p>Sign Up / Login দিয়ে Firebase Authentication account ব্যবহার করো। একই account দিয়ে sign in করলে account-based profile ও supported progress পাওয়া যায়।</p></div></div>
+      <div class="section-head"><span class="section-icon"><i class="fa-solid fa-door-open"></i></span><div><h2>১. শুরু করা ও Account</h2><p>Visitor mode, Registration, Login এবং নিরাপদ account ব্যবহার</p></div></div>
+      <h3>Website খোলা</h3><ol><li><a href="./index.html">Medical Admission Pro</a> website খুলবে।</li><li>Question Bank বা Practice-এর মতো public feature ব্যবহার শুরু করতে পারো।</li><li>নিজের progress সংরক্ষণ ও sync করতে Registered Account ব্যবহার করো।</li></ol>
+      <div class="grid"><div class="mini"><strong>Visitor mode (temporary)</strong><p>Guest Mode আপাতত বন্ধ। Progress সংরক্ষণ ও account-based feature ব্যবহার করতে Registered Account দিয়ে Login/Register করো।</p></div><div class="mini"><strong>Registered Account</strong><p>Sign Up / Login দিয়ে Firebase Authentication account ব্যবহার করো। একই account দিয়ে sign in করলে account-based profile ও supported progress পাওয়া যায়।</p></div></div>
       <h3>Sign Up / Login</h3><ol><li>Header-এর Profile / Log In button বা account prompt খোলো।</li><li>Sign Up হলে form-এর প্রয়োজনীয় তথ্য দাও; Login হলে registered credentials ব্যবহার করো।</li><li>Authentication সম্পন্ন হলে Profile থেকে নিজের তথ্য যাচাই করো।</li></ol>
       <div class="note warning"><strong>Account safety:</strong> Password, OTP, verification code বা login token কাউকে দেবে না। Shared device হলে কাজ শেষে Log Out করবে।</div>
     </section>
@@ -158,7 +158,7 @@
       <div class="grid">
         <div class="mini"><strong>Question Bank blank</strong><p>Internet যাচাই করো, page reload করে কিছুক্ষণ অপেক্ষা করো। তারপরও না এলে issue report দাও।</p></div>
         <div class="mini"><strong>Login হচ্ছে না</strong><p>Email/password ও keyboard language যাচাই করো। Forgot Password option থাকলে সেটি ব্যবহার করো।</p></div>
-        <div class="mini"><strong>Practice history ভুল দেখাচ্ছে</strong><p>সঠিক account/Guest session ব্যবহার করছ কি না দেখো; profile ও history reload করো।</p></div>
+        <div class="mini"><strong>Practice history ভুল দেখাচ্ছে</strong><p>সঠিক Registered Account ব্যবহার করছ কি না দেখো; profile ও history reload করো।</p></div>
         <div class="mini"><strong>Exam submit আটকে গেছে</strong><p>একই exam আবার submit কোরো না। Result/Profile/History যাচাই করে প্রয়োজন হলে report দাও।</p></div>
         <div class="mini"><strong>Leaderboard empty</strong><p>কিছু leaderboard নতুন Supabase records-এর ওপর নির্ভর করে। Refresh করে পরে চেষ্টা করো।</p></div>
         <div class="mini"><strong>Offline questions নেই</strong><p>Offline যাওয়ার আগে online অবস্থায় question bank cache হয়েছে কি না যাচাই করো।</p></div>
