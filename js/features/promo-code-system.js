@@ -522,6 +522,7 @@ async function loadAdmin(){
    {id:'mat-admin-members',label:'Admin Members',group:'Admin Team',keywords:'admins roles remove members'},
    {id:'mat-admin-add-form',label:'Add Admin',group:'Admin Team',keywords:'invite add email admin'},
    {id:'mat-admin-unlimited-toggle',label:'Admin Code',group:'Admin Team',keywords:'unlimited admin only code'},
+   {id:'mat-admin-guest-deletion',label:'Guest Deletion',group:'Account Safety',keywords:'guest account delete approval pending schedule'}
   ];
   if(!nav){
    nav=document.createElement('nav');
@@ -651,8 +652,6 @@ async function loadAdmin(){
   const adminMembersDetails=$('mat-admin-members-details');
   (adminMembersDetails&&adminMembersDetails.parentNode?adminMembersDetails.parentNode:box.parentNode).insertBefore(section,adminMembersDetails?adminMembersDetails.nextSibling:box.nextSibling);
  }
- section.classList.add('hidden');
-  return;
  try {
   const guestData = await api('adminListGuestDeletionTargets');
   const openGuestAdminProfile = function(userId, profileRows){
