@@ -445,9 +445,9 @@ Deno.serve(async (request: Request) => {
         return json({ success: true, user: publicProfile(existing), guestToken: token, existing: true }, 200, origin);
       }
       throw new Error("Guest Mode is temporarily disabled. New Guest accounts cannot be created.");
-      /* Reversible legacy Guest creation implementation retained below.
+      // Reversible legacy Guest creation implementation retained below.
       // Guest identity is created automatically on first entry. Optional profile
-      // details can be completed later; never block the default Guest session. */
+      // details can be completed later; never block the default Guest session.
       const name = String(payload.name || "Guest Student").trim().slice(0,80) || "Guest Student";
       const college = String(payload.college || "").trim().slice(0,120);
       const batch = String(payload.batch || "").trim().slice(0,40);
