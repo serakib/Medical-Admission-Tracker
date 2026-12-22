@@ -75,6 +75,8 @@ console.log('MAT Admin API regression tests passed: frontend/backend action pari
 // Admin Control Center visibility and navigation regressions.
 assert.match(ui, /let details=target\.closest\('details'\);[\s\S]*?details\.open=true;/,
   'Quick links must expand every collapsed details ancestor before scrolling.');
+assert.match(ui, /target\.querySelector\(':scope > details'\)[\s\S]*?directDetails\.open=true;/,
+  'Quick links targeting a section wrapper must also open its direct details child.');
 assert.match(ui, /target\.closest\('\.hidden'\)[\s\S]*?target\.closest\('\[hidden\]'\)/,
   'Quick links must be hidden when their target is inside a hidden parent.');
 for (const id of [
