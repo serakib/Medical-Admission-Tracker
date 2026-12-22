@@ -1126,7 +1126,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       <div class="sidebar-bottom">
         <button id="sidebar-user-trigger" class="sidebar-user-trigger" type="button" onclick="window.app.openProfile();closeAppSidebar()" aria-label="Open Student Profile">
           <span class="sidebar-user-avatar-wrap"><span id="sidebar-user-avatar" class="sidebar-user-avatar"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span><span id="sidebar-user-notification-dot" class="sidebar-user-dot" aria-hidden="true"></span></span>
-          <span class="sidebar-user-copy"><span id="sidebar-user-name" class="sidebar-user-name">Guest Student</span><span id="sidebar-user-batch" class="sidebar-user-batch">Guest Mode · 7-day data retention</span></span>
+          <span class="sidebar-user-copy"><span id="sidebar-user-name" class="sidebar-user-name">Guest Student</span><span id="sidebar-user-batch" class="sidebar-user-batch">Guest Mode · Data transfers on sign-in</span></span>
         </button>
         <button id="sidebar-account-settings-button" class="sidebar-settings-button" onclick="window.app && window.app.openAccountProfile ? window.app.openAccountProfile() : null;closeAppSidebar()" type="button" aria-label="Account settings" title="Account settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
       </div>
@@ -1544,7 +1544,7 @@ function toggleAppSidebarCollapse(){
                 <div class="min-w-0 flex-1">
                     <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Current Account</div>
                     <h2 id="account-profile-name" class="profile-name">Guest Student</h2><span id="account-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
-                    <p id="account-profile-email" class="profile-subtitle">Guest mode · Server data retained for up to 7 days</p>
+                    <p id="account-profile-email" class="profile-subtitle">Guest mode · Progress transfers when you sign in</p>
                     <span id="account-profile-status" class="inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-100">Guest account</span>
                 </div>
                 <div class="account-profile-auth-target" id="account-profile-auth-target">
