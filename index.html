@@ -24,58 +24,60 @@
     <title>Medical Admission Preparation &amp; MCQ Practice | Medical Admission Pro</title>
     
 <style id="mat-pwa-install-styles">
+    /* Compact install prompt sized and positioned to match the supplied reference. */
     #mat-pwa-install-card {
-        position:fixed; z-index:1200; left:50%; bottom:clamp(24px,13vh,132px);
-        transform:translateX(-50%); display:grid; grid-template-columns:54px minmax(0,1fr);
-        align-items:start; column-gap:14px; row-gap:8px; width:min(604px,calc(100vw - 32px));
-        box-sizing:border-box; margin:0; padding:18px 20px;
-        border:1px solid #e2e8f0; border-radius:20px; background:#fff;
-        box-shadow:0 12px 34px rgba(15,23,42,.13); color:#172033;
+        position:fixed; z-index:1200; left:50%; bottom:40px;
+        transform:translateX(-50%); display:grid; grid-template-columns:48px minmax(0,1fr);
+        align-items:start; column-gap:12px; row-gap:7px; width:min(540px,calc(100vw - 32px));
+        box-sizing:border-box; margin:0; padding:14px 16px;
+        border:1px solid #e2e8f0; border-radius:19px; background:#fff;
+        box-shadow:0 10px 28px rgba(15,23,42,.11); color:#172033;
     }
     #mat-pwa-install-card[hidden], #mat-pwa-install-button[hidden] { display:none !important; }
     #mat-pwa-install-card .mat-pwa-install-brand {
         grid-column:1; grid-row:1 / span 2; display:grid; place-items:center;
-        width:54px; height:54px; overflow:hidden; border-radius:15px;
+        width:48px; height:48px; overflow:hidden; border-radius:14px;
         background:linear-gradient(140deg,#0ea5e9,#4f46e5);
     }
     #mat-pwa-install-card .mat-pwa-install-brand img { display:block; width:100%; height:100%; object-fit:cover; }
-    #mat-pwa-install-card .mat-pwa-install-copy { grid-column:2; min-width:0; padding-right:18px; }
+    #mat-pwa-install-card .mat-pwa-install-copy { grid-column:2; min-width:0; padding-right:20px; }
     #mat-pwa-install-card .mat-pwa-install-eyebrow { display:none; }
-    #mat-pwa-install-card h3 { margin:0 0 4px; color:#172033; font-size:1rem; font-weight:800; line-height:1.35; }
-    #mat-pwa-install-card p { margin:0; color:#64748b; font-size:.78rem; line-height:1.55; }
-    #mat-pwa-install-card .mat-pwa-install-help { margin-top:3px; color:#64748b; font-size:.75rem; }
-    #mat-pwa-install-card .mat-pwa-install-action { grid-column:2; display:flex; flex-direction:row; align-items:center; gap:9px; min-width:0; }
+    #mat-pwa-install-card h3 { margin:0 0 3px; color:#172033; font-size:.94rem; font-weight:800; line-height:1.3; }
+    #mat-pwa-install-card p { margin:0; color:#64748b; font-size:.74rem; line-height:1.45; }
+    #mat-pwa-install-card .mat-pwa-install-help { margin-top:2px; color:#64748b; font-size:.71rem; }
+    #mat-pwa-install-card .mat-pwa-install-action { grid-column:2; display:flex; flex-direction:row; align-items:center; gap:8px; min-width:0; }
     #mat-pwa-install-button {
-        display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:38px;
-        padding:0 16px; border:0; border-radius:10px; color:#fff;
-        background:#2563eb; font-size:.86rem; font-weight:750; cursor:pointer;
-        box-shadow:0 3px 8px rgba(37,99,235,.16); transition:background .18s ease,transform .18s ease;
+        display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px;
+        padding:0 14px; border:0; border-radius:9px; color:#fff;
+        background:#2563eb; font-size:.8rem; font-weight:750; cursor:pointer;
+        box-shadow:0 3px 8px rgba(37,99,235,.14); transition:background .18s ease,transform .18s ease;
     }
     #mat-pwa-install-button:hover { background:#1d4ed8; transform:translateY(-1px); }
     #mat-pwa-install-button:focus-visible { outline:3px solid #93c5fd; outline-offset:3px; }
-    #mat-pwa-install-card .mat-pwa-install-status { max-width:300px; color:#64748b; font-size:.7rem; line-height:1.4; }
+    #mat-pwa-install-card .mat-pwa-install-status { max-width:260px; color:#64748b; font-size:.67rem; line-height:1.35; }
     #mat-pwa-install-close {
-        position:absolute; top:14px; right:14px; display:grid; place-items:center;
-        width:26px; height:26px; padding:0; border:0; border-radius:50%;
-        color:#94a3b8; background:transparent; font-size:1.2rem; cursor:pointer;
+        position:absolute; top:9px; right:9px; display:grid; place-items:center;
+        width:24px; height:24px; padding:0; border:0; border-radius:50%;
+        color:#94a3b8; background:transparent; font-size:1.1rem; cursor:pointer;
     }
     #mat-pwa-install-close:hover { color:#334155; background:#f1f5f9; }
     html.dark #mat-pwa-install-card, body.dark #mat-pwa-install-card {
         border-color:rgba(148,163,184,.25); background:#172033; color:#f1f5f9;
-        box-shadow:0 14px 36px rgba(0,0,0,.38);
+        box-shadow:0 12px 30px rgba(0,0,0,.34);
     }
     html.dark #mat-pwa-install-card h3, body.dark #mat-pwa-install-card h3 { color:#f1f5f9; }
     html.dark #mat-pwa-install-card p, body.dark #mat-pwa-install-card p,
     html.dark #mat-pwa-install-card .mat-pwa-install-help, body.dark #mat-pwa-install-card .mat-pwa-install-help,
     html.dark #mat-pwa-install-card .mat-pwa-install-status, body.dark #mat-pwa-install-card .mat-pwa-install-status { color:#cbd5e1; }
-    @media(max-width:680px) {
-        #mat-pwa-install-card { bottom:16px; width:calc(100vw - 24px); padding:15px; grid-template-columns:48px minmax(0,1fr); column-gap:11px; border-radius:17px; }
-        #mat-pwa-install-card .mat-pwa-install-brand { width:48px; height:48px; border-radius:13px; }
-        #mat-pwa-install-card .mat-pwa-install-copy { padding-right:18px; }
-        #mat-pwa-install-card h3 { font-size:.94rem; }
-        #mat-pwa-install-card p { font-size:.73rem; }
-        #mat-pwa-install-card .mat-pwa-install-help { font-size:.7rem; }
+    @media(max-width:600px) {
+        #mat-pwa-install-card { bottom:16px; width:calc(100vw - 24px); padding:12px; grid-template-columns:42px minmax(0,1fr); column-gap:10px; row-gap:7px; border-radius:16px; }
+        #mat-pwa-install-card .mat-pwa-install-brand { width:42px; height:42px; border-radius:12px; }
+        #mat-pwa-install-card .mat-pwa-install-copy { padding-right:17px; }
+        #mat-pwa-install-card h3 { font-size:.88rem; }
+        #mat-pwa-install-card p { font-size:.7rem; }
+        #mat-pwa-install-card .mat-pwa-install-help { font-size:.67rem; }
         #mat-pwa-install-card .mat-pwa-install-action { flex-wrap:wrap; }
+        #mat-pwa-install-button { min-height:32px; padding:0 12px; font-size:.76rem; }
     }
     @media(prefers-reduced-motion:reduce) {
         #mat-pwa-install-button { transition:none; }
