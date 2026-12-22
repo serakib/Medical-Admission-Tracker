@@ -2663,8 +2663,7 @@
             throw new Error('Save চলার সময় account বদলে গেছে। বর্তমান account নির্বাচন করে আবার চেষ্টা করো।');
           }
 
-          const localOnly = updated?.localOnly === true ||
-            String(updated?.accountType || '').toUpperCase() === 'VISITOR';
+          const localOnly = updated?.localOnly === true;
           if (localOnly) {
             try {
               localStorage.setItem(avatarKey(), candidate);
@@ -3316,7 +3315,7 @@ const oldLeaderboard=app.renderLeaderboardRows?.bind(app);
 // lexical constants that are not visible across IIFE boundaries.
 const avatarAccountId = () => typeof app.getLocalIdentityKey === 'function'
   ? String(app.getLocalIdentityKey())
-  : String(app.authUser?.uid || 'visitor');
+  : String(app.authUser?.uid || 'guest-pending');
 const manualAvatarKey = () => 'med_profile_avatar_manual_v1_' + avatarAccountId();
 const avatarKey = () => 'med_profile_avatar_v1_' + avatarAccountId();
 const legacyAvatarKey = () => 'med_profile_avatar_v1_' + avatarAccountId();
