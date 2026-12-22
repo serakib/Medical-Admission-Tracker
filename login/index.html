@@ -213,26 +213,7 @@
             window.setAuthView(tab);
         };
 
-        // Student details are collected in the Medical app and transferred here.
-        // Both GitHub Pages projects share the serakib.github.io origin.
-        (function hydrateMedicalRegistration() {
-            let pending = null;
-            try { pending = JSON.parse(localStorage.getItem('med_pending_registration_v1') || 'null'); }
-            catch (error) { console.warn('Pending Medical profile could not be read:', error); }
-            const params = new URLSearchParams(window.location.search);
-            const isRegisterRoute = /\/register\/?$/.test(window.location.pathname);
-            if (pending && typeof pending === 'object') {
-                const name = document.getElementById('suName');
-                const college = document.getElementById('suCollege');
-                const batch = document.getElementById('suClass');
-                if (name) name.value = String(pending.name || '');
-                if (college) college.value = String(pending.college || '');
-                if (batch) batch.value = String(pending.batch || '');
-            }
-            if (isRegisterRoute) window.setAuthView('signup');
-            else if (params.get('mode') === 'signup' || pending) window.switchTab('signup');
-            else window.setAuthView('login');
-        })();
+
 
         window.togglePassword = function(inputId, iconId) {
             const input = document.getElementById(inputId);
@@ -384,6 +365,29 @@
                 showAlert(`Password reset request processed for ${val}`, 'success');
             }
         };
+
+
+        // Initialize the route only after every auth helper has been registered.
+        // Student details are collected in the Medical app and transferred here.
+        // Both GitHub Pages projects share the serakib.github.io origin.
+        (function hydrateMedicalRegistration() {
+            let pending = null;
+            try { pending = JSON.parse(localStorage.getItem('med_pending_registration_v1') || 'null'); }
+            catch (error) { console.warn('Pending Medical profile could not be read:', error); }
+            const params = new URLSearchParams(window.location.search);
+            const isRegisterRoute = /\/register\/?$/.test(window.location.pathname);
+            if (pending && typeof pending === 'object') {
+                const name = document.getElementById('suName');
+                const college = document.getElementById('suCollege');
+                const batch = document.getElementById('suClass');
+                if (name) name.value = String(pending.name || '');
+                if (college) college.value = String(pending.college || '');
+                if (batch) batch.value = String(pending.batch || '');
+            }
+            if (isRegisterRoute) window.setAuthView('signup');
+            else if (params.get('mode') === 'signup' || pending) window.switchTab('signup');
+            else window.setAuthView('login');
+        })();
     </script>
 \n<script defer src="../js/core/brand-content.js?v=brand-20261222-1"></script>
 <script defer src="../js/core/top-progress-loader.js?v=top-progress-20261222-1"></script>\n</body>
