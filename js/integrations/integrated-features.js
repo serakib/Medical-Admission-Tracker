@@ -2675,13 +2675,13 @@
               console.warn('[Profile avatar] Visitor avatar cache update failed:', storageError);
             }
             app.profile = Object.assign({}, app.profile || {}, updated || {}, {
-              avatar: syncCandidate, accountType: 'VISITOR', localOnly: true
+              avatar: syncCandidate, accountType: 'GUEST', localOnly: true
             });
             clearAvatarSyncPending();
             pendingAvatarSource = null;
             pendingAvatarConfig = null;
             avatarPickerExpanded = false;
-            setAvatarSaveFeedback('এই Visitor session-এ Avatar শুধু এই browser-এ সংরক্ষিত হয়েছে। অন্য device-এ sync করতে Guest বা registered account ব্যবহার করতে হবে।', 'warning');
+            setAvatarSaveFeedback('Guest session এখনো server-এ sync হয়নি। Avatar এই device-এ pending আছে; connection ফিরলে আবার sync করুন।', 'warning');
             refreshAvatarViews();
             window.MedAvatarProfileModal?.close();
             return;
