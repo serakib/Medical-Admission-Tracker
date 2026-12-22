@@ -420,8 +420,12 @@ const guestClaimMigration = read('supabase/migrations/20261222172000_guest_data_
 
 assert.match(globalLeague, /return ensureGuest\(\)/,
   'Every unauthenticated session must bootstrap a server-backed Guest identity.');
-assert.match(globalLeague, /300000/,
-  'The registered-account invitation must wait five minutes after page entry.');
+assert.match(globalLeague, /10000/,
+  'The registered-account invitation must start ten seconds after Guest entry.');
+assert.match(globalLeague, /dismissCount === 1 \? 5 \* 60000 : 8 \* 60000/,
+  'After the first dismissal, the invitation must return in five minutes and then every eight minutes.');
+assert.match(globalLeague, /if \(app\.authUser \|\| !getGuestToken\(\) \|\| readExpiredGuest\(\)\)/,
+  'The Guest invitation must stop once the visitor is authenticated or no longer a valid Guest.');
 assert.match(globalLeague, /data-va-google/,
   'The Guest invitation must expose the direct Google sign-in action.');
 assert.match(globalLeague, /data-va-later/,
