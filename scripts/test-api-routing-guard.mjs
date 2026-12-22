@@ -53,4 +53,4 @@ console.log('MAT API routing guard passed: new core website activity uses Supaba
 assert.ok(systemTools.includes("add('Supabase API'"), 'Health checks must test Supabase, not mislabel the API as Apps Script.');
 assert.ok(!systemTools.includes("add('Apps Script API'"), 'Apps Script must not appear as a core health dependency.');
 assert.ok(app.includes('One-time compatibility import') && app.includes('Firestore is never updated'), 'Legacy Firestore access must remain read-only and one-time.');
-assert.ok(promoUi.includes('Supabase Admin API') && !promoUi.includes('Apps Script execution logs'), 'Admin errors must refer to the Supabase API boundary.');
+assert.ok(promoUi.includes("window.MedGlobalLeague.getPromoInfo") && promoUi.includes("Supabase API service পাওয়া যায়নি") && !promoUi.includes('Apps Script execution logs'), 'Promo reads and redemption must use the Supabase API boundary, not Apps Script.');
