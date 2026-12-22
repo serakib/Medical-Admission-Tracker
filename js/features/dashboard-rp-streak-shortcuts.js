@@ -25,6 +25,8 @@
     .mat-dash-modal h2{font-size:21px;font-weight:950;margin:0 0 10px}
     .mat-dash-modal p,.mat-dash-modal li{font-size:13px;line-height:1.8;color:var(--muted,#64748b)}
     .mat-dash-modal-close{display:block;margin:16px 0 0 auto;padding:9px 14px;border-radius:11px;background:#059669;color:white;font-size:12px;font-weight:900}
+    .mat-profile-streak-button{position:fixed;top:88px;right:18px;z-index:12000;display:none;align-items:center;gap:8px;padding:10px 15px;border:1px solid rgba(249,115,22,.35);border-radius:999px;background:linear-gradient(135deg,#fff7ed,#ffedd5);color:#9a3412;font-size:13px;font-weight:950;box-shadow:0 8px 24px rgba(124,45,18,.16);cursor:pointer}
+    .mat-profile-streak-button i{font-size:16px;color:#ea580c}
     .mat-streak-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 16px}
     .mat-streak-tab{min-width:0;padding:10px 8px;border:1px solid var(--line,rgba(148,163,184,.24));border-radius:12px;font-size:12px;font-weight:850;background:var(--surface,#fff);color:var(--text,#0f172a);white-space:nowrap}
     .mat-streak-tab[aria-selected="true"]{background:#ea580c;color:#fff;border-color:#ea580c}
@@ -98,7 +100,7 @@
     .mat-streak-fullscreen .mat-streak-tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
     .mat-streak-fullscreen .mat-streak-calendar{width:100%;max-width:620px;margin:0 auto}
     @media(max-width:640px){.mat-streak-fullscreen{padding:12px}.mat-streak-fullscreen-head{gap:9px}.mat-streak-back{padding:9px 10px;font-size:12px}.mat-streak-fullscreen .mat-streak-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.mat-streak-fullscreen .mat-streak-tab{font-size:11px;padding:10px 3px}.mat-streak-range-nav button{padding:8px 9px}.mat-streak-range-label{font-size:10px}}
-    @media(max-width:640px){.mat-dash-modal{padding:16px;border-radius:18px}.mat-streak-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mat-streak-tab{padding:9px 5px;font-size:11px}.mat-streak-chart{padding:10px 0 6px}.mat-streak-chart svg{min-width:720px}.mat-streak-legend{font-size:10px;line-height:1.7}}
+    @media(max-width:640px){.mat-profile-streak-button{top:76px;right:10px;padding:9px 12px;font-size:12px}.mat-dash-modal{padding:16px;border-radius:18px}.mat-streak-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mat-streak-tab{padding:9px 5px;font-size:11px}.mat-streak-chart{padding:10px 0 6px}.mat-streak-chart svg{min-width:720px}.mat-streak-legend{font-size:10px;line-height:1.7}}
     /* Streak journey opens in a compact, scrollable dialog; fullscreen is opt-in. */
     .mat-streak-popup{position:fixed;inset:0;z-index:15000;display:grid;place-items:center;overflow:hidden;padding:12px;background:rgba(2,6,23,.64);backdrop-filter:blur(4px);overscroll-behavior:contain}
     .mat-streak-popup-card{box-sizing:border-box;width:min(94vw,900px);max-height:90vh;max-height:90dvh;overflow:auto;border:1px solid var(--line,rgba(148,163,184,.2));border-radius:18px;padding:clamp(12px,2vw,20px);background:var(--surface,#fff);color:var(--text,#0f172a);box-shadow:0 24px 70px rgba(0,0,0,.28);overscroll-behavior:contain}
@@ -753,9 +755,21 @@
     }, {passive:true});
   }
   function ensureProfileStreakButton() {
-    // Remove any legacy/cached floating Streak pill; streak statistics remain available in profile.
-    document.querySelectorAll('#mat-profile-streak-button, .mat-profile-streak-button, [data-profile-streak]')
-      .forEach(button => button.remove());
+    let button = document.getElementById('mat-profile-streak-button');
+    if (!button) {
+      button = document.createElement('button');
+      button.id = 'mat-profile-streak-button';
+      button.type = 'button';
+      button.className = 'mat-profile-streak-button';
+      button.setAttribute('data-profile-streak', 'true');
+      button.setAttribute('aria-label', 'Open streak statistics and activity graph');
+      button.innerHTML = '<i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i><span>Streak</span>';
+      document.body.appendChild(button);
+    }
+    const own = document.getElementById('view-profile');
+    const publicProfile = document.getElementById('view-student-profile');
+    const isVisible = section => section && !section.classList.contains('hidden');
+    button.style.display = isVisible(own) || isVisible(publicProfile) ? 'inline-flex' : 'none';
   }
 
   function renderShortcuts() {
