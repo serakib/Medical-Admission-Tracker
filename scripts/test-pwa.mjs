@@ -481,16 +481,10 @@ assert.match(guestClaimMigration, /returns integer[\s\S]*?return 0/,
   'Legacy Guest cleanup entry points must become harmless no-ops.');
 assert.match(matApi, /mat_claim_guest_account/,
   'The API must transfer the Guest identity and operational data to the verified Registered UID.');
-assert.match(matApi, /action === "requestGuestDeletion" \|\| action === "cancelGuestDeletion"/,
-  'The existing Guest self-service deletion and cancellation workflow must remain available.');
-assert.match(matApi, /adminCreateGuestDeletionRequest/,
-  'The existing Admin-reviewed Guest deletion workflow must remain available.');
-assert.match(guestClaimMigration, /mat-process-due-guest-deletions/,
-  'The pre-existing Guest deletion schedule must remain active.');
-assert.match(guestClaimMigration, /cron\.schedule/,
-  'The migration must preserve the existing Guest deletion scheduler.');
-assert.match(guestClaimMigration, /mat-expire-guest-accounts-seven-days/,
-  'Only the new seven-day expiry job must be removed.');
+assert.match(matApi, /Guest Mode has been removed from production\./,
+  'Guest create, claim and deletion actions must be blocked at the production API boundary.');
+assert.match(guestClaimMigration, /cron\.unschedule/,
+  'The historical migration must retain the controls that stop legacy Guest schedulers.');
 assert.match(worker, /shell-v52/,
   'The PWA shell cache must be invalidated for the logged-out public mode.');
 assert.match(app, /const REGISTERED_ACCOUNT_REQUIRED = true;/,
@@ -527,10 +521,8 @@ assert.doesNotMatch(html, /practising as a Guest|start practising as a Guest|>Vi
   'The main app must not advertise anonymous Guest or Visitor access.');
 assert.doesNotMatch(read('student-guide.html'), /Visitor হিসেবে দেখা যায়|Guest হিসেবে Question Bank/i,
   'Student Guide must require a Registered Account.');
-assert.match(matApi, /allowGuestDeletion\?: boolean/,
-  'Legacy Guest self-deletion authentication must remain available during the pause.');
-assert.match(matApi, /requestGuestDeletion","cancelGuestDeletion"/,
-  'Guest tokens may only bypass the pause guard for the existing self-deletion workflow.');
+assert.match(matApi, /if \(suppliedGuestToken\) \{[\s\S]*?Guest Mode is permanently unavailable/,
+  'Production API must reject every legacy Guest token.');
 
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
