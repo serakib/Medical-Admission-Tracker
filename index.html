@@ -481,10 +481,13 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
   .mat-header-index{font-size:9px;letter-spacing:.12em;color:#64748b;font-weight:900}
   .mat-header-chevron{font-size:10px;transition:transform .2s}
   .mat-header-link.is-open .mat-header-chevron{transform:rotate(180deg)}
-  .mat-header-auth-actions{justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
-  .mat-header-auth-actions .mat-header-profile{justify-self:auto;text-decoration:none}
-  .mat-header-auth-actions .mat-header-register{border-color:rgba(110,231,183,.48);background:rgba(16,185,129,.12);color:#b9f6df}
-  .mat-header-auth-actions .mat-header-register:hover{border-color:rgba(110,231,183,.8);background:rgba(16,185,129,.2)}
+  .mat-header-auth-actions{justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+  .mat-header-auth-actions .mat-header-profile{justify-self:auto;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:49px;min-height:49px;padding:0 12px;border-radius:999px;text-decoration:none;font:inherit;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:0;line-height:1;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+  .mat-header-auth-actions .mat-header-login{width:94px;border:1px solid #d6eaf2;background:rgba(244,250,253,.88);color:#263747;box-shadow:0 5px 16px rgba(56,120,160,.045)}
+  .mat-header-auth-actions .mat-header-register{width:144px;border:1px solid #1b5ce9;background:linear-gradient(135deg,#1760f2 0%,#1555df 100%);color:#fff;box-shadow:0 8px 20px rgba(23,88,229,.2)}
+  .mat-header-auth-actions .mat-header-login:hover{border-color:#b9dce9;background:#f8fcff;transform:translateY(-1px)}
+  .mat-header-auth-actions .mat-header-register:hover{border-color:#104bd0;background:linear-gradient(135deg,#2168f5 0%,#124fd8 100%);box-shadow:0 10px 23px rgba(23,88,229,.27);transform:translateY(-1px)}
+  .mat-header-auth-actions .mat-header-profile:focus-visible{outline:3px solid rgba(59,130,246,.35);outline-offset:3px}
   .mat-header-profile{justify-self:end;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgba(203,213,225,.45);border-radius:999px;background:rgba(15,23,42,.42);color:#dce6f4;font:inherit;font-size:12px;font-weight:800;letter-spacing:.035em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
   .mat-header-profile:hover{background:rgba(148,163,184,.13);border-color:rgba(226,232,240,.75);transform:translateY(-1px)}
   .mat-header-profile i{font-size:14px;color:#9fb0c6}
@@ -543,6 +546,8 @@ html[data-theme="light"] .mat-header-link.is-current{color:#1d4ed8;background:#e
 html[data-theme="light"] .mat-header-profile{background:rgba(255,255,255,.75);border-color:#cbd5e1;color:#334155}
 html[data-theme="light"] .mat-header-profile:hover{background:#f8fafc;border-color:#94a3b8}
 html[data-theme="light"] .mat-header-profile i{color:#64748b}
+html[data-theme="light"] .mat-header-auth-actions .mat-header-login{background:rgba(244,250,253,.88);border-color:#d6eaf2;color:#263747}
+html[data-theme="light"] .mat-header-auth-actions .mat-header-register{background:linear-gradient(135deg,#1760f2 0%,#1555df 100%);border-color:#1b5ce9;color:#fff}
 html[data-theme="light"] .mat-header-menu{background:rgba(255,255,255,.97);border-color:rgba(148,163,184,.3);color:#172033;box-shadow:0 28px 80px rgba(15,23,42,.2)}
 html[data-theme="light"] .mat-menu-feature{background:radial-gradient(circle at 90% 0,rgba(16,185,129,.12),transparent 48%),#f8fafc}
 html[data-theme="light"] .mat-menu-feature-blue{background:radial-gradient(circle at 90% 0,rgba(59,130,246,.12),transparent 48%),#f8fafc}
@@ -954,8 +959,8 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <button class="mat-header-link" type="button" data-mat-menu-trigger="more" aria-expanded="false" aria-controls="mat-menu-more"><span>More</span><i class="fa-solid fa-chevron-down mat-header-chevron" aria-hidden="true"></i></button>
   </nav>
   <div class="mat-header-auth-actions" aria-label="Account access">
-    <a class="mat-header-profile" id="mat-header-login-link" href="./login/?mode=login"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i><span>Login</span></a>
-    <a class="mat-header-profile mat-header-register" id="mat-header-register-link" href="./login/?mode=signup"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span>Free Register</span></a>
+    <a class="mat-header-profile mat-header-login" id="mat-header-login-link" href="./login/?mode=login"><span>লগইন</span></a>
+    <a class="mat-header-profile mat-header-register" id="mat-header-register-link" href="./login/?mode=signup"><span>ফ্রি রেজিস্টার</span></a>
   </div>
 
   <section class="mat-header-menu" id="mat-menu-preparation" data-mat-menu-panel="preparation" hidden aria-label="Preparation menu">
