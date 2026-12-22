@@ -26,18 +26,23 @@ async function sha256(value: string) {
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest)).map(v => v.toString(16).padStart(2, "0")).join("");
 }
-async function authenticate(payload: Record<string, unknown>) {
+async function authenticate(
+  payload: Record<string, unknown>,
+  options: { allowGuestDeletion?: boolean } = {}
+) {
   const guestToken = String(payload.guestToken || "").trim();
   if (guestToken) {
-    throw new Error("Guest Mode is temporarily disabled. Please sign in with a Registered Account.");
-    /* Reversible legacy Guest-token authentication retained below.
+    if (!options.allowGuestDeletion) {
+      throw new Error("Guest Mode is temporarily disabled. Please sign in with a Registered Account.");
+    }
     const tokenHash = await sha256(guestToken);
     const { data, error } = await supabase.from("mat_students").select("*")
       .eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
-    if (error || !data) throw new Error("Guest session expired or invalid. Create a new Guest session.");
-    await supabase.from("mat_students").update({ last_seen_at: new Date().toISOString() }).eq("user_id", data.user_id);
+    if (error) throw error;
+    if (!data) throw new Error("Guest session expired or invalid.");
+    await supabase.from("mat_students").update({ last_seen_at: new Date().toISOString() })
+      .eq("user_id", data.user_id).eq("account_type", "GUEST");
     return data;
-    */
   }
   const token = String(payload.idToken || payload.firebaseIdToken || "").trim();
   if (!token) throw new Error("Authentication required: send Firebase idToken or guestToken.");
@@ -329,7 +334,7 @@ Deno.serve(async (request: Request) => {
 
     const action = String(payload.action || "health").trim();
     const suppliedGuestToken = String(payload.guestToken || "").trim();
-    if (suppliedGuestToken && !["registerUser","signup","login"].includes(action)) {
+    if (suppliedGuestToken && !["registerUser","signup","login","requestGuestDeletion","cancelGuestDeletion"].includes(action)) {
       throw new Error("Guest Mode is temporarily disabled. Please sign in with a Registered Account.");
     }
     if (action === "health" || action === "capabilities") {
@@ -587,7 +592,7 @@ Deno.serve(async (request: Request) => {
     }
 
     if (action === "requestGuestDeletion" || action === "cancelGuestDeletion") {
-      const user = await authenticate(payload);
+      const user = await authenticate(payload, { allowGuestDeletion: true });
       if (user.account_type !== "GUEST") throw new Error("This flow is only for Guest accounts.");
       const now = new Date();
       const existingDeadline = user.guest_deletion_scheduled_at ? Date.parse(user.guest_deletion_scheduled_at) : 0;

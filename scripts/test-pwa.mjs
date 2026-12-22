@@ -123,7 +123,7 @@ assert.match(worker, /const isOfflineDocument = requestedUrl\.pathname === new U
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v50/);
+assert.match(worker, /shell-v51/);
 assert.match(html, /integrated-features\.js\?v=guest-mode-paused-20261222-1/);
 assert.match(offline, /integrated-features\.js\?v=guest-mode-paused-20261222-1/);
 assert.match(fallback404, /integrated-features\.js\?v=guest-mode-paused-20261222-1/);
@@ -324,7 +324,7 @@ assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)') &&
   registerPage.includes('setPersistence(auth, browserLocalPersistence)'),
   'Both auth pages must explicitly use Firebase LOCAL persistence.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v50'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v51'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.ok(app.includes("this.setPreparationRoute(route, 'question-bank', item.id)"),
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -383,7 +383,7 @@ assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
-assert.match(worker, /shell-v50/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
+assert.match(worker, /shell-v51/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
 assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
 assert.match(app, /history\.pushState\(\{[\s\S]*matPreparationRoute: true/,
   'App route changes must create browser history entries.');
@@ -397,7 +397,7 @@ assert.match(html, /window\.history\.pushState[\s\S]*matHeaderMenu/,
   'Top-level menu clicks must create browser history entries so Back restores the previous URL.');
 assert.match(html, /window\.addEventListener\('popstate'/,
   'Top-level menus must restore or close when browser history changes.');
-assert.match(worker, /shell-v50/, 'The silent route/history update must use a fresh PWA shell cache.');
+assert.match(worker, /shell-v51/, 'The silent route/history update must use a fresh PWA shell cache.');
 assert.ok(redirects.includes('/exams/previous-year-questions/* / 200'),
   'Nested previous-year routes must resolve directly.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
@@ -437,8 +437,8 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=guest-mode-paused-20261222-3/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
-assert.match(offline, /app\.bundle\.js\?v=guest-mode-paused-20261222-3/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=registered-account-required-20261222-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
+assert.match(offline, /app\.bundle\.js\?v=registered-account-required-20261222-1/, 'Offline app must use the same fresh app bundle version.');
 
 
 const matApi = read('supabase/functions/mat-api/index.ts');
@@ -489,8 +489,23 @@ assert.match(guestClaimMigration, /cron\.schedule/,
   'The migration must preserve the existing Guest deletion scheduler.');
 assert.match(guestClaimMigration, /mat-expire-guest-accounts-seven-days/,
   'Only the new seven-day expiry job must be removed.');
-assert.match(worker, /shell-v50/,
+assert.match(worker, /shell-v51/,
   'The PWA shell cache must be invalidated for the new account flow.');
+assert.match(app, /const REGISTERED_ACCOUNT_REQUIRED = true;/,
+  'Registered Account access must remain a reversible, explicit feature switch.');
+assert.match(app, /if \(REGISTERED_ACCOUNT_REQUIRED && !activeUser\)/,
+  'Unauthenticated and Firebase-anonymous sessions must be redirected to Registered Login.');
+assert.match(app, /window\.location\.replace\(new URL\('\.\/login\/', document\.baseURI\)\.href\)/,
+  'Auth initialization failures must not fall back to public Visitor browsing.');
+assert.doesNotMatch(html, /practising as a Guest|start practising as a Guest|>Visitor<\/span>/i,
+  'The main app must not advertise anonymous Guest or Visitor access.');
+assert.doesNotMatch(read('student-guide.html'), /Visitor হিসেবে দেখা যায়|Guest হিসেবে Question Bank/i,
+  'Student Guide must require a Registered Account.');
+assert.match(matApi, /allowGuestDeletion\?: boolean/,
+  'Legacy Guest self-deletion authentication must remain available during the pause.');
+assert.match(matApi, /requestGuestDeletion","cancelGuestDeletion"/,
+  'Guest tokens may only bypass the pause guard for the existing self-deletion workflow.');
+
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
 

@@ -44,6 +44,8 @@ const db = getFirestore(firebaseApp);
 
 let QUESTION_BANK = [];
 
+const REGISTERED_ACCOUNT_REQUIRED = true;
+
 class MedicalExamApp {
     constructor() {
         this.views = ['home', 'question-bank', 'practice', 'exam-intro', 'previous', 'setup', 'exam', 'result', 'review', 'profile', 'account', 'leaderboard', 'student-profile', 'syllabus', 'medical-hsc-info'];
@@ -865,30 +867,43 @@ class MedicalExamApp {
 
             onAuthStateChanged(this.auth, async user => {
                 this.authStateResolved = false;
+                const activeUser = REGISTERED_ACCOUNT_REQUIRED
+                    ? (user && user.isAnonymous !== true ? user : null)
+                    : (user || null);
                 try {
-                    this.setAuthState(user);
-                    if (user) await this.loadUserProfile();
+                    this.setAuthState(activeUser);
+                    if (activeUser) await this.loadUserProfile();
                 } catch (error) {
-                    // Resolve auth separately, but never report profile data as fresh after a failed profile fetch.
-                    if (user) this.__initialProfileLoadError = error;
+                    if (activeUser) this.__initialProfileLoadError = error;
                     console.error('Auth state UI update failed:', error);
                 } finally {
                     this.authStateResolved = true;
                     try {
                         window.dispatchEvent(new CustomEvent('student-auth-state-resolved', {
-                            detail: { user: user || null }
+                            detail: { user: activeUser }
                         }));
                     } catch (eventError) {
                         console.warn('Could not dispatch auth-resolved event:', eventError);
+                    }
+                    if (REGISTERED_ACCOUNT_REQUIRED && !activeUser) {
+                        try { window.MedGlobalLeague?.preserveActiveGuestForRegisteredLogin?.(); } catch (preserveError) {
+                            console.warn('Legacy Guest recovery snapshot could not be refreshed:', preserveError);
+                        }
+                        if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
+                        else window.location.replace(new URL('./login/', document.baseURI).href);
                     }
                 }
             });
             this.authReady = true;
         } catch (error) {
             console.error('Firebase initialization error:', error);
-            this.setAuthState(null, 'Firebase authentication failed. Public browsing is still available.');
+            this.setAuthState(null, 'Firebase Authentication could not be initialized. Please sign in with a Registered Account.');
             this.authStateResolved = true;
             try { window.dispatchEvent(new CustomEvent('student-auth-state-resolved', { detail: { user: null, authUnavailable: true } })); } catch (_) {}
+            if (REGISTERED_ACCOUNT_REQUIRED) {
+                if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
+                else window.location.replace(new URL('./login/', document.baseURI).href);
+            }
         }
     }
 
@@ -1000,7 +1015,7 @@ class MedicalExamApp {
         const bloodGroup = document.getElementById('auth-blood')?.value;
 
         if (!this.auth) {
-            if (message) message.textContent = 'Firebase Authentication কনফিগার করা নেই। Guest mode ব্যবহার করতে পারেন।';
+            if (message) message.textContent = 'Firebase Authentication কনফিগার করা নেই। Registered Account দিয়ে Login করুন।';
             return;
         }
         if (!email || !password || password.length < 6) {
@@ -2068,32 +2083,32 @@ class MedicalExamApp {
     }
 
     openAccountAuth(mode = 'login') {
-        // Guest is the default identity. Protected features only need the existing
-        // Login page when the user explicitly chooses to switch to a registered account.
+        if (REGISTERED_ACCOUNT_REQUIRED) {
+            if (mode === 'register') {
+                if (typeof window.redirectToRegister === 'function') window.redirectToRegister();
+                return;
+            }
+            if (mode === 'account' && this.authUser && this.authUser.isAnonymous !== true) {
+                this.openAuthModal('account');
+                return;
+            }
+            if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
+            return;
+        }
+        // Reversible legacy Guest flow remains available when the account-mode flag is restored.
         if (mode === 'login') {
             const hasGuest = !!localStorage.getItem('med_sheet_guest_token_v1') &&
                 !localStorage.getItem('med_guest_session_expired_v1');
             if (!this.authUser && !hasGuest && window.MedVisitorAccess &&
-                typeof window.MedVisitorAccess.open === 'function') {
-                window.MedVisitorAccess.open();
-            } else if (typeof window.redirectToLogin === 'function') {
-                window.redirectToLogin();
-            }
+                typeof window.MedVisitorAccess.open === 'function') window.MedVisitorAccess.open();
+            else if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
             return;
         }
-        // Add account -> collect Name, College and Batch here first. The Login
-        // portal will collect email/password only after the confirmation step.
         if (mode === 'register') {
-            if (window.MedVisitorAccess && typeof window.MedVisitorAccess.openSignupForm === 'function') {
-                window.MedVisitorAccess.openSignupForm();
-            } else if (window.MedVisitorAccess && typeof window.MedVisitorAccess.open === 'function') {
-                window.MedVisitorAccess.open();
-            } else {
-                console.warn('Visitor sign-up form is not ready yet.');
-            }
+            if (window.MedVisitorAccess && typeof window.MedVisitorAccess.openSignupForm === 'function') window.MedVisitorAccess.openSignupForm();
+            else if (typeof window.redirectToRegister === 'function') window.redirectToRegister();
             return;
         }
-        // Account details are shown in-app only for an already active identity.
         const hasGuest = String(window.app?.profile?.accountType || '').toUpperCase() === 'GUEST';
         if (mode === 'account' && (this.authUser || hasGuest)) {
             this.openAuthModal('account');
@@ -3548,15 +3563,17 @@ window.addEventListener('student-progress-updated', (event) => {
 
 // ফায়ারবেস অথেন্টিকেশন লিসেনার ও ডাইনামিক বাটন আপডেট
 onAuthStateChanged(auth, (user) => {
-    // Expose the current modular Firebase user for feature modules that need ID tokens.
-    window.__matFirebaseAuthUser = user || null;
-    if (window.app) window.app.authUser = user || null;
+    const activeUser = REGISTERED_ACCOUNT_REQUIRED
+        ? (user && user.isAnonymous !== true ? user : null)
+        : (user || null);
+    window.__matFirebaseAuthUser = activeUser;
+    if (window.app) window.app.authUser = activeUser;
     // Authentication alone is not approval. Wait for the Medical Sheets profile
     // snapshot, which carries the backend-confirmed accountType.
-    if (user && window.__matVerifiedAdminUid !== user.uid) {
+    if (activeUser && window.__matVerifiedAdminUid !== activeUser.uid) {
         window.__matVerifiedAdmin = false;
         window.__matVerifiedAdminUid = '';
-    } else if (!user) {
+    } else if (!activeUser) {
         window.__matVerifiedAdmin = false;
         window.__matVerifiedAdminUid = '';
     }
@@ -3564,9 +3581,9 @@ onAuthStateChanged(auth, (user) => {
     const authProfileType = String(authProfile.accountType || '').toUpperCase();
     const authHasGuestToken = (() => { try { return !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1'); } catch (_) { return false; } })();
     const authProfileUid = String(authProfile.userId || authProfile.uid || '');
-    const authProfileMatches = !authProfileUid || !user || authProfileUid === user.uid;
+    const authProfileMatches = !authProfileUid || !activeUser || authProfileUid === activeUser.uid;
     const authProfileAdmin = authProfile.isAdmin === true && authProfileMatches;
-    const authIdentity = authProfileType === 'REGISTERED' || (user && user.isAnonymous !== true)
+    const authIdentity = authProfileType === 'REGISTERED' || !!activeUser
         ? 'registered'
         : (authProfileType === 'GUEST' && authHasGuestToken && authProfileMatches && (!user || user.isAnonymous === true)
             ? 'guest'
@@ -3579,7 +3596,7 @@ onAuthStateChanged(auth, (user) => {
         guestEligible: authIdentity === 'guest' && Boolean(window.MedGlobalLeague && authProfile && authHasGuestToken)
     });
     if (typeof refreshGuestDeletionCard === 'function') refreshGuestDeletionCard();
-    window.dispatchEvent(new CustomEvent('mat:firebase-auth-ready', { detail: { signedIn: !!user } }));
+    window.dispatchEvent(new CustomEvent('mat:firebase-auth-ready', { detail: { signedIn: !!activeUser } }));
     const sidebarSettingsButton = document.getElementById('sidebar-account-settings-button');
     if (sidebarSettingsButton) {
         sidebarSettingsButton.setAttribute('aria-label', 'Account settings');
@@ -3590,7 +3607,7 @@ onAuthStateChanged(auth, (user) => {
     const profileAccountType = String(window.app?.profile?.accountType || '').toUpperCase();
     const hasActiveGuestToken = (() => { try { return !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1'); } catch (_) { return false; } })();
     const isGuestProfile = user ? user.isAnonymous === true : profileAccountType === 'GUEST' && hasActiveGuestToken;
-    const isRegisteredUser = Boolean(user && user.isAnonymous !== true);
+    const isRegisteredUser = Boolean(activeUser);
     const accountAuthTarget = document.getElementById('account-profile-auth-target');
     if (accountAuthTarget) {
         accountAuthTarget.innerHTML = isRegisteredUser
@@ -4196,10 +4213,13 @@ window.handleAccountDeletion = function() {
     return { streak: Math.max(0, Number(progress.streak) || 0), lastStreakActivityDate: String(progress.lastStreakActivityDate || today), highestStreak: Math.max(0, Number(progress.highestStreak || progress.maxStreak) || 0), pending: !!progress.streakSyncPending };
   };
   function trackDailyVisit() {
-    // Anonymous visitors can browse the site but do not receive account progress.
-    let hasGuestAccount = false;
-    try { hasGuestAccount = !!localStorage.getItem('med_sheet_guest_token_v1'); } catch (_) {}
-    if (!app.authUser && !hasGuestAccount) return;
+    if (REGISTERED_ACCOUNT_REQUIRED) {
+      if (!app.authUser || app.authUser.isAnonymous === true) return;
+    } else {
+      let hasGuestAccount = false;
+      try { hasGuestAccount = !!localStorage.getItem('med_sheet_guest_token_v1'); } catch (_) {}
+      if (!app.authUser && !hasGuestAccount) return;
+    }
     try { app.recordDailyStreakActivity(); } catch (_) {}
   }
   // Track on page entry and when returning to the site on a later day.

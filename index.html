@@ -1280,7 +1280,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       <div class="sidebar-bottom">
         <button id="sidebar-user-trigger" class="sidebar-user-trigger" type="button" onclick="window.app.openProfile();closeAppSidebar()" aria-label="Open Student Profile">
           <span class="sidebar-user-avatar-wrap"><span id="sidebar-user-avatar" class="sidebar-user-avatar"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span><span id="sidebar-user-notification-dot" class="sidebar-user-dot" aria-hidden="true"></span></span>
-          <span class="sidebar-user-copy"><span id="sidebar-user-name" class="sidebar-user-name">Visitor</span><span id="sidebar-user-batch" class="sidebar-user-batch">Sign in to sync your progress</span></span>
+          <span class="sidebar-user-copy"><span id="sidebar-user-name" class="sidebar-user-name">Sign in required</span><span id="sidebar-user-batch" class="sidebar-user-batch">Sign in to sync your progress</span></span>
         </button>
         <button id="sidebar-account-settings-button" class="sidebar-settings-button" onclick="window.app && window.app.openAccountProfile ? window.app.openAccountProfile() : null;closeAppSidebar()" type="button" aria-label="Account settings" title="Account settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
       </div>
@@ -1408,8 +1408,9 @@ function syncSidebarAuthButton(){
   var button=document.getElementById('sidebar-account-settings-button');
   if(!button)return;
   var app=window.app||{};
-  // Visitor mode remains available without creating a Guest account.
-  button.hidden=false;
+  // Account settings are available only to registered accounts.
+  button.hidden=!(app.authUser&&app.authUser.isAnonymous!==true);
+  if(button.hidden)return;
   button.setAttribute('aria-label','Account settings');
   button.setAttribute('title','Account settings');
   button.innerHTML='<i class="fa-solid fa-gear" aria-hidden="true"></i>';
@@ -1428,15 +1429,15 @@ function syncSidebarUserProfile(){
   var user=app.authUser||null;
   syncSidebarAuthButton(user);
   var profile=app.profile||{};
-  var guestPending=!user;
-  if(guestPending){
-    if(nameEl){nameEl.textContent='Visitor';nameEl.style.color='';}
-    if(batchEl)batchEl.textContent='Sign in to sync your progress';
+  var needsLogin=!user||user.isAnonymous===true;
+  if(needsLogin){
+    if(nameEl){nameEl.textContent='Sign in required';nameEl.style.color='';}
+    if(batchEl)batchEl.textContent='Log in or create an account to continue';
     if(avatarEl)avatarEl.innerHTML='<i class="fa-regular fa-user" aria-hidden="true"></i>';
-    var trigger=document.getElementById('sidebar-user-trigger');
-    if(trigger){
-      trigger.setAttribute('aria-label','Open Student Profile');
-      trigger.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();if(typeof window.closeAppSidebar==='function')window.closeAppSidebar();};
+    var loginTrigger=document.getElementById('sidebar-user-trigger');
+    if(loginTrigger){
+      loginTrigger.setAttribute('aria-label','Sign in to Medical Admission Tracker');
+      loginTrigger.onclick=function(){if(typeof window.redirectToLogin==='function')window.redirectToLogin();};
     }
     return;
   }
@@ -1446,7 +1447,7 @@ function syncSidebarUserProfile(){
     trigger.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();if(typeof window.closeAppSidebar==='function')window.closeAppSidebar();};
   }
   var isGoogleLogin=!!(user&&Array.isArray(user.providerData)&&user.providerData.some(function(provider){return provider&&provider.providerId==='google.com';}));
-  var name=((isGoogleLogin&&user.displayName)||(!isGoogleLogin&&profile.name)||(user&&(user.name||user.displayName))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Visitor').toString().replace(/\s+/g,' ').trim();
+  var name=((isGoogleLogin&&user.displayName)||(!isGoogleLogin&&profile.name)||(user&&(user.name||user.displayName))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Student').toString().replace(/\s+/g,' ').trim();
   if(nameEl){
     var hasGoldName=profile.isGoldName===true||profile.isAdmin===true;
     var showGoldName=profile.isAdmin===true||profile.showGoldName!==false;
@@ -1712,7 +1713,7 @@ function toggleAppSidebarCollapse(){
                 <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
                 <div class="min-w-0 flex-1">
                     <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Current Account</div>
-                    <h2 id="account-profile-name" class="profile-name">Visitor</h2><span id="account-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                    <h2 id="account-profile-name" class="profile-name">Sign in required</h2><span id="account-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                     <p id="account-profile-email" class="profile-subtitle">Sign in to manage your registered account</p>
                     <span id="account-profile-status" class="inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-100">Not signed in</span>
                 </div>
@@ -1988,8 +1989,8 @@ function toggleAppSidebarCollapse(){
             <h2 id="mat-faq-title">Got questions? <span>We’ve got answers.</span></h2>
         </div>
         <div class="mat-faq-list">
-            <details class="mat-faq-item" name="medical-faq" open><summary>Is the website free to use?</summary><p>Yes. You can browse the Question Bank and start practising as a Guest. Create an account to save your Profile and progress.</p></details>
-            <details class="mat-faq-item" name="medical-faq"><summary>Do I need an account to practise questions?</summary><p>No. You can practise questions and start Model Tests as a Guest. Use a registered account to keep your progress and account-based Profile.</p></details>
+            <details class="mat-faq-item" name="medical-faq" open><summary>Is the website free to use?</summary><p>Yes. The website is free to use with a Registered Account. Sign in or create an account to access the Question Bank, practice, and save your progress.</p></details>
+            <details class="mat-faq-item" name="medical-faq"><summary>Do I need an account to practise questions?</summary><p>A Registered Account is required to use the Question Bank, Practice, and Model Tests. Sign in or create an account to continue.</p></details>
             <details class="mat-faq-item" name="medical-faq"><summary>Which subjects are available for practice?</summary><p>You can practise Biology, Chemistry, Physics, English, and General Knowledge, either by subject or across the full Question Bank.</p></details>
             <details class="mat-faq-item" name="medical-faq"><summary>How many questions can I choose for a Model Test?</summary><p>Choose a Model Test with 20, 30, 50, 75, or 100 questions. The duration is set automatically, and your score and performance summary appear after submission.</p></details>
             <details class="mat-faq-item" name="medical-faq"><summary>Can I practise without an internet connection?</summary><p>Previously cached questions are available in Offline Practice. An internet connection is needed to load new questions, sync your account, and use online features.</p></details>
@@ -2510,7 +2511,7 @@ function toggleAppSidebarCollapse(){
                 <div class="profile-avatar"><i class="fa-solid fa-user-graduate"></i></div>
                 <div class="min-w-0 flex-1">
                     <div class="eyebrow"><i class="fa-solid fa-id-card"></i> Student Profile</div>
-                    <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="profile-name" class="profile-name">Visitor</h2><span id="profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span id="profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
+                    <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="profile-name" class="profile-name">Sign in required</h2><span id="profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span id="profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
                     <p id="profile-email" class="profile-subtitle">Sign in to save and sync your progress</p>
                     <span class="mat-profile-batch">Batch: HSC 2027</span>
                 </div>
@@ -3143,7 +3144,7 @@ main > .view-section.hidden { display: none !important; }
 <script src="./js/avatar/avataaars-local-definition.js?v=local-svg-renderer-20261111-1"></script>
 <script src="./js/avatar/avatar-creator-extended.js?v=avatar-best-face-body-type-20261218-1"></script>
 <script type="module" src="./js/features/student-ai.js?v=instant-response-20261219-1"></script>
-<script type="module" src="./js/vendor/app.bundle.js?v=guest-mode-paused-20261222-3"></script>
+<script type="module" src="./js/vendor/app.bundle.js?v=registered-account-required-20261222-1"></script>
 <script type="module" src="./js/integrations/integrated-features.js?v=guest-mode-paused-20261222-1"></script>
 <script src="./js/avatar/avatar-profile-modal.js?v=single-source-ui-icons-20261111-1" defer></script>
 <script src="./js/features/final-trophy-practice.js?v=immortal-single-rank-20261101-1" defer></script>
