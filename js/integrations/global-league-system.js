@@ -3,7 +3,7 @@
  */
 
 // Capture the page entry before waiting for app/auth initialization.
-var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
+var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
 (function waitForMedicalApp() {
   'use strict';
   var app = window.app;
@@ -94,7 +94,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     if (typeof app.getLocalIdentityKey === 'function') return app.getLocalIdentityKey();
     if (app.authUser && app.authUser.uid) return String(app.authUser.uid);
     if (getGuestToken() && !readExpiredGuest()) return String(localStorage.getItem(GUEST_ID_KEY) || 'guest');
-    return 'visitor';
+    return 'guest-pending';
   }
   function readSelectedRank() {
     try {
@@ -327,7 +327,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     // Use the same stable local account key before and after identity sync.
     // Previously the first read could use "anonymous" while the later write
     // used the server identity, making the saved snapshot appear to be missing.
-    // Public Visitor caches are always account-neutral. Never let a stale
+    // Public leaderboard caches are account-neutral. Never let a stale
     // Guest ID or a previous profile select a private account cache.
     var identity = currentUserId();
     var scope = identity ? identity.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 96) : 'anonymous';
@@ -857,7 +857,7 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     if (!token) {
       // Never open the account dialog from background startup/sync work.
       // It is opened only by an explicit account-required user action.
-      throw new Error('কাজটি করতে আগে Guest account তৈরি করুন অথবা Sign Up করুন।');
+      throw new Error('Guest session প্রস্তুত হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।');
     }
     return { guestToken: token };
   }
@@ -3178,7 +3178,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
   var visitorAccessUIInstalled = false;
   // Show the one-time Visitor prompt 30 seconds after page entry, but
   // defer it while the student is actively interacting with the site.
-  var visitorAccessEntryAt = MED_VISITOR_PAGE_ENTRY_AT;
+  var visitorAccessEntryAt = MAT_GUEST_PAGE_ENTRY_AT;
   var visitorAccessAutoPrompted = false;
   var visitorAccessAutoTimer = null;
   var visitorAccessLastActivityAt = Date.now();
