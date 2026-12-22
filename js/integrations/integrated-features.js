@@ -1688,11 +1688,11 @@
     image.src = avatarFallbackAsset;
   }, true);
   const avatarAccountId = () => {
-    // Visitor avatar choices stay under a local-only Visitor key. Never invent
-    // a Guest server ID in localStorage without a Guest token from the backend.
+    // Keep avatar storage scoped to the active server-backed Guest or Registered identity.
+    // Before Guest bootstrap finishes, use a non-account placeholder scope.
     return typeof app.getLocalIdentityKey === 'function'
       ? String(app.getLocalIdentityKey())
-      : String(app.authUser?.uid || 'visitor');
+      : String(app.authUser?.uid || 'guest-pending');
   };
   const avatarKey = () => 'med_profile_avatar_v1_' + avatarAccountId();
   const legacyAvatarKey = () => 'med_profile_avatar_v1_' + avatarAccountId();
