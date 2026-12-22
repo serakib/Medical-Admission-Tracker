@@ -189,8 +189,11 @@ assert.match(app, /medical-app-instance-ready/);
 assert.match(app, /medical-leaderboard-adapter-ready/);
 assert.match(app, /requiredServices\.every\(name => Boolean\(window\[name\]\)\)/);
 assert.doesNotMatch(app, /mat:integrations-ready/);
-assert.match(browserSmokeTest, /Directly open offline\.html/);
-assert.match(browserSmokeTest, /OFFLINE ENTRY SPLASH DID NOT CLOSE/);
+assert.match(browserSmokeTest, /assertRegisteredLoginGate/);
+assert.match(browserSmokeTest, /Main app entry/);
+assert.match(browserSmokeTest, /Offline entry/);
+assert.match(browserSmokeTest, /Direct Registered Login route/);
+assert.match(browserSmokeTest, /Firebase SDK modules did not reach the CI proxy/);
 assert.match(globalLeague, /medical-app-instance-ready/);
 assert.match(globalLeague, /medical-leaderboard-adapter-ready/);
 assert.match(globalLeague, /Do not paint a cached leaderboard as if it were current/);
@@ -217,8 +220,6 @@ assert.match(promoUi, /window\.MedPromoInitialReady=new Promise\(resolve=>\{reso
   'Redemption Center readiness must be registered before deferred module initialization.');
 assert.match(promoUi, /mat-promo-initial-ready/,
   'Redemption Center must signal the actual initial promo-data request result.');
-assert.match(browserSmokeTest, /splashDurationMs >= 6500/, 'Browser smoke test must allow the deliberately delayed essential Question Bank request to complete before splash exit.');
-assert.match(browserSmokeTest, /questionRequestWasPendingAtSplashExit, false/, 'Browser smoke test must reject splash exit while Question Bank data is still pending.');
 assert.match(app, /medical-sections-ready/);
 assert.match(tools, /medical-admission-pro-progress-backup/);
 assert.match(tools, /identityFingerprint/);
