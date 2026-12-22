@@ -940,13 +940,13 @@
     // Guests retain the mandatory policy announcement and can also see incoming friend requests.
     const guestRequests = state.notifications.filter(item => item.type === 'friend_request' && !item.archivedAt);
     const count = signedIn ? unreadCount() : 1 + guestRequests.filter(item => item.unread).length;
-    const total = signedIn ? state.notifications.length : 1 + guestRequests.length;
+    const total = signedIn ? state.notifications.length : 0;
     document.querySelectorAll('[data-mat-notification-badge]').forEach(function (badge) {
       badge.textContent = count > 99 ? '99+' : String(count);
       badge.hidden = count === 0;
       badge.setAttribute('aria-label', signedIn
         ? (count + ' unread notifications')
-        : (count + ' notifications including the Guest account policy announcement'));
+        : (count + ' notifications — sign in to view'));
     });
     document.querySelectorAll('[data-mat-notification-count]').forEach(function (label) {
       label.textContent = signedIn
@@ -983,25 +983,14 @@
       '<p class="text-xs">বন্ধু অনুরোধটি গ্রহণ বা বাতিল করতে Friends section খুলুন।</p></section>';
   }
 
-  function guestNotificationState() {
-    return '<section class="mat-notification-announcement-view" role="region" aria-labelledby="mat-guest-deletion-title">' +
-      '<article class="mat-guest-deletion-announcement" role="note" aria-labelledby="mat-guest-deletion-title">' +
-      '<div class="mat-guest-deletion-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> IMPORTANT GUEST ANNOUNCEMENT · স্থায়ী ঘোষণা</div>' +
-      '<h3 id="mat-guest-deletion-title">গেস্ট অ্যাকাউন্ট মুছে ফেলার নিয়ম</h3>' +
-      '<p><strong>১. টানা ৩ মাস (৯০ দিন) ওয়েবসাইটে না এলে:</strong> আপনার Guest account এবং সার্ভারে সংরক্ষিত সংশ্লিষ্ট ডেটা স্থায়ীভাবে মুছে ফেলা হবে। পরে ফিরে এলে পুরোনো Guest ID আর কাজ করবে না; আপনাকে নতুন Guest account তৈরি করতে হবে এবং একটি নতুন Guest ID পাবেন।</p>' +
-      '<p><strong>২. Weekly demotion-এর পর RP শূন্য হলে:</strong> আপনার Guest account-এর RP ০ হয়ে গেলে এবং পরবর্তী ৩ সপ্তাহ (২১ দিন) আপনি ওয়েবসাইটে না এলে—এই পুরো সময় RP ০ থাকলে—Guest account ও সংশ্লিষ্ট সার্ভার ডেটা স্থায়ীভাবে মুছে ফেলা হবে।</p>' +
-      '<p><strong>৩. সময় কীভাবে গণনা হবে:</strong> ওই ৩ সপ্তাহের মধ্যে ওয়েবসাইটে ফিরে এলে inactivity timer আপনার সর্বশেষ visit থেকে আবার গণনা হবে। মুছে ফেলার আগে RP আবার ০-এর বেশি হলে zero-RP নিয়মে account মুছে ফেলা হবে না। তবে ৯০ দিনের inactivity নিয়ম আলাদাভাবে প্রযোজ্য থাকবে।</p>' +
-      '<p><strong>৪. Registered account:</strong> এই Guest deletion policy কোনো registered account-এর জন্য প্রযোজ্য নয়।</p>' +
-
-      '</article>' +
-      guestFriendRequestMarkup() +
-      '<section class="mat-notification-guest-state mat-notification-guest-signin-recovered" role="region" aria-label="Sign in for personalised notifications">' +
-      '<div class="mat-notification-guest-icon"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></div>' +
-      '<h3>You have to sign in to see personalised notifications</h3>' +
-      '<p>Sign in or create an account to see updates about your friends, your leaderboard progress and trophy unlocks.</p>' +
+  function signedOutNotificationState() {
+    return '<section class="mat-notification-announcement-view mat-notification-signin-view" role="region" aria-label="Sign in required">' +
+      '<div class="mat-notification-signin-icon"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></div>' +
+      '<h3>Sign in to view notifications</h3>' +
+      '<p>Log in or create a registered account to see your friend activity, leaderboard updates and trophy notifications.</p>' +
       '<button type="button" data-mat-notification-login><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Log in / Sign up</button>' +
-      '<small>Personal notifications are available inside the website. No phone push alerts.</small>' +
-      '</section></section>';
+      '<small>Personal notifications are available inside the website.</small>' +
+      '</section>';
   }
   function visibleNotifications() {
     if (activeFilter === 'trash') return state.trash.slice().sort((a, b) => numeric(b.deletedAt) - numeric(a.deletedAt));
@@ -1070,7 +1059,7 @@
     renderFilterState();
     if (!signedIn) {
       selectedIds.clear();
-      list.innerHTML = guestNotificationState();
+      list.innerHTML = signedOutNotificationState();
       list.scrollTop = 0;
       if (typeof requestAnimationFrame === 'function') {
         requestAnimationFrame(function () {
