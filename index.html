@@ -1389,7 +1389,7 @@ function syncSidebarUserProfile(){
     trigger.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();if(typeof window.closeAppSidebar==='function')window.closeAppSidebar();};
   }
   var isGoogleLogin=!!(user&&Array.isArray(user.providerData)&&user.providerData.some(function(provider){return provider&&provider.providerId==='google.com';}));
-  var name=((isGoogleLogin&&user.displayName)||(!isGoogleLogin&&profile.name)||(user&&(user.name||user.displayName))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Guest Student').toString().replace(/\\s+/g,' ').trim();
+  var name=((isGoogleLogin&&user.displayName)||(!isGoogleLogin&&profile.name)||(user&&(user.name||user.displayName))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Guest Student').toString().replace(/\s+/g,' ').trim();
   if(nameEl){
     var hasGoldName=profile.isGoldName===true||profile.isAdmin===true;
     var showGoldName=profile.isAdmin===true||profile.showGoldName!==false;
