@@ -862,6 +862,16 @@ async function loadAdmin(){
   console.warn('[Guest deletion approval]',error);
  }
 
+ // Guest deletion controls are created after the first Quick Link pass.
+ // Re-evaluate target availability now that the dynamic sections exist.
+ const quickNav=$('mat-admin-quick-nav');
+ if(quickNav){
+  quickNav.querySelectorAll('[data-admin-jump]').forEach(link=>{
+   const target=$(link.getAttribute('data-admin-jump'));
+   const unavailable=!target||!!target.closest('.hidden')||!!target.closest('[hidden]');
+   link.classList.toggle('hidden',unavailable);
+  });
+ }
  const fixedSave=$('mat-admin-fixed-code-save'),fixedStatus=$('mat-admin-fixed-code-status');
  fixedSave.onclick=async()=>{
   if(fixedSave.disabled)return;
