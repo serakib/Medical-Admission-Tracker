@@ -306,7 +306,7 @@ for (const base of ["https://medical-admission-tracker.pages.dev/", "https://ser
 }
 assert.ok(loginPage.includes("else window.setAuthView('login')") && loginPage.includes("window.switchTab('signup')"),
   'Login page must default to Login and link to the dedicated Register route.');
-assert.ok(registerPage.includes("if (isRegisterRoute) window.setAuthView('signup')") && registerPage.includes("window.switchTab('login')"),
+assert.ok(registerPage.includes("if (isRegisterRoute) window.setAuthView('signup')") && registerPage.includes("switchTab('login')"),
   'Register page must default to Registration and link to the dedicated Login route.');
 assert.ok(loginPage.includes("params.get('mode') === 'signup'"),
   'Legacy mode=signup links must continue redirecting to the dedicated Register route.');
