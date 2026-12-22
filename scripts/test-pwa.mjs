@@ -451,6 +451,8 @@ assert.match(globalLeague, /Guest Mode সাময়িকভাবে বন্�
   'Manual Guest creation must remain disabled.');
 assert.match(matApi, /Guest Mode is temporarily disabled\. New Guest accounts cannot be created\./,
   'Supabase must reject new Guest account creation.');
+assert.match(matApi, /Guest Mode is temporarily disabled\. Please sign in with a Registered Account\./,
+  'Supabase must reject existing Guest-token authentication while the mode is paused.');
 assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) \{ closeVisitorAccess\(\); return; \}/,
   'Guest access modal must not be mounted while Guest Mode is paused.');
 assert.ok(!loginHtml.includes('signInAnonymously'),
