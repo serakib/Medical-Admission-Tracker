@@ -411,8 +411,8 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=guest-two-mode-20261222-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
-assert.match(offline, /app\.bundle\.js\?v=guest-two-mode-20261222-1/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=guest-two-mode-20261222-2/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
+assert.match(offline, /app\.bundle\.js\?v=guest-two-mode-20261222-2/, 'Offline app must use the same fresh app bundle version.');
 
 
 const guestRetentionMigration = read('supabase/migrations/20261222161000_guest_seven_day_retention.sql');
@@ -442,7 +442,7 @@ assert.match(guestRetentionMigration, /account_type = 'GUEST'/,
   'Automatic retention cleanup must target Guest accounts only.');
 assert.match(guestRetentionMigration, /cron\.schedule/,
   'Guest cleanup must run on a recurring server-side schedule.');
-assert.match(worker, /shell-v44/,
+assert.match(worker, /shell-v45/,
   'The PWA shell cache must be invalidated for the new account flow.');
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
