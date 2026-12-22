@@ -8,6 +8,7 @@
   <title>লগইন ও ফ্রি অ্যাকাউন্ট | Medical Admission Tracker</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
+    .hidden{display:none!important}
     :root{font-family:Inter,"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;color:#172033;background:#f5f8fc;font-synthesis:none}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;background:#f5f8fc}
@@ -190,7 +191,7 @@
             signupForm.classList.toggle('hidden', !isSignup);
             title.textContent = isSignup ? 'ফ্রি অ্যাকাউন্ট — এক মিনিটে' : 'আবার স্বাগতম 👋';
             subtitle.textContent = isSignup
-                ? 'জিমেইল অথবা ফোন — যেকোনো একটি দিলেই চলবে; দুটো দিলে সবচেয়ে নিরাপদ 🔒'
+                ? 'ইমেইল দিয়ে অ্যাকাউন্ট খুলুন; মোবাইল নম্বর দেওয়া ঐচ্ছিক 🔒'
                 : 'প্রস্তুতি যেখানে থেমেছিল, সেখান থেকেই আবার শুরু';
             switchNote.innerHTML = isSignup
                 ? 'আগে থেকেই অ্যাকাউন্ট আছে? <button type="button" onclick="switchTab(\'login\')">লগইন</button>'
