@@ -984,15 +984,12 @@
   }
 
   function guestNotificationState() {
-    return '<section class="mat-notification-announcement-view" role="region" aria-labelledby="mat-guest-deletion-title">' +
-      '<article class="mat-guest-deletion-announcement" role="note" aria-labelledby="mat-guest-deletion-title">' +
-      '<div class="mat-guest-deletion-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> IMPORTANT GUEST ANNOUNCEMENT · স্থায়ী ঘোষণা</div>' +
-      '<h3 id="mat-guest-deletion-title">গেস্ট অ্যাকাউন্ট মুছে ফেলার নিয়ম</h3>' +
-      '<p><strong>১. টানা ৩ মাস (৯০ দিন) ওয়েবসাইটে না এলে:</strong> আপনার Guest account এবং সার্ভারে সংরক্ষিত সংশ্লিষ্ট ডেটা স্থায়ীভাবে মুছে ফেলা হবে। পরে ফিরে এলে পুরোনো Guest ID আর কাজ করবে না; আপনাকে নতুন Guest account তৈরি করতে হবে এবং একটি নতুন Guest ID পাবেন।</p>' +
-      '<p><strong>২. Weekly demotion-এর পর RP শূন্য হলে:</strong> আপনার Guest account-এর RP ০ হয়ে গেলে এবং পরবর্তী ৩ সপ্তাহ (২১ দিন) আপনি ওয়েবসাইটে না এলে—এই পুরো সময় RP ০ থাকলে—Guest account ও সংশ্লিষ্ট সার্ভার ডেটা স্থায়ীভাবে মুছে ফেলা হবে।</p>' +
-      '<p><strong>৩. সময় কীভাবে গণনা হবে:</strong> ওই ৩ সপ্তাহের মধ্যে ওয়েবসাইটে ফিরে এলে inactivity timer আপনার সর্বশেষ visit থেকে আবার গণনা হবে। মুছে ফেলার আগে RP আবার ০-এর বেশি হলে zero-RP নিয়মে account মুছে ফেলা হবে না। তবে ৯০ দিনের inactivity নিয়ম আলাদাভাবে প্রযোজ্য থাকবে।</p>' +
-      '<p><strong>৪. Registered account:</strong> এই Guest deletion policy কোনো registered account-এর জন্য প্রযোজ্য নয়।</p>' +
-
+    return '<section class="mat-notification-announcement-view" role="region" aria-label="Guest account information">' +
+      '<article class="mat-guest-deletion-announcement" role="note" aria-label="Guest data transfer">' +
+      '<div class="mat-guest-deletion-label"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> GUEST ACCOUNT · তথ্য</div>' +
+      '<h3>Guest data নিরাপদে সংরক্ষিত থাকে</h3>' +
+      '<p>Guest অবস্থায় তোমার exam history, progress, rewards ও profile data server-এ সংরক্ষিত থাকে।</p>' +
+      '<p>Google দিয়ে Register বা Sign in করলে Guest-এর data স্বয়ংক্রিয়ভাবে Registered Account-এ transfer হবে। আলাদা করে কিছু export বা copy করতে হবে না।</p>' +
       '</article>' +
       guestFriendRequestMarkup() +
       '<section class="mat-notification-guest-state mat-notification-guest-signin-recovered" role="region" aria-label="Sign in for personalised notifications">' +
