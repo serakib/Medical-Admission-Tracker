@@ -766,10 +766,9 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
   }
   async function createNewGuestAccount(fields) {
     fields = fields || {};
-    var name = safeText(fields.name || '', 80);
+    var name = safeText(fields.name || 'Guest Student', 80) || 'Guest Student';
     var college = safeText(fields.college || '', 120);
     var batch = safeText(fields.batch || '', 40);
-    if (!name || !college || !batch) throw new Error('Guest account তৈরির আগে নাম, College ও Batch পূরণ করুন।');
     var info = readExpiredGuest() || {};
     clearExpiredGuestLocalData(info);
     var response = await request({ action: 'createGuest', name: name, college: college, batch: batch });
@@ -780,54 +779,41 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
       localStorage.removeItem(GUEST_EXPIRED_KEY);
     } catch (_) {}
     var profile = applyProfile(response.user || {});
+    app.authStateResolved = true;
     var screen = document.getElementById('mat-guest-expired-screen');
     if (screen) screen.remove();
+    window.dispatchEvent(new CustomEvent('student-auth-state-resolved', { detail: { user: null, guest: true } }));
     await loadLeaderboard(true);
     return profile;
   }
   async function ensureGuest() {
     var expired = readExpiredGuest();
-    if (expired) {
-      throw new Error('Your previous Guest session has expired. You can browse publicly or create a new Guest account.');
-    }
     var savedToken = getGuestToken();
-    if (!savedToken) {
-      throw new Error('Visitor mode-এ কোনো Guest account স্বয়ংক্রিয়ভাবে তৈরি হবে না। Guest চালু করতে Account থেকে নিজে Create Guest Account নির্বাচন করুন।');
-    }
+    if (expired || !savedToken) return createNewGuestAccount({ name: 'Guest Student' });
     var response;
     try {
       response = await request({ action: 'createGuest', guestToken: savedToken });
     } catch (error) {
       var message = String(error && error.message || error || '');
       var staleGuestSession = /guest session.*no longer available|guest session.*unavailable|guest.*deleted|guest.*expired|no longer exists/i.test(message);
-      if (!savedToken || !staleGuestSession) throw error;
+      if (!staleGuestSession) throw error;
       var oldGuestId = '';
       try { oldGuestId = String(localStorage.getItem(GUEST_ID_KEY) || '').trim(); } catch (_) {}
       var previousProfile = app.profile || currentProfile || {};
       var expiredInfo = {
         userId: oldGuestId || String(previousProfile.userId || previousProfile.uid || ''),
-        name: safeText(previousProfile.name || previousProfile.displayName || 'Previous Guest', 80),
+        name: safeText(previousProfile.name || previousProfile.displayName || 'Guest Student', 80),
         college: safeText(previousProfile.college || '', 120),
         detectedAt: new Date().toISOString()
       };
       try { localStorage.setItem(GUEST_EXPIRED_KEY, JSON.stringify(expiredInfo)); } catch (_) {}
-      // The expired Guest is no longer an active identity. Switch the UI and
-      // local-storage scope back to Visitor without deleting its old local records.
-      currentProfile = null;
-      app.profile = null;
-      updateVisitorAccessUI();
-      try {
-        if (typeof app.renderAccountProfile === 'function') app.renderAccountProfile();
-        if (typeof app.loadProgressStats === 'function') app.loadProgressStats();
-        window.dispatchEvent(new CustomEvent('student-auth-state-resolved', { detail: { user: null, guestExpired: true } }));
-        window.dispatchEvent(new CustomEvent('student-progress-updated', { detail: { source: 'guest-session-expired' } }));
-      } catch (_) {}
-      throw new Error('Your previous Guest session is no longer available. You can browse publicly or create a new Guest account.');
+      return createNewGuestAccount({ name: 'Guest Student' });
     }
     if (!response.guestToken) throw new Error('Guest API returned no guest token.');
     try {
       localStorage.setItem(GUEST_TOKEN_KEY, response.guestToken);
       if (response.user && response.user.userId) localStorage.setItem(GUEST_ID_KEY, String(response.user.userId));
+      localStorage.removeItem(GUEST_EXPIRED_KEY);
     } catch (_) {}
     return applyProfile(response.user || {});
   }
@@ -857,16 +843,8 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     if (identityPromise) return identityPromise;
     identityPromise = (async function () {
       if (app.authUser) return registerUser({});
-      // Public visitors remain account-free. Restore only a previously created Guest.
-      if (getGuestToken()) {
-        try { return await ensureGuest(); }
-        catch (guestError) {
-          // An expired Guest becomes a public visitor again; browsing remains open.
-          if (readExpiredGuest()) return null;
-          throw guestError;
-        }
-      }
-      return null;
+      // Every unauthenticated visit receives a server-backed Guest identity.
+      return ensureGuest();
     })();
     try { return await identityPromise; }
     finally { identityPromise = null; }
@@ -3253,11 +3231,15 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (visitorAccessAutoPrompted || visitorAccessAutoTimer || !app.authStateResolved) return;
     var remaining = typeof delayOverride === 'number'
       ? delayOverride
-      : Math.max(0, 30000 - (Date.now() - visitorAccessEntryAt));
+      : Math.max(0, 300000 - (Date.now() - visitorAccessEntryAt));
     visitorAccessAutoTimer = window.setTimeout(function () {
       visitorAccessAutoTimer = null;
       if (visitorAccessAutoPrompted) return;
-      if (!isAccountFreeVisitor()) { visitorAccessAutoPrompted = true; return; }
+      if (app.authUser || !getGuestToken() || readExpiredGuest()) { visitorAccessAutoPrompted = true; return; }
+      try {
+        var dismissedAt = Number(localStorage.getItem('mat_guest_signup_nudge_dismissed_at_v1') || 0);
+        if (dismissedAt && Date.now() - dismissedAt < 7 * 86400000) { visitorAccessAutoPrompted = true; return; }
+      } catch (_) {}
       var modal = document.getElementById('mat-visitor-access-modal');
       if (modal && !modal.hidden) { visitorAccessAutoPrompted = true; return; }
       var active = document.activeElement;
@@ -3274,28 +3256,12 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     }, remaining);
   }
   function isAccountFreeVisitor() {
-    return app.authStateResolved === true && !app.authUser && (!getGuestToken() || !!readExpiredGuest());
+    // Only a stale-Guest recovery guard remains; normal first visits auto-create Guest.
+    return app.authStateResolved === true && !app.authUser && !getGuestToken() && !!readExpiredGuest();
   }
   function restoreVisitorLocalProfile() {
-    if (!isAccountFreeVisitor()) return false;
-    var saved = parseJson(localStorage.getItem('med_sheet_profile_v1_visitor'), null);
-    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return false;
-    var visitorProfile = Object.assign({}, saved, {
-      accountType: 'VISITOR', localOnly: true, uid: '', userId: '', email: ''
-    });
-    app.profile = visitorProfile;
-    currentProfile = null;
-    if (typeof app.renderAccountProfile === 'function') {
-      try { app.renderAccountProfile(); } catch (error) { console.warn('[Visitor profile] Restore UI refresh failed:', error); }
-    }
-    updateTopControls(visitorProfile);
-    var nameInput = document.getElementById('medical-profile-name');
-    var collegeInput = document.getElementById('medical-profile-college');
-    var batchInput = document.getElementById('medical-profile-batch');
-    if (nameInput && document.activeElement !== nameInput) nameInput.value = safeText(visitorProfile.name || '', 80);
-    if (collegeInput && document.activeElement !== collegeInput) collegeInput.value = safeText(visitorProfile.college || '', 120);
-    if (batchInput && document.activeElement !== batchInput) batchInput.value = safeText(visitorProfile.batch || '', 40);
-    return true;
+    // Visitor-only local profiles are no longer restored.
+    return false;
   }
   function updateVisitorAccessUI() {
     // Account creation is offered only after an explicit account-dependent
@@ -3311,7 +3277,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (!modal) return;
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
-    renderVisitorAccessStep(mode || 'choices');
+    renderVisitorAccessStep();
   }
   function closeVisitorAccess() {
     var modal = document.getElementById('mat-visitor-access-modal');
@@ -3381,136 +3347,104 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     }
   }
   function ensureVisitorAccessUI() {
-    if (visitorAccessUIInstalled) { updateVisitorAccessUI(); return; }
+    if (visitorAccessUIInstalled) return;
     visitorAccessUIInstalled = true;
     var style = document.createElement('style');
     style.id = 'mat-visitor-access-styles';
-    style.textContent = '#mat-visitor-access-modal[hidden]{display:none!important}#mat-visitor-access-modal{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(2,6,23,.68);backdrop-filter:blur(7px)}#mat-visitor-access-panel{position:relative;width:min(100%,430px);max-height:min(88vh,760px);overflow:auto;box-sizing:border-box;padding:54px 22px 22px;border:1px solid rgba(148,163,184,.3);border-radius:20px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.3);font-family:system-ui,sans-serif}html.dark #mat-visitor-access-panel,body.dark #mat-visitor-access-panel{background:#111827;--mat-va-title:#f8fafc;--mat-va-muted:#cbd5e1}html.dark #mat-visitor-access-panel .mat-va-choice-card,body.dark #mat-visitor-access-panel .mat-va-choice-card{background:#1f2937!important;border-color:#374151!important;color:#f9fafb!important}html.dark #mat-visitor-access-panel .mat-va-choice-card strong,body.dark #mat-visitor-access-panel .mat-va-choice-card strong{color:#f8fafc!important}html.dark #mat-visitor-access-panel .mat-va-choice-card small,body.dark #mat-visitor-access-panel .mat-va-choice-card small{color:#cbd5e1!important}html.dark #mat-visitor-access-panel .mat-va-visitor-note,body.dark #mat-visitor-access-panel .mat-va-visitor-note{background:#1f2937!important;color:#cbd5e1!important}#mat-visitor-access-panel .mat-va-choice-card:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(15,23,42,.09)}#mat-visitor-access-panel form{margin:0}#mat-visitor-access-panel button:disabled{opacity:.65;cursor:wait}.mat-va-dots{display:inline-flex;gap:2px;margin-left:3px}.mat-va-dots i{font-style:normal;animation:mat-va-dot 1s infinite ease-in-out}.mat-va-dots i:nth-child(2){animation-delay:.16s}.mat-va-dots i:nth-child(3){animation-delay:.32s}@keyframes mat-va-dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)} }.mat-va-info-card{padding:12px 13px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}.mat-va-choice-signup{background:#fff;color:#0f172a}html.dark #mat-visitor-access-panel .mat-va-info-card,body.dark #mat-visitor-access-panel .mat-va-info-card{background:#1f2937;border-color:#374151}html.dark #mat-visitor-access-panel .mat-va-choice-signup,body.dark #mat-visitor-access-panel .mat-va-choice-signup{background:#1f2937!important;border-color:#374151!important;color:#f9fafb!important}#mat-visitor-access-panel button:focus-visible{outline:3px solid rgba(14,165,233,.55);outline-offset:2px}@media(max-width:480px){#mat-visitor-access-panel{padding:54px 18px 18px}}';
+    style.textContent = [
+      '#mat-visitor-access-modal[hidden]{display:none!important}',
+      '#mat-visitor-access-modal{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}',
+      '#mat-visitor-access-panel{position:relative;width:min(100%,638px);max-height:min(90vh,760px);overflow:auto;box-sizing:border-box;padding:44px 46px 40px;border:1px solid rgba(255,255,255,.82);border-radius:34px;background:#08090d;color:#f8fafc;box-shadow:0 24px 90px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif;text-align:center}',
+      '#mat-visitor-access-panel .mat-va-close{position:absolute;right:22px;top:22px;width:46px;height:46px;border:0;border-radius:16px;background:#17181d;color:#aeb3bd;font-size:25px;cursor:pointer}',
+      '#mat-visitor-access-panel .mat-va-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:8px 17px;color:#b7c9ff;font-size:13px;font-weight:800;letter-spacing:.04em}',
+      '#mat-visitor-access-panel h2{margin:24px 0 14px;font-size:clamp(25px,4vw,36px);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.15}',
+      '#mat-visitor-access-panel .mat-va-subtitle{max-width:470px;margin:0 auto 34px;color:#a4a6ae;font-size:16px;line-height:1.65}',
+      '#mat-visitor-access-panel .mat-va-benefits{display:grid;gap:15px;text-align:left;margin:0 0 34px;padding:24px;border:1px solid #28292e;border-radius:24px;background:#111216;color:#d5d6dc;font-size:16px}',
+      '#mat-visitor-access-panel .mat-va-benefit{display:flex;align-items:center;gap:14px}',
+      '#mat-visitor-access-panel .mat-va-benefit i{width:22px;text-align:center;font-size:20px}',
+      '#mat-visitor-access-panel .mat-va-google{width:100%;min-height:70px;display:flex;align-items:center;justify-content:center;gap:15px;border:0;border-radius:17px;background:#fff;color:#101114;font-size:18px;font-weight:850;cursor:pointer;transition:transform .18s,box-shadow .18s}',
+      '#mat-visitor-access-panel .mat-va-google:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,255,255,.12)}',
+      '#mat-visitor-access-panel .mat-va-google:disabled{opacity:.65;cursor:wait}',
+      '#mat-visitor-access-panel .mat-va-google-mark{font-size:24px;font-weight:900;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);background-clip:text;-webkit-background-clip:text;color:transparent}',
+      '#mat-visitor-access-panel .mat-va-later{margin-top:22px;border:0;background:transparent;color:#777982;font-size:14px;font-weight:850;letter-spacing:.13em;cursor:pointer}',
+      '#mat-visitor-access-panel .mat-va-status{min-height:20px;margin:14px 0 0;color:#fca5a5;font-size:13px}',
+      '@media(max-width:520px){#mat-visitor-access-panel{padding:60px 20px 28px;border-radius:25px}#mat-visitor-access-panel .mat-va-close{right:15px;top:14px;width:38px;height:38px}#mat-visitor-access-panel .mat-va-benefits{padding:18px;font-size:14px}#mat-visitor-access-panel .mat-va-google{min-height:60px;font-size:16px}}'
+    ].join('');
     document.head.appendChild(style);
     var modal = document.createElement('div');
     modal.id = 'mat-visitor-access-modal';
     modal.hidden = true;
     modal.setAttribute('aria-hidden', 'true');
-    modal.innerHTML = '<div id="mat-visitor-access-panel" role="dialog" aria-modal="true" aria-label="Create account"></div>';
+    modal.innerHTML = '<div id="mat-visitor-access-panel" role="dialog" aria-modal="true" aria-label="Join Medical Admission Tracker"></div>';
     document.body.appendChild(modal);
     document.addEventListener('click', async function (event) {
-      var target = event.target && event.target.closest ? event.target.closest('[data-va-mode],[data-va-info],[data-va-back],[data-va-close],[data-va-resume-guest],[data-va-new-guest],[data-va-external-login]') : null;
-      if (!target) return;
-      event.preventDefault();
-      event.stopPropagation();
-      if (target.hasAttribute('data-va-close')) { closeVisitorAccess(); return; }
-      if (target.hasAttribute('data-va-back')) { renderVisitorAccessStep('choices'); return; }
-      if (target.hasAttribute('data-va-info')) { renderVisitorAccessStep('info'); return; }
-      if (target.hasAttribute('data-va-new-guest')) { renderVisitorAccessStep('guest-form'); return; }
-      if (target.hasAttribute('data-va-external-login')) { window.location.href = 'https://serakib.github.io/Medical-Admission-Tracker-login/?mode=login'; return; }
-      if (target.hasAttribute('data-va-resume-guest')) {
-        var index = Number(target.getAttribute('data-va-resume-guest')) || 0;
-        var status = document.getElementById('mat-va-status');
-        target.disabled = true;
-        if (status) status.textContent = 'আগের Guest account যাচাই করা হচ্ছে…';
-        try { await restoreSavedGuestAccount(index); }
-        catch (error) {
-          if (status) status.textContent = error && error.message || 'Guest account restore হয়নি।';
-          target.disabled = false;
-          if (/validity শেষ|delete হয়েছে/i.test(String(error && error.message || ''))) renderVisitorAccessStep('guest');
-        }
-        return;
-      }
-      var mode = target.getAttribute('data-va-mode');
-      if (mode) renderVisitorAccessStep(mode);
-    }, true);
-    document.addEventListener('submit', async function (event) {
-      var form = event.target;
-      if (!form || !form.id || !form.id.startsWith('mat-visitor-')) return;
-      event.preventDefault();
-      event.stopPropagation();
-      var status = form.querySelector('[role="status"]') || document.getElementById('authMessage');
-      var button = form.querySelector('button[type="submit"]');
-      if (button) button.disabled = true;
-      try {
-        if (form.id === 'mat-visitor-guest-form') {
-          var values = Object.fromEntries(new FormData(form).entries());
-          var name = safeText(values.name || '', 80), college = safeText(values.college || '', 120), batch = safeText(values.batch || '', 40);
-          if (!name || !college || !batch) throw new Error('নাম, College ও Batch পূরণ করুন।');
-          if (!window.confirm('এই তথ্য দিয়ে Guest Account তৈরি করবেন?\n\nনাম: ' + name + '\nCollege: ' + college + '\nBatch: ' + batch)) {
-            if (button) button.disabled = false;
-            return;
-          }
-          if (status) { status.style.color = '#059669'; status.textContent = 'Guest Account তৈরি হচ্ছে…'; }
-          if (button) button.innerHTML = 'Guest Account তৈরি হচ্ছে <span class="mat-va-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>';
-          if (!window.MedGlobalLeague || typeof window.MedGlobalLeague.createGuestAccount !== 'function') throw new Error('Guest account service এখনো প্রস্তুত নয়।');
-          await window.MedGlobalLeague.createGuestAccount({ name: name, college: college, batch: batch });
-          app.authStateResolved = true;
-          app.authUser = null;
-          closeVisitorAccess();
-          updateVisitorAccessUI();
-          window.dispatchEvent(new CustomEvent('student-auth-state-resolved', { detail: { user: null, guest: true } }));
-          var successToast = document.getElementById('mat-visitor-success-toast');
-          if (!successToast) { successToast = document.createElement('div'); successToast.id = 'mat-visitor-success-toast'; successToast.setAttribute('role', 'status'); successToast.setAttribute('aria-live', 'polite'); successToast.style.cssText = 'position:fixed;z-index:2147483647;left:50%;bottom:22px;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:13px 18px;border-radius:13px;background:#047857;color:#fff;box-shadow:0 12px 35px rgba(0,0,0,.25);font:700 14px/1.5 system-ui,sans-serif;text-align:center'; document.body.appendChild(successToast); }
-          successToast.textContent = '✓ Guest Account সফলভাবে তৈরি হয়েছে। এখন Guest mode চালু।';
-          window.setTimeout(function () { if (successToast && successToast.parentNode) successToast.parentNode.removeChild(successToast); }, 4500);
-          return;
-        }
-        if (form.id === 'mat-visitor-signup-form') {
-          var signupValues = Object.fromEntries(new FormData(form).entries());
-          var signupProfile = {
-            name: safeText(signupValues.name || '', 80),
-            college: safeText(signupValues.college || '', 120),
-            batch: safeText(signupValues.batch || '', 40)
-          };
-          if (signupProfile.name.length < 2 || !signupProfile.college || !signupProfile.batch) {
-            throw new Error('নাম, College ও Batch সঠিকভাবে পূরণ করুন।');
-          }
-          if (!window.confirm('আপনার Personal Information নিশ্চিত করবেন?\n\nনাম: ' + signupProfile.name + '\nCollege: ' + signupProfile.college + '\nBatch: ' + signupProfile.batch + '\n\nএরপর আলাদা Login page-এ account তৈরি করবেন।')) {
-            if (button) button.disabled = false;
-            return;
-          }
-          localStorage.setItem('med_pending_registration_v1', JSON.stringify(Object.assign({}, signupProfile, { createdAt: Date.now() })));
-          if (status) { status.style.color = '#059669'; status.textContent = 'তথ্য নিশ্চিত হয়েছে। Secure Sign Up page-এ নেওয়া হচ্ছে…'; }
-          window.location.href = 'https://serakib.github.io/Medical-Admission-Tracker-login/?mode=signup';
-          return;
-        }
-        if (form.id === 'mat-visitor-login-form') {
-          window.location.href = 'https://serakib.github.io/Medical-Admission-Tracker-login/?mode=login';
-          return;
-        }
-      } catch (error) {
-        if (status) { status.style.color = '#dc2626'; status.textContent = error && error.message || 'Account তৈরি করা যায়নি।'; }
-        if (button) button.disabled = false;
-      }
-    }, true);
-    // Only explicitly marked actions are gated here. Feature APIs that need an
-    // identity call credentialsForCurrentUser(), which opens this same choice
-    // dialog at the point the protected action is submitted. Never intercept
-    // ordinary buttons, navigation, theme toggles, public settings, or form focus.
-    document.addEventListener('click', function (event) {
-      if (!isAccountFreeVisitor()) return;
       var target = event.target && event.target.closest
-        ? event.target.closest('[data-va-requires-account],[data-auth-required]')
+        ? event.target.closest('[data-va-close],[data-va-later],[data-va-google]')
         : null;
       if (!target) return;
       event.preventDefault();
       event.stopPropagation();
-      if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
-      openVisitorAccess('choices');
+      if (target.hasAttribute('data-va-close') || target.hasAttribute('data-va-later')) {
+        try { localStorage.setItem('mat_guest_signup_nudge_dismissed_at_v1', String(Date.now())); } catch (_) {}
+        closeVisitorAccess();
+        return;
+      }
+      if (target.hasAttribute('data-va-google')) {
+        var status = document.getElementById('mat-va-status');
+        target.disabled = true;
+        target.textContent = 'Connecting to Google…';
+        try {
+          if (!app || typeof app.signInWithGooglePopup !== 'function') throw new Error('Google sign-in is not ready. Please open the Login page.');
+          await app.signInWithGooglePopup();
+          closeVisitorAccess();
+        } catch (error) {
+          if (status) status.textContent = error && error.message ? error.message : 'Google sign-in failed. Please try again.';
+          target.disabled = false;
+          target.innerHTML = '<span class="mat-va-google-mark">G</span><span>Continue with Google (1-Click)</span>';
+        }
+      }
     }, true);
-    window.addEventListener('student-auth-state-resolved', function () {
-      restoreVisitorLocalProfile();
-      updateVisitorAccessUI();
-      scheduleVisitorAccessPrompt();
+    window.addEventListener('student-auth-state-resolved', function (event) {
+      if (event && event.detail && event.detail.user) {
+        closeVisitorAccess();
+        return;
+      }
+      syncIdentity().then(function () {
+        updateVisitorAccessUI();
+        scheduleVisitorAccessPrompt();
+      }).catch(function (error) {
+        console.warn('[Guest session] Automatic Guest setup failed:', error);
+      });
     });
-    window.addEventListener('student-profile-loaded', updateVisitorAccessUI);
     window.MedVisitorAccess = Object.freeze({
-      open: function () { openVisitorAccess('choices'); },
-      openGuestForm: function () { openVisitorAccess('guest'); },
-      openSignupForm: function () { openVisitorAccess('signup'); },
+      open: function () { openVisitorAccess('join'); },
+      openGuestForm: function () { openVisitorAccess('join'); },
+      openSignupForm: function () { if (typeof window.redirectToLogin === 'function') window.redirectToLogin(); else window.location.href = 'https://serakib.github.io/Medical-Admission-Tracker-login/?mode=signup'; },
       close: closeVisitorAccess
     });
-    restoreVisitorLocalProfile();
-    updateVisitorAccessUI();
-    scheduleVisitorAccessPrompt();
+    if (app.authStateResolved) {
+      syncIdentity().then(function () { scheduleVisitorAccessPrompt(); })
+        .catch(function (error) { console.warn('[Guest session] Automatic Guest setup failed:', error); });
+    }
   }
 
+  function renderVisitorAccessStep() {
+    var panel = document.getElementById('mat-visitor-access-panel');
+    if (!panel) return;
+    panel.innerHTML =
+      '<button type="button" class="mat-va-close" data-va-close aria-label="Close">×</button>' +
+      '<div class="mat-va-badge"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> MEDICAL ADMISSION TRACKER</div>' +
+      '<h2>JOIN MEDICAL ADMISSION TRACKER</h2>' +
+      '<p class="mat-va-subtitle">Sign in with Google in 1 click to keep your admission preparation progress, exam history and personalized tools synced to your account.</p>' +
+      '<div class="mat-va-benefits">' +
+        '<div class="mat-va-benefit"><i class="fa-solid fa-trophy" style="color:#22d3ee" aria-hidden="true"></i><span>Keep your exam results and full progress history</span></div>' +
+        '<div class="mat-va-benefit"><i class="fa-solid fa-bolt" style="color:#facc15" aria-hidden="true"></i><span>Sync your profile, XP/RP and study activity</span></div>' +
+        '<div class="mat-va-benefit"><i class="fa-solid fa-shield-halved" style="color:#34d399" aria-hidden="true"></i><span>Protect your account data beyond the 7-day Guest period</span></div>' +
+      '</div>' +
+      '<button type="button" class="mat-va-google" data-va-google><span class="mat-va-google-mark">G</span><span>Continue with Google (1-Click)</span></button>' +
+      '<button type="button" class="mat-va-later" data-va-later>MAYBE LATER</button>' +
+      '<p id="mat-va-status" class="mat-va-status" role="status" aria-live="polite"></p>';
+  }
   function ensureUI() {
     injectStyles();
     ensureTopControls();
