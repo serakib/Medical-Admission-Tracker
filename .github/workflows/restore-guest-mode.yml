@@ -1,0 +1,55 @@
+name: Restore Guest Mode Source
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why Guest Mode is being restored
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  restore-guest-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current Main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Restore preserved Guest Mode source snapshot
+        env:
+          ARCHIVE_BRANCH: guest-mode-archive
+        run: |
+          git fetch origin "${ARCHIVE_BRANCH}"
+          git checkout -b "guest-mode-recovery-${GITHUB_RUN_NUMBER}"
+          git checkout "FETCH_HEAD" -- \
+            js/app.js \
+            js/integrations/global-league-system.js \
+            js/integrations/integrated-features.js \
+            js/integrations/leaderboard-experience.js \
+            index.html offline.html 404.html \
+            supabase/functions/mat-api/index.ts \
+            student-guide.html scripts/test-pwa.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Prepare Guest Mode source recovery from archive"
+          git push origin "guest-mode-recovery-${GITHUB_RUN_NUMBER}"
+
+      - name: Open recovery pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          gh pr create \
+            --base main \
+            --head "guest-mode-recovery-${GITHUB_RUN_NUMBER}" \
+            --title "Prepare Guest Mode recovery" \
+            --body "This PR restores the preserved Guest Mode source files from guest-mode-archive.\n\nReason: ${REASON}\n\nReview current authentication, public-mode restrictions, Supabase schema and deleted production Guest records before merging. This workflow never merges or deploys automatically."
