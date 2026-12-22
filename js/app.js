@@ -44,7 +44,7 @@ const db = getFirestore(firebaseApp);
 
 let QUESTION_BANK = [];
 
-const REGISTERED_ACCOUNT_REQUIRED = false;
+const REGISTERED_ACCOUNT_REQUIRED = true;
 const PUBLIC_QUESTION_LIMIT = 50;
 
 class MedicalExamApp {
@@ -888,13 +888,7 @@ class MedicalExamApp {
                     } catch (eventError) {
                         console.warn('Could not dispatch auth-resolved event:', eventError);
                     }
-                    if (false && REGISTERED_ACCOUNT_REQUIRED && !activeUser) {
-                        try { window.MedGlobalLeague?.preserveActiveGuestForRegisteredLogin?.(); } catch (preserveError) {
-                            console.warn('Legacy Guest recovery snapshot could not be refreshed:', preserveError);
-                        }
-                        if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
-                        else window.location.replace(new URL('./login/', document.baseURI).href);
-                    }
+                    // Logged-out visitors stay on the public Dashboard; protected views are gated in showView().
                 }
             });
             this.authReady = true;
