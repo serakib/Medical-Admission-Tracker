@@ -1565,7 +1565,7 @@ class MedicalExamApp {
             }).catch(error=>{
                 this.setDataStatus('error',error.message||'Question Bank could not be loaded।');
                 // The startup promise stays rejected after a failed first request.
-                // Retry with a fresh request when the visitor opens Question Bank.
+                // Retry with a fresh request when the student opens Question Bank.
                 if(!this.questionsLoaded) this.refreshQuestionBank();
             });
             return;
