@@ -2877,7 +2877,7 @@ class MedicalExamApp {
         const normalizeId = value => String(value ?? '').split('-').pop();
         const localHistory = JSON.parse(localStorage.getItem(this.getHistoryKey()) || '[]');
         const identity = this.getLocalIdentityKey();
-        const currentServerHistory = identity !== 'visitor' && this.__serverProgressOwner === identity &&
+        const currentServerHistory = identity !== 'guest-pending' && this.__serverProgressOwner === identity &&
             Array.isArray(this.serverExamHistory) ? this.serverExamHistory : [];
         const allHistory = [...localHistory, ...currentServerHistory];
         const saved = allHistory.find(item => item && item.reviewData &&
@@ -3027,7 +3027,7 @@ class MedicalExamApp {
                 !localStorage.getItem('med_guest_session_expired_v1');
         } catch (_) {}
         const identity = this.getLocalIdentityKey();
-        const hasServerIdentity = identity !== 'visitor' && Boolean(this.authUser || hasGuestServerSession);
+        const hasServerIdentity = identity !== 'guest-pending' && Boolean(this.authUser || hasGuestServerSession);
         const hasCurrentServerHistory = hasServerIdentity && this.__serverProgressOwner === identity &&
             Array.isArray(this.serverExamHistory);
         const localByAttemptId = new Map(localHistory.filter(item => item && item.attemptId).map(item => [String(item.attemptId), item]));
@@ -3302,33 +3302,33 @@ window.updateExamRewardDisplay = function (reward) {
     const pbEl = document.getElementById('res-pb-earned');
     const rankEl = document.getElementById('res-rank-earned');
     const statusEl = document.getElementById('res-reward-status');
-    let visitorAccountCta = panel.querySelector('#visitor-result-account-cta');
+    let guestAccountCta = panel.querySelector('#guest-result-account-cta');
     if (reward.localOnly) {
         if (xpEl) xpEl.textContent = '—';
         if (rpEl) rpEl.textContent = '—';
         if (pbEl) pbEl.textContent = '—';
         if (rankEl) rankEl.textContent = '';
-        if (statusEl) statusEl.textContent = reward.message || 'Visitor mode: result শুধু এই device-এ localভাবে সংরক্ষিত।';
+        if (statusEl) statusEl.textContent = reward.message || 'Guest session is not connected yet. This result is waiting to sync.';
         panel.dataset.rewardState = 'local-only';
-        if (!visitorAccountCta) {
-            visitorAccountCta = document.createElement('button');
-            visitorAccountCta.id = 'visitor-result-account-cta';
-            visitorAccountCta.type = 'button';
-            visitorAccountCta.className = 'mt-3 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2';
-            visitorAccountCta.textContent = 'Server-এ নিজের progress রাখতে Account তৈরি করুন';
-            visitorAccountCta.addEventListener('click', () => {
+        if (!guestAccountCta) {
+            guestAccountCta = document.createElement('button');
+            guestAccountCta.id = 'guest-result-account-cta';
+            guestAccountCta.type = 'button';
+            guestAccountCta.className = 'mt-3 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2';
+            guestAccountCta.textContent = 'Guest session reconnect করুন';
+            guestAccountCta.addEventListener('click', () => {
                 if (window.MedVisitorAccess && typeof window.MedVisitorAccess.open === 'function') {
                     window.MedVisitorAccess.open();
                 } else if (statusEl) {
                     statusEl.textContent = 'Account options এখনো প্রস্তুত নয়। পেজ reload করে আবার চেষ্টা করুন।';
                 }
             });
-            panel.appendChild(visitorAccountCta);
+            panel.appendChild(guestAccountCta);
         }
-        visitorAccountCta.hidden = false;
+        guestAccountCta.hidden = false;
         return;
     }
-    if (visitorAccountCta) visitorAccountCta.hidden = true;
+    if (guestAccountCta) guestAccountCta.hidden = true;
     if (reward.success && !reward.pending) {
         const xp = reward.xpGained == null || !Number.isFinite(Number(reward.xpGained)) ? null : Number(reward.xpGained);
         const rp = reward.rankPointsDelta == null || !Number.isFinite(Number(reward.rankPointsDelta)) ? null : Number(reward.rankPointsDelta);
