@@ -3691,9 +3691,120 @@ window.handleLogout = function() {
  */
 function refreshGuestDeletionCard() {
     const card = document.getElementById('account-guest-delete-card');
-    if (card) { card.classList.add('hidden'); card.setAttribute('aria-hidden', 'true'); }
+    if (!card) return;
+    const profile = window.app?.profile || {};
+    const currentUser = auth.currentUser || window.app?.authUser || null;
+    const hasGuestToken = !!localStorage.getItem('med_sheet_guest_token_v1') && !localStorage.getItem('med_guest_session_expired_v1');
+    const isAdmin = profile.isAdmin === true || (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === String(currentUser?.uid || ''));
+    const isRegisteredUser = !!currentUser && currentUser.isAnonymous !== true;
+    const isConfirmedRegisteredProfile = String(profile.accountType || '').toUpperCase() === 'REGISTERED';
+    const isAdminManagementOpen = window.__matAdminManagementOpen === true;
+    const isGuest = !isAdminManagementOpen && !isAdmin && !isRegisteredUser && !isConfirmedRegisteredProfile && (
+      currentUser
+        ? currentUser.isAnonymous === true && String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
+        : String(profile.accountType || '').toUpperCase() === 'GUEST' && hasGuestToken
+    );
+    // Keep Guest deletion available only to the currently verified Guest identity.
+    if (isGuest) {
+        matSetAccountDeletionContext_({
+            user: currentUser,
+            identity: 'guest',
+            authReady: true,
+            isAdmin: false,
+            guestEligible: true
+        });
+    } else if (matAccountDeletionState_.identity === 'guest') {
+        matAccountDeletionState_.guestEligible = false;
+        matSyncAccountDangerZoneVisibility_();
+    }
+    const title = card.querySelector('h3');
+    const description = card.querySelector('p');
+    const start = card.querySelector('#account-guest-delete-start');
+    let pending = card.querySelector('#guest-deletion-pending');
+    let cancel = card.querySelector('#guest-deletion-cancel');
+    if (!pending) {
+      pending = document.createElement('div');
+      pending.id = 'guest-deletion-pending';
+      pending.className = 'hidden mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200';
+      card.appendChild(pending);
+    }
+    if (!cancel) {
+      cancel = document.createElement('button');
+      cancel.id = 'guest-deletion-cancel';
+      cancel.type = 'button';
+      cancel.className = 'hidden mt-2 rounded-xl border border-amber-500 px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-100 dark:text-amber-200 dark:hover:bg-amber-950/50';
+      cancel.textContent = 'Cancel deletion';
+      card.appendChild(cancel);
+      cancel.addEventListener('click', async () => {
+        cancel.disabled = true;
+        try {
+          const api = window.MedGlobalLeague;
+          if (!api?.cancelGuestDeletion) throw new Error('Guest deletion API এখনো প্রস্তুত নয়।');
+          await api.cancelGuestDeletion();
+          refreshGuestDeletionCard();
+          alert('Guest account deletion cancelled. আপনার account স্বাভাবিকভাবে চালু আছে।');
+        } catch (error) {
+          alert(error?.message || 'Deletion cancel করা যায়নি।');
+        } finally { cancel.disabled = false; }
+      });
+    }
+    if (!isGuest) {
+      if (title) title.textContent = 'Delete Account';
+      if (pending) pending.classList.add('hidden');
+      if (cancel) cancel.classList.add('hidden');
+      matSyncAccountDangerZoneVisibility_();
+      return;
+    }
+    const isPending = profile.guestDeletionPending === true && !!profile.guestDeletionScheduledAt;
+    if (title) title.textContent = isPending ? 'Guest deletion pending' : 'Delete Guest Account';
+    if (description) description.textContent = isPending
+      ? 'আপনার Guest account এখনো চালু আছে। নির্ধারিত সময় শেষ হওয়ার আগে চাইলে deletion cancel করতে পারবেন।'
+      : 'Password ছাড়াই Guest account delete request করা যাবে। দুইবার confirmation-এর পর ৭২ ঘণ্টা pending থাকবে; এই সময়ে account ব্যবহার করতে পারবেন।';
+    if (start) {
+      start.classList.toggle('hidden', isPending);
+      start.innerHTML = '<i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete Guest account';
+    }
+    const deadline = isPending ? Date.parse(profile.guestDeletionScheduledAt) : NaN;
+    const remainingMs = Number.isFinite(deadline) ? Math.max(0, deadline - Date.now()) : 0;
+    const countdownActive = isPending && remainingMs > 0;
+    if (pending) {
+      pending.classList.toggle('hidden', !isPending);
+      if (isPending) {
+        if (countdownActive) {
+          const totalSeconds = Math.floor(remainingMs / 1000);
+          const days = Math.floor(totalSeconds / 86400);
+          const hours = Math.floor((totalSeconds % 86400) / 3600);
+          const minutes = Math.floor((totalSeconds % 3600) / 60);
+          const seconds = totalSeconds % 60;
+          const parts = [];
+          if (days) parts.push(days + 'd');
+          parts.push(String(hours).padStart(2, '0') + 'h', String(minutes).padStart(2, '0') + 'm', String(seconds).padStart(2, '0') + 's');
+          pending.innerHTML = '<strong>Deletion pending</strong><div style="font-size:1.35rem;font-weight:900;letter-spacing:.04em;margin:5px 0">' + parts.join(' ') + ' remaining</div><small>সময় শেষ না হওয়া পর্যন্ত আপনার Guest account চালু থাকবে।</small>';
+        } else {
+          pending.textContent = '৭২ ঘণ্টার সময়সীমা শেষ হয়েছে। Server cleanup শিগগিরই deletion সম্পন্ন করবে; এই পর্যায়ে cancellation আর সম্ভব নয়।';
+        }
+        const adminReason = String(profile.guestDeletionReason || '').trim();
+        if (adminReason) {
+          const reasonBox = document.createElement('div');
+          reasonBox.className = 'mt-3 rounded-lg border border-amber-300/80 bg-white/70 p-3 text-sm leading-6 dark:border-amber-700 dark:bg-slate-900/50';
+          const reasonTitle = document.createElement('strong');
+          reasonTitle.textContent = 'Admin-এর দেওয়া কারণ';
+          const reasonText = document.createElement('p');
+          reasonText.className = 'mt-1 whitespace-pre-wrap break-words';
+          reasonText.textContent = adminReason;
+          reasonBox.append(reasonTitle, reasonText);
+          pending.appendChild(reasonBox);
+        }
+      }
+    }
+    if (cancel) cancel.classList.toggle('hidden', !countdownActive);
+    if (start) start.classList.toggle('hidden', isPending);
+    matSyncAccountDangerZoneVisibility_();
 }
 window.addEventListener('student-progress-updated', refreshGuestDeletionCard);
+if (!window.__guestDeletionCountdownTimer) {
+    window.__guestDeletionCountdownTimer = window.setInterval(refreshGuestDeletionCard, 1000);
+}
 
 window.handleAccountDeletion = function() {
     if (document.getElementById('account-delete-confirmation-modal')) return;
@@ -3703,7 +3814,6 @@ window.handleAccountDeletion = function() {
         console.warn('[Account deletion] Admin account deletion is unavailable.');
         return;
     }
-    if ((user?.isAnonymous || !user) && String(guestProfile.accountType || '').toUpperCase() === 'GUEST') return;
     if ((user?.isAnonymous || !user) && String(guestProfile.accountType || '').toUpperCase() === 'GUEST') {
       const overlay = document.createElement('div');
       overlay.id = 'account-delete-confirmation-modal';
