@@ -769,8 +769,6 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     var name = safeText(fields.name || 'Guest Student', 80) || 'Guest Student';
     var college = safeText(fields.college || '', 120);
     var batch = safeText(fields.batch || '', 40);
-    var info = readExpiredGuest() || {};
-    clearExpiredGuestLocalData(info);
     var response = await request({ action: 'createGuest', name: name, college: college, batch: batch });
     if (!response.guestToken) throw new Error('Guest API returned no guest token.');
     try {
@@ -787,9 +785,8 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     return profile;
   }
   async function ensureGuest() {
-    var expired = readExpiredGuest();
     var savedToken = getGuestToken();
-    if (expired || !savedToken) return createNewGuestAccount({ name: 'Guest Student' });
+    if (!savedToken) return createNewGuestAccount({ name: 'Guest Student' });
     var response;
     try {
       response = await request({ action: 'createGuest', guestToken: savedToken });
@@ -822,9 +819,12 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     fields = fields || {};
     var idToken = await app.authUser.getIdToken();
     var existing = app.profile || {};
+    var guestToken = '';
+    try { guestToken = String(localStorage.getItem(GUEST_TOKEN_KEY) || '').trim(); } catch (_) {}
     var response = await request({
       action: 'registerUser',
       idToken: idToken,
+      guestToken: guestToken,
       name: safeText(fields.name || existing.name || app.authUser.displayName || '', 80),
       college: safeText(fields.college || existing.college || '', 120),
       batch: safeText(fields.batch || existing.batch || existing.class || '', 40),
@@ -834,6 +834,14 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     });
     if (!response.user) throw new Error('Medical API did not return the registered profile.');
     var registeredProfile = applyProfile(response.user);
+    if (response.guestClaim && response.guestClaim.claimed === true) {
+      try {
+        localStorage.removeItem(GUEST_TOKEN_KEY);
+        localStorage.removeItem(GUEST_ID_KEY);
+        localStorage.removeItem(GUEST_EXPIRED_KEY);
+      } catch (_) {}
+      console.info('[Account] Guest data transferred to Registered account.', response.guestClaim.moved || {});
+    }
     // Firebase profile mirroring is secondary: never block leaderboard entry on it.
     // applyProfile already schedules the mirror and logs/retries failures separately.
     return registeredProfile;
