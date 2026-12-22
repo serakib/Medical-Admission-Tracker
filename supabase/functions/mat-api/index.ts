@@ -30,7 +30,7 @@ async function authenticate(payload: Record<string, unknown>) {
   const guestToken = String(payload.guestToken || "").trim();
   if (guestToken) {
     throw new Error("Guest Mode is temporarily disabled. Please sign in with a Registered Account.");
-    /* Reversible legacy Guest-token authentication retained below. */
+    /* Reversible legacy Guest-token authentication retained below.
     const tokenHash = await sha256(guestToken);
     const { data, error } = await supabase.from("mat_students").select("*")
       .eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
