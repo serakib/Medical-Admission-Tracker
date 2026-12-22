@@ -409,9 +409,26 @@ Deno.serve(async (request: Request) => {
         }).eq("user_id", uid);
         if (error) throw error;
       }
+      const guestToken = String(payload.guestToken || "").trim();
+      let guestClaim = null;
+      if (guestToken) {
+        guestClaim = await supabase.rpc("mat_claim_guest_account", {
+          p_guest_token_hash: await sha256(guestToken),
+          p_registered_user_id: uid
+        });
+        if (guestClaim.error) throw guestClaim.error;
+      }
       const { data: user, error } = await supabase.from("mat_students").select("*").eq("user_id", uid).single();
       if (error) throw error;
-      return json({ success: true, created: !existing, user: publicProfile(user), message: existing ? "Profile loaded." : "Registered profile created." }, 200, origin);
+      return json({
+        success: true,
+        created: !existing,
+        guestClaim: guestClaim?.data || null,
+        user: publicProfile(user),
+        message: guestClaim?.data?.claimed
+          ? "Registered profile created and Guest data transferred."
+          : (existing ? "Profile loaded." : "Registered profile created.")
+      }, 200, origin);
     }
 
     if (action === "createGuest" || action === "guestCreate") {
