@@ -937,9 +937,7 @@
   function unreadCount() { return state.notifications.filter(item => item.unread).length; }
   function renderBadge() {
     const signedIn = !!signedInUid();
-    // Guests retain the mandatory policy announcement and can also see incoming friend requests.
-    const guestRequests = state.notifications.filter(item => item.type === 'friend_request' && !item.archivedAt);
-    const count = signedIn ? unreadCount() : 1 + guestRequests.filter(item => item.unread).length;
+    const count = signedIn ? unreadCount() : 0;
     const total = signedIn ? state.notifications.length : 0;
     document.querySelectorAll('[data-mat-notification-badge]').forEach(function (badge) {
       badge.textContent = count > 99 ? '99+' : String(count);
