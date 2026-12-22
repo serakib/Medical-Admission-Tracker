@@ -1163,7 +1163,10 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     if (!app.authUser && (!getGuestToken() || readExpiredGuest())) await syncIdentity();
     var creds = await credentialsForCurrentUser();
     var response = await request(Object.assign({ action: 'updateProfile' }, creds, allowed));
-    if (!response.user) throw new Error('Updated profile was not returned by the API.');
+    // Show a confirmed-save state only when the server explicitly confirms the write.
+    if (!response || response.success !== true || !response.user) {
+      throw new Error('Server did not confirm that the profile was updated.');
+    }
     var updatedProfile = applyProfile(response.user);
     // Supabase is the authoritative profile store; no Firestore profile mirror is written.
     Promise.resolve(profileMirrorPromise).catch(function (error) {
@@ -3607,9 +3610,13 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
           button.innerHTML = 'Saving profile<span class="medical-save-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>';
         }
         if (status) {
+          // Clear any previous success message immediately; never leave it visible
+          // while this save request is still in progress.
           status.className = 'text-sm text-blue-600 dark:text-blue-400';
-          status.textContent = 'Profile save হচ্ছে…';
+          status.textContent = 'আপডেট হচ্ছে…';
           status.removeAttribute('title');
+          status.setAttribute('role', 'status');
+          status.setAttribute('aria-live', 'polite');
         }
         try {
           // Supabase is the canonical profile store for new Guest and registered users.
