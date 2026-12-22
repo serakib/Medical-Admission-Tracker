@@ -31,3 +31,12 @@ Guest Mode is not isolated to one module. Its compatibility, identity, UI, accou
 - Source branch: `main`
 - Source commit: `b4d6e91be6332516deb4a08aee558c964ed66334`
 - Archive branch: `guest-mode-archive`
+
+
+## One-click recovery entry point
+
+The current `main` branch includes a manual GitHub Actions workflow named **Restore Guest Mode Source** at `.github/workflows/restore-guest-mode.yml`.
+
+Run it from **Actions → Restore Guest Mode Source → Run workflow**. It creates a recovery branch from the current Main, restores the preserved Guest implementation files from this archive, and opens a review PR. It does not merge or deploy. This makes the source recovery a one-click operation while keeping production activation under explicit review.
+
+The archive is a source snapshot, not a production database backup. Production Guest records were permanently deleted and are not recoverable from this branch.
