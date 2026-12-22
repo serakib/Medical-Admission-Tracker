@@ -411,7 +411,38 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=answer-review-fallback-20261221-1/, 'Main app bundle must bypass stale browser and PWA cache entries.');
-assert.match(offline, /app\.bundle\.js\?v=answer-review-fallback-20261221-1/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=guest-two-mode-20261222-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
+assert.match(offline, /app\.bundle\.js\?v=guest-two-mode-20261222-1/, 'Offline app must use the same fresh app bundle version.');
+
+
+const guestRetentionMigration = read('supabase/migrations/20261222161000_guest_seven_day_retention.sql');
+const matApi = read('supabase/functions/mat-api/index.ts');
+
+assert.match(globalLeague, /return ensureGuest\(\)/,
+  'Every unauthenticated session must bootstrap a server-backed Guest identity.');
+assert.match(globalLeague, /300000/,
+  'The registered-account invitation must wait five minutes after page entry.');
+assert.match(globalLeague, /data-va-google/,
+  'The Guest invitation must expose the direct Google sign-in action.');
+assert.match(globalLeague, /data-va-later/,
+  'The Guest invitation must allow the student to dismiss it.');
+assert.match(globalLeague, /Keep your registered account and future progress synced across devices/,
+  'The invitation must describe registered-account benefits without promising a Guest-data transfer.');
+assert.doesNotMatch(globalLeague, /med_sheet_profile_v1_visitor|isAccountFreeVisitor|Visitor mode/,
+  'The legacy local-only Visitor identity must not remain in the active account flow.');
+assert.match(app, /signInWithGooglePopup\(\)/,
+  'The account invitation must use the existing Firebase authentication session.');
+assert.match(app, /signInWithPopup/,
+  'Google sign-in must use Firebase popup authentication.');
+assert.match(matApi, /Guest identity is created automatically on first entry/,
+  'The API must permit automatic Guest creation without a profile form.');
+assert.match(guestRetentionMigration, /created_at <= now\(\) - interval '7 days'/,
+  'Guest retention must be measured from server-side account creation time.');
+assert.match(guestRetentionMigration, /account_type = 'GUEST'/,
+  'Automatic retention cleanup must target Guest accounts only.');
+assert.match(guestRetentionMigration, /cron\.schedule/,
+  'Guest cleanup must run on a recurring server-side schedule.');
+assert.match(worker, /shell-v44/,
+  'The PWA shell cache must be invalidated for the new account flow.');
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
