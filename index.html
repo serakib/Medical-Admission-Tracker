@@ -493,6 +493,34 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
   .mat-header-profile{justify-self:end;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgba(203,213,225,.45);border-radius:999px;background:rgba(15,23,42,.42);color:#dce6f4;font:inherit;font-size:12px;font-weight:800;letter-spacing:.035em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
   .mat-header-profile:hover{background:rgba(148,163,184,.13);border-color:rgba(226,232,240,.75);transform:translateY(-1px)}
   .mat-header-profile i{font-size:14px;color:#9fb0c6}
+  /* Reference-matched signed-in account pill: icon + the real account name. */
+  .mat-header-auth-actions #mat-header-profile-button{
+    justify-content:flex-start;gap:14px;box-sizing:border-box;
+    width:auto;min-width:247px;max-width:min(360px,calc(100vw - 44px));
+    height:50px;min-height:50px;padding:0 24px;
+    border:1px solid rgba(203,213,225,.86);border-radius:999px;
+    background:transparent;color:#9ca8b9;
+    font-size:16px;font-weight:800;letter-spacing:.025em;
+    box-shadow:none;text-align:left;
+  }
+  .mat-header-auth-actions #mat-header-profile-button:hover{
+    background:rgba(148,163,184,.07);border-color:rgba(226,232,240,.95);
+    transform:translateY(-1px);
+  }
+  .mat-header-auth-actions #mat-header-profile-button i{
+    flex:0 0 18px;width:18px;font-size:18px;color:#9ca8b9;
+  }
+  .mat-header-auth-actions #mat-header-profile-button span{
+    display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;text-transform:uppercase;
+  }
+  html[data-theme="light"] .mat-header-auth-actions #mat-header-profile-button{
+    border-color:#aeb8c6;background:rgba(255,255,255,.35);color:#526174;
+  }
+  html[data-theme="light"] .mat-header-auth-actions #mat-header-profile-button i{color:#64748b}
+  @media(max-width:1180px){
+    .mat-header-auth-actions #mat-header-profile-button{min-width:0;max-width:260px;padding:0 18px;font-size:14px}
+  }
   .mat-header-menu{position:absolute;top:calc(100% + 18px);left:50%;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.9fr);gap:20px;width:min(760px,calc(100vw - 48px));padding:22px;border:1px solid rgba(148,163,184,.2);border-radius:24px;background:rgba(25,31,47,.96);color:#e7edf7;box-shadow:0 28px 80px rgba(0,0,0,.42);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);transform:translateX(-50%);animation:matMenuEnter .2s cubic-bezier(.2,.8,.2,1) both}
   .mat-header-menu[hidden]{display:none!important}
   .mat-header-menu-compact{width:min(520px,calc(100vw - 48px));grid-template-columns:minmax(0,1fr)}
@@ -1299,16 +1327,19 @@ function syncMatHeaderProfileButton(){
   button.hidden=!isRegistered;
   if(!isRegistered)return;
   var isGoogle=!!(user.providerData||[]).some(function(provider){return provider&&provider.providerId==='google.com';});
+  var emailName=String(user.email||'').split('@')[0];
+  // Google accounts use Google's account name; other accounts use the saved MAT profile name.
+  // Never substitute a hard-coded sample/student name when the account has no profile name.
   var displayName=isGoogle
-    ? (user.displayName||user.email&&user.email.split('@')[0]||'Student')
-    : (profile.name||user.displayName||user.email&&user.email.split('@')[0]||'Student');
-  displayName=String(displayName).replace(/\\s+/g,' ').trim()||'Student';
+    ? (user.displayName||profile.name||emailName||user.email||'My Profile')
+    : (profile.name||user.displayName||emailName||user.email||'My Profile');
+  displayName=String(displayName).replace(/\\s+/g,' ').trim();
   var label=button.querySelector('span');
   var icon=button.querySelector('i');
-  if(label)label.textContent=displayName;
+  if(label)label.textContent=displayName||'My Profile';
   if(icon)icon.className='fa-regular fa-user';
   button.title='My Profile';
-  button.setAttribute('aria-label','My Profile: '+displayName);
+  button.setAttribute('aria-label','My Profile: '+(displayName||'account'));
   button.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();};
 }
 function syncSidebarAuthButton(){
