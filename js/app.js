@@ -2467,7 +2467,7 @@ class MedicalExamApp {
         document.getElementById('q-subject').innerText = this.localizedSubject(q.subject);
         const sourceText = String(q.source || '');
         const suppliedYear = String(q.year || (sourceText.match(/20\d{2}[-–]20\d{2}/) || [])[0] || '').trim();
-        document.getElementById('q-source').innerText = /user[\\s_-]*provided/i.test(sourceText) && suppliedYear
+        document.getElementById('q-source').innerText = /user[\s_-]*provided/i.test(sourceText) && suppliedYear
             ? `Medical Exam-${suppliedYear}`
             : (q.year ? `${this.localizedSource(q.source)} • ${q.year}` : this.localizedSource(q.source));
         document.getElementById('q-difficulty').classList.add('hidden');
