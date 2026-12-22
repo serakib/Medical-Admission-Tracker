@@ -420,7 +420,7 @@ class MedicalExamApp {
             await authReadyPromise;
             if (!this.authStateResolved) throw new Error('Authentication/profile state was not resolved');
             if (this.__initialProfileLoadError) throw new Error(this.__initialProfileLoadError.message || 'Profile data could not be loaded');
-            return this.profile || this.authUser || { visitor: true };
+            return this.profile || this.authUser || { accountType: 'GUEST', guestPending: true };
         }, 18000);
         const notificationsPromise = runSection('notifications', async () => {
             await authReadyPromise;
@@ -1112,17 +1112,11 @@ class MedicalExamApp {
     }
 
     continueAsGuest() {
-        // Never create a local-only pseudo Guest. All Guest accounts must be
-        // created through the required Personal Information + confirmation flow.
-        if (window.MedVisitorAccess && typeof window.MedVisitorAccess.openGuestForm === 'function') {
-            window.MedVisitorAccess.openGuestForm();
-            return;
+        // Guest is automatic; retry server identity creation if startup was offline.
+        const league = window.MedGlobalLeague;
+        if (league && typeof league.syncIdentity === 'function') {
+            league.syncIdentity().catch(error => console.warn('Guest session is not ready yet:', error));
         }
-        if (window.MedVisitorAccess && typeof window.MedVisitorAccess.open === 'function') {
-            window.MedVisitorAccess.open();
-            return;
-        }
-        console.warn('Guest account onboarding is not ready yet.');
     }
 
     friendlyAuthError(error) {
@@ -2093,8 +2087,8 @@ class MedicalExamApp {
     }
 
     openAccountAuth(mode = 'login') {
-        // A protected feature must offer Guest / Sign Up / Login to a public
-        // visitor. Only an already active identity uses Switch -> Login portal.
+        // Guest is the default identity. Protected features only need the existing
+        // Login page when the user explicitly chooses to switch to a registered account.
         if (mode === 'login') {
             const hasGuest = !!localStorage.getItem('med_sheet_guest_token_v1') &&
                 !localStorage.getItem('med_guest_session_expired_v1');
