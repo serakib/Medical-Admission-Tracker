@@ -344,7 +344,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     // Copy a found snapshot into the stable v3 key so future visits use one location.
     if (!Array.isArray(rows)) {
       // Legacy account caches may be read only for the verified current identity.
-      // Visitors may read the public anonymous snapshot, never a former Guest cache.
+      // Guest sessions may read the public anonymous snapshot, never a former Guest cache.
       var legacyIds = [String(currentUserId() || ''), 'anonymous'];
       for (var i = 0; i < legacyIds.length && !Array.isArray(rows); i++) {
         var legacyScope = legacyIds[i].replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 96) || 'anonymous';
@@ -366,7 +366,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     var key = cacheKeyForPeriod(selected);
     leaderboardCacheMemory[key] = list;
     try { localStorage.setItem(key, JSON.stringify(list)); } catch (_) {}
-    // Keep a public, account-neutral snapshot too, so anonymous visitors can
+    // Keep a public, account-neutral snapshot too, so Guest sessions can
     // immediately see the latest global board without inheriting another user's isMine flag.
     if (selected !== 'friends') {
       var suffix = selected === 'weekly' ? '_weekly' : '_monthly';
@@ -1150,8 +1150,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     if (Object.prototype.hasOwnProperty.call(allowed, 'name') && allowed.name.length < 2) {
       throw new Error('নাম কমপক্ষে ২ অক্ষরের হতে হবে।');
     }
-    // Visitor profile edits and avatar selections are useful locally, but are
-    // deliberately not written to Medical Sheets or treated as verified data.
+    // Guest profile edits are written to the server-backed Guest identity after bootstrap.
     // If Guest bootstrap is still resolving, wait for the server-backed identity.
     if (!app.authUser && (!getGuestToken() || readExpiredGuest())) await syncIdentity();
     var creds = await credentialsForCurrentUser();
