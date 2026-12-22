@@ -1152,34 +1152,8 @@ var MED_VISITOR_PAGE_ENTRY_AT = Date.now();
     }
     // Visitor profile edits and avatar selections are useful locally, but are
     // deliberately not written to Medical Sheets or treated as verified data.
-    if (!app.authUser && (!getGuestToken() || readExpiredGuest())) {
-      var visitorKey = 'med_sheet_profile_v1_visitor';
-      var visitorProfile = parseJson(localStorage.getItem(visitorKey), {}) || {};
-      Object.keys(allowed).forEach(function (key) { visitorProfile[key] = allowed[key]; });
-      visitorProfile.accountType = 'VISITOR';
-      visitorProfile.localOnly = true;
-      visitorProfile.uid = '';
-      visitorProfile.userId = '';
-      visitorProfile.email = '';
-      try { localStorage.setItem(visitorKey, JSON.stringify(visitorProfile)); }
-      catch (_) { throw new Error('এই browser-এ local profile save করা যায়নি। Storage space পরীক্ষা করুন।'); }
-      app.profile = visitorProfile;
-      currentProfile = null;
-      if (typeof app.renderAccountProfile === 'function') {
-        try { app.renderAccountProfile(); } catch (error) { console.warn('[Visitor profile] UI refresh failed:', error); }
-      }
-      updateTopControls(visitorProfile);
-      var nameInput = document.getElementById('medical-profile-name');
-      var collegeInput = document.getElementById('medical-profile-college');
-      var batchInput = document.getElementById('medical-profile-batch');
-      if (nameInput && Object.prototype.hasOwnProperty.call(allowed, 'name')) nameInput.value = allowed.name;
-      if (collegeInput && Object.prototype.hasOwnProperty.call(allowed, 'college')) collegeInput.value = allowed.college;
-      if (batchInput && Object.prototype.hasOwnProperty.call(allowed, 'batch')) batchInput.value = allowed.batch;
-      try {
-        window.dispatchEvent(new CustomEvent('student-profile-loaded', { detail: Object.assign({}, visitorProfile, { localOnly: true }) }));
-      } catch (_) {}
-      return visitorProfile;
-    }
+    // If Guest bootstrap is still resolving, wait for the server-backed identity.
+    if (!app.authUser && (!getGuestToken() || readExpiredGuest())) await syncIdentity();
     var creds = await credentialsForCurrentUser();
     var response = await request(Object.assign({ action: 'updateProfile' }, creds, allowed));
     if (!response.user) throw new Error('Updated profile was not returned by the API.');
@@ -2683,9 +2657,9 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     else if (leaderboardManualRefreshActive) setLeaderboardRefreshBusy(false, false);
     ensureUI();
     var periodForRequest = selectedPeriod;
-    if (periodForRequest === 'friends' && (!app.authStateResolved || isAccountFreeVisitor())) {
+    if (periodForRequest === 'friends' && (!app.authStateResolved || (!app.authUser && (!getGuestToken() || readExpiredGuest())))) {
       renderRows([]);
-      setStatus('Friends Leaderboard দেখতে Guest Account তৈরি করুন অথবা Sign Up করুন।', false);
+      setStatus('Guest session প্রস্তুত হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।', false);
       setLeaderboardRefreshBusy(false);
       setBackgroundSyncIndicator(false, false);
       return;
@@ -2911,22 +2885,9 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       timeUsed: safeText(meta.timeUsed || '', 20),
       questionIds: Array.isArray(meta.questionIds) ? Array.from(new Set(meta.questionIds.map(id => safeText(id, 160)).filter(Boolean))).slice(0, 1000) : []
     };
-    // A public Visitor may complete exams and keep their learning history locally.
-    // Do not call the Medical API, open the account dialog, or queue an anonymous result.
-    if (!app.authUser && (!getGuestToken() || readExpiredGuest())) {
-      return saveReward({
-        success: false,
-        pending: false,
-        synced: false,
-        localOnly: true,
-        attemptId: attemptId,
-        xpGained: null,
-        rankPointsDelta: null,
-        pbGained: null,
-        message: 'Visitor mode: এই exam result শুধু এই device-এ localভাবে সংরক্ষিত। Server-এ verified profile, result, XP/RP ও leaderboard progress রাখতে Guest বা Registered Account তৈরি করুন।'
-      });
-    }
     try {
+      // Every exam result belongs to the automatic Guest or the signed-in account.
+      // If the network is unavailable, retain it in the retry queue until Guest sync works.
       await syncIdentity();
       item.userId = currentUserId();
       var reward = await submitResult(item);
@@ -2946,7 +2907,6 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
   }
   async function flushQueue() {
     if (!navigator.onLine) return;
-    if (!app.authUser && (!getGuestToken() || readExpiredGuest())) return;
     var queue = getQueue();
     if (!queue.length) return;
     try { await syncIdentity(); } catch (_) { return; }
