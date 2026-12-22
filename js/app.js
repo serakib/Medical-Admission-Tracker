@@ -1351,21 +1351,31 @@ class MedicalExamApp {
     }
 
     async syncFirebaseStudentProfile(fields = {}) {
-        // Backward-compatible method name only. Supabase is canonical and no
-        // new profile writes are sent to Firestore.
+        // Backward-compatible entry point: always persist through the canonical
+        // Supabase profile adapter instead of updating only this browser snapshot.
         if (!this.authUser) return false;
+        if (!window.MedGlobalLeague || typeof window.MedGlobalLeague.updateProfile !== 'function') {
+            throw new Error('Profile sync service is not ready. Please try again.');
+        }
         const safeFields = {};
         ['name','college','batch','class','mobile','bloodGroup','avatar'].forEach(key => {
-            if (Object.prototype.hasOwnProperty.call(fields,key)) safeFields[key] = fields[key];
+            if (Object.prototype.hasOwnProperty.call(fields,key)) safeFields[key === 'class' ? 'batch' : key] = fields[key];
         });
+        const saved = await window.MedGlobalLeague.updateProfile(safeFields);
+        if (!saved) throw new Error('Profile changes were not confirmed by the server.');
+        this.profile = Object.assign({}, this.profile || {}, saved, {
+            uid: this.authUser.uid,
+            userId: saved.userId || this.authUser.uid,
+            email: this.authUser.email || (this.profile && this.profile.email) || ''
+        });
+        // Firebase Auth displayName is a convenience label only; the profile
+        // record above remains authoritative if this secondary update fails.
         if (safeFields.name && String(this.authUser.displayName || '') !== String(safeFields.name)) {
-            await updateProfile(this.authUser,{displayName:String(safeFields.name).slice(0,80)});
+            try { await updateProfile(this.authUser,{displayName:String(safeFields.name).slice(0,80)}); }
+            catch (error) { console.warn('[Profile sync] Firebase Auth display name mirror failed:', error); }
         }
         this.__profileMirrorPending = false;
-        this.profile = Object.assign({},this.profile||{},safeFields,{
-            uid:this.authUser.uid,email:this.authUser.email||(this.profile&&this.profile.email)||''
-        });
-        return true;
+        return this.profile;
     }
 
     getDemoLeaderboardRows(){ return []; }
