@@ -481,6 +481,10 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
   .mat-header-index{font-size:9px;letter-spacing:.12em;color:#64748b;font-weight:900}
   .mat-header-chevron{font-size:10px;transition:transform .2s}
   .mat-header-link.is-open .mat-header-chevron{transform:rotate(180deg)}
+  .mat-header-auth-actions{justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+  .mat-header-auth-actions .mat-header-profile{justify-self:auto;text-decoration:none}
+  .mat-header-auth-actions .mat-header-register{border-color:rgba(110,231,183,.48);background:rgba(16,185,129,.12);color:#b9f6df}
+  .mat-header-auth-actions .mat-header-register:hover{border-color:rgba(110,231,183,.8);background:rgba(16,185,129,.2)}
   .mat-header-profile{justify-self:end;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgba(203,213,225,.45);border-radius:999px;background:rgba(15,23,42,.42);color:#dce6f4;font:inherit;font-size:12px;font-weight:800;letter-spacing:.035em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
   .mat-header-profile:hover{background:rgba(148,163,184,.13);border-color:rgba(226,232,240,.75);transform:translateY(-1px)}
   .mat-header-profile i{font-size:14px;color:#9fb0c6}
