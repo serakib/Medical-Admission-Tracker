@@ -3203,10 +3203,6 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       visitorAccessAutoTimer = null;
       if (visitorAccessAutoPrompted) return;
       if (app.authUser || !getGuestToken() || readExpiredGuest()) { visitorAccessAutoPrompted = true; return; }
-      try {
-        var dismissedAt = Number(localStorage.getItem('mat_guest_signup_nudge_dismissed_at_v1') || 0);
-        if (dismissedAt && Date.now() - dismissedAt < 5 * 60000) { scheduleVisitorAccessPrompt(5 * 60000 - (Date.now() - dismissedAt)); return; }
-      } catch (_) {}
       var modal = document.getElementById('mat-visitor-access-modal');
       if (modal && !modal.hidden) { visitorAccessAutoPrompted = true; return; }
       var active = document.activeElement;
@@ -3280,8 +3276,15 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       event.preventDefault();
       event.stopPropagation();
       if (target.hasAttribute('data-va-close') || target.hasAttribute('data-va-later')) {
-        try { localStorage.setItem('mat_guest_signup_nudge_dismissed_at_v1', String(Date.now())); } catch (_) {}
+        var dismissCount = 0;
+        try {
+          dismissCount = Number(localStorage.getItem('mat_guest_signup_nudge_count_v1') || 0) + 1;
+          localStorage.setItem('mat_guest_signup_nudge_count_v1', String(dismissCount));
+          localStorage.setItem('mat_guest_signup_nudge_dismissed_at_v1', String(Date.now()));
+        } catch (_) {}
         closeVisitorAccess();
+        visitorAccessAutoPrompted = false;
+        scheduleVisitorAccessPrompt(dismissCount === 1 ? 5 * 60000 : 8 * 60000);
         return;
       }
       if (target.hasAttribute('data-va-google')) {
