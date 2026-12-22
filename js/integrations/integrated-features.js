@@ -2360,22 +2360,6 @@
     const targets = Array.from(document.querySelectorAll('#view-profile .profile-hero .profile-avatar,#view-account .profile-hero .profile-avatar,#sidebar-user-avatar'));
     const sidebarAvatar = document.getElementById('sidebar-user-avatar');
     const sidebarWrap = sidebarAvatar?.parentElement;
-    if (sidebarWrap) {
-      const savedConfig = readAvatarConfig();
-      const petPath = savedConfig.petType !== 'none' ? String(window.MedAvatarCreator.assetPaths?.pets?.[savedConfig.petType] || '') : '';
-      let companion = sidebarWrap.querySelector('.mat-sidebar-pet-companion');
-      if (petPath) {
-        if (!companion) {
-          companion = document.createElement('img');
-          companion.className = 'mat-sidebar-pet-companion';
-          companion.alt = '';
-          companion.setAttribute('aria-hidden', 'true');
-          companion.draggable = false;
-          sidebarWrap.appendChild(companion);
-        }
-        if (companion.getAttribute('src') !== petPath) companion.src = petPath;
-      } else companion?.remove();
-    }
     targets.forEach(element => {
       element.classList.add('mat-avatar-living');
       if (element.id === 'sidebar-user-avatar' && !(user || hasGuestSession)) element.parentElement?.querySelector('.mat-sidebar-avatar-edit')?.remove();
