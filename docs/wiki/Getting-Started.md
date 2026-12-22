@@ -9,7 +9,7 @@
 - **Guest Mode (default):** Website খুললেই স্বয়ংক্রিয়ভাবে একটি Guest account তৈরি হবে; আলাদা registration লাগবে না।
 - **Registered Account:** Existing Login page থেকে Google বা Email/Password দিয়ে sign in করা যাবে।
 
-Guest profile, exam attempts, progress ও সংশ্লিষ্ট server-side data account তৈরির সময় থেকে সর্বোচ্চ ৭ দিন রাখা হবে। এরপর Supabase scheduled cleanup সেগুলো স্থায়ীভাবে মুছে দেবে। দীর্ঘমেয়াদি progress রাখতে ৭ দিনের মধ্যে Registered Account-এ sign in করো। Guest session browser-এ রাখা token-এর সঙ্গে যুক্ত; browser storage clear করলে বা অন্য device ব্যবহার করলে একই Guest session পুনরুদ্ধার করা কঠিন হতে পারে।
+Guest profile, exam attempts, progress ও সংশ্লিষ্ট server-side data account তৈরির সময় থেকে সর্বোচ্চ ৭ দিন রাখা হবে। এরপর Supabase scheduled cleanup সেগুলো স্থায়ীভাবে মুছে দেবে। দীর্ঘমেয়াদি progress-এর জন্য Registered Account ব্যবহার করো। মনে রেখো, existing Guest history Registered Account-এ automatic merge হয় না; Guest data আলাদা থাকে এবং ৭ দিন পর মুছে যায়। Guest session browser-এ রাখা token-এর সঙ্গে যুক্ত; browser storage clear করলে বা অন্য device ব্যবহার করলে একই Guest session পুনরুদ্ধার করা কঠিন হতে পারে।
 
 কখনো password, verification code বা authentication token অন্য কাউকে দেবে না।
 
