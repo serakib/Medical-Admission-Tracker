@@ -5,11 +5,11 @@
 ## 1. Website খোলো
 [Medical Admission Pro](https://medical-admission-tracker.pages.dev/) website-এ প্রবেশ করো। Mobile ও desktop—দুই ধরনের screen থেকেই ব্যবহার করার জন্য interface তৈরি করা হয়েছে।
 
-## 2. Account নির্বাচন
-- **Guest Account:** দ্রুত practice শুরু করার জন্য।
-- **Registered Account:** Firebase Authentication দিয়ে নিজের registered account ব্যবহার করার জন্য।
+## 2. Account mode
+- **Guest Mode (default):** Website খুললেই স্বয়ংক্রিয়ভাবে একটি Guest account তৈরি হবে; আলাদা registration লাগবে না।
+- **Registered Account:** Existing Login page থেকে Google বা Email/Password দিয়ে sign in করা যাবে।
 
-Guest session-এর পরিচয় browser-এ রাখা token-এর সঙ্গে যুক্ত। Browser storage clear করলে বা অন্য device ব্যবহার করলে Guest session পুনরুদ্ধার করা কঠিন হতে পারে। গুরুত্বপূর্ণ progress দীর্ঘমেয়াদে রাখতে registered account ব্যবহার করো।
+Guest profile, exam attempts, progress ও সংশ্লিষ্ট server-side data account তৈরির সময় থেকে সর্বোচ্চ ৭ দিন রাখা হবে। এরপর Supabase scheduled cleanup সেগুলো স্থায়ীভাবে মুছে দেবে। দীর্ঘমেয়াদি progress রাখতে ৭ দিনের মধ্যে Registered Account-এ sign in করো। Guest session browser-এ রাখা token-এর সঙ্গে যুক্ত; browser storage clear করলে বা অন্য device ব্যবহার করলে একই Guest session পুনরুদ্ধার করা কঠিন হতে পারে।
 
 কখনো password, verification code বা authentication token অন্য কাউকে দেবে না।
 
