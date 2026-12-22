@@ -9,6 +9,7 @@ const manifest = JSON.parse(read('manifest.webmanifest'));
 const html = read('index.html');
 const offline = read('offline.html');
 const fallback404 = read('404.html');
+const legal = read('legal.html');
 
 const redirects = read('_redirects');
 const medicalPreparationRoute = read('preparation/admission/medical/index.html');
