@@ -261,10 +261,10 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
     showStudySummary: extra.showStudySummary === true,
     note: privateFields ? String(extra.note || "") : "",
     noteExpiresAt: privateFields ? String(extra.noteExpiresAt || "") : "",
-    accountDeletionPending: Boolean(row.guest_deletion_scheduled_at),
-    accountDeletionScheduledAt: row.guest_deletion_scheduled_at || "",
-    guestDeletionPending: row.account_type === "GUEST" && Boolean(row.guest_deletion_scheduled_at),
-    guestDeletionReason: row.guest_deletion_reason || "",
+    accountDeletionPending: false,
+    accountDeletionScheduledAt: "",
+    guestDeletionPending: false,
+    guestDeletionReason: "",
     lastActiveAt: row.last_seen_at || ""
   };
   if (!privateFields) { delete out.email; delete out.mobile; delete out.bloodGroup; delete out.promoPB; }
@@ -353,7 +353,7 @@ Deno.serve(async (request: Request) => {
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-guest-deletion-review","supabase-guest-deletion-audit","supabase-atomic-pb-conversion"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-atomic-pb-conversion"]
       }, healthy ? 200 : 503, origin);
     }
 
