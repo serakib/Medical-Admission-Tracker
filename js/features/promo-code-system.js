@@ -692,7 +692,7 @@ async function refresh(){
   $('mat-promo-public-meta').textContent=(d.publicType==='weekly'?'Weekly · Saturday only':'Daily · আজ রাত ১২টা পর্যন্ত')+' · '+Number(d.rewardPB||0).toLocaleString()+' PB · Bangladesh Time';
   if(d.visitor===true){
     $('mat-promo-balance').textContent='Account required';
-    $('mat-promo-message').textContent='Public Promo Code দেখা যাচ্ছে। Redeem করে PB balance server-এ সংরক্ষণ করতে Guest বা Registered Account প্রয়োজন।';
+    $('mat-promo-message').textContent='Public Promo Code দেখা যাচ্ছে। PB balance server-এ সংরক্ষণ করতে Registered Account দিয়ে Login করুন।';
    }else{
     $('mat-promo-balance').textContent=Number(d.promoPB||0).toLocaleString()+' PB';
    }
