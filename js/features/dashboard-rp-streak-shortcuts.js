@@ -25,8 +25,6 @@
     .mat-dash-modal h2{font-size:21px;font-weight:950;margin:0 0 10px}
     .mat-dash-modal p,.mat-dash-modal li{font-size:13px;line-height:1.8;color:var(--muted,#64748b)}
     .mat-dash-modal-close{display:block;margin:16px 0 0 auto;padding:9px 14px;border-radius:11px;background:#059669;color:white;font-size:12px;font-weight:900}
-    .mat-profile-streak-button{position:fixed;top:88px;right:18px;z-index:12000;display:none;align-items:center;gap:8px;padding:10px 15px;border:1px solid rgba(249,115,22,.35);border-radius:999px;background:linear-gradient(135deg,#fff7ed,#ffedd5);color:#9a3412;font-size:13px;font-weight:950;box-shadow:0 8px 24px rgba(124,45,18,.16);cursor:pointer}
-    .mat-profile-streak-button i{font-size:16px;color:#ea580c}
     .mat-streak-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 16px}
     .mat-streak-tab{min-width:0;padding:10px 8px;border:1px solid var(--line,rgba(148,163,184,.24));border-radius:12px;font-size:12px;font-weight:850;background:var(--surface,#fff);color:var(--text,#0f172a);white-space:nowrap}
     .mat-streak-tab[aria-selected="true"]{background:#ea580c;color:#fff;border-color:#ea580c}
@@ -755,8 +753,9 @@
     }, {passive:true});
   }
   function ensureProfileStreakButton() {
-    // Remove the floating Streak pill from behind the header auth buttons.
-    document.getElementById('mat-profile-streak-button')?.remove();
+    // Remove any legacy/cached floating Streak pill; streak statistics remain available in profile.
+    document.querySelectorAll('#mat-profile-streak-button, .mat-profile-streak-button, [data-profile-streak]')
+      .forEach(button => button.remove());
   }
 
   function renderShortcuts() {
@@ -818,7 +817,6 @@
   document.addEventListener('click', event => {
     const button = event.target.closest?.('[data-shortcut]');
     if (button) handleShortcut(button.dataset.shortcut);
-    if (event.target.closest?.('[data-profile-streak]')) openProfileStreak();
   });
   const refresh = () => { renderShortcuts(); ensureProfileStreakButton(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh, { once: true }); else refresh();
