@@ -3183,7 +3183,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
 
   // Guest accounts can browse every section; the delayed prompt only offers registered sign-in.
   var visitorAccessUIInstalled = false;
-  // Show the registered-account invitation five minutes after Guest entry;
+  // Show the registered-account invitation ten seconds after Guest entry;
   // defer it while the student is actively interacting with the site.
   var visitorAccessEntryAt = MAT_GUEST_PAGE_ENTRY_AT;
   var visitorAccessAutoPrompted = false;
@@ -3198,14 +3198,14 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (visitorAccessAutoPrompted || visitorAccessAutoTimer || !app.authStateResolved) return;
     var remaining = typeof delayOverride === 'number'
       ? delayOverride
-      : Math.max(0, 300000 - (Date.now() - visitorAccessEntryAt));
+      : Math.max(0, 10000 - (Date.now() - visitorAccessEntryAt));
     visitorAccessAutoTimer = window.setTimeout(function () {
       visitorAccessAutoTimer = null;
       if (visitorAccessAutoPrompted) return;
       if (app.authUser || !getGuestToken() || readExpiredGuest()) { visitorAccessAutoPrompted = true; return; }
       try {
         var dismissedAt = Number(localStorage.getItem('mat_guest_signup_nudge_dismissed_at_v1') || 0);
-        if (dismissedAt && Date.now() - dismissedAt < 7 * 86400000) { visitorAccessAutoPrompted = true; return; }
+        if (dismissedAt && Date.now() - dismissedAt < 5 * 60000) { scheduleVisitorAccessPrompt(5 * 60000 - (Date.now() - dismissedAt)); return; }
       } catch (_) {}
       var modal = document.getElementById('mat-visitor-access-modal');
       if (modal && !modal.hidden) { visitorAccessAutoPrompted = true; return; }
@@ -3215,7 +3215,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       var recentlyActive = Date.now() - visitorAccessLastActivityAt < 8000;
       var busy = !!document.querySelector('[aria-busy="true"],button:disabled,[data-loading="true"]');
       if (editing || recentlyActive || busy) {
-        scheduleVisitorAccessPrompt(5000);
+        scheduleVisitorAccessPrompt(8000);
         return;
       }
       visitorAccessAutoPrompted = true;
