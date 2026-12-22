@@ -44,7 +44,8 @@ const db = getFirestore(firebaseApp);
 
 let QUESTION_BANK = [];
 
-const REGISTERED_ACCOUNT_REQUIRED = true;
+const REGISTERED_ACCOUNT_REQUIRED = false;
+const PUBLIC_QUESTION_LIMIT = 50;
 
 class MedicalExamApp {
     constructor() {
@@ -336,7 +337,7 @@ class MedicalExamApp {
                 resolve();
             }, { once: true });
         })
-            .then(() => this.loadLeaderboard(true))
+            .then(() => this.isRegisteredAccount() ? this.loadLeaderboard(true) : { __notApplicable: true, message: 'Login required for leaderboard' })
             .catch(error => {
                 console.warn('Initial leaderboard load failed:', error);
                 return { __initialLoadFailed: true };
@@ -691,6 +692,8 @@ class MedicalExamApp {
             this.medicalQuestionBank = medical;
             this.duKaQuestionBank = duKa;
             this.questionBank = [...medical, ...duKa];
+            this.publicQuestionSet = null;
+            this.getAccessibleQuestionBank();
             this.questionsLoaded = true;
             this.populateYearFilter();
             this.populateQuestionBankYearFilter();
@@ -885,7 +888,7 @@ class MedicalExamApp {
                     } catch (eventError) {
                         console.warn('Could not dispatch auth-resolved event:', eventError);
                     }
-                    if (REGISTERED_ACCOUNT_REQUIRED && !activeUser) {
+                    if (false && REGISTERED_ACCOUNT_REQUIRED && !activeUser) {
                         try { window.MedGlobalLeague?.preserveActiveGuestForRegisteredLogin?.(); } catch (preserveError) {
                             console.warn('Legacy Guest recovery snapshot could not be refreshed:', preserveError);
                         }
@@ -900,10 +903,7 @@ class MedicalExamApp {
             this.setAuthState(null, 'Firebase Authentication could not be initialized. Please sign in with a Registered Account.');
             this.authStateResolved = true;
             try { window.dispatchEvent(new CustomEvent('student-auth-state-resolved', { detail: { user: null, authUnavailable: true } })); } catch (_) {}
-            if (REGISTERED_ACCOUNT_REQUIRED) {
-                if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
-                else window.location.replace(new URL('./login/', document.baseURI).href);
-            }
+            // Public mode remains available when Firebase authentication is unavailable.
         }
     }
 
@@ -1439,6 +1439,7 @@ class MedicalExamApp {
         return false;
     }
     async loadLeaderboard(silent=false){
+        if (!this.isRegisteredAccount()) return false;
         if(window.MedGlobalLeague && typeof window.MedGlobalLeague.loadLeaderboard === 'function') return window.MedGlobalLeague.loadLeaderboard(silent);
         return false;
     }
@@ -1577,7 +1578,7 @@ class MedicalExamApp {
         picker.classList.remove('hidden'); content.classList.add('hidden');
         const categories=[{id:'du-ka',title:'ঢাবি (ক) ইউনিট প্রশ্ন'},{id:'medical',title:'মেডিকেল প্রশ্ন'}];
         picker.replaceChildren(...categories.map(item=>{
-            const count=this.questionBank.filter(q=>this.getQuestionCategory(q)===item.id).length;
+            const count=this.getAccessibleQuestionBank().filter(q=>this.getQuestionCategory(q)===item.id).length;
             const button=document.createElement('button'); button.type='button';
             button.className='p-3 sm:p-4 text-left rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-medical-500 shadow-sm transition-colors';
             if(count===0){button.disabled=true;button.classList.add('opacity-60','cursor-not-allowed');}else{button.addEventListener('click',()=>{
@@ -1593,7 +1594,7 @@ class MedicalExamApp {
         }));
     }
     updateQuestionBankFilters(){
-        const categoryQuestions=this.questionBank.filter(q=>!this.bankCategory||this.getQuestionCategory(q)===this.bankCategory);
+        const categoryQuestions=this.getAccessibleQuestionBank().filter(q=>!this.bankCategory||this.getQuestionCategory(q)===this.bankCategory);
         const subjectFilter=document.getElementById('question-bank-subject');
         const yearFilter=document.getElementById('question-bank-year');
         if(subjectFilter){
@@ -1610,8 +1611,41 @@ class MedicalExamApp {
         }
         this.__bankFilterSignature=null;
     }
+    getAccessibleQuestionBank() {
+        if (this.authUser && this.authUser.isAnonymous !== true) return this.questionBank;
+        if (!Array.isArray(this.publicQuestionSet) || !this.publicQuestionSet.length) {
+            const byId = new Map(this.questionBank.map(question => [String(question.id), question]));
+            let savedIds = [];
+            try { savedIds = JSON.parse(sessionStorage.getItem('mat_public_question_ids_v1') || '[]'); } catch (_) {}
+            let selected = Array.isArray(savedIds) ? savedIds.map(id => byId.get(String(id))).filter(Boolean) : [];
+            if (selected.length !== Math.min(PUBLIC_QUESTION_LIMIT, this.questionBank.length)) {
+                const pool = [...this.questionBank];
+                for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+                selected = pool.slice(0, PUBLIC_QUESTION_LIMIT);
+                try { sessionStorage.setItem('mat_public_question_ids_v1', JSON.stringify(selected.map(question => String(question.id)))); } catch (_) {}
+            }
+            this.publicQuestionSet = selected;
+        }
+        return this.publicQuestionSet;
+    }
+    isRegisteredAccount() { return Boolean(this.authUser && this.authUser.isAnonymous !== true); }
+    requireRegisteredAccess(feature) {
+        if (this.isRegisteredAccount()) return true;
+        let modal = document.getElementById('mat-login-required-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'mat-login-required-modal';
+            modal.className = 'fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm';
+            modal.setAttribute('role', 'presentation');
+            modal.innerHTML = '<section role="dialog" aria-modal="true" aria-labelledby="mat-login-required-title" class="w-full max-w-md rounded-3xl border border-white/15 bg-white p-6 shadow-2xl dark:bg-slate-900"><div class="mb-4 flex items-start justify-between gap-4"><div><span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Account required</span><h2 id="mat-login-required-title" class="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">Login to continue</h2></div><button type="button" data-mat-login-close class="rounded-xl p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">✕</button></div><p class="text-sm leading-6 text-slate-600 dark:text-slate-300">এই ফিচারটি ব্যবহার করতে Registered Account দিয়ে Login করুন। Dashboard ও ৫০টি Practice Question ব্যবহার করতে Login প্রয়োজন নেই।</p><div class="mt-6 flex gap-3"><button type="button" data-mat-login-close class="flex-1 rounded-xl border border-slate-300 px-4 py-3 font-bold text-slate-700 dark:border-slate-700 dark:text-slate-200">Cancel</button><a href="./login/" class="flex-1 rounded-xl bg-emerald-600 px-4 py-3 text-center font-extrabold text-white">Login / Register</a></div></section>';
+            modal.addEventListener('click', event => { if (event.target === modal || event.target.closest('[data-mat-login-close]')) modal.remove(); });
+            document.body.appendChild(modal);
+            modal.querySelector('[data-mat-login-close]')?.focus();
+        }
+        return false;
+    }
     getFilteredBank(){
-        let qs=[...this.questionBank];
+        let qs=[...this.getAccessibleQuestionBank()];
         if(this.bankCategory && this.bankCategory!=='all') qs=qs.filter(q=>this.getQuestionCategory(q)===this.bankCategory);
         if(this.bankSubject!=='all')qs=qs.filter(q=>q.subject===this.bankSubject);
         if(this.bankYear!=='all')qs=qs.filter(q=>q.year===this.bankYear);
@@ -1738,7 +1772,7 @@ class MedicalExamApp {
             if(countEl)countEl.textContent=this.t('Loading questions…','Loading questions…');
             return;
         }
-        const questions=[...this.questionBank];
+        const questions=[...this.getAccessibleQuestionBank()];
         if(countEl)countEl.textContent=this.t(`${questions.length} questions`,`মোট ${questions.length}টি প্রশ্ন`);
         const frag=document.createDocumentFragment();
         questions.forEach((q,i)=>{
@@ -1785,6 +1819,7 @@ class MedicalExamApp {
     }
 
     startPractice(){
+        if (!this.requireRegisteredAccess('practice quiz')) return;
         if (this.practiceTimerInterval) {
             clearInterval(this.practiceTimerInterval);
         }
@@ -2118,6 +2153,8 @@ class MedicalExamApp {
     }
 
     showView(viewName, force = false) {
+        const publicViews = ['home', 'question-bank', 'practice', 'syllabus', 'medical-hsc-info'];
+        if (!publicViews.includes(viewName) && !this.requireRegisteredAccess(viewName)) return;
         if (this.examActive && !this.examState.submitted && !force && viewName !== 'exam') {
             this.confirmSubmitExam('navigation');
             return;
@@ -2152,14 +2189,16 @@ class MedicalExamApp {
     }
 
     setupExamQuick(mode) {
+        if (!this.requireRegisteredAccess('exam')) return;
         this.setSetupMode(mode);
         if (mode === 'previous') { this.showPreviousYears(); return; }
         this.showView('setup');
     }
 
-    startChallenge() { this.setup.mode='challenge'; this.setup.subject='all'; this.setup.questionsCount=20; this.setup.durationMins=10; const ys=document.getElementById('setup-year'); if(ys) ys.value='all'; this.prepareExamFromSetup(); }
+    startChallenge() { if (!this.requireRegisteredAccess('exam')) return; this.setup.mode='challenge'; this.setup.subject='all'; this.setup.questionsCount=20; this.setup.durationMins=10; const ys=document.getElementById('setup-year'); if(ys) ys.value='all'; this.prepareExamFromSetup(); }
 
     startSubjectExam(subjectKey) {
+        if (!this.requireRegisteredAccess('exam')) return;
         this.setup.mode = 'random';
         this.setup.subject = subjectKey;
         this.setup.questionsCount = 20;
@@ -2230,14 +2269,15 @@ class MedicalExamApp {
     }
 
     updateSubjectCountsUI() {
+        const accessibleQuestions = this.getAccessibleQuestionBank();
         const subjects = ['biology', 'chemistry', 'physics', 'english', 'gk'];
         subjects.forEach(sub => {
-            const count = this.questionBank.filter(q => q.subject === sub).length;
+            const count = accessibleQuestions.filter(q => q.subject === sub).length;
             const el = document.getElementById(`count-subject-${sub}`);
             if (el) el.innerText = `${count} টি প্রশ্ন`;
         });
         const totalEl = document.getElementById('dash-total-questions');
-        if (totalEl) totalEl.innerText = `${this.questionBank.length}+`;
+        if (totalEl) totalEl.innerText = `${accessibleQuestions.length}+`;
     }
 
     getSeenQuestionKey() { return this.getScopedLocalStorageKey('med_seen_questions'); }
@@ -2312,6 +2352,7 @@ class MedicalExamApp {
     startExamWithConfig() { this.prepareExamFromSetup(); }
 
     prepareExamFromSetup() {
+        if (!this.requireRegisteredAccess('exam')) return;
         if (!this.questionsLoaded || !this.questionBank.length) { this.showDataError('Question Bank has not loaded yet.'); return; }
         const selectedYear = this.setup.mode === 'previousQuiz'
             ? this.previousSelectedYear
@@ -2373,6 +2414,7 @@ class MedicalExamApp {
     }
 
     beginPreparedExam() {
+        if (!this.requireRegisteredAccess('exam')) return;
         if (!this.preparedExam) return;
         const cfg = this.preparedExam;
         const questionCount = Array.isArray(cfg.questions) ? cfg.questions.length : 0;
