@@ -1435,12 +1435,12 @@ function syncSidebarUserProfile(){
   var hasGuest=!!(function(){try{return localStorage.getItem('med_sheet_guest_token_v1')&&!localStorage.getItem('med_guest_session_expired_v1');}catch(_){return ''}})();
   var guestPending=!user&&!hasGuest;
   if(guestPending){
-    if(nameEl){nameEl.textContent='Guest Student';nameEl.style.color='';}
-    if(batchEl)batchEl.textContent='Guest Mode · Syncing session';
+    if(nameEl){nameEl.textContent='Visitor';nameEl.style.color='';}
+    if(batchEl)batchEl.textContent='Sign in to sync your progress';
     if(avatarEl)avatarEl.innerHTML='<i class="fa-regular fa-user" aria-hidden="true"></i>';
     var trigger=document.getElementById('sidebar-user-trigger');
     if(trigger){
-      trigger.setAttribute('aria-label','Open Guest Profile');
+      trigger.setAttribute('aria-label','Open Student Profile');
       trigger.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();if(typeof window.closeAppSidebar==='function')window.closeAppSidebar();};
     }
     return;
@@ -1451,7 +1451,7 @@ function syncSidebarUserProfile(){
     trigger.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();if(typeof window.closeAppSidebar==='function')window.closeAppSidebar();};
   }
   var isGoogleLogin=!!(user&&Array.isArray(user.providerData)&&user.providerData.some(function(provider){return provider&&provider.providerId==='google.com';}));
-  var name=((isGoogleLogin&&user.displayName)||(!isGoogleLogin&&profile.name)||(user&&(user.name||user.displayName))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Guest Student').toString().replace(/\s+/g,' ').trim();
+  var name=((isGoogleLogin&&user.displayName)||(!isGoogleLogin&&profile.name)||(user&&(user.name||user.displayName))||(document.getElementById('profile-name')&&document.getElementById('profile-name').textContent.trim())||'Visitor').toString().replace(/\s+/g,' ').trim();
   if(nameEl){
     var hasGoldName=profile.isGoldName===true||profile.isAdmin===true;
     var showGoldName=profile.isAdmin===true||profile.showGoldName!==false;
@@ -2515,8 +2515,8 @@ function toggleAppSidebarCollapse(){
                 <div class="profile-avatar"><i class="fa-solid fa-user-graduate"></i></div>
                 <div class="min-w-0 flex-1">
                     <div class="eyebrow"><i class="fa-solid fa-id-card"></i> Student Profile</div>
-                    <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="profile-name" class="profile-name">Guest Student</h2><span id="profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span id="profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
-                    <p id="profile-email" class="profile-subtitle">Guest mode • Your progress is saved on this device</p>
+                    <div class="min-w-0 flex flex-wrap items-center gap-2"><h2 id="profile-name" class="profile-name">Visitor</h2><span id="profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span><span id="profile-admin-badge" class="hidden inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-black tracking-widest text-sky-700 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ADMIN</span></div>
+                    <p id="profile-email" class="profile-subtitle">Sign in to save and sync your progress</p>
                     <span class="mat-profile-batch">Batch: HSC 2027</span>
                 </div>
                
