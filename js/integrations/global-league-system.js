@@ -881,7 +881,8 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
   var accountSnapshotRefreshInterval = 3 * 60 * 1000;
   async function refreshAccountSnapshotIfDue() {
     if (document.hidden || !navigator.onLine || !API_URL() || !currentUserId() ||
-        !app.authStateResolved || app.__medicalRegistrationInProgress) return false;
+        !app.authStateResolved || !app.authUser || app.authUser.isAnonymous === true ||
+        app.__medicalRegistrationInProgress) return false;
     if (accountSnapshotRefreshPromise) return accountSnapshotRefreshPromise;
     if (Date.now() - lastAccountSnapshotRefreshAt < accountSnapshotRefreshInterval) return false;
     lastAccountSnapshotRefreshAt = Date.now();
@@ -2639,6 +2640,13 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
   }
 
   async function loadLeaderboard(silent) {
+    if (!app.authUser || app.authUser.isAnonymous === true) {
+      renderRows([]);
+      setStatus('Leaderboard দেখতে Registered Account দিয়ে Login করুন।', false);
+      setLeaderboardRefreshBusy(false);
+      setBackgroundSyncIndicator(false, false);
+      return false;
+    }
     // Only an explicit refresh-button click should animate; tab changes and background syncs are silent.
     // If a silent refresh supersedes a manual refresh, release the old button state immediately.
     if (!silent) setLeaderboardRefreshBusy(true);
