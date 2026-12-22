@@ -178,23 +178,25 @@
         }
 
         window.switchTab = function(tab) {
-            const loginBtn = document.getElementById('loginTabBtn');
-            const signupBtn = document.getElementById('signupTabBtn');
+            const isSignup = tab === 'signup';
             const loginForm = document.getElementById('loginForm');
             const signupForm = document.getElementById('signupForm');
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const switchNote = document.getElementById('switchNote');
+            const topSwitch = document.getElementById('topAuthSwitch');
             hideAlert();
-
-            if (tab === 'login') {
-                loginBtn.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 bg-medicalTeal text-slate-900 shadow-md";
-                signupBtn.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-400 hover:text-white";
-                loginForm.classList.remove('hidden');
-                signupForm.classList.add('hidden');
-            } else {
-                signupBtn.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 bg-medicalTeal text-slate-900 shadow-md";
-                loginBtn.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-400 hover:text-white";
-                signupForm.classList.remove('hidden');
-                loginForm.classList.add('hidden');
-            }
+            loginForm.classList.toggle('hidden', isSignup);
+            signupForm.classList.toggle('hidden', !isSignup);
+            title.textContent = isSignup ? 'ফ্রি অ্যাকাউন্ট — এক মিনিটে' : 'আবার স্বাগতম 👋';
+            subtitle.textContent = isSignup
+                ? 'জিমেইল অথবা ফোন — যেকোনো একটি দিলেই চলবে; দুটো দিলে সবচেয়ে নিরাপদ 🔒'
+                : 'প্রস্তুতি যেখানে থেমেছিল, সেখান থেকেই আবার শুরু';
+            switchNote.innerHTML = isSignup
+                ? 'আগে থেকেই অ্যাকাউন্ট আছে? <button type="button" onclick="switchTab(\'login\')">লগইন</button>'
+                : 'নতুন এখানে? <button type="button" onclick="switchTab(\'signup\')">এক মিনিটে ফ্রি অ্যাকাউন্ট →</button>';
+            topSwitch.textContent = isSignup ? 'লগইন' : 'ফ্রি অ্যাকাউন্ট';
+            topSwitch.setAttribute('onclick', isSignup ? "switchTab('login')" : "switchTab('signup')");
         };
 
         // Student details are collected in the Medical app and transferred here.
