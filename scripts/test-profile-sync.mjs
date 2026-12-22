@@ -300,6 +300,14 @@ assert.equal(driveVerifyFixtures.sameTimestamp('2026-12-21T00:00:00+06:00', '202
 
 assert.ok(globalLeague.includes('profileMirrorPromise = Promise.resolve(true);'), 'Supabase profile updates must not write a Firestore mirror.');
 assert.ok(app.includes("action: 'profile'") || app.includes('MedGlobalLeague.getProfile'), 'Profile hydration must prefer the Supabase profile API.');
+const legacySyncStart = app.indexOf('async syncFirebaseStudentProfile(fields = {})');
+const legacySyncEnd = app.indexOf('\n    getDemoLeaderboardRows()', legacySyncStart);
+assert.ok(legacySyncStart >= 0 && legacySyncEnd > legacySyncStart, 'Legacy profile sync entry point must remain available.');
+const legacySync = app.slice(legacySyncStart, legacySyncEnd);
+assert.ok(legacySync.includes('window.MedGlobalLeague.updateProfile(safeFields)'), 'Legacy profile sync must persist through canonical Supabase profile API.');
+assert.ok(legacySync.includes('Profile changes were not confirmed by the server.'), 'Legacy profile sync must reject unconfirmed local-only updates.');
+assert.ok(legacySync.includes('Firebase Auth display name mirror failed'), 'Secondary Firebase Auth mirror failure must not undo a confirmed Supabase profile save.');
+
 assert.ok(app.includes('mat_supabase_profile_import_v1_'), 'Legacy Firestore profile data must be imported only once per account.');
 assert.ok(app.includes('window.MedGlobalLeague.updateProfile(patch)'), 'Legacy profile fields must be copied into Supabase before the migration marker is set.');
 assert.ok(!app.includes("setDoc(doc(this.firestore, 'students'"), 'New registrations must not write new Firestore profile documents.');
