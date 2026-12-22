@@ -7,7 +7,7 @@ This roadmap reflects the current production architecture as of 21 December 2026
 - Keep Cloudflare Pages static delivery fast and reliable.
 - Complete Supabase API feature coverage without reintroducing Apps Script as a runtime fallback.
 - Test new Guest/registered identity, profile, exam submission and reward idempotency with safe test accounts.
-- Complete PB conversion/settlement, account and Guest deletion, Promo redemption/admin, notification feed and scheduled rank/maintenance workflows.
+- Complete PB conversion/settlement, Registered-account deletion, Promo redemption/admin, notification feed and scheduled rank/maintenance workflows. Guest deletion is permanently disabled; Guest data transfers to Registered accounts on sign-in.
 - Preserve all historical data and perform a separately authorized, idempotent Students/history import with UID and Guest identity reconciliation.
 - Complete encrypted Supabase backup upload and a restore drill before relying on automated backups.
 - Improve loading, retry, offline behavior, accessibility and Bangla-language clarity.
