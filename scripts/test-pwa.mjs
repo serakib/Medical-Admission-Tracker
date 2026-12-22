@@ -298,7 +298,7 @@ assert.ok(app.includes('new URL("./register/", document.baseURI).href'),
 assert.ok(html.includes('href="./login/"') && html.includes('href="./register/"'),
   'Main header must expose separate clean Login and Register URLs.');
 assert.ok(globalLeague.includes('window.redirectToRegister()'),
-  'Guest registration action must navigate to the dedicated Register page.');
+  'Registered-account registration action must navigate to the dedicated Register page.');
 for (const base of ["https://medical-admission-tracker.pages.dev/", "https://serakib.github.io/Medical-Admission-Tracker/"]) {
   assert.equal(new URL("./login/", base).pathname, new URL(base).pathname + "login/",
     'Login route must preserve the hosting base path: ' + base);
@@ -321,7 +321,7 @@ assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)') &&
   registerPage.includes('setPersistence(auth, browserLocalPersistence)'),
   'Both auth pages must explicitly use Firebase LOCAL persistence.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v49'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v50'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.ok(app.includes("this.setPreparationRoute(route, 'question-bank', item.id)"),
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -380,7 +380,7 @@ assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
-assert.match(worker, /shell-v49/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
+assert.match(worker, /shell-v50/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
 assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
 assert.match(app, /history\.pushState\(\{[\s\S]*matPreparationRoute: true/,
   'App route changes must create browser history entries.');
@@ -394,7 +394,7 @@ assert.match(html, /window\.history\.pushState[\s\S]*matHeaderMenu/,
   'Top-level menu clicks must create browser history entries so Back restores the previous URL.');
 assert.match(html, /window\.addEventListener\('popstate'/,
   'Top-level menus must restore or close when browser history changes.');
-assert.match(worker, /shell-v49/, 'The silent route/history update must use a fresh PWA shell cache.');
+assert.match(worker, /shell-v50/, 'The silent route/history update must use a fresh PWA shell cache.');
 assert.ok(redirects.includes('/exams/previous-year-questions/* / 200'),
   'Nested previous-year routes must resolve directly.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
@@ -486,7 +486,7 @@ assert.match(guestClaimMigration, /cron\.schedule/,
   'The migration must preserve the existing Guest deletion scheduler.');
 assert.match(guestClaimMigration, /mat-expire-guest-accounts-seven-days/,
   'Only the new seven-day expiry job must be removed.');
-assert.match(worker, /shell-v49/,
+assert.match(worker, /shell-v50/,
   'The PWA shell cache must be invalidated for the new account flow.');
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
