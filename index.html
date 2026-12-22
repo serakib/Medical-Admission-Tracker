@@ -23,6 +23,52 @@
     <link rel="apple-touch-icon" href="./public/assets/favicon.svg?v=medical-mark-20261110-1">
     <title>Medical Admission Preparation &amp; MCQ Practice | Medical Admission Pro</title>
     
+<style id="mat-pwa-install-styles">
+    #mat-pwa-install-card {
+        display:grid; grid-template-columns:58px minmax(0,1fr) auto; align-items:center; gap:18px;
+        max-width:980px; margin:18px auto 0; padding:22px 24px;
+        border:1px solid rgba(5,150,105,.2); border-radius:22px;
+        background:linear-gradient(115deg,rgba(5,150,105,.09),rgba(2,132,199,.08));
+        box-shadow:0 12px 30px rgba(15,23,42,.045);
+    }
+    #mat-pwa-install-card .mat-pwa-install-brand {
+        display:grid; place-items:center; width:58px; height:58px; border-radius:18px;
+        color:#fff; font-size:1.45rem; background:linear-gradient(140deg,#059669,#0284c7);
+        box-shadow:0 9px 22px rgba(5,150,105,.2);
+    }
+    #mat-pwa-install-card .mat-pwa-install-eyebrow {
+        color:#059669; font-size:.7rem; font-weight:850; letter-spacing:.13em;
+    }
+    #mat-pwa-install-card h3 { margin:4px 0 5px; color:#172033; font-size:clamp(1.05rem,2vw,1.28rem); font-weight:850; line-height:1.4; }
+    #mat-pwa-install-card p { margin:0; color:#526174; font-size:.88rem; line-height:1.7; }
+    #mat-pwa-install-card .mat-pwa-install-help { margin-top:5px; color:#718096; font-size:.78rem; }
+    #mat-pwa-install-card .mat-pwa-install-action { display:flex; flex-direction:column; align-items:center; gap:7px; }
+    #mat-pwa-install-button {
+        display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:46px;
+        padding:0 19px; border:0; border-radius:999px; color:#fff;
+        background:linear-gradient(135deg,#059669,#0284c7); font-weight:800; cursor:pointer;
+        box-shadow:0 8px 20px rgba(5,150,105,.18); transition:transform .2s ease,filter .2s ease;
+    }
+    #mat-pwa-install-button:hover { transform:translateY(-2px); filter:brightness(1.05); }
+    #mat-pwa-install-button:focus-visible { outline:3px solid #38bdf8; outline-offset:3px; }
+    #mat-pwa-install-button[hidden], #mat-pwa-install-card[hidden] { display:none !important; }
+    #mat-pwa-install-card .mat-pwa-install-status { max-width:190px; color:#64748b; font-size:.72rem; text-align:center; line-height:1.45; }
+    html.dark #mat-pwa-install-card, body.dark #mat-pwa-install-card {
+        border-color:rgba(52,211,153,.2); background:linear-gradient(115deg,rgba(16,185,129,.1),rgba(14,165,233,.08));
+    }
+    html.dark #mat-pwa-install-card h3, body.dark #mat-pwa-install-card h3 { color:#f1f5f9; }
+    html.dark #mat-pwa-install-card p, body.dark #mat-pwa-install-card p { color:#cbd5e1; }
+    html.dark #mat-pwa-install-card .mat-pwa-install-help, body.dark #mat-pwa-install-card .mat-pwa-install-help,
+    html.dark #mat-pwa-install-card .mat-pwa-install-status, body.dark #mat-pwa-install-card .mat-pwa-install-status { color:#9ca3af; }
+    @media(max-width:680px) {
+        #mat-pwa-install-card { grid-template-columns:48px minmax(0,1fr); gap:13px; padding:17px; border-radius:18px; }
+        #mat-pwa-install-card .mat-pwa-install-brand { width:48px; height:48px; border-radius:15px; font-size:1.2rem; }
+        #mat-pwa-install-card .mat-pwa-install-action { grid-column:1 / -1; align-items:stretch; }
+        #mat-pwa-install-button { width:100%; }
+        #mat-pwa-install-card .mat-pwa-install-status { max-width:none; }
+    }
+</style>
+
 <style id="mat-facing-issues-styles">
     #mat-facing-issues { padding-top: 2.5rem; }
     #mat-facing-issues .mat-info-heading > p {
@@ -1772,6 +1818,25 @@ function toggleAppSidebarCollapse(){
         <a href="./offline.html">Open Practice <i class="fa-solid fa-arrow-left"></i></a>
     </div>
 
+    <section id="mat-pwa-install-card" class="mat-pwa-install-card" aria-labelledby="mat-pwa-install-title">
+        <div class="mat-pwa-install-brand" aria-hidden="true">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+        <div class="mat-pwa-install-copy">
+            <span class="mat-pwa-install-eyebrow">YOUR STUDY APP</span>
+            <h3 id="mat-pwa-install-title">Medical Admission Tracker অ্যাপ হিসেবে</h3>
+            <p>হোম স্ক্রিনে এক ট্যাপে খুলুন—Play Store লাগবে না। আগে একবার অনলাইনে খুলে রাখলে অ্যাপের ক্যাশ করা অংশ কম ডেটায় ও অফলাইনেও ব্যবহার করতে পারবেন।</p>
+            <p class="mat-pwa-install-help" id="mat-pwa-install-help" aria-live="polite">ইনস্টল করলে ব্রাউজারের বাইরে আলাদা অ্যাপের মতো খুলবে। নতুন প্রশ্ন ও অনলাইন ফিচারের জন্য ইন্টারনেট লাগবে।</p>
+        </div>
+        <div class="mat-pwa-install-action">
+            <button type="button" id="mat-pwa-install-button" class="mat-pwa-install-button">
+                <i class="fa-solid fa-download" aria-hidden="true"></i><span>Install App</span>
+            </button>
+            <span id="mat-pwa-install-status" class="mat-pwa-install-status" aria-live="polite"></span>
+        </div>
+    </section>
+
+
     <div class="mat-dashboard-notification-bar">
         <div class="mat-dashboard-notification-copy">
             <span class="mat-dashboard-notification-mark"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
@@ -3094,7 +3159,7 @@ main > .view-section.hidden { display: none !important; }
 <script src="./js/features/promo-code-system.js?v=loading-countdown-admin-20261220-1" defer></script>
 <script src="./js/features/site-feedback.js?v=issue-service-diagnostics-20261221-1" defer></script>
     <script src="./js/features/break-reminder.js?v=active-study-break-20261110-1" defer></script>
-<script src="./js/features/pwa.js?v=pwa-offline-20261216-2" defer></script>
+<script src="./js/features/pwa.js?v=pwa-install-card-20261222-1" defer></script>
 <script type="module" src="./js/features/system-tools.js?v=health-backup-20261111-1"></script>
     <script src="./js/features/scroll-reveal.js?v=answer-review-visible-20261221-1" defer></script>
 
