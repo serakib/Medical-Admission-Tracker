@@ -31,7 +31,6 @@
     clothingType: [['hoodie','হুডি'],['blazerAndShirt','ব্লেজার'],['blazerAndSweater','ব্লেজার ও সোয়েটার'],['shirtCrewNeck','গোল গলার টি-শার্ট'],['shirtVNeck','ভি-নেক'],['shirtScoopNeck','সাধারণ শার্ট'],['overall','ওভারঅল'],['collarAndSweater','কলার সোয়েটার'],['graphicShirt','গ্রাফিক টি-শার্ট']],
     clothingColor: [['2563eb','নীল'],['7c3aed','বেগুনি'],['dc2626','লাল'],['333344','ডার্ক গ্রে'],['10b981','সবুজ'],['f8fafc','সাদা']],
     clothingGraphic: [['none','নেই']],
-    petType: [['none','নেই'],['chick','ছোট ছানা'],['cat','বিড়াল'],['bear','সাদা ভালুক']],
     headphones: [['none','নেই'],['#24242b','কালো'],['#2563eb','নীল'],['#dc2626','লাল'],['#10b981','সবুজ'],['#f8fafc','সাদা']],
     background: [['a5a8ff','ল্যাভেন্ডার'],['f3d8e8','পিঙ্ক'],['bde0fe','আকাশি'],['caffbf','মিন্ট'],['ffe8a3','হালকা হলুদ'],['121218','ডার্ক']]
   };
@@ -39,7 +38,7 @@
     gender:'male', skinTone:'#edb98a', eyeShape:'default', eyebrowShape:'defaultNatural', expression:'smile', bodyType:'medium',
     hairStyle:'shortFlat', hairColor:'2c1b18', facialHair:'none', facialHairColor:'2c1b18',
     glasses:'none', hat:'none', hatColor:'dc2626', clothingType:'blazerAndShirt', clothingColor:'333344', clothingGraphic:'none',
-    petType:'none', headphones:'none', characterPreset:'m01', background:'a5a8ff'
+    headphones:'none', characterPreset:'m01', background:'a5a8ff'
   };
 
     const characterPresets = [
@@ -267,7 +266,6 @@
   const escapeAttr = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const renderLayersMarkup = (source, input, className) => {
     const c = input && typeof input === 'object' ? normalize(input) : null;
-    const pet = c && c.petType !== 'none' ? base.assetPaths?.pets?.[c.petType] : '';
     const headphoneColors = {'#24242b':'#24242b','#2563eb':'#2563eb','#dc2626':'#dc2626','#10b981':'#10b981','#f8fafc':'#f8fafc'};
     const headphoneColor = c && headphoneColors[c.headphones] ? headphoneColors[c.headphones] : '';
     const headphones = headphoneColor
@@ -279,7 +277,6 @@
       : '';
     const baseImage = '<img class="med-avatar-base" src="' + escapeAttr(source) + '" alt="" draggable="false">';
     return '<span class="med-avatar-stack ' + escapeAttr(className || '') + '">' + headphones + baseImage +
-      (pet ? '<img class="med-avatar-pet" src="' + escapeAttr(pet) + '" alt="" aria-hidden="true" draggable="false">' : '') +
       '</span>';
   };
   const visibleEyeChoices = () => choices.eyeShape.filter(([value]) => value !== 'closed');
@@ -299,7 +296,6 @@
       eyebrowShape:pickValue(choices.eyebrowShape, 13),
       expression:pickValue(choices.expression.filter(([value]) => value !== 'vomit'), 15),
       background:pickValue(choices.background, 17),
-      petType:pickValue(choices.petType, 29),
       bodyType:pickValue(choices.bodyType, 41)
     });
   };
@@ -348,7 +344,6 @@
       hatColor:pick(choices.hatColor,identity,7),
       clothingType:pick(choices.clothingType,identity,8),
       clothingColor:pick(choices.clothingColor,identity,9),
-      petType:'none',
       background:pick(choices.background,identity,12)
     });
   };
@@ -598,7 +593,7 @@
   base.dicebearAvataaars10 = true;
   base.localSvgRenderer = true;
   base.renderLayersMarkup = renderLayersMarkup;
-  base.assetPaths = {pets:{chick:'./public/assets/pets/chick.svg',cat:'./public/assets/pets/cat.svg',bear:'./public/assets/pets/white-bear.svg'}};
+  base.assetPaths = {pets:{}};
   base.assetManifest = {categories:{pets:[]},total:0};
 
   // The deployment workflow rebuilds this manifest from the real SVG files on every
@@ -610,17 +605,6 @@
       const manifest = await response.json();
       if (!manifest || typeof manifest !== 'object' || !manifest.categories) throw new Error('Invalid SVG asset manifest');
       base.assetManifest = manifest;
-      const petAssets = Array.isArray(manifest.categories.pets) ? manifest.categories.pets : [];
-      const nextPets = {};
-      const assetVersion = encodeURIComponent(String(manifest.version || ''));
-      petAssets.forEach(asset => {
-        if (asset && /^[a-z0-9_-]+$/.test(String(asset.id || '')) && typeof asset.path === 'string') {
-          nextPets[asset.id] = asset.path + (assetVersion ? '?v=' + assetVersion : '');
-        }
-      });
-      // Keep older saved "bear" selections working when the actual file is white-bear.svg.
-      if (!nextPets.bear && nextPets['white-bear']) nextPets.bear = nextPets['white-bear'];
-      base.assetPaths.pets = nextPets;
 
       // Character cards are backed by the actual SVG files in /characters.
       // Adding/removing a preset SVG therefore adds/removes its selectable option.
@@ -679,11 +663,6 @@
           base.choices.hairStyle = choices.hairStyle.map(([value,label])=>({value,label}));
         }
       }
-      choices.petType = [['none','নেই'], ...petAssets.map(asset => {
-        const filename = String(asset.path || '').split('/').pop() || '';
-        const id = filename.replace(/\.svg$/i, '');
-        return [id === 'white-bear' ? 'bear' : id, id === 'white-bear' ? 'সাদা ভালুক' : (asset.label || id)];
-      })].filter((item, index, list) => list.findIndex(candidate => candidate[0] === item[0]) === index);
       base.choices.petType = choices.petType.map(([value,label])=>({value,label}));
       document.dispatchEvent(new CustomEvent('med-avatar-assets-updated', {detail:{manifest}}));
       return manifest;
