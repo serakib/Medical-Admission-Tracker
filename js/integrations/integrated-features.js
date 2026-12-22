@@ -2943,10 +2943,7 @@
     const target = root.querySelector('.auth-btn-target');
     if (!target) return;
     const loggedIn = Boolean(app.authUser?.uid);
-    const guestActive = String(app.profile?.accountType || '').toUpperCase() === 'GUEST' &&
-      Boolean(localStorage.getItem('med_sheet_guest_token_v1')) &&
-      !localStorage.getItem('med_guest_session_expired_v1');
-    target.innerHTML = (loggedIn || guestActive)
+    target.innerHTML = loggedIn
       ? '<button type="button" id="profile-logout-action" class="ghost-btn">Log Out</button>'
       : '<button type="button" id="profile-login-action" class="ghost-btn">Log In / Sign up</button>';
     const logout = target.querySelector('#profile-logout-action');
