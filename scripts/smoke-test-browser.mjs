@@ -18,6 +18,7 @@ if (!baseUrl.pathname.endsWith('/')) baseUrl.pathname += '/';
 const failedRequests = [];
 const badResponses = [];
 let proxiedRequests = 0;
+let proxiedFirebaseModules = 0;
 let browser;
 let context;
 let serverStarted = false;
@@ -32,9 +33,9 @@ function withTimeout(promise, milliseconds, label) {
   ]).finally(() => clearTimeout(timer));
 }
 
-// Chromium on GitHub-hosted runners may not have direct network access.
-// A local HTTP proxy lets Chromium execute the deployed HTML and JS while
-// Node's fetch retrieves the files from GitHub Pages.
+// Chromium cannot reach the public internet in the CI runner. Proxy the deployed
+// site through Node, and proxy Firebase's static SDK modules through the same
+// origin so the real auth-state listener can execute without weakening app auth.
 const server = createServer(async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { 'content-type': 'text/plain; charset=utf-8' });
@@ -43,17 +44,28 @@ const server = createServer(async (request, response) => {
   }
 
   const incoming = new URL(request.url || '/', 'http://127.0.0.1');
-  const relativePath = incoming.pathname.replace(/^\/+/, '');
-  const targetUrl = relativePath
-    ? new URL(relativePath + incoming.search, baseUrl).href
-    : new URL(baseUrl.pathname + incoming.search, baseUrl.origin).href;
+  let targetUrl;
+  if (incoming.pathname.startsWith('/__external/')) {
+    targetUrl = new URL(incoming.pathname.slice('/__external'.length) + incoming.search, 'https://www.gstatic.com').href;
+    if (new URL(targetUrl).hostname !== 'www.gstatic.com') {
+      response.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
+      response.end('External proxy host not allowed');
+      return;
+    }
+    proxiedFirebaseModules += 1;
+  } else {
+    const relativePath = incoming.pathname.replace(/^\/+/, '');
+    targetUrl = relativePath
+      ? new URL(relativePath + incoming.search, baseUrl).href
+      : new URL(baseUrl.pathname + incoming.search, baseUrl.origin).href;
+  }
 
   try {
     const upstream = await fetch(targetUrl, {
       method: request.method,
       redirect: 'follow',
       cache: 'no-store',
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(12000),
       headers: { 'user-agent': 'Medical-Admission-Tracker-Registered-Only-Smoke-Test' }
     });
     const body = request.method === 'HEAD' ? null : Buffer.from(await upstream.arrayBuffer());
@@ -101,11 +113,18 @@ try {
   });
 
   await page.route('**/*', async route => {
-    if (new URL(route.request().url()).origin !== localOrigin) {
-      await route.abort('blockedbyclient').catch(() => {});
+    const requestUrl = new URL(route.request().url());
+    if (requestUrl.origin === localOrigin) {
+      await route.continue();
       return;
     }
-    await route.continue();
+    if (requestUrl.hostname === 'www.gstatic.com' && requestUrl.protocol === 'https:') {
+      await route.continue({
+        url: localOrigin + '/__external' + requestUrl.pathname + requestUrl.search
+      });
+      return;
+    }
+    await route.abort('blockedbyclient').catch(() => {});
   });
 
   async function assertRegisteredLoginGate(entryPath, label) {
@@ -119,7 +138,7 @@ try {
     await page.waitForFunction(
       () => /\/login\/?$/.test(window.location.pathname),
       undefined,
-      { timeout: 15000 }
+      { timeout: 20000 }
     );
 
     const pathname = new URL(page.url()).pathname;
@@ -144,15 +163,16 @@ try {
     'Direct Registered Login route must expose the password field.');
 
   assert.ok(proxiedRequests > 0, 'No deployed assets reached the local proxy.');
+  assert.ok(proxiedFirebaseModules > 0, 'Firebase SDK modules did not reach the CI proxy.');
   assert.equal(badResponses.length, 0, 'The deployed site returned HTTP errors: ' + badResponses.join('; '));
-  assert.equal(failedRequests.length, 0, 'Local deployed assets failed to load: ' + failedRequests.join('; '));
+  assert.equal(failedRequests.length, 0, 'Local or proxied Firebase assets failed to load: ' + failedRequests.join('; '));
 
   console.log('Registered-only main, offline, and login-route browser tests passed.');
 } catch (error) {
   console.error('Chromium registered-only browser test failed: ' + (error?.stack || error));
   if (failedRequests.length) console.error('Failed requests:\n' + failedRequests.join('\n'));
   if (badResponses.length) console.error('HTTP error responses:\n' + badResponses.join('\n'));
-  console.error('Same-origin assets proxied: ' + proxiedRequests);
+  console.error('Same-origin and Firebase assets proxied: ' + proxiedRequests);
   throw error;
 } finally {
   if (context) await withTimeout(context.close(), 5000, 'Browser context close').catch(() => {});
