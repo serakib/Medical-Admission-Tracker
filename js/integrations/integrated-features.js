@@ -161,7 +161,7 @@
       if (app.examState.userAnswers[i] == null) groups[name].skipped++;
       else groups[name].answered++;
     });
-    stats.innerHTML = Object.entries(groups).map(([name, c]) => `<span><strong>${escape(name)}</strong>: ${c.total} total · ${c.answered} answered · ${c.skipped} skipped</span>`).join('');
+    stats.remove();
   }
 
   function chooseMedicalDistribution(pool, count) {
