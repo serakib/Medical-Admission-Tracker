@@ -3333,7 +3333,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       '<button type="button" class="mat-va-close" data-va-close aria-label="Close">×</button>' +
       '<div class="mat-va-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MEDICAL ADMISSION TRACKER</div>' +
       '<h2>JOIN MEDICAL ADMISSION TRACKER</h2>' +
-      '<p class="mat-va-subtitle">Create a registered account to sync future exam history, progress and personalized tools across devices. Your current Guest data stays separate and expires after 7 days.</p>' +
+      '<p class="mat-va-subtitle">Sign in with Google to move your Guest profile, exam history, rewards and progress into your Registered Account automatically.</p>' +
       '<div class="mat-va-benefits">' +
         '<div class="mat-va-benefit"><i class="fa-solid fa-trophy" style="color:#22d3ee" aria-hidden="true"></i><span>Keep your exam results and full progress history</span></div>' +
         '<div class="mat-va-benefit"><i class="fa-solid fa-bolt" style="color:#facc15" aria-hidden="true"></i><span>Sync your profile, XP/RP and study activity</span></div>' +
