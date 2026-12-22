@@ -15,7 +15,7 @@
     "check:svg": "node scripts/generate-avatar-svg-parts.mjs --check",
     "check:integrity": "node scripts/check-integrity.mjs",
     "test:navigation": "node scripts/test-navigation.mjs",
-    "validate": "npm run build && npm run audit && npm run check:syntax && npm run check:svg && npm run check:integrity && npm run test:navigation && npm run test:profile-sync && npm run test:urlfetch-cache && npm run test:edge-site-likes && npm run test:edge-presence && npm run test:api-routing && npm run test:backup-safety && npm run test:pb-conversion && npm run test:admin-management && npm run test:avatar && npm run test:pwa && npm run test:option-preparation && npm run test:answer-review && npm run test:practice-history && npm run check:performance && npm run check:repo-metadata && npm run check:seo",
+    "validate": "npm run build && npm run audit && npm run check:syntax && npm run check:svg && npm run check:integrity && npm run test:navigation && npm run test:auth-pages && npm run test:profile-sync && npm run test:urlfetch-cache && npm run test:edge-site-likes && npm run test:edge-presence && npm run test:api-routing && npm run test:backup-safety && npm run test:pb-conversion && npm run test:admin-management && npm run test:avatar && npm run test:pwa && npm run test:option-preparation && npm run test:answer-review && npm run test:practice-history && npm run check:performance && npm run check:repo-metadata && npm run check:seo",
     "test": "npm run validate",
     "test:profile-sync": "node scripts/test-profile-sync.mjs",
     "test:urlfetch-cache": "node scripts/test-urlfetch-cache.mjs",
@@ -36,7 +36,8 @@
     "load-test:readonly": "node scripts/load-test-readonly.mjs",
     "test:pb-conversion": "node scripts/test-pb-conversion.mjs",
     "test:admin-management": "node scripts/test-admin-management-api.mjs",
-    "test:answer-review": "node scripts/test-answer-review-render.mjs"
+    "test:answer-review": "node scripts/test-answer-review-render.mjs",
+    "test:auth-pages": "node scripts/test-auth-page-routes.mjs"
   },
   "devDependencies": {
     "@fortawesome/free-brands-svg-icons": "7.3.1",
