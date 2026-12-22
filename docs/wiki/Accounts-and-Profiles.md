@@ -3,10 +3,10 @@
 ## Account options
 
 ### Guest Mode (default)
-প্রথমবার website খুললেই server-backed Guest account স্বয়ংক্রিয়ভাবে তৈরি হয়। Guest identity server-issued token দিয়ে চিহ্নিত হয়; token-এর hash Supabase `mat_students`-এ রাখা হয়। Guest-এর profile, exam attempts, progress ও সংশ্লিষ্ট operational data account তৈরির সময় থেকে সর্বোচ্চ ৭ দিন server-এ থাকে। এরপর প্রতি ১৫ মিনিটে চলা Supabase scheduled cleanup expired Guest account এবং তার operational data স্থায়ীভাবে মুছে দেয়। Browser storage clear করলে বা অন্য browser/device ব্যবহার করলে একই Guest session পুনরুদ্ধার কঠিন হতে পারে।
+প্রথমবার website খুললেই server-backed Guest account স্বয়ংক্রিয়ভাবে তৈরি হয়। Guest identity server-issued token দিয়ে চিহ্নিত হয়; token-এর hash Supabase `mat_students`-এ রাখা হয়। Guest-এর profile, exam attempts, progress ও সংশ্লিষ্ট operational data server-এ সংরক্ষিত থাকে। Google দিয়ে Register/Sign in করলে Guest-এর data স্বয়ংক্রিয়ভাবে Registered Account-এ transfer হয়। Guest session browser-এর token-এর সঙ্গে যুক্ত; browser storage clear করলে একই Guest session পুনরুদ্ধার কঠিন হতে পারে।
 
 ### Registered Account
-Registered account Firebase Authentication দিয়ে sign-in করে। Supabase Edge Function Firebase ID token verify করে এবং verified UID-কে Supabase student record-এর সঙ্গে map করে। Registered account Guest-এর ৭ দিনের retention cleanup-এর আওতায় পড়ে না। Existing Guest history Registered Account-এ automatic merge হয় না; Guest-এর original data তার ৭ দিনের retention period শেষ হলে মুছে যায়।
+Registered account Firebase Authentication দিয়ে sign-in করে। Supabase Edge Function Firebase ID token verify করে এবং verified UID-কে Supabase student record-এর সঙ্গে map করে। Guest থেকে Registered Account-এ sign in করলে Guest-এর profile, exam attempts, reward history, progress ও সংশ্লিষ্ট operational data স্বয়ংক্রিয়ভাবে Registered Account-এ transfer হয়। Transfer সফল হওয়ার পর Guest identity retired হয়; data হারায় না।
 
 ## Profile and progress
 
