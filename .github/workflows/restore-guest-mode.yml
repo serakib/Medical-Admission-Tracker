@@ -36,6 +36,7 @@ jobs:
             js/integrations/leaderboard-experience.js \
             index.html offline.html 404.html \
             supabase/functions/mat-api/index.ts \
+            supabase/migrations/20261222180100_restore_guest_account_type_constraints.sql \
             student-guide.html scripts/test-pwa.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
