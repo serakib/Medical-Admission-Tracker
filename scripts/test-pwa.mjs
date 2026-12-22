@@ -488,3 +488,15 @@ assert.match(worker, /shell-v48/,
   'The PWA shell cache must be invalidated for the new account flow.');
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
+
+
+assert.ok(integratedFeatures.includes('mat-avatar-preview-footer'),
+  'Avatar reset must sit in the preview footer rather than overlay the avatar.');
+assert.ok(integratedFeatures.includes('position: static !important'),
+  'Avatar reset must remain in normal layout flow.');
+assert.ok(integratedFeatures.includes('fill: #ffeba5 !important'),
+  'Avatar SVG background must match the full pale-yellow preview panel.');
+assert.ok(integratedFeatures.includes('padding-top: max(28px, env(safe-area-inset-top))'),
+  'Avatar builder heading must stay clear of the top safe area.');
+assert.ok(integratedFeatures.includes('@media (max-width: 900px)'),
+  'Avatar builder must switch to a usable single-column layout on narrow desktop/tablet widths.');

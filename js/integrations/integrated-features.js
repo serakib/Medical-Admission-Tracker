@@ -2251,9 +2251,9 @@
     const builderMarkup = avatarPickerExpanded
       ? '<header class="profile-avatar-builder-header"><button type="button" id="profile-avatar-builder-back" aria-label="ফিরে যাও"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><h2>তোমার অ্যাভাটার বানাও</h2></header>' +
         '<div class="mat-avatar-workspace">' +
-          '<section class="mat-avatar-preview-panel" style="background-color:#' + String(config.background || 'a5a8ff').replace(/^#/, '') + '"><button type="button" id="profile-avatar-reset" class="mat-avatar-reset">রিসেট করুন</button>' +
+          '<section class="mat-avatar-preview-panel" aria-label="Avatar preview">' +
             window.MedAvatarCreator.renderLayersMarkup(window.MedAvatarCreator.render(config), config, 'profile-avatar-preview-stack') +
-            '<span class="mat-avatar-preview-caption">Live Preview</span></section>' +
+            '<div class="mat-avatar-preview-footer"><span class="mat-avatar-preview-caption">Live Preview</span><button type="button" id="profile-avatar-reset" class="mat-avatar-reset">রিসেট করুন</button></div></section>' +
           '<section class="mat-avatar-controls"><div class="mat-avatar-category-navigation">' +
             '<button type="button" class="mat-avatar-category-arrow" data-avatar-category-scroll="-1" aria-label="আগের ক্যাটাগরি" hidden><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>' +
             '<nav class="mat-avatar-category-bar" aria-label="Avatar categories">' +
@@ -3969,8 +3969,90 @@ document.addEventListener('student-progress-updated',()=>{renderRankCard();rende
   const style = document.createElement('style');
   style.id = 'mat-avatar-full-yellow-background';
   style.textContent = `
+    #profile-avatar-picker.is-expanded {
+      padding-top: max(28px, env(safe-area-inset-top)) !important;
+      box-sizing: border-box !important;
+    }
+    #profile-avatar-picker.is-expanded .profile-avatar-builder-header {
+      flex: 0 0 auto !important;
+      min-height: 44px !important;
+      padding: 2px 0 4px !important;
+      box-sizing: border-box !important;
+    }
     #profile-avatar-picker.is-expanded .mat-avatar-preview-panel {
       background: #ffeba5 !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 18px !important;
+      gap: 12px !important;
+    }
+    #profile-avatar-picker.is-expanded .profile-avatar-preview-stack {
+      width: min(100%, 520px) !important;
+      max-width: 520px !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1 !important;
+      margin: 0 auto !important;
+      border-radius: 22px !important;
+      background: #ffeba5 !important;
+      overflow: hidden !important;
+    }
+    #profile-avatar-picker.is-expanded .profile-avatar-preview-stack [data-avatar-part="background"] {
+      fill: #ffeba5 !important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-preview-footer {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      width: min(100%, 520px) !important;
+      margin: 0 auto !important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-preview-caption {
+      margin: 0 !important;
+      color: #5b5362 !important;
+      font-weight: 700 !important;
+    }
+    #profile-avatar-picker.is-expanded .mat-avatar-reset {
+      position: static !important;
+      flex: 0 0 auto !important;
+      padding: 8px 14px !important;
+      border: 1px solid rgba(45, 39, 70, .18) !important;
+      border-radius: 999px !important;
+      background: rgba(45, 39, 70, .78) !important;
+      color: #fff !important;
+      font-size: 13px !important;
+      line-height: 1.35 !important;
+      cursor: pointer !important;
+    }
+    @media (max-width: 900px) {
+      #profile-avatar-picker.is-expanded .mat-avatar-workspace {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: minmax(210px, 38vh) minmax(0, 1fr) !important;
+        gap: 12px !important;
+      }
+      #profile-avatar-picker.is-expanded .mat-avatar-preview-panel {
+        min-height: 0 !important;
+        padding: 12px !important;
+      }
+      #profile-avatar-picker.is-expanded .profile-avatar-preview-stack {
+        width: min(100%, 260px) !important;
+      }
+    }
+    @media (max-width: 480px) {
+      #profile-avatar-picker.is-expanded .mat-avatar-workspace {
+        grid-template-rows: minmax(150px, 25vh) minmax(0, 1fr) !important;
+      }
+      #profile-avatar-picker.is-expanded .profile-avatar-preview-stack {
+        width: min(100%, 160px) !important;
+      }
+      #profile-avatar-picker.is-expanded .mat-avatar-preview-panel {
+        padding: 8px !important;
+        gap: 6px !important;
+      }
+      #profile-avatar-picker.is-expanded .mat-avatar-reset {
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+      }
     }
   `;
   document.head.appendChild(style);
