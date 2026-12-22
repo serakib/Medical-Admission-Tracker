@@ -961,6 +961,9 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
   <div class="mat-header-auth-actions" aria-label="Account access">
     <a class="mat-header-profile mat-header-login" id="mat-header-login-link" href="./login/?mode=login"><span>লগইন</span></a>
     <a class="mat-header-profile mat-header-register" id="mat-header-register-link" href="./login/?mode=signup"><span>ফ্রি রেজিস্টার</span></a>
+    <button class="mat-header-profile" id="mat-header-profile-button" type="button" hidden>
+      <i class="fa-regular fa-user" aria-hidden="true"></i><span>Student</span>
+    </button>
   </div>
 
   <section class="mat-header-menu" id="mat-menu-preparation" data-mat-menu-panel="preparation" hidden aria-label="Preparation menu">
@@ -1281,30 +1284,25 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <script>
 function syncMatHeaderProfileButton(){
   var button=document.getElementById('mat-header-profile-button');
+  var login=document.getElementById('mat-header-login-link');
+  var register=document.getElementById('mat-header-register-link');
   if(!button)return;
   var app=window.app||{};
   var user=app.authUser||null;
   var profile=app.profile||{};
   var profileType=String(profile.accountType||'').toUpperCase();
   var isRegistered=!!(user&&(profileType==='REGISTERED'||!user.isAnonymous));
-  var label=button.querySelector('span');
-  var icon=button.querySelector('i');
-  if(!isRegistered){
-    if(label)label.textContent='Log In';
-    if(icon)icon.className='fa-regular fa-user';
-    button.title='Log in / Sign up';
-    button.setAttribute('aria-label','Log in / Sign up');
-    button.onclick=function(){
-      if(typeof window.redirectToLogin==='function')window.redirectToLogin();
-      else if(window.MedVisitorAccess&&typeof window.MedVisitorAccess.open==='function')window.MedVisitorAccess.open();
-    };
-    return;
-  }
+  if(login)login.hidden=isRegistered;
+  if(register)register.hidden=isRegistered;
+  button.hidden=!isRegistered;
+  if(!isRegistered)return;
   var isGoogle=!!(user.providerData||[]).some(function(provider){return provider&&provider.providerId==='google.com';});
   var displayName=isGoogle
     ? (user.displayName||user.email&&user.email.split('@')[0]||'Student')
     : (profile.name||user.displayName||user.email&&user.email.split('@')[0]||'Student');
-  displayName=String(displayName).replace(/\s+/g,' ').trim();
+  displayName=String(displayName).replace(/\\s+/g,' ').trim()||'Student';
+  var label=button.querySelector('span');
+  var icon=button.querySelector('i');
   if(label)label.textContent=displayName;
   if(icon)icon.className='fa-regular fa-user';
   button.title='My Profile';
