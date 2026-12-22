@@ -929,7 +929,7 @@ class MedicalExamApp {
         }
 
         const accountEmail = document.getElementById('auth-account-email');
-        if (accountEmail) accountEmail.textContent = user?.email || user?.displayName || 'Guest';
+        if (accountEmail) accountEmail.textContent = user?.email || user?.displayName || 'Visitor';
         this.renderAccountProfile();
         // Initial performance data is owned by the startup readiness stage.
         // Later sign-in changes are refreshed by the auth-resolved listener below.
