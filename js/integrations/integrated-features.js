@@ -2672,7 +2672,7 @@
               else localStorage.removeItem(avatarConfigKey());
               localStorage.removeItem(pendingKeyAtSave);
             } catch (storageError) {
-              console.warn('[Profile avatar] Visitor avatar cache update failed:', storageError);
+              console.warn('[Profile avatar] Guest avatar cache update failed:', storageError);
             }
             app.profile = Object.assign({}, app.profile || {}, updated || {}, {
               avatar: syncCandidate, accountType: 'GUEST', localOnly: true
