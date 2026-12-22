@@ -3323,7 +3323,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (!panel) return;
     panel.innerHTML =
       '<button type="button" class="mat-va-close" data-va-close aria-label="Close">×</button>' +
-      '<div class="mat-va-badge"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> MEDICAL ADMISSION TRACKER</div>' +
+      '<div class="mat-va-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MEDICAL ADMISSION TRACKER</div>' +
       '<h2>JOIN MEDICAL ADMISSION TRACKER</h2>' +
       '<p class="mat-va-subtitle">Create a registered account to sync future exam history, progress and personalized tools across devices. Your current Guest data stays separate and expires after 7 days.</p>' +
       '<div class="mat-va-benefits">' +
