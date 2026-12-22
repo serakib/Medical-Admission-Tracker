@@ -334,8 +334,19 @@ Deno.serve(async (request: Request) => {
 
     const action = String(payload.action || "health").trim();
     const suppliedGuestToken = String(payload.guestToken || "").trim();
-    if (suppliedGuestToken && !["registerUser","signup","login","requestGuestDeletion","cancelGuestDeletion"].includes(action)) {
-      throw new Error("Guest Mode is temporarily disabled. Please sign in with a Registered Account.");
+    const authToken = String(payload.idToken || payload.firebaseIdToken || "").trim();
+    const authOnlyActions = ["registerUser", "signup", "login"];
+    if (suppliedGuestToken) {
+      throw new Error("Guest Mode is permanently unavailable. Please sign in with a Registered Account.");
+    }
+    if (!authToken && !["health", "capabilities", ...authOnlyActions].includes(action)) {
+      throw new Error("Authentication required. Public visitors cannot perform server-side account actions.");
+    }
+    if (["createGuest", "guestCreate", "requestGuestDeletion", "cancelGuestDeletion"].includes(action) ||
+        action.startsWith("adminListGuest") || action.startsWith("adminCreateGuest") ||
+        action.startsWith("adminResolveGuest") || action.startsWith("adminExtendGuest") ||
+        action.startsWith("adminCancelGuest") || action.startsWith("adminDeleteGuest")) {
+      throw new Error("Guest Mode has been removed from production.");
     }
     if (action === "health" || action === "capabilities") {
       let databaseStatus = "ok";
@@ -365,7 +376,7 @@ Deno.serve(async (request: Request) => {
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","registered-account-only-authentication","guest-data-preserved-for-recovery","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-guest-deletion-review","supabase-guest-deletion-audit","supabase-atomic-pb-conversion"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","registered-account-only-authentication","logged-out-public-practice-limited-to-50","guest-mode-removed-from-production","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-guest-deletion-review","supabase-guest-deletion-audit","supabase-atomic-pb-conversion"]
       }, healthy ? 200 : 503, origin);
     }
 
