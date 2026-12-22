@@ -33,6 +33,7 @@ const profileUi = read('js/integrations/leaderboard-experience.js');
 const promoUi = read('js/features/promo-code-system.js');
 const studentAi = read('js/features/student-ai.js');
 const integratedFeatures = read('js/integrations/integrated-features.js');
+const guestRecoveryWorkflow = read('.github/workflows/restore-guest-mode.yml');
 
 assert.equal(manifest.display, 'standalone');
 assert.equal(manifest.start_url, './index.html');
@@ -510,6 +511,12 @@ assert.match(app, /if \(!this\.isRegisteredAccount\(\)\) return false;/,
   'The app must not load leaderboard data for logged-out visitors.');
 assert.match(matApi, /Public visitors cannot perform server-side account actions/,
   'Unauthenticated feature API actions must be denied server-side.');
+assert.match(guestRecoveryWorkflow, /workflow_dispatch:/,
+  'Guest Mode source recovery must be available as a one-click manual workflow.');
+assert.match(guestRecoveryWorkflow, /guest-mode-archive/,
+  'The recovery workflow must restore source from the dedicated archive branch.');
+assert.match(guestRecoveryWorkflow, /gh pr create/,
+  'The recovery workflow must create a review PR and never merge automatically.');
 assert.match(globalLeague, /if \(!app\.authUser \|\| app\.authUser\.isAnonymous === true\)/,
   'The leaderboard adapter must not fetch public leaderboard data for logged-out visitors.');
 assert.match(app, /Login required for notifications/,
