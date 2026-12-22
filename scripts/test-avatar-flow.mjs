@@ -57,13 +57,12 @@ assert.match(integration, /randomize\(avatarAccountId\(\) \+ ':' \+ Date\.now\(\
 assert.match(integration, /function restoreAvatarSyncPending\(\)/);
 assert.match(integration, /avatarSyncRetryPending = true/);
 assert.match(integration, /serverAvatar !== syncCandidate/);
-assert.match(integration, /updated\?\.localOnly === true/);
 assert.match(integration, /আবার Sync করার প্রয়োজন নেই/);
-assert.match(integration, /শুধু এই browser-এ সংরক্ষিত হয়েছে/);
 
-// Visitors are explicitly treated as local-only, not cross-device account syncs.
+// Guest profile edits must first obtain a server-backed Guest identity.
 const updateProfile = section(globalLeague, 'async function updateProfile(fields)', 'function profileAvatarForUser(', 'global updateProfile');
-assert.match(updateProfile, /visitorProfile\.localOnly = true/);
-assert.match(updateProfile, /return visitorProfile/);
+assert.match(updateProfile, /await syncIdentity\(\)/);
+assert.doesNotMatch(updateProfile, /visitorProfile|localOnly/);
+assert.doesNotMatch(integration, /accountType: 'VISITOR'/);
 
 console.log('Avatar Creator regression checks passed.');
