@@ -53,7 +53,7 @@ for (const action of [
   assert.ok(superBlock[1].includes('"' + action + '"'), 'Sensitive action is not Super Admin-only: ' + action);
 }
 
-assert.match(edge, /apiVersion: "2026\.12\.21\.21"/, 'Health response must identify the current Edge API version.');
+assert.match(edge, /apiVersion: "2026\.12\.22\.01"/, 'Health response must identify the current Edge API version.');
 
 assert.match(edge, /Guest account deletion management is permanently disabled/,
   'Guest deletion Admin actions must be rejected permanently.');
