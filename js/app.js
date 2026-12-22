@@ -400,13 +400,13 @@ class MedicalExamApp {
         const dashboardPromise = runSection('dashboard', async () => {
             await authReadyPromise;
             if (!this.authStateResolved) throw new Error('Account identity was not resolved before loading progress.');
-            if (this.getLocalIdentityKey() !== 'visitor' && !window.MedGlobalLeague) {
+            if (this.getLocalIdentityKey() !== 'guest-pending' && !window.MedGlobalLeague) {
                 await withTimeout(new Promise(resolve => {
                     if (window.MedGlobalLeague) return resolve(true);
                     window.addEventListener('medical-leaderboard-adapter-ready', () => resolve(true), { once: true });
                 }), 'Account progress service');
             }
-            return this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== 'visitor' });
+            return this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== 'guest-pending' });
         }, 15000);
         const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise, 25000);
         const leaderboardPromise = runSection('leaderboard', async () => {
@@ -3101,7 +3101,7 @@ class MedicalExamApp {
         if(profileLoginTarget) profileLoginTarget.classList.toggle('hidden',isRegisteredProfile);
         const adminBadge=document.getElementById('profile-admin-badge');
         if(adminBadge) adminBadge.classList.toggle('hidden',!(this.authUser&&this.profile?.isAdmin===true));
-        set('profile-email',this.authUser?(this.profile?.email||this.authUser.email||'Signed in'):(hasGuestServerSession?'Guest account · server-side profile active':'Visitor mode · progress শুধু এই device-এ localভাবে সংরক্ষিত'));
+        set('profile-email',this.authUser?(this.profile?.email||this.authUser.email||'Signed in'):(hasGuestServerSession?'Guest account · server-side profile active':'Guest mode · Server session is connecting'));
         set('profile-seen-count',metric(practiced.size)); set('profile-attempt-count',metric(attempts)); set('profile-best-score',metric(best.toFixed(2))); set('profile-accuracy',metric(accuracyText));
         set('profile-highest-weekly-rp',metric(Math.max(0,Number(this.profile?.highestWeeklyRP)||0).toLocaleString()));
         set('profile-weekly-rp',metric(Math.max(0,Number(this.profile?.weeklyRP ?? this.profile?.weeklyRankPoints)||0).toLocaleString()));
@@ -4082,7 +4082,7 @@ window.handleAccountDeletion = function() {
   app.__examProgressFoundation = true;
   const accountKey = () => typeof app.getScopedLocalStorageKey === 'function'
     ? app.getScopedLocalStorageKey('med_account_progress_v1')
-    : 'med_account_progress_v1_' + (app.authUser?.uid || 'visitor');
+    : 'med_account_progress_v1_' + (app.authUser?.uid || 'guest-pending');
   const PENDING_PB_DELAY_MS = 2 * 60 * 60 * 1000;
   const pendingPBTotal = progress => (Array.isArray(progress.pendingPBEntries) ? progress.pendingPBEntries : []).reduce((sum, entry) => sum + Math.max(0, Number(entry.amount) || 0), 0);
   const readProgress = () => {
