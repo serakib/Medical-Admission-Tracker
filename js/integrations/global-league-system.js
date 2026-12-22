@@ -3252,20 +3252,11 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         return;
       }
       visitorAccessAutoPrompted = true;
-      openVisitorAccess('choices');
+      openVisitorAccess('join');
     }, remaining);
   }
-  function isAccountFreeVisitor() {
-    // Only a stale-Guest recovery guard remains; normal first visits auto-create Guest.
-    return app.authStateResolved === true && !app.authUser && !getGuestToken() && !!readExpiredGuest();
-  }
-  function restoreVisitorLocalProfile() {
-    // Visitor-only local profiles are no longer restored.
-    return false;
-  }
   function updateVisitorAccessUI() {
-    // Account creation is offered only after an explicit account-dependent
-    // action or when the Visitor opens the account entry point.
+    // Remove the obsolete Visitor nudge if an older page left it in the DOM.
     var oldNudge = document.getElementById('mat-visitor-access-bar');
     if (oldNudge) oldNudge.remove();
   }
@@ -3282,69 +3273,6 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
   function closeVisitorAccess() {
     var modal = document.getElementById('mat-visitor-access-modal');
     if (modal) { modal.hidden = true; modal.setAttribute('aria-hidden', 'true'); }
-  }
-  function renderVisitorAccessStep(mode) {
-    var panel = document.getElementById('mat-visitor-access-panel');
-    if (!panel) return;
-    var close = '<button type="button" data-va-close aria-label="Close" style="position:absolute;top:12px;right:14px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;font-size:23px;line-height:1;color:#64748b;cursor:pointer">×</button>';
-    var intro = '<div style="text-align:center;margin-bottom:18px"><div style="font-size:27px;margin-bottom:8px">🎓</div><h2 style="font-size:21px;font-weight:850;margin:0;color:var(--mat-va-title,#0f172a)">নিজের তথ্য Server-এ সংরক্ষণ করুন</h2></div>';
-    var fieldStyle = 'width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:#0f172a;font:inherit;margin-top:6px';
-    var labelStyle = 'display:block;font-size:13px;font-weight:700;color:var(--mat-va-title,#334155);margin:12px 0 0';
-    var back = '<button type="button" data-va-back style="border:0;background:transparent;color:#64748b;font-weight:700;padding:8px 0;cursor:pointer">← Back</button>';
-    if (mode === 'choices') {
-      var choiceIntro = '<div style="position:relative;text-align:center;margin:8px 0 18px;padding:0 42px 0 0"><button type="button" data-va-info aria-label="Account information" title="Account সম্পর্কে জানুন" style="position:absolute;right:0;top:2px;width:30px;height:30px;display:grid;place-items:center;border:1px solid #cbd5e1;border-radius:50%;background:transparent;color:#64748b;font-size:15px;font-weight:800;cursor:pointer">i</button><div style="font-size:27px;margin-bottom:8px">🎓</div><h2 style="font-size:21px;font-weight:850;margin:0;color:var(--mat-va-title,#0f172a)">নিজের তথ্য Server-এ সংরক্ষণ করুন</h2></div>';
-      var latestGuest = getSavedGuestAccounts().sort(function (a, b) { return Number(b.savedAt || 0) - Number(a.savedAt || 0); })[0];
-      var latestGuestButton = '';
-      if (latestGuest) {
-        var displayName = String(latestGuest.name || 'Previous Guest').replace(/[&<>"']/g, function (ch) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]); });
-        var details = [latestGuest.college, latestGuest.batch].filter(Boolean).join(' · ').replace(/[&<>"']/g, function (ch) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]); });
-        latestGuestButton = '<button type="button" data-va-resume-guest="0" style="width:100%;text-align:left;border:1px solid #a7f3d0;border-radius:12px;padding:13px;background:#ecfdf5;color:#065f46;font-weight:800;cursor:pointer">আগের Guest account-এ ফিরে যান: ' + displayName + '<small style="display:block;margin-top:4px;font-weight:500;color:#64748b">' + details + '</small></button>';
-      }
-      panel.innerHTML = close + choiceIntro +
-        '<div style="display:grid;gap:11px">' +
-          (latestGuest ? '<p style="font-size:13px;color:var(--mat-va-muted,#64748b);margin:0">এই ডিভাইসে সর্বশেষ ব্যবহৃত Guest account:</p>' + latestGuestButton : '') +
-          '<button type="button" data-va-mode="guest" style="border:0;border-radius:12px;padding:14px;background:linear-gradient(135deg,#059669,#0d9488);color:#fff;font-weight:800;cursor:pointer">' + (latestGuest ? 'নতুন Guest Account' : 'Continue as Guest') + '</button>' +
-          '<button type="button" class="mat-va-choice-signup" data-va-mode="signup" style="border:1px solid #cbd5e1;border-radius:12px;padding:14px;background:#fff;color:#0f172a;font-weight:800;cursor:pointer">Sign Up</button>' +
-          '<button type="button" data-va-mode="login" style="border:0;background:transparent;color:#0284c7;padding:8px;font-weight:700;cursor:pointer">আগে Account থাকলে Login করুন</button>' +
-        '</div>';
-      return;
-    }
-    if (mode === 'info') {
-      var infoTitle = 'font-size:14px;font-weight:800;color:var(--mat-va-title,#0f172a);margin:0 0 5px';
-      var infoText = 'font-size:12px;line-height:1.65;color:var(--mat-va-muted,#64748b);margin:0';
-      panel.innerHTML = close + back +
-        '<div style="text-align:center;margin:0 0 14px"><h2 style="font-size:19px;font-weight:850;margin:0;color:var(--mat-va-title,#0f172a)">Account সম্পর্কে জানুন</h2><p style="font-size:12px;color:var(--mat-va-muted,#64748b);margin:5px 0 0">Visitor, Guest ও Registered Account-এর পার্থক্য</p></div>' +
-        '<div style="display:grid;gap:10px">' +
-          '<section class="mat-va-info-card"><h3 style="' + infoTitle + '">Visitor — Account ছাড়াই</h3><p style="' + infoText + '">Public information, latest leaderboard, public profile ও practice ব্যবহার করতে পারবে। তোমার practice history, progress, profile ও avatar শুধু এই browser/device-এ local থাকবে; server-এ save বা sync হবে না। Browser-এর data মুছে গেলে local data হারাতে পারো।</p></section>' +
-          '<section class="mat-va-info-card"><h3 style="' + infoTitle + '">Guest Account</h3><p style="' + infoText + '">নাম, College ও Batch নিশ্চিত করলে এই Medical Admission Tracker-এই server-side Guest Account তৈরি হবে। Email বা Password লাগবে না। তোমার account-এর profile, exam result, XP/RP ও progress server-এ save ও sync হবে।</p></section>' +
-          '<section class="mat-va-info-card"><h3 style="' + infoTitle + '">Registered Account</h3><p style="' + infoText + '">নাম, College ও Batch নিশ্চিত করার পর আলাদা secure Login page-এ Email ও Password দিয়ে Registered Account তৈরি করবে। এরপর profile, exam result ও progress তোমার account-এর সঙ্গে server-এ sync থাকবে।</p></section>' +
-        '</div>';
-      return;
-    }
-    if (mode === 'guest') {
-      var savedGuests = getSavedGuestAccounts();
-      if (savedGuests.length) {
-        var savedGuestButtons = savedGuests.map(function (item, index) {
-          var displayName = String(item.name || 'Previous Guest').replace(/[&<>"']/g, function (ch) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]); });
-          var details = [item.college, item.batch].filter(Boolean).join(' · ').replace(/[&<>"']/g, function (ch) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]); });
-          return '<button type="button" data-va-resume-guest="' + index + '" style="width:100%;text-align:left;border:1px solid #a7f3d0;border-radius:12px;padding:13px;background:#ecfdf5;color:#065f46;font-weight:800;cursor:pointer">Continue as ' + displayName + '<small style="display:block;margin-top:4px;font-weight:500;color:#64748b">' + details + '</small></button>';
-        }).join('');
-        panel.innerHTML = close + back + intro + '<div style="display:grid;gap:10px"><p style="font-size:13px;color:var(--mat-va-muted,#64748b);margin:0">এই ডিভাইসে আগের Guest account পাওয়া গেছে। চালু থাকলে সেটি দিয়েই continue করতে পারবেন।</p>' + savedGuestButtons + '<button type="button" data-va-new-guest style="border:1px dashed #94a3b8;border-radius:12px;padding:13px;background:transparent;color:var(--mat-va-title,#334155);font-weight:800;cursor:pointer">Create a new Guest Account</button><p id="mat-va-status" role="status" style="font-size:13px;color:#dc2626"></p></div>';
-        return;
-      }
-      mode = 'guest-form';
-    }
-    if (mode === 'guest-form') {
-      panel.innerHTML = close + back + intro + '<form id="mat-visitor-guest-form"><label style="' + labelStyle + '">নাম *<input name="name" maxlength="80" autocomplete="name" required style="' + fieldStyle + '"></label><label style="' + labelStyle + '">College *<input name="college" maxlength="120" required style="' + fieldStyle + '"></label><label style="' + labelStyle + '">Batch *<input name="batch" maxlength="40" placeholder="যেমন: HSC 2027" required style="' + fieldStyle + '"></label><p style="font-size:12px;color:#64748b;line-height:1.6;margin:12px 0">তিনটি তথ্য পূরণ করার পর confirmation দিলে Guest Account তৈরি হবে।</p><p id="mat-va-status" role="status" style="font-size:13px;color:#dc2626"></p><button id="mat-va-submit" type="submit" style="width:100%;border:0;border-radius:12px;padding:14px;background:#059669;color:#fff;font-weight:800;cursor:pointer">Continue</button></form>';
-      return;
-    }
-    if (mode === 'signup') {
-      panel.innerHTML = close + back + intro + '<form id="mat-visitor-signup-form"><label style="' + labelStyle + '">নাম *<input name="name" maxlength="80" autocomplete="name" required style="' + fieldStyle + '"></label><label style="' + labelStyle + '">College *<input name="college" maxlength="120" required style="' + fieldStyle + '"></label><label style="' + labelStyle + '">Batch *<input name="batch" maxlength="40" placeholder="যেমন: HSC 2027" required style="' + fieldStyle + '"></label><p style="font-size:12px;color:#64748b;line-height:1.6;margin:12px 0">প্রথমে আপনার Personal Information নিশ্চিত করুন। এরপর আলাদা secure Login page-এ Email ও Password দিয়ে account তৈরি করবেন।</p><p id="authMessage" role="status" style="font-size:13px;color:#dc2626;margin:10px 0"></p><button id="mat-va-submit" type="submit" style="width:100%;border:0;border-radius:12px;padding:14px;background:#059669;color:#fff;font-weight:800;cursor:pointer">Continue to Secure Sign Up</button></form>';
-      return;
-    }
-    if (mode === 'login') {
-      panel.innerHTML = close + back + intro + '<p style="font-size:13px;color:var(--mat-va-muted,#64748b);line-height:1.6;margin:12px 0">আপনার existing account-এ নিরাপদে Login করতে আলাদা Login page-এ যান।</p><button type="button" data-va-external-login style="width:100%;border:0;border-radius:12px;padding:14px;background:#059669;color:#fff;font-weight:800;cursor:pointer">Open Login Page</button>';
-    }
   }
   function ensureVisitorAccessUI() {
     if (visitorAccessUIInstalled) return;
@@ -3436,7 +3364,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       '<div class="mat-va-benefits">' +
         '<div class="mat-va-benefit"><i class="fa-solid fa-trophy" style="color:#22d3ee" aria-hidden="true"></i><span>Keep your exam results and full progress history</span></div>' +
         '<div class="mat-va-benefit"><i class="fa-solid fa-bolt" style="color:#facc15" aria-hidden="true"></i><span>Sync your profile, XP/RP and study activity</span></div>' +
-        '<div class="mat-va-benefit"><i class="fa-solid fa-shield-halved" style="color:#34d399" aria-hidden="true"></i><span>Protect your account data beyond the 7-day Guest period</span></div>' +
+        '<div class="mat-va-benefit"><i class="fa-solid fa-shield-halved" style="color:#34d399" aria-hidden="true"></i><span>Keep your registered account and future progress synced across devices</span></div>' +
       '</div>' +
       '<button type="button" class="mat-va-google" data-va-google><span class="mat-va-google-mark">G</span><span>Continue with Google (1-Click)</span></button>' +
       '<button type="button" class="mat-va-later" data-va-later>MAYBE LATER</button>' +
