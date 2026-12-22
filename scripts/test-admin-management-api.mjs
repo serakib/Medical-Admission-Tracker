@@ -70,3 +70,19 @@ const guestAuth = edge.slice(edge.indexOf('const guestAdminActions = ['), edge.i
 assert.match(guestAuth, /const superOnly = new Set\([\s\S]*?adminResolveGuestDeletionRequest[\s\S]*?adminExtendGuestDeletion[\s\S]*?adminCancelGuestDeletion[\s\S]*?const actor = await requireAdmin\(payload, superOnly\.has\(action\)\)/);
 
 console.log('MAT Admin API regression tests passed: frontend/backend action parity, verified registered identity, server-side role checks and Super Admin-only controls.');
+
+
+// Admin Control Center visibility and navigation regressions.
+assert.match(ui, /let details=target\.closest\('details'\);[\s\S]*?details\.open=true;/,
+  'Quick links must expand every collapsed details ancestor before scrolling.');
+assert.match(ui, /target\.closest\('\.hidden'\)[\s\S]*?target\.closest\('\[hidden\]'\)/,
+  'Quick links must be hidden when their target is inside a hidden parent.');
+for (const id of [
+  'mat-guest-delete-approvals-details',
+  'mat-guest-delete-schedules-details',
+  'mat-guest-delete-audit-details'
+]) assert.ok(ui.includes('id="' + id + '"'), 'Missing navigable Guest Deletion subsection: ' + id);
+assert.match(ui, /adminRoleCount[\s\S]*?superAdminRoleCount[\s\S]*?Admins · '\+superAdminRoleCount\+' Super Admins/,
+  'Admin Members summary must show Admin and Super Admin counts separately.');
+assert.ok(!ui.includes('Subscriber Golden Name management is not yet migrated to Supabase.'),
+  'Premium Name UI must not claim migration is missing when the Edge API already implements it.');
