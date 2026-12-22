@@ -592,8 +592,8 @@
   base.dicebearAvataaars10 = true;
   base.localSvgRenderer = true;
   base.renderLayersMarkup = renderLayersMarkup;
-  base.assetPaths = {pets:{}};
-  base.assetManifest = {categories:{pets:[]},total:0};
+  base.assetPaths = {};
+  base.assetManifest = {categories:{},total:0};
 
   // The deployment workflow rebuilds this manifest from the real SVG files on every
   // Pages deploy. Keep each original SVG file as an <img src>; never redraw/recolor it.
@@ -662,7 +662,6 @@
           base.choices.hairStyle = choices.hairStyle.map(([value,label])=>({value,label}));
         }
       }
-      base.choices.petType = choices.petType.map(([value,label])=>({value,label}));
       document.dispatchEvent(new CustomEvent('med-avatar-assets-updated', {detail:{manifest}}));
       return manifest;
     } catch (error) {
