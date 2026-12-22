@@ -1333,7 +1333,7 @@ function syncMatHeaderProfileButton(){
   var displayName=isGoogle
     ? (user.displayName||profile.name||emailName||user.email||'My Profile')
     : (profile.name||user.displayName||emailName||user.email||'My Profile');
-  displayName=String(displayName).replace(/\\s+/g,' ').trim();
+  displayName=String(displayName).replace(/\s+/g,' ').trim();
   var label=button.querySelector('span');
   var icon=button.querySelector('i');
   if(label)label.textContent=displayName||'My Profile';
