@@ -4,6 +4,7 @@
   let installPrompt = null;
   let lastCacheRefreshAt = Date.now();
   let cacheRefreshInProgress = false;
+  const INSTALL_DISMISSED_KEY = 'mat-pwa-install-completed-v1';
 
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
@@ -12,6 +13,7 @@
   });
   window.addEventListener('appinstalled', () => {
     installPrompt = null;
+    try { localStorage.setItem(INSTALL_DISMISSED_KEY, '1'); } catch (_) {}
     window.dispatchEvent(new Event('mat:pwa-installed'));
   });
 
@@ -31,6 +33,9 @@
     const status = document.getElementById('mat-pwa-install-status');
     const help = document.getElementById('mat-pwa-install-help');
     if (!card || !button || button.dataset.ready === '1') return;
+    // Keep the fixed prompt attached to body so dashboard layout/scroll containers
+    // cannot turn it into an in-flow card or clip it while scrolling.
+    if (card.parentElement !== document.body) document.body.appendChild(card);
     button.dataset.ready = '1';
 
     const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches ||
@@ -38,8 +43,12 @@
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+    function installWasCompleted() {
+      try { return localStorage.getItem(INSTALL_DISMISSED_KEY) === '1'; } catch (_) { return false; }
+    }
+
     function syncInstallState() {
-      if (isStandalone()) {
+      if (isStandalone() || installWasCompleted()) {
         card.hidden = true;
         return;
       }
@@ -61,6 +70,8 @@
         const accepted = await window.MATInstallPWA();
         button.disabled = false;
         if (accepted) {
+          try { localStorage.setItem(INSTALL_DISMISSED_KEY, '1'); } catch (_) {}
+          card.hidden = true;
           status.textContent = 'ইনস্টল সম্পন্ন হলে অ্যাপটি হোম স্ক্রিনে পাবেন।';
         } else {
           status.textContent = 'ইনস্টল বাতিল হয়েছে। চাইলে পরে আবার চেষ্টা করুন।';
