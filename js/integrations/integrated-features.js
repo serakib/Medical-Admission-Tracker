@@ -3961,3 +3961,17 @@ document.addEventListener('student-progress-updated',()=>{renderRankCard();rende
   `;
   document.head.appendChild(style);
 })();
+
+
+/* Avatar preview background: extend the artwork's warm yellow across the full preview panel. */
+(() => {
+  if (document.getElementById('mat-avatar-full-yellow-background')) return;
+  const style = document.createElement('style');
+  style.id = 'mat-avatar-full-yellow-background';
+  style.textContent = `
+    #profile-avatar-picker.is-expanded .mat-avatar-preview-panel {
+      background: #ffeba5 !important;
+    }
+  `;
+  document.head.appendChild(style);
+})();
