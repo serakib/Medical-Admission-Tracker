@@ -1,0 +1,42 @@
+{
+  "brandName": "Medical Admission Tracker",
+  "tagline": "স্মার্ট প্রস্তুতি, সফল ভবিষ্যৎ",
+  "headline": "প্রস্তুতি হোক<br>সহজ, সাজানো ও নিয়মিত।",
+  "features": [
+    {
+      "icon": "fa-book-open",
+      "text": "অধ্যায়ভিত্তিক প্রশ্ন ও ব্যাখ্যাসহ অনুশীলন"
+    },
+    {
+      "icon": "fa-layer-group",
+      "text": "বিগত বছরের প্রশ্ন ও পরীক্ষা প্রস্তুতি"
+    },
+    {
+      "icon": "fa-graduation-cap",
+      "text": "মেডিকেল ভর্তি প্রস্তুতি ও MCQ অনুশীলন"
+    },
+    {
+      "icon": "fa-chart-line",
+      "text": "নিজের প্রস্তুতি ও অগ্রগতি ট্র্যাক"
+    }
+  ],
+  "stats": [
+    {
+      "id": "totalQuestions",
+      "label": "মোট প্রশ্ন",
+      "source": "questions-json-total"
+    },
+    {
+      "id": "yearTaggedQuestions",
+      "label": "বছর/উৎস-চিহ্নিত প্রশ্ন",
+      "source": "questions-json-year-tagged"
+    },
+    {
+      "id": "free",
+      "label": "সম্পূর্ণ ফ্রি",
+      "value": "১০০%",
+      "source": "site-config"
+    }
+  ],
+  "copyright": "© {year} Medical Admission Tracker"
+}
