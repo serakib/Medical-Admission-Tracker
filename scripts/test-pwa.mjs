@@ -289,8 +289,19 @@ assert.ok(profileUi.includes('mat-role-name-badge mat-role-admin'), 'Public prof
 
 
 const loginPage = read('login/index.html');
-assert.ok(app.includes('new URL("./login/?mode=login", window.location.origin).href'),
-  'Main MAT sign-in must open the same-origin login page.');
+assert.ok(app.includes('new URL("./login/?mode=login", document.baseURI).href'),
+  'Main MAT sign-in must open the login page under the current app base path.');
+const cloudflareLoginUrl = new URL("./login/?mode=login", "https://medical-admission-tracker.pages.dev/");
+const githubPagesLoginUrl = new URL("./login/?mode=login", "https://serakib.github.io/Medical-Admission-Tracker/");
+assert.equal(cloudflareLoginUrl.href, "https://medical-admission-tracker.pages.dev/login/?mode=login",
+  'Cloudflare Pages login must remain on the Cloudflare app origin.');
+assert.equal(githubPagesLoginUrl.href, "https://serakib.github.io/Medical-Admission-Tracker/login/?mode=login",
+  'GitHub Pages login must preserve the repository base path.');
+assert.ok(app.includes('browserLocalPersistence') && loginPage.includes('browserLocalPersistence'),
+  'Main app and login portal must both use Firebase LOCAL persistence.');
+assert.ok(app.includes('authDomain: "medical-admission-pro.firebaseapp.com"') &&
+  loginPage.includes('authDomain: "medical-admission-pro.firebaseapp.com"'),
+  'Main app and login portal must use the same Firebase project configuration.');
 assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)'),
   'The same-origin login page must explicitly use Firebase LOCAL persistence.');
 assert.ok(loginPage.includes('window.location.replace(new URL("../", window.location.href).href)'),
@@ -411,8 +422,8 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=guest-two-mode-20261222-3/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
-assert.match(offline, /app\.bundle\.js\?v=guest-two-mode-20261222-3/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=login-origin-20261222-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
+assert.match(offline, /app\.bundle\.js\?v=login-origin-20261222-1/, 'Offline app must use the same fresh app bundle version.');
 
 
 const matApi = read('supabase/functions/mat-api/index.ts');
