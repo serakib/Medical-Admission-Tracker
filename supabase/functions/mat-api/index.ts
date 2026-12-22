@@ -328,6 +328,10 @@ Deno.serve(async (request: Request) => {
     } else return json({ success: false, error: "Method not allowed." }, 405, origin);
 
     const action = String(payload.action || "health").trim();
+    const suppliedGuestToken = String(payload.guestToken || "").trim();
+    if (suppliedGuestToken && !["registerUser","signup","login"].includes(action)) {
+      throw new Error("Guest Mode is temporarily disabled. Please sign in with a Registered Account.");
+    }
     if (action === "health" || action === "capabilities") {
       let databaseStatus = "ok";
       let databaseError = "";
@@ -356,7 +360,7 @@ Deno.serve(async (request: Request) => {
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","guest-token-authentication","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-guest-deletion-review","supabase-guest-deletion-audit","supabase-atomic-pb-conversion"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","registered-account-only-authentication","guest-data-preserved-for-recovery","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-guest-deletion-review","supabase-guest-deletion-audit","supabase-atomic-pb-conversion"]
       }, healthy ? 200 : 503, origin);
     }
 
