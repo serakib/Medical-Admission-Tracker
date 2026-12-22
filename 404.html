@@ -1616,7 +1616,7 @@ function toggleAppSidebarCollapse(){
                     <div><span class="eyebrow text-red-600 dark:text-red-300">Account actions</span><h3 id="account-danger-zone-title" class="text-red-700 dark:text-red-300">Danger Zone</h3></div>
                     <i class="fa-solid fa-triangle-exclamation text-red-600 dark:text-red-300" aria-hidden="true"></i>
                 </div>
-                <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification. Guest account deletion is a separate request that stays pending for 72 hours and can be cancelled during that period.</p>
+                <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification.</p>
             <article id="account-logout-card" class="account-action-card hidden border border-red-200 dark:border-red-900/70">
                 <span class="account-action-icon text-red-600 dark:text-red-300"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
                 <div class="flex-1 min-w-0"><h3 class="text-red-700 dark:text-red-300">Log out</h3><p>Safely sign out of this account. Your account and saved data will not be deleted.</p></div>
@@ -2435,7 +2435,7 @@ function toggleAppSidebarCollapse(){
             </div>
             <div class="p-4 sm:p-6 space-y-6">
               <p id="student-profile-status" class="hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></p>
-              <div id="student-profile-guest-deletion-countdown" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm font-bold text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200" role="status" aria-live="off"></div>
+              
               <div id="student-profile-actions" class="mat-profile-actions" aria-label="Friend actions"></div>
               <section id="student-profile-public-details" class="rounded-2xl border border-gray-200 dark:border-gray-700 p-4 space-y-3" aria-label="Public profile information">
                 <h2 class="font-extrabold text-lg">Public Profile</h2>
@@ -2935,14 +2935,14 @@ main > .view-section.hidden { display: none !important; }
 <script type="module" src="./js/integrations/integrated-features.js?v=public-mode-50q-20261222-1"></script>
 <script src="./js/avatar/avatar-profile-modal.js?v=single-source-ui-icons-20261111-1" defer></script>
 <script src="./js/features/final-trophy-practice.js?v=immortal-single-rank-20261101-1" defer></script>
-<script src="./js/features/final-exam-type-lifetime.js?v=guest-two-mode-20261222-3" defer></script>
+<script src="./js/features/final-exam-type-lifetime.js?v=registered-only-20261222-1" defer></script>
 <script type="module" src="./js/integrations/global-league-system.js?v=public-mode-50q-20261222-1"></script>
 <script type="module" src="./js/integrations/leaderboard-experience.js?v=public-mode-50q-20261222-1"></script>
 <script src="./js/features/dashboard-rp-streak-shortcuts.js?v=profile-streak-restored-dashboard-top-removed-20261222-2" defer></script>
-    <script src="./js/features/practice-history.js?v=guest-two-mode-20261222-3" defer></script>
+    <script src="./js/features/practice-history.js?v=registered-only-20261222-1" defer></script>
 <script src="./js/features/study-command-center.js?v=study-hub-anchor-20261220-1" defer></script>
     <script src="./js/features/account-slideshow.js?v=popup-fullscreen-20261101-1" defer></script>
-    <script src="./js/features/activity-notifications.js?v=guest-two-mode-20261222-3" defer></script>
+    <script src="./js/features/activity-notifications.js?v=registered-only-20261222-1" defer></script>
 
 <script src="./js/features/promo-code-system.js?v=instant-server-ui-20261219-1" defer></script>
 <script src="./js/features/site-feedback.js?v=feedback-realtime-20261214-2" defer></script>
