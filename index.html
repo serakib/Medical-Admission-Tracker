@@ -495,12 +495,12 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
   .mat-header-profile i{font-size:14px;color:#9fb0c6}
   /* Reference-matched signed-in account pill: icon + the real account name. */
   .mat-header-auth-actions #mat-header-profile-button{
-    justify-content:flex-start;gap:14px;box-sizing:border-box;
-    width:auto;min-width:247px;max-width:min(360px,calc(100vw - 44px));
-    height:50px;min-height:50px;padding:0 24px;
+    justify-content:flex-start;gap:10px;box-sizing:border-box;
+    width:max-content;min-width:0;max-width:min(360px,calc(100vw - 44px));
+    height:42px;min-height:42px;padding:0 16px;
     border:1px solid rgba(203,213,225,.86);border-radius:999px;
     background:transparent;color:#9ca8b9;
-    font-size:16px;font-weight:800;letter-spacing:.025em;
+    font-size:14px;font-weight:800;letter-spacing:.025em;
     box-shadow:none;text-align:left;
   }
   .mat-header-auth-actions #mat-header-profile-button:hover{
@@ -508,7 +508,7 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
     transform:translateY(-1px);
   }
   .mat-header-auth-actions #mat-header-profile-button i{
-    flex:0 0 18px;width:18px;font-size:18px;color:#9ca8b9;
+    flex:0 0 16px;width:16px;font-size:16px;color:#9ca8b9;
   }
   .mat-header-auth-actions #mat-header-profile-button span{
     display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;
