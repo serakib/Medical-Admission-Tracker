@@ -33,7 +33,7 @@ const profileUi = read('js/integrations/leaderboard-experience.js');
 const promoUi = read('js/features/promo-code-system.js');
 const studentAi = read('js/features/student-ai.js');
 const integratedFeatures = read('js/integrations/integrated-features.js');
-const guestRecoveryWorkflow = read('.github/workflows/restore-guest-mode.yml');
+const guestRecoveryGuide = read('docs/guest-mode-recovery.md');
 
 assert.equal(manifest.display, 'standalone');
 assert.equal(manifest.start_url, './index.html');
@@ -507,12 +507,14 @@ assert.match(app, /if \(!this\.isRegisteredAccount\(\)\) return false;/,
   'The app must not load leaderboard data for logged-out visitors.');
 assert.match(matApi, /Public visitors cannot perform server-side account actions/,
   'Unauthenticated feature API actions must be denied server-side.');
-assert.match(guestRecoveryWorkflow, /workflow_dispatch:/,
-  'Guest Mode source recovery must be available as a one-click manual workflow.');
-assert.match(guestRecoveryWorkflow, /guest-mode-archive/,
-  'The recovery workflow must restore source from the dedicated archive branch.');
-assert.match(guestRecoveryWorkflow, /gh pr create/,
-  'The recovery workflow must create a review PR and never merge automatically.');
+assert.equal(fs.existsSync(path.join(root, '.github/workflows/restore-guest-mode.yml')), false,
+  'Guest Mode recovery must remain assistant-led; do not add a one-click workflow.');
+assert.match(guestRecoveryGuide, /No one-click workflow is required/,
+  'Guest Mode recovery documentation must describe the assistant-led restoration process.');
+assert.match(guestRecoveryGuide, /guest-mode-archive/,
+  'The assistant-led recovery guide must point to the preserved source archive.');
+assert.match(guestRecoveryGuide, /Never overwrite current application files wholesale/,
+  'Guest Mode recovery must integrate into current production code rather than overwrite it.');
 assert.match(globalLeague, /if \(!app\.authUser \|\| app\.authUser\.isAnonymous === true\)/,
   'The leaderboard adapter must not fetch public leaderboard data for logged-out visitors.');
 assert.match(app, /Login required for notifications/,
