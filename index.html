@@ -503,12 +503,15 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
     font-size:14px;font-weight:800;letter-spacing:.025em;
     box-shadow:none;text-align:left;
   }
-  .mat-header-auth-actions #mat-header-profile-button:hover{
-    background:rgba(148,163,184,.07);border-color:rgba(226,232,240,.95);
-    transform:translateY(-1px);
+  /* Keep the profile control visually still on hover; it remains fully clickable. */
+  .mat-header-auth-actions #mat-header-profile-button:hover,
+  .mat-header-auth-actions #mat-header-profile-button:active{
+    background:transparent;border-color:rgba(203,213,225,.86);
+    transform:none;box-shadow:none;
   }
-  .mat-header-auth-actions #mat-header-profile-button i{
-    flex:0 0 16px;width:16px;font-size:16px;color:#9ca8b9;
+  .mat-header-auth-actions #mat-header-profile-button .mat-profile-user-icon{
+    display:block;flex:0 0 16px;width:16px;height:16px;overflow:visible;
+    fill:none;stroke:#aeb9c9;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
   }
   .mat-header-auth-actions #mat-header-profile-button span{
     display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;
@@ -517,7 +520,7 @@ main:has(> #view-home:not(.hidden)){padding-bottom:0!important}
   html[data-theme="light"] .mat-header-auth-actions #mat-header-profile-button{
     border-color:#aeb8c6;background:rgba(255,255,255,.35);color:#526174;
   }
-  html[data-theme="light"] .mat-header-auth-actions #mat-header-profile-button i{color:#64748b}
+  html[data-theme="light"] .mat-header-auth-actions #mat-header-profile-button .mat-profile-user-icon{stroke:#64748b}
   @media(max-width:1180px){
     .mat-header-auth-actions #mat-header-profile-button{min-width:0;max-width:260px;padding:0 18px;font-size:14px}
   }
@@ -992,7 +995,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
     <a class="mat-header-profile mat-header-login" id="mat-header-login-link" href="./login/?mode=login"><span>লগইন</span></a>
     <a class="mat-header-profile mat-header-register" id="mat-header-register-link" href="./login/?mode=signup"><span>ফ্রি রেজিস্টার</span></a>
     <button class="mat-header-profile" id="mat-header-profile-button" type="button" hidden>
-      <i class="fa-regular fa-user" aria-hidden="true"></i><span></span>
+      <svg class="mat-profile-user-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"></circle><path d="M5.5 19c.55-3.15 2.95-5 6.5-5s5.95 1.85 6.5 5"></path></svg><span></span>
     </button>
   </div>
 
@@ -1335,9 +1338,7 @@ function syncMatHeaderProfileButton(){
     : (profile.name||user.displayName||emailName||user.email||'My Profile');
   displayName=String(displayName).replace(/\s+/g,' ').trim();
   var label=button.querySelector('span');
-  var icon=button.querySelector('i');
   if(label)label.textContent=displayName||'My Profile';
-  if(icon)icon.className='fa-regular fa-user';
   button.title='My Profile';
   button.setAttribute('aria-label','My Profile: '+(displayName||'account'));
   button.onclick=function(){if(window.app&&typeof window.app.openProfile==='function')window.app.openProfile();};
