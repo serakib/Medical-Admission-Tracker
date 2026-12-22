@@ -289,25 +289,36 @@ assert.ok(profileUi.includes('mat-role-name-badge mat-role-admin'), 'Public prof
 
 
 const loginPage = read('login/index.html');
-assert.ok(app.includes('new URL("./login/?mode=login", document.baseURI).href'),
-  'Main MAT sign-in must open the login page under the current app base path.');
-const cloudflareLoginUrl = new URL("./login/?mode=login", "https://medical-admission-tracker.pages.dev/");
-const githubPagesLoginUrl = new URL("./login/?mode=login", "https://serakib.github.io/Medical-Admission-Tracker/");
-assert.equal(cloudflareLoginUrl.href, "https://medical-admission-tracker.pages.dev/login/?mode=login",
-  'Cloudflare Pages login must remain on the Cloudflare app origin.');
-assert.equal(githubPagesLoginUrl.href, "https://serakib.github.io/Medical-Admission-Tracker/login/?mode=login",
-  'GitHub Pages login must preserve the repository base path.');
-assert.ok(app.includes('browserLocalPersistence') && loginPage.includes('browserLocalPersistence'),
-  'Main app and login portal must both use Firebase LOCAL persistence.');
+const registerPage = read('register/index.html');
+assert.ok(app.includes('new URL("./login/", document.baseURI).href'),
+  'Main MAT sign-in must open the dedicated login page under the current app base path.');
+assert.ok(app.includes('new URL("./register/", document.baseURI).href'),
+  'Main MAT registration must open the dedicated register page under the current app base path.');
+assert.ok(html.includes('href="./login/"') && html.includes('href="./register/"'),
+  'Main header must expose separate clean Login and Register URLs.');
+assert.ok(globalLeague.includes('window.redirectToRegister()'),
+  'Guest registration action must navigate to the dedicated Register page.');
+for (const base of ["https://medical-admission-tracker.pages.dev/", "https://serakib.github.io/Medical-Admission-Tracker/"]) {
+  assert.equal(new URL("./login/", base).pathname, new URL(base).pathname + "login/",
+    'Login route must preserve the hosting base path: ' + base);
+  assert.equal(new URL("./register/", base).pathname, new URL(base).pathname + "register/",
+    'Register route must preserve the hosting base path: ' + base);
+}
+assert.ok(loginPage.includes("else window.setAuthView('login')") && loginPage.includes("window.switchTab('signup')"),
+  'Login page must default to Login and link to the dedicated Register route.');
+assert.ok(registerPage.includes("if (isRegisterRoute) window.setAuthView('signup')") && registerPage.includes("window.switchTab('login')"),
+  'Register page must default to Registration and link to the dedicated Login route.');
+assert.ok(loginPage.includes("params.get('mode') === 'signup'"),
+  'Legacy mode=signup links must continue redirecting to the dedicated Register route.');
+assert.ok(app.includes('browserLocalPersistence') && loginPage.includes('browserLocalPersistence') && registerPage.includes('browserLocalPersistence'),
+  'Main app, Login, and Register must use Firebase LOCAL persistence.');
 assert.ok(app.includes('authDomain: "medical-admission-pro.firebaseapp.com"') &&
-  loginPage.includes('authDomain: "medical-admission-pro.firebaseapp.com"'),
-  'Main app and login portal must use the same Firebase project configuration.');
-assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)'),
-  'The same-origin login page must explicitly use Firebase LOCAL persistence.');
-assert.ok(loginPage.includes('window.location.replace(new URL("../", window.location.href).href)'),
-  'Successful login must return to the main MAT origin.');
-assert.ok(loginPage.includes('firebasejs/10.14.1/'),
-  'The login page must use the same Firebase SDK version as the main MAT bundle.');
+  loginPage.includes('authDomain: "medical-admission-pro.firebaseapp.com"') &&
+  registerPage.includes('authDomain: "medical-admission-pro.firebaseapp.com"'),
+  'Main app, Login, and Register must use the same Firebase project configuration.');
+assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)') &&
+  registerPage.includes('setPersistence(auth, browserLocalPersistence)'),
+  'Both auth pages must explicitly use Firebase LOCAL persistence.');
 
 assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v48'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');

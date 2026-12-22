@@ -3296,7 +3296,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     window.MedVisitorAccess = Object.freeze({
       open: function () { openVisitorAccess('join'); },
       openGuestForm: function () { openVisitorAccess('join'); },
-      openSignupForm: function () { if (typeof window.redirectToLogin === 'function') window.redirectToLogin(); else window.location.href = 'https://serakib.github.io/Medical-Admission-Tracker-login/?mode=signup'; },
+      openSignupForm: function () { if (typeof window.redirectToRegister === 'function') window.redirectToRegister(); else window.location.href = new URL('./register/', document.baseURI).href; },
       close: closeVisitorAccess
     });
     if (app.authStateResolved) {

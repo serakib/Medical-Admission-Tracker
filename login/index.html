@@ -179,7 +179,7 @@
             console.error("Firebase initialization error:", e);
         }
 
-        window.switchTab = function(tab) {
+        window.setAuthView = function(tab) {
             const isSignup = tab === 'signup';
             const loginForm = document.getElementById('loginForm');
             const signupForm = document.getElementById('signupForm');
@@ -201,6 +201,18 @@
             topSwitch.setAttribute('onclick', isSignup ? "switchTab('login')" : "switchTab('signup')");
         };
 
+        window.switchTab = function(tab) {
+            const isSignup = tab === 'signup';
+            const target = new URL(isSignup ? '../register/' : '../login/', document.baseURI);
+            const currentPath = window.location.pathname.replace(/\/+$/, '');
+            const targetPath = target.pathname.replace(/\/+$/, '');
+            if (currentPath !== targetPath) {
+                window.location.assign(target.href);
+                return;
+            }
+            window.setAuthView(tab);
+        };
+
         // Student details are collected in the Medical app and transferred here.
         // Both GitHub Pages projects share the serakib.github.io origin.
         (function hydrateMedicalRegistration() {
@@ -208,6 +220,7 @@
             try { pending = JSON.parse(localStorage.getItem('med_pending_registration_v1') || 'null'); }
             catch (error) { console.warn('Pending Medical profile could not be read:', error); }
             const params = new URLSearchParams(window.location.search);
+            const isRegisterRoute = /\/register\/?$/.test(window.location.pathname);
             if (pending && typeof pending === 'object') {
                 const name = document.getElementById('suName');
                 const college = document.getElementById('suCollege');
@@ -216,7 +229,9 @@
                 if (college) college.value = String(pending.college || '');
                 if (batch) batch.value = String(pending.batch || '');
             }
-            if (params.get('mode') === 'signup' || pending) window.switchTab('signup');
+            if (isRegisterRoute) window.setAuthView('signup');
+            else if (params.get('mode') === 'signup' || pending) window.switchTab('signup');
+            else window.setAuthView('login');
         })();
 
         window.togglePassword = function(inputId, iconId) {

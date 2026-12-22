@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0878ed">
+  <meta name="description" content="Medical Admission Tracker account login and registration.">
+  <title>লগইন ও ফ্রি অ্যাকাউন্ট | Medical Admission Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .hidden{display:none!important}
+    :root{font-family:Inter,"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;color:#172033;background:#f5f8fc;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#f5f8fc}
+    button,input{font:inherit}
+    .auth-shell{min-height:100vh;display:grid;grid-template-columns:minmax(390px,42%) minmax(0,58%);background:#f6f9fd}
+    .auth-brand{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(34px,5vw,76px);color:#fff;background:linear-gradient(145deg,#08a5ed 0%,#0875ed 54%,#124be8 100%);isolation:isolate}
+    .auth-brand:before,.auth-brand:after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+    .auth-brand:before{width:460px;height:460px;right:-210px;top:-170px;background:rgba(255,255,255,.09)}
+    .auth-brand:after{width:360px;height:360px;left:-180px;bottom:-170px;background:rgba(0,45,180,.15)}
+    .brand-top{display:flex;align-items:center;gap:15px}
+    .brand-mark{width:70px;height:70px;display:grid;place-items:center;border-radius:22px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 28px rgba(0,43,150,.18);font-size:30px}
+    .brand-name{font-size:clamp(25px,2.3vw,34px);font-weight:850;letter-spacing:-1.2px;line-height:1.15}
+    .brand-tagline{margin-top:7px;color:rgba(255,255,255,.8);font-size:15px;font-weight:650}
+    .brand-copy{margin:42px 0 28px;max-width:570px}
+    .brand-copy h2{font-size:clamp(29px,3vw,43px);line-height:1.38;letter-spacing:-.8px;margin:0 0 24px;font-weight:850}
+    .benefit-list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+    .benefit-list li{display:flex;align-items:center;gap:13px;font-size:17px;font-weight:700;color:rgba(255,255,255,.96)}
+    .benefit-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.12);font-size:17px}
+    .brand-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px}
+    .brand-stat{padding:17px 10px 15px;text-align:center;border:1px solid rgba(255,255,255,.16);border-radius:21px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+    .brand-stat strong{display:block;font-size:clamp(20px,2vw,27px);font-weight:850}
+    .brand-stat span{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.77);font-weight:650}
+    .brand-footer{font-size:14px;color:rgba(255,255,255,.68);margin-top:34px}
+    .auth-main{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px clamp(22px,4.2vw,70px) 34px}
+    .top-nav{width:100%;max-width:850px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .nav-pill{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border:1px solid #e1e8f0;border-radius:999px;background:#fff;color:#344256;text-decoration:none;font-weight:750;box-shadow:0 2px 5px rgba(15,23,42,.06)}
+    .nav-pill i{color:#1769ed}
+    .nav-link{border:0;background:none;color:#1769ed;text-decoration:none;font-weight:800;cursor:pointer;padding:10px 0}
+    .auth-card{width:min(100%,665px);margin:auto 0;border:1px solid #e4eaf1;border-radius:34px;background:#fff;padding:clamp(25px,3.3vw,42px);box-shadow:0 16px 42px rgba(15,35,70,.07)}
+    .auth-heading{margin-bottom:24px}
+    .auth-heading h1{margin:0;color:#111b2d;font-size:clamp(27px,3vw,37px);line-height:1.35;font-weight:850;letter-spacing:-.5px}
+    .auth-heading p{margin:7px 0 0;color:#718096;font-size:16px;font-weight:600;line-height:1.65}
+    .alert-box{padding:12px 14px;border-radius:13px;margin:0 0 17px;font-size:13px}
+    .auth-form{display:grid;gap:14px}
+    .field{position:relative}
+    .field input{width:100%;height:62px;border:1px solid #e1e6ec;border-radius:17px;background:#fbfcfe;padding:0 52px 0 64px;color:#172033;font-size:16px;font-weight:600;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+    .field input::placeholder{color:#98a5b6;opacity:1}
+    .field input:focus{border-color:#4b96ef;background:#fff;box-shadow:0 0 0 4px rgba(36,125,235,.1)}
+    .field-icon{position:absolute;left:22px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:19px;pointer-events:none}
+    .field:focus-within .field-icon{color:#1769ed}
+    .eye-btn{position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#94a3b8;padding:9px;cursor:pointer}
+    .auth-options{display:flex;justify-content:flex-end;margin-top:-2px}
+    .auth-options button{border:0;background:none;color:#1769ed;font-size:14px;font-weight:750;cursor:pointer}
+    .primary-btn{width:100%;min-height:64px;border:0;border-radius:17px;color:white;background:linear-gradient(105deg,#08a6e9,#1558f2);font-size:18px;font-weight:850;cursor:pointer;box-shadow:0 7px 15px rgba(20,105,232,.2);transition:transform .18s,filter .18s}
+    .primary-btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+    .primary-btn:disabled{opacity:.65;cursor:wait;transform:none}
+    .or-divider{display:flex;align-items:center;gap:16px;color:#9aa8ba;font-weight:700;margin:20px 0}
+    .or-divider:before,.or-divider:after{content:"";height:1px;background:#e4e9ef;flex:1}
+    .social-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .social-btn{height:62px;border:1px solid #e3e8ee;border-radius:17px;background:#fff;cursor:pointer;font-size:19px;transition:background .18s,border-color .18s}
+    .social-btn:hover{background:#f8fbff;border-color:#b9d3f5}
+    .social-btn.google{color:#4285f4}.social-btn.github{color:#172033}.social-btn.facebook{color:#1877f2}
+    .terms-note{text-align:center;color:#9aa5b5;font-size:13px;font-weight:600;margin:19px 0 0;line-height:1.7}
+    .switch-note{text-align:center;color:#7b8798;font-size:16px;font-weight:650;margin:17px 0 0}
+    .switch-note button{border:0;background:none;color:#1769ed;font-weight:850;cursor:pointer}
+    .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .signup-grid .field input{height:57px}
+    .signup-form{gap:11px}
+    .redirect-status{margin-top:17px;padding:15px;border-radius:15px;background:#ecfdf5;color:#047857;text-align:center;font-size:14px}
+    .forgot-overlay.hidden{display:none!important}
+    .forgot-overlay{position:fixed;inset:0;z-index:20;background:rgba(15,23,42,.58);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px}
+    .forgot-card{width:min(100%,420px);background:#fff;border-radius:23px;padding:25px;box-shadow:0 25px 70px rgba(0,0,0,.2)}
+    .forgot-card input{width:100%;height:49px;border:1px solid #dbe3ed;border-radius:12px;padding:0 13px;margin-top:8px}
+    @media(max-width:900px){.auth-shell{grid-template-columns:1fr}.auth-brand{min-height:auto;padding:27px 25px 25px}.brand-top{gap:12px}.brand-mark{width:54px;height:54px;border-radius:17px;font-size:23px}.brand-name{font-size:25px}.brand-tagline{font-size:13px}.brand-copy{margin:22px 0 0}.brand-copy h2{font-size:26px;margin-bottom:13px}.benefit-list{grid-template-columns:1fr 1fr;gap:9px}.benefit-list li{font-size:13px;gap:8px}.benefit-icon{width:34px;height:34px;flex-basis:34px;border-radius:10px;font-size:14px}.brand-stats{margin-top:17px}.brand-stat{padding:10px 7px;border-radius:14px}.brand-stat strong{font-size:19px}.brand-stat span{font-size:11px}.brand-footer{display:none}.auth-main{min-height:auto;padding:18px 18px 30px}.auth-card{margin:0 auto;width:min(100%,665px)}.top-nav{margin-bottom:15px}}
+    @media(max-width:520px){.auth-brand{padding:22px 19px}.brand-copy h2{font-size:23px}.benefit-list{grid-template-columns:1fr 1fr}.benefit-list li{font-size:12px}.auth-card{padding:23px 18px;border-radius:25px}.auth-heading h1{font-size:27px}.auth-heading p{font-size:14px}.field input{height:56px;font-size:14px;padding-left:53px}.field-icon{left:18px}.signup-grid{grid-template-columns:1fr}.signup-grid .field input{height:54px}.social-btn{height:54px}.primary-btn{min-height:58px}.switch-note{font-size:14px}}
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="auth-brand" aria-label="Medical Admission Tracker পরিচিতি" data-mat-brand-content data-config-base="../">
+      <div>
+        <div class="brand-top">
+          <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div><div class="brand-name" data-brand-name>Medical Admission Tracker</div><div class="brand-tagline" data-brand-tagline>স্মার্ট প্রস্তুতি, সফল ভবিষ্যৎ</div></div>
+        </div>
+        <section class="brand-copy">
+          <h2 data-brand-headline>প্রস্তুতি হোক<br>সহজ, সাজানো ও নিয়মিত।</h2>
+          <ul class="benefit-list" data-brand-features>
+            <li><span class="benefit-icon"><i class="fa-solid fa-book-open"></i></span>অধ্যায়ভিত্তিক প্রশ্ন ও ব্যাখ্যাসহ অনুশীলন</li>
+            <li><span class="benefit-icon"><i class="fa-solid fa-layer-group"></i></span>বিগত বছরের প্রশ্ন ও পরীক্ষা প্রস্তুতি</li>
+            <li><span class="benefit-icon"><i class="fa-solid fa-graduation-cap"></i></span>মেডিকেল ভর্তি প্রস্তুতি ও MCQ অনুশীলন</li>
+            <li><span class="benefit-icon"><i class="fa-solid fa-chart-line"></i></span>নিজের প্রস্তুতি ও অগ্রগতি ট্র্যাক</li>
+          </ul>
+          <div class="brand-stats" data-brand-stats>
+            <div class="brand-stat"><strong>—</strong><span>মোট প্রশ্ন</span></div>
+            <div class="brand-stat"><strong>—</strong><span>বছর/উৎস-চিহ্নিত প্রশ্ন</span></div>
+            <div class="brand-stat"><strong>১০০%</strong><span>সম্পূর্ণ ফ্রি</span></div>
+          </div>
+        </section>
+      </div>
+      <div class="brand-footer" data-brand-footer>© 2026 Medical Admission Tracker</div>
+    </aside>
+
+    <main class="auth-main">
+      <nav class="top-nav">
+        <a class="nav-pill" href="../"><i class="fa-solid fa-house"></i> হোম</a>
+        <button class="nav-link" id="topAuthSwitch" type="button" onclick="switchTab('signup')">ফ্রি অ্যাকাউন্ট</button>
+      </nav>
+      <section class="auth-card">
+        <div id="alertBox" class="alert-box hidden"><span id="alertMessage"></span><button type="button" onclick="hideAlert()" aria-label="বন্ধ করুন" style="float:right;border:0;background:none;cursor:pointer">×</button></div>
+        <div class="auth-heading"><h1 id="authTitle">আবার স্বাগতম 👋</h1><p id="authSubtitle">প্রস্তুতি যেখানে থেমেছিল, সেখান থেকেই আবার শুরু</p></div>
+
+        <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+          <div class="field"><i class="fa-regular fa-envelope field-icon"></i><input type="email" id="loginEmail" required autocomplete="email" placeholder="ইমেইল অথবা ফোন নম্বর" aria-label="ইমেইল"></div>
+          <div class="field"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="loginPassword" required autocomplete="current-password" placeholder="পাসওয়ার্ড" aria-label="পাসওয়ার্ড"><button class="eye-btn" type="button" onclick="togglePassword('loginPassword','loginEye')" aria-label="পাসওয়ার্ড দেখুন"><i id="loginEye" class="fa-regular fa-eye"></i></button></div>
+          <div class="auth-options"><button type="button" onclick="openForgotPasswordModal()">পাসওয়ার্ড মনে নেই?</button></div>
+          <button type="submit" id="loginSubmitBtn" class="primary-btn">লগইন</button>
+        </form>
+
+        <form id="signupForm" class="auth-form signup-form hidden" onsubmit="handleSignup(event)">
+          <div class="field"><i class="fa-regular fa-user field-icon"></i><input type="text" id="suName" required autocomplete="name" placeholder="পূর্ণ নাম" aria-label="পূর্ণ নাম"></div>
+          <div class="field"><i class="fa-regular fa-building field-icon"></i><input type="text" id="suCollege" required placeholder="কলেজের নাম" aria-label="কলেজের নাম"></div>
+          <div class="signup-grid">
+            <div class="field"><i class="fa-solid fa-phone field-icon"></i><input type="tel" id="suPhone" autocomplete="tel" placeholder="মোবাইল নম্বর — 01XXXXXXXXX" aria-label="মোবাইল নম্বর"></div>
+            <div class="field"><i class="fa-solid fa-graduation-cap field-icon"></i><input type="text" id="suClass" required maxlength="40" placeholder="ক্লাস / ব্যাচ" aria-label="ক্লাস বা ব্যাচ"></div>
+          </div>
+          <div class="field"><i class="fa-regular fa-envelope field-icon"></i><input type="email" id="suEmail" required autocomplete="email" placeholder="জিমেইল / ইমেইল" aria-label="ইমেইল"></div>
+          <div class="field"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="suPassword" required minlength="6" autocomplete="new-password" placeholder="পাসওয়ার্ড — অন্তত ৬ ক্যারেক্টার" aria-label="পাসওয়ার্ড"><button class="eye-btn" type="button" onclick="togglePassword('suPassword','suEye')" aria-label="পাসওয়ার্ড দেখুন"><i id="suEye" class="fa-regular fa-eye"></i></button></div>
+          <button type="submit" id="signupSubmitBtn" class="primary-btn">ফ্রি অ্যাকাউন্ট খুলো</button>
+        </form>
+
+        <div class="or-divider">অথবা</div>
+        <div class="social-row">
+          <button class="social-btn google" type="button" onclick="handleSocialAuth('Google')" title="Google দিয়ে লগইন"><i class="fa-brands fa-google"></i></button>
+          <button class="social-btn github" type="button" onclick="handleSocialAuth('GitHub')" title="GitHub দিয়ে লগইন"><i class="fa-brands fa-github"></i></button>
+          <button class="social-btn facebook" type="button" onclick="handleSocialAuth('Facebook')" title="Facebook দিয়ে লগইন"><i class="fa-brands fa-facebook-f"></i></button>
+        </div>
+        <p class="terms-note">চালিয়ে গেলে Medical Admission Tracker-এর শর্তাবলি ও গোপনীয়তা নীতি মেনে নেওয়া হয়।</p>
+        <p class="switch-note" id="switchNote">নতুন এখানে? <button type="button" onclick="switchTab('signup')">এক মিনিটে ফ্রি অ্যাকাউন্ট →</button></p>
+        <div id="redirectStatus" class="redirect-status hidden"><i class="fa-solid fa-circle-check"></i><h3>লগইন সফল হয়েছে</h3><p>Medical Admission Tracker-এ ফিরিয়ে নেওয়া হচ্ছে…</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="forgotModal" class="forgot-overlay hidden">
+    <div class="forgot-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">পাসওয়ার্ড রিসেট</h3><button type="button" onclick="closeForgotPasswordModal()" aria-label="বন্ধ করুন" style="border:0;background:none;font-size:22px;cursor:pointer">×</button></div>
+      <p style="color:#64748b;font-size:13px">আপনার অ্যাকাউন্টের ইমেইল ঠিকানা লিখুন।</p>
+      <label for="resetInput">ইমেইল</label><input type="email" id="resetInput" placeholder="name@example.com">
+      <div style="display:flex;justify-content:flex-end;margin-top:14px"><button type="button" onclick="sendPasswordReset('link')" class="primary-btn" style="width:auto;padding:0 22px;min-height:45px;font-size:14px">রিসেট লিংক পাঠান</button></div>
+    </div>
+  </div>
+
+<script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { getAuth, setPersistence, browserLocalPersistence, signInAnonymously, signInWithCustomToken, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, GithubAuthProvider, FacebookAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        // Your exact Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBWPpAhnn-OZokPwh5qFRU8McEvh7smlsQ",
+            authDomain: "medical-admission-pro.firebaseapp.com",
+            projectId: "medical-admission-pro",
+            storageBucket: "medical-admission-pro.firebasestorage.app",
+            messagingSenderId: "371132803062",
+            appId: "1:371132803062:web:220cae49436abf5a9009d7"
+        };
+
+        let app, db, auth;
+        let authPersistenceReady = Promise.resolve();
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            // Same-origin LOCAL persistence lets the main MAT app read this exact session.
+            authPersistenceReady = setPersistence(auth, browserLocalPersistence);
+        } catch (e) {
+            console.error("Firebase initialization error:", e);
+        }
+
+        window.setAuthView = function(tab) {
+            const isSignup = tab === 'signup';
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const switchNote = document.getElementById('switchNote');
+            const topSwitch = document.getElementById('topAuthSwitch');
+            hideAlert();
+            loginForm.classList.toggle('hidden', isSignup);
+            signupForm.classList.toggle('hidden', !isSignup);
+            title.textContent = isSignup ? 'ফ্রি অ্যাকাউন্ট — এক মিনিটে' : 'আবার স্বাগতম 👋';
+            subtitle.textContent = isSignup
+                ? 'ইমেইল দিয়ে অ্যাকাউন্ট খুলুন; মোবাইল নম্বর দেওয়া ঐচ্ছিক 🔒'
+                : 'প্রস্তুতি যেখানে থেমেছিল, সেখান থেকেই আবার শুরু';
+            switchNote.innerHTML = isSignup
+                ? 'আগে থেকেই অ্যাকাউন্ট আছে? <button type="button" onclick="switchTab(\'login\')">লগইন</button>'
+                : 'নতুন এখানে? <button type="button" onclick="switchTab(\'signup\')">এক মিনিটে ফ্রি অ্যাকাউন্ট →</button>';
+            topSwitch.textContent = isSignup ? 'লগইন' : 'ফ্রি অ্যাকাউন্ট';
+            topSwitch.setAttribute('onclick', isSignup ? "switchTab('login')" : "switchTab('signup')");
+        };
+
+        window.switchTab = function(tab) {
+            const isSignup = tab === 'signup';
+            const target = new URL(isSignup ? '../register/' : '../login/', document.baseURI);
+            const currentPath = window.location.pathname.replace(/\/+$/, '');
+            const targetPath = target.pathname.replace(/\/+$/, '');
+            if (currentPath !== targetPath) {
+                window.location.assign(target.href);
+                return;
+            }
+            window.setAuthView(tab);
+        };
+
+        // Student details are collected in the Medical app and transferred here.
+        // Both GitHub Pages projects share the serakib.github.io origin.
+        (function hydrateMedicalRegistration() {
+            let pending = null;
+            try { pending = JSON.parse(localStorage.getItem('med_pending_registration_v1') || 'null'); }
+            catch (error) { console.warn('Pending Medical profile could not be read:', error); }
+            const params = new URLSearchParams(window.location.search);
+            const isRegisterRoute = /\/register\/?$/.test(window.location.pathname);
+            if (pending && typeof pending === 'object') {
+                const name = document.getElementById('suName');
+                const college = document.getElementById('suCollege');
+                const batch = document.getElementById('suClass');
+                if (name) name.value = String(pending.name || '');
+                if (college) college.value = String(pending.college || '');
+                if (batch) batch.value = String(pending.batch || '');
+            }
+            if (isRegisterRoute) window.setAuthView('signup');
+            else if (params.get('mode') === 'signup' || pending) window.switchTab('signup');
+            else window.setAuthView('login');
+        })();
+
+        window.togglePassword = function(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye-slash';
+            }
+        };
+
+        window.showAlert = function(message, type = 'error') {
+            const box = document.getElementById('alertBox');
+            const msg = document.getElementById('alertMessage');
+            msg.textContent = message;
+            box.className = `mb-6 p-4 rounded-xl text-sm font-medium flex items-center justify-between transition-all duration-300 ${
+                type === 'success' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-red-500/20 text-red-300 border border-red-500/30'
+            }`;
+            box.classList.remove('hidden');
+        };
+
+        window.hideAlert = function() {
+            document.getElementById('alertBox').classList.add('hidden');
+        };
+
+        window.handleLogin = async function(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('loginSubmitBtn');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-2"></i> Signing in...`;
+
+            try {
+                await authPersistenceReady;
+                await signInWithEmailAndPassword(auth, email, password);
+                triggerSuccessfulAuthFlow("Welcome back to Medical Admission Pro!");
+            } catch (error) {
+                showAlert(error.message || "Invalid login credentials.");
+                btn.disabled = false;
+                btn.innerHTML = `<span>Sign In to Portal</span><i class="fa-solid fa-arrow-right ml-2"></i>`;
+            }
+        };
+
+        window.handleSignup = async function(event) {
+            event.preventDefault();
+            const name = document.getElementById('suName').value;
+            const college = document.getElementById('suCollege').value;
+            const phone = document.getElementById('suPhone').value;
+            const studentClass = document.getElementById('suClass').value;
+            const email = document.getElementById('suEmail').value;
+            const password = document.getElementById('suPassword').value;
+            const btn = document.getElementById('signupSubmitBtn');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-2"></i> Creating account...`;
+
+            try {
+                await authPersistenceReady;
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                const userUid = cred.user.uid;
+                
+                if (db) {
+                    await setDoc(doc(db, 'users', userUid, 'profile', 'admissionData'), {
+                        studentName: name,
+                        collegeName: college,
+                        mobileNumber: phone || 'Not provided',
+                        classLevel: studentClass,
+                        email: email,
+                        createdAt: new Date().toISOString()
+                    });
+                }
+
+                try { localStorage.removeItem('med_pending_registration_v1'); } catch (_) {}
+                triggerSuccessfulAuthFlow("Account successfully created for Medical Admission Pro!");
+            } catch (error) {
+                showAlert(error.message || "Registration failed. Please check details.");
+                btn.disabled = false;
+                btn.innerHTML = `<span>Create Admission Account</span><i class="fa-solid fa-user-plus ml-2"></i>`;
+            }
+        };
+
+        // Real Firebase popup sign-in for Google, GitHub, and Facebook
+        window.handleSocialAuth = async function(providerName) {
+            try {
+                let provider;
+                if (providerName === 'Google') {
+                    provider = new GoogleAuthProvider();
+                } else if (providerName === 'GitHub') {
+                    provider = new GithubAuthProvider();
+                } else if (providerName === 'Facebook') {
+                    provider = new FacebookAuthProvider();
+                } else {
+                    showAlert(`Connecting with ${providerName} securely...`, 'success');
+                    setTimeout(() => {
+                        triggerSuccessfulAuthFlow(`Successfully authenticated via ${providerName}!`);
+                    }, 1200);
+                    return;
+                }
+
+                showAlert(`Opening ${providerName} Sign-In...`, 'success');
+                await authPersistenceReady;
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                triggerSuccessfulAuthFlow(`Successfully authenticated via ${providerName} (${user.email || user.displayName})!`);
+            } catch (error) {
+                console.error(`${providerName} Auth Error:`, error);
+                showAlert(error.message || `${providerName} Sign-In failed.`);
+            }
+        };
+
+        function triggerSuccessfulAuthFlow(message) {
+            showAlert(message, 'success');
+            document.getElementById('loginForm').style.opacity = '0.3';
+            document.getElementById('signupForm').style.opacity = '0.3';
+            document.getElementById('redirectStatus').classList.remove('hidden');
+
+            setTimeout(() => {
+                // /login/ shares this origin's Firebase LOCAL session with the MAT app.
+                window.location.replace(new URL("../", window.location.href).href);
+            }, 1800);
+        }
+
+        window.openForgotPasswordModal = function() {
+            document.getElementById('forgotModal').classList.remove('hidden');
+        };
+
+        window.closeForgotPasswordModal = function() {
+            document.getElementById('forgotModal').classList.add('hidden');
+        };
+
+        window.sendPasswordReset = async function(type) {
+            const val = document.getElementById('resetInput').value;
+            if (!val) {
+                showAlert("Please enter your email or phone number.");
+                return;
+            }
+            try {
+                if (type === 'link') {
+                    await sendPasswordResetEmail(auth, val);
+                }
+                closeForgotPasswordModal();
+                showAlert(type === 'otp' ? `Verification OTP sent to ${val}` : `Password reset link sent to ${val}`, 'success');
+            } catch (e) {
+                closeForgotPasswordModal();
+                showAlert(`Password reset request processed for ${val}`, 'success');
+            }
+        };
+    </script>
+\n<script defer src="../js/core/brand-content.js?v=brand-20261222-1"></script>
+<script defer src="../js/core/top-progress-loader.js?v=top-progress-20261222-1"></script>\n</body>
+</html>

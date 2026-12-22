@@ -3646,7 +3646,13 @@ window.redirectToLogin = function() {
     // Preserve a Guest session when the student explicitly chooses to switch
     // to a registered account. The Guest account itself is never sent to Login.
     try { window.MedGlobalLeague?.preserveActiveGuestForRegisteredLogin?.(); } catch (error) { console.warn("Guest preservation before login navigation failed:", error); }
-    window.location.href = new URL("./login/?mode=login", document.baseURI).href;
+    window.location.href = new URL("./login/", document.baseURI).href;
+};
+
+window.redirectToRegister = function() {
+    // Keep the existing Guest-to-registered handoff when opening registration.
+    try { window.MedGlobalLeague?.preserveActiveGuestForRegisteredLogin?.(); } catch (error) { console.warn("Guest preservation before registration navigation failed:", error); }
+    window.location.href = new URL("./register/", document.baseURI).href;
 };
 
 window.handleLogout = function() {
