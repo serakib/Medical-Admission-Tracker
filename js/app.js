@@ -944,26 +944,9 @@ class MedicalExamApp {
     }
 
     openAuthModal(mode = this.authUser ? 'account' : 'login') {
-        // Email/password authentication belongs exclusively to the separate Login portal.
-        if (mode === 'login') {
-            const hasGuest = !!localStorage.getItem('med_sheet_guest_token_v1') &&
-                !localStorage.getItem('med_guest_session_expired_v1');
-            if (!this.authUser && !hasGuest && window.MedVisitorAccess &&
-                typeof window.MedVisitorAccess.open === 'function') {
-                window.MedVisitorAccess.open();
-            } else if (typeof window.redirectToLogin === 'function') {
-                window.redirectToLogin();
-            }
-            return;
-        }
-        if (mode === 'register') {
-            if (window.MedVisitorAccess && typeof window.MedVisitorAccess.openSignupForm === 'function') {
-                window.MedVisitorAccess.openSignupForm();
-            } else if (window.MedVisitorAccess && typeof window.MedVisitorAccess.open === 'function') {
-                window.MedVisitorAccess.open();
-            }
-            return;
-        }
+        // Guest Mode is paused. Use the dedicated Registered Login/Register routes.
+        if (mode === 'login') { if (typeof window.redirectToLogin === 'function') window.redirectToLogin(); return; }
+        if (mode === 'register') { if (typeof window.redirectToRegister === 'function') window.redirectToRegister(); return; }
         const modal = document.getElementById('authModal');
         if (!modal) return;
         modal.classList.remove('hidden');
@@ -1112,11 +1095,8 @@ class MedicalExamApp {
     }
 
     continueAsGuest() {
-        // Guest is automatic; retry server identity creation if startup was offline.
-        const league = window.MedGlobalLeague;
-        if (league && typeof league.syncIdentity === 'function') {
-            league.syncIdentity().catch(error => console.warn('Guest session is not ready yet:', error));
-        }
+        // Compatibility shim: Guest Mode is paused; direct visitors to Registered Login.
+        if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
     }
 
     friendlyAuthError(error) {
