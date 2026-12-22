@@ -1991,7 +1991,7 @@
     const assetFolders = {
       hairStyle:'hair', eyeShape:'eyes', eyebrowShape:'eyebrows',
       expression:'mouths', facialHair:'facial-hair',
-      glasses:'accessories', hat:'headwear', clothingType:'clothing', clothingGraphic:'clothing-graphics', petType:'pets', characterPreset:'characters'
+      glasses:'accessories', hat:'headwear', clothingType:'clothing', clothingGraphic:'clothing-graphics', characterPreset:'characters'
     };
     const manifest = window.MedAvatarCreator.assetManifest?.categories || {};
     const findAsset = (folder, value) => {
@@ -2236,7 +2236,6 @@
       {key:'hair',title:'চুল',icon:'hair',fields:[{key:'hairStyle',title:'চুলের ধরন'},{key:'hairColor',title:'চুলের রঙ'}]},
       {key:'glasses-hat',title:'চশমা ও টুপি',icon:'glasses',fields:[{key:'glasses',title:'চশমা'},{key:'hat',title:'টুপি'},{key:'hatColor',title:'টুপি রঙ'}]},
       {key:'clothing',title:'পোশাক',icon:'clothes',fields:[{key:'clothingType',title:'পোশাকের ধরন'},{key:'clothingColor',title:'পোশাকের রঙ'},{key:'clothingGraphic',title:'পোশাকের ডিজাইন'}]},
-      {key:'pets-bg',title:'পোষা সঙ্গী',icon:'pets',fields:[{key:'petType',title:'পোষা সঙ্গী'}]},
       {key:'background',title:'ব্যাকগ্রাউন্ড',icon:'background',fields:[{key:'background',title:'ব্যাকগ্রাউন্ড'}]}
     ];
     // Keep the selected Character card and the live SVG preview on one canonical config.
