@@ -441,6 +441,8 @@ const matApi = read('supabase/functions/mat-api/index.ts');
 const loginHtml = read('login/index.html');
 const guestClaimMigration = read('supabase/migrations/20261222172000_guest_data_claim_and_disable_guest_deletion.sql');
 
+assert.doesNotMatch(html, /Guest Mode · Syncing session|Guest mode • Your progress is saved on this device|>Guest Student</,
+  'The public UI must not advertise Guest Mode while it is paused.');
 assert.match(globalLeague, /var GUEST_MODE_ENABLED = false;/,
   'Guest Mode must be disabled through a reversible feature switch.');
 assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) return null;/,
