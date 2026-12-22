@@ -55,7 +55,7 @@ const server = createServer(async (request, response) => {
       redirect: 'follow',
       cache: 'no-store',
       signal: AbortSignal.timeout(12000),
-      headers: { 'user-agent': 'Medical-Admission-Tracker-Registered-Only-Smoke-Test' }
+      headers: { 'user-agent': 'Medical-Admission-Tracker-Public-Mode-Smoke-Test' }
     });
     const body = request.method === 'HEAD' ? null : Buffer.from(await upstream.arrayBuffer());
     proxiedRequests += 1;
@@ -116,7 +116,7 @@ try {
           redirect: 'follow',
           cache: 'no-store',
           signal: AbortSignal.timeout(12000),
-          headers: { 'user-agent': 'Medical-Admission-Tracker-Registered-Only-Smoke-Test' }
+          headers: { 'user-agent': 'Medical-Admission-Tracker-Public-Mode-Smoke-Test' }
         });
         const body = Buffer.from(await upstream.arrayBuffer());
         const headers = Object.fromEntries(
@@ -135,34 +135,59 @@ try {
     await route.abort('blockedbyclient').catch(() => {});
   });
 
-  async function assertRegisteredLoginGate(entryPath, label) {
+  async function assertPublicEntry(entryPath, label) {
     const response = await withTimeout(
-      page.goto(localOrigin + entryPath, { waitUntil: 'commit', timeout: 15000 }),
+      page.goto(localOrigin + entryPath, { waitUntil: 'domcontentloaded', timeout: 15000 }),
       18000,
       label + ' navigation'
     );
     assert.ok(response?.ok(), label + ' navigation failed: HTTP ' + (response?.status() ?? 'no response'));
-
     await page.waitForFunction(
-      () => /\/login\/?$/.test(window.location.pathname),
+      () => Boolean(window.app && window.app.authStateResolved && window.app.questionsLoaded),
       undefined,
-      { timeout: 20000 }
+      { timeout: 30000 }
     );
 
     const pathname = new URL(page.url()).pathname;
-    assert.match(pathname, /\/login\/$/, label + ' must redirect to the dedicated Registered Login route.');
-    assert.ok(await page.locator('input[type="email"]').count() > 0,
-      label + ' must land on the Registered Login form.');
-    assert.ok(await page.locator('input[type="password"]').count() > 0,
-      label + ' must land on the password field.');
+    assert.equal(pathname, entryPath, label + ' must remain on its public entry route without redirecting to Login.');
+    assert.ok(await page.locator('#view-home').count() > 0, label + ' must render the Dashboard shell.');
     const bodyText = await page.locator('body').innerText();
-    assert.doesNotMatch(bodyText, /continue as guest|guest mode|visitor mode/i,
+    assert.doesNotMatch(bodyText, /continue as guest|guest mode|visitor mode|guest student/i,
       label + ' must not expose Guest or Visitor access.');
-    console.log(label + ' redirected to Registered Login: ' + pathname);
+
+    const accessibleCount = await page.evaluate(() => window.app.getAccessibleQuestionBank().length);
+    const expectedCount = await page.evaluate(() => Math.min(50, window.app.questionBank.length));
+    assert.equal(accessibleCount, expectedCount, label + ' must expose only the random public set of up to 50 questions.');
+    console.log(label + ' remains in public mode with ' + accessibleCount + ' accessible questions.');
   }
 
-  await assertRegisteredLoginGate('/', 'Main app entry');
-  await assertRegisteredLoginGate('/offline.html', 'Offline entry');
+  await assertPublicEntry('/', 'Main app entry');
+
+  await page.evaluate(() => window.app.openQuestionBank());
+  await page.waitForFunction(() => {
+    const picker = document.getElementById('question-bank-category-picker');
+    return picker && picker.children.length > 0;
+  }, undefined, { timeout: 15000 });
+  const publicQuestionCount = await page.evaluate(() => window.app.getAccessibleQuestionBank().length);
+  assert.ok(publicQuestionCount <= 50, 'Question Bank must never expose more than 50 questions to logged-out visitors.');
+
+  await page.evaluate(() => window.app.showView('setup'));
+  await page.waitForSelector('#mat-login-required-modal', { timeout: 5000 });
+  assert.ok(await page.locator('#mat-login-required-modal').getByRole('link', { name: /login/i }).count() > 0,
+    'Restricted exam features must show the Login popup.');
+  await page.locator('#mat-login-required-modal [data-mat-login-close]').first().click();
+  assert.equal(await page.locator('#mat-login-required-modal').count(), 0,
+    'Cancel must close the Login popup without navigating away.');
+
+  await page.evaluate(() => window.app.showView('leaderboard'));
+  await page.waitForSelector('#mat-login-required-modal', { timeout: 5000 });
+  await page.locator('#mat-login-required-modal [data-mat-login-close]').first().click();
+
+  await page.evaluate(() => window.app.startPracticeFromBrowser());
+  await page.waitForSelector('#mat-login-required-modal', { timeout: 5000 });
+  await page.locator('#mat-login-required-modal [data-mat-login-close]').first().click();
+
+  await assertPublicEntry('/offline.html', 'Offline entry');
 
   await page.goto(localOrigin + '/login/', { waitUntil: 'domcontentloaded', timeout: 15000 });
   assert.ok(await page.locator('input[type="email"]').count() > 0,
@@ -175,9 +200,9 @@ try {
   assert.equal(badResponses.length, 0, 'The deployed site returned HTTP errors: ' + badResponses.join('; '));
   assert.equal(failedRequests.length, 0, 'Local or proxied Firebase assets failed to load: ' + failedRequests.join('; '));
 
-  console.log('Registered-only main, offline, and login-route browser tests passed.');
+  console.log('Public Dashboard, 50-question limit, restricted-feature Login popup, offline entry and login-route browser tests passed.');
 } catch (error) {
-  console.error('Chromium registered-only browser test failed: ' + (error?.stack || error));
+  console.error('Chromium public-mode browser test failed: ' + (error?.stack || error));
   if (failedRequests.length) console.error('Failed requests:\n' + failedRequests.join('\n'));
   if (badResponses.length) console.error('HTTP error responses:\n' + badResponses.join('\n'));
   console.error('Same-origin and Firebase assets proxied: ' + proxiedRequests);
