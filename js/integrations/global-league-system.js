@@ -54,6 +54,8 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
   var QUEUE_KEY = 'med_sheet_exam_pending_v1';
   var REWARD_KEY = 'med_sheet_exam_rewards_v1';
   var SELECTED_RANK_KEY = 'med_sheet_selected_rank_v1_';
+  // Reversible pause switch. Keep all legacy Guest code and stored data intact.
+  var GUEST_MODE_ENABLED = false;
   var API_URL = function () { return String(window.MED_LEADERBOARD_API_URL || '').trim(); };
   var selectedPeriod = readPeriod();
   var selectedRank = '';
@@ -765,6 +767,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     app.profile = null;
   }
   async function createNewGuestAccount(fields) {
+    if (!GUEST_MODE_ENABLED) throw new Error('Guest Mode সাময়িকভাবে বন্ধ। Registered account দিয়ে Login করুন।');
     fields = fields || {};
     var name = safeText(fields.name || 'Guest Student', 80) || 'Guest Student';
     var college = safeText(fields.college || '', 120);
@@ -785,6 +788,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     return profile;
   }
   async function ensureGuest() {
+    if (!GUEST_MODE_ENABLED) return null;
     var savedToken = getGuestToken();
     if (!savedToken) return createNewGuestAccount({ name: 'Guest Student' });
     var response;
@@ -815,7 +819,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     return applyProfile(response.user || {});
   }
   async function registerUser(fields) {
-    if (!app.authUser || typeof app.authUser.getIdToken !== 'function') return ensureGuest();
+    if (!app.authUser || typeof app.authUser.getIdToken !== 'function') return GUEST_MODE_ENABLED ? ensureGuest() : null;
     fields = fields || {};
     var idToken = await app.authUser.getIdToken();
     var existing = app.profile || {};
@@ -851,7 +855,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     if (identityPromise) return identityPromise;
     identityPromise = (async function () {
       if (app.authUser) return registerUser({});
-      // Every unauthenticated visit receives a server-backed Guest identity.
+      if (!GUEST_MODE_ENABLED) return null;
       return ensureGuest();
     })();
     try { return await identityPromise; }
@@ -3171,6 +3175,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     }, { capture: true, passive: true });
   });
   function scheduleVisitorAccessPrompt(delayOverride) {
+    if (!GUEST_MODE_ENABLED) return;
     if (visitorAccessAutoPrompted || visitorAccessAutoTimer || !app.authStateResolved) return;
     var remaining = typeof delayOverride === 'number'
       ? delayOverride
@@ -3200,6 +3205,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (oldNudge) oldNudge.remove();
   }
   function openVisitorAccess(mode) {
+    if (!GUEST_MODE_ENABLED) { if (typeof window.redirectToLogin === 'function') window.redirectToLogin(); return; }
     visitorAccessAutoPrompted = true;
     if (visitorAccessAutoTimer) { clearTimeout(visitorAccessAutoTimer); visitorAccessAutoTimer = null; }
     ensureVisitorAccessUI();
@@ -3214,6 +3220,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (modal) { modal.hidden = true; modal.setAttribute('aria-hidden', 'true'); }
   }
   function ensureVisitorAccessUI() {
+    if (!GUEST_MODE_ENABLED) { closeVisitorAccess(); return; }
     if (visitorAccessUIInstalled) return;
     visitorAccessUIInstalled = true;
     var style = document.createElement('style');
@@ -3294,8 +3301,8 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       });
     });
     window.MedVisitorAccess = Object.freeze({
-      open: function () { openVisitorAccess('join'); },
-      openGuestForm: function () { openVisitorAccess('join'); },
+      open: function () { if (!GUEST_MODE_ENABLED && typeof window.redirectToLogin === 'function') window.redirectToLogin(); else openVisitorAccess('join'); },
+      openGuestForm: function () { if (!GUEST_MODE_ENABLED && typeof window.redirectToLogin === 'function') window.redirectToLogin(); else openVisitorAccess('join'); },
       openSignupForm: function () { if (typeof window.redirectToRegister === 'function') window.redirectToRegister(); else window.location.href = new URL('./register/', document.baseURI).href; },
       close: closeVisitorAccess
     });
