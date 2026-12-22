@@ -133,8 +133,8 @@ assert.ok(progressStats.includes('const progressVerified = !hasServerIdentity ||
 assert.ok(progressStats.includes("const metric = value => progressVerified ? value : '—'"), 'Unverified account metrics must use an unknown placeholder instead of zero.');
 assert.ok(app.includes('await authReadyPromise;\n            if (!this.authStateResolved) throw new Error(\'Account identity was not resolved before loading progress.\');'),
   'Dashboard readiness must wait for the resolved account identity.');
-assert.ok(app.includes('this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== \'visitor\' })'),
-  'Initial dashboard readiness must wait for authenticated and guest server history.');
+assert.ok(app.includes('this.loadProgressStats({ awaitServer: this.getLocalIdentityKey() !== \'guest-pending\' })'),
+  'Initial dashboard readiness must wait for authenticated and server-backed Guest history.');
 
 const drivePreviewStart = driveBridge.indexOf('function MAT_driveSyncPreview()');
 const drivePreviewEnd = driveBridge.indexOf('\nfunction MAT_driveSyncNow()', drivePreviewStart);
