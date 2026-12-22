@@ -6,7 +6,7 @@
     if (!app || typeof app.submitExam !== 'function') return;
     const accountKey = () => typeof app.getLocalIdentityKey === 'function'
       ? app.getLocalIdentityKey()
-      : String(app.authUser && app.authUser.uid || 'visitor');
+      : String(app.authUser && app.authUser.uid || 'guest-pending');
     const storageKey = () => 'med_practice_attempt_history_v1_' + accountKey();
     const safeRead = () => {
       try {
