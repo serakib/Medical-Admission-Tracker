@@ -448,7 +448,7 @@ class MedicalExamApp {
         const exchangePromise = runSection('exchange', async () => {
             const dependencies = await Promise.all([profilePromise, dashboardPromise]);
             if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('Account data could not be verified for Exchange');
-            if (this.getLocalIdentityKey() === 'visitor') return { __notApplicable: true, message: 'Sign in to load account-specific exchange balance' };
+            if (this.getLocalIdentityKey() === 'guest-pending') return { __notApplicable: true, message: 'Sign in to load account-specific exchange balance' };
             return this.getAccountProgress();
         }, 15000);
         const otherPromise = runSection('other', async () => {
@@ -2005,14 +2005,14 @@ class MedicalExamApp {
             (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === activeUid);
         const identity = isAdminAccount || isRegisteredUser
             ? 'registered'
-            : (hasGuestSession ? 'guest' : 'visitor');
+            : (hasGuestSession ? 'guest' : 'guest-pending');
 
-        if (name) name.textContent = user?.displayName || (user?.email ? user.email.split('@')[0] : (hasGuestSession ? (profile.name || 'Guest Student') : 'Visitor'));
+        if (name) name.textContent = user?.displayName || (user?.email ? user.email.split('@')[0] : (hasGuestSession ? (profile.name || 'Guest Student') : 'Guest Student'));
         if (email) email.textContent = user
             ? (user.email || user.displayName || 'Registered account')
-            : (hasGuestSession ? 'Guest account · Server-side profile' : 'Visitor mode · এই device-এ local data');
+            : (hasGuestSession ? 'Guest account · Server-side profile' : 'Guest mode · Server session is connecting');
         if (status) {
-            status.textContent = isRegisteredUser ? 'Registered account' : (hasGuestSession ? 'Guest account · Server-backed' : 'Visitor mode · Local-only');
+            status.textContent = isRegisteredUser ? 'Registered account' : (hasGuestSession ? 'Guest account · Server-backed' : 'Guest mode · Server session is connecting');
             status.className = isRegisteredUser || hasGuestSession
                 ? 'inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
                 : 'inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-100';
