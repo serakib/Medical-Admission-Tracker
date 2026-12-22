@@ -84,7 +84,7 @@ for (const id of [
 ]) assert.ok(ui.includes('id="' + id + '"'), 'Missing navigable Guest Deletion subsection: ' + id);
 assert.match(ui, /adminRoleCount[\s\S]*?superAdminRoleCount[\s\S]*?Admins · '\+superAdminRoleCount\+' Super Admins/,
   'Admin Members summary must show Admin and Super Admin counts separately.');
-assert.match(ui, /Guest deletion controls are created after the first Quick Link pass[\\s\\S]*?quickNav\.querySelectorAll\('\[data-admin-jump\]'\)/,
+assert.match(ui, /Guest deletion controls are created after the first Quick Link pass[\s\S]*?quickNav\.querySelectorAll\('\[data-admin-jump\]'\)/,
   'Quick Link visibility must refresh after dynamic Guest Deletion controls are inserted.');
 assert.ok(!ui.includes('Subscriber Golden Name management is not yet migrated to Supabase.'),
   'Premium Name UI must not claim migration is missing when the Edge API already implements it.');
