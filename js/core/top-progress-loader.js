@@ -2,8 +2,9 @@
   'use strict';
   if (window.MATProgress) return;
 
-  var bar, timer, finishTimer, progress = 0, active = 0, startedAt = 0;
-  var MIN_VISIBLE_MS = 220;
+  var bar, timer, finishTimer, delayedStart, progress = 0, active = 0, startedAt = 0;
+  var MIN_VISIBLE_MS = 180;
+  var SHOW_AFTER_MS = 180;
 
   function mount() {
     if (bar) return;
@@ -35,11 +36,10 @@
     bar.setAttribute('aria-valuenow', String(Math.round(progress)));
   }
 
-  function start() {
+  function show() {
     mount();
     clearTimeout(finishTimer);
-    active++;
-    if (active > 1 && bar.classList.contains('is-active')) return;
+    if (bar.classList.contains('is-active')) return;
     startedAt = Date.now();
     progress = 0;
     bar.classList.add('is-active');
@@ -50,9 +50,20 @@
     }, 260);
   }
 
+  function start() {
+    active++;
+    clearTimeout(finishTimer);
+    if (bar && bar.classList.contains('is-active')) return;
+    if (delayedStart) return;
+    delayedStart = setTimeout(function () { delayedStart = null; if (active > 0) show(); }, SHOW_AFTER_MS);
+  }
+
   function finish() {
     if (active > 0) active--;
     if (active > 0) return;
+    clearTimeout(delayedStart);
+    delayedStart = null;
+    if (!bar || !bar.classList.contains('is-active')) return;
     clearInterval(timer);
     var wait = Math.max(0, MIN_VISIBLE_MS - (Date.now() - startedAt));
     finishTimer = setTimeout(function () {
@@ -83,19 +94,11 @@
     if (isEligibleLink(link, event)) start();
   }, true);
 
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || form.hasAttribute('data-no-progress')) return;
-    var submitter = event.submitter;
-    if (submitter && submitter.formTarget === '_blank') return;
-    start();
-  }, true);
-
   window.addEventListener('pagehide', finish, { once: true });
   window.addEventListener('pageshow', function () { finish(); });
   window.addEventListener('load', finish, { once: true });
 
   window.MATProgress = Object.freeze({ start: start, finish: finish });
-  if (document.readyState === 'complete') finish();
-  else start();
+  if (document.readyState === 'complete') return;
+  start();
 })(window, document);
