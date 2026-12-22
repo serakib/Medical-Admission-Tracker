@@ -7,6 +7,7 @@ import { initializeApp } from "firebase/app";
 import { 
     getAuth, 
     signInWithEmailAndPassword, 
+    signInWithPopup,
     createUserWithEmailAndPassword, 
     signOut, 
     onAuthStateChanged, 
@@ -829,7 +830,7 @@ class MedicalExamApp {
             const guestExpired = !!localStorage.getItem('med_guest_session_expired_v1');
             if (guestToken && guestId && !guestExpired) return guestId;
         } catch (_) {}
-        return 'visitor';
+        return 'guest-pending';
     }
 
     getScopedLocalStorageKey(prefix) {
@@ -932,6 +933,14 @@ class MedicalExamApp {
         this.renderAccountProfile();
         // Initial performance data is owned by the startup readiness stage.
         // Later sign-in changes are refreshed by the auth-resolved listener below.
+    }
+
+    async signInWithGooglePopup() {
+        if (!this.auth) throw new Error('Firebase Authentication is unavailable.');
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await signInWithPopup(this.auth, provider);
+        return result.user || null;
     }
 
     openAuthModal(mode = this.authUser ? 'account' : 'login') {
