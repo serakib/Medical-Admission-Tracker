@@ -43,7 +43,7 @@ const server = createServer(async (request, response) => {
   }
 
   const incoming = new URL(request.url || '/', 'http://127.0.0.1');
-  const relativePath = incoming.pathname.replace(/^\\/+/, '');
+  const relativePath = incoming.pathname.replace(/^\/+/, '');
   const targetUrl = relativePath
     ? new URL(relativePath + incoming.search, baseUrl).href
     : new URL(baseUrl.pathname + incoming.search, baseUrl.origin).href;
@@ -117,13 +117,13 @@ try {
     assert.ok(response?.ok(), label + ' navigation failed: HTTP ' + (response?.status() ?? 'no response'));
 
     await page.waitForFunction(
-      () => /\\/login\\/?$/.test(window.location.pathname),
+      () => /\/login\/?$/.test(window.location.pathname),
       undefined,
       { timeout: 15000 }
     );
 
     const pathname = new URL(page.url()).pathname;
-    assert.match(pathname, /\\/login\\/$/, label + ' must redirect to the dedicated Registered Login route.');
+    assert.match(pathname, /\/login\/$/, label + ' must redirect to the dedicated Registered Login route.');
     assert.ok(await page.locator('input[type="email"]').count() > 0,
       label + ' must land on the Registered Login form.');
     assert.ok(await page.locator('input[type="password"]').count() > 0,
@@ -150,8 +150,8 @@ try {
   console.log('Registered-only main, offline, and login-route browser tests passed.');
 } catch (error) {
   console.error('Chromium registered-only browser test failed: ' + (error?.stack || error));
-  if (failedRequests.length) console.error('Failed requests:\\n' + failedRequests.join('\\n'));
-  if (badResponses.length) console.error('HTTP error responses:\\n' + badResponses.join('\\n'));
+  if (failedRequests.length) console.error('Failed requests:\n' + failedRequests.join('\n'));
+  if (badResponses.length) console.error('HTTP error responses:\n' + badResponses.join('\n'));
   console.error('Same-origin assets proxied: ' + proxiedRequests);
   throw error;
 } finally {
