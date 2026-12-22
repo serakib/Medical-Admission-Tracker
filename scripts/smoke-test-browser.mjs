@@ -44,21 +44,10 @@ const server = createServer(async (request, response) => {
   }
 
   const incoming = new URL(request.url || '/', 'http://127.0.0.1');
-  let targetUrl;
-  if (incoming.pathname.startsWith('/__external/')) {
-    targetUrl = new URL(incoming.pathname.slice('/__external'.length) + incoming.search, 'https://www.gstatic.com').href;
-    if (new URL(targetUrl).hostname !== 'www.gstatic.com') {
-      response.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
-      response.end('External proxy host not allowed');
-      return;
-    }
-    proxiedFirebaseModules += 1;
-  } else {
-    const relativePath = incoming.pathname.replace(/^\/+/, '');
-    targetUrl = relativePath
-      ? new URL(relativePath + incoming.search, baseUrl).href
-      : new URL(baseUrl.pathname + incoming.search, baseUrl.origin).href;
-  }
+  const relativePath = incoming.pathname.replace(/^\/+/, '');
+  const targetUrl = relativePath
+    ? new URL(relativePath + incoming.search, baseUrl).href
+    : new URL(baseUrl.pathname + incoming.search, baseUrl.origin).href;
 
   try {
     const upstream = await fetch(targetUrl, {
@@ -119,9 +108,25 @@ try {
       return;
     }
     if (requestUrl.hostname === 'www.gstatic.com' && requestUrl.protocol === 'https:') {
-      await route.continue({
-        url: localOrigin + '/__external' + requestUrl.pathname + requestUrl.search
-      });
+      try {
+        const upstream = await fetch(requestUrl.href, {
+          redirect: 'follow',
+          cache: 'no-store',
+          signal: AbortSignal.timeout(12000),
+          headers: { 'user-agent': 'Medical-Admission-Tracker-Registered-Only-Smoke-Test' }
+        });
+        const body = Buffer.from(await upstream.arrayBuffer());
+        const headers = Object.fromEntries(
+          [...upstream.headers.entries()].filter(([name]) =>
+            ['content-type', 'access-control-allow-origin', 'cache-control', 'etag', 'last-modified'].includes(name.toLowerCase())
+          )
+        );
+        proxiedFirebaseModules += 1;
+        await route.fulfill({ status: upstream.status, headers, body });
+      } catch (error) {
+        failedRequests.push(requestUrl.href + ' — ' + (error?.message || String(error)));
+        await route.abort('failed').catch(() => {});
+      }
       return;
     }
     await route.abort('blockedbyclient').catch(() => {});
