@@ -96,8 +96,11 @@ try {
   page.setDefaultTimeout(10000);
   page.on('requestfailed', request => {
     const url = request.url();
-    if (url.startsWith(localOrigin)) {
-      failedRequests.push(url + ' — ' + (request.failure()?.errorText || 'request failed'));
+    const reason = request.failure()?.errorText || 'request failed';
+    // Navigating to Registered Login intentionally cancels the in-flight
+    // public Question Bank request; that is not a missing or broken asset.
+    if (url.startsWith(localOrigin) && !/ERR_ABORTED/i.test(reason)) {
+      failedRequests.push(url + ' — ' + reason);
     }
   });
 
