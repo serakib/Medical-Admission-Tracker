@@ -422,10 +422,11 @@ Deno.serve(async (request: Request) => {
         await supabase.from("mat_students").update({ last_seen_at: new Date().toISOString() }).eq("user_id", existing.user_id);
         return json({ success: true, user: publicProfile(existing), guestToken: token, existing: true }, 200, origin);
       }
-      const name = String(payload.name || "").trim().slice(0,80);
+      // Guest identity is created automatically on first entry. Optional profile
+      // details can be completed later; never block the default Guest session.
+      const name = String(payload.name || "Guest Student").trim().slice(0,80) || "Guest Student";
       const college = String(payload.college || "").trim().slice(0,120);
       const batch = String(payload.batch || "").trim().slice(0,40);
-      if (!name || !college || !batch) throw new Error("নতুন Guest account তৈরির জন্য নাম, College ও Batch পূরণ করুন।");
       const guestToken = crypto.randomUUID() + "-" + crypto.randomUUID();
       const userId = "guest_" + crypto.randomUUID().replaceAll("-","").toLowerCase();
       const { data: user, error } = await supabase.from("mat_students").insert({
