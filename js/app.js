@@ -2465,7 +2465,11 @@ class MedicalExamApp {
         progressTrack.querySelector('span').style.width = progressPercent + '%';
 
         document.getElementById('q-subject').innerText = this.localizedSubject(q.subject);
-        document.getElementById('q-source').innerText = q.year ? `${this.localizedSource(q.source)} • ${q.year}` : this.localizedSource(q.source);
+        const sourceText = String(q.source || '');
+        const suppliedYear = String(q.year || (sourceText.match(/20\\d{2}[-–]20\\d{2}/) || [])[0] || '').trim();
+        document.getElementById('q-source').innerText = /user[\\s_-]*provided/i.test(sourceText) && suppliedYear
+            ? `Medical Exam-${suppliedYear}`
+            : (q.year ? `${this.localizedSource(q.source)} • ${q.year}` : this.localizedSource(q.source));
         document.getElementById('q-difficulty').classList.add('hidden');
         const questionText = document.getElementById('q-text');
         questionText.innerText = `${idx + 1}. ${this.getLocalizedQuestionText(q)}`;
