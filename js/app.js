@@ -413,6 +413,8 @@ class MedicalExamApp {
         }, 15000);
         const questionPromise = runSection('question-bank', () => this.__initialQuestionBankPromise, 25000);
         const leaderboardPromise = runSection('leaderboard', async () => {
+            await authReadyPromise;
+            if (!this.isRegisteredAccount()) return { __notApplicable: true, message: 'Login required for leaderboard' };
             const result = await this.__initialLeaderboardPromise;
             if (result === false || result == null || result?.__initialLoadFailed) {
                 throw new Error('Live leaderboard data could not be verified');
@@ -427,11 +429,14 @@ class MedicalExamApp {
         }, 18000);
         const notificationsPromise = runSection('notifications', async () => {
             await authReadyPromise;
+            if (!this.isRegisteredAccount()) return { __notApplicable: true, message: 'Login required for notifications' };
             const notifications = window.MedActivityNotifications;
             if (!notifications || typeof notifications.refresh !== 'function') throw new Error('Notifications service did not initialize');
             return notifications.refresh();
         }, 18000);
         const redemptionPromise = runSection('redemption', async () => {
+            await authReadyPromise;
+            if (!this.isRegisteredAccount()) return { __notApplicable: true, message: 'Login required for Redemption Center' };
             const initialPromoReady = window.MedPromoInitialReady || new Promise(resolve => {
                 window.addEventListener('mat-promo-initial-ready', event => resolve(event.detail || { success: false }), { once: true });
             });
@@ -446,15 +451,22 @@ class MedicalExamApp {
             this.updateSubjectCountsUI();
             return true;
         });
-        const modelTestPromise = runSection('model-test', () => studyPromise, 20000);
+        const modelTestPromise = runSection('model-test', async () => {
+            await authReadyPromise;
+            return this.isRegisteredAccount() ? studyPromise : { __notApplicable: true, message: 'Exams require login' };
+        }, 20000);
         const practicePromise = runSection('practice', () => studyPromise, 20000);
         const exchangePromise = runSection('exchange', async () => {
+            await authReadyPromise;
+            if (!this.isRegisteredAccount()) return { __notApplicable: true, message: 'Login required for Exchange' };
             const dependencies = await Promise.all([profilePromise, dashboardPromise]);
             if (dependencies.some(result => result?.__initialLoadFailed)) throw new Error('Account data could not be verified for Exchange');
             if (this.getLocalIdentityKey() === 'guest-pending') return { __notApplicable: true, message: 'Sign in to load account-specific exchange balance' };
             return this.getAccountProgress();
         }, 15000);
         const otherPromise = runSection('other', async () => {
+            await authReadyPromise;
+            if (!this.isRegisteredAccount()) return { __notApplicable: true, message: 'Protected features require login' };
             const dependencies = await Promise.all([
                 dashboardPromise, profilePromise, leaderboardPromise, notificationsPromise,
                 redemptionPromise, exchangePromise, modelTestPromise, practicePromise
