@@ -908,7 +908,9 @@ class MedicalExamApp {
     }
 
     setAuthState(user, notice = '') {
-        this.authUser = user || null;
+        this.authUser = user && user.isAnonymous !== true ? user : null;
+        this.publicQuestionSet = null;
+        if (this.questionsLoaded) this.getAccessibleQuestionBank();
         this.resetServerProgressForIdentity();
         const button = document.getElementById('authStatusBtn');
         const icon = document.getElementById('authStatusIcon');
@@ -1202,7 +1204,7 @@ class MedicalExamApp {
 
         renderQuestionIfCurrent(idx){ if(this.examState.currentIndex===idx && this.examActive) this.renderQuestion(); else if(!document.getElementById('view-previous')?.classList.contains('hidden')) this.renderPreviousQuestions(); }
 
-    showPreviousYears() { this.previousCategory=null; this.previousSelectedYear=null; document.getElementById('previous-browser')?.classList.add('hidden'); this.showView('previous'); this.renderPreviousYearList(); }
+    showPreviousYears() { if (!this.requireRegisteredAccess('previous year questions')) return; this.previousCategory=null; this.previousSelectedYear=null; document.getElementById('previous-browser')?.classList.add('hidden'); this.showView('previous'); this.renderPreviousYearList(); }
     renderPreviousYearList() {
         const el=document.getElementById('previous-year-list');
         if(!el) return;
@@ -1289,7 +1291,7 @@ class MedicalExamApp {
             box.appendChild(card);
         });
     }
-    startPreviousYearQuiz(){ if(!this.previousSelectedYear) return; this.setup.mode='previousQuiz'; this.setup.subject='all'; this.setup.questionsCount=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear).length; this.setup.durationMins=Math.max(1,Math.ceil(this.setup.questionsCount*0.6)); const ss=document.getElementById('setup-subject'); if(ss) ss.value='all'; const ys=document.getElementById('setup-year'); if(ys) ys.value=this.previousSelectedYear; this.prepareExamFromSetup(); }
+    startPreviousYearQuiz(){ if (!this.requireRegisteredAccess('exam')) return; if(!this.previousSelectedYear) return; this.setup.mode='previousQuiz'; this.setup.subject='all'; this.setup.questionsCount=this.questionBank.filter(q=>q.year===this.previousSelectedYear&&q.isPreviousYear).length; this.setup.durationMins=Math.max(1,Math.ceil(this.setup.questionsCount*0.6)); const ss=document.getElementById('setup-subject'); if(ss) ss.value='all'; const ys=document.getElementById('setup-year'); if(ys) ys.value=this.previousSelectedYear; this.prepareExamFromSetup(); }
 
     async loadUserProfile(){
         if (!this.authUser) return null;
@@ -1807,6 +1809,7 @@ class MedicalExamApp {
     }
 
     startPracticeFromBrowser(){
+        if (!this.requireRegisteredAccess('practice quiz')) return;
         if(!this.questionsLoaded || !this.questionBank.length){
             this.showDataError('Question Bank has not loaded yet. কিছুক্ষণ পরে আবার চেষ্টা করুন।');
             return;
@@ -3669,10 +3672,11 @@ onAuthStateChanged(auth, (user) => {
 
 // গ্লোবাল রিডাইরেক্ট এবং লগআউট ফাংশন
 window.redirectToLogin = function() {
-    // Preserve a Guest session when the student explicitly chooses to switch
-    // to a registered account. The Guest account itself is never sent to Login.
-    try { window.MedGlobalLeague?.preserveActiveGuestForRegisteredLogin?.(); } catch (error) { console.warn("Guest preservation before login navigation failed:", error); }
-    window.location.href = new URL("./login/", document.baseURI).href;
+    if (window.app && typeof window.app.requireRegisteredAccess === 'function' && !window.app.isRegisteredAccount()) {
+        window.app.requireRegisteredAccess('account');
+        return;
+    }
+    window.location.href = new URL('./login/', document.baseURI).href;
 };
 
 window.redirectToRegister = function() {
