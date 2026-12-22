@@ -67,7 +67,7 @@
     ].map(([id,gender,skinTone,hairStyle,hairColor,eyeShape,eyebrowShape,expression,facialHair,clothingType,clothingColor],index)=>({
       id,characterPreset:id,gender,skinTone,hairStyle,hairColor,eyeShape,eyebrowShape,expression,
       facialHair,clothingType,clothingColor,glasses:index%4===0?'round':'none',
-      hat:'none',hatColor:'dc2626',facialHairColor:'2c1b18',petType:'none',
+      hat:'none',hatColor:'dc2626',facialHairColor:'2c1b18',
       headphones:'none',background:['a5a8ff','f3d8e8','bde0fe','caffbf','ffe8a3'][index%5]
     }))
   ];
@@ -324,7 +324,6 @@
       eyebrowShape:pickValue(choices.eyebrowShape, 13),
       expression:pickValue(choices.expression.filter(([value]) => value !== 'vomit'), 15),
       background:pickValue(choices.background, 17),
-      petType:pickValue(choices.petType, 29),
       bodyType:pickValue(choices.bodyType, 41)
     });
   };
