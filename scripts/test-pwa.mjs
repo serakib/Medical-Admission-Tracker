@@ -416,6 +416,7 @@ assert.match(offline, /app\.bundle\.js\?v=guest-two-mode-20261222-2/, 'Offline a
 
 
 const matApi = read('supabase/functions/mat-api/index.ts');
+const guestClaimMigration = read('supabase/migrations/20261222172000_guest_data_claim_and_disable_guest_deletion.sql');
 
 assert.match(globalLeague, /return ensureGuest\(\)/,
   'Every unauthenticated session must bootstrap a server-backed Guest identity.');
@@ -439,6 +440,12 @@ assert.match(globalLeague, /guestToken: guestToken/,
   'Guest token must be sent with Registered account bootstrap.');
 assert.match(globalLeague, /response\.guestClaim\.claimed === true/,
   'The browser must clear Guest credentials only after a successful server-side claim.');
+assert.match(guestClaimMigration, /mat_claim_guest_account/,
+  'A reviewed migration must define the Guest-to-Registered transfer transaction.');
+assert.match(guestClaimMigration, /cron\.unschedule/,
+  'The migration must unschedule legacy Guest deletion jobs.');
+assert.match(guestClaimMigration, /returns integer[\s\S]*?return 0/,
+  'Legacy Guest cleanup entry points must become harmless no-ops.');
 assert.match(matApi, /mat_claim_guest_account/,
   'The API must transfer the Guest identity and operational data to the verified Registered UID.');
 assert.match(matApi, /Guest account deletion is permanently disabled/,
