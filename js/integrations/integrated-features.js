@@ -2663,30 +2663,6 @@
             throw new Error('Save চলার সময় account বদলে গেছে। বর্তমান account নির্বাচন করে আবার চেষ্টা করো।');
           }
 
-          const localOnly = updated?.localOnly === true;
-          if (localOnly) {
-            try {
-              localStorage.setItem(avatarKey(), candidate);
-              localStorage.setItem(manualAvatarKey(), '1');
-              if (configSnapshot) localStorage.setItem(avatarConfigKey(), JSON.stringify(configSnapshot));
-              else localStorage.removeItem(avatarConfigKey());
-              localStorage.removeItem(pendingKeyAtSave);
-            } catch (storageError) {
-              console.warn('[Profile avatar] Guest avatar cache update failed:', storageError);
-            }
-            app.profile = Object.assign({}, app.profile || {}, updated || {}, {
-              avatar: syncCandidate, accountType: 'GUEST', localOnly: true
-            });
-            clearAvatarSyncPending();
-            pendingAvatarSource = null;
-            pendingAvatarConfig = null;
-            avatarPickerExpanded = false;
-            setAvatarSaveFeedback('Guest session এখনো server-এ sync হয়নি। Avatar এই device-এ pending আছে; connection ফিরলে আবার sync করুন।', 'warning');
-            refreshAvatarViews();
-            window.MedAvatarProfileModal?.close();
-            return;
-          }
-
           const serverAvatar = String(updated?.avatar || '').trim();
           if (serverAvatar !== syncCandidate) {
             throw new Error('Server response-এ নির্বাচিত Avatar নিশ্চিত হয়নি। Pending selection রাখা হয়েছে; আবার Sync করা যাবে।');
