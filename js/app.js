@@ -420,7 +420,7 @@ class MedicalExamApp {
             await authReadyPromise;
             if (!this.authStateResolved) throw new Error('Authentication/profile state was not resolved');
             if (this.__initialProfileLoadError) throw new Error(this.__initialProfileLoadError.message || 'Profile data could not be loaded');
-            return this.profile || this.authUser || { accountType: 'GUEST', guestPending: true };
+            return this.profile || this.authUser || { accountType: 'VISITOR', visitor: true };
         }, 18000);
         const notificationsPromise = runSection('notifications', async () => {
             await authReadyPromise;
@@ -1987,17 +1987,15 @@ class MedicalExamApp {
         const isRegisteredUser = Boolean(user && !isGuestProfile);
         const isAdminAccount = (profile.isAdmin === true && profileMatchesUser) ||
             (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === activeUid);
-        const identity = isAdminAccount || isRegisteredUser
-            ? 'registered'
-            : (hasGuestSession ? 'guest' : 'guest-pending');
+        const identity = isAdminAccount || isRegisteredUser ? 'registered' : 'visitor';
 
-        if (name) name.textContent = user?.displayName || (user?.email ? user.email.split('@')[0] : (hasGuestSession ? (profile.name || 'Guest Student') : 'Guest Student'));
+        if (name) name.textContent = user?.displayName || (user?.email ? user.email.split('@')[0] : 'Visitor');
         if (email) email.textContent = user
             ? (user.email || user.displayName || 'Registered account')
-            : (hasGuestSession ? 'Guest account · Server-side profile' : 'Guest mode · Server session is connecting');
+            : 'Sign in to manage and sync your profile';
         if (status) {
-            status.textContent = isRegisteredUser ? 'Registered account' : (hasGuestSession ? 'Guest account · Server-backed' : 'Guest mode · Server session is connecting');
-            status.className = isRegisteredUser || hasGuestSession
+            status.textContent = isRegisteredUser ? 'Registered account' : 'Not signed in';
+            status.className = isRegisteredUser
                 ? 'inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
                 : 'inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-100';
         }
@@ -2005,7 +2003,7 @@ class MedicalExamApp {
 
         const accountAuthTarget = document.getElementById('account-profile-auth-target');
         if (accountAuthTarget) {
-            accountAuthTarget.innerHTML = (isRegisteredUser || hasGuestSession)
+            accountAuthTarget.innerHTML = isRegisteredUser
                 ? '<button type="button" class="account-auth-button account-auth-logout" onclick="window.handleLogout()"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log out</button>'
                 : '<button type="button" class="account-auth-button account-auth-login" onclick="window.redirectToLogin()"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign in</button>';
         }
@@ -2013,9 +2011,9 @@ class MedicalExamApp {
         matSetAccountDeletionContext_({
             user,
             identity,
-            authReady: Boolean(user || hasGuestSession || this.authStateResolved),
+            authReady: Boolean(user || this.authStateResolved),
             isAdmin: isAdminAccount,
-            guestEligible: identity === 'guest' && hasGuestSession && profileAccountType === 'GUEST'
+            guestEligible: false
         });
 
         // Only show the registered-account delete action after the backend confirms
@@ -3089,7 +3087,7 @@ class MedicalExamApp {
         if(profileLoginTarget) profileLoginTarget.classList.toggle('hidden',isRegisteredProfile);
         const adminBadge=document.getElementById('profile-admin-badge');
         if(adminBadge) adminBadge.classList.toggle('hidden',!(this.authUser&&this.profile?.isAdmin===true));
-        set('profile-email',this.authUser?(this.profile?.email||this.authUser.email||'Signed in'):(hasGuestServerSession?'Guest account · server-side profile active':'Guest mode · Server session is connecting'));
+        set('profile-email',this.authUser?(this.profile?.email||this.authUser.email||'Signed in'):(hasGuestServerSession?'Guest account · server-side profile active':'Sign in to manage and sync your profile'));
         set('profile-seen-count',metric(practiced.size)); set('profile-attempt-count',metric(attempts)); set('profile-best-score',metric(best.toFixed(2))); set('profile-accuracy',metric(accuracyText));
         set('profile-highest-weekly-rp',metric(Math.max(0,Number(this.profile?.highestWeeklyRP)||0).toLocaleString()));
         set('profile-weekly-rp',metric(Math.max(0,Number(this.profile?.weeklyRP ?? this.profile?.weeklyRankPoints)||0).toLocaleString()));
@@ -3303,13 +3301,9 @@ window.updateExamRewardDisplay = function (reward) {
             guestAccountCta.id = 'guest-result-account-cta';
             guestAccountCta.type = 'button';
             guestAccountCta.className = 'mt-3 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2';
-            guestAccountCta.textContent = 'Guest session reconnect করুন';
+            guestAccountCta.textContent = 'Login করে progress sync করুন';
             guestAccountCta.addEventListener('click', () => {
-                if (window.MedVisitorAccess && typeof window.MedVisitorAccess.open === 'function') {
-                    window.MedVisitorAccess.open();
-                } else if (statusEl) {
-                    statusEl.textContent = 'Account options এখনো প্রস্তুত নয়। পেজ reload করে আবার চেষ্টা করুন।';
-                }
+                if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
             });
             panel.appendChild(guestAccountCta);
         }
