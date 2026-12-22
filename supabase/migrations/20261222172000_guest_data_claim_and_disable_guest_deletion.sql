@@ -1,40 +1,63 @@
--- Guest accounts are persistent until they are claimed by a Registered account.
--- Disable all automated/self-service/Admin Guest deletion paths and preserve data.
-
-do $disable_guest_deletion$
+-- Disable only the new seven-day Guest expiry policy.
+-- Preserve the pre-existing 72-hour self-service/Admin Guest deletion workflow.
+do $disable_seven_day_guest_expiry$
 declare v_job record;
 begin
   for v_job in
-    select jobid from cron.job
-    where jobname in ('mat-expire-guest-accounts-seven-days','mat-process-due-guest-deletions')
+    select jobid from cron.job where jobname='mat-expire-guest-accounts-seven-days'
   loop
     perform cron.unschedule(v_job.jobid);
   end loop;
 end;
-$disable_guest_deletion$;
+$disable_seven_day_guest_expiry$;
 
 create or replace function public.mat_process_expired_guest_accounts()
 returns integer language plpgsql security definer set search_path=public,pg_temp
 as $function$ begin return 0; end; $function$;
-
-create or replace function public.mat_process_due_guest_deletions()
-returns integer language plpgsql security definer set search_path=public,pg_temp
-as $function$ begin return 0; end; $function$;
-
 revoke all on function public.mat_process_expired_guest_accounts() from public,anon,authenticated;
 grant execute on function public.mat_process_expired_guest_accounts() to service_role;
+
+CREATE OR REPLACE FUNCTION public.mat_process_due_guest_deletions()
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  v_user record;
+  v_result jsonb;
+  v_processed integer := 0;
+begin
+  for v_user in
+    select user_id
+    from public.mat_students
+    where account_type='GUEST'
+      and guest_deletion_scheduled_at is not null
+      and guest_deletion_scheduled_at <= now()
+    order by guest_deletion_scheduled_at
+    limit 100
+    for update skip locked
+  loop
+    v_result := public.mat_delete_user_operational_data(v_user.user_id);
+    if coalesce((v_result->>'deleted')::boolean,false) then
+      v_processed := v_processed+1;
+    end if;
+  end loop;
+  return v_processed;
+end;
+$function$
+
+
 revoke all on function public.mat_process_due_guest_deletions() from public,anon,authenticated;
 grant execute on function public.mat_process_due_guest_deletions() to service_role;
-
-update public.mat_students
-set guest_deletion_requested_at=null,guest_deletion_scheduled_at=null,
-    guest_deletion_reason=null,updated_at=now()
-where account_type='GUEST';
-
-update public.mat_user_state
-set guest_deletion_requested_at=null,guest_deletion_scheduled_at=null,
-    guest_deletion_reason=null,updated_at=now()
-where account_type='GUEST';
+do $keep_existing_guest_deletion$
+begin
+  if not exists(select 1 from cron.job where jobname='mat-process-due-guest-deletions') then
+    perform cron.schedule('mat-process-due-guest-deletions','*/15 * * * *',
+      'select public.mat_process_due_guest_deletions();');
+  end if;
+end;
+$keep_existing_guest_deletion$;
 
 CREATE OR REPLACE FUNCTION public.mat_claim_guest_account(p_guest_token_hash text, p_registered_user_id text)
  RETURNS jsonb
