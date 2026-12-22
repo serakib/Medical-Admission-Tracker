@@ -379,7 +379,7 @@ assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
-assert.match(worker, /shell-v48/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
+assert.match(worker, /shell-v49/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
 assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
 assert.match(app, /history\.pushState\(\{[\s\S]*matPreparationRoute: true/,
   'App route changes must create browser history entries.');
@@ -438,34 +438,23 @@ assert.match(offline, /app\.bundle\.js\?v=login-origin-20261222-1/, 'Offline app
 
 
 const matApi = read('supabase/functions/mat-api/index.ts');
+const loginHtml = read('login/index.html');
 const guestClaimMigration = read('supabase/migrations/20261222172000_guest_data_claim_and_disable_guest_deletion.sql');
 
-assert.match(globalLeague, /return ensureGuest\(\)/,
-  'Every unauthenticated session must bootstrap a server-backed Guest identity.');
-assert.match(globalLeague, /10000/,
-  'The registered-account invitation must start ten seconds after Guest entry.');
-assert.match(globalLeague, /dismissCount === 1 \? 5 \* 60000 : 8 \* 60000/,
-  'After the first dismissal, the invitation must return in five minutes and then every eight minutes.');
-assert.match(globalLeague, /if \(app\.authUser \|\| !getGuestToken\(\) \|\| readExpiredGuest\(\)\)/,
-  'The Guest invitation must stop once the visitor is authenticated or no longer a valid Guest.');
-assert.match(globalLeague, /data-va-google/,
-  'The Guest invitation must expose the direct Google sign-in action.');
-assert.match(globalLeague, /data-va-later/,
-  'The Guest invitation must allow the student to dismiss it.');
-assert.match(globalLeague, /move your Guest profile, exam history, rewards and progress into your Registered Account automatically/i,
-  'The invitation must explain automatic Guest-to-Registered data transfer.');
-assert.doesNotMatch(globalLeague, /med_sheet_profile_v1_visitor|isAccountFreeVisitor|Visitor mode/,
-  'The legacy local-only Visitor identity must not remain in the active account flow.');
-assert.match(app, /signInWithGooglePopup\(\)/,
-  'The account invitation must use the existing Firebase authentication session.');
-assert.match(app, /signInWithPopup/,
-  'Google sign-in must use Firebase popup authentication.');
-assert.match(matApi, /Guest identity is created automatically on first entry/,
-  'The API must permit automatic Guest creation without a profile form.');
-assert.match(globalLeague, /guestToken: guestToken/,
-  'Guest token must be sent with Registered account bootstrap.');
-assert.match(globalLeague, /response\.guestClaim\.claimed === true/,
-  'The browser must clear Guest credentials only after a successful server-side claim.');
+assert.match(globalLeague, /var GUEST_MODE_ENABLED = false;/,
+  'Guest Mode must be disabled through a reversible feature switch.');
+assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) return null;/,
+  'Unauthenticated startup must not create new Guest identities.');
+assert.match(globalLeague, /Guest Mode সাময়িকভাবে বন্ধ/,
+  'Manual Guest creation must remain disabled.');
+assert.match(matApi, /Guest Mode is temporarily disabled\. New Guest accounts cannot be created\./,
+  'Supabase must reject new Guest account creation.');
+assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) \{ closeVisitorAccess\(\); return; \}/,
+  'Guest access modal must not be mounted while Guest Mode is paused.');
+assert.ok(!loginHtml.includes('signInAnonymously'),
+  'Login portal must not import Firebase anonymous sign-in.');
+assert.match(app, /Guest Mode is paused\. Use the dedicated Registered Login\/Register routes\./,
+  'Authentication buttons must route directly to Registered Login/Register.');
 assert.match(guestClaimMigration, /mat_claim_guest_account/,
   'A reviewed migration must define the Guest-to-Registered transfer transaction.');
 assert.match(guestClaimMigration, /cron\.unschedule/,
