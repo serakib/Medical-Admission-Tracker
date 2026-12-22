@@ -546,6 +546,8 @@ async function loadAdmin(){
       details.open=true;
       details=details.parentElement?details.parentElement.closest('details'):null;
      }
+     const directDetails=target.querySelector(':scope > details');
+     if(directDetails)directDetails.open=true;
      requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'}));
     }
    });
