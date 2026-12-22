@@ -105,20 +105,20 @@
     <main class="auth-main">
       <nav class="top-nav">
         <a class="nav-pill" href="../"><i class="fa-solid fa-house"></i> হোম</a>
-        <button class="nav-link" id="topAuthSwitch" type="button" onclick="switchTab('signup')">ফ্রি অ্যাকাউন্ট</button>
+        <button class="nav-link" id="topAuthSwitch" type="button" onclick="switchTab('login')">লগইন</button>
       </nav>
       <section class="auth-card">
         <div id="alertBox" class="alert-box hidden"><span id="alertMessage"></span><button type="button" onclick="hideAlert()" aria-label="বন্ধ করুন" style="float:right;border:0;background:none;cursor:pointer">×</button></div>
-        <div class="auth-heading"><h1 id="authTitle">আবার স্বাগতম 👋</h1><p id="authSubtitle">প্রস্তুতি যেখানে থেমেছিল, সেখান থেকেই আবার শুরু</p></div>
+        <div class="auth-heading"><h1 id="authTitle">ফ্রি অ্যাকাউন্ট — এক মিনিটে</h1><p id="authSubtitle">ইমেইল দিয়ে অ্যাকাউন্ট খুলুন; মোবাইল নম্বর দেওয়া ঐচ্ছিক 🔒</p></div>
 
-        <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+        <form id="loginForm" class="auth-form hidden" onsubmit="handleLogin(event)">
           <div class="field"><i class="fa-regular fa-envelope field-icon"></i><input type="email" id="loginEmail" required autocomplete="email" placeholder="ইমেইল অথবা ফোন নম্বর" aria-label="ইমেইল"></div>
           <div class="field"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="loginPassword" required autocomplete="current-password" placeholder="পাসওয়ার্ড" aria-label="পাসওয়ার্ড"><button class="eye-btn" type="button" onclick="togglePassword('loginPassword','loginEye')" aria-label="পাসওয়ার্ড দেখুন"><i id="loginEye" class="fa-regular fa-eye"></i></button></div>
           <div class="auth-options"><button type="button" onclick="openForgotPasswordModal()">পাসওয়ার্ড মনে নেই?</button></div>
           <button type="submit" id="loginSubmitBtn" class="primary-btn">লগইন</button>
         </form>
 
-        <form id="signupForm" class="auth-form signup-form hidden" onsubmit="handleSignup(event)">
+        <form id="signupForm" class="auth-form signup-form" onsubmit="handleSignup(event)">
           <div class="field"><i class="fa-regular fa-user field-icon"></i><input type="text" id="suName" required autocomplete="name" placeholder="পূর্ণ নাম" aria-label="পূর্ণ নাম"></div>
           <div class="field"><i class="fa-regular fa-building field-icon"></i><input type="text" id="suCollege" required placeholder="কলেজের নাম" aria-label="কলেজের নাম"></div>
           <div class="signup-grid">
@@ -137,7 +137,7 @@
           <button class="social-btn facebook" type="button" onclick="handleSocialAuth('Facebook')" title="Facebook দিয়ে লগইন"><i class="fa-brands fa-facebook-f"></i></button>
         </div>
         <p class="terms-note">চালিয়ে গেলে Medical Admission Tracker-এর শর্তাবলি ও গোপনীয়তা নীতি মেনে নেওয়া হয়।</p>
-        <p class="switch-note" id="switchNote">নতুন এখানে? <button type="button" onclick="switchTab('signup')">এক মিনিটে ফ্রি অ্যাকাউন্ট →</button></p>
+        <p class="switch-note" id="switchNote">আগে থেকেই অ্যাকাউন্ট আছে? <button type="button" onclick="switchTab('login')">লগইন</button></p>
         <div id="redirectStatus" class="redirect-status hidden"><i class="fa-solid fa-circle-check"></i><h3>লগইন সফল হয়েছে</h3><p>Medical Admission Tracker-এ ফিরিয়ে নেওয়া হচ্ছে…</p></div>
       </section>
     </main>
@@ -213,26 +213,7 @@
             window.setAuthView(tab);
         };
 
-        // Student details are collected in the Medical app and transferred here.
-        // Both GitHub Pages projects share the serakib.github.io origin.
-        (function hydrateMedicalRegistration() {
-            let pending = null;
-            try { pending = JSON.parse(localStorage.getItem('med_pending_registration_v1') || 'null'); }
-            catch (error) { console.warn('Pending Medical profile could not be read:', error); }
-            const params = new URLSearchParams(window.location.search);
-            const isRegisterRoute = /\/register\/?$/.test(window.location.pathname);
-            if (pending && typeof pending === 'object') {
-                const name = document.getElementById('suName');
-                const college = document.getElementById('suCollege');
-                const batch = document.getElementById('suClass');
-                if (name) name.value = String(pending.name || '');
-                if (college) college.value = String(pending.college || '');
-                if (batch) batch.value = String(pending.batch || '');
-            }
-            if (isRegisterRoute) window.setAuthView('signup');
-            else if (params.get('mode') === 'signup' || pending) window.switchTab('signup');
-            else window.setAuthView('login');
-        })();
+
 
         window.togglePassword = function(inputId, iconId) {
             const input = document.getElementById(inputId);
@@ -384,6 +365,29 @@
                 showAlert(`Password reset request processed for ${val}`, 'success');
             }
         };
+
+
+        // Initialize the route only after every auth helper has been registered.
+        // Student details are collected in the Medical app and transferred here.
+        // Both GitHub Pages projects share the serakib.github.io origin.
+        (function hydrateMedicalRegistration() {
+            let pending = null;
+            try { pending = JSON.parse(localStorage.getItem('med_pending_registration_v1') || 'null'); }
+            catch (error) { console.warn('Pending Medical profile could not be read:', error); }
+            const params = new URLSearchParams(window.location.search);
+            const isRegisterRoute = /\/register\/?$/.test(window.location.pathname);
+            if (pending && typeof pending === 'object') {
+                const name = document.getElementById('suName');
+                const college = document.getElementById('suCollege');
+                const batch = document.getElementById('suClass');
+                if (name) name.value = String(pending.name || '');
+                if (college) college.value = String(pending.college || '');
+                if (batch) batch.value = String(pending.batch || '');
+            }
+            if (isRegisterRoute) window.setAuthView('signup');
+            else if (params.get('mode') === 'signup' || pending) window.switchTab('signup');
+            else window.setAuthView('login');
+        })();
     </script>
 \n<script defer src="../js/core/brand-content.js?v=brand-20261222-1"></script>
 <script defer src="../js/core/top-progress-loader.js?v=top-progress-20261222-1"></script>\n</body>
