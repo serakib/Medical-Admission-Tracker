@@ -280,7 +280,7 @@
       return 'Supabase Friends service এখনও এই account-এর জন্য সাড়া দেয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।';
     }
     if (/authentication required|token|guest session expired|invalid guest/i.test(message)) {
-      return 'Friend session verify হয়নি। পেজ refresh করুন; guest session আবার তৈরি না হলে নতুন guest session চালু করুন।';
+      return 'Friend session verify হয়নি। পেজ refresh করুন; Registered Account দিয়ে Login করুন।';
     }
     if (/pending|already your friend|request already|request পাওয়া|ইতিমধ্যে পাঠানো হয়েছে/i.test(message)) return message;
     if (/failed to fetch|networkerror|load failed|cors|redirect|network/i.test(message)) {
@@ -297,22 +297,17 @@
     }
     return 'Friends sync ব্যর্থ হয়েছে। Browser console-এ [Friends] error দেখুন।';
   };
-  const canManageFriends = () => {
-    if (!userId()) return false;
-    if (app.authUser && typeof app.authUser.getIdToken === 'function') return true;
-    return !!guestToken();
-  };
+  const canManageFriends = () => Boolean(app.authUser && typeof app.authUser.getIdToken === 'function');
 
   async function friendApi(action, fields = {}) {
-    if (!canManageFriends()) throw new Error('Guest session প্রস্তুত হচ্ছে। একটু পর আবার চেষ্টা করুন।');
+    if (!canManageFriends()) throw new Error('Friend features-এর জন্য Registered Account দিয়ে Login করুন।');
     const endpoint = String(window.MED_SUPABASE_API_URL || window.MED_LEADERBOARD_API_URL || '').trim();
     if (!endpoint) throw new Error('Supabase API URL is not configured.');
     const credentials = {};
     if (app.authUser && typeof app.authUser.getIdToken === 'function') {
       credentials.idToken = await app.authUser.getIdToken();
     } else {
-      credentials.guestToken = guestToken();
-      if (!credentials.guestToken) throw new Error('Guest session token পাওয়া যায়নি। পেজ refresh করে আবার চেষ্টা করুন।');
+      throw new Error('Friend features-এর জন্য Registered Account দিয়ে Login করুন।');
     }
     const response = await fetch(endpoint, {
       method: 'POST',
