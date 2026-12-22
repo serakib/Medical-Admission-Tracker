@@ -296,8 +296,8 @@ assert.ok(profileUi.includes('mat-role-name-badge mat-role-admin'), 'Public prof
 
 const loginPage = read('login/index.html');
 const registerPage = read('register/index.html');
-assert.ok(app.includes('new URL("./login/", document.baseURI).href'),
-  'Main MAT sign-in must open the dedicated login page under the current app base path.');
+assert.ok(app.includes('href="./login/"') && app.includes('requireRegisteredAccess'),
+  'Main MAT sign-in must open a login CTA inside the restricted-feature modal.');
 assert.ok(app.includes('new URL("./register/", document.baseURI).href'),
   'Main MAT registration must open the dedicated register page under the current app base path.');
 assert.ok(html.includes('href="./login/"') && html.includes('href="./register/"'),
