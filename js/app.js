@@ -823,14 +823,7 @@ class MedicalExamApp {
 
     getLocalIdentityKey() {
         const registeredId = String(this.authUser?.uid || '').trim();
-        if (registeredId) return registeredId;
-        try {
-            const guestToken = String(localStorage.getItem('med_sheet_guest_token_v1') || '').trim();
-            const guestId = String(localStorage.getItem('med_sheet_guest_id_v1') || '').trim();
-            const guestExpired = !!localStorage.getItem('med_guest_session_expired_v1');
-            if (guestToken && guestId && !guestExpired) return guestId;
-        } catch (_) {}
-        return 'guest-pending';
+        return registeredId || 'guest-pending';
     }
 
     getScopedLocalStorageKey(prefix) {
