@@ -145,7 +145,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     return safeText(profile.name || profile.displayName ||
       (app.authUser && app.authUser.displayName) ||
       (app.authUser && app.authUser.email ? app.authUser.email.split('@')[0] : '') ||
-      (currentProfile && currentProfile.name) || 'Guest Student', 80);
+      (currentProfile && currentProfile.name) || 'Visitor', 80);
   }
   function profileCollege() { return safeText((app.profile && app.profile.college) || (currentProfile && currentProfile.college) || '', 120); }
   function profileBatch() {
@@ -1319,6 +1319,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
   function normalizeRows(rows) {
     var seen = {};
     return sortRows((Array.isArray(rows) ? rows : []).map(normalizeEntry)).filter(function (row) {
+      if (String(row.accountType || '').toUpperCase() === 'GUEST' || /^guest_/i.test(String(row.userId || row.uid || ''))) return false;
       var key = String(row.userId || row.name).toLowerCase();
       if (!key || seen[key]) return false;
       seen[key] = true;
@@ -2644,9 +2645,9 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     else if (leaderboardManualRefreshActive) setLeaderboardRefreshBusy(false, false);
     ensureUI();
     var periodForRequest = selectedPeriod;
-    if (periodForRequest === 'friends' && (!app.authStateResolved || (!app.authUser && (!getGuestToken() || readExpiredGuest())))) {
+    if (periodForRequest === 'friends' && (!app.authStateResolved || !app.authUser)) {
       renderRows([]);
-      setStatus('Guest session প্রস্তুত হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।', false);
+      setStatus('Friends leaderboard-এর জন্য Registered Account দিয়ে Login করুন।', false);
       setLeaderboardRefreshBusy(false);
       setBackgroundSyncIndicator(false, false);
       return;
