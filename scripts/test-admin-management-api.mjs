@@ -55,13 +55,18 @@ for (const action of [
 
 assert.match(edge, /apiVersion: "2026\.12\.22\.01"/, 'Health response must identify the current Edge API version.');
 
-assert.match(edge, /Guest account deletion management is permanently disabled/,
-  'Guest deletion Admin actions must be rejected permanently.');
-assert.match(edge, /Guest account deletion is permanently disabled/,
-  'Guest self-service deletion must be rejected permanently.');
-assert.match(ui, /section\.classList\.add\('hidden'\);\s*return;/,
-  'Retired Guest deletion Admin workspace must remain hidden.');
-assert.doesNotMatch(ui, /label:'Guest Deletion'/,
-  'Guest deletion must not appear in Admin quick navigation.');
+const guestActions = [
+  'adminListGuestDeletionTargets','adminCreateGuestDeletionRequest','adminListGuestDeletionRequests',
+  'adminResolveGuestDeletionRequest','adminExtendGuestDeletion','adminCancelGuestDeletion',
+  'adminListGuestDeletionAudit','adminDeleteGuestDeletionAudit'
+];
+const guestBlock = edge.match(/const guestAdminActions = \[([\s\S]*?)\];/);
+assert.ok(guestBlock, 'Guest deletion Admin API allowlist is required.');
+for (const action of guestActions) {
+  assert.ok(guestBlock[1].includes('"' + action + '"'), 'Missing Guest deletion Admin action: ' + action);
+  assert.ok(ui.includes("api('" + action + "'"), 'Guest deletion UI action has no matching API call: ' + action);
+}
+const guestAuth = edge.slice(edge.indexOf('const guestAdminActions = ['), edge.indexOf('// Never proxy website traffic to Apps Script.'));
+assert.match(guestAuth, /const superOnly = new Set\([\s\S]*?adminResolveGuestDeletionRequest[\s\S]*?adminExtendGuestDeletion[\s\S]*?adminCancelGuestDeletion[\s\S]*?const actor = await requireAdmin\(payload, superOnly\.has\(action\)\)/);
 
 console.log('MAT Admin API regression tests passed: frontend/backend action parity, verified registered identity, server-side role checks and Super Admin-only controls.');
