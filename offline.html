@@ -1211,7 +1211,6 @@ function syncSidebarUserProfile(){
   var user=app.authUser||null;
   syncSidebarAuthButton(user);
   var profile=app.profile||{};
-  var hasGuest=!!(function(){try{return localStorage.getItem('med_sheet_guest_token_v1')&&!localStorage.getItem('med_guest_session_expired_v1');}catch(_){return ''}})();
   var guestPending=!user;
   if(guestPending){
     if(nameEl){nameEl.textContent='Visitor';nameEl.style.color='';}
@@ -1573,7 +1572,7 @@ function toggleAppSidebarCollapse(){
                     <div><span class="eyebrow text-red-600 dark:text-red-300">Account actions</span><h3 id="account-danger-zone-title" class="text-red-700 dark:text-red-300">Danger Zone</h3></div>
                     <i class="fa-solid fa-triangle-exclamation text-red-600 dark:text-red-300" aria-hidden="true"></i>
                 </div>
-                <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification. Guest account deletion is a separate request that stays pending for 72 hours and can be cancelled during that period.</p>
+                <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification and confirmation.</p>
             <article id="account-logout-card" class="account-action-card hidden border border-red-200 dark:border-red-900/70">
                 <span class="account-action-icon text-red-600 dark:text-red-300"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
                 <div class="flex-1 min-w-0"><h3 class="text-red-700 dark:text-red-300">Log out</h3><p>Safely sign out of this account. Your account and saved data will not be deleted.</p></div>
