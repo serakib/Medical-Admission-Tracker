@@ -575,57 +575,7 @@ Deno.serve(async (request: Request) => {
     }
 
     if (action === "requestGuestDeletion" || action === "cancelGuestDeletion") {
-      const user = await authenticate(payload);
-      if (user.account_type !== "GUEST") throw new Error("This flow is only for Guest accounts.");
-      const now = new Date();
-      const existingDeadline = user.guest_deletion_scheduled_at ? Date.parse(user.guest_deletion_scheduled_at) : 0;
-      if (action === "requestGuestDeletion") {
-        if (Number.isFinite(existingDeadline) && existingDeadline > now.getTime()) {
-          return json({success:true,pending:true,requestedAt:user.guest_deletion_requested_at || null,
-            scheduledAt:user.guest_deletion_scheduled_at,user:publicProfile(user)},200,origin);
-        }
-        const requestedAt = now.toISOString();
-        const scheduledAt = new Date(now.getTime()+72*60*60*1000).toISOString();
-        const {data:saved,error:updateError} = await supabase.from("mat_students").update({
-          guest_deletion_requested_at:requestedAt,guest_deletion_scheduled_at:scheduledAt,
-          guest_deletion_reason:"",last_seen_at:requestedAt,updated_at:requestedAt
-        }).eq("user_id",user.user_id).select("*").single();
-        if (updateError) throw updateError;
-        const requestId = crypto.randomUUID();
-        const {error:requestError} = await supabase.from("mat_guest_deletion_requests").insert({
-          request_id:requestId,target_user_id:user.user_id,status:"PENDING",requested_by:user.user_id,
-          requested_at:requestedAt,reason:"",scheduled_at:scheduledAt,metadata:{source:"self-service"}
-        });
-        if (requestError) throw requestError;
-        const {error:auditError} = await supabase.from("mat_guest_deletion_audit").insert({
-          event_id:"evt_"+crypto.randomUUID(),target_user_id:user.user_id,event:"SELF_DELETION_REQUESTED",
-          actor_email:user.email || null,actor_role:"GUEST",event_at:requestedAt,
-          previous_deadline:user.guest_deletion_scheduled_at || null,new_deadline:scheduledAt,
-          notes:"Guest initiated deletion",metadata:{requestId}
-        });
-        if (auditError) throw auditError;
-        return json({success:true,pending:true,requestedAt,scheduledAt,user:publicProfile(saved)},200,origin);
-      }
-      if (!Number.isFinite(existingDeadline) || !user.guest_deletion_scheduled_at || existingDeadline <= now.getTime()) {
-        throw new Error("The deletion window has ended or no deletion is pending.");
-      }
-      const {data:saved,error:updateError} = await supabase.from("mat_students").update({
-        guest_deletion_requested_at:null,guest_deletion_scheduled_at:null,guest_deletion_reason:"",
-        last_seen_at:now.toISOString(),updated_at:now.toISOString()
-      }).eq("user_id",user.user_id).select("*").single();
-      if (updateError) throw updateError;
-      const {error:requestError} = await supabase.from("mat_guest_deletion_requests").update({
-        status:"CANCELLED",updated_at:now.toISOString()
-      }).eq("target_user_id",user.user_id).eq("status","PENDING");
-      if (requestError) throw requestError;
-      const {error:auditError} = await supabase.from("mat_guest_deletion_audit").insert({
-        event_id:"evt_"+crypto.randomUUID(),target_user_id:user.user_id,event:"SELF_DELETION_CANCELLED",
-        actor_email:user.email || null,actor_role:"GUEST",event_at:now.toISOString(),
-        previous_deadline:user.guest_deletion_scheduled_at,new_deadline:null,
-        notes:"Guest cancelled own deletion",metadata:{}
-      });
-      if (auditError) throw auditError;
-      return json({success:true,pending:false,user:publicProfile(saved)},200,origin);
+      return json({ success:false, error:"Guest account deletion is permanently disabled. Guest data transfers to a Registered account when you sign in." }, 410, origin);
     }
 
     if (action === "deleteAccount") {
