@@ -41,6 +41,8 @@ const studentGuide = read('student-guide.html');
 
 assert.doesNotMatch(activityNotifications, /IMPORTANT GUEST ANNOUNCEMENT|গেস্ট অ্যাকাউন্ট মুছে ফেলার নিয়ম|Guest account policy announcement/i,
   'The live notification center must not expose archived Guest policy content.');
+assert.match(activityNotifications, /const count = signedIn \? unreadCount\(\) : 0;/,
+  'Logged-out visitors must not receive a phantom Guest announcement badge.');
 assert.match(activityNotifications, /function signedOutNotificationState\(\)/,
   'Logged-out visitors must see a neutral sign-in message, not Guest content.');
 assert.doesNotMatch(studentGuide, /Guest|Visitor mode/i,
