@@ -101,7 +101,7 @@ Medical Admission Pro হলো বাংলাদেশের HSC একাদ�
 - নিজের Answer, Correct Answer এবং available বাংলা Explanation review করো।
 
 ### 👤 8. Student Profile
-- Guest Account দিয়ে শুরু করার সুবিধা।
+- Visitor হিসেবে public study content দেখা যায়; account-based progress sync-এর জন্য Registered Account ব্যবহার করো।
 - Registered Account-এর জন্য Login ও Sign Up।
 - নিজের Profile information দেখো ও available তথ্য update করো।
 - Exam attempts, Best Score ও Average Accuracy দেখো।
