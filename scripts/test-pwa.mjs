@@ -53,6 +53,19 @@ for (const [label, source] of [['main', html], ['offline', offline], ['404', fal
 assert.doesNotMatch(promoCodeSystem, /label:'Guest Deletion'/,
   'The live Admin navigation must not expose Guest deletion management.');
 
+assert.doesNotMatch(legal, /Guest|guest token/i,
+  'The public Legal page must describe the current Registered-only account experience.');
+assert.doesNotMatch(promoCodeSystem, /Guest বা Registered Account প্রয়োজন|Guest Account তৈরি করুন/i,
+  'Public Promo UI must not mention Guest accounts.');
+for (const [label, source] of [['main', html], ['offline', offline], ['404', fallback404]]) {
+  assert.doesNotMatch(source, /guest-deletion-countdown|Delete Guest Account|Delete Guest account|Guest account deletion is a separate request/i,
+    label + ' shell must not expose Guest deletion UI or policy.');
+  assert.doesNotMatch(source, /guest-two-mode/i,
+    label + ' shell must not retain Guest-branded cache-busting labels.');
+}
+assert.match(worker, /shell-v53/,
+  'The PWA shell cache must be bumped so previously cached Guest announcement content is discarded.');
+
 assert.equal(manifest.display, 'standalone');
 assert.equal(manifest.start_url, './index.html');
 assert.equal(manifest.scope, './');
