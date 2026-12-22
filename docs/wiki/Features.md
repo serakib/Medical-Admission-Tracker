@@ -49,6 +49,6 @@ Friend-request event write handler আছে; notification-center presentation, 
 
 ## Features not yet fully migrated
 
-PB conversion/settlement, account/Guest deletion, Promo redemption/admin management এবং full notification/scheduled processing এখনও সম্পূর্ণ Supabase-এ migrate/verified হয়নি। Unsupported action HTTP 501 `FEATURE_NOT_MIGRATED` দিতে পারে।
+PB conversion/settlement, Promo redemption/admin management এবং full notification/scheduled processing এখনও সম্পূর্ণ Supabase-এ migrate/verified হয়নি। Guest deletion system permanently disabled; Guest data Registered Account-এ sign-in করলে transfer হয়। Unsupported action HTTP 501 `FEATURE_NOT_MIGRATED` দিতে পারে।
 
 Exact technical status: [Backend action inventory](../backend-action-migration-inventory.md)।
