@@ -28,6 +28,7 @@ const tools = read('js/features/system-tools.js');
 const scrollReveal = read('js/features/scroll-reveal.js');
 const styles = read('css/style.css');
 const globalLeague = read('js/integrations/global-league-system.js');
+const leaderboardExperience = read('js/integrations/leaderboard-experience.js');
 const profileUi = read('js/integrations/leaderboard-experience.js');
 const promoUi = read('js/features/promo-code-system.js');
 const studentAi = read('js/features/student-ai.js');
@@ -443,6 +444,14 @@ const guestClaimMigration = read('supabase/migrations/20261222172000_guest_data_
 
 assert.doesNotMatch(html, /Guest Mode · Syncing session|Guest mode • Your progress is saved on this device|>Guest Student</,
   'The public UI must not advertise Guest Mode while it is paused.');
+assert.match(app, /Sign in to manage and sync your profile/,
+  'Visitors must see registered-account sign-in copy instead of Guest account status.');
+assert.match(leaderboardExperience, /Friend features-এর জন্য Registered Account দিয়ে Login করুন/,
+  'Friend features must require a Registered Account.');
+assert.ok(globalLeague.includes("row.accountType || ''") && globalLeague.includes("guest_/i"),
+  'Guest profiles must be excluded from the public leaderboard.');
+assert.ok(!read('student-guide.html').includes('Guest হিসেবে Question Bank'),
+  'Student Guide must not advertise Guest Mode.');
 assert.match(globalLeague, /var GUEST_MODE_ENABLED = false;/,
   'Guest Mode must be disabled through a reversible feature switch.');
 assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) return null;/,
