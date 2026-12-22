@@ -123,7 +123,7 @@ assert.match(worker, /const isOfflineDocument = requestedUrl\.pathname === new U
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v51/);
+assert.match(worker, /shell-v52/);
 assert.match(html, /integrated-features\.js\?v=guest-mode-paused-20261222-1/);
 assert.match(offline, /integrated-features\.js\?v=guest-mode-paused-20261222-1/);
 assert.match(fallback404, /integrated-features\.js\?v=guest-mode-paused-20261222-1/);
@@ -325,7 +325,7 @@ assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)') &&
   registerPage.includes('setPersistence(auth, browserLocalPersistence)'),
   'Both auth pages must explicitly use Firebase LOCAL persistence.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v51'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v52'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.ok(app.includes("this.setPreparationRoute(route, 'question-bank', item.id)"),
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -384,7 +384,7 @@ assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
-assert.match(worker, /shell-v51/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
+assert.match(worker, /shell-v52/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
 assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
 assert.match(app, /history\.pushState\(\{[\s\S]*matPreparationRoute: true/,
   'App route changes must create browser history entries.');
@@ -398,7 +398,7 @@ assert.match(html, /window\.history\.pushState[\s\S]*matHeaderMenu/,
   'Top-level menu clicks must create browser history entries so Back restores the previous URL.');
 assert.match(html, /window\.addEventListener\('popstate'/,
   'Top-level menus must restore or close when browser history changes.');
-assert.match(worker, /shell-v51/, 'The silent route/history update must use a fresh PWA shell cache.');
+assert.match(worker, /shell-v52/, 'The silent route/history update must use a fresh PWA shell cache.');
 assert.ok(redirects.includes('/exams/previous-year-questions/* / 200'),
   'Nested previous-year routes must resolve directly.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
