@@ -49,7 +49,7 @@
   const userId = () => {
     if (typeof app.getLocalIdentityKey === 'function') {
       const identity = String(app.getLocalIdentityKey() || '');
-      return identity === 'visitor' ? '' : identity;
+      return identity === 'guest-pending' ? '' : identity;
     }
     if (app.authUser?.uid) return String(app.authUser.uid);
     try {
