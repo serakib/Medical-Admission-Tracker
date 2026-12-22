@@ -53,7 +53,7 @@ async function credentials(action){
  if(window.MedVisitorAccess&&typeof window.MedVisitorAccess.open==='function'){
   window.MedVisitorAccess.open();
  }
- throw new Error('Promo Code redeem করতে Guest Account তৈরি করুন অথবা Registered Account-এ Login করুন।');
+ throw new Error('Promo Code redeem করতে Registered Account দিয়ে Login করুন।');
 }
 const REQUEST_TIMEOUT_MS=30000;
 async function api(action,fields){
@@ -522,7 +522,6 @@ async function loadAdmin(){
    {id:'mat-admin-members',label:'Admin Members',group:'Admin Team',keywords:'admins roles remove members'},
    {id:'mat-admin-add-form',label:'Add Admin',group:'Admin Team',keywords:'invite add email admin'},
    {id:'mat-admin-unlimited-toggle',label:'Admin Code',group:'Admin Team',keywords:'unlimited admin only code'},
-   {id:'mat-admin-guest-deletion',label:'Guest Deletion',group:'Account Safety',keywords:'guest account delete approval pending schedule'}
   ];
   if(!nav){
    nav=document.createElement('nav');
@@ -643,210 +642,7 @@ async function loadAdmin(){
  box.querySelectorAll('[data-suspend]').forEach(button=>button.onclick=async()=>{const email=button.dataset.suspend,raw=prompt('কত সময়ের জন্য suspend করবেন? উদাহরণ: 2h 30m, 45m, 1d 4h');if(raw===null)return;const parts=String(raw).trim().match(/(\d+(?:\.\d+)?)\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes)/gi);if(!parts||parts.join('').replace(/\s/g,'').toLowerCase()!==String(raw).replace(/[\s,]+/g,'').toLowerCase()){alert('সময় লিখুন যেমন: 2h 30m বা 1d 4h।');return;}let minutes=0;for(const part of parts){const match=part.trim().match(/^(\d+(?:\.\d+)?)\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes)$/i),unit=match[2].toLowerCase();minutes+=Number(match[1])*(unit[0]==='d'?1440:unit[0]==='h'?60:1);}minutes=Math.round(minutes);if(!Number.isSafeInteger(minutes)||minutes<1||minutes>525600){alert('কমপক্ষে ১ মিনিট এবং সর্বোচ্চ ৩৬৫ দিনের suspension দিন।');return;}if(!confirm(email+'-কে '+raw+' সময়ের জন্য suspend করবেন? সময় শেষ হলে access স্বয়ংক্রিয়ভাবে ফিরে আসবে।'))return;button.disabled=true;button.textContent='Suspending…';try{await api('adminSuspendMember',{email,durationMinutes:minutes});await loadAdmin();}catch(error){$('mat-admin-message').textContent=error.message;button.disabled=false;button.textContent='Suspend Temporarily';}});
  box.querySelectorAll('[data-reactivate]').forEach(button=>button.onclick=async()=>{const email=button.dataset.reactivate;if(!confirm(email+'-এর Admin access এখনই reactivate করবেন?'))return;button.disabled=true;button.textContent='Reactivating…';try{await api('adminReactivateMember',{email});await loadAdmin();}catch(error){$('mat-admin-message').textContent=error.message;button.disabled=false;button.textContent='Reactivate';}});
 
- // Guest deletion is a two-person control: any Admin may request; only Super Admin may decide.
- let section = $('mat-admin-guest-deletion');
- if (!section) {
-  section = document.createElement('section');
-  section.id = 'mat-admin-guest-deletion';
-  section.className = 'rounded-2xl border border-amber-200 dark:border-amber-900 p-4 space-y-3';
-  const adminMembersDetails=$('mat-admin-members-details');
-  (adminMembersDetails&&adminMembersDetails.parentNode?adminMembersDetails.parentNode:box.parentNode).insertBefore(section,adminMembersDetails?adminMembersDetails.nextSibling:box.nextSibling);
- }
- try {
-  const guestData = await api('adminListGuestDeletionTargets');
-  const openGuestAdminProfile = function(userId, profileRows){
-   const id=String(userId||'').trim();
-   const rows=Array.isArray(profileRows)?profileRows:[];
-   const row=rows.find(item=>String(item&&(
-    item.userId||item.uid||item.playerId||item.profile&&item.profile.userId
-   )||'').trim()===id);
-   if(!id){$('mat-guest-delete-status').textContent='Guest account ID পাওয়া যায়নি।';return;}
-   if(!window.MedStudentProfile||typeof window.MedStudentProfile.open!=='function'){
-    $('mat-guest-delete-status').textContent='Global Profile এখনো load হয়নি। Page refresh করে আবার চেষ্টা করুন।';return;
-   }
-   // Preserve the current Admin Workspace selection and viewport before
-   // temporarily switching to the shared student profile view.
-   const adminNav=document.getElementById('mat-admin-quick-nav');
-   const activeAdminLink=adminNav&&adminNav.querySelector('[data-admin-jump][aria-current="location"]');
-   window.__matAdminReturnState={
-    scrollY:window.scrollY||window.pageYOffset||0,
-    activeSectionId:activeAdminLink?activeAdminLink.getAttribute('data-admin-jump'):'',
-    navSearch:adminNav&&adminNav.querySelector('#mat-admin-nav-search')?adminNav.querySelector('#mat-admin-nav-search').value:''
-   };
-   // The admin workspace is a full-screen overlay. Hide it before opening the
-   // shared student profile view, otherwise the profile opens underneath it.
-   const dashboard=$('mat-admin-dashboard');
-   if(dashboard)dashboard.classList.add('hidden');
-   const source=row&&row.profile&&typeof row.profile==='object'?row.profile:(row||{});
-   const profile=Object.assign({},source,{
-    userId:id,uid:id,accountType:'GUEST',
-    name:source.name||row&&row.name||'Guest Student'
-   });
-   // Add a clear return path because the admin dashboard is temporarily hidden
-   // while the shared student profile view is displayed.
-   const profileView=$('view-student-profile');
-   if(profileView&&!$('mat-back-to-guest-admin')){
-    const back=document.createElement('button');
-    back.type='button';
-    back.id='mat-back-to-guest-admin';
-    back.className='mb-3 inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm font-bold text-slate-700 dark:text-slate-100 shadow-sm hover:border-rose-400';
-    back.textContent='← Back to Admin Panel · Guest Account Deletion';
-    back.addEventListener('click',function(){
-     const admin=$('mat-admin-dashboard');
-     if(admin)admin.classList.remove('hidden');
-     const state=window.__matAdminReturnState||{};
-     const nav=document.getElementById('mat-admin-quick-nav');
-     const search=nav&&nav.querySelector('#mat-admin-nav-search');
-     if(search&&typeof state.navSearch==='string'){
-      search.value=state.navSearch;
-      search.dispatchEvent(new Event('input',{bubbles:true}));
-     }
-     if(nav){
-      nav.querySelectorAll('[data-admin-jump]').forEach(link=>{
-       const active=!!state.activeSectionId&&link.getAttribute('data-admin-jump')===state.activeSectionId;
-       link.classList.toggle('border-rose-500',active);
-       link.classList.toggle('bg-rose-50',active);
-       link.classList.toggle('text-rose-700',active);
-       link.classList.toggle('dark:bg-rose-950/30',active);
-       link.setAttribute('aria-current',active?'location':'false');
-      });
-     }
-     requestAnimationFrame(()=>window.scrollTo({top:Number.isFinite(Number(state.scrollY))?Number(state.scrollY):0,behavior:'auto'}));
-    });
-    profileView.insertBefore(back,profileView.firstChild);
-   }
-   try{
-    window.MedStudentProfile.open(profile);
-   }catch(error){
-    if(dashboard)dashboard.classList.remove('hidden');
-    $('mat-guest-delete-status').textContent='Profile খোলা যায়নি: '+(error&&error.message||'Unknown error');
-   }
-  };
-  section.innerHTML = '<details open><summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 font-bold text-sm text-gray-900 dark:text-white">Guest Account Deletion <span class="text-xs font-normal text-gray-500">Expand / Collapse</span></summary><div class="pt-3"><p class="text-xs text-gray-500 mb-3">Admin request করতে পারবে; deletion কার্যকর হবে শুধু Super Admin approval-এর পর। User countdown-এর পাশেই আপনার দেওয়া কারণ দেখতে পাবে।</p><div class="flex flex-col sm:flex-row gap-2"><select id="mat-guest-delete-target" class="min-w-0 flex-1 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"><option value="">Select Guest account</option>'+guestData.guests.filter(g=>!g.deletionPending).map(g=>'<option value="'+esc(g.userId)+'">'+esc(g.name||'Guest Student')+' · '+esc(g.userId)+'</option>').join('')+'</select><button type="button" id="mat-guest-delete-view-profile" disabled class="rounded-xl border border-sky-400 px-4 py-2 text-sm font-bold text-sky-700 disabled:opacity-40">View Profile</button><button id="mat-guest-delete-request" class="rounded-xl bg-amber-600 px-4 py-2 text-sm font-bold text-white">Request deletion</button></div><label for="mat-guest-delete-reason" class="block text-xs font-semibold">Reason shown to the user (required)</label><textarea id="mat-guest-delete-reason" maxlength="500" rows="3" required placeholder="কেন account deletion request করা হচ্ছে তা স্পষ্টভাবে লিখুন…" class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"></textarea><p class="text-xs text-gray-500">৫–৫০০ অক্ষর। Super Admin approve করলে countdown-এর পাশেই user এটি দেখতে পাবে।</p><p id="mat-guest-delete-status" class="text-xs text-gray-500"></p>'+(members.canManage?'<details class="border-t border-amber-200 dark:border-amber-900 pt-3"><summary class="cursor-pointer font-bold text-sm">Pending Super Admin approvals</summary><div id="mat-guest-delete-requests" class="mt-2 space-y-2 text-sm">Loading…</div></details>':'');
-  const guestTargetSelect=$('mat-guest-delete-target'),guestProfileButton=$('mat-guest-delete-view-profile');
-  guestTargetSelect.onchange=function(){guestProfileButton.disabled=!this.value;};
-  guestProfileButton.onclick=function(){if(guestTargetSelect.value)openGuestAdminProfile(guestTargetSelect.value,guestData.guests);};
-  $('mat-guest-delete-request').onclick = async function(){
-   const userId=$('mat-guest-delete-target').value,reason=$('mat-guest-delete-reason').value.trim(),button=this,status=$('mat-guest-delete-status');
-   if(!userId){status.textContent='আগে Guest account select করুন।';return;}
-   if(reason.length<5||reason.length>500){status.textContent='কারণ ৫–৫০০ অক্ষরের মধ্যে লিখুন।';$('mat-guest-delete-reason').focus();return;}
-   if(!confirm('এই Guest account deletion-এর জন্য Super Admin approval request করবেন?'))return;
-   const previousButtonContent=button.innerHTML;
-   button.disabled=true;
-   button.innerHTML='Requesting deletion<span class="mat-request-loading-dots" aria-label="Loading"><i>.</i><i>.</i><i>.</i></span>';
-   status.textContent='Request submitting…';
-   if(!document.getElementById('mat-request-loading-dots-style')){
-    const loadingStyle=document.createElement('style');
-    loadingStyle.id='mat-request-loading-dots-style';
-    loadingStyle.textContent='@keyframes matRequestDotPulse{0%,65%,100%{opacity:.2;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}.mat-request-loading-dots{display:inline-flex;gap:1px;margin-left:2px}.mat-request-loading-dots i{font-style:normal;animation:matRequestDotPulse 1s infinite}.mat-request-loading-dots i:nth-child(2){animation-delay:.15s}.mat-request-loading-dots i:nth-child(3){animation-delay:.3s}';
-    document.head.appendChild(loadingStyle);
-   }
-   try{const result=await api('adminCreateGuestDeletionRequest',{userId,reason});if(!result||result.success!==true||result.verified!==true)throw new Error('Backend request save verify করেনি। Supabase Admin API migration status পরীক্ষা করুন।');$('mat-guest-delete-target').value='';$('mat-guest-delete-reason').value='';if(members.canManage){await loadAdmin();const refreshedStatus=$('mat-guest-delete-status');if(refreshedStatus)refreshedStatus.textContent='কারণসহ request Pending Approval queue-তে save ও verify হয়েছে।';}else{status.textContent='কারণসহ request Pending Approval queue-তে save ও verify হয়েছে।';}}
-   catch(error){status.textContent=error.message||'Request failed.';}
-   finally{button.disabled=false;button.innerHTML=previousButtonContent;}
-  };
-  if(members.canManage){
-   try{
-    const pending=await api('adminListGuestDeletionRequests'),host=$('mat-guest-delete-requests');
-    host.innerHTML=pending.requests.length?pending.requests.map(req=>'<div class="rounded-xl border border-gray-200 dark:border-gray-700 p-3"><p class="font-semibold break-all">'+esc(req.name||'Guest Student')+'</p><p class="text-xs text-gray-500">'+esc(req.userId)+'</p><p class="text-xs text-gray-500 mt-1">Requested by '+esc(req.requestedBy)+' · '+esc(req.requestedAt)+'</p><p class="mt-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 p-2 text-xs">Reason: '+esc(req.reason||'No reason supplied')+'</p><div class="flex flex-wrap gap-2 mt-2"><button type="button" data-guest-profile="'+esc(req.userId)+'" class="rounded-lg border border-sky-400 px-3 py-1.5 text-xs font-bold text-sky-700">View Profile</button><button data-guest-approve="'+esc(req.requestId)+'" class="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white">Approve deletion</button><button data-guest-reject="'+esc(req.requestId)+'" class="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-xs font-bold">Reject</button></div></div>').join(''):'No pending requests.';
-    host.querySelectorAll('[data-guest-profile]').forEach(button=>button.onclick=()=>openGuestAdminProfile(button.getAttribute('data-guest-profile'),pending.requests.map(req=>req.profile).filter(Boolean)));
-    host.querySelectorAll('[data-guest-approve],[data-guest-reject]').forEach(button=>button.onclick=async()=>{
-     const approve=button.hasAttribute('data-guest-approve'),requestId=button.getAttribute(approve?'data-guest-approve':'data-guest-reject');
-     if(!confirm(approve?'Guest account deletion approve করবেন?':'এই deletion request reject করবেন?'))return;
-     button.disabled=true;button.textContent=approve?'Approving...':'Rejecting...';
-     try{await api('adminResolveGuestDeletionRequest',{requestId,decision:approve?'APPROVE':'REJECT'});await loadAdmin();}
-     catch(error){$('mat-admin-message').textContent=error.message||'Approval update failed.';button.disabled=false;}
-    });
-   }catch(error){const message=String(error&&error.message||'');$('mat-guest-delete-requests').textContent=/getLastRow|undefined/i.test(message)?'Approval queue load করা যায়নি। Supabase Admin API ও Edge Function status পরীক্ষা করুন।':'Approval queue unavailable: '+(message||'Unknown error');}
-   // Super Admin: manage already-approved deletion deadlines and inspect audit history.
-   if(members.canManage){
-    try{
-     const targets=await api('adminListGuestDeletionTargets');
-     const active=(targets.guests||[]).filter(g=>g.deletionPending&&Date.parse(g.scheduledAt)>Date.now());
-     let management=document.getElementById('mat-guest-delete-management');
-     if(!management){management=document.createElement('div');management.id='mat-guest-delete-management';management.className='border-t border-amber-200 dark:border-amber-900 pt-3 space-y-3';section.appendChild(management);}
-     if(management.__countdownTimer)clearInterval(management.__countdownTimer);
-     management.innerHTML='<details><summary class="cursor-pointer font-bold text-sm">Approved deletion schedules · Super Admin</summary><div class="mt-2 space-y-2">'+(active.length?active.map(g=>'<div class="rounded-xl border border-gray-200 dark:border-gray-700 p-3 space-y-2"><p class="text-xs font-semibold">'+esc(g.name||'Guest Student')+'</p><p class="text-xs break-all text-gray-500">'+esc(g.userId)+'</p><p class="text-sm font-bold text-amber-700 dark:text-amber-300" data-guest-deletion-countdown data-deadline="'+esc(g.scheduledAt)+'">Calculating countdown…</p><div class="flex flex-wrap gap-2"><button type="button" data-guest-profile="'+esc(g.userId)+'" class="rounded-lg border border-sky-400 px-3 py-1.5 text-xs font-bold text-sky-700">View Profile</button><button type="button" data-guest-extend="'+esc(g.userId)+'" class="rounded-lg border border-amber-400 px-3 py-1.5 text-xs font-bold">Extend deadline</button><button type="button" data-guest-cancel-admin="'+esc(g.userId)+'" class="rounded-lg border border-rose-300 px-3 py-1.5 text-xs font-bold text-rose-700">Cancel deletion</button></div></div>').join(''):'<p class="text-xs text-gray-500">No active approved Guest deletions.</p>')+'</div></details><details class="border-t border-gray-200 dark:border-gray-700 pt-2"><summary class="cursor-pointer font-bold text-sm">Deletion audit history</summary><div class="mt-2"><div id="mat-guest-delete-audit-controls" class="hidden flex flex-wrap items-center gap-2 text-xs"><button type="button" data-audit-select-all class="rounded-lg border px-2 py-1 font-semibold">Select All</button><button type="button" data-audit-clear-selection class="rounded-lg border px-2 py-1 font-semibold">Clear Selection</button><button type="button" data-audit-remove-selected class="rounded-lg bg-rose-600 px-2 py-1 font-semibold text-white disabled:opacity-40" disabled>Remove Selected</button><span data-audit-selected-count>0 selected</span></div><div id="mat-guest-delete-audit" class="mt-2 space-y-1 text-xs text-gray-500">Loading…</div></div></details></div></details>';
-     const updateDeletionCountdowns=()=>management.querySelectorAll('[data-guest-deletion-countdown]').forEach(el=>{const deadline=Date.parse(el.getAttribute('data-deadline')||''),seconds=Number.isFinite(deadline)?Math.max(0,Math.floor((deadline-Date.now())/1000)):0;el.textContent=seconds?('Time remaining: '+Math.floor(seconds/86400)+'d '+Math.floor(seconds%86400/3600)+'h '+Math.floor(seconds%3600/60)+'m '+seconds%60+'s'):'Deletion deadline reached.';});
-     updateDeletionCountdowns();management.__countdownTimer=setInterval(updateDeletionCountdowns,1000);
-     management.querySelectorAll('[data-guest-profile]').forEach(button=>button.onclick=()=>openGuestAdminProfile(button.getAttribute('data-guest-profile'),targets.guests));
-     management.querySelectorAll('[data-guest-extend]').forEach(button=>button.onclick=async()=>{
-      const userId=button.getAttribute('data-guest-extend');
-      const duration=prompt('বর্তমান deadline-এর সঙ্গে কত সময় যোগ করবেন? উদাহরণ: 2h 30m, 45m, 1d 4h');
-      if(duration===null)return;
-      const parts=String(duration).trim().match(/(\\d+(?:\\.\\d+)?)\\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes)/gi);
-      if(!parts||parts.join('').replace(/\\s/g,'').toLowerCase()!==String(duration).replace(/[\\s,]+/g,'').toLowerCase()){alert('সময় লিখুন যেমন: 2h 30m, 45m বা 1d 4h।');return;}
-      let extensionMinutes=0;for(const part of parts){const match=part.trim().match(/^(\\d+(?:\\.\\d+)?)\\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes)$/i);const unit=match[2].toLowerCase();extensionMinutes+=Number(match[1])*(unit[0]==='d'?1440:unit[0]==='h'?60:1);}
-      extensionMinutes=Math.round(extensionMinutes);
-      if(!Number.isSafeInteger(extensionMinutes)||extensionMinutes<1||extensionMinutes>525600){alert('কমপক্ষে ১ মিনিট এবং সর্বোচ্চ ৩৬৫ দিনের extension দিন।');return;}
-      const reason=prompt('Reason (required): কেন deadline extend করছেন?');
-      if(reason===null)return;if(!String(reason).trim()){alert('Deadline extend করতে Reason দেওয়া বাধ্যতামূলক।');return;}
-      button.disabled=true;button.textContent='Extending...';try{await api('adminExtendGuestDeletion',{userId,extensionMinutes,reason:String(reason).trim()});await loadAdmin();}catch(error){alert(error.message||'Deadline extend করা যায়নি।');button.disabled=false;button.textContent='Extend deadline';}
-     });
-     management.querySelectorAll('[data-guest-cancel-admin]').forEach(button=>button.onclick=async()=>{
-      const userId=button.getAttribute('data-guest-cancel-admin');if(!confirm('এই Guest deletion Super Admin হিসেবে cancel করবেন?'))return;
-      button.disabled=true;button.textContent='Cancelling...';try{await api('adminCancelGuestDeletion',{userId});await loadAdmin();}catch(error){alert(error.message||'Deletion cancel করা যায়নি।');button.disabled=false;}
-     });
-     const audit=await api('adminListGuestDeletionAudit');
-     const auditHost=document.getElementById('mat-guest-delete-audit');
-     const auditEvents=Array.isArray(audit.events)?audit.events:[],selectableAuditEvents=auditEvents.filter(e=>String(e.eventId||'').trim()),auditControls=document.getElementById('mat-guest-delete-audit-controls'),selectedAuditIds=new Set();
-     if(selectableAuditEvents.length)auditControls.classList.remove('hidden');
-     const renderAudit=()=>{
-      const selectedCount=selectedAuditIds.size,selectAllButton=auditControls.querySelector('[data-audit-select-all]'),clearButton=auditControls.querySelector('[data-audit-clear-selection]'),removeButton=auditControls.querySelector('[data-audit-remove-selected]');
-      auditControls.querySelector('[data-audit-selected-count]').textContent=selectedCount+' selected';
-      selectAllButton.textContent=selectableAuditEvents.length>0&&selectedCount===selectableAuditEvents.length?'Unselect All':'Select All';
-      selectAllButton.disabled=!selectableAuditEvents.length;
-      removeButton.disabled=!selectedCount;clearButton.disabled=!selectedCount;
-      auditHost.innerHTML=auditEvents.length?auditEvents.map(e=>{
-       const id=String(e.eventId||'').trim(),selectable=!!id;
-       return '<label class="flex items-start gap-2 border-t border-gray-100 dark:border-gray-800 py-2">'+(selectable?'<input type="checkbox" data-audit-event="'+esc(id)+'" class="mt-0.5" '+(selectedAuditIds.has(id)?'checked':'')+'>':'<span class="mt-0.5 inline-block w-3.5 shrink-0 text-gray-400" title="This legacy record has no Event ID">—</span>')+'<span><strong>'+esc(e.event)+'</strong> · '+esc(e.userId)+'<br><span>'+esc(e.role)+' '+esc(e.actor)+' · '+esc(e.at)+'</span>'+(e.newDeadline?'<br><span>Deadline: '+esc(e.newDeadline)+'</span>':'')+(e.notes?'<br><span>Reason / Notes: '+esc(e.notes)+'</span>':'')+(!selectable?'<br><span class="text-amber-600">Cannot select this older record because it has no Event ID.</span>':'')+'</span></label>';
-      }).join(''):'No audit events yet.';
-      auditHost.querySelectorAll('[data-audit-event]').forEach(input=>input.onchange=()=>{
-       const id=input.getAttribute('data-audit-event');if(!id)return;
-       if(input.checked)selectedAuditIds.add(id);else selectedAuditIds.delete(id);
-       renderAudit();
-      });
-     };
-     auditControls.querySelector('[data-audit-select-all]').onclick=()=>{
-      if(!selectableAuditEvents.length)return;
-      if(selectedAuditIds.size===selectableAuditEvents.length)selectedAuditIds.clear();
-      else selectableAuditEvents.forEach(e=>selectedAuditIds.add(String(e.eventId).trim()));
-      renderAudit();
-     };
-     auditControls.querySelector('[data-audit-clear-selection]').onclick=()=>{selectedAuditIds.clear();renderAudit();};
-     auditControls.querySelector('[data-audit-remove-selected]').onclick=async()=>{
-      const ids=Array.from(selectedAuditIds);if(!ids.length)return;
-      if(!confirm(ids.length+'টি selected audit record স্থায়ীভাবে remove করবেন? Guest deletion request বা approved schedule পরিবর্তন হবে না।'))return;
-      const removeButton=auditControls.querySelector('[data-audit-remove-selected]');removeButton.disabled=true;removeButton.textContent='Removing…';
-      try{const result=await api('adminDeleteGuestDeletionAudit',{eventIds:ids});if(!result||result.success!==true||Number(result.removed)!==ids.length)throw new Error('সব selected audit record remove হয়েছে কি না নিশ্চিত করা যায়নি। Refresh করে আবার যাচাই করুন।');await loadAdmin();}
-      catch(error){alert(error.message||'Audit records remove করা যায়নি।');removeButton.disabled=false;removeButton.textContent='Remove Selected';}
-     };
-     renderAudit();
-    }catch(error){console.warn('[Guest deletion management]',error);}
-   }
-  }
- } catch(error) {
-  const section = $('mat-admin-guest-deletion');
-  if(section){
-   let notice=section.querySelector('#mat-guest-delete-load-error');
-   if(!notice){
-    notice=document.createElement('div');
-    notice.id='mat-guest-delete-load-error';
-    notice.className='mt-3 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/20 dark:border-amber-800 p-3 space-y-2';
-    notice.setAttribute('role','status');
-    section.appendChild(notice);
-   }
-   const timedOut=!!(error&&error.code==='MAT_REQUEST_TIMEOUT');
-   notice.innerHTML='<p class="text-sm font-semibold text-amber-900 dark:text-amber-200">'+(timedOut?'Guest deletion data load timed out. Server response পাওয়া যায়নি।':'Guest deletion data could not be loaded: '+esc(error&&error.message||'Please try again.'))+'</p><p class="text-xs text-amber-800 dark:text-amber-300">'+(timedOut?'এটি শুধু data-load request। কোনো deletion approve বা cancel হয়েছে—এমন প্রমাণ পাওয়া যায়নি।':'Existing deletion schedules অপরিবর্তিত আছে কি না নিশ্চিত করতে আবার data load করুন।')+'</p><button type="button" id="mat-guest-delete-retry" class="rounded-lg border border-amber-500 px-3 py-2 text-xs font-bold text-amber-900 dark:text-amber-200">Retry loading data</button>';
-   const retry=notice.querySelector('#mat-guest-delete-retry');
-   retry.onclick=async()=>{
-    retry.disabled=true;retry.textContent='Loading…';
-    try{await loadAdmin();}
-    catch(retryError){retry.disabled=false;retry.textContent='Retry loading data';notice.querySelector('p').textContent='Retry failed: '+String(retryError&&retryError.message||'Unknown error');}
-   };
-  }
-  console.warn('[Guest deletion approval]',error);
- }
+ // Historical Admin Guest deletion controls are retained in the archive branch only.
 
  const fixedSave=$('mat-admin-fixed-code-save'),fixedStatus=$('mat-admin-fixed-code-status');
  fixedSave.onclick=async()=>{
