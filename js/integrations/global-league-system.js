@@ -732,17 +732,17 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     var button = document.getElementById('mat-create-new-guest');
     if (button) button.addEventListener('click', async function () {
       button.disabled = true;
-      button.textContent = 'Creating new Guest…';
+      button.textContent = 'Connecting Guest session…';
       var status = document.getElementById('mat-guest-expired-status');
-      if (status) status.textContent = 'Please wait while your new Guest account is created…';
+      if (status) status.textContent = 'নতুন Guest session স্বয়ংক্রিয়ভাবে তৈরি হচ্ছে…';
       try {
-        if (window.MedVisitorAccess && typeof window.MedVisitorAccess.openGuestForm === 'function') {
-          window.MedVisitorAccess.openGuestForm();
-        } else throw new Error('Guest account form এখনো প্রস্তুত হয়নি। পেজ reload করে আবার চেষ্টা করুন।');
+        await syncIdentity();
+        var screen = document.getElementById('mat-guest-expired-screen');
+        if (screen) screen.remove();
       } catch (error) {
         button.disabled = false;
-        button.textContent = 'Try Again — Create New Guest';
-        if (status) status.textContent = 'Account তৈরি হয়নি: ' + apiErrorMessage(error);
+        button.textContent = 'Retry Guest session';
+        if (status) status.textContent = 'Guest session তৈরি হয়নি: ' + apiErrorMessage(error);
       }
     });
   }
@@ -3174,9 +3174,9 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     return requestId;
   }
 
-  // Public visitors can browse every section; account-dependent actions are gated.
+  // Guest accounts can browse every section; the delayed prompt only offers registered sign-in.
   var visitorAccessUIInstalled = false;
-  // Show the one-time Visitor prompt 30 seconds after page entry, but
+  // Show the registered-account invitation five minutes after Guest entry;
   // defer it while the student is actively interacting with the site.
   var visitorAccessEntryAt = MAT_GUEST_PAGE_ENTRY_AT;
   var visitorAccessAutoPrompted = false;
@@ -3292,6 +3292,12 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
         }
       }
     }, true);
+    window.addEventListener('online', function () {
+      if (app.authUser || (getGuestToken() && !readExpiredGuest())) return;
+      visitorAccessAutoPrompted = false;
+      syncIdentity().then(function () { scheduleVisitorAccessPrompt(); })
+        .catch(function (error) { console.warn('[Guest session] Reconnect retry failed:', error); });
+    });
     window.addEventListener('student-auth-state-resolved', function (event) {
       if (event && event.detail && event.detail.user) closeVisitorAccess();
       syncIdentity().then(function () {
@@ -3320,7 +3326,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       '<button type="button" class="mat-va-close" data-va-close aria-label="Close">×</button>' +
       '<div class="mat-va-badge"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> MEDICAL ADMISSION TRACKER</div>' +
       '<h2>JOIN MEDICAL ADMISSION TRACKER</h2>' +
-      '<p class="mat-va-subtitle">Sign in with Google in 1 click to keep your admission preparation progress, exam history and personalized tools synced to your account.</p>' +
+      '<p class="mat-va-subtitle">Create a registered account to sync future exam history, progress and personalized tools across devices.</p>' +
       '<div class="mat-va-benefits">' +
         '<div class="mat-va-benefit"><i class="fa-solid fa-trophy" style="color:#22d3ee" aria-hidden="true"></i><span>Keep your exam results and full progress history</span></div>' +
         '<div class="mat-va-benefit"><i class="fa-solid fa-bolt" style="color:#facc15" aria-hidden="true"></i><span>Sync your profile, XP/RP and study activity</span></div>' +
