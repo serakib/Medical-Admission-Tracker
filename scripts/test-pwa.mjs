@@ -448,14 +448,16 @@ assert.match(guestClaimMigration, /returns integer[\s\S]*?return 0/,
   'Legacy Guest cleanup entry points must become harmless no-ops.');
 assert.match(matApi, /mat_claim_guest_account/,
   'The API must transfer the Guest identity and operational data to the verified Registered UID.');
-assert.match(matApi, /Guest account deletion is permanently disabled/,
-  'Guest self-service deletion must remain disabled.');
-assert.match(matApi, /Guest account deletion management is permanently disabled/,
-  'Guest Admin deletion management must remain disabled.');
-assert.doesNotMatch(matApi, /supabase-guest-deletion-schedule|supabase-guest-deletion-review|supabase-guest-deletion-audit/,
-  'The API must not advertise Guest deletion capabilities.');
-assert.match(app, /card\.classList\.add\('hidden'\)/,
-  'The Guest deletion card must remain hidden.');
+assert.match(matApi, /action === "requestGuestDeletion" \|\| action === "cancelGuestDeletion"/,
+  'The existing Guest self-service deletion and cancellation workflow must remain available.');
+assert.match(matApi, /adminCreateGuestDeletionRequest/,
+  'The existing Admin-reviewed Guest deletion workflow must remain available.');
+assert.match(guestClaimMigration, /mat-process-due-guest-deletions/,
+  'The pre-existing Guest deletion schedule must remain active.');
+assert.match(guestClaimMigration, /cron\.schedule/,
+  'The migration must preserve the existing Guest deletion scheduler.');
+assert.match(guestClaimMigration, /mat-expire-guest-accounts-seven-days/,
+  'Only the new seven-day expiry job must be removed.');
 assert.match(worker, /shell-v46/,
   'The PWA shell cache must be invalidated for the new account flow.');
 
