@@ -755,21 +755,8 @@
     }, {passive:true});
   }
   function ensureProfileStreakButton() {
-    let button = document.getElementById('mat-profile-streak-button');
-    if (!button) {
-      button = document.createElement('button');
-      button.id = 'mat-profile-streak-button';
-      button.type = 'button';
-      button.className = 'mat-profile-streak-button';
-      button.setAttribute('data-profile-streak', 'true');
-      button.setAttribute('aria-label', 'Open streak statistics and activity graph');
-      button.innerHTML = '<i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i><span>Streak</span>';
-      document.body.appendChild(button);
-    }
-    const own = document.getElementById('view-profile');
-    const publicProfile = document.getElementById('view-student-profile');
-    const isVisible = section => section && !section.classList.contains('hidden');
-    button.style.display = isVisible(own) || isVisible(publicProfile) ? 'inline-flex' : 'none';
+    // Remove the floating Streak pill from behind the header auth buttons.
+    document.getElementById('mat-profile-streak-button')?.remove();
   }
 
   function renderShortcuts() {
