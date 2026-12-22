@@ -1280,7 +1280,7 @@ html[data-theme="light"] .sidebar-overlay.overlay-visible{background:rgba(15,23,
       <div class="sidebar-bottom">
         <button id="sidebar-user-trigger" class="sidebar-user-trigger" type="button" onclick="window.app.openProfile();closeAppSidebar()" aria-label="Open Student Profile">
           <span class="sidebar-user-avatar-wrap"><span id="sidebar-user-avatar" class="sidebar-user-avatar"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span><span id="sidebar-user-notification-dot" class="sidebar-user-dot" aria-hidden="true"></span></span>
-          <span class="sidebar-user-copy"><span id="sidebar-user-name" class="sidebar-user-name">Guest Student</span><span id="sidebar-user-batch" class="sidebar-user-batch">Guest Mode · Data transfers on sign-in</span></span>
+          <span class="sidebar-user-copy"><span id="sidebar-user-name" class="sidebar-user-name">Visitor</span><span id="sidebar-user-batch" class="sidebar-user-batch">Sign in to sync your progress</span></span>
         </button>
         <button id="sidebar-account-settings-button" class="sidebar-settings-button" onclick="window.app && window.app.openAccountProfile ? window.app.openAccountProfile() : null;closeAppSidebar()" type="button" aria-label="Account settings" title="Account settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
       </div>
@@ -1717,9 +1717,9 @@ function toggleAppSidebarCollapse(){
                 <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
                 <div class="min-w-0 flex-1">
                     <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Current Account</div>
-                    <h2 id="account-profile-name" class="profile-name">Guest Student</h2><span id="account-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
-                    <p id="account-profile-email" class="profile-subtitle">Guest mode · Progress transfers when you sign in</p>
-                    <span id="account-profile-status" class="inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-100">Guest account</span>
+                    <h2 id="account-profile-name" class="profile-name">Visitor</h2><span id="account-profile-subscriber-badge" class="hidden mat-subscriber-profile-badge" title="Active subscriber" aria-label="Subscriber"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                    <p id="account-profile-email" class="profile-subtitle">Sign in to manage your registered account</p>
+                    <span id="account-profile-status" class="inline-flex mt-3 rounded-full px-3 py-1 text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-100">Not signed in</span>
                 </div>
                 <div class="account-profile-auth-target" id="account-profile-auth-target">
                     <button type="button" class="account-auth-button account-auth-login" onclick="window.redirectToLogin()"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign in</button>
@@ -1727,7 +1727,7 @@ function toggleAppSidebarCollapse(){
             </div>
             <article class="profile-panel space-y-4" id="medical-profile-editor">
                 <div class="profile-panel-head"><div><span class="eyebrow">Medical Profile</span><h3>Personal Information</h3></div><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Visitors can save their name, college, and batch locally in this browser. Guest and registered account profiles are saved and synced to the server. Your avatar is managed through the same profile system.</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Sign in or create a registered account to save and sync your profile. Your avatar is managed through the same profile system.</p>
                 <form id="medical-profile-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label class="text-sm font-semibold">Name (Optional)
                         <input id="medical-profile-name" name="name" maxlength="80" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2.5" autocomplete="name">
@@ -1794,7 +1794,7 @@ function toggleAppSidebarCollapse(){
                     <div><span class="eyebrow text-red-600 dark:text-red-300">Account actions</span><h3 id="account-danger-zone-title" class="text-red-700 dark:text-red-300">Danger Zone</h3></div>
                     <i class="fa-solid fa-triangle-exclamation text-red-600 dark:text-red-300" aria-hidden="true"></i>
                 </div>
-                <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification. Guest account deletion is a separate request that stays pending for 72 hours and can be cancelled during that period.</p>
+                <p id="account-danger-zone-description" class="text-sm text-gray-600 dark:text-gray-300">Registered account deletion is permanent after password verification and confirmation.</p>
             <article id="account-logout-card" class="account-action-card hidden border border-red-200 dark:border-red-900/70">
                 <span class="account-action-icon text-red-600 dark:text-red-300"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
                 <div class="flex-1 min-w-0"><h3 class="text-red-700 dark:text-red-300">Log out</h3><p>Safely sign out of this account. Your account and saved data will not be deleted.</p></div>
@@ -3153,7 +3153,7 @@ main > .view-section.hidden { display: none !important; }
 <script src="./js/avatar/avatar-profile-modal.js?v=single-source-ui-icons-20261111-1" defer></script>
 <script src="./js/features/final-trophy-practice.js?v=immortal-single-rank-20261101-1" defer></script>
 <script src="./js/features/final-exam-type-lifetime.js?v=guest-two-mode-20261222-3" defer></script>
-<script type="module" src="./js/integrations/global-league-system.js?v=guest-two-mode-20261222-3"></script>
+<script type="module" src="./js/integrations/global-league-system.js?v=guest-mode-paused-20261222-1"></script>
 <script type="module" src="./js/integrations/leaderboard-experience.js?v=guest-two-mode-20261222-3"></script>
 <script src="./js/features/dashboard-rp-streak-shortcuts.js?v=profile-streak-restored-dashboard-top-removed-20261222-2" defer></script>
     <script src="./js/features/practice-history.js?v=guest-two-mode-20261222-3" defer></script>
