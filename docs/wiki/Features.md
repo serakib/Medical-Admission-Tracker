@@ -33,7 +33,7 @@ Preparation statistics ও available practice section-এ দ্রুত যা
 - নিজের উত্তর এবং সঠিক উত্তর review।
 
 ## 👤 Profile
-- Guest ও registered account options।
+- Default Guest Mode এবং Registered Account options; Guest server data ৭ দিন পর automatic hard-delete হয়।
 - Supabase-backed profile/progress fields।
 - Exam history, XP, Level, Rank, RP ও streak—যতটুকু Supabase record available।
 - Historical profile/progress import এখনও করা হয়নি।
