@@ -63,10 +63,11 @@ const guestActions = [
 const guestBlock = edge.match(/const guestAdminActions = \[([\s\S]*?)\];/);
 assert.ok(guestBlock, 'Guest deletion Admin API allowlist is required.');
 for (const action of guestActions) {
-  assert.ok(guestBlock[1].includes('"' + action + '"'), 'Missing Guest deletion Admin action: ' + action);
-  assert.ok(ui.includes("api('" + action + "'"), 'Guest deletion UI action has no matching API call: ' + action);
+  assert.ok(guestBlock[1].includes('"' + action + '"'), 'Missing archived Guest deletion Admin API action: ' + action);
+  assert.ok(!ui.includes("api('" + action + "'"), 'Archived Guest deletion action must not be exposed by the live Admin UI: ' + action);
 }
 const guestAuth = edge.slice(edge.indexOf('const guestAdminActions = ['), edge.indexOf('// Never proxy website traffic to Apps Script.'));
 assert.match(guestAuth, /const superOnly = new Set\([\s\S]*?adminResolveGuestDeletionRequest[\s\S]*?adminExtendGuestDeletion[\s\S]*?adminCancelGuestDeletion[\s\S]*?const actor = await requireAdmin\(payload, superOnly\.has\(action\)\)/);
 
-console.log('MAT Admin API regression tests passed: frontend/backend action parity, verified registered identity, server-side role checks and Super Admin-only controls.');
+assert.doesNotMatch(ui, /mat-admin-guest-deletion|Guest Account Deletion|Select Guest account/i, 'The live Admin UI must not expose archived Guest deletion controls.');
+console.log('MAT Admin API regression tests passed: registered Admin controls, verified identity, server-side role checks, and archived Guest controls hidden from the live UI.');
