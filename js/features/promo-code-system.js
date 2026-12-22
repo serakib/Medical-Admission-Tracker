@@ -40,19 +40,9 @@ async function credentials(action){
   const idToken=await user.getIdToken();
   return {idToken};
  }
- let token='',expired=false;
- try{
-  token=String(localStorage.getItem('med_sheet_guest_token_v1')||'').trim();
-  expired=!!localStorage.getItem('med_guest_session_expired_v1');
- }catch(_){}
- if(token&&!expired)return {guestToken:token};
- // Public promo information is read-only. It must remain visible to Visitors.
+ // Public promo information is read-only and remains visible to visitors.
  if(action==='getPromoInfo')return {};
- // Redeeming changes server-side PB, so ask for a real Guest or Registered identity
- // only after the Visitor explicitly submits the redeem form.
- if(window.MedVisitorAccess&&typeof window.MedVisitorAccess.open==='function'){
-  window.MedVisitorAccess.open();
- }
+ // Redeeming changes server-side PB, so only a verified Registered session is accepted.
  throw new Error('Promo Code redeem করতে Registered Account দিয়ে Login করুন।');
 }
 const REQUEST_TIMEOUT_MS=30000;
