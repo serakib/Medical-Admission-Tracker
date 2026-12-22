@@ -102,6 +102,10 @@ begin
         else coalesce(pb_entries,v_guest.pb_entries,'[]'::jsonb) end,
       mobile=coalesce(nullif(mobile,''),v_guest.mobile,''),
       blood_group=coalesce(nullif(blood_group,''),v_guest.blood_group,''),
+      rank=case when v_guest.level>level then v_guest.rank else rank end,
+      pb_settings=coalesce(v_guest.pb_settings,'{}'::jsonb)||coalesce(pb_settings,'{}'::jsonb),
+      account_settings=coalesce(v_guest.account_settings,'{}'::jsonb)||coalesce(account_settings,'{}'::jsonb),
+      public_profile=coalesce(v_guest.public_profile,'{}'::jsonb)||coalesce(public_profile,'{}'::jsonb),
       updated_at=now()
   where user_id=p_registered_user_id;
 
@@ -184,8 +188,16 @@ begin
     update public.mat_user_state r set
       xp=greatest(r.xp,g.xp), rp=greatest(r.rp,g.rp), total_rp=greatest(r.total_rp,g.total_rp),
       pb=greatest(r.pb,g.pb), promo_pb=greatest(r.promo_pb,g.promo_pb),
-      level=greatest(r.level,g.level), highest_weekly_rp=greatest(r.highest_weekly_rp,g.highest_weekly_rp),
+      level=greatest(r.level,g.level),
+      rank_progress_version=greatest(r.rank_progress_version,g.rank_progress_version),
+      highest_weekly_rp=greatest(r.highest_weekly_rp,g.highest_weekly_rp),
       highest_monthly_rp=greatest(r.highest_monthly_rp,g.highest_monthly_rp),
+      signup_telegram_sent=r.signup_telegram_sent or g.signup_telegram_sent,
+      last_reward_attempt_id=coalesce(r.last_reward_attempt_id,g.last_reward_attempt_id),
+      last_weekly_demotion_week=greatest(r.last_weekly_demotion_week,g.last_weekly_demotion_week),
+      last_monthly_rank_review_month=greatest(r.last_monthly_rank_review_month,g.last_monthly_rank_review_month),
+      last_weekly_promotion_review_date=greatest(r.last_weekly_promotion_review_date,g.last_weekly_promotion_review_date),
+      last_weekly_rank_reset_week=greatest(r.last_weekly_rank_reset_week,g.last_weekly_rank_reset_week),
       streak=greatest(r.streak,g.streak), highest_streak=greatest(r.highest_streak,g.highest_streak),
       last_streak_activity_date=greatest(r.last_streak_activity_date,g.last_streak_activity_date),
       streak_activity_dates=case when jsonb_typeof(r.streak_activity_dates)='array' and jsonb_typeof(g.streak_activity_dates)='array'
@@ -222,5 +234,4 @@ begin
     'registeredUserId',p_registered_user_id,'moved',v_moved);
 end;
 $function$
-
 
