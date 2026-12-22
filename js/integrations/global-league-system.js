@@ -3405,10 +3405,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       }
     }, true);
     window.addEventListener('student-auth-state-resolved', function (event) {
-      if (event && event.detail && event.detail.user) {
-        closeVisitorAccess();
-        return;
-      }
+      if (event && event.detail && event.detail.user) closeVisitorAccess();
       syncIdentity().then(function () {
         updateVisitorAccessUI();
         scheduleVisitorAccessPrompt();
