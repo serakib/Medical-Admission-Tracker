@@ -67,3 +67,59 @@ Applied versions returned by Supabase:
 ## Completion gate
 
 Migration reconciliation is complete only when every applied migration has an authoritative source or a reviewed baseline equivalent, the clean-project replay succeeds, production schema comparison is documented, and the migration history repair plan is approved. Until then, database migration deployment remains blocked.
+
+---
+
+## Follow-up verification — 22 December 2026
+
+### Current source/history inventory
+
+A fresh read-only check of the production migration ledger and the current main migration directory found:
+
+- Production applied migration rows: **26**.
+- SQL migration files currently in supabase/migrations: **21**.
+- Exact filename/version matches: **8**.
+- Applied rows with candidate source files whose timestamp/name differs: **11**. These remain candidates, not verified equivalents.
+- Applied rows with no authoritative source file in the repository: **7** (the six early migrations listed above, plus 20261221043247_add_registered_account_deletion_rpc).
+- Repository files not represented by a matching applied migration row: **2**:
+  - 20261221045000_add_atomic_promo_redemption.sql — duplicate-content promo migration previously identified; it is not an applied version.
+  - 20261222172000_guest_data_claim_and_disable_guest_deletion.sql — current source file, but version 20261222172000 is not in the production migration ledger.
+
+The three additional applied rows since the earlier inventory are 20261221060459_add_atomic_pb_conversion, 20261221060534_preserve_consumed_pb_source_amount, and 20261222100225_guest_seven_day_retention. Their current repository candidates have different timestamp prefixes; exact source equivalence has not been proven.
+
+GitHub path-history checks for the seven missing source filenames returned no historical file commits. This does not prove no external backup exists, but it means the current GitHub history did not recover them. Do not recreate those historical migrations from the live schema.
+
+### Read-only production observations
+
+The production project fdxyuutghjhnwoyntbmi is healthy and currently exposes the following relevant Guest deletion state:
+
+- The cron job mat-process-due-guest-deletions is active on */15 * * * *, calling mat_process_due_guest_deletions().
+- No cron job named mat-expire-guest-accounts-seven-days is present.
+- mat_process_expired_guest_accounts() currently returns 0 and does not perform seven-day expiry.
+- mat_process_due_guest_deletions() remains implemented and scheduled.
+- mat_claim_guest_account() exists in production and contains the Guest-to-Registered data-transfer logic.
+
+This is consistent with the required behavior of disabling only the newly introduced seven-day expiry while preserving the existing scheduled Guest deletion workflow. However, the production migration ledger does not contain the current corrective migration version 20261222172000; the live state and migration history therefore still need an authoritative reconciliation record. No production SQL was changed during this check.
+
+### Clean replay and comparison status
+
+A clean replay was **not run**. The linked Supabase account currently exposes only the production branch for this project; creating a separate Supabase development branch may incur charges and was not authorized. The available execution environment also has no PostgreSQL server, Docker, or Supabase CLI installed, and network access does not permit cloning the repository. Therefore a clean-database replay cannot honestly be marked as passed.
+
+Production introspection was read-only. The current database reports:
+- 22 MAT tables with RLS enabled and no policies reported by the Supabase linter; this is default-deny for direct client table access, but the intended service-role/API access model still needs review.
+- One duplicate-index warning for mat_fk_friend_user_b_idx and mat_friend_connections_user_b_idx. Neither index was removed.
+- No migration repair, schema push/reset, data deletion, migration-history edit, or deployment was performed.
+
+### Updated completion status
+
+**Source recovery: blocked** — seven authoritative migration sources remain missing from GitHub history.
+
+**Timestamp/name drift review: incomplete** — eleven candidate pairs still need exact source/effect comparison.
+
+**Clean replay: blocked** — no authorized disposable PostgreSQL/Supabase environment is available.
+
+**Production comparison: partial** — read-only function, cron, migration-ledger, table/RLS, and constraint observations were collected; a full clean-baseline diff is still unavailable.
+
+**Production safety: passed** — no production data, schema, migration history, deployment settings, or scheduled jobs were changed.
+
+The migration deployment gate remains **blocked** until the missing source files are recovered from an authoritative backup and a clean replay plus complete schema comparison can be performed safely.
