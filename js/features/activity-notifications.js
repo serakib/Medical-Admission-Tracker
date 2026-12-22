@@ -61,7 +61,7 @@
       const guestId = String(localStorage.getItem('med_sheet_guest_id_v1') || '').trim();
       if (guestToken && guestId && !guestExpired) return guestId;
     } catch (_) {}
-    return 'visitor';
+    return 'guest-pending';
   }
   function stateKey() { return STORAGE_PREFIX + accountId(); }
   function signedInUid() {
