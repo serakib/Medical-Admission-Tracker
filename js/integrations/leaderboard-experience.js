@@ -805,11 +805,35 @@
     if (bar) bar.setAttribute('aria-valuenow', String(percent));
   }
 
-  function renderAccountDeletionCountdown() {
+  function renderAccountDeletionCountdown(row) {
     const el = document.getElementById('student-profile-guest-deletion-countdown');
     if (guestAutoDeletionCountdownTimer) clearInterval(guestAutoDeletionCountdownTimer);
     guestAutoDeletionCountdownTimer = null;
-    if (el) { el.classList.add('hidden'); el.textContent = ''; }
+    if (!el) return;
+    const isGuest = String(row && row.accountType || '').toUpperCase() === 'GUEST';
+    const scheduledAt = String(row && (row.accountDeletionScheduledAt || row.guestDeletionScheduledAt) || '').trim();
+    const pending = row && (row.accountDeletionPending === true || row.guestDeletionPending === true);
+    const scheduledDeadline = Date.parse(scheduledAt);
+    const hasScheduledDeletion = !!pending && Number.isFinite(scheduledDeadline) && scheduledDeadline > 0;
+    const automaticAt = String(row && (row.autoDeletionAt || row.guestAutoDeletionAt) || '').trim();
+    const automaticDeadline = Date.parse(automaticAt);
+    const useScheduled = hasScheduledDeletion;
+    const deadline = useScheduled ? scheduledDeadline : (isGuest ? automaticDeadline : NaN);
+    if (!Number.isFinite(deadline) || deadline <= 0) {
+      el.classList.add('hidden'); el.textContent = ''; return;
+    }
+    const reason = useScheduled ? String(row.accountDeletionReason || row.guestDeletionReason || '').trim() : '';
+    el.classList.remove('hidden');
+    const tick = function () {
+      const sec = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+      const countdown = sec
+        ? Math.floor(sec / 86400) + 'd ' + Math.floor(sec % 86400 / 3600) + 'h ' + Math.floor(sec % 3600 / 60) + 'm ' + sec % 60 + 's'
+        : 'Deletion deadline reached.';
+      const prefix = useScheduled ? 'Account deletion in: ' : 'Automatic account deletion in: ';
+      el.textContent = prefix + countdown + (reason ? ' · Admin message: ' + reason : '');
+      if (!sec && guestAutoDeletionCountdownTimer) { clearInterval(guestAutoDeletionCountdownTimer); guestAutoDeletionCountdownTimer = null; }
+    };
+    tick(); guestAutoDeletionCountdownTimer = setInterval(tick, 1000);
   }
 
   function formatProfileTimestamp(value) {
