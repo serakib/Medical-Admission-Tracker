@@ -831,6 +831,7 @@
   document.addEventListener('click', event => {
     const button = event.target.closest?.('[data-shortcut]');
     if (button) handleShortcut(button.dataset.shortcut);
+    if (event.target.closest?.('[data-profile-streak]')) openProfileStreak();
   });
   const refresh = () => { renderShortcuts(); ensureProfileStreakButton(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh, { once: true }); else refresh();
