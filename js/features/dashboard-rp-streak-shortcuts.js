@@ -146,7 +146,7 @@
   const number = value => Math.max(0, Number(value) || 0).toLocaleString();
   const localIdentity = () => typeof app.getLocalIdentityKey === 'function'
     ? app.getLocalIdentityKey()
-    : String(app.authUser && app.authUser.uid || 'visitor');
+    : String(app.authUser && app.authUser.uid || 'guest-pending');
   // Count only time while this site tab is visible; persist daily totals per account.
   const siteTimeKey = () => 'mat_site_active_time_v1_' + localIdentity();
   let siteTimeLastTick = Date.now();
