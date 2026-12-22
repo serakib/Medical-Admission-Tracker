@@ -462,10 +462,10 @@ assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) return null;/,
   'Unauthenticated startup must not create new Guest identities.');
 assert.match(globalLeague, /Guest Mode সাময়িকভাবে বন্ধ/,
   'Manual Guest creation must remain disabled.');
-assert.match(matApi, /Guest Mode is temporarily disabled\. New Guest accounts cannot be created\./,
-  'Supabase must reject new Guest account creation.');
-assert.match(matApi, /Guest Mode is temporarily disabled\. Please sign in with a Registered Account\./,
-  'Supabase must reject existing Guest-token authentication while the mode is paused.');
+assert.match(matApi, /Guest Mode has been removed from production\./,
+  'Supabase must reject Guest account creation and legacy Guest-only actions.');
+assert.match(matApi, /Guest Mode is permanently unavailable\. Please sign in with a Registered Account\./,
+  'Supabase must reject Guest-token authentication in production.');
 assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) \{ closeVisitorAccess\(\); return; \}/,
   'Guest access modal must not be mounted while Guest Mode is paused.');
 assert.ok(!loginHtml.includes('signInAnonymously'),
@@ -490,14 +490,32 @@ assert.match(guestClaimMigration, /cron\.schedule/,
   'The migration must preserve the existing Guest deletion scheduler.');
 assert.match(guestClaimMigration, /mat-expire-guest-accounts-seven-days/,
   'Only the new seven-day expiry job must be removed.');
-assert.match(worker, /shell-v51/,
-  'The PWA shell cache must be invalidated for the new account flow.');
+assert.match(worker, /shell-v52/,
+  'The PWA shell cache must be invalidated for the logged-out public mode.');
 assert.match(app, /const REGISTERED_ACCOUNT_REQUIRED = true;/,
   'Registered Account access must remain a reversible, explicit feature switch.');
-assert.match(app, /if \(REGISTERED_ACCOUNT_REQUIRED && !activeUser\)/,
-  'Unauthenticated and Firebase-anonymous sessions must be redirected to Registered Login.');
-assert.match(app, /window\.location\.replace\(new URL\('\.\/login\/', document\.baseURI\)\.href\)/,
-  'Auth initialization failures must not fall back to public Visitor browsing.');
+assert.doesNotMatch(app, /if \(REGISTERED_ACCOUNT_REQUIRED && !activeUser\)/,
+  'Unauthenticated visitors must remain in the public app instead of being redirected.');
+assert.match(app, /const PUBLIC_QUESTION_LIMIT = 50;/,
+  'Logged-out access must be capped at exactly 50 questions.');
+assert.match(app, /getAccessibleQuestionBank\(\)/,
+  'All public question views must use the session-limited question set.');
+assert.match(app, /requireRegisteredAccess\('exam'\)/,
+  'Exam preparation and launch must require a registered account.');
+assert.match(app, /requireRegisteredAccess\('practice quiz'\)/,
+  'Public practice browsing must not allow quiz/exam mode.');
+assert.match(app, /Login \/ Register/,
+  'Restricted features must offer the login popup action.');
+assert.match(app, /if \(!this\.isRegisteredAccount\(\)\) return false;/,
+  'The app must not load leaderboard data for logged-out visitors.');
+assert.match(matApi, /Public visitors cannot perform server-side account actions/,
+  'Unauthenticated feature API actions must be denied server-side.');
+assert.match(globalLeague, /if \(!app\.authUser \|\| app\.authUser\.isAnonymous === true\)/,
+  'The leaderboard adapter must not fetch public leaderboard data for logged-out visitors.');
+assert.match(app, /Login required for notifications/,
+  'Logged-out startup must skip server-backed notifications.');
+assert.match(app, /Login required for Redemption Center/,
+  'Logged-out startup must skip server-backed redemption data.');
 assert.doesNotMatch(html, /practising as a Guest|start practising as a Guest|>Visitor<\/span>/i,
   'The main app must not advertise anonymous Guest or Visitor access.');
 assert.doesNotMatch(read('student-guide.html'), /Visitor হিসেবে দেখা যায়|Guest হিসেবে Question Bank/i,
