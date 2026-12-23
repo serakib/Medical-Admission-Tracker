@@ -521,8 +521,20 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     }
     profile.totalRP = Math.max(0, Number(user.totalRP != null ? user.totalRP : (user.lifetimeRP != null ? user.lifetimeRP : profile.rankPoints)) || 0);
     profile.lifetimeRP = profile.totalRP;
-    profile.monthlyRP = Math.max(0, Number(user.monthlyRP != null ? user.monthlyRP : user.monthlyRankPoints) || 0);
-    profile.highestMonthlyRP = Math.max(0, Number(user.highestMonthlyRP) || 0, profile.monthlyRP);
+    // Partial leaderboard/profile payloads often omit monthly RP. Do not let
+    // those payloads erase the canonical monthly values already loaded from
+    // the Supabase progress snapshot.
+    var incomingMonthlyRP = user.monthlyRP != null ? user.monthlyRP : user.monthlyRankPoints;
+    if (incomingMonthlyRP != null) {
+      profile.monthlyRP = Math.max(0, Number(incomingMonthlyRP) || 0);
+    } else {
+      profile.monthlyRP = Math.max(0, Number(profile.monthlyRP) || 0);
+    }
+    if (user.highestMonthlyRP != null) {
+      profile.highestMonthlyRP = Math.max(0, Number(user.highestMonthlyRP) || 0, profile.monthlyRP);
+    } else {
+      profile.highestMonthlyRP = Math.max(0, Number(profile.highestMonthlyRP) || 0, profile.monthlyRP);
+    }
     profile.highestWeeklyRP = Math.max(0, Number(user.highestWeeklyRP) || 0);
     profile.level = Math.max(1, Number(user.level) || 1);
     // Preserve queued local activity until the server acknowledges it; otherwise use
