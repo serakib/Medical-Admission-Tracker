@@ -618,7 +618,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     var accountNameNode = document.getElementById('account-profile-name');
     if (accountNameNode) accountNameNode.innerHTML = subscriberNameMarkup(profile.name, profile.isGoldName === true || profile.isAdmin === true, profile.showGoldName !== false, profile.isSubscriber === true) + roleIdentityBadgeMarkup(profile);
     renderGoldNameSetting(profile);
-    setText('profile-email', app.authUser ? (profile.email || 'Signed in') : 'Guest mode · আপনার profile server-এ সংরক্ষিত');
+    setText('profile-email', app.authUser ? (profile.email || 'Signed in') : 'Sign in to manage and sync your profile');
     setText('profile-highest-weekly-rp', profile.highestWeeklyRP.toLocaleString());
     setText('profile-weekly-rp', profile.weeklyRP.toLocaleString());
     setText('profile-lifetime-rp', profile.totalRP.toLocaleString());
@@ -769,7 +769,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     app.profile = null;
   }
   async function createNewGuestAccount(fields) {
-    if (!GUEST_MODE_ENABLED) throw new Error('Guest Mode সাময়িকভাবে বন্ধ। Registered account দিয়ে Login করুন।');
+    if (!GUEST_MODE_ENABLED) throw new Error('Guest Mode is unavailable. Please sign in with a Registered Account.');
     fields = fields || {};
     var name = safeText(fields.name || 'Guest Student', 80) || 'Guest Student';
     var college = safeText(fields.college || '', 120);
