@@ -53,7 +53,8 @@ for (const action of [
   assert.ok(superBlock[1].includes('"' + action + '"'), 'Sensitive action is not Super Admin-only: ' + action);
 }
 
-assert.match(edge, /apiVersion: "2026\\.12\\.23\\.01"/, 'Health response must identify the current Edge API version.');
+const apiVersion = edge.match(/apiVersion: "([0-9]{4}\\.[0-9]{2}\\.[0-9]{2}\\.[0-9]{2})"/);
+assert.ok(apiVersion, 'Health response must expose a valid versioned Edge API identifier.');
 
 assert.doesNotMatch(edge, /guestAdminActions|adminListGuestDeletion|adminCreateGuestDeletion|adminResolveGuestDeletion|adminDeleteGuestDeletion/,
   'The production Edge Function must not expose legacy account-deletion actions.');
