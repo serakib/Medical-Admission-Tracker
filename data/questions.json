@@ -34403,5 +34403,1705 @@
     "explanation": "রুই মাছের pharyngeal teeth খাদ্য চূর্ণ করতে সাহায্য করে।",
     "source": "Practice Set 7",
     "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_001",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি বলয় (ring) পিছলানো ছাড়া অনুভূমিক তলে গড়িয়ে চলছে। এর ঘূর্ণন গতিশক্তি ও চলন গতিশক্তির অনুপাত কত?",
+    "options": {
+      "A": "1 : 1",
+      "B": "1 : 2",
+      "C": "2 : 1",
+      "D": "2 : 5"
+    },
+    "correctAnswer": "A",
+    "explanation": "বলয়ের জড়তার ভ্রামক MR² এবং গড়ানোর শর্তে v=Rω; তাই ঘূর্ণন ও চলন গতিশক্তি সমান।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_002",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি কণা R ব্যাসার্ধের বৃত্তাকার পথে অর্ধেক পরিভ্রমণ করলে এর অতিক্রান্ত দূরত্ব ও সরণের মান যথাক্রমে কত?",
+    "options": {
+      "A": "πR ও শূন্য",
+      "B": "πR ও 2R",
+      "C": "2πR ও 2R",
+      "D": "2R ও πR"
+    },
+    "correctAnswer": "B",
+    "explanation": "অর্ধবৃত্তের চাপের দৈর্ঘ্য πR এবং দুই প্রান্তের সরল দূরত্ব ব্যাস 2R।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_003",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Every doctor and nurse ____ on duty during the flood last night.",
+    "options": {
+      "A": "are",
+      "B": "was",
+      "C": "were",
+      "D": "have been"
+    },
+    "correctAnswer": "B",
+    "explanation": "Every-যুক্ত যৌগিক subject-এ singular verb ব্যবহৃত হয়; last night অতীত সময় নির্দেশ করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_004",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "আলোক-রাসায়নিক ধোঁয়াশায় (photochemical smog) উপস্থিত চোখ জ্বালাকারী কোন যৌগটি একটি সেকেন্ডারি দূষক?",
+    "options": {
+      "A": "SO₂",
+      "B": "NO",
+      "C": "CO",
+      "D": "PAN (পারঅক্সিঅ্যাসিটাইল নাইট্রেট)"
+    },
+    "correctAnswer": "D",
+    "explanation": "PAN বায়ুমণ্ডলে আলোক-রাসায়নিক বিক্রিয়ায় গঠিত একটি গৌণ দূষক।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_005",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "সম্পূর্ণ সম্পৃক্ত অবস্থায় 1 গ্রাম হিমোগ্লোবিন প্রায় কত মিলিলিটার O₂ বহন করতে পারে?",
+    "options": {
+      "A": "0.34 mL",
+      "B": "1.34 mL",
+      "C": "13.4 mL",
+      "D": "4.0 mL"
+    },
+    "correctAnswer": "B",
+    "explanation": "১ গ্রাম হিমোগ্লোবিন প্রায় ১.৩৪ mL অক্সিজেনের সঙ্গে যুক্ত হতে পারে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_006",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ফুল না ফুটে বদ্ধ অবস্থাতেই স্ব-পরাগায়ন ঘটলে তাকে কী বলে?",
+    "options": {
+      "A": "কেসমোগ্যামি",
+      "B": "জেনোগ্যামি",
+      "C": "জিটোনোগ্যামি",
+      "D": "ক্লিস্টোগ্যামি"
+    },
+    "correctAnswer": "D",
+    "explanation": "ক্লিস্টোগ্যামাস ফুল না খুলেই স্ব-পরাগায়িত হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_007",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ফুসফুস : শ্বসন :: বৃক্ক : ?",
+    "options": {
+      "A": "প্রজনন",
+      "B": "সংবহন",
+      "C": "পরিপাক",
+      "D": "রেচন"
+    },
+    "correctAnswer": "D",
+    "explanation": "বৃক্কের প্রধান কাজ রক্ত থেকে বর্জ্য অপসারণ ও মূত্র তৈরি।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_008",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "অঙ্কুরিত তৈলবীজে সঞ্চিত ফ্যাটকে শর্করায় রূপান্তরে (গ্লাইঅক্সিলেট চক্র) অংশ নেয় কোন অঙ্গাণু?",
+    "options": {
+      "A": "স্ফেরোজোম",
+      "B": "গ্লাইঅক্সিজোম",
+      "C": "লাইসোজোম",
+      "D": "মাইক্রোজোম"
+    },
+    "correctAnswer": "B",
+    "explanation": "গ্লাইঅক্সিজোমে গ্লাইঅক্সিলেট চক্রের এনজাইম থাকে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_009",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ঘাসজাতীয় একবীজপত্রী পাতার ঊর্ধ্বত্বকে অবস্থিত যে বড়, পাতলা প্রাচীরের কোষগুলো পানির অভাবে চুপসে পাতাকে গুটিয়ে দেয়, সেগুলোকে কী বলে?",
+    "options": {
+      "A": "বুলিফর্ম (মোটর) কোষ",
+      "B": "প্যাসেজ কোষ",
+      "C": "রক্ষীকোষ",
+      "D": "সহকারী কোষ"
+    },
+    "correctAnswer": "A",
+    "explanation": "বুলিফর্ম কোষের টারজিডিটি কমলে পাতা গুটিয়ে যায়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_010",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "কপার তড়িৎদ্বার ব্যবহার করে CuSO₄ দ্রবণের তড়িৎ বিশ্লেষণ করলে অ্যানোডে কী ঘটে?",
+    "options": {
+      "A": "O₂ গ্যাস নির্গত হয়",
+      "B": "SO₄²⁻ জারিত হয়ে S₂O₈²⁻ তৈরি হয়",
+      "C": "অ্যানোডে কপার জমা হয়",
+      "D": "অ্যানোডের Cu জারিত হয়ে Cu²⁺ রূপে দ্রবণে যায়"
+    },
+    "correctAnswer": "D",
+    "explanation": "সক্রিয় কপার অ্যানোড দ্রবীভূত হয়ে Cu²⁺ আয়ন তৈরি করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_011",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Annelida পর্বের প্রাণীর (যেমন কেঁচো) রেচন অঙ্গ কোনটি?",
+    "options": {
+      "A": "নেফ্রিডিয়া",
+      "B": "সবুজ গ্রন্থি",
+      "C": "শিখা কোষ",
+      "D": "ম্যালপিজিয়ান নালিকা"
+    },
+    "correctAnswer": "A",
+    "explanation": "অ্যানেলিডদের রেচন অঙ্গ নেফ্রিডিয়া।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_012",
+    "year": "practice",
+    "subject": "ethics",
+    "category": "medical",
+    "question": "ওয়ার্ড ক্লাসে অনুপস্থিত এক বন্ধু তোমাকে অনুরোধ করল হাজিরা খাতায় তার হয়ে সই (proxy) করে দিতে। তোমার সবচেয়ে উপযুক্ত আচরণ কোনটি?",
+    "options": {
+      "A": "বন্ধুত্ব রক্ষার জন্য এবারের মতো সই করে দেওয়া",
+      "B": "অন্য সহপাঠীদের সামনে তাকে উপহাস করা",
+      "C": "সই করে দিয়ে পরে শিক্ষককে জানানো",
+      "D": "বিনয়ের সঙ্গে অস্বীকার করে পরে ক্লাসের নোট দিয়ে সাহায্য করা"
+    },
+    "correctAnswer": "D",
+    "explanation": "অসততা এড়িয়ে বন্ধুকে গঠনমূলকভাবে সাহায্য করাই উপযুক্ত।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_013",
+    "year": "practice",
+    "subject": "gk",
+    "category": "medical",
+    "question": "একুশের গান 'আমার ভাইয়ের রক্তে রাঙানো একুশে ফেব্রুয়ারি'-র বর্তমানে প্রচলিত সুরটি কার করা?",
+    "options": {
+      "A": "সমর দাস",
+      "B": "আবদুল লতিফ",
+      "C": "আলতাফ মাহমুদ",
+      "D": "আবদুল গাফ্‌ফার চৌধুরী"
+    },
+    "correctAnswer": "C",
+    "explanation": "গানটির বহুল প্রচলিত সুরকার আলতাফ মাহমুদ।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_014",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "শিখা পরীক্ষায় কোন ধাতব আয়ন আপেল-সবুজ (হালকা হলদে-সবুজ) বর্ণের শিখা দেয়?",
+    "options": {
+      "A": "K⁺",
+      "B": "Sr²⁺",
+      "C": "Ba²⁺",
+      "D": "Ca²⁺"
+    },
+    "correctAnswer": "C",
+    "explanation": "বেরিয়াম লবণ আপেল-সবুজ শিখা দেয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_015",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Fill in the blank with the correct preposition: She is married ____ a surgeon.",
+    "options": {
+      "A": "to",
+      "B": "with",
+      "C": "for",
+      "D": "by"
+    },
+    "correctAnswer": "A",
+    "explanation": "সঠিক idiomatic usage হলো married to someone।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_016",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "গলিত MgCl₂ এর মধ্য দিয়ে 2 F তড়িৎ চালনা করলে ক্যাথোডে কত গ্রাম Mg জমা হবে? (Mg = 24)",
+    "options": {
+      "A": "12 g",
+      "B": "6 g",
+      "C": "24 g",
+      "D": "48 g"
+    },
+    "correctAnswer": "C",
+    "explanation": "Mg²⁺ + 2e⁻ → Mg; 2 ফ্যারাডেতে ১ মোল বা ২৪ গ্রাম Mg জমে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_017",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the synonym of 'ABATE'. (The pain began to abate after the injection.)",
+    "options": {
+      "A": "Prolong",
+      "B": "Intensify",
+      "C": "Provoke",
+      "D": "Subside"
+    },
+    "correctAnswer": "D",
+    "explanation": "Abate অর্থ কমে যাওয়া; subside সমার্থক।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_018",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "নিচের কোন আয়নিক যৌগের ল্যাটিস শক্তি সবচেয়ে বেশি?",
+    "options": {
+      "A": "MgO",
+      "B": "NaCl",
+      "C": "CsCl",
+      "D": "KCl"
+    },
+    "correctAnswer": "A",
+    "explanation": "MgO-তে দ্বি-আধানযুক্ত ছোট আয়ন থাকায় আকর্ষণ ও ল্যাটিস শক্তি বেশি।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_019",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "প্রাপ্তবয়স্ক মানুষের শ্বাসপথের যে অংশে গ্যাস বিনিময় হয় না, সেই অ্যানাটমিক্যাল ডেড স্পেসের আয়তন প্রায় কত?",
+    "options": {
+      "A": "500 mL",
+      "B": "3000 mL",
+      "C": "1200 mL",
+      "D": "150 mL"
+    },
+    "correctAnswer": "D",
+    "explanation": "স্বাভাবিক প্রাপ্তবয়স্কের anatomical dead space প্রায় ১৫০ mL।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_020",
+    "year": "practice",
+    "subject": "gk",
+    "category": "medical",
+    "question": "রুই-জাতীয় (কার্প) মাছের প্রাকৃতিক প্রজননক্ষেত্র হিসেবে বিখ্যাত চট্টগ্রাম অঞ্চলের নদী কোনটি?",
+    "options": {
+      "A": "মাতামুহুরী",
+      "B": "হালদা",
+      "C": "কর্ণফুলী",
+      "D": "সাঙ্গু"
+    },
+    "correctAnswer": "B",
+    "explanation": "হালদা নদী কার্পজাতীয় মাছের প্রাকৃতিক প্রজননক্ষেত্র হিসেবে পরিচিত।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_021",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "রুই মাছের বায়ুথলিকে অন্তঃকর্ণের সাথে যুক্ত করে শব্দতরঙ্গ পরিবহনে সাহায্য করে কোন গঠন?",
+    "options": {
+      "A": "ডাক্টাস কুভিয়েরি",
+      "B": "পার্শ্বরেখা তন্ত্র",
+      "C": "অপারকুলাম",
+      "D": "ওয়েবেরিয়ান অসিকল"
+    },
+    "correctAnswer": "D",
+    "explanation": "ওয়েবেরিয়ান অসিকল বায়ুথলির কম্পন অন্তঃকর্ণে পৌঁছাতে সাহায্য করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_022",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "27°C তাপমাত্রায় কোনো আদর্শ গ্যাসের অণুগুলোর গড় গতিশক্তি দ্বিগুণ করতে হলে গ্যাসটিকে কত তাপমাত্রায় উত্তপ্ত করতে হবে?",
+    "options": {
+      "A": "300°C",
+      "B": "600°C",
+      "C": "327°C",
+      "D": "54°C"
+    },
+    "correctAnswer": "C",
+    "explanation": "গড় গতিশক্তি পরম তাপমাত্রার সমানুপাতিক; 300 K দ্বিগুণ হলে 600 K বা 327°C।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_023",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "নিচের অক্সাইডগুলোর মধ্যে কোনটি সবচেয়ে তীব্র অম্লধর্মী?",
+    "options": {
+      "A": "Cl₂O₇",
+      "B": "Al₂O₃",
+      "C": "Na₂O",
+      "D": "MgO"
+    },
+    "correctAnswer": "A",
+    "explanation": "Cl₂O₇ উচ্চ জারণ অবস্থার অধাতব অক্সাইড; এটি অম্লীয় অক্সাইড।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_024",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Malvaceae গোত্রের (যেমন জবা) ফুলের দলমণ্ডলে কোন ধরনের পুষ্পপত্রবিন্যাস দেখা যায়?",
+    "options": {
+      "A": "পাকানো (টুইস্টেড)",
+      "B": "ভেক্সিলারি",
+      "C": "কুইনকানশিয়াল",
+      "D": "প্রান্তস্পর্শী (ভালভেট)"
+    },
+    "correctAnswer": "A",
+    "explanation": "জবা ফুলের পাপড়িতে twisted aestivation দেখা যায়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_025",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "'কোনো বিক্রিয়ার মোট এনথালপি পরিবর্তন বিক্রিয়াটি এক ধাপে বা একাধিক ধাপে সম্পন্ন হোক না কেন, একই থাকে' — এটি কোন সূত্র?",
+    "options": {
+      "A": "ল্যাভয়সিয়ে-ল্যাপলাস সূত্র",
+      "B": "ভরক্রিয়া সূত্র",
+      "C": "লা-শাতেলিয়ারের নীতি",
+      "D": "হেসের তাপ সমষ্টিকরণ সূত্র"
+    },
+    "correctAnswer": "D",
+    "explanation": "এনথালপি পরিবর্তন পথনিরপেক্ষ—এটাই হেসের সূত্র।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_026",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "220 V–100 W ও 220 V–60 W লেখা দুটি বাল্বকে শ্রেণিতে যুক্ত করে 220 V লাইনে সংযোগ দেওয়া হলো। কোনটি ঘটবে?",
+    "options": {
+      "A": "কোনো বাল্বই জ্বলবে না",
+      "B": "60 W বাল্বটি বেশি উজ্জ্বল জ্বলবে",
+      "C": "উভয় বাল্ব সমান উজ্জ্বল জ্বলবে",
+      "D": "100 W বাল্বটি বেশি উজ্জ্বল জ্বলবে"
+    },
+    "correctAnswer": "B",
+    "explanation": "একই প্রবাহে P=I²R; 60 W বাল্বের রোধ বেশি, তাই সেটি বেশি শক্তি অপচয় করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_027",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "প্রাপ্তবয়স্ক অবস্থায় গ্রোথ হরমোনের অতিরিক্ত নিঃসরণে হাত, পা ও চোয়ালের অস্থি অস্বাভাবিক মোটা হয়ে যাওয়াকে কী বলে?",
+    "options": {
+      "A": "ক্রেটিনিজম",
+      "B": "জাইগান্টিজম",
+      "C": "মিক্সিডিমা",
+      "D": "অ্যাক্রোমেগালি"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রাপ্তবয়স্কে অতিরিক্ত GH অ্যাক্রোমেগালি ঘটায়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_028",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "কাচ তৈরির সময় কোন যৌগ যোগ করলে কাচ নীল বর্ণ ধারণ করে?",
+    "options": {
+      "A": "ম্যাঙ্গানিজ ডাইঅক্সাইড (MnO₂)",
+      "B": "কিউপ্রাস অক্সাইড (Cu₂O)",
+      "C": "কোবাল্ট অক্সাইড (CoO)",
+      "D": "ক্রোমিয়াম অক্সাইড (Cr₂O₃)"
+    },
+    "correctAnswer": "C",
+    "explanation": "কোবাল্ট অক্সাইড কাচে নীল রং সৃষ্টি করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_029",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "Fe₃O₄ যৌগে Fe এর গড় জারণ সংখ্যা কত?",
+    "options": {
+      "A": "+8/3",
+      "B": "+4/3",
+      "C": "+3",
+      "D": "+2"
+    },
+    "correctAnswer": "A",
+    "explanation": "৩টি Fe-এর মোট জারণ সংখ্যা +৮; গড় +৮/৩।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_030",
+    "year": "practice",
+    "subject": "ethics",
+    "category": "medical",
+    "question": "একজন মেডিকেল শিক্ষার্থী ওয়ার্ডে একটি বিরল রোগের ক্ষত দেখে রোগীর মুখসহ ছবি তুলে শিক্ষামূলক উদ্দেশ্যে ফেসবুকে পোস্ট করতে চায়। সবচেয়ে উপযুক্ত সিদ্ধান্ত কোনটি?",
+    "options": {
+      "A": "বন্ধুদের ব্যক্তিগত মেসেঞ্জার গ্রুপে পাঠানো",
+      "B": "রোগীর লিখিত সম্মতি ছাড়া শনাক্তযোগ্য কোনো ছবি তোলা বা শেয়ার না করা",
+      "C": "শিক্ষামূলক উদ্দেশ্য হলে সম্মতি ছাড়াই পোস্ট করা",
+      "D": "শুধু রোগীর নাম বাদ দিয়ে মুখসহ ছবি পোস্ট করা"
+    },
+    "correctAnswer": "B",
+    "explanation": "রোগীর গোপনীয়তা ও অবহিত সম্মতি রক্ষা করতে হবে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_031",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "পেশি সংকোচনের 'স্লাইডিং ফিলামেন্ট মতবাদ' (১৯৫৪) কারা প্রস্তাব করেন?",
+    "options": {
+      "A": "ওয়াটসন ও ক্রিক",
+      "B": "সিঙ্গার ও নিকলসন",
+      "C": "হজকিন ও হাক্সলি",
+      "D": "হাক্সলি ও হ্যানসন"
+    },
+    "correctAnswer": "D",
+    "explanation": "হাক্সলি ও হ্যানসন স্লাইডিং ফিলামেন্ট মডেল প্রস্তাব করেন।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_032",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "m ভরের একটি বস্তু v বেগে চলে একই ভরের একটি স্থির বস্তুকে ধাক্কা দিয়ে তার সাথে আটকে যায়। সংঘর্ষে আদি গতিশক্তির কত অংশ হারিয়ে যায়?",
+    "options": {
+      "A": "3/4",
+      "B": "শূন্য",
+      "C": "1/2",
+      "D": "1/4"
+    },
+    "correctAnswer": "C",
+    "explanation": "ভরবেগ সংরক্ষণে যৌথ বেগ v/2; শেষ গতিশক্তি আদি গতিশক্তির অর্ধেক।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_033",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Pteris-এর রেণুধর উদ্ভিদের (স্পোরোফাইট) মূল কোন ধরনের?",
+    "options": {
+      "A": "প্রধান মূল (স্থানিক)",
+      "B": "অস্থানিক মূল",
+      "C": "কোরালয়েড মূল",
+      "D": "রাইজয়েড"
+    },
+    "correctAnswer": "B",
+    "explanation": "ফার্নের স্পোরোফাইটে অস্থানিক মূল থাকে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_034",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "'To be under the weather' means —",
+    "options": {
+      "A": "to be very angry",
+      "B": "to be caught in the rain",
+      "C": "to be extremely busy",
+      "D": "to feel slightly unwell"
+    },
+    "correctAnswer": "D",
+    "explanation": "Idiomটির অর্থ অসুস্থ বা শরীর খারাপ বোধ করা।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_035",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "ক্লোরোফর্ম (CHCl₃) কে গাঢ় রঙের বোতলে কানায় কানায় পূর্ণ করে রাখা হয় কেন?",
+    "options": {
+      "A": "আলো ও বায়ুর O₂ দ্বারা জারিত হয়ে বিষাক্ত COCl₂ তৈরি করে",
+      "B": "বায়ুর জলীয় বাষ্পের সাথে বিক্রিয়ায় মিথানল তৈরি করে",
+      "C": "আলোর উপস্থিতিতে পলিমারায়িত হয়",
+      "D": "আলোতে বিস্ফোরকভাবে বিয়োজিত হয়ে H₂ উৎপন্ন করে"
+    },
+    "correctAnswer": "A",
+    "explanation": "আলো ও অক্সিজেনে ক্লোরোফর্ম থেকে বিষাক্ত ফসজিন তৈরি হতে পারে; গাঢ় বোতল ও কম বায়ু তা কমায়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_036",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Which of the following sentences is grammatically correct?",
+    "options": {
+      "A": "One of the patients have recovered fully.",
+      "B": "One of the patients has recovered fully.",
+      "C": "One of the patient have recovered fully.",
+      "D": "One of the patient has recovered fully."
+    },
+    "correctAnswer": "B",
+    "explanation": "One of + plural noun-এর পরে মূল subject one হওয়ায় singular verb has বসে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_037",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Fill in the blank: All children should be vaccinated ____ measles.",
+    "options": {
+      "A": "by",
+      "B": "against",
+      "C": "from",
+      "D": "with"
+    },
+    "correctAnswer": "B",
+    "explanation": "কোনো রোগের বিরুদ্ধে টিকা বোঝাতে vaccinated against ব্যবহৃত হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_038",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Hydra-র মুক্ত প্রান্তে যে শঙ্কু আকৃতির উঁচু অংশের চূড়ায় মুখছিদ্র অবস্থিত, তাকে কী বলে?",
+    "options": {
+      "A": "কর্ষিকা",
+      "B": "হাইপোস্টোম",
+      "C": "মুকুল",
+      "D": "পাদচাকতি"
+    },
+    "correctAnswer": "B",
+    "explanation": "হাইপোস্টোমের শীর্ষে হাইড্রার মুখছিদ্র থাকে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_039",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "কাচের (μ = 1.5) একটি উত্তল লেন্সের বায়ুতে ফোকাস দূরত্ব 20 cm। লেন্সটিকে পানিতে (μ = 4/3) ডুবালে এর ফোকাস দূরত্ব কত হবে?",
+    "options": {
+      "A": "26.7 cm",
+      "B": "20 cm",
+      "C": "80 cm",
+      "D": "40 cm"
+    },
+    "correctAnswer": "C",
+    "explanation": "পানিতে লেন্সের আপেক্ষিক প্রতিসরাঙ্ক কমে; প্রদত্ত মানে ফোকাস দূরত্ব চারগুণ, ৮০ cm।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_040",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "আসিফ তার বাড়ি থেকে 4 km উত্তরে হাঁটল। তারপর ডান দিকে ঘুরে আরও 3 km হাঁটল। এখন সে বাড়ি থেকে সরলরেখায় কত দূরে আছে?",
+    "options": {
+      "A": "5 km",
+      "B": "7 km",
+      "C": "6 km",
+      "D": "1 km"
+    },
+    "correctAnswer": "A",
+    "explanation": "লম্ব দুই বাহু ৪ ও ৩ km; পিথাগোরাসে সরণ ৫ km।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_041",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "এক্স-রে তড়িৎক্ষেত্র বা চৌম্বকক্ষেত্র দ্বারা বিক্ষিপ্ত হয় না, কারণ এটি—",
+    "options": {
+      "A": "আলফা কণার স্রোত",
+      "B": "দ্রুতগামী ইলেকট্রনের স্রোত",
+      "C": "আধানহীন, উচ্চ কম্পাঙ্কের তড়িৎচৌম্বক তরঙ্গ",
+      "D": "ধনাত্মক আয়নের স্রোত"
+    },
+    "correctAnswer": "C",
+    "explanation": "এক্স-রে আধানহীন তড়িৎচৌম্বক বিকিরণ, তাই বৈদ্যুতিক বা চৌম্বক ক্ষেত্রে বেঁকে যায় না।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_042",
+    "year": "practice",
+    "subject": "aptitude",
+    "category": "medical",
+    "question": "ধারাটির পরবর্তী সংখ্যা কত? 3, 7, 15, 31, 63, ?",
+    "options": {
+      "A": "127",
+      "B": "125",
+      "C": "95",
+      "D": "126"
+    },
+    "correctAnswer": "A",
+    "explanation": "প্রতিটি পদ আগের পদের দ্বিগুণের সঙ্গে ১ যোগ করে; পরের পদ ১২৭।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_043",
+    "year": "practice",
+    "subject": "gk",
+    "category": "medical",
+    "question": "মুজিবনগর সরকারে বঙ্গবন্ধু শেখ মুজিবুর রহমানের অনুপস্থিতিতে অস্থায়ী (ভারপ্রাপ্ত) রাষ্ট্রপতির দায়িত্ব পালন করেন কে?",
+    "options": {
+      "A": "তাজউদ্দীন আহমদ",
+      "B": "এম মনসুর আলী",
+      "C": "সৈয়দ নজরুল ইসলাম",
+      "D": "এ এইচ এম কামারুজ্জামান"
+    },
+    "correctAnswer": "C",
+    "explanation": "মুজিবনগর সরকারের অস্থায়ী রাষ্ট্রপতি ছিলেন সৈয়দ নজরুল ইসলাম।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_044",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the correctly spelt word (name of a common bowel disorder).",
+    "options": {
+      "A": "Diarrhoea",
+      "B": "Diarrohea",
+      "C": "Diarhoea",
+      "D": "Diahrroea"
+    },
+    "correctAnswer": "A",
+    "explanation": "Diarrhoea হলো প্রচলিত ব্রিটিশ ইংরেজি বানান।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_045",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "ল্যাবরেটরিতে পিপেট দিয়ে নির্দিষ্ট আয়তনের দ্রবণ টেনে নেওয়ার নিরাপদ পদ্ধতি কোনটি?",
+    "options": {
+      "A": "বুরেট থেকে সরাসরি পিপেটে ঢেলে",
+      "B": "পিপেট ফিলার বা রাবার সাকশন বাল্ব ব্যবহার করে",
+      "C": "পিপেটের উপরে ফানেল বসিয়ে ঢেলে",
+      "D": "মুখ দিয়ে আস্তে আস্তে চুষে"
+    },
+    "correctAnswer": "B",
+    "explanation": "পিপেট ফিলার ব্যবহার করলে মুখ দিয়ে তরল টানার ঝুঁকি থাকে না।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_046",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "NH₃ ও NF₃ উভয় অণুই ত্রিকোণাকার পিরামিডীয়, তবুও NF₃ এর দ্বিপোল ভ্রামক NH₃ অপেক্ষা অনেক কম। এর কারণ কোনটি?",
+    "options": {
+      "A": "N–F বন্ধন ভ্রামক নিঃসঙ্গ যুগলের ভ্রামকের বিপরীতমুখী",
+      "B": "NF₃ এর N এ নিঃসঙ্গ যুগল অনুপস্থিত",
+      "C": "NF₃ এ N sp² সংকরিত, অণু সমতলীয়",
+      "D": "F এর তড়িৎঋণাত্মকতা N অপেক্ষা কম"
+    },
+    "correctAnswer": "A",
+    "explanation": "NF₃-এ N–F বন্ধন ভ্রামক lone-pair ভ্রামকের বিপরীতমুখী হওয়ায় আংশিক বাতিল হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_047",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ঘাসফড়িং-এর মুখোপাঙ্গের কোন অংশটি ঊর্ধ্বোষ্ঠ হিসেবে মুখছিদ্রকে উপর দিক থেকে ঢেকে রাখে?",
+    "options": {
+      "A": "ল্যাবিয়াম",
+      "B": "ম্যান্ডিবল",
+      "C": "হাইপোফ্যারিংক্স",
+      "D": "ল্যাব্রাম"
+    },
+    "correctAnswer": "D",
+    "explanation": "ল্যাব্রাম ঘাসফড়িংয়ের upper lip বা ঊর্ধ্বোষ্ঠ।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_048",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "M ভর ও R ব্যাসার্ধের একটি সুষম পাতলা গোলীয় খোলকের কেন্দ্র থেকে R/2 দূরত্বে (খোলকের ভেতরে) মহাকর্ষীয় প্রাবল্য কত?",
+    "options": {
+      "A": "GM/2R²",
+      "B": "GM/R²",
+      "C": "4GM/R²",
+      "D": "শূন্য"
+    },
+    "correctAnswer": "D",
+    "explanation": "সুষম পাতলা গোলীয় খোলকের অভ্যন্তরে মহাকর্ষীয় ক্ষেত্র শূন্য।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_049",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "দুধের শর্করা ল্যাকটোজ কোন দুটি মনোস্যাকারাইড নিয়ে গঠিত?",
+    "options": {
+      "A": "ফ্রুক্টোজ ও গ্যালাক্টোজ",
+      "B": "গ্লুকোজ ও গ্লুকোজ",
+      "C": "গ্লুকোজ ও ফ্রুক্টোজ",
+      "D": "গ্লুকোজ ও গ্যালাক্টোজ"
+    },
+    "correctAnswer": "D",
+    "explanation": "ল্যাকটোজ গ্লুকোজ ও গ্যালাক্টোজের সমন্বয়ে গঠিত।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_050",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "A ও B দুটি অশূন্য ভেক্টর হলে A · (A × B) এর মান কত?",
+    "options": {
+      "A": "A²B",
+      "B": "শূন্য",
+      "C": "AB sinθ",
+      "D": "A²B sinθ"
+    },
+    "correctAnswer": "B",
+    "explanation": "A×B ভেক্টর A-এর লম্ব; তাই ডট গুণফল শূন্য।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_051",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the correct passive form: \"Who wrote this prescription?\"",
+    "options": {
+      "A": "By whom has this prescription been written?",
+      "B": "By whom was this prescription written?",
+      "C": "Who was written this prescription?",
+      "D": "By whom this prescription was written?"
+    },
+    "correctAnswer": "B",
+    "explanation": "Simple past active-এর passive: By whom was this prescription written?",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_052",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "A morbid fear of water is called —",
+    "options": {
+      "A": "Xenophobia",
+      "B": "Hydrophobia",
+      "C": "Claustrophobia",
+      "D": "Acrophobia"
+    },
+    "correctAnswer": "B",
+    "explanation": "Hydrophobia অর্থ পানির প্রতি অস্বাভাবিক ভয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_053",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ধানের 'বাকানি' (অতিবৃদ্ধি) রোগ সৃষ্টিকারী ছত্রাক Gibberella fujikuroi নিয়ে গবেষণা থেকে কোন উদ্ভিদ হরমোন আবিষ্কৃত হয়?",
+    "options": {
+      "A": "জিবেরেলিন",
+      "B": "অ্যাবসিসিক এসিড",
+      "C": "সাইটোকাইনিন",
+      "D": "অক্সিন"
+    },
+    "correctAnswer": "A",
+    "explanation": "Bakanae রোগের ছত্রাক থেকে জিবেরেলিনের প্রভাব আবিষ্কারের সূত্র পাওয়া যায়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_054",
+    "year": "practice",
+    "subject": "gk",
+    "category": "medical",
+    "question": "প্রাকৃতিকভাবে সংক্রমিত variola major গুটিবসন্তে আক্রান্ত বিশ্বের সর্বশেষ রোগী ছিল শিশু রহিমা বানু (১৯৭৫)। তার গ্রামটি বাংলাদেশের বর্তমান কোন জেলায় অবস্থিত?",
+    "options": {
+      "A": "নোয়াখালী",
+      "B": "ভোলা",
+      "C": "পটুয়াখালী",
+      "D": "লক্ষ্মীপুর"
+    },
+    "correctAnswer": "B",
+    "explanation": "রহিমা বানু ভোলা জেলার কুরালিয়া গ্রামে ছিলেন।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_055",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ডিওডেনামে পিত্ত ও অগ্ন্যাশয় রসের প্রবেশ নিয়ন্ত্রণ করে অ্যাম্পুলা অব ভ্যাটারের মুখে অবস্থিত কোন বৃত্তাকার পেশি?",
+    "options": {
+      "A": "পাইলোরিক স্ফিংক্টার",
+      "B": "ইলিওসিকাল কপাটিকা",
+      "C": "কার্ডিয়াক স্ফিংক্টার",
+      "D": "স্ফিংক্টার অব অডি"
+    },
+    "correctAnswer": "D",
+    "explanation": "স্ফিংক্টার অব অডি অ্যাম্পুলা অব ভ্যাটারের মাধ্যমে রস প্রবেশ নিয়ন্ত্রণ করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_056",
+    "year": "practice",
+    "subject": "math",
+    "category": "medical",
+    "question": "৬ জন নার্স একই হারে কাজ করে একটি টিকাদান তালিকা ১০ দিনে সম্পন্ন করেন। একই হারে ১৫ জন নার্স কাজটি কত দিনে সম্পন্ন করবেন?",
+    "options": {
+      "A": "৪ দিন",
+      "B": "৫ দিন",
+      "C": "২৫ দিন",
+      "D": "৬ দিন"
+    },
+    "correctAnswer": "A",
+    "explanation": "মোট কাজ ৬×১০=৬০ nurse-days; ১৫ জনে সময় ৬০/১৫=৪ দিন।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_057",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "5.85 g NaCl পানিতে দ্রবীভূত করে 500 mL দ্রবণ তৈরি করা হলো। দ্রবণের মোলারিটি কত? (Na=23, Cl=35.5)",
+    "options": {
+      "A": "0.2 M",
+      "B": "0.1 M",
+      "C": "2.0 M",
+      "D": "0.5 M"
+    },
+    "correctAnswer": "A",
+    "explanation": "NaCl-এর মোল ৫.৮৫/৫৮.৫=০.১; আয়তন ০.৫ L, মোলারিটি ০.২ M।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_058",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "ANOREXIA : APPETITE :: AMNESIA : ?",
+    "options": {
+      "A": "Memory",
+      "B": "Speech",
+      "C": "Sleep",
+      "D": "Hearing"
+    },
+    "correctAnswer": "A",
+    "explanation": "Anorexia ক্ষুধার অভাব; amnesia স্মৃতির লোপ বা memory loss।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_059",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "নিউট্রন কণা আবিষ্কার করেন কে?",
+    "options": {
+      "A": "জে. জে. থমসন",
+      "B": "আর্নেস্ট রাদারফোর্ড",
+      "C": "নিলস বোর",
+      "D": "জেমস চ্যাডউইক"
+    },
+    "correctAnswer": "D",
+    "explanation": "জেমস চ্যাডউইক ১৯৩২ সালে নিউট্রন আবিষ্কার করেন।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_060",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Ulothrix-এর যৌন জননে উৎপন্ন গ্যামেটগুলো সাধারণত কয়টি ফ্ল্যাজেলাযুক্ত?",
+    "options": {
+      "A": "২টি",
+      "B": "বহু",
+      "C": "১টি",
+      "D": "৪টি"
+    },
+    "correctAnswer": "A",
+    "explanation": "Ulothrix-এর সমগ্যামেট সাধারণত দ্বিফ্ল্যাজেলাযুক্ত।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_061",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "কোনো বিক্রিয়ায় বিক্রিয়কের ঘনমাত্রা দ্বিগুণ করলে বিক্রিয়ার হার ৮ গুণ হয়। বিক্রিয়াটির ক্রম কত?",
+    "options": {
+      "A": "2",
+      "B": "8",
+      "C": "3",
+      "D": "4"
+    },
+    "correctAnswer": "C",
+    "explanation": "2ⁿ=8 হলে n=3।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_062",
+    "year": "practice",
+    "subject": "ethics",
+    "category": "medical",
+    "question": "জরুরি বিভাগে একজন প্রভাবশালী ব্যক্তির আত্মীয় হাতে সামান্য কাটা নিয়ে এসে আগে চিকিৎসা দাবি করছেন। একই সময়ে শ্বাসকষ্টে মুমূর্ষু এক দরিদ্র রোগী অপেক্ষায় আছেন। চিকিৎসকের করণীয় কোনটি?",
+    "options": {
+      "A": "জরুরিতা অনুযায়ী (triage) আগে মুমূর্ষু রোগীকে দেখা",
+      "B": "প্রভাবশালী ব্যক্তির আত্মীয়কে আগে দেখা",
+      "C": "যিনি আগে এসেছেন তাঁকে আগে দেখা",
+      "D": "দুজনকেই অন্য হাসপাতালে পাঠানো"
+    },
+    "correctAnswer": "A",
+    "explanation": "Triage-এ রোগীর জরুরিতা ও জীবনঝুঁকি অনুযায়ী অগ্রাধিকার নির্ধারিত হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_063",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "জাপানের 'মিনামাটা রোগ' কোন ভারী ধাতুর দূষণের কারণে সৃষ্টি হয়েছিল?",
+    "options": {
+      "A": "আর্সেনিক (As)",
+      "B": "ক্যাডমিয়াম (Cd)",
+      "C": "পারদ (Hg)",
+      "D": "সিসা (Pb)"
+    },
+    "correctAnswer": "C",
+    "explanation": "মিথাইল পারদ দূষিত খাদ্য গ্রহণের ফলে মিনামাটা রোগ হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_064",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "নিউক্লিয়াসের আকার প্রকাশে ব্যবহৃত দৈর্ঘ্যের একক 1 ফার্মি (fermi) সমান কত?",
+    "options": {
+      "A": "10⁻¹⁸ m",
+      "B": "10⁻¹⁰ m",
+      "C": "10⁻¹⁵ m",
+      "D": "10⁻¹² m"
+    },
+    "correctAnswer": "C",
+    "explanation": "১ ফার্মি বা ফেমটোমিটার = ১০⁻¹⁵ m।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_065",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the antonym of 'DORMANT'.",
+    "options": {
+      "A": "Latent",
+      "B": "Inactive",
+      "C": "Sleeping",
+      "D": "Active"
+    },
+    "correctAnswer": "D",
+    "explanation": "Dormant অর্থ নিষ্ক্রিয়; বিপরীত Active।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_066",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "হৃৎচক্রে দ্বিতীয় হৃৎশব্দ 'ডাব' (dub) সৃষ্টি হয় কোনটির কারণে?",
+    "options": {
+      "A": "অলিন্দ-নিলয় (AV) কপাটিকা বন্ধ হওয়ায়",
+      "B": "অলিন্দের সংকোচনে",
+      "C": "অর্ধচন্দ্রাকার কপাটিকা বন্ধ হওয়ায়",
+      "D": "নিলয়ে দ্রুত রক্ত প্রবেশে"
+    },
+    "correctAnswer": "C",
+    "explanation": "মহাধমনি ও ফুসফুসীয় ধমনির অর্ধচন্দ্রাকার কপাটিকা বন্ধে দ্বিতীয় হৃৎশব্দ হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_067",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি দণ্ডচুম্বককে খাড়াভাবে ধরা একটি তামার বলয়ের মধ্য দিয়ে ছেড়ে দেওয়া হলো। বলয়ের কাছাকাছি থাকার সময় চুম্বকটির ত্বরণ কেমন হবে?",
+    "options": {
+      "A": "g এর চেয়ে কম",
+      "B": "g এর চেয়ে বেশি",
+      "C": "g এর সমান",
+      "D": "শূন্য"
+    },
+    "correctAnswer": "A",
+    "explanation": "আবিষ্ট তড়িৎপ্রবাহের চৌম্বকীয় প্রভাব লেঞ্জের সূত্র অনুযায়ী পতনকে বাধা দেয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_068",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "মানুষের সুষুম্নাকাণ্ড থেকে কয় জোড়া সুষুম্না স্নায়ু (spinal nerve) বের হয়?",
+    "options": {
+      "A": "২৬ জোড়া",
+      "B": "৩১ জোড়া",
+      "C": "১২ জোড়া",
+      "D": "৩৩ জোড়া"
+    },
+    "correctAnswer": "B",
+    "explanation": "মানুষের ৩১ জোড়া spinal nerve রয়েছে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_069",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "pH = 2 ও pH = 5 মানবিশিষ্ট দুটি দ্রবণের H⁺ আয়নের ঘনমাত্রার অনুপাত কত?",
+    "options": {
+      "A": "3 : 1",
+      "B": "2 : 5",
+      "C": "1000 : 1",
+      "D": "100 : 1"
+    },
+    "correctAnswer": "C",
+    "explanation": "[H⁺] যথাক্রমে 10⁻² ও 10⁻⁵ M; অনুপাত ১০০০:১।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_070",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "স্থির তাপমাত্রায় কোনো তরলের একক ক্ষেত্রফলের পৃষ্ঠশক্তি সংখ্যাগতভাবে কোন রাশির সমান?",
+    "options": {
+      "A": "সান্দ্রতাঙ্ক",
+      "B": "পৃষ্ঠটান",
+      "C": "স্পর্শকোণ",
+      "D": "ইয়ং-এর গুণাঙ্ক"
+    },
+    "correctAnswer": "B",
+    "explanation": "একক ক্ষেত্রফল বাড়াতে প্রয়োজনীয় পৃষ্ঠশক্তি সংখ্যাগতভাবে পৃষ্ঠটানের সমান।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_071",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ল্যাকটোজকে আর্দ্রবিশ্লেষণ করলে কোন দুটি মনোস্যাকারাইড পাওয়া যায়?",
+    "options": {
+      "A": "গ্লুকোজ ও গ্যালাকটোজ",
+      "B": "গ্লুকোজ ও ফ্রুক্টোজ",
+      "C": "গ্লুকোজ ও গ্লুকোজ",
+      "D": "ফ্রুক্টোজ ও গ্যালাকটোজ"
+    },
+    "correctAnswer": "A",
+    "explanation": "ল্যাকটোজ হাইড্রোলাইসিসে গ্লুকোজ ও গ্যালাকটোজ পাওয়া যায়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_072",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "ফেনলকে ক্লোরোফর্ম ও জলীয় NaOH সহ উত্তপ্ত করে অম্লীকরণ করলে (রাইমার-টাইম্যান বিক্রিয়া) প্রধানত কোন যৌগ উৎপন্ন হয়?",
+    "options": {
+      "A": "ক্লোরোবেনজিন",
+      "B": "স্যালিসাইলিক এসিড",
+      "C": "বেনজালডিহাইড",
+      "D": "স্যালিসাইলালডিহাইড (o-হাইড্রক্সিবেনজালডিহাইড)"
+    },
+    "correctAnswer": "D",
+    "explanation": "Reimer–Tiemann বিক্রিয়ায় প্রধানত o-hydroxybenzaldehyde তৈরি হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_073",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "নেইল পলিশ রিমুভারের প্রধান দ্রাবক হিসেবে সাধারণত কোনটি ব্যবহৃত হয়?",
+    "options": {
+      "A": "মিথানল",
+      "B": "প্যারাফিন তেল",
+      "C": "অ্যাসিটোন",
+      "D": "গ্লিসারিন"
+    },
+    "correctAnswer": "C",
+    "explanation": "অ্যাসিটোন নেইল পলিশের রেজিন দ্রবীভূত করতে ব্যবহৃত হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_074",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ডাউন সিনড্রোমের কারণ কোনটি?",
+    "options": {
+      "A": "লিঙ্গ ক্রোমোসোম XXY",
+      "B": "লিঙ্গ ক্রোমোসোম XO",
+      "C": "১৮ নম্বর ক্রোমোসোমের মনোসোমি",
+      "D": "২১ নম্বর ক্রোমোসোমের ট্রাইসোমি"
+    },
+    "correctAnswer": "D",
+    "explanation": "ডাউন সিনড্রোম সাধারণত ২১ নম্বর ক্রোমোসোমের অতিরিক্ত কপির কারণে হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_075",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি সরল দোলকের ফাঁপা ববটি পানিতে পূর্ণ। ববের তলার একটি ছোট ছিদ্র দিয়ে পানি ধীরে ধীরে বেরিয়ে গেলে দোলকের পর্যায়কাল কীভাবে পরিবর্তিত হবে?",
+    "options": {
+      "A": "প্রথমে বাড়ে, পরে কমে আদি মানে ফিরে আসে",
+      "B": "ক্রমাগত বাড়তে থাকে",
+      "C": "অপরিবর্তিত থাকে",
+      "D": "প্রথমে কমে, পরে বাড়ে"
+    },
+    "correctAnswer": "A",
+    "explanation": "পানি বেরোনোর সময় যৌথ ভরকেন্দ্রের অবস্থান বদলায়; প্রচলিত আদর্শ মডেলে পর্যায়কাল প্রথমে বাড়ে, পরে কমে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_076",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the synonym of 'BENIGN' (as in 'a benign tumour').",
+    "options": {
+      "A": "Malignant",
+      "B": "Infectious",
+      "C": "Severe",
+      "D": "Harmless"
+    },
+    "correctAnswer": "D",
+    "explanation": "Benign tumour সাধারণত অ-ক্যানসারাস বা harmless।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_077",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ABO রক্তগ্রুপ আবিষ্কারের জন্য ১৯৩০ সালে চিকিৎসাবিজ্ঞানে নোবেল পুরস্কার পান কে?",
+    "options": {
+      "A": "এমিল ফন বেরিং",
+      "B": "রবার্ট কখ",
+      "C": "কার্ল ল্যান্ডস্টেইনার",
+      "D": "উইলিয়াম হার্ভে"
+    },
+    "correctAnswer": "C",
+    "explanation": "কার্ল ল্যান্ডস্টেইনার ABO blood group আবিষ্কারের জন্য নোবেল পান।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_078",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "C₃H₈O আণবিক সংকেতবিশিষ্ট কয়টি গাঠনিক সমাণু সম্ভব?",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "3",
+      "D": "2"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রোপান-১-অল, প্রোপান-২-অল এবং মেথক্সিইথেন—মোট তিনটি।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_079",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ক্ষুদ্রান্ত্রের মিউকোসায় ভিলাইয়ের গোড়ার মাঝে অবস্থিত কোন নলাকার গ্রন্থি আন্ত্রিক রস নিঃসরণ করে?",
+    "options": {
+      "A": "প্যারোটিড গ্রন্থি",
+      "B": "ব্রুনারের গ্রন্থি",
+      "C": "গ্যাস্ট্রিক গ্রন্থি",
+      "D": "লিবারকুনের ক্রিপ্ট"
+    },
+    "correctAnswer": "D",
+    "explanation": "Crypts of Lieberkühn ক্ষুদ্রান্ত্রের মিউকোসায় অবস্থিত এবং আন্ত্রিক রস নিঃসরণ করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_080",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "একজন সুস্থ মানুষের হৃৎস্পন্দন মিনিটে 72 বার এবং স্ট্রোক ভলিউম 70 mL হলে কার্ডিয়াক আউটপুট প্রায় কত?",
+    "options": {
+      "A": "প্রায় 5 L/min",
+      "B": "প্রায় 0.5 L/min",
+      "C": "প্রায় 50 L/min",
+      "D": "প্রায় 10 L/min"
+    },
+    "correctAnswer": "A",
+    "explanation": "কার্ডিয়াক আউটপুট = ৭২×৭০=৫০৪০ mL/min, অর্থাৎ প্রায় ৫ L/min।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_081",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "যে ক্রোমোসোমের সেন্ট্রোমিয়ার একেবারে এক প্রান্তে অবস্থিত, ফলে একটিমাত্র বাহু থাকে, তাকে কী বলে?",
+    "options": {
+      "A": "মেটাসেন্ট্রিক",
+      "B": "টেলোসেন্ট্রিক",
+      "C": "সাবমেটাসেন্ট্রিক",
+      "D": "অ্যাক্রোসেন্ট্রিক"
+    },
+    "correctAnswer": "B",
+    "explanation": "টেলোসেন্ট্রিক ক্রোমোসোমে সেন্ট্রোমিয়ার প্রান্তে থাকে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_082",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "লিন্ডলার প্রভাবকের উপস্থিতিতে বিউট-2-আইনকে H₂ দ্বারা বিজারিত করলে প্রধান উৎপাদ কোনটি?",
+    "options": {
+      "A": "বিউটেন",
+      "B": "সিস-বিউট-2-ইন",
+      "C": "বিউট-1-ইন",
+      "D": "ট্রান্স-বিউট-2-ইন"
+    },
+    "correctAnswer": "B",
+    "explanation": "Lindlar catalyst-এ alkyne-এর আংশিক hydrogenation-এ cis-alkene তৈরি হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_083",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the antonym of 'DILATE'.",
+    "options": {
+      "A": "Enlarge",
+      "B": "Expand",
+      "C": "Constrict",
+      "D": "Widen"
+    },
+    "correctAnswer": "C",
+    "explanation": "Dilate অর্থ প্রসারিত করা; constrict অর্থ সংকুচিত করা।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_084",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "'জীববৈচিত্র্যের হটস্পট' (Biodiversity hotspot) ধারণাটি ১৯৮৮ সালে প্রবর্তন করেন কে?",
+    "options": {
+      "A": "আলফ্রেড রাসেল ওয়ালেস",
+      "B": "ই. পি. ওডাম",
+      "C": "নরম্যান মায়ার্স",
+      "D": "এ. জি. ট্যান্সলি"
+    },
+    "correctAnswer": "C",
+    "explanation": "নরম্যান মায়ার্স ১৯৮৮ সালে biodiversity hotspot ধারণাটি প্রস্তাব করেন।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_085",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "The patient is now in the pink. Here 'in the pink' means —",
+    "options": {
+      "A": "in a great hurry",
+      "B": "blushing with shame",
+      "C": "in critical condition",
+      "D": "in very good health"
+    },
+    "correctAnswer": "D",
+    "explanation": "In the pink অর্থ সুস্বাস্থ্যে থাকা।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_086",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "প্রোটিন আবরণ (ক্যাপসিড) ছাড়া কেবল একসূত্রক বৃত্তাকার RNA দিয়ে গঠিত উদ্ভিদ-রোগ সৃষ্টিকারী সংক্রামক কণাকে কী বলে?",
+    "options": {
+      "A": "ভিরিয়ন",
+      "B": "ব্যাকটেরিওফাজ",
+      "C": "ভিরয়েড",
+      "D": "প্রিয়ন"
+    },
+    "correctAnswer": "C",
+    "explanation": "ভিরয়েড হলো প্রোটিন আবরণবিহীন ক্ষুদ্র বৃত্তাকার RNA সংক্রামক কণা।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_087",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "'বায়োটেকনোলজি' (জীবপ্রযুক্তি) শব্দটি ১৯১৯ সালে প্রথম ব্যবহার করেন কে?",
+    "options": {
+      "A": "হার্বার্ট বয়ার",
+      "B": "কার্ল এরেকি",
+      "C": "হ্যাবারল্যান্ড",
+      "D": "পল বার্গ"
+    },
+    "correctAnswer": "B",
+    "explanation": "কার্ল এরেকি ১৯১৯ সালে biotechnology শব্দটি ব্যবহার করেন।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_088",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "পরম শূন্য (0 K) তাপমাত্রায় বিশুদ্ধ (অন্তর্নিহিত) সিলিকন কীরূপ আচরণ করে?",
+    "options": {
+      "A": "n-টাইপ অর্ধপরিবাহীর মতো",
+      "B": "অতিপরিবাহীর মতো",
+      "C": "অন্তরকের মতো",
+      "D": "সুপরিবাহীর (ধাতুর) মতো"
+    },
+    "correctAnswer": "C",
+    "explanation": "০ K-এ intrinsic silicon-এ মুক্ত বাহক কার্যত থাকে না; তাই এটি অন্তরকের মতো আচরণ করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_089",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "+q ও −q মানের দুটি বিন্দু আধানের সংযোগ রেখার মধ্যবিন্দুতে কোনটি সঠিক?",
+    "options": {
+      "A": "বিভব ও তড়িৎ প্রাবল্য উভয়ই শূন্য",
+      "B": "তড়িৎ প্রাবল্য শূন্য কিন্তু বিভব শূন্য নয়",
+      "C": "বিভব ও তড়িৎ প্রাবল্য কোনোটিই শূন্য নয়",
+      "D": "বিভব শূন্য কিন্তু তড়িৎ প্রাবল্য শূন্য নয়"
+    },
+    "correctAnswer": "D",
+    "explanation": "মধ্যবিন্দুতে বিভব পরস্পর বাতিল হয়; তড়িৎ ক্ষেত্রের দিক একই হওয়ায় যোগ হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_090",
+    "year": "practice",
+    "subject": "ethics",
+    "category": "medical",
+    "question": "একজন সুস্থ মস্তিষ্কের প্রাপ্তবয়স্ক রোগীকে প্রস্তাবিত অস্ত্রোপচারের সুফল ও ঝুঁকি বিস্তারিত বোঝানো হয়েছে। এরপরও তিনি অস্ত্রোপচারে রাজি হচ্ছেন না। চিকিৎসকের সবচেয়ে উপযুক্ত পদক্ষেপ কোনটি?",
+    "options": {
+      "A": "আত্মীয়দের সম্মতি নিয়ে অস্ত্রোপচার করা",
+      "B": "রোগী পরিণতি বুঝেছেন কি না নিশ্চিত করে তাঁর সিদ্ধান্তকে সম্মান করা",
+      "C": "বারবার চাপ দিয়ে ভয় দেখানো",
+      "D": "সহযোগিতা না করায় ছুটি দিয়ে দেওয়া"
+    },
+    "correctAnswer": "B",
+    "explanation": "সিদ্ধান্ত গ্রহণে সক্ষম রোগীর informed refusal সম্মান করতে হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_091",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কোষপ্রাচীরবিহীন, বহুরূপী এবং সবচেয়ে ক্ষুদ্র মুক্তজীবী প্রোক্যারিওটিক কোষ কোনটি?",
+    "options": {
+      "A": "ক্ল্যামাইডিয়া",
+      "B": "স্ট্রেপটোমাইসিস",
+      "C": "রিকেটসিয়া",
+      "D": "মাইকোপ্লাজমা"
+    },
+    "correctAnswer": "D",
+    "explanation": "মাইকোপ্লাজমা কোষপ্রাচীরবিহীন ক্ষুদ্রতম মুক্তজীবী প্রোক্যারিওটদের একটি।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_092",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "চিকিৎসাক্ষেত্রে ব্যবহৃত MRI (Magnetic Resonance Imaging) কোন বর্ণালিবীক্ষণ কৌশলের নীতির উপর প্রতিষ্ঠিত?",
+    "options": {
+      "A": "ভর বর্ণালিবীক্ষণ",
+      "B": "NMR (নিউক্লীয় চৌম্বক অনুরণন)",
+      "C": "IR বর্ণালিবীক্ষণ",
+      "D": "UV-দৃশ্যমান বর্ণালিবীক্ষণ"
+    },
+    "correctAnswer": "B",
+    "explanation": "MRI-তে শক্তিশালী চৌম্বকক্ষেত্রে নিউক্লীয় চৌম্বক অনুরণনের নীতি ব্যবহৃত হয়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_093",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ক্যালভিন চক্রে CO₂ সংবন্ধনকারী যে এনজাইমকে পৃথিবীর সবচেয়ে প্রাচুর্যপূর্ণ প্রোটিন বলা হয়, সেটি কোনটি?",
+    "options": {
+      "A": "PEP কার্বক্সিলেজ",
+      "B": "রুবিস্কো (RuBP কার্বক্সিলেজ-অক্সিজিনেজ)",
+      "C": "ATP সিনথেজ",
+      "D": "কার্বনিক অ্যানহাইড্রেজ"
+    },
+    "correctAnswer": "B",
+    "explanation": "রুবিস্কো ক্যালভিন চক্রে CO₂ স্থিরীকরণ করে এবং অত্যন্ত প্রাচুর্যপূর্ণ প্রোটিন।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_094",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "জাইলেমে পানির ঊর্ধ্বমুখী পরিবহন ব্যাখ্যাকারী 'সংসক্তি-টান মতবাদ' (Cohesion-tension theory) কারা প্রস্তাব করেন?",
+    "options": {
+      "A": "ম্যুঞ্চ ও ক্রাফটস",
+      "B": "বোস ও ব্ল্যাকম্যান",
+      "C": "স্ট্রাসবার্গার ও সাক্স",
+      "D": "ডিক্সন ও জলি"
+    },
+    "correctAnswer": "D",
+    "explanation": "ডিক্সন ও জলি cohesion-tension theory প্রস্তাব করেন।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_095",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "বোম্যান্স ক্যাপসুলের অন্তঃপ্রাচীর যে বিশেষ পা-যুক্ত (পদাকার) কোষ দিয়ে গঠিত, যারা গ্লোমেরুলাসের কৈশিকজালিকা ঘিরে ছাঁকনির মতো কাজ করে, তাদের কী বলে?",
+    "options": {
+      "A": "কাফার কোষ",
+      "B": "পোডোসাইট",
+      "C": "ম্যাকুলা ডেনসা কোষ",
+      "D": "জাক্সটাগ্লোমেরুলার কোষ"
+    },
+    "correctAnswer": "B",
+    "explanation": "পোডোসাইটের foot processes filtration slit তৈরি করে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_096",
+    "year": "practice",
+    "subject": "aptitude",
+    "category": "medical",
+    "question": "একটি সংকেতে BLOOD-কে লেখা হয় AKNNC। একই নিয়মে HEART-কে কীভাবে লেখা হবে?",
+    "options": {
+      "A": "GEZQS",
+      "B": "GDZQS",
+      "C": "IFBSU",
+      "D": "GDZRS"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রতিটি অক্ষর এক ধাপ পেছালে HEART→GDZQS; তাই সঠিক উত্তর B, প্রদত্ত ঘ উত্তরসূচি অসঙ্গত।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_097",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "SO₂ অণুতে S পরমাণুর সংকরণ ও অণুর আকৃতি যথাক্রমে কোনটি?",
+    "options": {
+      "A": "sp, সরলরৈখিক",
+      "B": "sp³, ত্রিকোণাকার পিরামিডীয়",
+      "C": "sp², কৌণিক (V-আকৃতি)",
+      "D": "sp², ত্রিকোণাকার সমতলীয়"
+    },
+    "correctAnswer": "C",
+    "explanation": "SO₂-তে S-এর চারপাশে তিনটি electron domain; অণুটি bent বা V-shaped।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_098",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Chickenpox is a ____ disease; it spreads easily from one person to another.",
+    "options": {
+      "A": "contiguous",
+      "B": "conscious",
+      "C": "contagious",
+      "D": "continuous"
+    },
+    "correctAnswer": "C",
+    "explanation": "Contagious অর্থ সংক্রামক, যা সহজে ব্যক্তি থেকে ব্যক্তিতে ছড়ায়।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_099",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "সমোষ্ণ (isothermal) প্রক্রিয়ায় একটি আদর্শ গ্যাসের আপেক্ষিক তাপ কত?",
+    "options": {
+      "A": "শূন্য",
+      "B": "অসীম",
+      "C": "Cₚ এর সমান",
+      "D": "Cᵥ এর সমান"
+    },
+    "correctAnswer": "B",
+    "explanation": "সমোষ্ণ প্রক্রিয়ায় ΔT=0 হলেও তাপ আদান-প্রদান হতে পারে; ফলে প্রক্রিয়াগত heat capacity অসীম।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s8_100",
+    "year": "practice",
+    "subject": "ethics",
+    "category": "medical",
+    "question": "একজন পুরুষ চিকিৎসককে একজন নারী রোগীর স্তন পরীক্ষা করতে হবে। কোন পদক্ষেপটি সবচেয়ে যথাযথ?",
+    "options": {
+      "A": "পরীক্ষা না করে শুধু বর্ণনার ভিত্তিতে ওষুধ দেওয়া",
+      "B": "ওয়ার্ডের সবার সামনে পরীক্ষা করা",
+      "C": "কারণ বুঝিয়ে সম্মতি নিয়ে নারী সহকারীর উপস্থিতিতে আড়ালে পরীক্ষা করা",
+      "D": "কিছু না বলেই পরীক্ষা করা"
+    },
+    "correctAnswer": "C",
+    "explanation": "রোগীর সম্মতি, গোপনীয়তা ও chaperone-এর ব্যবস্থা নিশ্চিত করতে হবে।",
+    "source": "Practice Set 8 (Medical Exam 2026-27)",
+    "difficulty": "medium"
   }
 ]
