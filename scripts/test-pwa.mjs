@@ -503,8 +503,20 @@ assert.match(globalLeague, /var GUEST_MODE_ENABLED = false;/,
   'Guest Mode must be disabled through a reversible feature switch.');
 assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) return null;/,
   'Unauthenticated startup must not create new Guest identities.');
-assert.match(globalLeague, /Guest Mode সাময়িকভাবে বন্ধ/,
-  'Manual Guest creation must remain disabled.');
+assert.match(globalLeague, /Guest Mode is unavailable\. Please sign in with a Registered Account\./,
+  'Manual Guest creation must remain disabled with Registered-only guidance.');
+const currentCredentialsStart = globalLeague.indexOf('async function credentialsForCurrentUser()');
+const currentCredentialsEnd = globalLeague.indexOf('\\n  // Refresh the signed-in/Guest account snapshot', currentCredentialsStart);
+assert.ok(currentCredentialsStart >= 0 && currentCredentialsEnd > currentCredentialsStart,
+  'Current-user credential resolver must exist.');
+const currentCredentialsBlock = globalLeague.slice(currentCredentialsStart, currentCredentialsEnd);
+assert.ok(!currentCredentialsBlock.includes('return { guestToken: token }'),
+  'Production requests must never reuse legacy Guest tokens.');
+assert.match(globalLeague, /Registered account login is required for this action/ ,
+  'Unauthenticated server actions must require Registered login.');
+assert.ok(!leaderboardExperience.includes('Start Guest Session') &&
+  !leaderboardExperience.includes('guest account থেকেও friend request'),
+  'Live friend UI must not advertise Guest access.');
 assert.match(matApi, /Guest Mode has been removed from production\./,
   'Supabase must reject Guest account creation and legacy Guest-only actions.');
 assert.match(matApi, /Guest Mode is permanently unavailable\. Please sign in with a Registered Account\./,
