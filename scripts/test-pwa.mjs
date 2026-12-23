@@ -171,7 +171,7 @@ assert.match(worker, /const isOfflineDocument = requestedUrl\.pathname === new U
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v53/);
+assert.match(worker, /shell-v54/);
 assert.match(html, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
 assert.match(offline, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
 assert.match(fallback404, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
@@ -378,7 +378,7 @@ assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)') &&
   registerPage.includes('setPersistence(auth, browserLocalPersistence)'),
   'Both auth pages must explicitly use Firebase LOCAL persistence.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v53'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v54'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.ok(app.includes("this.setPreparationRoute(route, 'question-bank', item.id)"),
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -454,7 +454,7 @@ assert.match(html, /window\.history\.pushState[\s\S]*matHeaderMenu/,
   'Top-level menu clicks must create browser history entries so Back restores the previous URL.');
 assert.match(html, /window\.addEventListener\('popstate'/,
   'Top-level menus must restore or close when browser history changes.');
-assert.match(worker, /shell-v53/, 'The silent route/history update must use a fresh PWA shell cache.');
+assert.match(worker, /shell-v54/, 'The silent route/history update must use a fresh PWA shell cache.');
 assert.ok(redirects.includes('/exams/previous-year-questions/* / 200'),
   'Nested previous-year routes must resolve directly.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
@@ -529,7 +529,7 @@ assert.ok(!loginHtml.includes('signInAnonymously'),
   'Login portal must not import Firebase anonymous sign-in.');
 assert.match(app, /Guest Mode is paused\. Use the dedicated Registered Login\/Register routes\./,
   'Authentication buttons must route directly to Registered Login/Register.');
-assert.match(worker, /shell-v53/,
+assert.match(worker, /shell-v54/,
   'The PWA shell cache must be invalidated for the logged-out public mode.');
 assert.match(app, /const REGISTERED_ACCOUNT_REQUIRED = true;/,
   'Registered Account access must remain a reversible, explicit feature switch.');
