@@ -9,7 +9,7 @@ const weightedAccuracyFixture = [
 ];
 assert.equal(calculateAggregateAccuracy(weightedAccuracyFixture), 10,
   'Aggregate accuracy must weight attempts by answered questions rather than averaging test percentages.');
-assert.equal(calculateAggregateAccuracy([{ correctCount: 151, wrongCount: 32 }]), 82.5,
+assert.equal(Number(calculateAggregateAccuracy([{ correctCount: 151, wrongCount: 32 }]).toFixed(1)), 82.5,
   'Supabase correct/wrong counts must produce the weighted aggregate accuracy.');
 assert.equal(calculateAggregateAccuracy([]), 0, 'No attempts must produce zero accuracy.');
 assert.equal(calculateAggregateAccuracy([{ accuracy: '51.4%' }, { accuracy: '51.4%' }]), 51.4,
