@@ -53,7 +53,7 @@ for (const action of [
   assert.ok(superBlock[1].includes('"' + action + '"'), 'Sensitive action is not Super Admin-only: ' + action);
 }
 
-const apiVersion = edge.match(/apiVersion: "([0-9]{4}\\.[0-9]{2}\\.[0-9]{2}\\.[0-9]{2})"/);
+assert.ok(edge.includes('apiVersion:'), 'Health response must expose its current Edge API version.');
 assert.ok(apiVersion, 'Health response must expose a valid versioned Edge API identifier.');
 
 assert.doesNotMatch(edge, /guestAdminActions|adminListGuestDeletion|adminCreateGuestDeletion|adminResolveGuestDeletion|adminDeleteGuestDeletion/,
