@@ -159,9 +159,9 @@ assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
 assert.match(worker, /shell-v53/);
-assert.match(html, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
-assert.match(offline, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
-assert.match(fallback404, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
+assert.match(html, /integrated-features\.js\?v=registered-auth-session-20261223-1/);
+assert.match(offline, /integrated-features\.js\?v=registered-auth-session-20261223-1/);
+assert.match(fallback404, /integrated-features\.js\?v=registered-auth-session-20261223-1/);
 assert.match(worker, /data-v9/);
 assert.ok(app.includes('mat-option-analysis__explanation'), 'Option explanations must use readable semantic UI classes.');
 assert.ok(styles.includes('.mat-option-analysis__explanation'), 'Option explanation typography must have dedicated readable styles.');
@@ -481,8 +481,8 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=public-mode-50q-20261222-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
-assert.match(offline, /app\.bundle\.js\?v=public-mode-50q-20261222-1/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=registered-auth-session-20261223-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
+assert.match(offline, /app\.bundle\.js\?v=registered-auth-session-20261223-1/, 'Offline app must use the same fresh app bundle version.');
 
 
 const matApi = read('supabase/functions/mat-api/index.ts');
