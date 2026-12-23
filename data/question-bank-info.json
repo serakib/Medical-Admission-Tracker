@@ -1,13 +1,14 @@
 {
-  "totalQuestions": 1385,
+  "totalQuestions": 1495,
   "subjects": {
-    "biology": 423,
-    "chemistry": 334,
-    "physics": 277,
-    "english": 195,
-    "gk": 156
+    "biology": 454,
+    "chemistry": 358,
+    "physics": 302,
+    "english": 205,
+    "gk": 156,
+    "mathematics": 20
   },
-  "practiceTaggedQuestions": 200,
+  "practiceTaggedQuestions": 310,
   "yearTaggedQuestions": 1139,
   "untaggedYearQuestions": 46,
   "note": "Counts are calculated from questions.json. Year/source labels are retained from the supplied question records; automated checks validate structure and answer keys, not the historical authenticity of source labels."
