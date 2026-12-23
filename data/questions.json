@@ -7143,28 +7143,6 @@
     }
   },
   {
-    "id": "q_017",
-    "year": "practice",
-    "subject": "chemistry",
-    "question": "নিচের কোন অরবিটালটির ক্ষেত্রে (n + l) এর মান সবচেয়ে বেশি?",
-    "options": {
-      "A": "3d",
-      "B": "4s",
-      "C": "4p",
-      "D": "5s"
-    },
-    "correctAnswer": "C",
-    "explanation": "n+l গণনা করলে 3d = 3+2 = 5, 4p = 4+1 = 5 এবং 5s = 5+0 = 5। তাই সর্বোচ্চ n+l মান ৫—এটি তিনটি অরবিটালের ক্ষেত্রেই সমান। প্রশ্নে একটিমাত্র সঠিক উত্তর চাওয়া হলে প্রশ্ন বা বিকল্প সংশোধন করা প্রয়োজন।",
-    "source": "Medical Admission Question Practice",
-    "difficulty": "hard",
-    "optionExplanations": {
-      "A": "3d-এর জন্য n=3 ও l=2; তাই n+l=5। এটি সর্বোচ্চ মানের একটি উদাহরণ।",
-      "B": "4s-এর জন্য n=4 ও l=0; তাই n+l=4, যা ৫-এর চেয়ে কম।",
-      "C": "4p-এর জন্য n=4 ও l=1; তাই n+l=5। এটি 3d ও 5s-এর সঙ্গে সর্বোচ্চ মানে সমান।",
-      "D": "5s-এর জন্য n=5 ও l=0; তাই n+l=5। এটিও সর্বোচ্চ মানে 3d ও 4p-এর সঙ্গে সমান।"
-    }
-  },
-  {
     "id": "q_018",
     "year": "practice",
     "subject": "physics",
@@ -26243,7 +26221,7 @@
   {
     "id": "practice_2026_27_011",
     "year": "practice",
-    "subject": "physics",
+    "subject": "gk",
     "question": "রক্তচাপ মাপার যন্ত্রের নাম-",
     "options": {
       "A": "স্ফিগমোম্যানোমিটার",
@@ -26323,7 +26301,7 @@
   {
     "id": "practice_2026_27_016",
     "year": "practice",
-    "subject": "chemistry",
+    "subject": "gk",
     "question": "বাংলাদেশে সুপার সাইক্লোনে বাতাসের ঘন্টায় গতিবেগ হলো-",
     "options": {
       "A": "২২০ কিঃ মিঃ এর অধিক",
@@ -26355,7 +26333,7 @@
   {
     "id": "practice_2026_27_018",
     "year": "practice",
-    "subject": "chemistry",
+    "subject": "gk",
     "question": "বায়ুমণ্ডলের যে স্তরে প্রাকৃতিক দুর্যোগসমূহের উৎপত্তি হয় তা হলো-",
     "options": {
       "A": "মেসোস্ফিয়ার",
@@ -26611,7 +26589,7 @@
   {
     "id": "practice_2026_27_034",
     "year": "practice",
-    "subject": "chemistry",
+    "subject": "physics",
     "question": "অপটিক্যাল ফাইবারের প্রধান উপাদান হলো-",
     "options": {
       "A": "SiO₂",
@@ -26659,7 +26637,7 @@
   {
     "id": "practice_2026_27_037",
     "year": "practice",
-    "subject": "chemistry",
+    "subject": "physics",
     "question": "জীবাণুনাশক হিসেবে ব্যবহৃত অতিবেগুনী রশ্মির তরঙ্গদৈর্ঘ্য হলো-",
     "options": {
       "A": "230nm-265nm",
@@ -28801,281 +28779,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s1_071",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$\\begin{vmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{vmatrix}$ নির্ণায়কের মান কত?",
-    "options": {
-      "A": "1/2",
-      "B": "0",
-      "C": "1",
-      "D": "-1"
-    },
-    "correctAnswer": "B",
-    "explanation": "সারিগুলো সমান্তর প্রগমনে থাকায় নির্ণায়কের মান ০।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_072",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$a = 2\\hat{i} - \\hat{j} + 2\\hat{k}$ এবং $b = \\hat{i} + 2\\hat{j} + 2\\hat{k}$ হলে a বরাবর b এর অংশক (স্কেলার অভিক্ষেপ) কত?",
-    "options": {
-      "A": "4",
-      "B": "4/9",
-      "C": "4/3",
-      "D": "3/4"
-    },
-    "correctAnswer": "C",
-    "explanation": "$\\frac{a\\cdot b}{|a|} = \\frac{2-2+4}{\\sqrt{4+1+4}} = \\frac{4}{3}$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_073",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "কোন রেখাটি $3y = \\sqrt{3}x + 15$ রেখায় $15^\\circ$ কোণে অবনত?",
-    "options": {
-      "A": "$3y = 3x + 7$",
-      "B": "$\\sqrt{3}y = 3x + 15$",
-      "C": "$3y = \\sqrt{3}x - 15$",
-      "D": "$3y = 4x + 15$"
-    },
-    "correctAnswer": "A",
-    "explanation": "প্রদত্ত রেখার ঢাল $1/\\sqrt{3}$ ($30^\\circ$); $15^\\circ$ কোণ করলে $30^\\circ+15^\\circ=45^\\circ$, যার ঢাল $\\tan 45^\\circ = 1$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_074",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "একটি বৃত্তের কেন্দ্র (4, 3) এবং বৃত্তটি $x^2 + y^2 = 9$ বৃত্তকে বহিঃস্থভাবে স্পর্শ করে। বৃত্তটির ব্যাসার্ধ কত?",
-    "options": {
-      "A": "3",
-      "B": "8",
-      "C": "5",
-      "D": "2"
-    },
-    "correctAnswer": "D",
-    "explanation": "কেন্দ্রদ্বয়ের দূরত্ব $\\sqrt{4^2+3^2} = 5$। সুতরাং $r + 3 = 5 \\implies r = 2$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_075",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "k এর কোন মানের জন্য $(x-y+3)^2 + (kx+2)(y-1) = 0$ সমীকরণটি একটি বৃত্ত হবে?",
-    "options": {
-      "A": "2",
-      "B": "1",
-      "C": "-2",
-      "D": "-1"
-    },
-    "correctAnswer": "A",
-    "explanation": "$xy$ এর সহগ শূন্য হতে হবে: $-2 + k = 0 \\implies k = 2$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_076",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "ব্যাসার্ধের সমান দৈর্ঘ্যের একটি জ্যা বৃত্তের কেন্দ্রে কত কোণ তৈরী করে?",
-    "options": {
-      "A": "$1^c$",
-      "B": "$\\pi/4$",
-      "C": "$\\pi/3$",
-      "D": "$\\pi/6$"
-    },
-    "correctAnswer": "C",
-    "explanation": "সমবাহু ত্রিভুজ তৈরি হওয়ায় কোণ $60^\\circ = \\pi/3$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_077",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$A + B = \\pi/4$ হলে $(1 + \\tan A)(1 + \\tan B)$ এর মান কত?",
-    "options": {
-      "A": "$3\\sqrt{3}$",
-      "B": "2",
-      "C": "1",
-      "D": "$\\sqrt{3}$"
-    },
-    "correctAnswer": "B",
-    "explanation": "এটি একটি আদর্শ অভেদ; $A+B = 45^\\circ$ হলে মান সর্বদা ২।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_078",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$\\cot(\\sin^{-1} \\frac{1}{2})$ এর মান কত?",
-    "options": {
-      "A": "$1/\\sqrt{3}$",
-      "B": "$\\sqrt{3}/2$",
-      "C": "$2/\\sqrt{3}$",
-      "D": "$\\sqrt{3}$"
-    },
-    "correctAnswer": "D",
-    "explanation": "$\\sin^{-1}(1/2) = 30^\\circ$, এবং $\\cot 30^\\circ = \\sqrt{3}$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_079",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$f(x) = x^7 - 6$ হলে $f^{-1}(x) = ?$",
-    "options": {
-      "A": "$\\sqrt[7]{x^7+6}$",
-      "B": "$\\sqrt[7]{x+6}$",
-      "C": "$x^7+6$",
-      "D": "$\\sqrt[7]{x-6}$"
-    },
-    "correctAnswer": "B",
-    "explanation": "$y = x^7 - 6 \\implies x = \\sqrt[7]{y+6}$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_080",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "x কোন মানের জন্য $y = x + 1/x$ বক্ররেখাটির ঢাল শূন্য হবে?",
-    "options": {
-      "A": "$\\pm 1$",
-      "B": "1",
-      "C": "$\\pm 1/2$",
-      "D": "0"
-    },
-    "correctAnswer": "A",
-    "explanation": "$\\frac{dy}{dx} = 1 - \\frac{1}{x^2} = 0 \\implies x^2 = 1 \\implies x = \\pm 1$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_081",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$\\int_0^3 4x^3 dx$ এর মান কত?",
-    "options": {
-      "A": "27",
-      "B": "162",
-      "C": "108",
-      "D": "81"
-    },
-    "correctAnswer": "D",
-    "explanation": "$[x^4]_0^3 = 3^4 - 0 = 81$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_082",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$\\int_0^1 \\frac{dx}{\\sqrt{2x - x^2}} = ?$",
-    "options": {
-      "A": "$2\\pi$",
-      "B": "$\\pi/4$",
-      "C": "$\\pi$",
-      "D": "$\\pi/2$"
-    },
-    "correctAnswer": "D",
-    "explanation": "$[\\sin^{-1}(x-1)]_0^1 = 0 - (-\\pi/2) = \\pi/2$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_083",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$f(x) = \\frac{x+2}{x(x+3)} + \\frac{3x+1}{x(x+4)}$ হলে $\\lim_{x\\to\\infty} x f(x) = ?$",
-    "options": {
-      "A": "2",
-      "B": "3/4",
-      "C": "4",
-      "D": "3"
-    },
-    "correctAnswer": "C",
-    "explanation": "$\\lim_{x\\to\\infty} \\left(\\frac{x+2}{x+3} + \\frac{3x+1}{x+4}\\right) = 1 + 3 = 4$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_084",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$i^2 = -1$ হলে $\\frac{i^{-1} - i}{2i^{-1} + i}$ এর মান–",
-    "options": {
-      "A": "$-2i$",
-      "B": "$2i$",
-      "C": "2",
-      "D": "-2"
-    },
-    "correctAnswer": "C",
-    "explanation": "$i^{-1} = -i$ বসিয়ে: $\\frac{-i - i}{-2i + i} = \\frac{-2i}{-i} = 2$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_085",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$x^2 - 4x + 4 = 0$ এর বীজদ্বয় $\\alpha$ এবং $\\beta$ হলে, $\\alpha^3 + \\beta^3$ এর মান কত?",
-    "options": {
-      "A": "24",
-      "B": "32",
-      "C": "8",
-      "D": "16"
-    },
-    "correctAnswer": "D",
-    "explanation": "$(x-2)^2 = 0 \\implies \\alpha=\\beta=2 \\implies 2^3+2^3 = 16$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_086",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$xy = 4$ সমীকরনটি প্রকাশ করে–",
-    "options": {
-      "A": "একটি অধিবৃত্ত",
-      "B": "একটি বৃত্ত",
-      "C": "একটি পরাবৃত্ত",
-      "D": "একটি উপবৃত্ত"
-    },
-    "correctAnswer": "A",
-    "explanation": "এটি একটি আয়তাকার অধিবৃত্ত (rectangular hyperbola)।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s1_087",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "$y = 2x + c$ রেখাটি $\\frac{x^2}{4} + \\frac{y^2}{3} = 1$ উপবৃত্তের স্পর্শক হলে c এর মান কত?",
-    "options": {
-      "A": "25",
-      "B": "$\\sqrt{19}$",
-      "C": "7",
-      "D": "$\\sqrt{25}$"
-    },
-    "correctAnswer": "B",
-    "explanation": "$c = \\pm\\sqrt{a^2m^2+b^2} = \\sqrt{4\\times 2^2 + 3} = \\sqrt{19}$।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s1_088",
     "year": "practice",
-    "subject": "mathematics",
+    "subject": "physics",
     "question": "একটি বস্তু উপর থেকে মুক্তভাবে 4 সেকেন্ড সময়ে ভূমিতে পতিত হয়। বস্তুটি শেষ 2 সেকেন্ড সময়ে কত ফুট দূরত্ব অতিক্রম করে ছিল?",
     "options": {
       "A": "128 ফুট",
@@ -29089,25 +28795,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s1_089",
-    "year": "practice",
-    "subject": "mathematics",
-    "question": "AGRICULTURE শব্দটির সবগুলো বর্ণ একত্রে নিয়ে কত প্রকারে সাজানো যায়?",
-    "options": {
-      "A": "$11!/2!$",
-      "B": "$11!/(2!\\cdot 2!\\cdot 2!)$",
-      "C": "$11!$",
-      "D": "$11!/(2!\\cdot 2!)$"
-    },
-    "correctAnswer": "D",
-    "explanation": "মোট ১১টি বর্ণের মধ্যে R আছে ২টি ও U আছে ২টি।",
-    "source": "Medical Admission Question Practice — Set 1",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s1_090",
     "year": "practice",
-    "subject": "mathematics",
+    "subject": "gk",
     "question": "দুটি নিরপেক্ষ ছক্কা একসাথে নিক্ষেপ করলে উঠা সংখ্যা দুটির যোগফল 7 হওয়ার সম্ভাবনা কত?",
     "options": {
       "A": "7/36",
@@ -29494,7 +29184,7 @@
   {
     "id": "practice_chat_source_s2_014",
     "year": "practice",
-    "subject": "biology",
+    "subject": "physics",
     "category": "medical",
     "question": "একটি বস্তু আলোর বেগে ধাবিত হলে এর ভর কত?",
     "options": {
@@ -29505,40 +29195,6 @@
     },
     "correctAnswer": "B",
     "explanation": "$m = \\frac{m_0}{\\sqrt{1 - v^2/c^2}}$ সমীকরণে $v = c$ হলে ভর অসীম হয়।",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s2_015",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "মূল বিন্দু হতে $3x + 4y = 5$ রেখার লম্ব দূরত্ব কত?",
-    "options": {
-      "A": "5",
-      "B": "1",
-      "C": "15",
-      "D": "20"
-    },
-    "correctAnswer": "B",
-    "explanation": "$d = \\frac{\\vert{}0+0-5\\vert{}}{\\sqrt{3^2+4^2}} = \\frac{5}{5} = 1$।",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s2_016",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "$y^2 = 4x + 3y - 7$ অধিবৃত্তের (parabola) উপকেন্দ্রিক লম্বের দৈর্ঘ্য কত?",
-    "options": {
-      "A": "8",
-      "B": "4",
-      "C": "16",
-      "D": "12"
-    },
-    "correctAnswer": "B",
-    "explanation": "$(y - 3/2)^2 = 4(x - \\dots)$ আকারে আনলে $4a = 4$।",
     "source": "Medical Admission Question Practice — Set 2",
     "difficulty": "medium"
   },
@@ -29562,7 +29218,7 @@
   {
     "id": "practice_chat_source_s2_018",
     "year": "practice",
-    "subject": "physics",
+    "subject": "gk",
     "category": "medical",
     "question": "de Historia Plantarum গ্রন্থের প্রণেতা কে?",
     "options": {
@@ -29579,7 +29235,7 @@
   {
     "id": "practice_chat_source_s2_019",
     "year": "practice",
-    "subject": "biology",
+    "subject": "physics",
     "category": "medical",
     "question": "$\\text{He}^+$ এর ১ম ও ২য় শক্তিস্তরের শক্তির পার্থক্য কত eV?",
     "options": {
@@ -29613,7 +29269,7 @@
   {
     "id": "practice_chat_source_s2_021",
     "year": "practice",
-    "subject": "mathematics",
+    "subject": "physics",
     "category": "medical",
     "question": "একজন সাইকেল আরোহী ঘণ্টায় 24km বেগে 30m ব্যাসার্ধের একটি বৃত্তাকার পথে মোড় নিচ্ছে। তাকে উল্লম্বের সাথে কত কোণে হেলে থাকতে হবে?",
     "options": {
@@ -29641,23 +29297,6 @@
     },
     "correctAnswer": "B",
     "explanation": "৬ কার্বনের শিকলে ৩ নং কার্বনে -OH এবং ৩ ও ৫ নং কার্বনে দুটি মিথাইল মূলক।",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s2_023",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "$\\sin(3\\sin^{-1}x)$ এর মান কত?",
-    "options": {
-      "A": "$3x - x^2$",
-      "B": "$3x - 4x^3$",
-      "C": "$4x^3 - 3x$",
-      "D": "$3x - 4x^2$"
-    },
-    "correctAnswer": "B",
-    "explanation": "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$ সূত্র থেকে সরাসরি পাওয়া যায়।",
     "source": "Medical Admission Question Practice — Set 2",
     "difficulty": "medium"
   },
@@ -29713,23 +29352,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s2_027",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "কোনটি বিপরীত ম্যাট্রিক্সের বৈশিষ্ট্য নয়?",
-    "options": {
-      "A": "$(A^{-1})^{-1}=A$",
-      "B": "$(AB)^{-1}=A^{-1}B^{-1}$",
-      "C": "$(A^T)^{-1}=(A^{-1})^T$",
-      "D": "$(BA)A^{-1}=B$"
-    },
-    "correctAnswer": "B",
-    "explanation": "সঠিক সূত্র হলো $(AB)^{-1} = B^{-1}A^{-1}$।",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s2_028",
     "year": "practice",
     "subject": "chemistry",
@@ -29760,23 +29382,6 @@
     },
     "correctAnswer": "B",
     "explanation": "দ্বিবন্ধনের উভয় কার্বনে দুটি ভিন্ন মূলক থাকায় এটি সিস-ট্রান্স সমাণুতা দেখায়।",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s2_030",
-    "year": "practice",
-    "subject": "physics",
-    "category": "medical",
-    "question": "ভস্মীভূত নক্ষত্র এর নিজের মহাকর্ষের প্রভাবেই সঙ্কুচিত হয়ে কৃষ্ণবিবরে রূপ নিতে পারে। তবে এর জন্য এর ভর যদি সৌরভরের 2.25 গুণ হয়, সেক্ষেত্রে ঘটনা-দিগন্তের ব্যাসার্ধ কত? [এক সৌরভর = $2 \\times 10^{30}\\text{ kg}$]",
-    "options": {
-      "A": "6.67 km",
-      "B": "5.39 km",
-      "C": "4.43 km",
-      "D": "3.59 km"
-    },
-    "correctAnswer": "A",
-    "explanation": "$R_s = \\frac{2GM}{c^2} \\approx \\frac{2\\times 6.67\\times 10^{-11}\\times 4.5\\times 10^{30}}{9\\times 10^{16}} \\approx 6.67\\text{ km}$।",
     "source": "Medical Admission Question Practice — Set 2",
     "difficulty": "medium"
   },
@@ -29883,26 +29488,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s2_037",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "$f(x) = \\sqrt{3-x}$ ফাংশনটির ডোমেন হবে।",
-    "options": {
-      "A": "$[0, 3)$",
-      "B": "$(-\\infty, 3]$",
-      "C": "$[3, +\\infty)$",
-      "D": "$(-\\infty, +\\infty)$"
-    },
-    "correctAnswer": "B",
-    "explanation": "$3-x \\ge 0 \\implies x \\le 3$।",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s2_038",
     "year": "practice",
-    "subject": "biology",
+    "subject": "chemistry",
     "category": "medical",
     "question": "কোনটি সঠিক?",
     "options": {
@@ -30021,7 +29609,7 @@
   {
     "id": "practice_chat_source_s2_045",
     "year": "practice",
-    "subject": "biology",
+    "subject": "chemistry",
     "category": "medical",
     "question": "$\\text{NH}_4\\text{SH(s)} \\rightleftharpoons \\text{NH}_3\\text{(g)} + \\text{H}_2\\text{S(g)}$ বিক্রিয়ার $K_p$ ও $K_c$ এর মধ্যে সম্পর্ক কোনটি?",
     "options": {
@@ -30032,23 +29620,6 @@
     },
     "correctAnswer": "B",
     "explanation": "গ্যাসীয় মোল সংখ্যার পরিবর্তন $\\Delta n = (1+1) - 0 = 2$।",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s2_046",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "অসমতা $\\vert{}5 - 2x\\vert{} \\ge 4$ এর সমাধান সেট–",
-    "options": {
-      "A": "$(-\\infty, 1/2]$",
-      "B": "$[1/2, 9/2]$",
-      "C": "$[1/2, 9/2] \\cup (-\\infty, 1/2]$",
-      "D": "$(-\\infty, 1/2] \\cup [9/2, \\infty)$"
-    },
-    "correctAnswer": "D",
-    "explanation": "",
     "source": "Medical Admission Question Practice — Set 2",
     "difficulty": "medium"
   },
@@ -30070,43 +29641,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s2_048",
-    "year": "practice",
-    "subject": "biology",
-    "category": "medical",
-    "question": "$\\int \\frac{1}{x \\ln x} dx = ?$",
-    "options": {
-      "A": "$\\ln(\\ln x) + c$",
-      "B": "$1/\\ln x + c$",
-      "C": "$\\ln x + c$",
-      "D": "$x \\ln x + c$"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s2_049",
-    "year": "practice",
-    "subject": "biology",
-    "category": "medical",
-    "question": "অবস্থান ভেক্টর $\\vec{r} = 3x\\hat{i} + 2y\\hat{j} + 4z\\hat{k}$ এর ডাইভারজেন্স কত?",
-    "options": {
-      "A": "9",
-      "B": "24",
-      "C": "5",
-      "D": "$9xyz$"
-    },
-    "correctAnswer": "A",
-    "explanation": "$\\nabla \\cdot \\vec{r} = 3 + 2 + 4 = 9$।",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s2_050",
     "year": "practice",
-    "subject": "biology",
+    "subject": "chemistry",
     "category": "medical",
     "question": "কোনটি উভধর্মী অক্সাইড?",
     "options": {
@@ -30140,7 +29677,7 @@
   {
     "id": "practice_chat_source_s2_052",
     "year": "practice",
-    "subject": "biology",
+    "subject": "chemistry",
     "category": "medical",
     "question": "10% $Na_2CO_3$ দ্রবণের মোলার ঘনমাত্রা কত হবে?",
     "options": {
@@ -30157,7 +29694,7 @@
   {
     "id": "practice_chat_source_s2_053",
     "year": "practice",
-    "subject": "biology",
+    "subject": "physics",
     "category": "medical",
     "question": "প্রতি সেকেন্ডে 10 লি. পানি 10m উপরে তোলার জন্য কত ক্ষমতার পাম্প প্রয়োজন হবে?",
     "options": {
@@ -30174,7 +29711,7 @@
   {
     "id": "practice_chat_source_s2_054",
     "year": "practice",
-    "subject": "biology",
+    "subject": "chemistry",
     "category": "medical",
     "question": "$ACl_5$ এর জ্যামিতিক আকৃতি কোনটি? ('A' এর পারমাণবিক সংখ্যা 15)",
     "options": {
@@ -30208,7 +29745,7 @@
   {
     "id": "practice_chat_source_s2_056",
     "year": "practice",
-    "subject": "biology",
+    "subject": "physics",
     "category": "medical",
     "question": "1 ন্যানোমিটার =?",
     "options": {
@@ -30242,7 +29779,7 @@
   {
     "id": "practice_chat_source_s2_058",
     "year": "practice",
-    "subject": "biology",
+    "subject": "physics",
     "category": "medical",
     "question": "একটি অডিও ক্যাসেট প্লেয়ার ও একটি টেলিভিশনের তীব্রতা লেভেল যথাক্রমে 93 dB এবং 85 dB। এদের সম্মিলিত শব্দের তীব্রতা লেভেল কত?",
     "options": {
@@ -30253,23 +29790,6 @@
     },
     "correctAnswer": "D",
     "explanation": "",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s2_059",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "$(x - 3)^2 + (y - 2)^2 = 25$ বৃত্তের একটি জ্যা কেন্দ্রে $\\pi/2$ কোণ তৈরি করে। জ্যাটির দৈর্ঘ্য কত একক?",
-    "options": {
-      "A": "$5\\sqrt{3}$",
-      "B": "$5\\sqrt{3}/6$",
-      "C": "$5\\sqrt{2}$",
-      "D": "$7\\sqrt{3}$"
-    },
-    "correctAnswer": "C",
-    "explanation": "ব্যাসার্ধ $r=5$; জ্যা $= \\sqrt{5^2+5^2} = 5\\sqrt{2}$।",
     "source": "Medical Admission Question Practice — Set 2",
     "difficulty": "medium"
   },
@@ -30308,23 +29828,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s2_062",
-    "year": "practice",
-    "subject": "biology",
-    "category": "medical",
-    "question": "যদি $y = 1/x$ হয়, তবে $y$ এর 20 তম অন্তরক সহগ কত?",
-    "options": {
-      "A": "$20!/x^{20}$",
-      "B": "$21!/x^{21}$",
-      "C": "$20!/x^{21}$",
-      "D": "$22!/x^{22}$"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s2_063",
     "year": "practice",
     "subject": "biology",
@@ -30344,7 +29847,7 @@
   {
     "id": "practice_chat_source_s2_064",
     "year": "practice",
-    "subject": "biology",
+    "subject": "physics",
     "category": "medical",
     "question": "একটি বস্তুকে 30 m উচ্চতা থেকে ফেলে দেওয়া হলো। ভূমি হতে কত উচ্চতায় বস্তুটির গতিশক্তি বিভব শক্তির দ্বিগুণ হবে?",
     "options": {
@@ -30361,7 +29864,7 @@
   {
     "id": "practice_chat_source_s2_065",
     "year": "practice",
-    "subject": "biology",
+    "subject": "gk",
     "category": "medical",
     "question": "কোন নদী রুই মাছের প্রধান প্রাকৃতিক প্রজনন কেন্দ্র?",
     "options": {
@@ -30378,7 +29881,7 @@
   {
     "id": "practice_chat_source_s2_066",
     "year": "practice",
-    "subject": "chemistry",
+    "subject": "biology",
     "category": "medical",
     "question": "Phytophthora infestans ছত্রাক কোন রোগের জন্য দায়ী?",
     "options": {
@@ -30412,7 +29915,7 @@
   {
     "id": "practice_chat_source_s2_068",
     "year": "practice",
-    "subject": "biology",
+    "subject": "chemistry",
     "category": "medical",
     "question": "প্রাকৃতিক খাদ্যসংরক্ষক হিসাবে ব্যবহৃত হয় কোনটি?",
     "options": {
@@ -30429,7 +29932,7 @@
   {
     "id": "practice_chat_source_s2_069",
     "year": "practice",
-    "subject": "biology",
+    "subject": "physics",
     "category": "medical",
     "question": "1 কুরি =?",
     "options": {
@@ -30437,23 +29940,6 @@
       "B": "$3.7 \\times 10^{-7}\\text{ Bq}$",
       "C": "$3.7 \\times 10^{10}\\text{ Bq}$",
       "D": "$3.7 \\times 10^{-10}\\text{ Bq}$"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s2_070",
-    "year": "practice",
-    "subject": "biology",
-    "category": "medical",
-    "question": "$^nC_2 + ^nC_3 + ^{n+1}C_4$ এর মান কত?",
-    "options": {
-      "A": "$^nC_4$",
-      "B": "$^{n+1}C_4$",
-      "C": "$^{n+2}C_4$",
-      "D": "$^{n+2}C_3$"
     },
     "correctAnswer": "C",
     "explanation": "",
@@ -30480,7 +29966,7 @@
   {
     "id": "practice_chat_source_s2_072",
     "year": "practice",
-    "subject": "biology",
+    "subject": "physics",
     "category": "medical",
     "question": "দুটি সমান বলের লব্ধির বর্গ বলদ্বয়ের গুণফলের 3 গুণ। বলদ্বয়ের অন্তর্ভুক্ত কোণ কত?",
     "options": {
@@ -30492,57 +29978,6 @@
     "correctAnswer": "B",
     "explanation": "$3P^2 = P^2 + P^2 + 2P^2\\cos\\theta \\implies \\cos\\theta = 1/2 \\implies \\theta = 60^\\circ$।সেট ৩: ৬০টি প্রশ্ন (হিসাববিজ্ঞান, ব্যবস্থাপনা, বাংলা ও ইংরেজি)",
     "source": "Medical Admission Question Practice — Set 2",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_001",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "কোনটি ব্যাংক তহবিলের প্রধান উৎস?",
-    "options": {
-      "A": "পরিশোধিত মূলধন",
-      "B": "আমানত",
-      "C": "সঞ্চিত তহবিল",
-      "D": "কেন্দ্রীয় ব্যাংকের ঋণ"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_002",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "বাংলাদেশে কোম্পানি নিবন্ধনের জন্য দায়িত্বশীল সংস্থা কোনটি?",
-    "options": {
-      "A": "বাংলাদেশ ব্যাংক",
-      "B": "রেজিস্ট্রার অব জয়েন্ট স্টক কোম্পানিস এন্ড ফার্মস",
-      "C": "চেম্বার অব কমার্স",
-      "D": "ঢাকা স্টক এক্সচেঞ্জ"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_003",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "অনুপার্জিত আয়ের সমন্বয় দাখিলা ____।",
-    "options": {
-      "A": "দায় হ্রাস করে ও রাজস্ব-আয় বৃদ্ধি করে।",
-      "B": "দায় হ্রাস করে ও রাজস্ব-আয় হ্রাস করে।",
-      "C": "সম্পত্তি বৃদ্ধি করে ও দায় বৃদ্ধি করে।",
-      "D": "সম্পত্তি বৃদ্ধি করে ও রাজস্ব-আয় বৃদ্ধি করে।"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
     "difficulty": "medium"
   },
   {
@@ -30558,57 +29993,6 @@
       "D": "fearless"
     },
     "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_005",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "কোন ব্যবসায়ের ক্ষেত্রে দ্রুত সিদ্ধান্ত গ্রহণ করা যায়?",
-    "options": {
-      "A": "সমবায় প্রতিষ্ঠান",
-      "B": "অংশীদারি কারবার",
-      "C": "যৌথমূলধনী কোম্পানি",
-      "D": "একমালিকানা কারবার"
-    },
-    "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_006",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "'তাহার হাসিতে গান, তাহার কান্নায় গান।' কোন ধরনের বাক্য?",
-    "options": {
-      "A": "সরল",
-      "B": "জটিল",
-      "C": "যৌগিক",
-      "D": "খণ্ডবাক্য"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_007",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "বৈজ্ঞানিক ব্যবস্থাপনার জনক কে?",
-    "options": {
-      "A": "পিটার ড্রাকার",
-      "B": "হেনরি ফেয়ল",
-      "C": "ফ্রেডরিক ডব্লিউ টেইলর",
-      "D": "আব্রাহাম মাসলো"
-    },
-    "correctAnswer": "C",
     "explanation": "",
     "source": "Medical Admission Question Practice — Set 3",
     "difficulty": "medium"
@@ -30648,125 +30032,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s3_010",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "নিচের কোনটি স্বল্পমেয়াদী অর্থায়নের উৎস নয়?",
-    "options": {
-      "A": "বাণিজ্যিক পত্র",
-      "B": "প্রদেয় বিল",
-      "C": "ডিবেঞ্চার",
-      "D": "বিল বাট্টাকরণ"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_011",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "'সোনার তরী' কবিতায় 'নৌকার মাঝি' কিসের প্রতীক?",
-    "options": {
-      "A": "সৃষ্টিকর্মের",
-      "B": "কবির নিজের",
-      "C": "অনন্ত কালস্রোতের",
-      "D": "মহাকালের"
-    },
-    "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_012",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "পাবলিক লিমিটেড কোম্পানির ক্ষেত্রে ন্যূনতম মূলধন নির্ধারণের প্রধান উদ্দেশ্য–",
-    "options": {
-      "A": "বিনিয়োগকারীদের সুরক্ষা",
-      "B": "কোম্পানির খ্যাতি বৃদ্ধি",
-      "C": "ব্যবস্থাপনার দক্ষতা বৃদ্ধি",
-      "D": "সরকারের রাজস্ব বৃদ্ধি"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_013",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "১৩ জুন তারিখে, ২/১০, নিট/৩০ শর্তে ৭৫০ টাকার পণ্য বাকিতে বিক্রয় করা হয়। ১৬ জুন তারিখে ৫০ টাকার বিক্রয় ফেরত আসে। ২৩ জুন তারিখে সম্পূর্ণ অর্থ পাওয়া গেলে প্রাপ্ত অর্থের পরিমাণ কত?",
-    "options": {
-      "A": "৭০০ টাকা",
-      "B": "৬৮৫ টাকা",
-      "C": "৬৮৬ টাকা",
-      "D": "৬৫০ টাকা"
-    },
-    "correctAnswer": "C",
-    "explanation": "নিট বিক্রয় $= 750-50 = 700$ টাকা; ১০ দিনের মধ্যে পরিশোধে ২% বাট্টা বাদ দিলে $700 - 14 = 686$ টাকা।",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_014",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "'সংশয়'-এর বিপরীতার্থক শব্দ কোনটি?",
-    "options": {
-      "A": "অপচয়",
-      "B": "নির্ভয়",
-      "C": "বিস্ময়",
-      "D": "প্রত্যয়"
-    },
-    "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_015",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "নিচের কোন বানানটি শুদ্ধ?",
-    "options": {
-      "A": "পরিস্কার",
-      "B": "শ্রদ্ধাভাজনীয়াষু",
-      "C": "স্নেহাশীষ",
-      "D": "সংস্রব"
-    },
-    "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_016",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "একটি বন্ডের মূল্য অভিহিত মূল্যের থেকে বেশি হলে বন্ডটিকে বলা হয় ____।",
-    "options": {
-      "A": "সমমূল্যে লেনদেন",
-      "B": "ছাড়ে লেনদেন",
-      "C": "প্রিমিয়ামে লেনদেন",
-      "D": "সমমানের নিচে লেনদেন"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s3_017",
     "year": "practice",
     "subject": "english",
@@ -30779,210 +30044,6 @@
       "D": "around"
     },
     "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_018",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "কোন শব্দজোড় বিপরীত নয়?",
-    "options": {
-      "A": "প্রাচ্য-প্রতীচ্য",
-      "B": "আবাহন-বিসর্জন",
-      "C": "সাম্য-বৈষম্য",
-      "D": "যোজন-সংযোজন"
-    },
-    "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_019",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "মূল্য বৃদ্ধির সময়কালে কোন মজুতপণ্যের মূল্যায়ন পদ্ধতি সর্বনিম্ন আয়কর ব্যয় সৃষ্টি করবে?",
-    "options": {
-      "A": "ফিফো (FIFO)",
-      "B": "লিফো (LIFO)",
-      "C": "ভারযুক্ত গড় পদ্ধতি",
-      "D": "সব পদ্ধতির জন্য একই"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_020",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "নিম্নের কোনটি রূপান্তর ব্যয়ের অংশ নয়–",
-    "options": {
-      "A": "প্রত্যক্ষ কাঁচামাল",
-      "B": "প্রত্যক্ষ মজুরি",
-      "C": "পরোক্ষ কাঁচামাল",
-      "D": "পরোক্ষ মজুরি"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_021",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "একাধিক কর্মপন্থার মধ্য হতে সর্বোত্তম বিকল্পটি বেছে নেওয়াকে কি বলা হয়?",
-    "options": {
-      "A": "পূর্বানুমান",
-      "B": "পরিকল্পনা",
-      "C": "সিদ্ধান্তগ্রহণ",
-      "D": "কর্মসংস্থান"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_022",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "কোনটি মৌলিক শব্দ?",
-    "options": {
-      "A": "চাঁদ",
-      "B": "বন্ধুত্ব",
-      "C": "প্রশাসন",
-      "D": "দায়িত্ব"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_023",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "নিচের কোন বাক্যটি শুদ্ধ?",
-    "options": {
-      "A": "কলেজ চলাকালীন সময়ে হর্ন বাজানো নিষেধ।",
-      "B": "কলেজ চলাকালীন সময়ে হর্ন বাজানো নিষিদ্ধ।",
-      "C": "কলেজ চলাকালীন হর্ন বাজানো নিষেধ।",
-      "D": "কলেজ সময়ে হর্ন বাজানো নিষিদ্ধ।"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_024",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "ব্যাংক হার হ্রাস পেলে বাজারে অর্থ সরবরাহ–",
-    "options": {
-      "A": "হ্রাস পায়",
-      "B": "অপরিবর্তিত থাকে",
-      "C": "বৃদ্ধি পায়",
-      "D": "উঠানামা করে"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_025",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "'ক্যাশ রিজার্ভ রেশিও' যার কাছে রাখা হয় ____।",
-    "options": {
-      "A": "অর্থ মন্ত্রণালয়",
-      "B": "বিশ্বব্যাংক",
-      "C": "কেন্দ্রীয় ব্যাংক",
-      "D": "ব্যাংকের কেন্দ্রীয় কার্যালয়"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_026",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "কোন অংশীদার একটি ব্যবসায়ে মূলধন বিনিয়োগ করে কিন্তু এর ব্যবস্থাপনায় কোনো সক্রিয় ভূমিকা পালন করে না?",
-    "options": {
-      "A": "ঘুমন্ত অংশীদার",
-      "B": "সীমিত অংশীদার",
-      "C": "সাধারণ অংশীদার",
-      "D": "নামমাত্র অংশীদার"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_027",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "Capital Asset Pricing Model কি প্রকাশ করে?",
-    "options": {
-      "A": "মূলধন ও মূল্যের সম্পর্ক",
-      "B": "লাভ-ক্ষতির সম্পর্ক",
-      "C": "ঝুঁকি ও আয়ের সম্পর্ক",
-      "D": "বিনিয়োগ ও মুনাফার সম্পর্ক"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_028",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "কোনটি মালিকানা স্বত্বের অংশ?",
-    "options": {
-      "A": "সাধারণ রিজার্ভ",
-      "B": "পরিশোধিত মূলধন",
-      "C": "শেয়ার প্রিমিয়াম",
-      "D": "উপরের সবগুলি"
-    },
-    "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_029",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "NSF চেক দ্বারা বুঝায়–",
-    "options": {
-      "A": "চেক সময়মতো উপস্থাপিত না হওয়া",
-      "B": "চেকের টাকার পরিমাণে অঙ্ক ও কথায় গড়মিল",
-      "C": "নির্দিষ্ট তারিখের পূর্বেই উপস্থাপিত চেক",
-      "D": "হিসাবধারীর হিসাবে পর্যাপ্ত টাকা না থাকা"
-    },
-    "correctAnswer": "D",
     "explanation": "",
     "source": "Medical Admission Question Practice — Set 3",
     "difficulty": "medium"
@@ -31005,23 +30066,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s3_031",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "কোনটি রবীন্দ্রনাথ ঠাকুর রচিত উপন্যাস?",
-    "options": {
-      "A": "চোরাবালি",
-      "B": "ডাকঘর",
-      "C": "অচলায়তন",
-      "D": "চোখের বালি"
-    },
-    "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s3_032",
     "year": "practice",
     "subject": "english",
@@ -31034,23 +30078,6 @@
       "D": "পণ্য নিক্ষেপ (Goods throwing)"
     },
     "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_033",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "নিচের কোনটি একমালিকানা কারবারের বৈশিষ্ট্য নয়?",
-    "options": {
-      "A": "সীমাবদ্ধ দায়",
-      "B": "সহজ গঠন",
-      "C": "নিয়ন্ত্রিত মুনাফা",
-      "D": "মালিকের পূর্ণ নিয়ন্ত্রন"
-    },
-    "correctAnswer": "A",
     "explanation": "",
     "source": "Medical Admission Question Practice — Set 3",
     "difficulty": "medium"
@@ -31073,40 +30100,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s3_035",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "পরিভাষার ক্ষেত্রে নিচের কোনটি ভুল?",
-    "options": {
-      "A": "Canon-প্রশংসা",
-      "B": "Gypsy-বেদে",
-      "C": "Index -নির্ঘণ্ট",
-      "D": "Taboo-নিষিদ্ধ"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_036",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "কোনটি বিলম্বিত মুনাফাজাতীয় খরচ?",
-    "options": {
-      "A": "অবচয়",
-      "B": "অবলোপন",
-      "C": "প্রাথমিক খরচ",
-      "D": "অগ্রিম প্রদত্ত ভাড়া"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s3_037",
     "year": "practice",
     "subject": "english",
@@ -31117,74 +30110,6 @@
       "B": "much higher to ignore",
       "C": "too high to ignore",
       "D": "more high to ignore"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_038",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "হার্জবার্গের দ্বি-উপাদান তত্ত্ব অনুযায়ী বেতন ও কাজের পরিবেশ হলো ____।",
-    "options": {
-      "A": "প্রেষণার উপাদান",
-      "B": "রক্ষণাবেক্ষণ বিষয়ক উপাদান",
-      "C": "আত্ম-বাস্তবায়ন চাহিদা",
-      "D": "বিকাশমূলক উপাদান"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_039",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "একটি যন্ত্রপাতির ক্রয়মূল্য ৬০,০০০ টাকা। এর ব্যবহারীকর জীবনকাল ১০ বছর এবং ভগ্নাবশেষ মূল্য ৫,০০০ টাকা। বর্ষ সংখ্যার সমষ্টি পদ্ধতি ব্যয় করলে ৮ম বর্ষে অবচয়ের পরিমাণ কত হবে?",
-    "options": {
-      "A": "৬,৮৭৫ টাকা",
-      "B": "৩,০০০ টাকা",
-      "C": "৫,৫০০ টাকা",
-      "D": "২,০০০ টাকা"
-    },
-    "correctAnswer": "B",
-    "explanation": "অবচয়যোগ্য মূল্য $= 55000$। বর্ষ সংখ্যার সমষ্টি $= 55$। ৮ম বছরের অবচয় $= 55000 \\times \\frac{3}{55} = 3000$ টাকা।",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_040",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "নিচের কোনটি মুনাফা জাতীয় ব্যয়?",
-    "options": {
-      "A": "মেশিনের ক্রয়মূল্য",
-      "B": "মেশিনের বীমা খরচ",
-      "C": "মেশিনের আমদানী শুল্ক",
-      "D": "মেশিনের সংস্থাপন ব্যয়"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_041",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "নিচের কোনটি পরিবর্তনশীল ব্যয়?",
-    "options": {
-      "A": "বিমা খরচ",
-      "B": "ব্যবস্থাপকের বেতন",
-      "C": "প্রত্যক্ষ কাঁচামাল",
-      "D": "কলকজার সরলরৈখিক অবচয়"
     },
     "correctAnswer": "C",
     "explanation": "",
@@ -31209,57 +30134,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s3_043",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "দ্বিস্বরধ্বনিযুক্ত শব্দ কোনটি?",
-    "options": {
-      "A": "তৈল",
-      "B": "রক্ষক",
-      "C": "স্বর্ণ",
-      "D": "আবরণ"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_044",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "কাজী নজরুল ইসলামের 'বিদ্রোহী' কবিতাটি কোন ছন্দে রচিত?",
-    "options": {
-      "A": "স্বরবৃত্ত",
-      "B": "অক্ষরবৃত্ত",
-      "C": "মাত্রাবৃত্ত",
-      "D": "স্বরাক্ষর"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_045",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "নিচের কোনটি প্রতি হিসাবের উদাহরণ নয়?",
-    "options": {
-      "A": "পুঞ্জীভূত অবচয়",
-      "B": "উত্তোলন",
-      "C": "অনুপার্জিত আয়",
-      "D": "বিক্রয় ফেরত"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s3_046",
     "year": "practice",
     "subject": "english",
@@ -31272,40 +30146,6 @@
       "D": "Restart working on something"
     },
     "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_047",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "বিমা ব্যবসায়ের মূল ভিত্তি কী?",
-    "options": {
-      "A": "মুনাফা",
-      "B": "ঝুঁকি বণ্টন",
-      "C": "সেবা প্রদান",
-      "D": "বিনিয়োগ"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_048",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "কোন হস্তান্তরযোগ্য দলিল একই পক্ষের নিকট দুইবার উপস্থাপন করতে হয়?",
-    "options": {
-      "A": "অঙ্গীকারপত্র",
-      "B": "বিনিময় বিল",
-      "C": "লভ্যাংশ পরোয়ানা",
-      "D": "চেক"
-    },
-    "correctAnswer": "B",
     "explanation": "",
     "source": "Medical Admission Question Practice — Set 3",
     "difficulty": "medium"
@@ -31328,142 +30168,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s3_050",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "একটি ফার্মের নিট মুনাফা ৬,০০০ টাকা এবং করের হার ৪০% হলে কর-পূর্ব মুনাফা হবে–",
-    "options": {
-      "A": "১০,০০০ টাকা",
-      "B": "২,০০০ টাকা",
-      "C": "৭,৯৪২ টাকা",
-      "D": "৩,০০০ টাকা"
-    },
-    "correctAnswer": "A",
-    "explanation": "কর-পূর্ব মুনাফা $= \\frac{6000}{1 - 0.40} = 10000$ টাকা।",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_051",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "ব্যবস্থাপনার কোন নীতি শ্রমিক ও ব্যবস্থাপনার মধ্যে সমতার গুরুত্ব দেয়?",
-    "options": {
-      "A": "আদেশের একতা",
-      "B": "দলগত মনোভাব",
-      "C": "ন্যায়পরায়ণতা",
-      "D": "শৃঙ্খলা"
-    },
-    "correctAnswer": "C",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_052",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "কোন নীতির অধীনে মালিকের ব্যক্তিগত লেনদেন এবং ব্যবসায়িক লেনদেনের মধ্যে পৃথকীকরণ করা হয়?",
-    "options": {
-      "A": "ব্যবসায়ের সত্তা নীতি",
-      "B": "রক্ষণশীলতার নীতি",
-      "C": "মুদ্রাভিত্তিক অনুমান",
-      "D": "ধারাবাহিকতা নীতি"
-    },
-    "correctAnswer": "A",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_053",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "প্রতিটি শেয়ার ১০০ টাকা মূল্যে ক্রয় করে এক বছর পর তা ১২৫ টাকায় বিক্রয় করা হল। শেয়ার প্রতি লভ্যাংশ প্রাপ্তি ৫ টাকা হলে মুনাফার হার কত?",
-    "options": {
-      "A": "২৫%",
-      "B": "২০%",
-      "C": "৩০%",
-      "D": "২৬%"
-    },
-    "correctAnswer": "C",
-    "explanation": "মোট আয় $= (125-100) + 5 = 30$ টাকা; মুনাফার হার $= \\frac{30}{100}\\times 100\\% = 30\\%$।",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_054",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "কোনটি ব্যবস্থাপনা চক্রের শেষ বা চূড়ান্ত ধাপ?",
-    "options": {
-      "A": "প্রেষণা",
-      "B": "নিয়ন্ত্রণ",
-      "C": "নির্দেশনা",
-      "D": "সমন্বয়"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_055",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "কোনটি স্থায়ী পরিকল্পনা?",
-    "options": {
-      "A": "বাজেট",
-      "B": "নীতি",
-      "C": "কর্মসূচি",
-      "D": "প্রকল্প"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_056",
-    "year": "practice",
-    "subject": "accounting",
-    "category": "du-ka",
-    "question": "কোনটি হাইব্রীড শেয়ার নামে পরিচিত?",
-    "options": {
-      "A": "বোনাস শেয়ার",
-      "B": "অগ্রাধিকার শেয়ার",
-      "C": "সাধারণ শেয়ার",
-      "D": "রাইট শেয়ার"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_057",
-    "year": "practice",
-    "subject": "bangla",
-    "category": "du-ka",
-    "question": "আঠারো বছর বয়স বেঁচে থাকে কীসে?",
-    "options": {
-      "A": "বেদনায়",
-      "B": "দুর্যোগে আর ঝড়ে",
-      "C": "আঘাতে",
-      "D": "অসহ্য বেদনায়"
-    },
-    "correctAnswer": "B",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s3_058",
     "year": "practice",
     "subject": "english",
@@ -31476,23 +30180,6 @@
       "D": "Who does the book belong to?"
     },
     "correctAnswer": "D",
-    "explanation": "",
-    "source": "Medical Admission Question Practice — Set 3",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s3_059",
-    "year": "practice",
-    "subject": "management",
-    "category": "du-ka",
-    "question": "পেট্রোলিয়াম রিফাইনিং কোন শিল্পের উদাহরণ?",
-    "options": {
-      "A": "নিষ্কাশন শিল্প",
-      "B": "উৎপাদন শিল্প",
-      "C": "নির্মাণ শিল্প",
-      "D": "সেবা শিল্প"
-    },
-    "correctAnswer": "B",
     "explanation": "",
     "source": "Medical Admission Question Practice — Set 3",
     "difficulty": "medium"
@@ -32195,91 +30882,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s5_011",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "y²=12x পরাবৃত্তের দিকাক্ষের সমীকরণ কোনটি?",
-    "options": {
-      "A": "y+3=0",
-      "B": "x=3",
-      "C": "x=−12",
-      "D": "x+3=0"
-    },
-    "correctAnswer": "D",
-    "explanation": "y²=4ax থেকে a=3; directrix x=−a, অর্থাৎ x+3=0।",
-    "source": "Medical Admission Question Practice — Set 5",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s5_012",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "y=x² বক্ররেখা এবং y=x সরলরেখা দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত বর্গ একক?",
-    "options": {
-      "A": "1/3",
-      "B": "5/6",
-      "C": "1/6",
-      "D": "1/2"
-    },
-    "correctAnswer": "C",
-    "explanation": "ছেদবিন্দু 0 ও 1; ক্ষেত্রফল=∫₀¹(x−x²)dx=1/6।",
-    "source": "Medical Admission Question Practice — Set 5",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s5_013",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "f(x)=x³−3x ফাংশনের স্থানীয় গুরুমান কত?",
-    "options": {
-      "A": "2",
-      "B": "0",
-      "C": "−2",
-      "D": "1"
-    },
-    "correctAnswer": "A",
-    "explanation": "f′(x)=3x²−3=0 হলে x=±1; x=−1-এ স্থানীয় গুরুমান f(−1)=2।",
-    "source": "Medical Admission Question Practice — Set 5",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s5_014",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "y=x এবং y=√3x রেখাদ্বয়ের মধ্যবর্তী সূক্ষ্মকোণ কত?",
-    "options": {
-      "A": "30°",
-      "B": "60°",
-      "C": "45°",
-      "D": "15°"
-    },
-    "correctAnswer": "D",
-    "explanation": "রেখাদ্বয়ের প্রবণতা কোণ যথাক্রমে 45° ও 60°; ব্যবধান 15°।",
-    "source": "Medical Admission Question Practice — Set 5",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s5_015",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "একটি সমতলে 10টি বিন্দু আছে যার কোনো 3টি সমরেখ নয়। কতগুলো ত্রিভুজ গঠন করা যায়?",
-    "options": {
-      "A": "120",
-      "B": "210",
-      "C": "45",
-      "D": "720"
-    },
-    "correctAnswer": "A",
-    "explanation": "প্রতি ত্রিভুজের জন্য 10টি বিন্দু থেকে 3টি বাছাই: ¹⁰C₃=120।",
-    "source": "Medical Admission Question Practice — Set 5",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s5_016",
     "year": "practice",
     "subject": "biology",
@@ -32362,142 +30964,6 @@
     "correctAnswer": "C",
     "explanation": "AB (IAIB) × O (ii) সংকরায়ণে সন্তান IAi বা IBi; অর্থাৎ A অথবা B।",
     "source": "Medical Admission Question Practice — Set 5",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s6_001",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "ω এককের একটি জটিল ঘনমূল হলে (1+ω−ω²)³+(1−ω+ω²)³ এর মান কত?",
-    "options": {
-      "A": "0",
-      "B": "−8",
-      "C": "−16",
-      "D": "16"
-    },
-    "correctAnswer": "C",
-    "explanation": "ω³=1 এবং 1+ω+ω²=0; রাশি (−2ω²)³+(−2ω)³=−8−8=−16।",
-    "source": "Medical Admission Question Practice — Set 6",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s6_002",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "A=[[1,2],[2,1]] হলে A²−2A = কত?",
-    "options": {
-      "A": "2I",
-      "B": "−3I",
-      "C": "3I",
-      "D": "I"
-    },
-    "correctAnswer": "C",
-    "explanation": "A²=[[5,4],[4,5]]; A²−2A=[[3,0],[0,3]]=3I।",
-    "source": "Medical Admission Question Practice — Set 6",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s6_003",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "একটি সামান্তরিকের কর্ণদ্বয় d₁=3i+j−2k এবং d₂=i−3j+4k হলে ক্ষেত্রফল কত বর্গ একক?",
-    "options": {
-      "A": "5√3",
-      "B": "10√3",
-      "C": "20",
-      "D": "5√2"
-    },
-    "correctAnswer": "A",
-    "explanation": "সামান্তরিকের ক্ষেত্রফল=½|d₁×d₂|; cross product-এর মান √300, তাই ক্ষেত্রফল=5√3।",
-    "source": "Medical Admission Question Practice — Set 6",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s6_004",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "y=2x+c রেখাটি y²=16x পরাবৃত্তকে স্পর্শ করলে c-এর মান কত?",
-    "options": {
-      "A": "1/2",
-      "B": "8",
-      "C": "2",
-      "D": "4"
-    },
-    "correctAnswer": "C",
-    "explanation": "y²=4ax-এ a=4; ঢাল m=2 হলে স্পর্শকের ছেদক c=a/m=2।",
-    "source": "Medical Admission Question Practice — Set 6",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s6_005",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "f(x)=ln(sec x+tan x) হলে f′(π/3) এর মান কত?",
-    "options": {
-      "A": "√3",
-      "B": "2",
-      "C": "1/2",
-      "D": "2/√3"
-    },
-    "correctAnswer": "B",
-    "explanation": "f′(x)=sec x; sec(π/3)=2।",
-    "source": "Medical Admission Question Practice — Set 6",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s6_006",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "∫₀^(π/2) √(sin x)/(√(sin x)+√(cos x)) dx এর মান কত?",
-    "options": {
-      "A": "π/2",
-      "B": "π/4",
-      "C": "1",
-      "D": "0"
-    },
-    "correctAnswer": "B",
-    "explanation": "x→π/2−x প্রতিস্থাপনে সমাকলনটির সমান পরিপূরক সমাকলন পাওয়া যায়; দুটির যোগ π/2, তাই মান π/4।",
-    "source": "Medical Admission Question Practice — Set 6",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s6_007",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "lim(x→∞)(1+3/x)^(2x) এর মান কত?",
-    "options": {
-      "A": "e⁶",
-      "B": "e^(2/3)",
-      "C": "e^(3/2)",
-      "D": "e³"
-    },
-    "correctAnswer": "A",
-    "explanation": "প্রচলিত সীমা (1+a/x)^x→e^a; এখানে মান e^(3×2)=e⁶।",
-    "source": "Medical Admission Question Practice — Set 6",
-    "difficulty": "medium"
-  },
-  {
-    "id": "practice_chat_source_s6_008",
-    "year": "practice",
-    "subject": "mathematics",
-    "category": "medical",
-    "question": "6 জন পুরুষ ও 4 জন মহিলা থেকে 5 সদস্যের কমিটিতে কমপক্ষে 3 জন মহিলা থাকার উপায় কত?",
-    "options": {
-      "A": "60",
-      "B": "66",
-      "C": "126",
-      "D": "72"
-    },
-    "correctAnswer": "B",
-    "explanation": "3 মহিলা 2 পুরুষ: ⁴C₃×⁶C₂=60; 4 মহিলা 1 পুরুষ: ⁴C₄×⁶C₁=6; মোট 66।",
-    "source": "Medical Admission Question Practice — Set 6",
     "difficulty": "medium"
   },
   {
@@ -33591,7 +32057,7 @@
   {
     "id": "practice_chat_source_s7_053",
     "year": "practice",
-    "subject": "mathematics",
+    "subject": "gk",
     "category": "medical",
     "question": "এক সারিতে রনি বাম দিক থেকে ১২তম এবং ডান দিক থেকে ৮তম। মোট কতজন?",
     "options": {
@@ -33778,7 +32244,7 @@
   {
     "id": "practice_chat_source_s7_064",
     "year": "practice",
-    "subject": "mathematics",
+    "subject": "gk",
     "category": "medical",
     "question": "কোনো মাসের ৫ তারিখ সোমবার হলে ২৬ তারিখ কী বার?",
     "options": {
@@ -33880,7 +32346,7 @@
   {
     "id": "practice_chat_source_s7_070",
     "year": "practice",
-    "subject": "mathematics",
+    "subject": "gk",
     "category": "medical",
     "question": "একটি হাসপাতালে ১২০০ রোগীর ২৫% শিশু, শিশুদের ৪০% মেয়ে। মেয়ে শিশু রোগী কতজন?",
     "options": {
@@ -33948,7 +32414,7 @@
   {
     "id": "practice_chat_source_s7_074",
     "year": "practice",
-    "subject": "mathematics",
+    "subject": "gk",
     "category": "medical",
     "question": "ধারাটির পরবর্তী সংখ্যা কত? 1, 2, 6, 24, 120, ?",
     "options": {
@@ -35070,7 +33536,7 @@
   {
     "id": "practice_chat_source_s8_040",
     "year": "practice",
-    "subject": "physics",
+    "subject": "gk",
     "category": "medical",
     "question": "আসিফ তার বাড়ি থেকে 4 km উত্তরে হাঁটল। তারপর ডান দিকে ঘুরে আরও 3 km হাঁটল। এখন সে বাড়ি থেকে সরলরেখায় কত দূরে আছে?",
     "options": {
