@@ -26079,5 +26079,1605 @@
     "explanation": "চরণগুলো মাইকেল মধুসূদন দত্তের সনেট \"বঙ্গভাষা\" থেকে নেওয়া (চতুর্দশপদী কবিতাবলী)। ইংরেজিতে সাহিত্যচর্চা করে ব্যর্থ হয়ে মাতৃভাষায় ফিরে আসার অনুশোচনা এতে প্রকাশ পেয়েছে। মধুসূদন বাংলা সনেট ও অমিত্রাক্ষর ছন্দের প্রবর্তক। সূত্র: বাংলাপিডিয়া - মধুসূদন দত্ত, মাইকেল।",
     "source": "Verified Previous Year",
     "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_001",
+    "year": "practice",
+    "subject": "physics",
+    "question": "স্থির কাঠামোর তুলনায় গতিশীল কাঠামোয় ঘড়ির ধীরে চলার ঘটনাকে বলে-",
+    "options": {
+      "A": "দৈর্ঘ্য সংকোচন",
+      "B": "কাল দীর্ঘায়ন",
+      "C": "সময় সংকোচন",
+      "D": "ভরের আপেক্ষিকতা"
+    },
+    "correctAnswer": "B",
+    "explanation": "আইনস্টাইনের বিশেষ আপেক্ষিকতায় গতিশীল ঘড়ি ধীরে চলে: t = t₀ / √(1 - v²/c²) এটিকে কাল দীর্ঘায়ন (time dilation) বলে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_002",
+    "year": "practice",
+    "subject": "physics",
+    "question": "ফারেনহাইট ও সেলসিয়াস স্কেলে যে তাপমাত্রা একই পাঠ পাওয়া যাবে তা হলো-",
+    "options": {
+      "A": "4°",
+      "B": "-40°",
+      "C": "40°",
+      "D": "-4°"
+    },
+    "correctAnswer": "B",
+    "explanation": "C/5 = (F-32)/9 তে C=F=x ধরলে 9x = 5x-160 => 4x = -160 => x = -40°।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_003",
+    "year": "practice",
+    "subject": "physics",
+    "question": "সেমিকন্ডাক্টর রূপে ব্যবহৃত অপধাতুর প্রতীক হলো-",
+    "options": {
+      "A": "Cu",
+      "B": "Al",
+      "C": "Ge",
+      "D": "Zn"
+    },
+    "correctAnswer": "C",
+    "explanation": "জার্মেনিয়াম (Ge) একটি অপধাতু (metalloid) ও অর্ধপরিবাহী; সিলিকনও অনুরূপ। Cu, Al, Zn ধাতু ও পরিবাহী।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_004",
+    "year": "practice",
+    "subject": "physics",
+    "question": "তড়িৎ ক্ষেত্রে কোন নির্দিষ্ট বিন্দুতে স্থাপিত একটি একক ধনাত্মক আধান যে বল অনুভব করে তা হলো-",
+    "options": {
+      "A": "তড়িৎ বল",
+      "B": "তড়িৎ ফ্লাক্স",
+      "C": "তড়িৎ প্রাবল্য",
+      "D": "তড়িৎ বিভব"
+    },
+    "correctAnswer": "C",
+    "explanation": "সংজ্ঞা: তড়িৎ প্রাবল্য E = F/q₀, অর্থাৎ একক ধনাত্মক আধানের উপর ক্রিয়াশীল বল।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_005",
+    "year": "practice",
+    "subject": "physics",
+    "question": "'ফ্লেমিং এর বাম-হস্ত নিয়ম' অনুযায়ী বৃদ্ধাঙ্গুলি নির্দেশ করে-",
+    "options": {
+      "A": "চৌম্বক ভ্রামক",
+      "B": "চৌম্বক আবেশ ক্ষেত্র",
+      "C": "বিদ্যুৎ প্রবাহ",
+      "D": "পরিবাহীর বিক্ষেপ"
+    },
+    "correctAnswer": "D",
+    "explanation": "বাম হাতের নিয়মে: তর্জনী চৌম্বক ক্ষেত্র, মধ্যমা বিদ্যুৎ প্রবাহ, বৃদ্ধাঙ্গুলি পরিবাহীর বিক্ষেপ/গতি (বল)। বৈদ্যুতিক মোটরের নীতি এটি।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_006",
+    "year": "practice",
+    "subject": "physics",
+    "question": "যে প্রক্রিয়ায় দুটি বস্তুর ঘর্ষণের ফলে তাপ উৎপন্ন হয় তা হলো-",
+    "options": {
+      "A": "অপ্রত্যাবর্তী",
+      "B": "রুদ্ধতাপীয়",
+      "C": "প্রত্যাবর্তী",
+      "D": "সমোষ্ণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "ঘর্ষণজনিত তাপ উৎপাদন একমুখী; এ তাপ থেকে আবার স্বতঃস্ফূর্তভাবে যান্ত্রিক শক্তি পাওয়া যায় না, তাই এটি অপ্রত্যাবর্তী প্রক্রিয়া।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_007",
+    "year": "practice",
+    "subject": "physics",
+    "question": "30°C তাপমাত্রা মান কেলভিন স্কেলে হয়-",
+    "options": {
+      "A": "219.15°",
+      "B": "405.15°",
+      "C": "325.15°",
+      "D": "303.15°"
+    },
+    "correctAnswer": "D",
+    "explanation": "K = °C + 273.15 = 30 + 273.15 = 303.15 K।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_008",
+    "year": "practice",
+    "subject": "physics",
+    "question": "আলোর বর্ণের ভিন্নতা যে পার্থক্যের কারণে ঘটে, তা হলো-",
+    "options": {
+      "A": "উৎস",
+      "B": "বিস্তার",
+      "C": "তরঙ্গদৈর্ঘ্য",
+      "D": "তীব্রতা"
+    },
+    "correctAnswer": "C",
+    "explanation": "আলোর রঙ নির্ভর করে তরঙ্গদৈর্ঘ্য (বা কম্পাঙ্ক) এর উপর। লাল আলোর তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি, বেগুনির সবচেয়ে কম। বিস্তার ও তীব্রতা উজ্জ্বলতা নির্ধারণ করে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_009",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি 100 W বাল্ব দিনে ৫ ঘণ্টা করে ৩০ দিন জ্বালানো হলে, ব্যবহৃত বৈদ্যুতিক শক্তির পরিমাণ হয়-",
+    "options": {
+      "A": "15 kWh",
+      "B": "12 kWh",
+      "C": "20 kWh",
+      "D": "10 kWh"
+    },
+    "correctAnswer": "A",
+    "explanation": "শক্তি = ক্ষমতা × সময় = ০.১ kW × (৫ x ৩০) h = ০.১ × ১৫০ = ১৫ kWh (১৫ ইউনিট)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_010",
+    "year": "practice",
+    "subject": "physics",
+    "question": "তাপ গতিবিদ্যার শূন্যতম সূত্রের উপর ভিত্তি করে তৈরী হয়-",
+    "options": {
+      "A": "ক্যালরিমিটার",
+      "B": "রেফ্রিজারেটর",
+      "C": "কার্নো ইঞ্জিন",
+      "D": "থার্মোমিটার"
+    },
+    "correctAnswer": "D",
+    "explanation": "শূন্যতম সূত্র (তাপীয় সাম্যাবস্থা): A ও B যদি আলাদাভাবে C এর সাথে সাম্যে থাকে তবে A ও B নিজেরাও সাম্যে থাকে। এই সূত্রের ভিত্তিতেই তাপমাত্রা মাপার থার্মোমিটার কাজ করে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_011",
+    "year": "practice",
+    "subject": "physics",
+    "question": "রক্তচাপ মাপার যন্ত্রের নাম-",
+    "options": {
+      "A": "স্ফিগমোম্যানোমিটার",
+      "B": "ব্যারোমিটার",
+      "C": "অলটিমিটার",
+      "D": "ল্যাকটোমিটার"
+    },
+    "correctAnswer": "A",
+    "explanation": "রক্তচাপ মাপার যন্ত্র স্ফিগমোম্যানোমিটার। ব্যারোমিটার = বায়ুচাপ; অলটিমিটার = উচ্চতা; ল্যাক্টোমিটার = দুধের ঘনত্ব।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_012",
+    "year": "practice",
+    "subject": "physics",
+    "question": "পৃথিবীর মুক্তিবেগ হলো-",
+    "options": {
+      "A": "12.1 kms⁻¹",
+      "B": "11.6 kms⁻¹",
+      "C": "11.2 kms⁻¹",
+      "D": "11.8 kms⁻¹"
+    },
+    "correctAnswer": "C",
+    "explanation": "মুক্তিবেগ v_e = √(2gR) = √(2 × 9.8 × 6.4 × 10⁶) ≈ 11.2 km/s।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_013",
+    "year": "practice",
+    "subject": "physics",
+    "question": "সরল দোলকের সাহায্যে নির্ণয় করা যায়-",
+    "options": {
+      "A": "মহাকর্ষীয় বিভব",
+      "B": "মহাকর্ষীয় ধ্রুবক",
+      "C": "মুক্তিবেগ",
+      "D": "অভিকর্ষজ ত্বরণ"
+    },
+    "correctAnswer": "D",
+    "explanation": "সরল দোলকের পর্যায়কাল T = 2π√(L/g) থেকে g = 4π²L/T²; তাই দৈর্ঘ্য ও পর্যায়কাল মেপে অভিকর্ষজ ত্বরণ g নির্ণয় করা যায়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_014",
+    "year": "practice",
+    "subject": "physics",
+    "question": "সবচেয়ে কম সান্দ্রতা সম্পন্ন গ্যাস হলো-",
+    "options": {
+      "A": "জেনন",
+      "B": "হাইড্রোজেন",
+      "C": "ইথেন",
+      "D": "মিথেন"
+    },
+    "correctAnswer": "B",
+    "explanation": "গ্যাসের সান্দ্রতা আণবিক ভর বাড়লে বাড়ে। হাইড্রোজেন সবচেয়ে হালকা, তাই এর সান্দ্রতা সবচেয়ে কম। (বইয়ের উত্তর (b))",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_015",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি ক্রেন দ্বারা ২২০ কেজি ভরের একটি বোঝা 0.1 ms⁻¹ ধ্রুববেগে উঠানো হলে, তার প্রয়োগকৃত ক্ষমতা হলো (g=9.8 ms⁻²)",
+    "options": {
+      "A": "200.8 W",
+      "B": "215.6 W",
+      "C": "245 W",
+      "D": "196 W"
+    },
+    "correctAnswer": "B",
+    "explanation": "ধ্রুববেগে তোলায় বল F = mg। ক্ষমতা P = Fv = mgv = 220 × 9.8 × 0.1 = 215.6 W। রসায়ন প্রশ্ন (২৫টি) মেডিকেল ২০২৫-২৬",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_016",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "বাংলাদেশে সুপার সাইক্লোনে বাতাসের ঘন্টায় গতিবেগ হলো-",
+    "options": {
+      "A": "২২০ কিঃ মিঃ এর অধিক",
+      "B": "১১৮-২১৯ কিঃ মিঃ",
+      "C": "৮৯-১১৭ কিঃ মিঃ",
+      "D": "৬২-৮৮ কিঃ মিঃ"
+    },
+    "correctAnswer": "A",
+    "explanation": "বাংলাদেশ আবহাওয়া অধিদপ্তরের শ্রেণিবিভাগে: সুপার সাইক্লোন ≥ ২২০; অতি প্রবল ১১৮-২১৯; প্রবল ৮৯-১১৭; ঘূর্ণিঝড় ৬২-৮৮ কিমি/ঘণ্টা।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_017",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "রাসায়নিক বিক্রিয়ায় পরমাণুতে যে পরিবর্তন ঘটে তা হলো-",
+    "options": {
+      "A": "প্রোটনের সংখ্যায়",
+      "B": "ইলেকট্রনের সংখ্যায়",
+      "C": "নিউক্লিয়নের সংখ্যায়",
+      "D": "নিউট্রনের সংখ্যায়"
+    },
+    "correctAnswer": "B",
+    "explanation": "রাসায়নিক বিক্রিয়ায় কেবল ইলেকট্রনের আদান-প্রদান বা শেয়ারিং হয়। নিউক্লিয়াসের (প্রোটন, নিউট্রন) পরিবর্তন ঘটে নিউক্লীয় বিক্রিয়ায়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_018",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "বায়ুমণ্ডলের যে স্তরে প্রাকৃতিক দুর্যোগসমূহের উৎপত্তি হয় তা হলো-",
+    "options": {
+      "A": "মেসোস্ফিয়ার",
+      "B": "আয়োনোস্ফিয়ার",
+      "C": "স্ট্র্যাটোস্ফিয়ার",
+      "D": "ট্রপোস্ফিয়ার"
+    },
+    "correctAnswer": "D",
+    "explanation": "ট্রপোস্ফিয়ারে বায়ুমণ্ডলের প্রায় ৭৫% ভর ও জলীয় বাষ্প থাকে, তাই মেঘ, ঝড়, বৃষ্টি, ঘূর্ণিঝড় ইত্যাদি এ স্তরেই ঘটে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_019",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "যে রাসায়নিক দ্বারা খাদ্যদ্রব্যে ফরমালিনের উপস্থিতি নির্ণয় করা হয় তা হলো-",
+    "options": {
+      "A": "ZnCl₂",
+      "B": "PCl₅",
+      "C": "2,4-DNPH",
+      "D": "NaHCO₃"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফরমালিন ফরমালডিহাইডের জলীয় দ্রবণ। 2,4-ডাইনাইট্রোফিনাইলহাইড্রাজিন (2,4-DNPH) কার্বনিল গ্রুপের সাথে হলুদ-কমলা অধঃক্ষেপ (হাইড্রাজোন) দেয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_020",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "FeCl₃ দ্রবণের সাহায্যে শনাক্ত করা যায়-",
+    "options": {
+      "A": "ফেনল",
+      "B": "অ্যালডিহাইড",
+      "C": "কিটোন",
+      "D": "এস্টার"
+    },
+    "correctAnswer": "A",
+    "explanation": "ফেনল প্রশম FeCl₃ দ্রবণের সাথে বেগুনি/নীলাভ-বেগুনি রঙ দেয় (আয়রন-ফেনক্সাইড জটিল গঠন)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_021",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "শুষ্ককারক ও নিরুদক পদার্থ, উভয় হিসাবে ক্রিয়া সম্পাদন করে-",
+    "options": {
+      "A": "SiO₂",
+      "B": "Al₂O₃",
+      "C": "KHSO₄",
+      "D": "P₂O₅"
+    },
+    "correctAnswer": "D",
+    "explanation": "P₂O₅ অত্যন্ত শক্তিশালী পানিগ্রাহী; এটি গ্যাস শুকাতে (শুষ্ককারক) এবং যৌগ থেকে পানি অপসারণে (নিরুদক, যেমন অ্যামাইড → নাইট্রাইল) ব্যবহৃত হয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_022",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "STP তে কোন গ্যাসের মোলার আয়তন হলো-",
+    "options": {
+      "A": "24.8 liters",
+      "B": "24.4 liters",
+      "C": "22.8 liters",
+      "D": "22.4 liters"
+    },
+    "correctAnswer": "D",
+    "explanation": "STP (০°C, ১ atm) তে যেকোনো আদর্শ গ্যাসের ১ মোলের আয়তন ২২.৪ লিটার। (25°C ও ১ atm এ ২৪.৫ L)",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_023",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "মোটরযানে ব্যবহৃত CNG তে বিদ্যমান মিথেন গ্যাসের শতকরা পরিমাণ হলো-",
+    "options": {
+      "A": "৯৫-৯৭",
+      "B": "৯৫-৯৯",
+      "C": "৯০-৯৫",
+      "D": "৯৩-৯৮"
+    },
+    "correctAnswer": "B",
+    "explanation": "CNG (Compressed Natural Gas) এর প্রধান উপাদান মিথেন যা প্রায় ৯৫-৯৯%। বাকি অংশ ইথেন, প্রোপেন ইত্যাদি।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_024",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "যে ভারী ধাতুর কারণে ব্ল্যাক-ফুট ডিজিজ হয় তার প্রতীক হলো-",
+    "options": {
+      "A": "As",
+      "B": "Cr",
+      "C": "Cd",
+      "D": "Pb"
+    },
+    "correctAnswer": "A",
+    "explanation": "আর্সেনিক (As) দূষিত পানি দীর্ঘদিন পান করলে ব্ল্যাকফুট ডিজিজ হয়, যেখানে পায়ের চামড়া কালো হয়ে গ্যাংগ্রিন হতে পারে। Cd ইতাই-ইতাই; Pb লেড পয়জনিং।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_025",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "ক্যালরিফিক মান বিচারে সবচেয়ে ভালো কয়লা হলো-",
+    "options": {
+      "A": "লিগনাইট",
+      "B": "বিটুমিনাস",
+      "C": "অ্যানথ্রাসাইট",
+      "D": "পিট"
+    },
+    "correctAnswer": "C",
+    "explanation": "কার্বনের পরিমাণ (~৯০-৯৫%) সর্বাধিক হওয়ায় অ্যানথ্রাসাইটের তাপমূল্য সবচেয়ে বেশি। ক্রম: পিট < লিগনাইট < বিটুমিনাস < অ্যানথ্রাসাইট।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_026",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "পৃথিবীর ওজনস্তরে ক্ষয় হলে তার পরিণতিতে ঘটতে পারে-",
+    "options": {
+      "A": "খাদ্যনালীর ক্যান্সার",
+      "B": "ত্বকের ক্যান্সার",
+      "C": "অস্থিসন্ধির ব্যথা",
+      "D": "হৃদরোগ"
+    },
+    "correctAnswer": "B",
+    "explanation": "ওজোনস্তর ক্ষতিকর UV-B রশ্মি শোষণ করে। ক্ষয় হলে বেশি UV পৃথিবীতে পৌঁছে ত্বকের ক্যান্সার ও ছানি রোগ বাড়ায়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_027",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "যে বিক্রিয়া দ্বারা সাদৃশ্যপূর্ণ উচ্চতর অ্যালকেন উৎপন্ন করা হয় তার নাম-",
+    "options": {
+      "A": "গ্রিগনার্ড বিক্রিয়া",
+      "B": "ক্লিমেনসেন বিজারন",
+      "C": "ডিকার্বোক্সিলেশন",
+      "D": "উর্টজ বিক্রিয়া"
+    },
+    "correctAnswer": "D",
+    "explanation": "উর্টজ বিক্রিয়ায় অ্যালকাইল হ্যালাইড শুষ্ক ইথারে Na এর সাথে বিক্রিয়া করে প্রতিসম উচ্চতর অ্যালকেন দেয়: 2R-X + 2Na → R-R + 2NaX।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_028",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "মনোপ্রোটিক অম্লের উদাহরণ হলো-",
+    "options": {
+      "A": "H₂CO₃",
+      "B": "H₂SO₄",
+      "C": "H₃PO₃",
+      "D": "HClO₄"
+    },
+    "correctAnswer": "D",
+    "explanation": "মনোপ্রোটিক অম্ল একটি H+ দেয়। HClO₄ একটি H+ দেয়। H₂SO₄ ডাইপ্রোটিক, H₃PO₃ ডাইপ্রোটিক (২টি -OH), H₂CO₃ ডাইপ্রোটিক।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_029",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "বায়ুতে সর্বাধিক ঘনত্বে বিরাজমান নিষ্ক্রিয় গ্যাস হলো-",
+    "options": {
+      "A": "রেডন",
+      "B": "নিয়ন",
+      "C": "হিলিয়াম",
+      "D": "আর্গন"
+    },
+    "correctAnswer": "D",
+    "explanation": "বায়ুতে আর্গন ~০.৯৩%, যা সব নিষ্ক্রিয় গ্যাসের মধ্যে সর্বাধিক। (N₂ ~৭৮%, O₂ ~২১%)",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_030",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "ম্যালামাইন থেকে উৎপন্ন, বৃক্কের জন্যে ক্ষতিকারক পদার্থের নাম-",
+    "options": {
+      "A": "ইউরিয়া",
+      "B": "মেলাতুর",
+      "C": "সায়ানো ইউরিক এসিড",
+      "D": "নাইলন"
+    },
+    "correctAnswer": "C",
+    "explanation": "ম্যালামাইন ভেঙে সায়ানুরিক এসিড তৈরি হয়, যা ম্যালামাইনের সাথে অদ্রবণীয় কেলাস গঠন করে বৃক্কের পাথর ও বৃক্ক বিকল ঘটায় (দুধে ভেজালের ঘটনা)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_031",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "প্রাইমারি বায়ু দুষক হলো-",
+    "options": {
+      "A": "SO₃",
+      "B": "SO₂",
+      "C": "HNO₃",
+      "D": "H₂SO₄"
+    },
+    "correctAnswer": "B",
+    "explanation": "যে দূষক সরাসরি উৎস থেকে নির্গত হয় তা প্রাইমারি (SO₂, CO, NO)। SO₃, HNO₃, H₂SO₄ বায়ুতে বিক্রিয়ার ফলে তৈরি, তাই সেকেন্ডারি দূষক।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_032",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "অবস্থাভেদে, জারক ও বিজারক হিসাবে কাজ করে-",
+    "options": {
+      "A": "FeO",
+      "B": "KMnO₄",
+      "C": "FeCl₃",
+      "D": "H₂S"
+    },
+    "correctAnswer": "A",
+    "explanation": "FeO তে Fe এর জারণ সংখ্যা +২ যা মধ্যবর্তী। এটি +৩ এ জারিত হতে পারে (বিজারক) আবার ০ এ বিজারিত হতে পারে (জারক)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_033",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "১০০০ মি.লি. 5% (w/v) NaOH দ্রবণে বিদ্যমান NaOH-এর পরিমাণ কত?",
+    "options": {
+      "A": "50 mg",
+      "B": "5 gm",
+      "C": "5 mg",
+      "D": "50 gm"
+    },
+    "correctAnswer": "D",
+    "explanation": "5% (w/v) মানে ১০০ mL এ ৫ g। সুতরাং ১০০০ mL এ = (৫ × ১০০০) / ১০০ = ৫০ g।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_034",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "অপটিক্যাল ফাইবারের প্রধান উপাদান হলো-",
+    "options": {
+      "A": "SiO₂",
+      "B": "CuO",
+      "C": "MgO",
+      "D": "CaO"
+    },
+    "correctAnswer": "A",
+    "explanation": "অপটিক্যাল ফাইবার বিশুদ্ধ সিলিকা (SiO₂) কাচ দিয়ে তৈরি, যা আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলনের মাধ্যমে সংকেত বহন করে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_035",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "ল্যাবরেটরিতে ব্যবহৃত H₂SO₄ এর পরিবেশের উপর প্রভাবসমূহের মধ্যে অন্যতম হলো-",
+    "options": {
+      "A": "মাটির খনিজ উপাদান সমূহের ক্ষয়",
+      "B": "বায়ু দূষণ",
+      "C": "মাটির অণুজীবের ধ্বংস",
+      "D": "উদ্ভিদের অতিজন্ম"
+    },
+    "correctAnswer": "C",
+    "explanation": "অম্লীয় বর্জ্য মাটির pH কমিয়ে উপকারী অণুজীব ধ্বংস করে, ফলে মাটির উর্বরতা কমে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_036",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "ধনাত্মক প্রভাবক হিসেবে ব্যবহৃত হয়-",
+    "options": {
+      "A": "H₃PO₄",
+      "B": "Na₂SO₃",
+      "C": "MnO₂",
+      "D": "KMnO₄"
+    },
+    "correctAnswer": "C",
+    "explanation": "MnO₂, KClO₃ এর বিয়োজনে ধনাত্মক প্রভাবক (বিক্রিয়া ত্বরান্বিত করে)। Na₂SO₃ ও H₃PO₄ ঋণাত্মক প্রভাবক (H₂O₂ এর বিয়োজন রোধ)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_037",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "জীবাণুনাশক হিসেবে ব্যবহৃত অতিবেগুনী রশ্মির তরঙ্গদৈর্ঘ্য হলো-",
+    "options": {
+      "A": "230nm-265nm",
+      "B": "230nm-380nm",
+      "C": "240nm-280nm",
+      "D": "200nm-400nm"
+    },
+    "correctAnswer": "C",
+    "explanation": "UV-C পরিসর (~২০০-২৮০ nm) জীবাণুনাশক, সর্বোচ্চ কার্যকারিতা প্রায় ২৫৪-২৬০ nm এ; ডিএনএ এই তরঙ্গ শোষণ করে জীবাণু নষ্ট হয়। বইয়ের উত্তর ২৪০-২৮০ nm।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_038",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "কম্পোজিট কণিকার উদাহরণ হলো-",
+    "options": {
+      "A": "quark",
+      "B": "deuteron",
+      "C": "lepton",
+      "D": "electron"
+    },
+    "correctAnswer": "B",
+    "explanation": "Deuteron = ১টি প্রোটন + ১টি নিউট্রন, তাই এটি যৌগিক (composite) কণা। কোয়ার্ক, লেপটন ও ইলেকট্রন মৌলিক কণা।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_039",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "যে সকল পরমাণুর ভরসংখ্যা একই কিন্তু পারমানবিক সংখ্যা ভিন্ন, তাদেরকে বলে-",
+    "options": {
+      "A": "আইসোটোপ",
+      "B": "আইসোটোন",
+      "C": "আইসোমার",
+      "D": "আইসোবার"
+    },
+    "correctAnswer": "D",
+    "explanation": "আইসোবার: একই ভরসংখ্যা, ভিন্ন পারমাণবিক সংখ্যা (যেমন ⁴⁰Ar, ⁴⁰Ca)। আইসোটোপ: একই Z, ভিন্ন A; আইসোটোন: একই নিউট্রন সংখ্যা।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_040",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "মারাত্মক দাহ্য পদার্থ হলো-",
+    "options": {
+      "A": "BaCl₂",
+      "B": "lindane",
+      "C": "LPG",
+      "D": "NH₃ গ্যাস"
+    },
+    "correctAnswer": "C",
+    "explanation": "LPG (প্রোপেন-বিউটেন) সহজেই আগুন ধরে ও বিস্ফোরক মিশ্রণ তৈরি করে, তাই মারাত্মক দাহ্য। জীববিজ্ঞান প্রশ্ন (৩০টি) মেডিকেল ২০২৫-২৬",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_041",
+    "year": "practice",
+    "subject": "biology",
+    "question": "রক্ত জমাট বাঁধাতে সাহায্যকারী আয়নের নাম-",
+    "options": {
+      "A": "Na⁺",
+      "B": "K⁺",
+      "C": "Ca++",
+      "D": "Fe++"
+    },
+    "correctAnswer": "C",
+    "explanation": "রক্ত জমাট বাঁধার ধাপে Ca²⁺ (ফ্যাক্টর IV) প্রয়োজন: প্রোথ্রম্বিন → থ্রম্বিন, তারপর ফাইব্রিনোজেন → ফাইব্রিন।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_042",
+    "year": "practice",
+    "subject": "biology",
+    "question": "বায়ুগহ্বরপূর্ণ অস্থিসম্পন্ন প্রাণিসমূহের অন্তর্গত হলো-",
+    "options": {
+      "A": "পাখি",
+      "B": "ব্যাঙ",
+      "C": "মাছ",
+      "D": "সাপ"
+    },
+    "correctAnswer": "A",
+    "explanation": "পাখির অস্থি বায়ুপূর্ণ (নিউম্যাটিক) ও হালকা, যা উড্ডয়নে সহায়ক।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_043",
+    "year": "practice",
+    "subject": "biology",
+    "question": "দেহাভ্যন্তরের তুলনায় স্ক্রোটামের তাপমাত্রা হলো-",
+    "options": {
+      "A": "3°C কম",
+      "B": "2°C বেশী",
+      "C": "3°C বেশী",
+      "D": "2°C কম"
+    },
+    "correctAnswer": "D",
+    "explanation": "শুক্রাণু উৎপাদনের জন্য ঠান্ডা পরিবেশ দরকার, তাই অন্ডকোষের তাপমাত্রা দেহাভ্যন্তরের চেয়ে প্রায় 2°C কম থাকে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_044",
+    "year": "practice",
+    "subject": "biology",
+    "question": "অগ্নাশয়ের আলফা-কোষ থেকে নিঃসৃত হয়-",
+    "options": {
+      "A": "গ্লুকাগন",
+      "B": "ইনসুলিন",
+      "C": "প্যানক্রিয়েটিক পলিপেপটাইড",
+      "D": "লাইপেজ"
+    },
+    "correctAnswer": "A",
+    "explanation": "আইলেট অব ল্যাঙ্গারহ্যান্সের আলফা কোষ গ্লুকাগন (রক্তে গ্লুকোজ বাড়ায়); বিটা কোষ ইনসুলিন (গ্লুকোজ কমায়); ডেল্টা কোষ → সোমাটোস্ট্যাটিন; PP কোষ → প্যানক্রিয়েটিক পলিপেপটাইড।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_045",
+    "year": "practice",
+    "subject": "biology",
+    "question": "মানবদেহে সবচেয়ে কঠিন আবরণ হলো-",
+    "options": {
+      "A": "পেরিকার্ডিয়াম",
+      "B": "পেরিকন্ড্রিয়াম",
+      "C": "দাঁতের এনামেল",
+      "D": "পেরিঅস্টিয়াম"
+    },
+    "correctAnswer": "C",
+    "explanation": "দাঁতের এনামেল ক্যালসিয়াম ফসফেট (হাইড্রক্সিঅ্যাপাটাইট) দ্বারা গঠিত (~৯৬% খনিজ) ও দেহের সবচেয়ে কঠিন পদার্থ।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_046",
+    "year": "practice",
+    "subject": "biology",
+    "question": "এরিথ্রোপোয়েটিন উৎপন্ন হয়-",
+    "options": {
+      "A": "ফুসফুসে",
+      "B": "যকৃতে",
+      "C": "অস্থিমজ্জায়",
+      "D": "বৃক্কে"
+    },
+    "correctAnswer": "D",
+    "explanation": "বৃক্ক O₂ এর ঘাটতি টের পেলে এরিথ্রোপোয়েটিন হরমোন ক্ষরণ করে, যা অস্থিমজ্জায় লোহিত রক্তকণিকা তৈরি বাড়ায়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_047",
+    "year": "practice",
+    "subject": "biology",
+    "question": "যে পর্বের প্রাণিদের মধ্যে দ্বিপার্শ্বীয় ক্লিভেজ পরিলক্ষিত হয়, তা হলো-",
+    "options": {
+      "A": "chordata",
+      "B": "arthropoda",
+      "C": "annelida",
+      "D": "mollusca"
+    },
+    "correctAnswer": "A",
+    "explanation": "বইয়ের উত্তর chordata; কর্ডাটা প্রাণীতে (বিশেষত প্রোটোকর্ডেট/টিউনিকেটে) দ্বিপার্শ্বীয় ক্লিভেজ দেখা যায়। আর্থ্রোপোডায় সুপারফিশিয়াল, অ্যানিলিডা ও মলাস্কায় সর্পিল ক্লিভেজ।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_048",
+    "year": "practice",
+    "subject": "biology",
+    "question": "ভ্রূণ থেকে মায়ের শরীরে পরিবাহিত পদার্থের অন্তর্গত হলো-",
+    "options": {
+      "A": "গ্লুকোজ",
+      "B": "অক্সিজেন",
+      "C": "কার্বন-ডাই-অক্সাইড",
+      "D": "লিপিড"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্লাসেন্টার মাধ্যমে মা থেকে ভ্রূণে গ্লুকোজ, O₂, লিপিড যায়; আর ভ্রূণ থেকে মায়ের দেহে CO₂ ও ইউরিয়াসহ বর্জ্য আসে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_049",
+    "year": "practice",
+    "subject": "biology",
+    "question": "স্বাদের সাথে সম্পর্কিত করোটিক স্নায়ু হলো-",
+    "options": {
+      "A": "হাইপোগ্লোসাল",
+      "B": "ফেসিয়াল",
+      "C": "ভেগাস",
+      "D": "অপটিক"
+    },
+    "correctAnswer": "B",
+    "explanation": "ফেসিয়াল স্নায়ু (VII) জিহ্বার সামনের ২/৩ অংশের স্বাদ বহন করে। জিহ্বার পেছনের ১/৩ অংশে গ্লসোফ্যারিনজিয়াল (IX)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_050",
+    "year": "practice",
+    "subject": "biology",
+    "question": "ডায়াফ্রাম যে মাংসপেশি দ্বারা গঠিত তার ধরণ হলো-",
+    "options": {
+      "A": "মসৃণ",
+      "B": "অনৈচ্ছিক",
+      "C": "ঐচ্ছিক",
+      "D": "মিশ্র"
+    },
+    "correctAnswer": "C",
+    "explanation": "ডায়াফ্রাম রেখা (কঙ্কাল) পেশি দ্বারা গঠিত, যা ঐচ্ছিক পেশি; যদিও শ্বসনে এটি স্বয়ংক্রিয়ভাবেও কাজ করে। বইয়ের উত্তর (c)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_051",
+    "year": "practice",
+    "subject": "biology",
+    "question": "ভ্রূণীয় বিকাশের প্রাথমিক পর্যায়ে রক্তকোষ সৃষ্টির প্রধান স্থান কোনটি?",
+    "options": {
+      "A": "yolk sac",
+      "B": "amnion",
+      "C": "chorion",
+      "D": "allantois"
+    },
+    "correctAnswer": "A",
+    "explanation": "ভ্রূণীয় বিকাশের প্রাথমিক পর্যায়ে yolk sac-এ প্রথম রক্তকোষ তৈরি হয়; পরে রক্তসৃষ্টির প্রধান স্থান যকৃত ও অস্থিমজ্জায় স্থানান্তরিত হয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_052",
+    "year": "practice",
+    "subject": "biology",
+    "question": "জেলিফিশ যে পর্বের প্রাণি তার নাম-",
+    "options": {
+      "A": "মলাস্কা",
+      "B": "প্লাটিহেলমিনথেস",
+      "C": "নিডারিয়া",
+      "D": "আর্থোপোডা"
+    },
+    "correctAnswer": "C",
+    "explanation": "জেলিফিশ ফাইলাম নিডারিয়ার (Cnidaria) অন্তর্গত, শ্রেণি Scyphozoa। দেহে দংশক কোষ (নিডোসাইট) থাকে যা এ পর্বের প্রধান বৈশিষ্ট্য।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_053",
+    "year": "practice",
+    "subject": "biology",
+    "question": "মানব ভ্রূণে হৃদপিন্ডের ক্রমবিকাশ শুরু হয়-",
+    "options": {
+      "A": "দশম সপ্তাহে",
+      "B": "অষ্টম সপ্তাহে",
+      "C": "চতুর্থ সপ্তাহে",
+      "D": "পঞ্চম সপ্তাহে"
+    },
+    "correctAnswer": "C",
+    "explanation": "মেসোডার্ম থেকে হৃদপিন্ড গঠন গর্ভধারণের প্রথম দিকে (৩য়-৪র্থ সপ্তাহে) শুরু হয়; চতুর্থ সপ্তাহে হৃদস্পন্দন শুরু হয়। (বই অনুযায়ী উত্তর চতুর্থ সপ্তাহ।)",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_054",
+    "year": "practice",
+    "subject": "biology",
+    "question": "হাইড্রার নিডোসাইটের কাজ হলো-",
+    "options": {
+      "A": "শিকার ধরা",
+      "B": "অন্তঃকোষীয় পরিপাক",
+      "C": "ডিম্বাশয়ের পুনর্গঠন",
+      "D": "এনজাইম ক্ষরণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "নিডোসাইট (দংশক কোষ) এর ভেতরের নিমাটোসিস্ট থেকে বিষাক্ত সুতা ছুঁড়ে হাইড্রা শিকার ধরে ও আত্মরক্ষা করে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_055",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কাইমোট্রিপসিন প্রধানত যে খাদ্যকে পরিপাক করে তা হলো-",
+    "options": {
+      "A": "মাখন",
+      "B": "ডাল",
+      "C": "রুটি",
+      "D": "শাক"
+    },
+    "correctAnswer": "B",
+    "explanation": "কাইমোট্রিপসিন অগ্ন্যাশয় রসের প্রোটিওলাইটিক এনজাইম, যা প্রোটিনকে পেপটাইডে ভাঙে। ডাল প্রোটিনসমৃদ্ধ খাদ্য। মাখন = ফ্যাট; রুটি = শর্করা।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_056",
+    "year": "practice",
+    "subject": "biology",
+    "question": "যে সাইনাসের প্রদাহের কারণে দুই চোখের মাঝখানে ব্যথা হয় তার নাম-",
+    "options": {
+      "A": "ম্যাক্সিলারি সাইনাস",
+      "B": "এথময়েড সাইনাস",
+      "C": "স্ফেনয়েড সাইনাস",
+      "D": "ফ্রন্টাল সাইনাস"
+    },
+    "correctAnswer": "B",
+    "explanation": "এথময়েড সাইনাস নাকের উপরের অংশে দুই চোখের মাঝে অবস্থিত। এর প্রদাহে চোখের মাঝখানে ব্যথা হয়। ফ্রন্টাল = কপাল; ম্যাক্সিলারি = গাল।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_057",
+    "year": "practice",
+    "subject": "biology",
+    "question": "বৃহদন্ত্রের ব্যাকটেরিয়া দ্বারা প্রস্তুতকৃত ভিটামিন হলো-",
+    "options": {
+      "A": "ভিটামিন-D",
+      "B": "ভিটামিন-K",
+      "C": "ভিটামিন-A",
+      "D": "ভিটামিন-E"
+    },
+    "correctAnswer": "B",
+    "explanation": "বৃহদন্ত্রের E. coli জাতীয় সহবাসী ব্যাকটেরিয়া ভিটামিন K ও কিছু B-কমপ্লেক্স (B12, বায়োটিন) তৈরি করে। ভিটামিন K রক্ত জমাট বাঁধতে সাহায্য করে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_058",
+    "year": "practice",
+    "subject": "biology",
+    "question": "দাঁতের যে অংশে রক্তনালী থাকে তার নাম-",
+    "options": {
+      "A": "পাল্প",
+      "B": "এনামেল",
+      "C": "সিমেন্টাম",
+      "D": "ডেনটিন"
+    },
+    "correctAnswer": "A",
+    "explanation": "দাঁতের কেন্দ্রীয় গহ্বর পাল্প গহ্বরে রক্তনালী, স্নায়ু ও যোজক টিস্যু থাকে। এনামেল, ডেনটিন ও সিমেন্টামে রক্তনালী নেই।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_059",
+    "year": "practice",
+    "subject": "biology",
+    "question": "পাতার গ্রাউন্ড টিস্যুর নাম-",
+    "options": {
+      "A": "প্যালিসেড",
+      "B": "এন্ডোডার্মিস",
+      "C": "কর্টেক্স",
+      "D": "মেসোফিল"
+    },
+    "correctAnswer": "D",
+    "explanation": "পাতার উপরের ও নিচের এপিডার্মিসের মাঝের টিস্যুই মেসোফিল (প্যালিসেড ও স্পঞ্জি প্যারেনকাইমা), যা পাতার গ্রাউন্ড টিস্যু এবং এখানেই সালোকসংশ্লেষণ হয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_060",
+    "year": "practice",
+    "subject": "biology",
+    "question": "একবীজপত্রী মূলের গঠনে অনুপস্থিত থাকে-",
+    "options": {
+      "A": "পেরিসাইকল",
+      "B": "হাইপোডার্মিস",
+      "C": "এন্ডোডার্মিস",
+      "D": "কর্টেক্স"
+    },
+    "correctAnswer": "B",
+    "explanation": "মূলের গঠনে (এপিডার্মিস/রাইজোডার্মিস, কর্টেক্স, এন্ডোডার্মিস, পেরিসাইকল, ভাস্কুলার বান্ডল) হাইপোডার্মিস থাকে না। হাইপোডার্মিস কান্ডের বৈশিষ্ট্য, যা এপিডার্মিসের নিচে অবস্থিত।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_061",
+    "year": "practice",
+    "subject": "biology",
+    "question": "উদ্ভিদে নিষিক্ত হওয়া ব্যতীত ডিম্বাণু থেকে ভ্রূণ সৃষ্টির পদ্ধতির নাম-",
+    "options": {
+      "A": "Agamospermy",
+      "B": "Androgenesis",
+      "C": "Apospory",
+      "D": "Parthenogenesis"
+    },
+    "correctAnswer": "D",
+    "explanation": "Parthenogenesis (অনিষেকজনি) = নিষেক ছাড়া ডিম্বাণু থেকেই ভ্রূণ গঠন। Androgenesis-এ পুংগ্যামেট থেকে, Apospory-তে ডিম্বকের দেহকোষ থেকে ভ্রূণথলি হয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_062",
+    "year": "practice",
+    "subject": "biology",
+    "question": "গ্লাইকোলাইসিস প্রক্রিয়া নিয়ন্ত্রণকারী এনজাইমের নাম-",
+    "options": {
+      "A": "aldolase",
+      "B": "phosphoglucokinase",
+      "C": "phosphofructokinase",
+      "D": "enolase"
+    },
+    "correctAnswer": "C",
+    "explanation": "Phosphofructokinase (PFK) ফ্রুক্টোজ-৬-ফসফেটকে ফ্রুক্টোজ-১,৬-বিসফসফেটে পরিণত করে। এটি গ্লাইকোলাইসিসের প্রধান নিয়ন্ত্রক (rate-limiting) এনজাইম; ATP ও সাইট্রেট একে বাধা দেয়, AMP উদ্দীপিত করে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_063",
+    "year": "practice",
+    "subject": "biology",
+    "question": "উদ্ভিদের অতিপ্রয়োজনীয় মাইক্রো পুষ্টি উপাদানের অন্যতম হলো-",
+    "options": {
+      "A": "ফসফরাস",
+      "B": "ম্যাগনেসিয়াম",
+      "C": "জিঙ্ক",
+      "D": "সালফার"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফসফরাস, ম্যাগনেসিয়াম ও সালফার ম্যাক্রো (বৃহৎ মাত্রিক) উপাদান। জিঙ্ক (Zn) খুব অল্প পরিমাণে লাগে বলে মাইক্রো উপাদান; অন্যান্য: Fe, Mn, Cu, B, Mo, Cl।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_064",
+    "year": "practice",
+    "subject": "biology",
+    "question": "শাপলা যে শ্রেণির জলজ উদ্ভিদ তার নাম-",
+    "options": {
+      "A": "মূলবদ্ধ পত্রভাসমান",
+      "B": "মূলবদ্ধ নিমজ্জিত",
+      "C": "মূলবদ্ধ উত্থিত",
+      "D": "মুক্ত ভাসমান"
+    },
+    "correctAnswer": "A",
+    "explanation": "শাপলার মূল কাদায় আটকে থাকে (মূলবদ্ধ) আর পাতা ও ফুল পানির উপর ভাসে, তাই এটি মূলবদ্ধ পত্রভাসমান। মুক্ত ভাসমান = কচুরিপানা; নিমজ্জিত = হাইড্রিলা।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_065",
+    "year": "practice",
+    "subject": "biology",
+    "question": "বাংলাদেশ যে প্রাণিভৌগলিক অঞ্চলে অবস্থিত তার নাম-",
+    "options": {
+      "A": "নিআর্কটিক অঞ্চল",
+      "B": "নিওট্রপিক্যাল অঞ্চল",
+      "C": "প্যালিআর্কটিক অঞ্চল",
+      "D": "ওরিয়েন্টাল অঞ্চল"
+    },
+    "correctAnswer": "D",
+    "explanation": "বাংলাদেশ ওরিয়েন্টাল (প্রাচ্য) অঞ্চলের অন্তর্গত, যার আওতায় ভারতীয় উপমহাদেশ ও দক্ষিণ-পূর্ব এশিয়া পড়ে। নিআর্কটিক = উত্তর আমেরিকা; নিওট্রপিক্যাল = দক্ষিণ আমেরিকা; প্যালিআর্কটিক = ইউরোপ-উত্তর এশিয়া।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_066",
+    "year": "practice",
+    "subject": "biology",
+    "question": "হরমোন প্রয়োগ করে বীজহীন ফল উৎপাদন করার প্রক্রিয়ার নাম-",
+    "options": {
+      "A": "অ্যাপোগ্যামি",
+      "B": "সংকরায়ন",
+      "C": "ইমাস্কুলেশন",
+      "D": "পার্থেনোকার্পি"
+    },
+    "correctAnswer": "D",
+    "explanation": "নিষেক ছাড়াই ফল সৃষ্টিকে পার্থেনোকার্পি বলে। অক্সিন/জিবেরেলিন হরমোন প্রয়োগে এটি কৃত্রিমভাবে ঘটানো যায়, ফলে বীজহীন ফল (যেমন: বীজহীন আঙুর, টমেটো) পাওয়া যায়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_067",
+    "year": "practice",
+    "subject": "biology",
+    "question": "বিশ্বের ক্ষুদ্রতম আবৃতবীজী উদ্ভিদ এর নাম-",
+    "options": {
+      "A": "Pistia",
+      "B": "Azolla",
+      "C": "Eucalyptus",
+      "D": "Wolffia"
+    },
+    "correctAnswer": "D",
+    "explanation": "Wolffia (কুদিপানা) বিশ্বের ক্ষুদ্রতম সপুষ্পক উদ্ভিদ; দৈর্ঘ্য মাত্র ১ মিমি, মূলবিহীন ও ভাসমান। Pistia (টোকাপানা) ও Azolla এর চেয়ে বড়; Eucalyptus বিশাল বৃক্ষ।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_068",
+    "year": "practice",
+    "subject": "biology",
+    "question": "পরীক্ষাগারে প্রাণীদেহে টিউমার সৃষ্টির ক্ষমতা প্রদর্শনকারী DNA ভাইরাসের উদাহরণ কোনটি?",
+    "options": {
+      "A": "সিমিয়ান ভাইরাস",
+      "B": "ফ্লাভিভাইরাস",
+      "C": "এডেনোভাইরাস",
+      "D": "র‍্যাবডোভাইরাস"
+    },
+    "correctAnswer": "A",
+    "explanation": "Simian virus 40 (SV40) একটি DNA পলিওমাভাইরাস, যা পরীক্ষাগারে প্রাণীর কোষে টিউমার সৃষ্টির ক্ষমতা দেখিয়েছে। মানুষের ক্যান্সারের নিশ্চিত কারণ হিসেবে SV40 প্রতিষ্ঠিত নয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_069",
+    "year": "practice",
+    "subject": "biology",
+    "question": "গ্লাইকোলাইসিস ও ক্রেবস চক্রকে সংযোগ করে-",
+    "options": {
+      "A": "সাইট্রিক এসিড",
+      "B": "সাকসিনিক এসিড",
+      "C": "এসিটাইল কো-এ",
+      "D": "ম্যালিক এসিড"
+    },
+    "correctAnswer": "C",
+    "explanation": "গ্লাইকোলাইসিসে উৎপন্ন পাইরুভিক এসিড মাইটোকন্ড্রিয়ায় গিয়ে জারণীয় ডিকার্বক্সিলেশনের মাধ্যমে এসিটাইল কো-এ (2C) হয়। এটি অক্সালো-এসিটিক এসিডের সাথে যুক্ত হয়ে ক্রেবস চক্র শুরু করে, তাই একে 'সংযোগকারী যৌগ' বলে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_070",
+    "year": "practice",
+    "subject": "biology",
+    "question": "ভাইরাস জনিত হেপাটাইটিস যে অঙ্গকে আক্রান্ত করে তার নাম-",
+    "options": {
+      "A": "যকৃত",
+      "B": "মস্তিষ্ক",
+      "C": "হৃদপিন্ড",
+      "D": "বৃক্ক"
+    },
+    "correctAnswer": "A",
+    "explanation": "হেপাটাইটিস শব্দের অর্থ যকৃতের প্রদাহ (hepar = যকৃত, itis = প্রদাহ)। Hepatitis A, B, C, D, E ভাইরাস সরাসরি যকৃতকোষ (হেপাটোসাইট) আক্রমণ করে জন্ডিস ও যকৃতের ক্ষতি করে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_071",
+    "year": "practice",
+    "subject": "english",
+    "question": "The verb of the word 'habit' is-",
+    "options": {
+      "A": "habitual",
+      "B": "habituate",
+      "C": "habitable",
+      "D": "habitat"
+    },
+    "correctAnswer": "B",
+    "explanation": "Noun habit → verb habituate (অভ্যস্ত করা)। habitual = adjective; habitable = বাসযোগ্য (adj); habitat = আবাসস্থল (noun)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_072",
+    "year": "practice",
+    "subject": "english",
+    "question": "The phrase that expresses humility is-",
+    "options": {
+      "A": "Yours respectfully",
+      "B": "faithfully yours",
+      "C": "sincerely yours",
+      "D": "Yours in appreciation"
+    },
+    "correctAnswer": "A",
+    "explanation": "চিঠির সমাপনী সম্ভাষণ 'Yours respectfully' বা 'Yours obediently' বিনয় ও শ্রদ্ধা প্রকাশ করে, সাধারণত কাউকে উচ্চপদস্থ হিসেবে সম্বোধনে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_073",
+    "year": "practice",
+    "subject": "english",
+    "question": "\"We mobilized funds for his treatment.\" Mobilized means-",
+    "options": {
+      "A": "spent",
+      "B": "gave",
+      "C": "allocated",
+      "D": "collected"
+    },
+    "correctAnswer": "D",
+    "explanation": "'Mobilize funds' = অর্থ সংগ্রহ করা (collect/raise)। বইয়ের উত্তর (d)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_074",
+    "year": "practice",
+    "subject": "english",
+    "question": "All his dreams were shattered ___ the event. The correct preposition to fill in the gap is-",
+    "options": {
+      "A": "with",
+      "B": "after",
+      "C": "on",
+      "D": "by"
+    },
+    "correctAnswer": "D",
+    "explanation": "Passive voice এ কর্তা বোঝাতে 'by' বসে: were shattered by the event।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_075",
+    "year": "practice",
+    "subject": "english",
+    "question": "The supervisor took him ___ task for his negligence. The correct preposition to fill in the gap is-",
+    "options": {
+      "A": "for",
+      "B": "at",
+      "C": "to",
+      "D": "by"
+    },
+    "correctAnswer": "C",
+    "explanation": "Idiom 'take someone to task' = কাউকে তিরস্কার/ভর্ৎসনা করা। সঠিক preposition: to।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_076",
+    "year": "practice",
+    "subject": "english",
+    "question": "\"I could hardly make out the traffic signs through the fog.\" The underlined phrase means-",
+    "options": {
+      "A": "recognize",
+      "B": "distinguish",
+      "C": "locate",
+      "D": "obey"
+    },
+    "correctAnswer": "B",
+    "explanation": "Phrasal verb 'make out' = দেখে বা শুনে বুঝতে পারা/পার্থক্য করে ঠাহর করা (distinguish)। কুয়াশায় সংকেত অস্পষ্ট ছিল বলে চেনা কঠিন ছিল।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_077",
+    "year": "practice",
+    "subject": "english",
+    "question": "A Person unable to pay back debts is called-",
+    "options": {
+      "A": "poor",
+      "B": "cheat",
+      "C": "miser",
+      "D": "bankrupt"
+    },
+    "correctAnswer": "D",
+    "explanation": "Bankrupt = ঋণ পরিশোধে অক্ষম ব্যক্তি, দেউলিয়া। miser = কৃপণ; cheat = প্রতারক।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_078",
+    "year": "practice",
+    "subject": "english",
+    "question": "The synonym of 'ideal' is-",
+    "options": {
+      "A": "correct",
+      "B": "perfect",
+      "C": "good",
+      "D": "appropriate"
+    },
+    "correctAnswer": "B",
+    "explanation": "'Ideal' (আদর্শ) এর সবচেয়ে কাছের সমার্থক শব্দ perfect (নিখুঁত)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_079",
+    "year": "practice",
+    "subject": "english",
+    "question": "You should never look down the poor. The corrected sentence is-",
+    "options": {
+      "A": "You should never look down at the poor.",
+      "B": "You should never look down to the poor.",
+      "C": "You should never look down about the poor.",
+      "D": "You should never look down upon the poor."
+    },
+    "correctAnswer": "D",
+    "explanation": "Phrasal verb 'look down upon' = অবজ্ঞা করা/তুচ্ছজ্ঞান করা। সঠিক preposition: upon (on)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_080",
+    "year": "practice",
+    "subject": "english",
+    "question": "\"He had to suffer for his sins.\" Keeping the same meaning, the negative form of the statement is-",
+    "options": {
+      "A": "He had no alternative to suffer for his sins",
+      "B": "He has no way but to suffer for his sins",
+      "C": "He would not but suffer for his sins",
+      "D": "He could not but suffer for his sins"
+    },
+    "correctAnswer": "D",
+    "explanation": "'had to' (বাধ্যতা) = 'could not but' (না করে উপায় ছিল না)। Past tense এ মান বজায় রেখে negative হয়: He could not but suffer for his sins.",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_081",
+    "year": "practice",
+    "subject": "english",
+    "question": "The team is ___ eleven players. The correct phrase to fill in the gap is-",
+    "options": {
+      "A": "made by",
+      "B": "made out of",
+      "C": "made up of",
+      "D": "made of"
+    },
+    "correctAnswer": "C",
+    "explanation": "'be made up of' = composed of (গঠিত), সংখ্যা বা সদস্য বোঝাতে ব্যবহৃত: The team is made up of eleven players. 'made of/out of' উপাদান (material) বোঝায়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_082",
+    "year": "practice",
+    "subject": "english",
+    "question": "I heard the story from the horse's mouth. The underlined phrase means-",
+    "options": {
+      "A": "from an authentic source",
+      "B": "from a doubtful source",
+      "C": "from an open source",
+      "D": "from an unreliable source"
+    },
+    "correctAnswer": "A",
+    "explanation": "Idiom 'from the horse's mouth' = সরাসরি বিশ্বস্ত বা প্রামাণ্য উৎস থেকে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_083",
+    "year": "practice",
+    "subject": "english",
+    "question": "\"I know you.\" The complex form of the sentence is-",
+    "options": {
+      "A": "\"I know who you were.\"",
+      "B": "\"I know who you be.\"",
+      "C": "\"I know who you are.\"",
+      "D": "\"I know who are you.\""
+    },
+    "correctAnswer": "C",
+    "explanation": "Simple বাক্যের object কে noun clause করলে complex হয়: I know you → I know who you are। Noun clause এ subject আগে, verb পরে বসে (who you are), প্রশ্নের মতো নয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_084",
+    "year": "practice",
+    "subject": "english",
+    "question": "The word without a prefix is-",
+    "options": {
+      "A": "irrational",
+      "B": "irritable",
+      "C": "irresponsible",
+      "D": "irregular"
+    },
+    "correctAnswer": "B",
+    "explanation": "irrational (ir- + rational), irresponsible (ir- + responsible), irregular (ir- + regular) এ prefix আছে; 'irritable' এর মূল শব্দ irritate, ir- এখানে prefix নয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_085",
+    "year": "practice",
+    "subject": "english",
+    "question": "A prefix containing word is-",
+    "options": {
+      "A": "immoral",
+      "B": "immediate",
+      "C": "immense",
+      "D": "important"
+    },
+    "correctAnswer": "A",
+    "explanation": "'immoral' = im- (prefix, মানে not) + moral। immediate, immense ও important এর শুরুর অংশ prefix নয়, মূল শব্দের অংশ।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_086",
+    "year": "practice",
+    "subject": "gk",
+    "question": "ক্রিকেটার মুশফিকুর রহিম তার শততম টেস্ট ম্যাচে একটি সেঞ্চুরী করেন। তার এই সাফল্যের পেছনে রয়েছে তার-",
+    "options": {
+      "A": "ক্রিকেট বিষয়ে জ্ঞান",
+      "B": "দলীয় সহযোগিতা",
+      "C": "কঠোর অনুশীলন",
+      "D": "সহজাত প্রতিভা"
+    },
+    "correctAnswer": "C",
+    "explanation": "দীর্ঘ ক্যারিয়ারে ধারাবাহিক সাফল্যের মূলে থাকে কঠোর অনুশীলন ও পরিশ্রম।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_087",
+    "year": "practice",
+    "subject": "gk",
+    "question": "সম্পত্তি নিয়ে বিরোধে লিপ্ত আরমান ও সালমান দুই ভাই। ভালো বন্ধু হিসেবে কারও উচিত-",
+    "options": {
+      "A": "বিরোধ নিষ্পত্তিতে মধ্যস্থতা করা",
+      "B": "দুর্বলের পক্ষ নেওয়া",
+      "C": "সবলের পক্ষ নেওয়া",
+      "D": "তাদেরকে এড়িয়ে চলা"
+    },
+    "correctAnswer": "A",
+    "explanation": "ভালো বন্ধুর দায়িত্ব নিরপেক্ষ থেকে দু'পক্ষকে বুঝিয়ে সমঝোতা বা মধ্যস্থতার মাধ্যমে বিরোধ মিটিয়ে নেওয়া।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_088",
+    "year": "practice",
+    "subject": "gk",
+    "question": "চট্টগ্রামে শাহাদৎ বরণকারী 'জুলাই শহীদ' হলেন-",
+    "options": {
+      "A": "ওয়াসিম আকরাম",
+      "B": "আবু সাঈদ",
+      "C": "মীর মুগ্ধ",
+      "D": "ফারহান ফাইয়াজ"
+    },
+    "correctAnswer": "A",
+    "explanation": "২০২৪ সালের জুলাই গণ-অভ্যুত্থানে চট্টগ্রামে শহীদ হন ওয়াসিম আকরাম (বইয়ের উত্তর)। আবু সাঈদ ছিলেন রংপুরে, মীর মুগ্ধ ঢাকায়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_089",
+    "year": "practice",
+    "subject": "gk",
+    "question": "একজন শিক্ষার্থী নিজে পরীক্ষায় অকৃতকার্য হলেও বন্ধুর সফলতায় তাকে অভিনন্দন জানালো। সে একজন-",
+    "options": {
+      "A": "নিরপেক্ষ ব্যক্তি",
+      "B": "সৌজন্যপূর্ণ ব্যক্তি",
+      "C": "সহানুভূতিশীল ব্যক্তি",
+      "D": "সৎ ব্যক্তি"
+    },
+    "correctAnswer": "B",
+    "explanation": "নিজের ব্যর্থতা সত্ত্বেও অন্যের সাফল্যে অভিনন্দন জানানো শিষ্টাচার ও সৌজন্যবোধের প্রকাশ।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_090",
+    "year": "practice",
+    "subject": "gk",
+    "question": "মানব জিনোম প্রকল্প সমাপ্ত ঘোষণা করা হয় যে সালে-",
+    "options": {
+      "A": "২০১৫",
+      "B": "২০০৩",
+      "C": "২০০৯",
+      "D": "২০২০"
+    },
+    "correctAnswer": "B",
+    "explanation": "মানব জিনোম প্রকল্প ১৯৯০ সালে শুরু হয় এবং ২০০৩ সালে সম্পূর্ণ ঘোষণা করা হয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_091",
+    "year": "practice",
+    "subject": "gk",
+    "question": "একজন মেডিকেল শিক্ষার্থী কোর্সের মাঝ পথে এসে পড়াশোনার চাপে গুরুতর ভাবে অবসাদগ্রস্ত হয়ে পড়ে। তার উচিত ছিল-",
+    "options": {
+      "A": "অতিরিক্ত পরিশ্রম এড়িয়ে চলা",
+      "B": "শিক্ষকদের সাহায্য নেওয়া",
+      "C": "বিশ্রামের ব্যাপারে সচেতন হওয়া",
+      "D": "ভর্তির আগে এ শিক্ষার চাপ বিষয়ে সচেতন হওয়া"
+    },
+    "correctAnswer": "B",
+    "explanation": "গুরুতর মানসিক চাপে শিক্ষক বা অভিজ্ঞ ব্যক্তির সাহায্য নেওয়া সবচেয়ে বাস্তবসম্মত ও কার্যকর সমাধান। সমস্যা সমাধানে সময়মতো সহায়তা চাওয়া সঠিক পদক্ষেপ।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_092",
+    "year": "practice",
+    "subject": "gk",
+    "question": "ভারতের 'চিকেন নেক' করিডোরে সন্নিহিত বাংলাদেশের অন্যতম জেলার নাম-",
+    "options": {
+      "A": "পঞ্চগড়",
+      "B": "কুড়িগ্রাম",
+      "C": "সিলেট",
+      "D": "ঠাকুরগাঁও"
+    },
+    "correctAnswer": "A",
+    "explanation": "শিলিগুড়ি বা 'চিকেন নেক' করিডোর ভারতের উত্তর-পূর্বাঞ্চলকে মূল ভূখণ্ডের সাথে যুক্ত করেছে এবং এটি বাংলাদেশের উত্তরের জেলা পঞ্চগড়ের সীমান্তের কাছে। (বইয়ের উত্তর পঞ্চগড়।)",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_093",
+    "year": "practice",
+    "subject": "gk",
+    "question": "বাংলাদেশে অধিক আখ উৎপাদনকারী জেলার নাম-",
+    "options": {
+      "A": "খাগড়াছড়ি",
+      "B": "মাদারীপুর",
+      "C": "রাজশাহী",
+      "D": "নরসিংদী"
+    },
+    "correctAnswer": "C",
+    "explanation": "বইয়ের উত্তর রাজশাহী। (উল্লেখ্য, রাজশাহী, রংপুর, নাটোর ও ঠাকুরগাঁওসহ উত্তরাঞ্চলে আখ বেশি জন্মে।)",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_094",
+    "year": "practice",
+    "subject": "gk",
+    "question": "ভূমিকম্পের সৃষ্টি হয়-",
+    "options": {
+      "A": "ভূ-অভ্যন্তরে তাপমাত্রার পার্থক্যের ফলে",
+      "B": "ভূ-গোলকের ঘূর্ণন গতি বৃদ্ধির কারণে",
+      "C": "ট্র্যাকটোনিক প্লেটের সীমানায়",
+      "D": "ভূ-পৃষ্ঠের আভ্যন্তরীণ ও বহিঃস্থ কোরের সম্মিলন হলে"
+    },
+    "correctAnswer": "C",
+    "explanation": "টেকটোনিক প্লেটগুলোর সীমানায় প্লেট সরে যাওয়ার ফলে জমে থাকা শক্তি হঠাৎ মুক্ত হয়ে ভূমিকম্প সৃষ্টি হয়। বাংলাদেশ ইউরেশীয়, ভারতীয় ও বার্মা প্লেটের সংযোগস্থলের কাছে অবস্থিত।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_095",
+    "year": "practice",
+    "subject": "gk",
+    "question": "যে সংক্রামক রোগকে টিকা পরিপূর্ণ ভাবে নির্মূল করেছে তা হলো-",
+    "options": {
+      "A": "জল বসন্ত",
+      "B": "জলাতঙ্ক",
+      "C": "গুটি বসন্ত",
+      "D": "হাম"
+    },
+    "correctAnswer": "C",
+    "explanation": "গুটি বসন্ত (Smallpox) টিকাদানের মাধ্যমে বিশ্ব থেকে সম্পূর্ণ নির্মূল হয়েছে; WHO ১৯৮০ সালে ঘোষণা করে।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_096",
+    "year": "practice",
+    "subject": "gk",
+    "question": "তীব্র ডায়রিয়া রোগে মৃত্যুর প্রধান কারণ-",
+    "options": {
+      "A": "রক্ত শূন্যতা",
+      "B": "যকৃতের অকার্যকরতা",
+      "C": "পরিপাকের অসুবিধা",
+      "D": "পানি শূন্যতা"
+    },
+    "correctAnswer": "D",
+    "explanation": "তীব্র ডায়রিয়ায় দেহ থেকে প্রচুর পানি ও লবণ বের হয়ে ডিহাইড্রেশন (পানিশূন্যতা) ঘটে, যা মৃত্যুর প্রধান কারণ। তাই খাবার স্যালাইন (ORS) দেওয়া হয়।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_097",
+    "year": "practice",
+    "subject": "gk",
+    "question": "পলাশী যুদ্ধ সংঘটিত হয় যে সালে-",
+    "options": {
+      "A": "১৯১৯",
+      "B": "১৫২৬",
+      "C": "১৭৫৭",
+      "D": "১৮৫৭"
+    },
+    "correctAnswer": "C",
+    "explanation": "১৭৫৭ সালের ২৩ জুন রবার্ট ক্লাইভ ও নবাব সিরাজউদ্দৌলার মধ্যে পলাশীর যুদ্ধ হয়; মীর জাফরের বিশ্বাসঘাতকতায় নবাব পরাজিত হন। ১৫২৬ = প্রথম পানিপথ; ১৮৫৭ = সিপাহি বিদ্রোহ।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_098",
+    "year": "practice",
+    "subject": "gk",
+    "question": "বাংলাদেশে বায়ুর আদ্রতা সবচেয়ে বেশী থাকে-",
+    "options": {
+      "A": "ময়মনসিংহে অক্টোবর মাসে",
+      "B": "রংপুরে জুন মাসে",
+      "C": "সিলেটে মে মাসে",
+      "D": "চট্টগ্রামে আগস্ট মাসে"
+    },
+    "correctAnswer": "D",
+    "explanation": "উপকূলীয় অবস্থান ও বর্ষার কারণে চট্টগ্রামে আগস্ট মাসে আপেক্ষিক আর্দ্রতা সর্বোচ্চ (বইয়ের উত্তর)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_099",
+    "year": "practice",
+    "subject": "gk",
+    "question": "বাংলাদেশে ইউনেস্কো স্বীকৃত বিশ্ব ঐতিহ্য স্থানসমূহের অন্তর্গত হলো-",
+    "options": {
+      "A": "বাগেরহাট মসজিদ নগরী",
+      "B": "ময়নামতি বৌদ্ধবিহার",
+      "C": "বায়তুল মোকাররম মসজিদ",
+      "D": "লালবাগ কেল্লা"
+    },
+    "correctAnswer": "A",
+    "explanation": "বাংলাদেশে ইউনেস্কো বিশ্ব ঐতিহ্যের স্থান তিনটি: ১) বাগেরহাটের ষাটগম্বুজ মসজিদ ও মসজিদ নগরী (১৯৮৫), ২) পাহাড়পুর সোমপুর মহাবিহার (১৯৮৫), ৩) সুন্দরবন (১৯৯৭)।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_2026_27_100",
+    "year": "practice",
+    "subject": "gk",
+    "question": "একই সময়ে বহু সমস্যা দেখা দিলে তা সমাধানের কৌশল হলো-",
+    "options": {
+      "A": "অগ্রাহ্য করা",
+      "B": "অগ্রাধিকার নির্ধারণ",
+      "C": "কঠিনটি দিয়ে শুরু করা",
+      "D": "সহজটি দিয়ে শুরু করা"
+    },
+    "correctAnswer": "B",
+    "explanation": "একাধিক সমস্যায় গুরুত্ব ও জরুরি অবস্থা অনুযায়ী অগ্রাধিকার ঠিক করে ধাপে ধাপে সমাধান করাই কার্যকর কৌশল।",
+    "source": "Medical Admission Question Practice",
+    "difficulty": "medium"
   }
 ]
