@@ -60,9 +60,11 @@ assert.match(integration, /avatarSyncRetryPending = true/);
 assert.match(integration, /serverAvatar !== syncCandidate/);
 assert.match(integration, /আবার Sync করার প্রয়োজন নেই/);
 
-// Guest profile edits must first obtain a server-backed Guest identity.
+// Live profile edits are Registered-only; legacy Guest identities are not bootstrapped.
 const updateProfile = section(globalLeague, 'async function updateProfile(fields)', 'function profileAvatarForUser(', 'global updateProfile');
-assert.match(updateProfile, /await syncIdentity\(\)/);
+assert.match(updateProfile, /!app\.authUser \|\| app\.authUser\.isAnonymous === true/);
+assert.match(updateProfile, /Registered account login is required to edit your profile/);
+assert.doesNotMatch(updateProfile, /await syncIdentity\(\)/);
 assert.doesNotMatch(updateProfile, /visitorProfile|localOnly/);
 assert.doesNotMatch(integration, /accountType: 'VISITOR'/);
 
