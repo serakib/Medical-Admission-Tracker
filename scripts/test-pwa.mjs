@@ -494,8 +494,12 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=registered-progress-sync-20261223-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account and question-count synchronization change.');
-assert.match(offline, /app\.bundle\.js\?v=registered-progress-sync-20261223-1/, 'Offline app must use the same fresh app bundle version.');
+const currentAppBundleVersion = html.match(/app\\.bundle\\.js\\?v=([^\"'\\s]+)/)?.[1];
+assert.ok(currentAppBundleVersion, 'Main app must use a versioned application bundle.');
+assert.ok(offline.includes('app.bundle.js?v=' + currentAppBundleVersion),
+  'Offline app must use the same current application bundle version.');
+assert.ok(fallback404.includes('app.bundle.js?v=' + currentAppBundleVersion),
+  '404 fallback must use the same current application bundle version.');
 
 
 const matApi = read('supabase/functions/mat-api/index.ts');
