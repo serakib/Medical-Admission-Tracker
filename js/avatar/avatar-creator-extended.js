@@ -633,7 +633,10 @@
       };
       Object.entries(categoryFields).forEach(([fieldKey, category]) => {
         const assets = Array.isArray(manifest.categories[category]) ? manifest.categories[category] : [];
-        const previous = new Map((choices[fieldKey] || []).map(([value, label]) => [String(value).toLowerCase(), label]));
+        // Some legacy avatar builds do not define every optional category.
+        // Initialize missing option arrays before synchronizing discovered assets.
+        if (!Array.isArray(choices[fieldKey])) choices[fieldKey] = [];
+        const previous = new Map(choices[fieldKey].map(([value, label]) => [String(value).toLowerCase(), label]));
         const keepNone = (choices[fieldKey] || []).filter(([value]) => value === 'none');
         const discovered = assets.map(asset => {
           const filename = String(asset.path || '').split('/').pop() || '';
