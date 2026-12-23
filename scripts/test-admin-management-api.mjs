@@ -55,21 +55,11 @@ for (const action of [
 
 assert.match(edge, /apiVersion: "2026\.12\.22\.01"/, 'Health response must identify the current Edge API version.');
 
-const guestActions = [
-  'adminListGuestDeletionTargets','adminCreateGuestDeletionRequest','adminListGuestDeletionRequests',
-  'adminResolveGuestDeletionRequest','adminExtendGuestDeletion','adminCancelGuestDeletion',
-  'adminListGuestDeletionAudit','adminDeleteGuestDeletionAudit'
-];
-const guestBlock = edge.match(/const guestAdminActions = \[([\s\S]*?)\];/);
-assert.ok(guestBlock, 'Guest deletion Admin API allowlist is required.');
-for (const action of guestActions) {
-  assert.ok(guestBlock[1].includes('"' + action + '"'), 'Missing archived Guest deletion Admin API action: ' + action);
-  assert.ok(!ui.includes("api('" + action + "'"), 'Archived Guest deletion action must not be exposed by the live Admin UI: ' + action);
-}
-const guestAuth = edge.slice(edge.indexOf('const guestAdminActions = ['), edge.indexOf('// Never proxy website traffic to Apps Script.'));
-assert.match(guestAuth, /const superOnly = new Set\([\s\S]*?adminResolveGuestDeletionRequest[\s\S]*?adminExtendGuestDeletion[\s\S]*?adminCancelGuestDeletion[\s\S]*?const actor = await requireAdmin\(payload, superOnly\.has\(action\)\)/);
+assert.doesNotMatch(edge, /guestAdminActions|adminListGuestDeletion|adminCreateGuestDeletion|adminResolveGuestDeletion|adminDeleteGuestDeletion/,
+  'The production Edge Function must not expose legacy account-deletion actions.');
+assert.doesNotMatch(ui, /mat-admin-guest-deletion|Guest Account Deletion|Select Guest account/i,
+  'The live Admin UI must not expose archived account-deletion controls.');
 
-assert.doesNotMatch(ui, /mat-admin-guest-deletion|Guest Account Deletion|Select Guest account/i, 'The live Admin UI must not expose archived Guest deletion controls.');
 
 // Promo/Admin bootstrap must synchronize a signed-in Firebase identity before
 // checking Admin status, and must only mount once despite DOM mutations.
@@ -82,4 +72,4 @@ assert.match(ui, /candidates\.find\(candidate=>candidate&&typeof candidate\.getI
 assert.match(edge, /const suppliedIdToken=String\(payload\.idToken\|\|payload\.firebaseIdToken\|\|""\)\.trim\(\);[\s\S]*?if \(suppliedIdToken\) user=await authenticate\(payload\);/,
   'Invalid authenticated promo requests must not be silently downgraded to public visitors.');
 
-console.log('MAT Admin API regression tests passed: registered Admin controls, verified identity, server-side role checks, and archived Guest controls hidden from the live UI.');
+console.log('MAT Admin API regression tests passed: registered Admin controls, verified identity, server-side role checks, and no legacy account-mode actions.');
