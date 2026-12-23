@@ -35221,23 +35221,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "practice_chat_source_s8_049",
-    "year": "practice",
-    "subject": "biology",
-    "category": "medical",
-    "question": "দুধের শর্করা ল্যাকটোজ কোন দুটি মনোস্যাকারাইড নিয়ে গঠিত?",
-    "options": {
-      "A": "ফ্রুক্টোজ ও গ্যালাক্টোজ",
-      "B": "গ্লুকোজ ও গ্লুকোজ",
-      "C": "গ্লুকোজ ও ফ্রুক্টোজ",
-      "D": "গ্লুকোজ ও গ্যালাক্টোজ"
-    },
-    "correctAnswer": "D",
-    "explanation": "ল্যাকটোজ গ্লুকোজ ও গ্যালাক্টোজের সমন্বয়ে গঠিত।",
-    "source": "Practice Set 8 (Medical Exam 2026-27)",
-    "difficulty": "medium"
-  },
-  {
     "id": "practice_chat_source_s8_050",
     "year": "practice",
     "subject": "physics",
@@ -35342,7 +35325,7 @@
   {
     "id": "practice_chat_source_s8_056",
     "year": "practice",
-    "subject": "mathematics",
+    "subject": "gk",
     "category": "medical",
     "question": "৬ জন নার্স একই হারে কাজ করে একটি টিকাদান তালিকা ১০ দিনে সম্পন্ন করেন। একই হারে ১৫ জন নার্স কাজটি কত দিনে সম্পন্ন করবেন?",
     "options": {
