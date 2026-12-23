@@ -389,12 +389,15 @@ assert.ok(redirects.includes('/preparation/admission/dhaka-university/a-unit/ / 
   'The DU A Unit Preparation URL must resolve directly to the existing Question Bank category.');
 assert.ok(medicalPreparationRoute.includes("fetch(appBase + 'index.html'"), 'Medical Preparation direct URL must load the existing app shell.');
 assert.ok(duPreparationRoute.includes("fetch(appBase + 'index.html'"), 'DU A Unit Preparation direct URL must load the existing app shell.');
-assert.ok(medicalPreparationRoute.includes('document.write(appHtml)'), 'Medical Preparation route must preserve its URL while loading the app.');
-assert.ok(duPreparationRoute.includes('document.write(appHtml)'), 'DU A Unit Preparation route must preserve its URL while loading the app.');
+assert.ok(medicalPreparationRoute.includes('document.write(rootedAppHtml)'), 'Medical Preparation route must preserve its URL and use the deployment-aware app base.');
+assert.ok(medicalPreparationRoute.includes("const baseTag = '<base href=\"'"), 'Medical Preparation route must inject a base URL so root assets load from nested URLs.');
+assert.ok(duPreparationRoute.includes('document.write(rootedAppHtml)'), 'DU A Unit Preparation route must preserve its URL and use the deployment-aware app base.');
+assert.ok(duPreparationRoute.includes("const baseTag = '<base href=\"'"), 'DU A Unit Preparation route must inject a base URL so root assets load from nested URLs.');
 assert.equal(preparationRouteFiles.length, 5, 'Every top-level Preparation menu URL must have a direct route entry.');
 for (const routeFile of preparationRouteFiles) {
   assert.ok(routeFile.includes("fetch(appBase + 'index.html'"), 'Every Preparation menu route must load the existing app shell directly.');
-  assert.ok(routeFile.includes('document.write(appHtml)'), 'Every Preparation menu route must preserve its requested URL.');
+  assert.ok(routeFile.includes('document.write(rootedAppHtml)'), 'Every Preparation menu route must preserve its requested URL and deployment-aware asset base.');
+  assert.ok(routeFile.includes("const baseTag = '<base href=\"'"), 'Every Preparation menu route must inject the deployment-aware base URL.');
 }
 const appSectionRoutes = [
   ['/exams/', "action: 'menu'"],
