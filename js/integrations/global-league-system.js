@@ -553,6 +553,15 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
       if (user.streak != null && Number.isFinite(Number(user.streak))) profile.streak = Math.max(0, Number(user.streak) || 0);
     }
     profile.rank = RANKS.indexOf(user.rank) >= 0 ? user.rank : RANKS[0];
+    profile.highestRank = RANKS.indexOf(user.highestRank) >= 0 ? user.highestRank : (RANKS.indexOf(profile.highestRank) >= 0 ? profile.highestRank : profile.rank);
+    profile.questionsPracticed = Math.max(0,Number(user.questionsPracticed)||0);
+    profile.totalAttempts = Math.max(0,Number(user.totalAttempts ?? user.quizzes)||0);
+    profile.quizzes = profile.totalAttempts;
+    profile.accuracy = Math.max(0,Number(user.accuracy)||0);
+    profile.bestScore = Math.max(0,Number(user.bestScore)||0);
+    profile.monthlyRP = Math.max(0,Number(user.monthlyRP)||0);
+    profile.highestMonthlyRP = Math.max(0,Number(user.highestMonthlyRP)||0,profile.monthlyRP);
+    profile.highestWeeklyRP = Math.max(0,Number(user.highestWeeklyRP)||0,profile.weeklyRP);
     if (user.promoPB != null) profile.promoPB = Math.max(0,Number(user.promoPB)||0);
     profile.includePendingFriends = user.includePendingFriends === true;
     if (user.mobile != null) profile.mobile = safeText(user.mobile,24);
