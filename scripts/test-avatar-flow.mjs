@@ -31,6 +31,7 @@ assert.match(renderer, /preset\.gender !== currentConfig\.gender/);
 assert.match(renderer, /const allowedHair = hairChoicesFor\(result\.gender\)/);
 const manifestLoader = section(renderer, 'base.loadAssetManifest = async function () {', 'window.MedAvatarCreator = base;', 'avatar manifest loader');
 assert.doesNotMatch(manifestLoader, /maleHair\.push\(value\)|femaleHair\.push\(value\)/);
+assert.match(manifestLoader, /if \(!Array\.isArray\(choices\[fieldKey\]\)\) choices\[fieldKey\] = \[\]/, 'Missing optional avatar manifest categories must not crash option synchronization.');
 assert.match(manifestLoader, /femaleHair\.push\('hijab'\)/);
 
 // The server-confirmed profile must win over older local avatar configuration.
