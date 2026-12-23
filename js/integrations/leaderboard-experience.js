@@ -1450,9 +1450,18 @@
   });
   async function openOwnStudentProfile() {
     const ownId = userId();
-    const profile = ownProfile();
-    let row = null;
+    let profile = ownProfile();
     const league = window.MedGlobalLeague;
+    let liveProgress = null;
+    if (league && typeof league.getProgress === 'function' && app.authUser) {
+      try {
+        liveProgress = await league.getProgress();
+        profile = ownProfile();
+      } catch (error) {
+        console.warn('[Student profile] Could not refresh canonical progress:', error);
+      }
+    }
+    let row = null;
     if (league && typeof league.getCachedRows === 'function') {
       const rows = ['all-time', 'weekly', 'friends'].flatMap(period => {
         try { return league.getCachedRows(period) || []; } catch (_) { return []; }
@@ -1479,8 +1488,15 @@
         level: Number(progress.level ?? 1) || 1,
         quizzes: Number(progress.quizzes ?? progress.completedExams ?? 0) || 0,
         streak: Number(progress.streak ?? 0) || 0,
-        accuracy: Number(progress.accuracy ?? 0) || 0,
-        rank: profile.rank || 'Bronze'
+        accuracy: Number(liveProgress?.user?.accuracy ?? progress.accuracy ?? 0) || 0,
+        questionsPracticed: Number(liveProgress?.user?.questionsPracticed ?? progress.questionsPracticed ?? 0) || 0,
+        bestScore: Number(liveProgress?.user?.bestScore ?? progress.bestScore ?? 0) || 0,
+        totalAttempts: Number(liveProgress?.user?.totalAttempts ?? progress.totalAttempts ?? progress.completedExams ?? 0) || 0,
+        monthlyRP: Number(liveProgress?.user?.monthlyRP ?? profile.monthlyRP ?? 0) || 0,
+        highestMonthlyRP: Number(liveProgress?.user?.highestMonthlyRP ?? profile.highestMonthlyRP ?? 0) || 0,
+        highestWeeklyRP: Number(liveProgress?.user?.highestWeeklyRP ?? profile.highestWeeklyRP ?? 0) || 0,
+        highestRank: liveProgress?.user?.highestRank || profile.highestRank || profile.rank || 'Bronze V',
+        rank: profile.rank || 'Bronze V'
       };
     } else {
       // Never show a cached leaderboard copy over the signed-in user's canonical profile.
@@ -1500,7 +1516,14 @@
         rankProgress: profile.rankProgress || row.rankProgress || null,
         xp: profile.xp != null ? Number(profile.xp) : row.xp,
         totalRP: profile.totalRP != null ? Number(profile.totalRP) : profile.TotalRP != null ? Number(profile.TotalRP) : profile.lifetimeRP != null ? Number(profile.lifetimeRP) : (row.totalRP ?? row.TotalRP ?? row.lifetimeRP ?? row.LifetimeRP),
-        level: profile.level != null ? Number(profile.level) : row.level
+        level: profile.level != null ? Number(profile.level) : row.level,
+        weeklyRP: Number(liveProgress?.user?.weeklyRP ?? profile.weeklyRP ?? row.weeklyRP ?? 0) || 0,
+        monthlyRP: Number(liveProgress?.user?.monthlyRP ?? profile.monthlyRP ?? row.monthlyRP ?? 0) || 0,
+        highestWeeklyRP: Number(liveProgress?.user?.highestWeeklyRP ?? profile.highestWeeklyRP ?? row.highestWeeklyRP ?? 0) || 0,
+        highestMonthlyRP: Number(liveProgress?.user?.highestMonthlyRP ?? profile.highestMonthlyRP ?? row.highestMonthlyRP ?? 0) || 0,
+        highestRank: liveProgress?.user?.highestRank || profile.highestRank || row.highestRank || profile.rank || row.rank,
+        quizzes: Number(liveProgress?.user?.totalAttempts ?? profile.totalAttempts ?? row.quizzes ?? 0) || 0,
+        accuracy: Number(liveProgress?.user?.accuracy ?? profile.accuracy ?? row.accuracy ?? 0) || 0
       });
     }
     return openStudentProfile(row);
