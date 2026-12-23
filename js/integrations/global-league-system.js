@@ -553,6 +553,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
       if (user.streak != null && Number.isFinite(Number(user.streak))) profile.streak = Math.max(0, Number(user.streak) || 0);
     }
     profile.rank = RANKS.indexOf(user.rank) >= 0 ? user.rank : RANKS[0];
+    profile.weeklyRank = RANKS.indexOf(user.weeklyRank) >= 0 ? user.weeklyRank : (RANKS.indexOf(profile.weeklyRank) >= 0 ? profile.weeklyRank : RANKS[0]);
     profile.highestRank = RANKS.indexOf(user.highestRank) >= 0 ? user.highestRank : (RANKS.indexOf(profile.highestRank) >= 0 ? profile.highestRank : profile.rank);
     profile.questionsPracticed = Math.max(0,Number(user.questionsPracticed)||0);
     profile.totalAttempts = Math.max(0,Number(user.totalAttempts ?? user.quizzes)||0);
