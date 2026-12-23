@@ -37,6 +37,7 @@ const integratedFeatures = read('js/integrations/integrated-features.js');
 const activityNotifications = read('js/features/activity-notifications.js');
 const promoCodeSystem = read('js/features/promo-code-system.js');
 const studentGuide = read('student-guide.html');
+const accountSlideshow = read('js/features/account-slideshow.js');
 
 assert.doesNotMatch(activityNotifications, /IMPORTANT GUEST ANNOUNCEMENT|গেস্ট অ্যাকাউন্ট মুছে ফেলার নিয়ম|Guest account policy announcement/i,
   'The live notification center must not expose archived Guest policy content.');
@@ -46,6 +47,8 @@ assert.match(activityNotifications, /function signedOutNotificationState\(\)/,
   'Logged-out visitors must see a neutral sign-in message, not Guest content.');
 assert.doesNotMatch(studentGuide, /Guest|Visitor mode/i,
   'The live Student Guide must not mention archived Guest or Visitor modes.');
+assert.doesNotMatch(accountSlideshow, /\\bguest\\b|\\bvisitor\\b/i,
+  'The personalized Website Guide must use registered-account wording only.');
 assert.doesNotMatch(promoCodeSystem, /Promo Code redeem করতে Guest Account তৈরি করুন/i,
   'Promo errors must only direct users to Registered Login.');
 for (const [label, source] of [['main', html], ['offline', offline], ['404', fallback404]]) {
