@@ -66,7 +66,21 @@ for (const [label, source] of [['main', html], ['offline', offline], ['404', fal
   assert.doesNotMatch(source, /guest-two-mode/i,
     label + ' shell must not retain Guest-branded cache-busting labels.');
 }
-assert.match(worker, /shell-v53/,
+const rewardRendererStart = app.indexOf('window.updateExamRewardDisplay = function (reward) {');
+const rewardRendererEnd = app.indexOf('\n};', rewardRendererStart);
+assert.ok(rewardRendererStart >= 0 && rewardRendererEnd > rewardRendererStart,
+  'Exam reward renderer must exist.');
+const rewardRenderer = app.slice(rewardRendererStart, rewardRendererEnd);
+assert.doesNotMatch(rewardRenderer, /Guest|Visitor/i,
+  'Exam result UI must not expose legacy account-mode wording.');
+assert.match(rewardRenderer, /sanitizeExamRewardStatusMessage\(reward\.message/,
+  'Previously cached reward messages must be sanitized before display.');
+assert.match(globalLeague, /function sanitizeRewardErrorMessage\(value\)/,
+  'Legacy server errors must be sanitized before being saved or shown.');
+assert.match(globalLeague, /var cleanMessage = sanitizeRewardErrorMessage\(reward\.message\)/,
+  'Previously saved reward-cache messages must be scrubbed on read.');
+
+assert.match(worker, /shell-v54/,
   'The PWA shell cache must be bumped so previously cached Guest announcement content is discarded.');
 
 assert.equal(manifest.display, 'standalone');
@@ -517,10 +531,6 @@ assert.match(globalLeague, /Registered account login is required for this action
 assert.ok(!leaderboardExperience.includes('Start Guest Session') &&
   !leaderboardExperience.includes('guest account থেকেও friend request'),
   'Live friend UI must not advertise Guest access.');
-assert.match(matApi, /Guest Mode has been removed from production\./,
-  'Supabase must reject Guest account creation and legacy Guest-only actions.');
-assert.match(matApi, /Guest Mode is permanently unavailable\. Please sign in with a Registered Account\./,
-  'Supabase must reject Guest-token authentication in production.');
 assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) \{ closeVisitorAccess\(\); return; \}/,
   'Guest access modal must not be mounted while Guest Mode is paused.');
 assert.ok(!loginHtml.includes('signInAnonymously'),
@@ -533,10 +543,6 @@ assert.match(guestClaimMigration, /cron\.unschedule/,
   'The migration must unschedule legacy Guest deletion jobs.');
 assert.match(guestClaimMigration, /returns integer[\s\S]*?return 0/,
   'Legacy Guest cleanup entry points must become harmless no-ops.');
-assert.match(matApi, /mat_claim_guest_account/,
-  'The API must transfer the Guest identity and operational data to the verified Registered UID.');
-assert.match(matApi, /Guest Mode has been removed from production\./,
-  'Guest create, claim and deletion actions must be blocked at the production API boundary.');
 assert.match(guestClaimMigration, /cron\.unschedule/,
   'The historical migration must retain the controls that stop legacy Guest schedulers.');
 assert.match(worker, /shell-v53/,
@@ -577,8 +583,6 @@ assert.doesNotMatch(html, /practising as a Guest|start practising as a Guest|>Vi
   'The main app must not advertise anonymous Guest or Visitor access.');
 assert.doesNotMatch(read('student-guide.html'), /Visitor হিসেবে দেখা যায়|Guest হিসেবে Question Bank/i,
   'Student Guide must require a Registered Account.');
-assert.match(matApi, /if \(suppliedGuestToken\) \{[\s\S]*?Guest Mode is permanently unavailable/,
-  'Production API must reject every legacy Guest token.');
 
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');

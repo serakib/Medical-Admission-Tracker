@@ -153,8 +153,15 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     var profile = app.profile || {};
     return safeText(profile.batch || profile.class || (currentProfile && currentProfile.batch) || '', 40);
   }
+  function sanitizeRewardErrorMessage(value) {
+    var message = String(value || '');
+    if (/\\bguest\\b|visitor/i.test(message)) {
+      return 'Registered account sign-in is required. Please sign in again and retry result sync.';
+    }
+    return message;
+  }
   function apiErrorMessage(error) {
-    var msg = String(error && error.message || error || 'Unknown error');
+    var msg = sanitizeRewardErrorMessage(error && error.message || error || 'Unknown error');
     if (/failed to fetch|networkerror|load failed|cors|redirect/i.test(msg)) {
       return 'Backend response browser-এ পড়া যায়নি। Network, CORS এবং Supabase Edge Function availability পরীক্ষা করুন।';
     }
@@ -315,7 +322,23 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     return true;
   }
   function rewardCacheKey() { return REWARD_KEY + '_' + accountKey(); }
-  function getRewardCache() { return parseJson(localStorage.getItem(rewardCacheKey()), {}) || {}; }
+  function getRewardCache() {
+    var cache = parseJson(localStorage.getItem(rewardCacheKey()), {}) || {};
+    var changed = false;
+    Object.keys(cache).forEach(function (key) {
+      var reward = cache[key];
+      if (!reward || typeof reward !== 'object' || !reward.message) return;
+      var cleanMessage = sanitizeRewardErrorMessage(reward.message);
+      if (cleanMessage !== reward.message) {
+        reward.message = cleanMessage;
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(rewardCacheKey(), JSON.stringify(cache)); } catch (_) {}
+    }
+    return cache;
+  }
   function saveReward(reward) {
     if (!reward || !reward.attemptId) return reward;
     var cache = getRewardCache();
@@ -2833,7 +2856,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     if (item.userId && currentId && String(item.userId) !== String(currentId)) {
       throw new Error('এই attempt অন্য account-এ শুরু হয়েছিল। Reward sync করতে সেই account-এ ফিরে যান।');
     }
-    var apiAttemptId = 'MAT-' + safeText(item.userId || currentUserId() || 'guest', 80) + '-' + safeText(item.attemptId || '', 48);
+    var apiAttemptId = 'MAT-' + safeText(item.userId || currentUserId() || 'unassigned', 80) + '-' + safeText(item.attemptId || '', 48);
     var response = await request(Object.assign({}, creds, {
       action: 'submitExam',
       attemptId: apiAttemptId,
@@ -2890,8 +2913,8 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
       questionIds: Array.isArray(meta.questionIds) ? Array.from(new Set(meta.questionIds.map(id => safeText(id, 160)).filter(Boolean))).slice(0, 1000) : []
     };
     try {
-      // Every exam result belongs to the automatic Guest or the signed-in account.
-      // If the network is unavailable, retain it in the retry queue until Guest sync works.
+      // Every exam result must be linked to the authenticated account.
+      // If the network is unavailable, retain it in the retry queue for a safe retry.
       await syncIdentity();
       item.userId = currentUserId();
       var reward = await submitResult(item);

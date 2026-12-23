@@ -3355,6 +3355,11 @@ window.MedActivityNotificationStore = Object.freeze({
     }
 });
 
+function sanitizeExamRewardStatusMessage(message, fallback) {
+    const value = String(message || '');
+    return /\\bguest\\b|visitor/i.test(value) ? fallback : (value || fallback);
+}
+
 window.updateExamRewardDisplay = function (reward) {
     const panel = document.getElementById('exam-reward-summary');
     if (!panel || !reward) return;
@@ -3366,29 +3371,29 @@ window.updateExamRewardDisplay = function (reward) {
     const pbEl = document.getElementById('res-pb-earned');
     const rankEl = document.getElementById('res-rank-earned');
     const statusEl = document.getElementById('res-reward-status');
-    let guestAccountCta = panel.querySelector('#guest-result-account-cta');
+    let accountSyncCta = panel.querySelector('#account-result-sync-cta');
     if (reward.localOnly) {
         if (xpEl) xpEl.textContent = '—';
         if (rpEl) rpEl.textContent = '—';
         if (pbEl) pbEl.textContent = '—';
         if (rankEl) rankEl.textContent = '';
-        if (statusEl) statusEl.textContent = reward.message || 'Guest session is not connected yet. This result is waiting to sync.';
+        if (statusEl) statusEl.textContent = sanitizeExamRewardStatusMessage(reward.message, 'Registered account sign-in is required before this result can sync.');
         panel.dataset.rewardState = 'local-only';
-        if (!guestAccountCta) {
-            guestAccountCta = document.createElement('button');
-            guestAccountCta.id = 'guest-result-account-cta';
-            guestAccountCta.type = 'button';
-            guestAccountCta.className = 'mt-3 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2';
-            guestAccountCta.textContent = 'Login করে progress sync করুন';
-            guestAccountCta.addEventListener('click', () => {
+        if (!accountSyncCta) {
+            accountSyncCta = document.createElement('button');
+            accountSyncCta.id = 'account-result-sync-cta';
+            accountSyncCta.type = 'button';
+            accountSyncCta.className = 'mt-3 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2';
+            accountSyncCta.textContent = 'Login করে progress sync করুন';
+            accountSyncCta.addEventListener('click', () => {
                 if (typeof window.redirectToLogin === 'function') window.redirectToLogin();
             });
-            panel.appendChild(guestAccountCta);
+            panel.appendChild(accountSyncCta);
         }
-        guestAccountCta.hidden = false;
+        accountSyncCta.hidden = false;
         return;
     }
-    if (guestAccountCta) guestAccountCta.hidden = true;
+    if (accountSyncCta) accountSyncCta.hidden = true;
     if (reward.success && !reward.pending) {
         const xp = reward.xpGained == null || !Number.isFinite(Number(reward.xpGained)) ? null : Number(reward.xpGained);
         const rp = reward.rankPointsDelta == null || !Number.isFinite(Number(reward.rankPointsDelta)) ? null : Number(reward.rankPointsDelta);
@@ -3412,7 +3417,7 @@ window.updateExamRewardDisplay = function (reward) {
         if (rpEl) rpEl.textContent = 'Pending';
         if (pbEl) pbEl.textContent = 'Pending';
         if (rankEl) rankEl.textContent = '';
-        if (statusEl) statusEl.textContent = reward.message || 'Medical API থেকে XP ও RP নিশ্চিত করা হচ্ছে।';
+        if (statusEl) statusEl.textContent = sanitizeExamRewardStatusMessage(reward.message, 'Medical API থেকে XP ও RP নিশ্চিত করা হচ্ছে।');
         panel.dataset.rewardState = 'pending';
         return;
     }
@@ -3420,7 +3425,7 @@ window.updateExamRewardDisplay = function (reward) {
     if (rpEl) rpEl.textContent = '—';
     if (pbEl) pbEl.textContent = '—';
     if (rankEl) rankEl.textContent = '';
-    if (statusEl) statusEl.textContent = reward.message || 'এই result-এর reward এখনো নিশ্চিত হয়নি।';
+    if (statusEl) statusEl.textContent = sanitizeExamRewardStatusMessage(reward.message, 'এই result-এর reward এখনো নিশ্চিত হয়নি।');
     panel.dataset.rewardState = 'unavailable';
 };
 
