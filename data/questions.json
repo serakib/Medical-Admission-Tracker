@@ -27679,5 +27679,1765 @@
     "explanation": "একাধিক সমস্যায় গুরুত্ব ও জরুরি অবস্থা অনুযায়ী অগ্রাধিকার ঠিক করে ধাপে ধাপে সমাধান করাই কার্যকর কৌশল।",
     "source": "Medical Admission Question Practice",
     "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_001",
+    "year": "practice",
+    "subject": "biology",
+    "question": "নিচের কোনটি উদ্ভিদের বর্ণময় অঙ্গে থাকে?",
+    "options": {
+      "A": "ক্লোরোপ্লাস্ট",
+      "B": "ক্রোমোপ্লাস্ট",
+      "C": "লিউকোপ্লাস্ট",
+      "D": "অ্যামাইলোপ্লাস্ট"
+    },
+    "correctAnswer": "B",
+    "explanation": "ফুল, ফল ও অন্যান্য রঙিন অঙ্গে রঞ্জক পদার্থযুক্ত ক্রোমোপ্লাস্ট থাকে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_002",
+    "year": "practice",
+    "subject": "biology",
+    "question": "সালোকসংশ্লেষণের আলোক বিক্রিয়ার স্থান কোনটি?",
+    "options": {
+      "A": "থাইলাকয়েড",
+      "B": "স্ট্রোমা",
+      "C": "সাইটোপ্লাজম",
+      "D": "ম্যাট্রিক্স"
+    },
+    "correctAnswer": "A",
+    "explanation": "ক্লোরোপ্লাস্টের থাইলাকয়েড মেমব্রেন (বিশেষ করে গ্রানা) হলো আলোক বিক্রিয়ার মূল স্থান।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_003",
+    "year": "practice",
+    "subject": "biology",
+    "question": "মাইটোসিসের কোন পর্যায়ে ক্রোমোসোমগুলো সমতলীয় প্লেটে সারিবদ্ধ হয়?",
+    "options": {
+      "A": "অ্যানাফেজ",
+      "B": "মেটাফেজ",
+      "C": "টেলোফেজ",
+      "D": "প্রোফেজ"
+    },
+    "correctAnswer": "B",
+    "explanation": "মেটাফেজ দশায় ক্রোমোসোমগুলো কোষের বিষুবীয় অঞ্চলে বা সমতলীয় প্লেটে সারিবদ্ধ হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_004",
+    "year": "practice",
+    "subject": "biology",
+    "question": "একটি কোষ পরবর্তী বিভাজন প্রক্রিয়ায় অংশগ্রহণ করবে কিনা সে সিদ্ধান্ত হয় কোন পর্যায়ে?",
+    "options": {
+      "A": "$G_1$",
+      "B": "$S$",
+      "C": "M-phase",
+      "D": "$G_2$"
+    },
+    "correctAnswer": "A",
+    "explanation": "ইন্টারফেজের $G_1$ চেকপয়েন্টে কোষের বিভাজন প্রক্রিয়ায় যাওয়ার সিদ্ধান্ত হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_005",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কোনগুলো stop codon?",
+    "options": {
+      "A": "UUU, UUC, UUA",
+      "B": "UCU, UCC, UCA",
+      "C": "UAA, UAG, UGA",
+      "D": "UGU, UGC, UGG"
+    },
+    "correctAnswer": "C",
+    "explanation": "এই তিনটি কোডন কোনো অ্যামিনো অ্যাসিড নির্দেশ করে না; এরা ট্রান্সলেশন সমাপ্ত করে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_006",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কোন আলোতে সালোকসংশ্লেষণ বেশি হয়?",
+    "options": {
+      "A": "কমলা (Orange)",
+      "B": "বেগুনি (Violet)",
+      "C": "লাল (Red)",
+      "D": "আসমানী (Blue)"
+    },
+    "correctAnswer": "C",
+    "explanation": "ক্লোরোফিল লাল আলো সবচেয়ে বেশি ও কার্যকরভাবে শোষণ করে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_007",
+    "year": "practice",
+    "subject": "biology",
+    "question": "সয়াবিন তেলের উৎস–",
+    "options": {
+      "A": "*Glycine max*",
+      "B": "*Helianthus annuus*",
+      "C": "*Arachis hypogaea*",
+      "D": "*Sesamum indicum*"
+    },
+    "correctAnswer": "A",
+    "explanation": "সয়াবিনের বৈজ্ঞানিক নাম *Glycine max*।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_008",
+    "year": "practice",
+    "subject": "biology",
+    "question": "ভাজক টিস্যু নয় কোনটি?",
+    "options": {
+      "A": "প্রোক্যাম্বিয়াম (Procambium)",
+      "B": "প্রোটোডার্ম (Protoderm)",
+      "C": "গ্রাউন্ড মেরিস্টেম (Ground meristem)",
+      "D": "জাইলেম টিস্যু (Xylem)"
+    },
+    "correctAnswer": "D",
+    "explanation": "জাইলেম একটি স্থায়ী পরিবহন টিস্যু।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_009",
+    "year": "practice",
+    "subject": "biology",
+    "question": "'ক্রোমোসোম নৃত্য' কোষ বিভাজনের কোন দশায় দেখা যায়?",
+    "options": {
+      "A": "প্রোফেজ (Prophase)",
+      "B": "প্রো-মেটাফেজ (Pro-metaphase)",
+      "C": "অ্যানাফেজ (Anaphase)",
+      "D": "টেলোফেজ (Telophase)"
+    },
+    "correctAnswer": "B",
+    "explanation": "স্পিন্ডল তন্তুর টানে ক্রোমোসোমগুলোর বিষুবীয় অঞ্চলের দিকে অস্থির চলাচলকে ক্রোমোসোমীয় নৃত্য বলে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_010",
+    "year": "practice",
+    "subject": "biology",
+    "question": "পিঁয়াজের মূলের মেটাফেজ পর্যায়ে ক্রোমোসোম সংখ্যা –",
+    "options": {
+      "A": "14",
+      "B": "16",
+      "C": "10",
+      "D": "12"
+    },
+    "correctAnswer": "B",
+    "explanation": "পিঁয়াজের ডিপ্লয়েড ($2n$) ক্রোমোসোম সংখ্যা ১৬।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_011",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কোন আলোতে পত্ররন্ধ্রের খোলা ত্বরান্বিত হয়?",
+    "options": {
+      "A": "নীল",
+      "B": "লাল",
+      "C": "কমলা",
+      "D": "হলুদ"
+    },
+    "correctAnswer": "A",
+    "explanation": "নীল আলো রক্ষীকোষের প্রোটন পাম্প সক্রিয় করে পত্ররন্ধ্র খোলা ত্বরান্বিত করে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_012",
+    "year": "practice",
+    "subject": "biology",
+    "question": "সমপার্শ্বীয় মুক্ত ভাস্কুলার বান্ডল পাওয়া যায়–",
+    "options": {
+      "A": "দ্বিবীজপত্রী কাণ্ডে",
+      "B": "একবীজপত্রী কাণ্ডে",
+      "C": "একবীজপত্রী মূলে",
+      "D": "পাতায়"
+    },
+    "correctAnswer": "A",
+    "explanation": "দ্বিবীজপত্রী কাণ্ডে জাইলেম ও ফ্লোয়েমের মাঝে ক্যাম্বিয়াম থাকে বলে এটি মুক্ত সমপার্শ্বীয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_013",
+    "year": "practice",
+    "subject": "biology",
+    "question": "সালোকসংশ্লেষণের সময় মুক্ত অক্সিজেন কোথা থেকে আসে?",
+    "options": {
+      "A": "$CO_2$",
+      "B": "ক্লোরোফিল",
+      "C": "পানি ($H_2O$)",
+      "D": "ফসফোগ্লিসারিক এসিড"
+    },
+    "correctAnswer": "C",
+    "explanation": "পানির ফটোলাইসিস (আলোক বিশ্লেষণ) প্রক্রিয়ায় অক্সিজেন নির্গত হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_014",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কোন ব্যাকটেরিয়া পাটের আঁশ ছাড়াতে সাহায্য করে?",
+    "options": {
+      "A": "*Nitrosomonas*",
+      "B": "*Azotobacter*",
+      "C": "*Clostridium*",
+      "D": "*Lactobacillus*"
+    },
+    "correctAnswer": "C",
+    "explanation": "*Clostridium* ব্যাকটেরিয়া পেকটিন ভেঙে পাটের আঁশ ছাড়াতে সাহায্য করে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_015",
+    "year": "practice",
+    "subject": "biology",
+    "question": "টিস্যুকালচার মিডিয়াকে কত তাপমাত্রায় জীবাণুমুক্ত করা হয়?",
+    "options": {
+      "A": "$133^\\circ\\text{C}$",
+      "B": "$150^\\circ\\text{C}$",
+      "C": "$121^\\circ\\text{C}$",
+      "D": "$110^\\circ\\text{C}$"
+    },
+    "correctAnswer": "C",
+    "explanation": "অটোক্লেভ যন্ত্রে $121^\\circ\\text{C}$ তাপমাত্রা ও 15 lb চাপে জীবাণুমুক্ত করা হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_016",
+    "year": "practice",
+    "subject": "biology",
+    "question": "AB রক্তগ্রুপের দাতা কোন গ্রুপকে রক্ত দিতে পারে?",
+    "options": {
+      "A": "AB গ্রুপ",
+      "B": "B গ্রুপ",
+      "C": "A গ্রুপ",
+      "D": "O গ্রুপ"
+    },
+    "correctAnswer": "A",
+    "explanation": "AB গ্রুপে A ও B উভয় অ্যান্টিজেন থাকায় এটি কেবল AB গ্রুপকে রক্ত দিতে পারে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_017",
+    "year": "practice",
+    "subject": "biology",
+    "question": "পাকস্থলীর রস নিঃসরণ দমন করার জন্য কোন হরমোন দায়ী?",
+    "options": {
+      "A": "এন্টারোগ্যাস্ট্রোন",
+      "B": "সিক্রেটিন",
+      "C": "কোলেসিস্টোকাইনিন",
+      "D": "গ্যাস্ট্রিন"
+    },
+    "correctAnswer": "A",
+    "explanation": "এন্টারোগ্যাস্ট্রোন গ্যাস্ট্রিক রস নিঃসরণ ও পাকস্থলীর সঞ্চালন দমন করে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_018",
+    "year": "practice",
+    "subject": "biology",
+    "question": "নিচের কোনটি জীবন্ত জীবাশ্ম নয়?",
+    "options": {
+      "A": "*Platypus*",
+      "B": "*Limulus*",
+      "C": "*Myxine*",
+      "D": "*Latimeria*"
+    },
+    "correctAnswer": "C",
+    "explanation": "*Platypus*, *Limulus* ও *Latimeria* জীবন্ত জীবাশ্ম; *Myxine* নয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_019",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কোথায় ইউরিয়া তৈরি হয়?",
+    "options": {
+      "A": "অগ্ন্যাশয়ে",
+      "B": "প্লীহাতে",
+      "C": "যকৃতে",
+      "D": "বৃক্কে"
+    },
+    "correctAnswer": "C",
+    "explanation": "যকৃতের কোষে অর্নিথিন চক্রের মাধ্যমে ইউরিয়া সংশ্লেষিত হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_020",
+    "year": "practice",
+    "subject": "biology",
+    "question": "মানবদেহে কত জোড়া সেক্স ক্রোমোসোম থাকে?",
+    "options": {
+      "A": "1 জোড়া",
+      "B": "4 জোড়া",
+      "C": "2 জোড়া",
+      "D": "6 জোড়া"
+    },
+    "correctAnswer": "A",
+    "explanation": "মানবদেহে ২৩ জোড়া ক্রোমোসোমের মধ্যে ১ জোড়া (XX বা XY) সেক্স ক্রোমোসোম।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_021",
+    "year": "practice",
+    "subject": "biology",
+    "question": "অন্তঃক্ষরা গ্রন্থি নয় কোনটি?",
+    "options": {
+      "A": "পিনিয়াল",
+      "B": "থাইরয়েড",
+      "C": "পিটুইটারি",
+      "D": "যকৃত"
+    },
+    "correctAnswer": "D",
+    "explanation": "যকৃত একটি বহিঃক্ষরা (পিত্ত উৎপাদনকারী) ও বিপাকীয় গ্রন্থি।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_022",
+    "year": "practice",
+    "subject": "biology",
+    "question": "পাকস্থলীর যে অংশে অন্ননালি উন্মুক্ত হয় তার নাম কী?",
+    "options": {
+      "A": "পাইলোরাস",
+      "B": "বড় বাঁক",
+      "C": "ফান্ডাস",
+      "D": "কার্ডিয়া"
+    },
+    "correctAnswer": "D",
+    "explanation": "অন্ননালি পাকস্থলীর কার্ডিয়াক অংশে উন্মুক্ত হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_023",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কোন প্রাণীর রক্ত সংবহনতন্ত্র মুক্ত?",
+    "options": {
+      "A": "পাখি",
+      "B": "রুই",
+      "C": "ঘাসফড়িং",
+      "D": "মানুষ"
+    },
+    "correctAnswer": "C",
+    "explanation": "আর্থ্রোপোডা পর্বের প্রাণী হওয়ায় ঘাসফড়িংয়ের রক্ত সংবহনতন্ত্র মুক্ত (হিমোসিলযুক্ত)।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_024",
+    "year": "practice",
+    "subject": "biology",
+    "question": "জাইগোট ও ভ্রূণের প্রাথমিক কোষগুলোকে বলা হয় ______।",
+    "options": {
+      "A": "আদি কোষ",
+      "B": "স্টেম সেল",
+      "C": "জনন কোষ",
+      "D": "প্রকৃত কোষ"
+    },
+    "correctAnswer": "B",
+    "explanation": "এই কোষগুলো বিভাজিত হয়ে যেকোনো ধরনের কোষে রূপান্তরিত হতে পারে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_025",
+    "year": "practice",
+    "subject": "biology",
+    "question": "জীবের মৃত্যুর জন্য দায়ী জিনকে বলা হয়–",
+    "options": {
+      "A": "প্রকট জিন (Dominant gene)",
+      "B": "পরিপূরক জিন (Complementary gene)",
+      "C": "বন্ধনী জিন (Binding gene)",
+      "D": "লিথাল জিন (Lethal gene)"
+    },
+    "correctAnswer": "D",
+    "explanation": "লিথাল জিন হোমোজাইগাস অবস্থায় জীবের মৃত্যু ঘটায়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_026",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কোন $F_1$ জীবকে তার প্যারেন্টের সাথে ক্রস করানোর নাম –",
+    "options": {
+      "A": "ব্যাক ক্রস",
+      "B": "মনোহাইব্রিড ক্রস",
+      "C": "ডাইহাইব্রিড ক্রস",
+      "D": "টেস্ট ক্রস"
+    },
+    "correctAnswer": "A",
+    "explanation": "$F_1$ জনুর জীবের সাথে যেকোনো প্যারেন্টের ক্রসকে ব্যাক ক্রস বলে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_027",
+    "year": "practice",
+    "subject": "biology",
+    "question": "কোন প্রাণীর স্বাভাবিক মৃত্যু নেই?",
+    "options": {
+      "A": "শামুক",
+      "B": "হাইড্রা",
+      "C": "স্টার ফিশ",
+      "D": "জোঁক"
+    },
+    "correctAnswer": "B",
+    "explanation": "অসাধারণ পুনরুৎপত্তি ক্ষমতার কারণে হাইড্রার স্বাভাবিক মৃত্যু নেই বলে ধারণা করা হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_028",
+    "year": "practice",
+    "subject": "biology",
+    "question": "নিচের কোন জেনোটাইপ সর্বাধিক সংখ্যক গ্যামেট তৈরি করবে?",
+    "options": {
+      "A": "Aarr",
+      "B": "AaRr",
+      "C": "aaRr",
+      "D": "AaRR"
+    },
+    "correctAnswer": "B",
+    "explanation": "হেটারোজাইগাস লোকাসের সংখ্যা $n=2$ হওয়ায় $2^2=4$ প্রকার গ্যামেট তৈরি করবে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_029",
+    "year": "practice",
+    "subject": "biology",
+    "question": "নিচের কোনটি বিলিরুবিন তৈরি করে?",
+    "options": {
+      "A": "প্লাজমা",
+      "B": "অণুচক্রিকা",
+      "C": "লোহিত রক্ত কোষ",
+      "D": "শ্বেত রক্ত কোষ"
+    },
+    "correctAnswer": "C",
+    "explanation": "মৃত লোহিত রক্তকণিকার হিমোগ্লোবিন ভেঙে বিলিরুবিন তৈরি হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_030",
+    "year": "practice",
+    "subject": "biology",
+    "question": "\"রশ্মিময় পাখনাবিশিষ্ট মাছ\" নামে পরিচিত কোন শ্রেণি?",
+    "options": {
+      "A": "Actinopterygii",
+      "B": "Chondrichthyes",
+      "C": "Sarcopterygii",
+      "D": "Myxini"
+    },
+    "correctAnswer": "A",
+    "explanation": "Actinopterygii শ্রেণির মাছের পাখনা রশ্মিময় হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_031",
+    "year": "practice",
+    "subject": "physics",
+    "question": "দুটি সমমানের ভেক্টর একটি বিন্দুতে ক্রিয়াশীল। এদের লব্ধির মান যে কোন একটি ভেক্টরের মানের সমান। ভেক্টর দুটির মধ্যবর্তী কোণ কত?",
+    "options": {
+      "A": "$180^\\circ$",
+      "B": "$90^\\circ$",
+      "C": "$0^\\circ$",
+      "D": "$120^\\circ$"
+    },
+    "correctAnswer": "D",
+    "explanation": "$P^2 = P^2 + P^2 + 2P^2\\cos\\theta \\implies \\cos\\theta = -1/2 \\implies \\theta = 120^\\circ$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_032",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি বস্তুকে খাড়া উপর দিকে ছুড়ে মারলে উহা 6s পর ভূমিতে ফেরৎ আসল। কত m উচ্চতায় উহা পৌঁছেছিল?",
+    "options": {
+      "A": "88.2",
+      "B": "44.1",
+      "C": "58.8",
+      "D": "29.4"
+    },
+    "correctAnswer": "B",
+    "explanation": "সর্বোচ্চ উচ্চতায় ওঠার সময় $t = 6/2 = 3\\text{ s}$। সুতরাং $H = \\frac{1}{2}gt^2 = \\frac{1}{2}\\times 9.8 \\times 3^2 = 44.1\\text{ m}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_033",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি লিফট $15\\text{ ms}^{-1}$ বেগে উপরে উঠছে। $60\\text{ kg}$ ভরের একজন মানুষ লিফটে অবস্থান করলে লিফটের উপর তার প্রতীয়মান ওজন হবে−",
+    "options": {
+      "A": "800 N",
+      "B": "750 N",
+      "C": "588 N",
+      "D": "900 N"
+    },
+    "correctAnswer": "C",
+    "explanation": "সমবেগে চললে ত্বরণ $a=0$, তাই প্রতীয়মান ওজন $W = mg = 60\\times 9.8 = 588\\text{ N}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_034",
+    "year": "practice",
+    "subject": "physics",
+    "question": "$1\\text{ m/s}$ বেগে চলমান $20\\text{ kg}$ ভরের একটি বস্তু স্থির অবস্থায় দণ্ডায়মান $5\\text{ kg}$ ভরের অপর বস্তুকে ধাক্কা দেয়। সংঘর্ষের পর দ্বিতীয় বস্তুটি $0.4\\text{ m/s}$ বেগে চলতে শুরু করলে, প্রথম বস্তুটির ভরবেগে কত $\\text{kg}\\cdot\\text{m/s}$ পরিবর্তন ঘটল?",
+    "options": {
+      "A": "12",
+      "B": "20",
+      "C": "2",
+      "D": "5"
+    },
+    "correctAnswer": "C",
+    "explanation": "ভরবেগের সংরক্ষণ অনুযায়ী প্রথম বস্তুর ভরবেগের পরিবর্তন = দ্বিতীয় বস্তুর ভরবেগের পরিবর্তন = $5 \\times 0.4 = 2\\text{ kg}\\cdot\\text{m/s}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_035",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি রাইফেলের গুলি একটি তক্তাকে ভেদ করে। বুলেটের গতি যদি তিনগুণ করা হয়, তবে বুলেটটি কয়টি তক্তা ভেদ করতে পারবে?",
+    "options": {
+      "A": "12",
+      "B": "8",
+      "C": "3",
+      "D": "9"
+    },
+    "correctAnswer": "D",
+    "explanation": "$n \\propto v^2 \\implies n = 3^2 = 9$ টি।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_036",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি মোটর একটি $120\\text{ m}$ গভীর কূপ থেকে 5 মিনিটে $400\\text{ kg}$ পানি উত্তোলন করতে পারে। মোটরটির ক্ষমতা কত?",
+    "options": {
+      "A": "3 hp",
+      "B": "2.8 hp",
+      "C": "2.5 hp",
+      "D": "2.1 hp"
+    },
+    "correctAnswer": "D",
+    "explanation": "$P = \\frac{mgh}{t} = \\frac{400\\times 9.8\\times 120}{300} = 1568\\text{ W} \\approx \\frac{1568}{746} \\approx 2.1\\text{ hp}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_037",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি কণার উপর $\\vec{F} = (3\\hat{i} - 5\\hat{j} + 7\\hat{k})\\text{ N}$ বল প্রয়োগ করায় কণাটি z অক্ষ বরাবর $9\\text{ m}$ সরে গেল। কণাটির উপর কৃত কাজের পরিমাণ কত?",
+    "options": {
+      "A": "45J",
+      "B": "27J",
+      "C": "72J",
+      "D": "63J"
+    },
+    "correctAnswer": "D",
+    "explanation": "$W = \\vec{F}\\cdot\\vec{s} = (3\\hat{i}-5\\hat{j}+7\\hat{k})\\cdot(9\\hat{k}) = 63\\text{ J}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_038",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি গ্রহে মুক্তিবেগ পৃথিবীতে মুক্তিবেগের অর্ধেক এবং উহার ব্যাসার্ধও পৃথিবীর ব্যাসার্ধের অর্ধেক। ঐ গ্রহে g এর মান কত $\\text{m/s}^2$?",
+    "options": {
+      "A": "9.8",
+      "B": "19.6",
+      "C": "14.7",
+      "D": "4.9"
+    },
+    "correctAnswer": "D",
+    "explanation": "$v_e = \\sqrt{2gR} \\implies g \\propto \\frac{v_e^2}{R} = \\frac{(1/2)^2}{1/2} = \\frac{1}{2}$ গুণ, অর্থাৎ $9.8/2 = 4.9\\text{ m/s}^2$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_039",
+    "year": "practice",
+    "subject": "physics",
+    "question": "$6\\frac{d^2x}{dt^2} + 150x = 0$ তরঙ্গের সমীকরণে কৌণিক কম্পাঙ্ক কত?",
+    "options": {
+      "A": "$5\\text{ rads}^{-1}$",
+      "B": "$150\\text{ rads}^{-1}$",
+      "C": "$6\\text{ rads}^{-1}$",
+      "D": "$25\\text{ rads}^{-1}$"
+    },
+    "correctAnswer": "A",
+    "explanation": "$\\frac{d^2x}{dt^2} + 25x = 0 \\implies \\omega^2 = 25 \\implies \\omega = 5\\text{ rads}^{-1}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_040",
+    "year": "practice",
+    "subject": "physics",
+    "question": "কোনো স্থানে দুটি সরল দোলকের দোলনকালের অনুপাত $2 : 3$ হলে, এদের কার্যকর দৈর্ঘ্যের অনুপাত কত?",
+    "options": {
+      "A": "$2 : 3$",
+      "B": "$3 : 2$",
+      "C": "$4 : 9$",
+      "D": "$9 : 4$"
+    },
+    "correctAnswer": "C",
+    "explanation": "$L \\propto T^2 \\implies \\frac{L_1}{L_2} = \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_041",
+    "year": "practice",
+    "subject": "physics",
+    "question": "ফারেনহাইট স্কেলের কোন তাপমাত্রা সেন্টিগ্রেড স্কেলের পাঠের তিনগুন?",
+    "options": {
+      "A": "$320^\\circ$",
+      "B": "$80^\\circ$",
+      "C": "$160^\\circ$",
+      "D": "$40^\\circ$"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রশ্নপত্রের প্রদত্ত অপশন অনুযায়ী $80^\\circ$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_042",
+    "year": "practice",
+    "subject": "physics",
+    "question": "A ও B দুইটি সমান্তরাল পাত ধারক। উভয় ধারকে প্রতিটি পাতের ক্ষেত্রফল $1.5\\text{ m}^2$ এবং পাতদ্বয়ের মধ্যবর্তী দূরত্ব $0.015\\text{ m}$। ধারক দুইটিকে শ্রেণি সমবায়ে যুক্ত করলে তুল্য ধারকত্ব কত $\\mu\\text{F}$ পাওয়া যাবে? ($\\varepsilon_0 = 8.8\\times 10^{-12}\\text{ F/m}$)",
+    "options": {
+      "A": "$2.2\\times 10^{-4}$",
+      "B": "$4.4\\times 10^{-4}$",
+      "C": "$8.8\\times 10^{-4}$",
+      "D": "$176\\times 10^{-4}$"
+    },
+    "correctAnswer": "B",
+    "explanation": "$C = \\frac{\\varepsilon_0 A}{d} = \\frac{8.8\\times 10^{-12}\\times 1.5}{0.015} = 8.8\\times 10^{-10}\\text{ F} = 8.8\\times 10^{-4}\\ \\mu\\text{F}$। শ্রেণিতে $C_s = C/2 = 4.4\\times 10^{-4}\\ \\mu\\text{F}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_043",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একই উপাদানে তৈরী দুইটি রোধ A ও B। তাদের দৈর্ঘ্যের অনুপাত 2:1 এবং ব্যাসের অনুপাত 4:1 হলে তাদের রোধের অনুপাত কত হবে?",
+    "options": {
+      "A": "1:4",
+      "B": "32:1",
+      "C": "1:8",
+      "D": "8:1"
+    },
+    "correctAnswer": "C",
+    "explanation": "$R \\propto \\frac{L}{d^2} \\implies \\frac{R_A}{R_B} = \\frac{2}{1} \\times \\left(\\frac{1}{4}\\right)^2 = \\frac{2}{16} = \\frac{1}{8}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_044",
+    "year": "practice",
+    "subject": "physics",
+    "question": "1200W একটি ইস্ত্রি 30 মিনিট কাজ করলে কত বৈদ্যুতিক শক্তির প্রয়োজন হবে?",
+    "options": {
+      "A": "3600 kWh",
+      "B": "600 kWh",
+      "C": "0.6 kWh",
+      "D": "36 kWh"
+    },
+    "correctAnswer": "C",
+    "explanation": "$E = P\\times t = 1.2\\text{ kW} \\times 0.5\\text{ h} = 0.6\\text{ kWh}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_045",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একমুখী তড়িৎ প্রবাহের কম্পাঙ্ক–",
+    "options": {
+      "A": "100 Hz",
+      "B": "50 Hz",
+      "C": "0 Hz",
+      "D": "60 Hz"
+    },
+    "correctAnswer": "C",
+    "explanation": "একমুখী (DC) প্রবাহ দিক পরিবর্তন করে না বলে এর কম্পাঙ্ক শূন্য।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_046",
+    "year": "practice",
+    "subject": "physics",
+    "question": "নিউক্লিয়াসের ব্যাসার্ধ ও ভর সংখ্যার মধ্যে সম্পর্ক?",
+    "options": {
+      "A": "$R \\propto A^{1/3}$",
+      "B": "$R \\propto A^{1/2}$",
+      "C": "$R \\propto A^{-1/3}$",
+      "D": "$R \\propto A^{-1/2}$"
+    },
+    "correctAnswer": "A",
+    "explanation": "নিউক্লিয়াসের আয়তন ভর সংখ্যার সমানুপাতিক হওয়ায় $R \\propto A^{1/3}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_047",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি পুকুর 6 ফুট গভীর। পানির প্রতিসরাংক 1.33 হলে পুকুরের আপাত গভীরতা কত?",
+    "options": {
+      "A": "0.22 ft",
+      "B": "4.51 ft",
+      "C": "4.10 ft",
+      "D": "7.98 ft"
+    },
+    "correctAnswer": "B",
+    "explanation": "আপাত গভীরতা = $\\frac{6}{1.33} \\approx 4.51\\text{ ft}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_048",
+    "year": "practice",
+    "subject": "physics",
+    "question": "নিচের কোন রশ্মির কম্পাঙ্ক সবচেয়ে বেশি?",
+    "options": {
+      "A": "গামা রশ্মি",
+      "B": "এক্স রশ্মি",
+      "C": "অবলোহিত রশ্মি",
+      "D": "অতিবেগুনি রশ্মি"
+    },
+    "correctAnswer": "A",
+    "explanation": "তড়িৎচুম্বকীয় বর্ণালিতে গামা রশ্মির তরঙ্গদৈর্ঘ্য সবচেয়ে কম ও কম্পাঙ্ক সবচেয়ে বেশি।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_049",
+    "year": "practice",
+    "subject": "physics",
+    "question": "$(99)_{16}$ এর পরের সংখ্যাটি কত?",
+    "options": {
+      "A": "$(9A)_{16}$",
+      "B": "$(FF)_{16}$",
+      "C": "$(A9)_{16}$",
+      "D": "$(AA)_{16}$"
+    },
+    "correctAnswer": "A",
+    "explanation": "হেক্সাডেসিমাল পদ্ধতিতে 9 এর পর A আসে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_050",
+    "year": "practice",
+    "subject": "physics",
+    "question": "দুইটি সুরশলাকার কম্পাঙ্ক যথাক্রমে 128 Hz ও 384 Hz। বায়ুতে শলাকা দুইটি হতে সৃষ্ট তরঙ্গদৈর্ঘ্যের অনুপাত কত?",
+    "options": {
+      "A": "1:3",
+      "B": "3:1",
+      "C": "2:1",
+      "D": "1:2"
+    },
+    "correctAnswer": "B",
+    "explanation": "$\\lambda \\propto \\frac{1}{f} \\implies \\frac{\\lambda_1}{\\lambda_2} = \\frac{384}{128} = \\frac{3}{1}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_051",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "কোন আয়নটি আর্গনের সাথে আইসোইলেকট্রনিক?",
+    "options": {
+      "A": "$Cl^-$",
+      "B": "$Mg^{2+}$",
+      "C": "$Br^-$",
+      "D": "$Ca^+$"
+    },
+    "correctAnswer": "A",
+    "explanation": "Ar এবং $Cl^-$ উভয়েরই ইলেকট্রন সংখ্যা ১৮।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_052",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "নিচের কোন ইলেকট্রন বিন্যাসের ক্ষেত্রে তড়িৎ ঋণাত্মকতা সবচেয়ে বেশি?",
+    "options": {
+      "A": "$ns^2np^3$",
+      "B": "$ns^2np^6$",
+      "C": "$ns^2np^5$",
+      "D": "$ns^2np^4$"
+    },
+    "correctAnswer": "C",
+    "explanation": "হ্যালোজেন গ্রুপের ($ns^2np^5$) তড়িৎ ঋণাত্মকতা সবচেয়ে বেশি।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_053",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "বেনজিনে সিগমা বন্ধন কয়টি?",
+    "options": {
+      "A": "14",
+      "B": "12",
+      "C": "16",
+      "D": "10"
+    },
+    "correctAnswer": "B",
+    "explanation": "বেনজিনে ($C_6H_6$) ৬টি C–C এবং ৬টি C–H সিগমা বন্ধনসহ মোট ১২টি সিগমা বন্ধন থাকে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_054",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "নিম্নের কোন অণুতে অক্সিজেনের জারণ অবস্থা ধনাত্মক?",
+    "options": {
+      "A": "$H_2O_2$",
+      "B": "$OF_2$",
+      "C": "$Cl_2O$",
+      "D": "$H_2O$"
+    },
+    "correctAnswer": "B",
+    "explanation": "ফ্লোরিন অক্সিজেনের চেয়ে বেশি তড়িৎ ঋণাত্মক হওয়ায় $OF_2$-এ O-এর জারণ সংখ্যা +2।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_055",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "নিম্নের কোন বিকারকটি শিখা পরীক্ষায় ব্যবহার করা হয়?",
+    "options": {
+      "A": "$HNO_3$",
+      "B": "NaOH",
+      "C": "$H_2SO_4$",
+      "D": "HCl"
+    },
+    "correctAnswer": "D",
+    "explanation": "গাঢ় HCl লবণকে উদ্বায়ী ধাতব ক্লোরাইডে রূপান্তর করে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_056",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "$N_2(g) + 3H_2(g) \\rightleftharpoons 2NH_3(g)$ সাম্যবস্থা বিক্রিয়াটির ক্ষেত্রে $K_c$ এর একক কোনটি?",
+    "options": {
+      "A": "$\\text{mol}^{-1}\\text{ L}^{-2}$",
+      "B": "$\\text{mol}^2\\text{ L}^{-1}$",
+      "C": "$\\text{mol}^{-2}\\text{ L}^2$",
+      "D": "$\\text{mol}^{-2}\\text{ L}^{-2}$"
+    },
+    "correctAnswer": "C",
+    "explanation": "$\\Delta n = 2 - 4 = -2$, তাই একক $(\\text{mol L}^{-1})^{-2} = \\text{mol}^{-2}\\text{ L}^2$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_057",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "মিথাইল রেড নির্দেশকের বর্ণ পরিবর্তনের pH এর পরিসর কত?",
+    "options": {
+      "A": "3.0 - 4.6",
+      "B": "2.9 - 4.0",
+      "C": "3.1-4.0",
+      "D": "4.2 - 6.3"
+    },
+    "correctAnswer": "D",
+    "explanation": "মিথাইল রেড pH 4.2 থেকে 6.3 এর মধ্যে লাল থেকে হলুদ বর্ণ ধারণ করে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_058",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "বিকিরণগুলোর মধ্যে কোনটির শক্তি সবচেয়ে বেশি?",
+    "options": {
+      "A": "Visible",
+      "B": "Infrared",
+      "C": "Microwave",
+      "D": "Ultraviolet"
+    },
+    "correctAnswer": "D",
+    "explanation": "অপশনগুলোর মধ্যে অতিবেগুনি (UV) রশ্মির কম্পাঙ্ক ও শক্তি সবচেয়ে বেশি।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_059",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "$25^\\circ\\text{C}$ তাপমাত্রায় পানির আয়নিক গুণফল কত?",
+    "options": {
+      "A": "$1\\times 10^{-12}$",
+      "B": "$1\\times 10^{14}$",
+      "C": "$1\\times 10^{-14}$",
+      "D": "$1\\times 10^{-15}$"
+    },
+    "correctAnswer": "C",
+    "explanation": "$K_w = [H^+][OH^-] = 1\\times 10^{-14}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_060",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "কোন গ্যাস জোড়ায় ব্যাপন হার সমান?",
+    "options": {
+      "A": "$CO_2$ & $N_2O$",
+      "B": "CO & $N_2O$",
+      "C": "$CO_2$ & $NO_2$",
+      "D": "$N_2O$ & $NO_2$"
+    },
+    "correctAnswer": "A",
+    "explanation": "উভয়ের আণবিক ভর ৪৪ হওয়ায় ব্যাপন হার সমান।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_061",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "একই তাপমাত্রায় rms বেগের সঠিক ক্রম কোনটি?",
+    "options": {
+      "A": "$N_2>H_2>CO_2$",
+      "B": "$H_2>N_2>CO_2$",
+      "C": "$CO_2>N_2>H_2$",
+      "D": "$N_2>CO_2>H_2$"
+    },
+    "correctAnswer": "B",
+    "explanation": "আণবিক ভর যত কম, rms বেগ তত বেশি।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_062",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "10g বিশুদ্ধ $CaCO_3$ কে উত্তপ্ত করলে STP তে কত লিটার $CO_2$ উৎপন্ন হবে?",
+    "options": {
+      "A": "22.4",
+      "B": "0.224",
+      "C": "224.0",
+      "D": "2.24"
+    },
+    "correctAnswer": "D",
+    "explanation": "100g $CaCO_3$ থেকে 22.4 L $CO_2$ পাওয়া যায়, তাই 10g থেকে 2.24 L।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_063",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "প্রাইমারী স্ট্যান্ডার্ড পদার্থ–",
+    "options": {
+      "A": "HCl",
+      "B": "$KMnO_4$",
+      "C": "$H_2C_2O_4$",
+      "D": "NaOH"
+    },
+    "correctAnswer": "C",
+    "explanation": "অক্সালিক অ্যাসিড ($H_2C_2O_4$) একটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_064",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "ক্যাথোডে 1 mol $H_2$ গ্যাস উৎপন্ন হতে কী পরিমাণ বিদ্যুৎ প্রয়োজন হবে?",
+    "options": {
+      "A": "2F",
+      "B": "3F",
+      "C": "4F",
+      "D": "1F"
+    },
+    "correctAnswer": "A",
+    "explanation": "$2H^+ + 2e^- \\rightarrow H_2$, তাই ২ মোল ইলেকট্রন বা 2F বিদ্যুৎ লাগে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_065",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "কোনটি সবচেয়ে সুস্থির?",
+    "options": {
+      "A": "$CH_3-CH=CH-CH_3$",
+      "B": "$(CH_3)_2C=C(CH_3)_2$",
+      "C": "$CH_2=CH-CH_3$",
+      "D": "$CH_3-CH_2-CH=CH_2$"
+    },
+    "correctAnswer": "B",
+    "explanation": "সাইজেফ নীতি অনুযায়ী অধিক প্রতিস্থাপিত অ্যালকিন সবচেয়ে বেশি স্থায়ী।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_066",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "$CH_3-CH_2-CH_2-Cl + Na \\xrightarrow{\\text{dry ether}} M$ বিক্রিয়াটিতে M যৌগটি কি?",
+    "options": {
+      "A": "হেক্সেন",
+      "B": "প্রোপেন",
+      "C": "প্রোপিন",
+      "D": "হেক্সিন"
+    },
+    "correctAnswer": "A",
+    "explanation": "উর্টজ বিক্রিয়ায় কার্বন সংখ্যা দ্বিগুণ হয়ে হেক্সেন তৈরি হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_067",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "কোনটি ইলেকট্রোফাইল?",
+    "options": {
+      "A": "$AlCl_3$",
+      "B": "$NH_3$",
+      "C": "$OH^-$",
+      "D": "$H_2O$"
+    },
+    "correctAnswer": "A",
+    "explanation": "$AlCl_3$ এর অষ্টক অপূর্ণ হওয়ায় এটি ইলেকট্রন আকর্ষণকারী বা ইলেকট্রোফাইল।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_068",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "সোডিয়াম বেনজয়েটকে সোডালাইম যোগে উত্তপ্ত করলে কী উৎপন্ন হয়?",
+    "options": {
+      "A": "বেনজিন",
+      "B": "ফেনল",
+      "C": "টলুইন",
+      "D": "বেনজয়িক অ্যাসিড"
+    },
+    "correctAnswer": "A",
+    "explanation": "ডিকার্বক্সিলেশন বিক্রিয়ায় বেনজিন উৎপন্ন হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_069",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "Hoffman degradation বিক্রিয়ার প্রধান উৎপাদটির নাম কী?",
+    "options": {
+      "A": "$R-NH_2$",
+      "B": "$R-COCl$",
+      "C": "$R-CONH_2$",
+      "D": "$R-COBr$"
+    },
+    "correctAnswer": "A",
+    "explanation": "অ্যামাইড থেকে ১টি কার্বন কমবিশিষ্ট প্রাইমারি অ্যামিন ($R-NH_2$) তৈরি হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_070",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "রান্নার তৈজসপত্রে ননস্টিক আবরণ হিসেবে কোন পলিমারটি ব্যবহার করা হয়?",
+    "options": {
+      "A": "Polyethene",
+      "B": "Orlon",
+      "C": "PVC",
+      "D": "Teflon"
+    },
+    "correctAnswer": "D",
+    "explanation": "টেফলন বা পলিটেট্রাফ্লুরোইথিন ননস্টিক আবরণে ব্যবহৃত হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_071",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$\\begin{vmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{vmatrix}$ নির্ণায়কের মান কত?",
+    "options": {
+      "A": "1/2",
+      "B": "0",
+      "C": "1",
+      "D": "-1"
+    },
+    "correctAnswer": "B",
+    "explanation": "সারিগুলো সমান্তর প্রগমনে থাকায় নির্ণায়কের মান ০।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_072",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$a = 2\\hat{i} - \\hat{j} + 2\\hat{k}$ এবং $b = \\hat{i} + 2\\hat{j} + 2\\hat{k}$ হলে a বরাবর b এর অংশক (স্কেলার অভিক্ষেপ) কত?",
+    "options": {
+      "A": "4",
+      "B": "4/9",
+      "C": "4/3",
+      "D": "3/4"
+    },
+    "correctAnswer": "C",
+    "explanation": "$\\frac{a\\cdot b}{|a|} = \\frac{2-2+4}{\\sqrt{4+1+4}} = \\frac{4}{3}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_073",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "কোন রেখাটি $3y = \\sqrt{3}x + 15$ রেখায় $15^\\circ$ কোণে অবনত?",
+    "options": {
+      "A": "$3y = 3x + 7$",
+      "B": "$\\sqrt{3}y = 3x + 15$",
+      "C": "$3y = \\sqrt{3}x - 15$",
+      "D": "$3y = 4x + 15$"
+    },
+    "correctAnswer": "A",
+    "explanation": "প্রদত্ত রেখার ঢাল $1/\\sqrt{3}$ ($30^\\circ$); $15^\\circ$ কোণ করলে $30^\\circ+15^\\circ=45^\\circ$, যার ঢাল $\\tan 45^\\circ = 1$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_074",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "একটি বৃত্তের কেন্দ্র (4, 3) এবং বৃত্তটি $x^2 + y^2 = 9$ বৃত্তকে বহিঃস্থভাবে স্পর্শ করে। বৃত্তটির ব্যাসার্ধ কত?",
+    "options": {
+      "A": "3",
+      "B": "8",
+      "C": "5",
+      "D": "2"
+    },
+    "correctAnswer": "D",
+    "explanation": "কেন্দ্রদ্বয়ের দূরত্ব $\\sqrt{4^2+3^2} = 5$। সুতরাং $r + 3 = 5 \\implies r = 2$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_075",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "k এর কোন মানের জন্য $(x-y+3)^2 + (kx+2)(y-1) = 0$ সমীকরণটি একটি বৃত্ত হবে?",
+    "options": {
+      "A": "2",
+      "B": "1",
+      "C": "-2",
+      "D": "-1"
+    },
+    "correctAnswer": "A",
+    "explanation": "$xy$ এর সহগ শূন্য হতে হবে: $-2 + k = 0 \\implies k = 2$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_076",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "ব্যাসার্ধের সমান দৈর্ঘ্যের একটি জ্যা বৃত্তের কেন্দ্রে কত কোণ তৈরী করে?",
+    "options": {
+      "A": "$1^c$",
+      "B": "$\\pi/4$",
+      "C": "$\\pi/3$",
+      "D": "$\\pi/6$"
+    },
+    "correctAnswer": "C",
+    "explanation": "সমবাহু ত্রিভুজ তৈরি হওয়ায় কোণ $60^\\circ = \\pi/3$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_077",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$A + B = \\pi/4$ হলে $(1 + \\tan A)(1 + \\tan B)$ এর মান কত?",
+    "options": {
+      "A": "$3\\sqrt{3}$",
+      "B": "2",
+      "C": "1",
+      "D": "$\\sqrt{3}$"
+    },
+    "correctAnswer": "B",
+    "explanation": "এটি একটি আদর্শ অভেদ; $A+B = 45^\\circ$ হলে মান সর্বদা ২।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_078",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$\\cot(\\sin^{-1} \\frac{1}{2})$ এর মান কত?",
+    "options": {
+      "A": "$1/\\sqrt{3}$",
+      "B": "$\\sqrt{3}/2$",
+      "C": "$2/\\sqrt{3}$",
+      "D": "$\\sqrt{3}$"
+    },
+    "correctAnswer": "D",
+    "explanation": "$\\sin^{-1}(1/2) = 30^\\circ$, এবং $\\cot 30^\\circ = \\sqrt{3}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_079",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$f(x) = x^7 - 6$ হলে $f^{-1}(x) = ?$",
+    "options": {
+      "A": "$\\sqrt[7]{x^7+6}$",
+      "B": "$\\sqrt[7]{x+6}$",
+      "C": "$x^7+6$",
+      "D": "$\\sqrt[7]{x-6}$"
+    },
+    "correctAnswer": "B",
+    "explanation": "$y = x^7 - 6 \\implies x = \\sqrt[7]{y+6}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_080",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "x কোন মানের জন্য $y = x + 1/x$ বক্ররেখাটির ঢাল শূন্য হবে?",
+    "options": {
+      "A": "$\\pm 1$",
+      "B": "1",
+      "C": "$\\pm 1/2$",
+      "D": "0"
+    },
+    "correctAnswer": "A",
+    "explanation": "$\\frac{dy}{dx} = 1 - \\frac{1}{x^2} = 0 \\implies x^2 = 1 \\implies x = \\pm 1$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_081",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$\\int_0^3 4x^3 dx$ এর মান কত?",
+    "options": {
+      "A": "27",
+      "B": "162",
+      "C": "108",
+      "D": "81"
+    },
+    "correctAnswer": "D",
+    "explanation": "$[x^4]_0^3 = 3^4 - 0 = 81$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_082",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$\\int_0^1 \\frac{dx}{\\sqrt{2x - x^2}} = ?$",
+    "options": {
+      "A": "$2\\pi$",
+      "B": "$\\pi/4$",
+      "C": "$\\pi$",
+      "D": "$\\pi/2$"
+    },
+    "correctAnswer": "D",
+    "explanation": "$[\\sin^{-1}(x-1)]_0^1 = 0 - (-\\pi/2) = \\pi/2$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_083",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$f(x) = \\frac{x+2}{x(x+3)} + \\frac{3x+1}{x(x+4)}$ হলে $\\lim_{x\\to\\infty} x f(x) = ?$",
+    "options": {
+      "A": "2",
+      "B": "3/4",
+      "C": "4",
+      "D": "3"
+    },
+    "correctAnswer": "C",
+    "explanation": "$\\lim_{x\\to\\infty} \\left(\\frac{x+2}{x+3} + \\frac{3x+1}{x+4}\\right) = 1 + 3 = 4$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_084",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$i^2 = -1$ হলে $\\frac{i^{-1} - i}{2i^{-1} + i}$ এর মান–",
+    "options": {
+      "A": "$-2i$",
+      "B": "$2i$",
+      "C": "2",
+      "D": "-2"
+    },
+    "correctAnswer": "C",
+    "explanation": "$i^{-1} = -i$ বসিয়ে: $\\frac{-i - i}{-2i + i} = \\frac{-2i}{-i} = 2$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_085",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$x^2 - 4x + 4 = 0$ এর বীজদ্বয় $\\alpha$ এবং $\\beta$ হলে, $\\alpha^3 + \\beta^3$ এর মান কত?",
+    "options": {
+      "A": "24",
+      "B": "32",
+      "C": "8",
+      "D": "16"
+    },
+    "correctAnswer": "D",
+    "explanation": "$(x-2)^2 = 0 \\implies \\alpha=\\beta=2 \\implies 2^3+2^3 = 16$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_086",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$xy = 4$ সমীকরনটি প্রকাশ করে–",
+    "options": {
+      "A": "একটি অধিবৃত্ত",
+      "B": "একটি বৃত্ত",
+      "C": "একটি পরাবৃত্ত",
+      "D": "একটি উপবৃত্ত"
+    },
+    "correctAnswer": "A",
+    "explanation": "এটি একটি আয়তাকার অধিবৃত্ত (rectangular hyperbola)।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_087",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "$y = 2x + c$ রেখাটি $\\frac{x^2}{4} + \\frac{y^2}{3} = 1$ উপবৃত্তের স্পর্শক হলে c এর মান কত?",
+    "options": {
+      "A": "25",
+      "B": "$\\sqrt{19}$",
+      "C": "7",
+      "D": "$\\sqrt{25}$"
+    },
+    "correctAnswer": "B",
+    "explanation": "$c = \\pm\\sqrt{a^2m^2+b^2} = \\sqrt{4\\times 2^2 + 3} = \\sqrt{19}$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_088",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "একটি বস্তু উপর থেকে মুক্তভাবে 4 সেকেন্ড সময়ে ভূমিতে পতিত হয়। বস্তুটি শেষ 2 সেকেন্ড সময়ে কত ফুট দূরত্ব অতিক্রম করে ছিল?",
+    "options": {
+      "A": "128 ফুট",
+      "B": "96 ফুট",
+      "C": "160 ফুট",
+      "D": "192 ফুট"
+    },
+    "correctAnswer": "D",
+    "explanation": "$h_4 - h_2 = \\frac{1}{2}(32)(4^2 - 2^2) = 16\\times 12 = 192$ ফুট।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_089",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "AGRICULTURE শব্দটির সবগুলো বর্ণ একত্রে নিয়ে কত প্রকারে সাজানো যায়?",
+    "options": {
+      "A": "$11!/2!$",
+      "B": "$11!/(2!\\cdot 2!\\cdot 2!)$",
+      "C": "$11!$",
+      "D": "$11!/(2!\\cdot 2!)$"
+    },
+    "correctAnswer": "D",
+    "explanation": "মোট ১১টি বর্ণের মধ্যে R আছে ২টি ও U আছে ২টি।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_090",
+    "year": "practice",
+    "subject": "mathematics",
+    "question": "দুটি নিরপেক্ষ ছক্কা একসাথে নিক্ষেপ করলে উঠা সংখ্যা দুটির যোগফল 7 হওয়ার সম্ভাবনা কত?",
+    "options": {
+      "A": "7/36",
+      "B": "1/6",
+      "C": "5/36",
+      "D": "1/12"
+    },
+    "correctAnswer": "B",
+    "explanation": "যোগফল ৭ হওয়ার উপায় ৬টি; সম্ভাবনা $= 6/36 = 1/6$।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_091",
+    "year": "practice",
+    "subject": "english",
+    "question": "Sports is fun ___. It's a great way to socialize.",
+    "options": {
+      "A": "In contrast",
+      "B": "Since",
+      "C": "Moreover",
+      "D": "However"
+    },
+    "correctAnswer": "C",
+    "explanation": "অতিরিক্ত ইতিবাচক তথ্য যোগ করতে Moreover ব্যবহৃত হয়।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_092",
+    "year": "practice",
+    "subject": "english",
+    "question": "The adverb of 'various' is:",
+    "options": {
+      "A": "Variety",
+      "B": "Verily",
+      "C": "Vary",
+      "D": "Variously"
+    },
+    "correctAnswer": "D",
+    "explanation": "'various' বিশেষণের adverb রূপ 'variously'।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_093",
+    "year": "practice",
+    "subject": "english",
+    "question": "Find the antonym of the capitalized word: SAGE",
+    "options": {
+      "A": "Cheerful",
+      "B": "Sincere",
+      "C": "Vulgar",
+      "D": "Ignorant"
+    },
+    "correctAnswer": "D",
+    "explanation": "Sage অর্থ জ্ঞানী; বিপরীত শব্দ Ignorant (অজ্ঞ)।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_094",
+    "year": "practice",
+    "subject": "english",
+    "question": "Pantho had left his book _____ the bed before he got ______ his room.",
+    "options": {
+      "A": "in/towards",
+      "B": "on/out of",
+      "C": "at/ into",
+      "D": "by/ on"
+    },
+    "correctAnswer": "B",
+    "explanation": "বিছানার উপর (on the bed) ও রুম থেকে বের হয়ে (out of his room)।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_095",
+    "year": "practice",
+    "subject": "english",
+    "question": "Which spelling is correct?",
+    "options": {
+      "A": "Exaggerration",
+      "B": "Exageration",
+      "C": "Exaggeration",
+      "D": "Exagerration"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_096",
+    "year": "practice",
+    "subject": "english",
+    "question": "Do you feel like _____?",
+    "options": {
+      "A": "will talk to me",
+      "B": "talked to me",
+      "C": "talk to me",
+      "D": "talking to me"
+    },
+    "correctAnswer": "D",
+    "explanation": "'feel like' এর পর verb+ing বসে।",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_097",
+    "year": "practice",
+    "subject": "english",
+    "question": "Sometimes I wish ______ the guitar.",
+    "options": {
+      "A": "I shall play",
+      "B": "I can play",
+      "C": "I could play",
+      "D": "I play"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_098",
+    "year": "practice",
+    "subject": "english",
+    "question": "The idiom \"let things slide\" means __.",
+    "options": {
+      "A": "reveal a secret",
+      "B": "lose gradually",
+      "C": "ignore",
+      "D": "set free"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_099",
+    "year": "practice",
+    "subject": "english",
+    "question": "What is the synonym of \"Competent\"",
+    "options": {
+      "A": "Prudent",
+      "B": "Circumspect",
+      "C": "Honest",
+      "D": "Capable"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s1_100",
+    "year": "practice",
+    "subject": "english",
+    "question": "Choose the correct passive form: 'They are building a new bridge over the river.'",
+    "options": {
+      "A": "A new bridge has been built over the river by them.",
+      "B": "A new bridge is built over the river by them.",
+      "C": "A new bridge is being built over the river by them.",
+      "D": "A new bridge was being built over the river by them."
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_001",
+    "year": "practice",
+    "subject": "physics",
+    "question": "গরমের ফলে একটি সেকেন্ড দোলকের দৈর্ঘ্য বৃদ্ধি পেল। এর ফলে দোলকটি দিনে 200 sec ধীরে চলে। পরিবর্তিত দোলনকাল কত?",
+    "options": {
+      "A": "1.09 sec",
+      "B": "0.99 sec",
+      "C": "2.00 sec",
+      "D": "1.00 sec"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_002",
+    "year": "practice",
+    "subject": "physics",
+    "question": "L দৈর্ঘ্য ও r ব্যাসার্ধের একটি তারের এক প্রান্ত বেঁধে অপর প্রান্তে m ভর ঝুলালে তারটির ইয়ং-গুণাঙ্ক (Y) 200 GPa। তারটির ব্যাসার্ধ অর্ধেক করলে Y-এর মান—",
+    "options": {
+      "A": "অর্ধেক হবে",
+      "B": "দ্বিগুণ বাড়বে",
+      "C": "পরিবর্তন হবে না",
+      "D": "চারগুণ বাড়বে"
+    },
+    "correctAnswer": "C",
+    "explanation": "ইয়ং-গুণাঙ্ক কেবল উপাদানের প্রকৃতির ওপর নির্ভর করে।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_003",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "কোন বিক্রিয়ার জারণ সংখ্যা পরিবর্তন হয় না?",
+    "options": {
+      "A": "$Zn + CuSO_4 \\rightarrow ZnSO_4 + Cu$",
+      "B": "$HCl + NaOH \\rightarrow NaCl + H_2O$",
+      "C": "$2Fe^{3+} + 2I^- \\rightarrow 2Fe^{2+} + I_2$",
+      "D": "$2H_2O_2 \\rightarrow 2H_2O + O_2$"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রশমন বিক্রিয়ায় জারণ সংখ্যার পরিবর্তন হয় না।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_004",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "কোন যৌগটির বন্ধন কোণ সবচেয়ে কম?",
+    "options": {
+      "A": "$NCl_3$",
+      "B": "$PH_3$",
+      "C": "$H_2O$",
+      "D": "$H_2S$"
+    },
+    "correctAnswer": "D",
+    "explanation": "$H_2S$ এর বন্ধন কোণ প্রায় $92^\\circ$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_005",
+    "year": "practice",
+    "subject": "physics",
+    "question": "কেন্দ্রমুখী বল দ্বারা কৃতকাজ–",
+    "options": {
+      "A": "অসীম",
+      "B": "ধনাত্মক",
+      "C": "শূন্য",
+      "D": "ঋণাত্মক"
+    },
+    "correctAnswer": "C",
+    "explanation": "বল ও সরণের মধ্যবর্তী কোণ $90^\\circ$ হওয়ায় কৃতকাজ শূন্য।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_006",
+    "year": "practice",
+    "subject": "physics",
+    "question": "একটি অগ্রগামী তরঙ্গের সমীকরণ SI এককে $y = 2 \\sin(120t - 4x)$ হলে এর রৈখিক বেগ–",
+    "options": {
+      "A": "30 একক",
+      "B": "40 একক",
+      "C": "60 একক",
+      "D": "120 একক"
+    },
+    "correctAnswer": "A",
+    "explanation": "$v = \\frac{\\omega}{k} = \\frac{120}{4} = 30$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_007",
+    "year": "practice",
+    "subject": "physics",
+    "question": "এসি তড়িৎ প্রবাহ $I = 60 \\sin 60\\pi t$ এর কম্পাঙ্ক কত?",
+    "options": {
+      "A": "10 Hz",
+      "B": "15 Hz",
+      "C": "20 Hz",
+      "D": "30 Hz"
+    },
+    "correctAnswer": "D",
+    "explanation": "$2\\pi f = 60\\pi \\implies f = 30\\text{ Hz}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_008",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "কোন অবস্থাকে STP বলে?",
+    "options": {
+      "A": "$0^\\circ\\text{C}$, 760 cm",
+      "B": "273 K",
+      "C": "0 K, 760 cm",
+      "D": "$0^\\circ\\text{C}$, 76 cm Hg"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_009",
+    "year": "practice",
+    "subject": "chemistry",
+    "question": "0.5% NaOH জলীয় দ্রবণের pH কত?",
+    "options": {
+      "A": "12.5",
+      "B": "11.25",
+      "C": "13.09",
+      "D": "10.23"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_010",
+    "year": "practice",
+    "subject": "biology",
+    "question": "টিস্যু কালচারের জনক কোন বিজ্ঞানী?",
+    "options": {
+      "A": "Gottlieb Haberlandt",
+      "B": "Carl Nageli",
+      "C": "S. J. Singer",
+      "D": "Stephen Hales"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
   }
 ]
