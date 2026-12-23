@@ -1443,7 +1443,7 @@ class MedicalExamApp {
         const index=safe.findIndex(row=>row.uid===uid);
         const ownProfile=this.profile||{};
         const ownRow=safe.find(row=>row.uid===uid||row.userId===uid);
-        const currentRank=String(ownProfile.rank||ownRow?.rank||'').trim();
+        const currentRank=String(ownProfile.weeklyRank||ownRow?.weeklyRank||ownProfile.rank||ownRow?.rank||'').trim();
         const highestRank=String(ownProfile.highestRank||currentRank||'').trim();
         if(liveEl)liveEl.textContent=currentRank||'—';
         if(bestEl)bestEl.textContent=highestRank||'—';
@@ -3173,7 +3173,7 @@ class MedicalExamApp {
         const canonicalPracticed = hasServerIdentity && Number.isFinite(Number(this.profile?.questionsPracticed))
             ? Math.max(0,Number(this.profile.questionsPracticed)) : practiced.size;
         set('profile-seen-count',metric(canonicalPracticed)); set('profile-attempt-count',metric(attempts)); set('profile-best-score',metric(best.toFixed(2))); set('profile-accuracy',metric(accuracyText));
-        set('profile-live-rank',this.profile?.rank || '—'); set('profile-best-rank',this.profile?.highestRank || this.profile?.rank || '—');
+        set('profile-live-rank',this.profile?.weeklyRank || '—'); set('profile-best-rank',this.profile?.highestRank || this.profile?.rank || '—');
         set('profile-highest-weekly-rp',metric(Math.max(0,Number(this.profile?.highestWeeklyRP)||0).toLocaleString()));
         set('profile-weekly-rp',metric(Math.max(0,Number(this.profile?.weeklyRP ?? this.profile?.weeklyRankPoints)||0).toLocaleString()));
         set('profile-lifetime-rp',metric(Math.max(0,Number(this.profile?.totalRP ?? this.profile?.TotalRP ?? this.profile?.lifetimeRP ?? this.profile?.LifetimeRP)||0).toLocaleString()));
