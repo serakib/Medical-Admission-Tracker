@@ -27,6 +27,7 @@ import {
     getDoc,
     deleteDoc
 } from "firebase/firestore";
+import { calculateAggregateAccuracy } from "./core/progress-metrics.js";
 
 // Firebase Configuration & Initialization (firebaseApp নাম ব্যবহার করা হয়েছে ডুপ্লিকেট এড়াতে)
 const firebaseConfig = {
@@ -3128,7 +3129,8 @@ class MedicalExamApp {
         const total=this.questionBank.length||520;
         const attempts=history.length;
         const best=attempts?Math.max(...history.map(h=>parseFloat(h.score)||0)):0;
-        const avgAcc=attempts?(history.reduce((a,h)=>a+(parseFloat(h.accuracy)||0),0)/attempts):0;
+        // Weight each attempt by its answered-question count for a true account-wide accuracy.
+        const avgAcc=calculateAggregateAccuracy(history);
         const avgScore=attempts?(history.reduce((a,h)=>a+(parseFloat(h.score)||0),0)/attempts):0;
         const set=(id,val)=>{const el=document.getElementById(id);if(el)el.innerText=val;};
         // An empty local cache is not proof that an account has zero activity.

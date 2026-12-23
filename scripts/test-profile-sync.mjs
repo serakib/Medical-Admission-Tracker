@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
+import { calculateAggregateAccuracy } from '../js/core/progress-metrics.js';
+
+const weightedAccuracyFixture = [
+  { correct: 1, wrong: 0, accuracy: '100.0%' },
+  { correct: 9, wrong: 90, accuracy: '9.1%' }
+];
+assert.equal(calculateAggregateAccuracy(weightedAccuracyFixture), 10,
+  'Aggregate accuracy must weight attempts by answered questions rather than averaging test percentages.');
+assert.equal(calculateAggregateAccuracy([{ correctCount: 151, wrongCount: 32 }]), 82.5,
+  'Supabase correct/wrong counts must produce the weighted aggregate accuracy.');
+assert.equal(calculateAggregateAccuracy([]), 0, 'No attempts must produce zero accuracy.');
+assert.equal(calculateAggregateAccuracy([{ accuracy: '51.4%' }, { accuracy: '51.4%' }]), 51.4,
+  'Legacy local snapshots without answer counts must retain the prior fallback.');
 
 const root = new URL('../', import.meta.url);
 const [backend, globalLeague, profileUi, app, driveBridge] = await Promise.all([
