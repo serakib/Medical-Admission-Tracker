@@ -30,8 +30,8 @@ assert.ok(registeredIdentityStart >= 0 && registeredIdentityEnd > registeredIden
 const registeredIdentityBlock = adapter.slice(registeredIdentityStart, registeredIdentityEnd);
 assert.ok(registeredIdentityBlock.includes('idToken: idToken') && !registeredIdentityBlock.includes('guestToken'),
   'Registered login must not send stale Guest tokens; legacy Guest data remains stored and recoverable.');
-assert.ok(edge.includes('if (suppliedGuestToken)'),
-  'The backend must continue rejecting Guest-token based production access.');
+assert.ok(!edge.includes('guestToken') && !edge.includes('createGuest') && !edge.includes('requestGuestDeletion'),
+  'The production API must not expose legacy account-mode authentication or actions.');
 assert.ok(friends.includes('window.MED_SUPABASE_API_URL'),
   'Friends and public profile actions must use Supabase.');
 assert.ok(friends.includes("friendApi('friendConnections')"),
@@ -46,7 +46,7 @@ assert.ok(!edge.includes('script.google.com') && !edge.includes('legacyFallback'
 assert.ok(edge.includes('FEATURE_NOT_MIGRATED'),
   'Unsupported features must fail fast rather than blocking on Apps Script.');
 const requiredActions = [
-  'leaderboard','presenceHeartbeat','siteLikes','setSiteLike','registerUser','createGuest',
+  'leaderboard','presenceHeartbeat','siteLikes','setSiteLike','registerUser',
   'profile','progress','updateProfile','submitExam','getPublicProfile','friendConnections',
   'sendFriendRequest','acceptFriendRequest','rejectFriendRequest','cancelFriendRequest',
   'removeFriend','publishProfileNote','searchStudents','getAccountSettings','saveAccountSettings',
