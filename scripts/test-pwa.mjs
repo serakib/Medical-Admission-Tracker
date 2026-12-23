@@ -506,7 +506,7 @@ assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) return null;/,
 assert.match(globalLeague, /Guest Mode is unavailable\. Please sign in with a Registered Account\./,
   'Manual Guest creation must remain disabled with Registered-only guidance.');
 const currentCredentialsStart = globalLeague.indexOf('async function credentialsForCurrentUser()');
-const currentCredentialsEnd = globalLeague.indexOf('\\n  // Refresh the signed-in/Guest account snapshot', currentCredentialsStart);
+const currentCredentialsEnd = globalLeague.indexOf('\n  // Refresh the signed-in/Guest account snapshot', currentCredentialsStart);
 assert.ok(currentCredentialsStart >= 0 && currentCredentialsEnd > currentCredentialsStart,
   'Current-user credential resolver must exist.');
 const currentCredentialsBlock = globalLeague.slice(currentCredentialsStart, currentCredentialsEnd);
