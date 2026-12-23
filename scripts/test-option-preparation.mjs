@@ -11,6 +11,27 @@ const app = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
 const finalExam = fs.readFileSync(path.join(root, 'js/features/final-exam-type-lifetime.js'), 'utf8');
 const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
 
+const preparationWrapperPaths = [
+  'preparation/index.html',
+  'preparation/question-bank/index.html',
+  'preparation/practice/index.html',
+  'preparation/syllabus/index.html',
+  'preparation/medical-information/index.html',
+  'preparation/admission/medical/index.html',
+  'preparation/admission/dhaka-university/a-unit/index.html'
+];
+for (const relativePath of preparationWrapperPaths) {
+  const wrapper = fs.readFileSync(path.join(root, relativePath), 'utf8');
+  assert.ok(wrapper.includes("const baseTag = '<base href=\"'"),
+    relativePath + ': deep route must inject the deployment-aware base URL.');
+  assert.ok(wrapper.includes('document.write(rootedAppHtml)'),
+    relativePath + ': deep route must write the app HTML with its corrected base URL.');
+  assert.ok(wrapper.includes('appHtml.replace(/<head(\\s[^>]*)?>/i'),
+    relativePath + ': the base URL must be injected inside the document head.');
+  assert.ok(!wrapper.includes('document.write(appHtml)'),
+    relativePath + ': the unbased application document must never be written.');
+}
+
 const setupInitialization = app.indexOf('this.setup = {');
 assert.ok(setupInitialization >= 0, 'Exam setup must be initialized in the constructor.');
 assert.ok(app.indexOf('examCategory: \'both\'', setupInitialization) > setupInitialization,
