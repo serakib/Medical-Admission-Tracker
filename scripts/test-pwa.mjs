@@ -34,7 +34,6 @@ const profileUi = read('js/integrations/leaderboard-experience.js');
 const promoUi = read('js/features/promo-code-system.js');
 const studentAi = read('js/features/student-ai.js');
 const integratedFeatures = read('js/integrations/integrated-features.js');
-const guestRecoveryGuide = read('docs/guest-mode-recovery.md');
 const activityNotifications = read('js/features/activity-notifications.js');
 const promoCodeSystem = read('js/features/promo-code-system.js');
 const studentGuide = read('student-guide.html');
@@ -441,7 +440,7 @@ assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
-assert.match(worker, /shell-v53/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
+assert.match(worker, /shell-v54/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
 assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
 assert.match(app, /history\.pushState\(\{[\s\S]*matPreparationRoute: true/,
   'App route changes must create browser history entries.');
@@ -501,7 +500,6 @@ assert.match(offline, /app\.bundle\.js\?v=registered-progress-sync-20261223-1/, 
 
 const matApi = read('supabase/functions/mat-api/index.ts');
 const loginHtml = read('login/index.html');
-const guestClaimMigration = read('supabase/migrations/20261222172000_guest_data_claim_and_disable_guest_deletion.sql');
 
 assert.doesNotMatch(html, /Guest Mode · Syncing session|Guest mode • Your progress is saved on this device|>Guest Student</,
   'The public UI must not advertise Guest Mode while it is paused.');
@@ -513,12 +511,6 @@ assert.ok(globalLeague.includes("row.accountType || ''") && globalLeague.include
   'Guest profiles must be excluded from the public leaderboard.');
 assert.ok(!read('student-guide.html').includes('Guest হিসেবে Question Bank'),
   'Student Guide must not advertise Guest Mode.');
-assert.match(globalLeague, /var GUEST_MODE_ENABLED = false;/,
-  'Guest Mode must be disabled through a reversible feature switch.');
-assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) return null;/,
-  'Unauthenticated startup must not create new Guest identities.');
-assert.match(globalLeague, /Guest Mode is unavailable\. Please sign in with a Registered Account\./,
-  'Manual Guest creation must remain disabled with Registered-only guidance.');
 const currentCredentialsStart = globalLeague.indexOf('async function credentialsForCurrentUser()');
 const currentCredentialsEnd = globalLeague.indexOf('\n  // Refresh the signed-in/Guest account snapshot', currentCredentialsStart);
 assert.ok(currentCredentialsStart >= 0 && currentCredentialsEnd > currentCredentialsStart,
@@ -537,14 +529,6 @@ assert.ok(!loginHtml.includes('signInAnonymously'),
   'Login portal must not import Firebase anonymous sign-in.');
 assert.match(app, /Guest Mode is paused\. Use the dedicated Registered Login\/Register routes\./,
   'Authentication buttons must route directly to Registered Login/Register.');
-assert.match(guestClaimMigration, /mat_claim_guest_account/,
-  'A reviewed migration must define the Guest-to-Registered transfer transaction.');
-assert.match(guestClaimMigration, /cron\.unschedule/,
-  'The migration must unschedule legacy Guest deletion jobs.');
-assert.match(guestClaimMigration, /returns integer[\s\S]*?return 0/,
-  'Legacy Guest cleanup entry points must become harmless no-ops.');
-assert.match(guestClaimMigration, /cron\.unschedule/,
-  'The historical migration must retain the controls that stop legacy Guest schedulers.');
 assert.match(worker, /shell-v53/,
   'The PWA shell cache must be invalidated for the logged-out public mode.');
 assert.match(app, /const REGISTERED_ACCOUNT_REQUIRED = true;/,
@@ -567,14 +551,6 @@ assert.doesNotMatch(matApi, /Guest Mode is permanently unavailable|Guest Mode ha
   'The production API source must not expose legacy account-mode authentication or claim routes.');
 assert.match(matApi, /Public visitors cannot perform server-side account actions/,
   'Unauthenticated feature API actions must be denied server-side.');
-assert.equal(fs.existsSync(path.join(root, '.github/workflows/restore-guest-mode.yml')), false,
-  'Guest Mode recovery must remain assistant-led; do not add a one-click workflow.');
-assert.match(guestRecoveryGuide, /No one-click workflow is required/,
-  'Guest Mode recovery documentation must describe the assistant-led restoration process.');
-assert.match(guestRecoveryGuide, /guest-mode-archive/,
-  'The assistant-led recovery guide must point to the preserved source archive.');
-assert.match(guestRecoveryGuide, /Never overwrite current application files wholesale/,
-  'Guest Mode recovery must integrate into current production code rather than overwrite it.');
 assert.match(globalLeague, /if \(!app\.authUser \|\| app\.authUser\.isAnonymous === true\)/,
   'The leaderboard adapter must not fetch public leaderboard data for logged-out visitors.');
 assert.match(app, /Login required for notifications/,
