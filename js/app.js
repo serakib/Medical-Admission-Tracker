@@ -1441,8 +1441,12 @@ class MedicalExamApp {
         const uid=this.getLocalIdentityKey();
         const safe=(Array.isArray(rows)?rows:[]).slice().sort((a,b)=>Number(b.rankPoints??b.points??0)-Number(a.rankPoints??a.points??0));
         const index=safe.findIndex(row=>row.uid===uid);
-        if(liveEl)liveEl.textContent=index>=0?'#'+(index+1):'—';
-        if(bestEl)bestEl.textContent=index>=0?'#'+(index+1):'—';
+        const ownProfile=this.profile||{};
+        const ownRow=safe.find(row=>row.uid===uid||row.userId===uid);
+        const currentRank=String(ownProfile.rank||ownRow?.rank||'').trim();
+        const highestRank=String(ownProfile.highestRank||currentRank||'').trim();
+        if(liveEl)liveEl.textContent=currentRank||'—';
+        if(bestEl)bestEl.textContent=highestRank||'—';
         const mine=safe.find(row=>row.uid===uid);
         const points=Math.max(0,Number(mine?.rankPoints??mine?.points??0));
         const progress=Math.max(0,Math.min(100,Math.round((points%150)/150*100)));
