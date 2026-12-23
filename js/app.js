@@ -3184,7 +3184,12 @@ class MedicalExamApp {
         // Streak is shown only in the dashboard's top-right control. Keep the
         // latest locally saved value intact instead of rendering a false zero
         // when the server is offline or returns an older snapshot.
-        const coverage=total?Math.min(100,(answered.size/total)*100):0; set('profile-coverage',`${coverage.toFixed(0)}%`);
+        const coverageTotal=this.questionBank.length;
+        const bankQuestionIds=new Set(this.questionBank.map(question=>String(question?.id)).filter(Boolean));
+        const coveredCount=[...answered].filter(id=>bankQuestionIds.has(String(id))).length;
+        const coverage=coverageTotal?Math.min(100,(coveredCount/coverageTotal)*100):0;
+        set('profile-coverage',`${coverage.toFixed(0)}%`);
+        set('profile-coverage-count',`${coveredCount.toLocaleString()} / ${coverageTotal.toLocaleString()} questions covered`);
         const bar=document.getElementById('profile-progress-bar');if(bar)bar.style.width=`${coverage}%`;
         const note=document.getElementById('profile-performance-note');if(note) note.textContent=!progressVerified?'আপনার performance data এখনো verify করা যায়নি।':attempts?('আপনার গড় Accuracy '+accuracyText+' এবং Best Score '+best.toFixed(2)+'। ধারাবাহিক practice করলে এই trend আরও উন্নত হবে।'):'এখনও কোনো exam attempt নেই। Practice বা Model Test শুরু করুন—আপনার progress এখানে automatically তৈরি হবে।';
         const action=document.getElementById('profile-auth-action');if(action)action.textContent=(this.authUser||hasGuestServerSession)?'Account':'Create Account';
