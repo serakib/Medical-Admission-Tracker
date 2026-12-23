@@ -446,11 +446,11 @@ Deno.serve(async (request: Request) => {
       return json({
         success: healthy,
         status: healthy ? "ok" : "degraded",
-        apiVersion: "2026.12.22.01",
+        apiVersion: "2026.12.23.01",
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","registered-account-only-authentication","logged-out-public-practice-limited-to-50","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-atomic-pb-conversion"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","registered-account-only-authentication","logged-out-public-practice-limited-to-50","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-atomic-pb-conversion","supabase-account-progress-snapshot","supabase-practice-attempt-history","current-week-rank-aggregation","historical-rp-rank-reconstruction"]
       }, healthy ? 200 : 503, origin);
     }
 
