@@ -329,7 +329,7 @@ async function accountProgressSnapshot(userId: string, latest: Record<string, an
     ...publicProfile(latest),
     weeklyRP,weeklyRankPoints:weeklyRP,monthlyRP,
     highestWeeklyRP,highestMonthlyRP,highestRank,
-    questionsPracticed:Math.max(uniqueQuestions.size,uniqueQuestions.size),
+    questionsPracticed:uniqueQuestions.size,
     quizzes:attemptRows.length,totalAttempts:attemptRows.length,
     accuracy,bestScore
   };
@@ -1177,7 +1177,7 @@ Deno.serve(async (request: Request) => {
             last_attempted_at:new Date(updatedAtMs).toISOString(),
             updated_at:new Date().toISOString()
           };
-        }).filter(Boolean);
+        }).filter((entry:any)=>entry !== null);
         const keys=normalized.map((entry:any)=>entry.question_key);
         const {data:existing,error:existingError}=await supabase.from("mat_practice_attempts")
           .select("question_key,attempts,wrong_attempts").eq("user_id",user.user_id).in("question_key",keys);
