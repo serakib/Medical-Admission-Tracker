@@ -950,7 +950,15 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     if (!app.authUser || app.authUser.isAnonymous === true) return { success:false, skipped:true };
     await syncIdentity();
     var creds = await credentialsForCurrentUser();
-    return await request(Object.assign({ action:'syncPracticeHistory', entries:Array.isArray(entries)?entries.slice(0,1000):[] },creds));
+    var rows = Array.isArray(entries) ? entries : [];
+    var synced = 0;
+    for (var offset = 0; offset < rows.length; offset += 1000) {
+      var response = await request(Object.assign({
+        action:'syncPracticeHistory',entries:rows.slice(offset,offset+1000)
+      },creds));
+      synced += Number(response && response.synced) || 0;
+    }
+    return {success:true,synced};
   }
   async function requestGuestDeletion() {
     await syncIdentity();
