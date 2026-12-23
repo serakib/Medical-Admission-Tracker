@@ -26,6 +26,8 @@ assert.ok(app.includes('q=>q.year===this.previousSelectedYear&&q.isPreviousYear&
   'The selected Previous Year category must constrain the displayed paper.');
 assert.ok(app.includes('q.year === selectedYear && q.isPreviousYear && (!this.previousCategory || this.getQuestionCategory(q) === this.previousCategory)'),
   'The selected Previous Year category must constrain the quiz question pool.');
+assert.ok(app.includes("(!this.previousCategory || this.getQuestionCategory(q)===this.previousCategory)"),
+  'The timed Previous Year exam must exclude other admission categories from the selected year.');
 assert.ok(app.includes('renderQuestionBankCategoryPicker()'), 'Question Bank must use a category-first picker.');
 assert.ok(app.includes('updateQuestionBankFilters()'), 'Question Bank filters must be rebuilt for the selected admission category.');
 assert.ok(app.includes('const categoryQuestions=this.getAccessibleQuestionBank().filter'), 'Subject and year filters must use only the selected category and logged-out access set.');
