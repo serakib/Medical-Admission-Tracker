@@ -42,10 +42,9 @@
   function normalizeFriendRequestList(requests, direction) {
     return (Array.isArray(requests) ? requests : []).map(request => normalizeFriendRequest(request, direction));
   }
-  const guestToken = () => {
-    try { return String(localStorage.getItem('med_sheet_guest_token_v1') || '').trim(); }
-    catch (_) { return ''; }
-  };
+  // Guest Mode is disabled in production. Legacy Guest tokens remain stored for
+  // recoverability but are never treated as a live identity by this feature.
+  const guestToken = () => '';
   const userId = () => {
     if (typeof app.getLocalIdentityKey === 'function') {
       const identity = String(app.getLocalIdentityKey() || '');
@@ -53,10 +52,6 @@
     }
     if (app.authUser?.uid) return String(app.authUser.uid);
     try {
-      const token = String(localStorage.getItem('med_sheet_guest_token_v1') || '').trim();
-      const expired = !!localStorage.getItem('med_guest_session_expired_v1');
-      const guestId = String(localStorage.getItem('med_sheet_guest_id_v1') || '').trim();
-      if (token && guestId && !expired) return guestId;
     } catch (_) {}
     return '';
   };
@@ -523,7 +518,7 @@
     // Friend list and all request actions belong only in the Friends tab.
     panel.classList.toggle('hidden', !isFriendsTab);
     if (!canManageFriends()) {
-      list.innerHTML = '<div class="mat-profile-empty">Guest session এখনও প্রস্তুত হয়নি। পেজ refresh করুন; guest account থেকেও friend request পাঠানো যাবে।</div>';
+      list.innerHTML = '<div class="mat-profile-empty">Friend requests দেখতে ও পাঠাতে Registered account দিয়ে Login করুন।</div>';
       return;
     }
     if (lastFriendError) {
@@ -593,7 +588,7 @@
       return;
     }
     if (!canManageFriends()) {
-      host.innerHTML = '<button type="button" data-student-friend-action="login"><i class="fa-solid fa-user-plus ml-1" aria-hidden="true"></i> Start Guest Session to Add Friend</button>';
+      host.innerHTML = '<button type="button" data-student-friend-action="login"><i class="fa-solid fa-user-plus ml-1" aria-hidden="true"></i> Login to Add Friend</button>';
       return;
     }
     if (pendingFriendActions.get(targetId) === 'add') {
@@ -1260,7 +1255,7 @@
           if (canManageFriends() && activePublicProfile) {
             await loadConnections(true);
             renderRelationshipActions(activePublicProfile);
-            setStatus('Guest session ready. Send your friend request now.', false);
+            setStatus('Registered account verified. You can send your friend request now.', false);
           } else if (typeof app.openAccountAuth === 'function') {
             app.openAccountAuth('login');
           }
