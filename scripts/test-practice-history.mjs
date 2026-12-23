@@ -11,10 +11,18 @@ class MockElement {
     this.dataset = {};
     this.className = '';
     this.innerHTML = '';
+    this.filterButtons = [];
     this.classList = { add() {}, remove() {}, toggle() {}, contains() { return false; } };
   }
   insertAdjacentElement(_position, element) { activeElements.set(element.id, element); }
-  querySelectorAll() { return []; }
+  querySelectorAll(selector) {
+    if (selector !== '[data-practice-history-filter]') return [];
+    this.filterButtons = ['attempts', 'wrong', 'reviewed'].map(value => {
+      const button = { dataset: { practiceHistoryFilter: value }, addEventListener(_event, handler) { this.onClick = handler; } };
+      return button;
+    });
+    return this.filterButtons;
+  }
   querySelector(selector) {
     return selector === '#practice-history-clear' ? { addEventListener() {} } : null;
   }
@@ -86,6 +94,11 @@ const question = {
   assert.equal(row.wrongAttempts, 3, 'Three wrong attempts must remain after a later correct answer.');
   assert.match(elements.get('practice-attempt-history').innerHTML, /3 wrong attempts/,
     'Wrong filter must continue showing a question with previous wrong attempts.');
+  const panel = elements.get('practice-attempt-history');
+  assert.match(panel.innerHTML, /Attempts \(4\)/, 'Attempts tab must show the total number of recorded answers.');
+  assert.match(panel.innerHTML, /Wrong Attempts \(1\)/, 'Wrong Attempts tab must count questions with at least one wrong answer.');
+  panel.filterButtons.find(button => button.dataset.practiceHistoryFilter === 'attempts').onClick();
+  assert.match(panel.innerHTML, /4 total attempts · 3 wrong/, 'Attempts tab must display every attempted question and its cumulative attempt counts.');
 }
 
 // Backfill saved local/server exam snapshots, accept correctAnswer letter keys,
