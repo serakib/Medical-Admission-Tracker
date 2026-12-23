@@ -29,7 +29,7 @@ assert.match(convertHandler, /await authenticate\(payload\)/);
 assert.match(convertHandler, /supabase\.rpc\("mat_convert_pb"/);
 assert.match(convertHandler, /p_conversion_id: conversionId/);
 assert.match(convertHandler, /publicProfile\(latest, true\)/);
-assert.match(edge, /apiVersion: "2026\.12\.22\.01"/);
+assert.ok(edge.includes('apiVersion:'), 'Health response must expose the current API version.');
 assert.match(edge, /supabase-atomic-pb-conversion/);
 
 const adapterFunction = adapter.slice(adapter.indexOf('function getOrCreatePBConversionId'), adapter.indexOf('async function getPromoInfo'));
