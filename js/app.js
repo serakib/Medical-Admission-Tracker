@@ -3170,7 +3170,10 @@ class MedicalExamApp {
         const adminBadge=document.getElementById('profile-admin-badge');
         if(adminBadge) adminBadge.classList.toggle('hidden',!(this.authUser&&this.profile?.isAdmin===true));
         set('profile-email',this.authUser?(this.profile?.email||this.authUser.email||'Signed in'):(hasGuestServerSession?'Guest account · server-side profile active':'Sign in to manage and sync your profile'));
-        set('profile-seen-count',metric(practiced.size)); set('profile-attempt-count',metric(attempts)); set('profile-best-score',metric(best.toFixed(2))); set('profile-accuracy',metric(accuracyText));
+        const canonicalPracticed = hasServerIdentity && Number.isFinite(Number(this.profile?.questionsPracticed))
+            ? Math.max(0,Number(this.profile.questionsPracticed)) : practiced.size;
+        set('profile-seen-count',metric(canonicalPracticed)); set('profile-attempt-count',metric(attempts)); set('profile-best-score',metric(best.toFixed(2))); set('profile-accuracy',metric(accuracyText));
+        set('profile-live-rank',this.profile?.rank || '—'); set('profile-best-rank',this.profile?.highestRank || this.profile?.rank || '—');
         set('profile-highest-weekly-rp',metric(Math.max(0,Number(this.profile?.highestWeeklyRP)||0).toLocaleString()));
         set('profile-weekly-rp',metric(Math.max(0,Number(this.profile?.weeklyRP ?? this.profile?.weeklyRankPoints)||0).toLocaleString()));
         set('profile-lifetime-rp',metric(Math.max(0,Number(this.profile?.totalRP ?? this.profile?.TotalRP ?? this.profile?.lifetimeRP ?? this.profile?.LifetimeRP)||0).toLocaleString()));
