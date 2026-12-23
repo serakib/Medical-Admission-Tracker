@@ -1518,6 +1518,7 @@
         totalRP: profile.totalRP != null ? Number(profile.totalRP) : profile.TotalRP != null ? Number(profile.TotalRP) : profile.lifetimeRP != null ? Number(profile.lifetimeRP) : (row.totalRP ?? row.TotalRP ?? row.lifetimeRP ?? row.LifetimeRP),
         level: profile.level != null ? Number(profile.level) : row.level,
         weeklyRP: Number(liveProgress?.user?.weeklyRP ?? profile.weeklyRP ?? row.weeklyRP ?? 0) || 0,
+        weeklyRankPoints: Number(liveProgress?.user?.weeklyRP ?? profile.weeklyRP ?? row.weeklyRankPoints ?? row.weeklyRP ?? 0) || 0,
         monthlyRP: Number(liveProgress?.user?.monthlyRP ?? profile.monthlyRP ?? row.monthlyRP ?? 0) || 0,
         highestWeeklyRP: Number(liveProgress?.user?.highestWeeklyRP ?? profile.highestWeeklyRP ?? row.highestWeeklyRP ?? 0) || 0,
         highestMonthlyRP: Number(liveProgress?.user?.highestMonthlyRP ?? profile.highestMonthlyRP ?? row.highestMonthlyRP ?? 0) || 0,
