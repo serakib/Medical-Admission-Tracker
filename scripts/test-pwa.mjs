@@ -238,6 +238,9 @@ assert.match(globalLeague, /Keep the skeleton visible while the latest server re
 assert.match(globalLeague, /Latest leaderboard data আসতে সময় লাগছে/);
 assert.match(globalLeague, /Leaderboard request timed out after 15 seconds/);
 assert.match(globalLeague, /Medical leaderboard data could not be verified/);
+assert.match(globalLeague, /var credentials = await credentialsForCurrentUser\(\);[\s\S]*?payload = Object\.assign\(\{\}, payload, credentials\);[\s\S]*?request\(payload, \{ method: 'POST' \}\)/, 'Background leaderboard refresh must include the authenticated Firebase ID token in a POST body.');
+assert.match(globalLeague, /var leaderboardCredentials = await credentialsForCurrentUser\(\);[\s\S]*?leaderboardPayload = Object\.assign\(\{\}, leaderboardPayload, leaderboardCredentials\);[\s\S]*?leaderboardRequestOptions = \{ method: 'POST' \}/, 'Monthly, Weekly and Friends leaderboard requests must send the active Firebase ID token.');
+
 assert.doesNotMatch(globalLeague, /Saved data দেখানো হচ্ছে/);
 assert.match(html, /data-loader-section="dashboard"/);
 assert.match(html, /data-loader-section="leaderboard"/);
