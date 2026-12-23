@@ -258,7 +258,7 @@ function dhakaWeekKey(value: Date) {
   return date.toISOString().slice(0,10);
 }
 async function accountProgressSnapshot(userId: string, latest: Record<string, any>) {
-  const [{data:attempts,error:attemptError},{data:ledger,error:ledgerError},{data:rankEvents,error:rankError}] = await Promise.all([
+  const [{data:attempts,error:attemptError},{data:ledger,error:ledgerError},{data:rankEvents,error:rankError},{data:practiceRows,error:practiceError}] = await Promise.all([
     supabase.from("mat_exam_attempts")
       .select("attempt_id,exam_mode,subject,exam_year,time_used_seconds,total_questions,correct,wrong,score,question_ids,submitted_at")
       .eq("user_id",userId).order("submitted_at",{ascending:false}).limit(5000),
@@ -267,14 +267,17 @@ async function accountProgressSnapshot(userId: string, latest: Record<string, an
       .eq("user_id",userId).order("created_at",{ascending:false}).limit(10000),
     supabase.from("mat_rank_history")
       .select("rank_before,rank_after,created_at")
-      .eq("user_id",userId).order("created_at",{ascending:false}).limit(5000)
+      .eq("user_id",userId).order("created_at",{ascending:false}).limit(5000),
+    supabase.from("mat_practice_attempts").select("question_key,question_id,subject,attempts,wrong_attempts")
+      .eq("user_id",userId).limit(10000)
   ]);
   if (attemptError) throw attemptError;
   if (ledgerError) throw ledgerError;
   if (rankError) throw rankError;
+  if (practiceError) throw practiceError;
 
   const attemptRows = attempts || [];
-  const uniqueQuestions = new Set<string>();
+  const uniqueQuestions = new Set<string>((practiceRows||[]).map((row:any)=>String(row.question_key||"")).filter(Boolean));
   let correct = 0, wrong = 0, bestScore = 0;
   const rows = attemptRows.map((a:any) => {
     const ids = Array.isArray(a.question_ids) ? a.question_ids : [];
@@ -326,7 +329,7 @@ async function accountProgressSnapshot(userId: string, latest: Record<string, an
     ...publicProfile(latest),
     weeklyRP,weeklyRankPoints:weeklyRP,monthlyRP,
     highestWeeklyRP,highestMonthlyRP,highestRank,
-    questionsPracticed:uniqueQuestions.size,
+    questionsPracticed:Math.max(uniqueQuestions.size,uniqueQuestions.size),
     quizzes:attemptRows.length,totalAttempts:attemptRows.length,
     accuracy,bestScore
   };
@@ -1150,13 +1153,47 @@ Deno.serve(async (request: Request) => {
       return json({ success:true, events:data || [] }, 200, origin);
     }
 
-    if (["profile","getProfile","progress","getProgress","updateProfile","saveProfile","submitExam","recordExam","gameEnd","getAccountSettings","saveAccountSettings","setGoldNameVisibility","syncStreak"].includes(action)) {
+    if (["profile","getProfile","progress","getProgress","updateProfile","saveProfile","submitExam","recordExam","gameEnd","getAccountSettings","saveAccountSettings","setGoldNameVisibility","syncStreak","syncPracticeHistory"].includes(action)) {
       const user = await authenticate(payload);
       if (action === "profile" || action === "getProfile") {
         const { data: latest, error } = await supabase.from("mat_students").select("*").eq("user_id",user.user_id).single();
         if (error) throw error;
         const snapshot = await accountProgressSnapshot(user.user_id,latest);
         return json({ success:true,user:snapshot.user },200,origin);
+      }
+      if (action === "syncPracticeHistory") {
+        const incoming = Array.isArray(payload.entries) ? payload.entries.slice(0,1000) : [];
+        if (!incoming.length) return json({success:true,synced:0},200,origin);
+        const normalized = incoming.map((entry:any) => {
+          const key = String(entry.key||entry.questionKey||"").trim().slice(0,500);
+          if (!key) return null;
+          const updatedAtMs = Number(entry.updatedAt)||Date.now();
+          return {
+            user_id:user.user_id,question_key:key,
+            question_id:entry.questionId==null?null:String(entry.questionId).slice(0,200),
+            subject:String(entry.subject||"Medical").slice(0,80),
+            attempts:Math.max(0,Math.floor(Number(entry.attempts)||0)),
+            wrong_attempts:Math.max(0,Math.floor(Number(entry.wrongAttempts)||0)),
+            last_attempted_at:new Date(updatedAtMs).toISOString(),
+            updated_at:new Date().toISOString()
+          };
+        }).filter(Boolean);
+        const keys=normalized.map((entry:any)=>entry.question_key);
+        const {data:existing,error:existingError}=await supabase.from("mat_practice_attempts")
+          .select("question_key,attempts,wrong_attempts").eq("user_id",user.user_id).in("question_key",keys);
+        if(existingError) throw existingError;
+        const byKey=new Map((existing||[]).map((entry:any)=>[String(entry.question_key),entry]));
+        const merged=normalized.map((entry:any)=>{
+          const prior:any=byKey.get(entry.question_key)||{};
+          return {...entry,
+            attempts:Math.max(entry.attempts,Number(prior.attempts)||0),
+            wrong_attempts:Math.max(entry.wrong_attempts,Number(prior.wrong_attempts)||0)
+          };
+        });
+        const {error:writeError}=await supabase.from("mat_practice_attempts")
+          .upsert(merged,{onConflict:"user_id,question_key"});
+        if(writeError) throw writeError;
+        return json({success:true,synced:merged.length},200,origin);
       }
       if (action === "getAccountSettings") {
         return json({success:true,settings:user.account_settings || {}},200,origin);
