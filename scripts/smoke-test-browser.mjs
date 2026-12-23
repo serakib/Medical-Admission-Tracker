@@ -163,6 +163,29 @@ try {
 
   await assertPublicEntry('/', 'Main app entry');
 
+  // Deep Preparation routes must load the root app assets from the deployment base
+  // and reveal their requested section instead of leaving every view hidden.
+  const preparationResponse = await page.goto(localOrigin + '/preparation/medical-information/', {
+    waitUntil: 'domcontentloaded',
+    timeout: 15000
+  });
+  assert.ok(preparationResponse?.ok(),
+    'Admission & HSC Info deep route must return HTTP ' + (preparationResponse?.status() ?? 'no response'));
+  await page.waitForFunction(
+    () => Boolean(window.app && window.app.authStateResolved && window.app.questionsLoaded),
+    undefined,
+    { timeout: 30000 }
+  );
+  await page.locator('#view-medical-hsc-info').waitFor({ state: 'visible', timeout: 10000 });
+  assert.equal(new URL(page.url()).pathname, '/preparation/medical-information/',
+    'Admission & HSC Info must remain on its requested deep route.');
+  assert.match(await page.locator('#view-medical-hsc-info').innerText(),
+    /Admission & HSC Information/,
+    'Admission & HSC Info content must render on its deep route.');
+  assert.equal(await page.locator('#view-medical-hsc-info').getAttribute('aria-hidden'), 'false',
+    'Admission & HSC Info must be exposed as the active view.');
+  console.log('Admission & HSC Info deep route rendered its content successfully.');
+
   await page.evaluate(() => window.app.openQuestionBank());
   await page.waitForFunction(() => {
     const picker = document.getElementById('question-bank-category-picker');
