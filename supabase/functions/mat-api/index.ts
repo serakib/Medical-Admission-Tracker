@@ -280,7 +280,7 @@ function dhakaDateKey(value: Date) {
 function dhakaWeekKey(value: Date) {
   const key = dhakaDateKey(value);
   const date = new Date(key+"T12:00:00Z");
-  const day = (date.getUTCDay()+6)%7;
+  const day = (date.getUTCDay()+1)%7;
   date.setUTCDate(date.getUTCDate()-day);
   return date.toISOString().slice(0,10);
 }
@@ -304,11 +304,11 @@ async function accountProgressSnapshot(userId: string, latest: Record<string, an
   if (practiceError) throw practiceError;
 
   const attemptRows = attempts || [];
-  const uniqueQuestions = new Set<string>((practiceRows||[]).map((row:any)=>String(row.question_key||"")).filter(Boolean));
+  const uniqueQuestions = new Set<string>((practiceRows||[]).map((row:any)=>String(row.question_id||row.question_key||"").trim()).filter(Boolean));
   let correct = 0, wrong = 0, bestScore = 0;
   const rows = attemptRows.map((a:any) => {
     const ids = Array.isArray(a.question_ids) ? a.question_ids : [];
-    ids.forEach((id:any) => { if (id !== null && id !== undefined && String(id).trim()) uniqueQuestions.add(String(id)); });
+    ids.forEach((id:any) => { if (id !== null && id !== undefined && String(id).trim()) uniqueQuestions.add(String(id).trim()); });
     correct += Math.max(0,Number(a.correct)||0);
     wrong += Math.max(0,Number(a.wrong)||0);
     bestScore = Math.max(bestScore,Number(a.score)||0);
@@ -335,7 +335,7 @@ async function accountProgressSnapshot(userId: string, latest: Record<string, an
     const at = new Date(event.created_at);
     const week = dhakaWeekKey(at);
     const month = dhakaDateKey(at).slice(0,7);
-    const delta = Number(event.rp_delta)||0;
+    const delta = Math.max(0,Number(event.total_rp_delta ?? event.rp_delta)||0);
     weeklyTotals.set(week,(weeklyTotals.get(week)||0)+delta);
     monthlyTotals.set(month,(monthlyTotals.get(month)||0)+delta);
     if (week === currentWeek) weeklyRP += delta;
