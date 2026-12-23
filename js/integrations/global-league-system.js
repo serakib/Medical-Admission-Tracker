@@ -146,7 +146,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     return safeText(profile.name || profile.displayName ||
       (app.authUser && app.authUser.displayName) ||
       (app.authUser && app.authUser.email ? app.authUser.email.split('@')[0] : '') ||
-      (currentProfile && currentProfile.name) || 'Visitor', 80);
+      (currentProfile && currentProfile.name) || 'Student', 80);
   }
   function profileCollege() { return safeText((app.profile && app.profile.college) || (currentProfile && currentProfile.college) || '', 120); }
   function profileBatch() {
@@ -263,7 +263,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     var list = getSavedGuestAccounts().filter(function (item) { return item.token !== token; });
     list.unshift({
       token: token, userId: id,
-      name: safeText(profile.name || profile.displayName || 'Guest Student', 80),
+      name: safeText(profile.name || profile.displayName || 'Student', 80),
       college: safeText(profile.college || '', 120),
       batch: safeText(profile.batch || '', 40),
       savedAt: Date.now()
@@ -272,10 +272,10 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     return true;
   }
   async function restoreSavedGuestAccount(index) {
-    if (!GUEST_MODE_ENABLED) throw new Error('Guest Mode is unavailable. Please sign in with a Registered Account.');
+    if (!GUEST_MODE_ENABLED) throw new Error('Please sign in with your registered account.');
     var list = getSavedGuestAccounts();
     var item = list[Math.max(0, Number(index) || 0)];
-    if (!item) throw new Error('আগের Guest account পাওয়া যায়নি।');
+    if (!item) throw new Error('সংরক্ষিত account পাওয়া যায়নি।');
     var response;
     try {
       response = await request({ action: 'createGuest', guestToken: item.token });
@@ -283,11 +283,11 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
       var message = String(error && error.message || error || '');
       if (/guest session.*no longer available|guest session.*unavailable|guest.*deleted|guest.*expired|no longer exists/i.test(message)) {
         saveGuestVault(list.filter(function (entry) { return entry.token !== item.token; }));
-        throw new Error('এই Guest account-এর validity শেষ হয়েছে বা account delete হয়েছে। নতুন Guest account তৈরি করতে পারেন।');
+        throw new Error('এই account আর ব্যবহার করা যাচ্ছে না। Registered Account দিয়ে sign in করুন।');
       }
       throw error;
     }
-    if (!response.guestToken || !response.user) throw new Error('Guest account restore করা যায়নি।');
+    if (!response.guestToken || !response.user) throw new Error('Account restore করা যায়নি।');
     // The Guest the student just selected becomes the most recently used one.
     list.splice(Math.max(0, Number(index) || 0), 1);
     list.unshift(Object.assign({}, item, { savedAt: Date.now() }));
@@ -307,7 +307,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
   }
   function logoutGuestAccount() {
     if (!getGuestToken() || String((currentProfile || app.profile || {}).accountType || '').toUpperCase() !== 'GUEST') {
-      throw new Error('Active Guest account পাওয়া যায়নি।');
+      throw new Error('Active account পাওয়া যায়নি।');
     }
     rememberActiveGuest();
     try {
@@ -489,7 +489,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
       ? safeText(profile.avatar || '', 20000) : '';
     profile.uid = user.uid || user.userId || user.playerId || profile.uid || '';
     profile.userId = user.userId || user.uid || '';
-    profile.name = safeText(user.name || user.username || profile.name || 'Guest Student', 80);
+    profile.name = safeText(user.name || user.username || profile.name || 'Student', 80);
     profile.displayName = profile.name;
     profile.email = user.email || profile.email || (app.authUser && app.authUser.email) || '';
     profile.college = safeText(user.college != null ? user.college : profile.college, 120);
@@ -687,8 +687,8 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     setText('profile-lifetime-rp', profile.totalRP.toLocaleString());
     setText('profile-monthly-rp', profile.monthlyRP.toLocaleString());
     setText('profile-highest-monthly-rp', profile.highestMonthlyRP.toLocaleString());
-    setText('account-profile-email', app.authUser ? (profile.email || 'Registered account') : 'Guest account · Device session');
-    setText('account-profile-status', app.authUser ? 'Registered account' : 'Guest account');
+    setText('account-profile-email', app.authUser ? (profile.email || 'Registered account') : 'Sign in to manage and sync your profile');
+    setText('account-profile-status', app.authUser ? 'Registered account' : 'Not signed in');
     var form = document.getElementById('medical-profile-form');
     if (form) {
       setInput('medical-profile-name', profile.name);
@@ -832,9 +832,9 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     app.profile = null;
   }
   async function createNewGuestAccount(fields) {
-    if (!GUEST_MODE_ENABLED) throw new Error('Guest Mode is unavailable. Please sign in with a Registered Account.');
+    if (!GUEST_MODE_ENABLED) throw new Error('Please sign in with your registered account.');
     fields = fields || {};
-    var name = safeText(fields.name || 'Guest Student', 80) || 'Guest Student';
+    var name = safeText(fields.name || 'Student', 80) || 'Student';
     var college = safeText(fields.college || '', 120);
     var batch = safeText(fields.batch || '', 40);
     var response = await request({ action: 'createGuest', name: name, college: college, batch: batch });
@@ -855,7 +855,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
   async function ensureGuest() {
     if (!GUEST_MODE_ENABLED) return null;
     var savedToken = getGuestToken();
-    if (!savedToken) return createNewGuestAccount({ name: 'Guest Student' });
+    if (!savedToken) return createNewGuestAccount({ name: 'Student' });
     var response;
     try {
       response = await request({ action: 'createGuest', guestToken: savedToken });
@@ -868,12 +868,12 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
       var previousProfile = app.profile || currentProfile || {};
       var expiredInfo = {
         userId: oldGuestId || String(previousProfile.userId || previousProfile.uid || ''),
-        name: safeText(previousProfile.name || previousProfile.displayName || 'Guest Student', 80),
+        name: safeText(previousProfile.name || previousProfile.displayName || 'Student', 80),
         college: safeText(previousProfile.college || '', 120),
         detectedAt: new Date().toISOString()
       };
       try { localStorage.setItem(GUEST_EXPIRED_KEY, JSON.stringify(expiredInfo)); } catch (_) {}
-      return createNewGuestAccount({ name: 'Guest Student' });
+      return createNewGuestAccount({ name: 'Student' });
     }
     if (!response.guestToken) throw new Error('Guest API returned no guest token.');
     try {
