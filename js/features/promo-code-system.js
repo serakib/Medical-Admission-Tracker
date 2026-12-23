@@ -35,9 +35,17 @@ async function credentials(action){
  // Reuse the app's existing Firebase v11 modular auth session.
  // Do not call firebase.auth(): the site does not initialize the compat default app.
  const app=window.app;
- const user=(app&&(app.authUser||(app.auth&&app.auth.currentUser)))||window.__matFirebaseAuthUser||null;
- if(user&&typeof user.getIdToken==='function'){
+ // app.authUser may briefly hold the app's profile wrapper during auth bootstrap.
+ // Select the first actual Firebase User rather than stopping at a truthy non-user.
+ const candidates=[
+  app&&app.authUser,
+  app&&app.auth&&app.auth.currentUser,
+  window.__matFirebaseAuthUser
+ ];
+ const user=candidates.find(candidate=>candidate&&typeof candidate.getIdToken==='function');
+ if(user){
   const idToken=await user.getIdToken();
+  if(!idToken)throw new Error('Firebase login পাওয়া গেছে, কিন্তু ID token তৈরি হয়নি। আবার sign in করুন।');
   return {idToken};
  }
  // Public promo information is read-only and remains visible to visitors.
@@ -676,6 +684,13 @@ async function refresh(){
  if(refreshInFlight){refreshPending=true;return;}
  refreshInFlight=true;
  try{
+  // The Promo/Admin bootstrap can run before the first profile sync completes.
+  // Register/refresh the already authenticated identity before asking the server
+  // whether this account has Admin or Super Admin privileges.
+  if(window.app&&window.app.authUser&&window.MedGlobalLeague&&
+     typeof window.MedGlobalLeague.syncIdentity==='function'){
+   await window.MedGlobalLeague.syncIdentity();
+  }
   const d=await api('getPromoInfo');
   $('mat-promo-public-code').textContent=d.publicCode;
   $('mat-promo-public-meta').textContent=(d.publicType==='weekly'?'Weekly · Saturday only':'Daily · আজ রাত ১২টা পর্যন্ত')+' · '+Number(d.rewardPB||0).toLocaleString()+' PB · Bangladesh Time';
@@ -728,18 +743,26 @@ async function refresh(){
  finally{refreshInFlight=false;if(refreshPending){refreshPending=false;Promise.resolve().then(refresh);}}
 }
 window.addEventListener('student-progress-updated',event=>{const p=event.detail||{};const appProfile=window.app&&window.app.profile||{};const currentId=String(appProfile.userId||appProfile.uid||'');const eventId=String(p.userId||p.uid||p.playerId||'');if(currentId&&eventId===currentId&&p.promoPB!=null&&$('mat-promo-balance'))$('mat-promo-balance').textContent=Number(p.promoPB||0).toLocaleString()+' PB';});
+let promoMounted=false;
 function mount(){
+  // MutationObserver sees the DOM changes made by card()/refresh(). Mount once
+  // so those changes cannot create an endless sequence of duplicate API calls.
+  if(promoMounted||!document.body||!$('sidebar-student-profile-extras')||!$('mat-redemption-center-content'))return;
   card();
+  if(!$('mat-promo-card'))return;
+  promoMounted=true;
   if(adminAccessConfirmed)ensureAdminDashboard();
   // Auth events can fire before this deferred script mounts the promo card.
-  // Run the initial status check after the card exists; later auth events still refresh it.
+  // Run one initial status check; subsequent auth events refresh the same module.
   Promise.resolve().then(refresh).then(result=>{
     if(resolveInitialPromoReady)resolveInitialPromoReady(result);
     window.dispatchEvent(new CustomEvent('mat-promo-initial-ready',{detail:result||{success:false}}));
   });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
-window.addEventListener('mat:firebase-auth-ready',()=>{if($('mat-promo-card'))refresh();});
-window.addEventListener('student-auth-state-resolved',()=>{if($('mat-promo-card'))refresh();});
-new MutationObserver(()=>{if(document.body&&$('sidebar-student-profile-extras'))mount();}).observe(document.documentElement,{childList:true,subtree:true});
+window.addEventListener('mat:firebase-auth-ready',()=>{if(promoMounted)refresh();else mount();});
+window.addEventListener('student-auth-state-resolved',()=>{if(promoMounted)refresh();else mount();});
+new MutationObserver(()=>{
+ if(!promoMounted&&document.body&&$('sidebar-student-profile-extras')&&$('mat-redemption-center-content'))mount();
+}).observe(document.documentElement,{childList:true,subtree:true});
 })();
