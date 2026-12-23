@@ -70,4 +70,16 @@ const guestAuth = edge.slice(edge.indexOf('const guestAdminActions = ['), edge.i
 assert.match(guestAuth, /const superOnly = new Set\([\s\S]*?adminResolveGuestDeletionRequest[\s\S]*?adminExtendGuestDeletion[\s\S]*?adminCancelGuestDeletion[\s\S]*?const actor = await requireAdmin\(payload, superOnly\.has\(action\)\)/);
 
 assert.doesNotMatch(ui, /mat-admin-guest-deletion|Guest Account Deletion|Select Guest account/i, 'The live Admin UI must not expose archived Guest deletion controls.');
+
+// Promo/Admin bootstrap must synchronize a signed-in Firebase identity before
+// checking Admin status, and must only mount once despite DOM mutations.
+assert.match(ui, /await window\.MedGlobalLeague\.syncIdentity\(\);[\s\S]*?const d=await api\('getPromoInfo'\)/,
+  'Promo/Admin bootstrap must sync the registered identity before reading server Admin status.');
+assert.match(ui, /let promoMounted=false;[\s\S]*?if\(promoMounted\|\|!document\.body/,
+  'Promo UI must mount only once and avoid MutationObserver-triggered request loops.');
+assert.match(ui, /candidates\.find\(candidate=>candidate&&typeof candidate\.getIdToken==='function'\)/,
+  'Promo/Admin API must select a real Firebase User from auth candidates.');
+assert.match(edge, /const suppliedIdToken=String\(payload\.idToken\|\|payload\.firebaseIdToken\|\|""\)\.trim\(\);[\s\S]*?if \(suppliedIdToken\) user=await authenticate\(payload\);/,
+  'Invalid authenticated promo requests must not be silently downgraded to public visitors.');
+
 console.log('MAT Admin API regression tests passed: registered Admin controls, verified identity, server-side role checks, and archived Guest controls hidden from the live UI.');
