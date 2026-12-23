@@ -1047,6 +1047,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
         <button data-nav-view="practice" onclick="window.app.openPracticeBrowser();closeAppSidebar()" type="button"><i class="fa-solid fa-bullseye"></i><span>Practice</span></button>
         <button data-nav-view="setup" onclick="window.app.navigateAppRoute('/exams/model-tests/',{action:'model-test'});closeAppSidebar()" type="button"><i class="fa-solid fa-clipboard-check"></i><span>Model Test</span></button>
         <button data-nav-view="previous" onclick="window.app.navigateAppRoute('/exams/previous-year-questions/',{action:'previous'});closeAppSidebar()" type="button"><i class="fa-solid fa-clock-rotate-left"></i><span>Previous Year</span></button>
+        <button data-feature-view="medical-hsc-info" data-nav-view="medical-hsc-info" type="button" aria-controls="view-medical-hsc-info" onclick="window.app.navigatePreparationView('medical-hsc-info');closeAppSidebar()"><i class="fa-solid fa-hospital"></i><span>Admission &amp; HSC Info</span></button>
         <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();window.app.navigateAppRoute('/community/discussions/',{action:'coming-soon',feature:'Discussions'})"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Discussions</span><small>Coming Soon</small></button>
         <button class="mat-mobile-menu-item" type="button" onclick="closeAppSidebar();window.app.navigateAppRoute('/community/refer-earn/',{action:'coming-soon',feature:'Refer &amp; Earn'})"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Refer &amp; Earn</span><small>Coming Soon</small></button>
         <button data-nav-view="leaderboard" class="mat-mobile-menu-item" onclick="window.app.navigateAppRoute('/community/leaderboard/',{action:'leaderboard'});closeAppSidebar()" type="button"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></button>
@@ -1058,7 +1059,7 @@ html[data-theme="light"] .mat-menu-eyebrow{color:#64748b}
         <button data-open-site-feedback type="button" class="mat-mobile-menu-item" onclick="window.app.navigateAppRoute('/more/feedback/',{action:'feedback'})"><i class="fa-solid fa-comment-dots"></i><span>Feedback</span></button>
         <button type="button" class="mat-mobile-menu-item" onclick="closeAppSidebar();window.app.navigateAppRoute('/more/contact/',{action:'contact'})"><i class="fa-solid fa-envelope"></i><span>Contact</span></button>
         <button data-nav-view="syllabus" onclick="window.app.navigatePreparationView('syllabus');closeAppSidebar()" type="button"><i class="fa-solid fa-book-open"></i><span>Syllabus</span></button>
-        <button data-feature-view="medical-hsc-info" data-nav-view="medical-hsc-info" type="button" aria-controls="view-medical-hsc-info" onclick="window.app.navigatePreparationView('medical-hsc-info');closeAppSidebar()"><i class="fa-solid fa-hospital"></i><span>Admission &amp; HSC Info</span></button>
+        
         
       </nav>
       <div class="sidebar-bottom">
