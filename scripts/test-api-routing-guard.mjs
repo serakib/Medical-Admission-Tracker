@@ -23,6 +23,15 @@ assert.ok(adapter.includes('var useSupabaseApi = true;'),
   'All shared adapter actions must route through Supabase.');
 assert.ok(adapter.includes('var requestTimeoutMs = 12000;'),
   'Supabase requests must have a bounded client timeout.');
+const registeredIdentityStart = adapter.indexOf('async function registerUser(fields)');
+const registeredIdentityEnd = adapter.indexOf('async function syncIdentity()', registeredIdentityStart);
+assert.ok(registeredIdentityStart >= 0 && registeredIdentityEnd > registeredIdentityStart,
+  'Registered identity sync must be present.');
+const registeredIdentityBlock = adapter.slice(registeredIdentityStart, registeredIdentityEnd);
+assert.ok(registeredIdentityBlock.includes('idToken: idToken') && !registeredIdentityBlock.includes('guestToken'),
+  'Registered login must not send stale Guest tokens; legacy Guest data remains stored and recoverable.');
+assert.ok(edge.includes('if (suppliedGuestToken)'),
+  'The backend must continue rejecting Guest-token based production access.');
 assert.ok(friends.includes('window.MED_SUPABASE_API_URL'),
   'Friends and public profile actions must use Supabase.');
 assert.ok(friends.includes("friendApi('friendConnections')"),
