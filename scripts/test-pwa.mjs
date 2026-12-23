@@ -494,7 +494,7 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-const currentAppBundleVersion = html.match(/app\\.bundle\\.js\\?v=([^\"'\\s]+)/)?.[1];
+const currentAppBundleVersion = html.match(/app\.bundle\.js\?v=([^"'\s]+)/)?.[1];
 assert.ok(currentAppBundleVersion, 'Main app must use a versioned application bundle.');
 assert.ok(offline.includes('app.bundle.js?v=' + currentAppBundleVersion),
   'Offline app must use the same current application bundle version.');
