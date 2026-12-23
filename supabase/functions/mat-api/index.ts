@@ -709,8 +709,12 @@ Deno.serve(async (request: Request) => {
       if(configError) throw configError;
       if(memberError) throw memberError;
       const configs = new Map((configRows||[]).map((row:any)=>[String(row.config_key),row.config||{}]));
+      // A request carrying a Firebase ID token is an authenticated request.
+      // Never downgrade an invalid/stale signed-in session to a public visitor:
+      // that silently hides Admin status and masks missing profile synchronization.
+      const suppliedIdToken=String(payload.idToken||payload.firebaseIdToken||"").trim();
       let user:any=null;
-      try { user=await authenticate(payload); } catch (_) {}
+      if (suppliedIdToken) user=await authenticate(payload);
       const adminRole = async (candidate:any) => {
         if(!candidate) return "";
         const email=String(candidate.email||"").trim().toLowerCase();
