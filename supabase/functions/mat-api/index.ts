@@ -234,6 +234,105 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
   return out;
 }
 
+const MAT_RANK_ORDER = [
+  "Bronze V","Bronze IV","Bronze III","Bronze II","Bronze I",
+  "Silver V","Silver IV","Silver III","Silver II","Silver I",
+  "Gold V","Gold IV","Gold III","Gold II","Gold I",
+  "Platinum V","Platinum IV","Platinum III","Platinum II","Platinum I",
+  "Emerald V","Emerald IV","Emerald III","Emerald II","Emerald I",
+  "Diamond V","Diamond IV","Diamond III","Diamond II","Diamond I",
+  "Master V","Master IV","Master III","Master II","Master I",
+  "Grandmaster V","Grandmaster IV","Grandmaster III","Grandmaster II","Grandmaster I",
+  "Legend V","Legend IV","Legend III","Legend II","Legend I",
+  "Mythic V","Mythic IV","Mythic III","Mythic II","Mythic I","Immortal"
+];
+
+function dhakaDateKey(value: Date) {
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka"}).format(value);
+}
+function dhakaWeekKey(value: Date) {
+  const key = dhakaDateKey(value);
+  const date = new Date(key+"T12:00:00Z");
+  const day = (date.getUTCDay()+6)%7;
+  date.setUTCDate(date.getUTCDate()-day);
+  return date.toISOString().slice(0,10);
+}
+async function accountProgressSnapshot(userId: string, latest: Record<string, any>) {
+  const [{data:attempts,error:attemptError},{data:ledger,error:ledgerError},{data:rankEvents,error:rankError}] = await Promise.all([
+    supabase.from("mat_exam_attempts")
+      .select("attempt_id,exam_mode,subject,exam_year,time_used_seconds,total_questions,correct,wrong,score,question_ids,submitted_at")
+      .eq("user_id",userId).order("submitted_at",{ascending:false}).limit(5000),
+    supabase.from("mat_reward_ledger")
+      .select("event_type,rp_delta,total_rp_delta,rank_before,rank_after,created_at")
+      .eq("user_id",userId).order("created_at",{ascending:false}).limit(10000),
+    supabase.from("mat_rank_history")
+      .select("rank_before,rank_after,created_at")
+      .eq("user_id",userId).order("created_at",{ascending:false}).limit(5000)
+  ]);
+  if (attemptError) throw attemptError;
+  if (ledgerError) throw ledgerError;
+  if (rankError) throw rankError;
+
+  const attemptRows = attempts || [];
+  const uniqueQuestions = new Set<string>();
+  let correct = 0, wrong = 0, bestScore = 0;
+  const rows = attemptRows.map((a:any) => {
+    const ids = Array.isArray(a.question_ids) ? a.question_ids : [];
+    ids.forEach((id:any) => { if (id !== null && id !== undefined && String(id).trim()) uniqueQuestions.add(String(id)); });
+    correct += Math.max(0,Number(a.correct)||0);
+    wrong += Math.max(0,Number(a.wrong)||0);
+    bestScore = Math.max(bestScore,Number(a.score)||0);
+    const answered = (Number(a.correct)||0)+(Number(a.wrong)||0);
+    return {
+      attemptId:a.attempt_id,
+      date:dhakaDateKey(new Date(a.submitted_at)),
+      mode:a.exam_mode,subject:a.subject,year:a.exam_year||"",
+      score:Number(a.score||0).toFixed(2),total:Number(a.total_questions)||0,
+      accuracy:answered ? ((Number(a.correct)||0)/answered*100).toFixed(1)+"%" : "0.0%",
+      timeUsed:String(Math.floor((Number(a.time_used_seconds)||0)/60)).padStart(2,"0")+":"+String((Number(a.time_used_seconds)||0)%60).padStart(2,"0"),
+      questionIds:ids,correct:Number(a.correct)||0,wrong:Number(a.wrong)||0,submittedAt:a.submitted_at
+    };
+  });
+
+  const now = new Date();
+  const currentWeek = dhakaWeekKey(now);
+  const currentMonth = dhakaDateKey(now).slice(0,7);
+  const weeklyTotals = new Map<string,number>();
+  const monthlyTotals = new Map<string,number>();
+  const rankNames = [String(latest.rank||"")];
+  let weeklyRP = 0, monthlyRP = 0;
+  for (const event of ledger || []) {
+    const at = new Date(event.created_at);
+    const week = dhakaWeekKey(at);
+    const month = dhakaDateKey(at).slice(0,7);
+    const delta = Number(event.rp_delta)||0;
+    weeklyTotals.set(week,(weeklyTotals.get(week)||0)+delta);
+    monthlyTotals.set(month,(monthlyTotals.get(month)||0)+delta);
+    if (week === currentWeek) weeklyRP += delta;
+    if (month === currentMonth) monthlyRP += delta;
+    if (event.rank_before) rankNames.push(String(event.rank_before));
+    if (event.rank_after) rankNames.push(String(event.rank_after));
+  }
+  for (const event of rankEvents || []) {
+    if (event.rank_before) rankNames.push(String(event.rank_before));
+    if (event.rank_after) rankNames.push(String(event.rank_after));
+  }
+  const rankIndexes = rankNames.map(name=>MAT_RANK_ORDER.indexOf(name)).filter(index=>index>=0);
+  const highestRank = rankIndexes.length ? MAT_RANK_ORDER[Math.max(...rankIndexes)] : (latest.rank||"Bronze V");
+  const highestWeeklyRP = Math.max(Number(latest.highest_weekly_rp)||0,...Array.from(weeklyTotals.values()),weeklyRP);
+  const highestMonthlyRP = Math.max(Number(latest.highest_monthly_rp)||0,...Array.from(monthlyTotals.values()),monthlyRP);
+  const accuracy = correct+wrong ? correct/(correct+wrong)*100 : 0;
+  const user = {
+    ...publicProfile(latest),
+    weeklyRP,weeklyRankPoints:weeklyRP,monthlyRP,
+    highestWeeklyRP,highestMonthlyRP,highestRank,
+    questionsPracticed:uniqueQuestions.size,
+    quizzes:attemptRows.length,totalAttempts:attemptRows.length,
+    accuracy,bestScore
+  };
+  return {user,attempts:rows,completedExams:rows.length,source:"Supabase"};
+}
+
 async function connectionSnapshot(userId: string) {
   const [{ data: asA, error: aError }, { data: asB, error: bError }] = await Promise.all([
     supabase.from("mat_friend_connections").select("*").eq("user_a",userId),
@@ -1056,7 +1155,8 @@ Deno.serve(async (request: Request) => {
       if (action === "profile" || action === "getProfile") {
         const { data: latest, error } = await supabase.from("mat_students").select("*").eq("user_id",user.user_id).single();
         if (error) throw error;
-        return json({ success: true, user: publicProfile(latest) }, 200, origin);
+        const snapshot = await accountProgressSnapshot(user.user_id,latest);
+        return json({ success:true,user:snapshot.user },200,origin);
       }
       if (action === "getAccountSettings") {
         return json({success:true,settings:user.account_settings || {}},200,origin);
@@ -1106,20 +1206,10 @@ Deno.serve(async (request: Request) => {
           streakActivityDates:dates,user:publicProfile(saved)},200,origin);
       }
       if (action === "progress" || action === "getProgress") {
-        const [{ data: latest, error: profileError }, { data: attempts, error: attemptsError }] = await Promise.all([
-          supabase.from("mat_students").select("*").eq("user_id",user.user_id).single(),
-          supabase.from("mat_exam_attempts").select("attempt_id,exam_mode,subject,exam_year,time_used_seconds,total_questions,correct,wrong,score,question_ids,submitted_at")
-            .eq("user_id",user.user_id).order("submitted_at",{ascending:false}).limit(500)
-        ]);
-        if (profileError) throw profileError; if (attemptsError) throw attemptsError;
-        const rows = (attempts || []).map((a: any) => ({
-          attemptId:a.attempt_id, date:new Date(a.submitted_at).toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"}),
-          mode:a.exam_mode, subject:a.subject, year:a.exam_year || "", score:Number(a.score || 0).toFixed(2),
-          total:a.total_questions, accuracy:(a.correct+a.wrong ? (a.correct/(a.correct+a.wrong)*100).toFixed(1)+"%" : "0.0%"),
-          timeUsed:String(Math.floor(a.time_used_seconds/60)).padStart(2,"0")+":"+String(a.time_used_seconds%60).padStart(2,"0"),
-          questionIds:Array.isArray(a.question_ids)?a.question_ids:[],correct:a.correct,wrong:a.wrong,submittedAt:a.submitted_at
-        }));
-        return json({ success:true,user:publicProfile(latest),attempts:rows,completedExams:rows.length,source:"Supabase" },200,origin);
+        const {data:latest,error:profileError}=await supabase.from("mat_students").select("*").eq("user_id",user.user_id).single();
+        if(profileError) throw profileError;
+        const snapshot=await accountProgressSnapshot(user.user_id,latest);
+        return json({...snapshot,success:true},200,origin);
       }
       if (action === "updateProfile" || action === "saveProfile") {
         const current = user.public_profile || {};
