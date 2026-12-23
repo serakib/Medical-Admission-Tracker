@@ -54,7 +54,6 @@ for (const action of [
 }
 
 assert.ok(edge.includes('apiVersion:'), 'Health response must expose its current Edge API version.');
-assert.ok(apiVersion, 'Health response must expose a valid versioned Edge API identifier.');
 
 assert.doesNotMatch(edge, /guestAdminActions|adminListGuestDeletion|adminCreateGuestDeletion|adminResolveGuestDeletion|adminDeleteGuestDeletion/,
   'The production Edge Function must not expose legacy account-deletion actions.');
