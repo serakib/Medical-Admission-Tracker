@@ -823,12 +823,12 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     fields = fields || {};
     var idToken = await app.authUser.getIdToken();
     var existing = app.profile || {};
-    var guestToken = '';
-    try { guestToken = String(localStorage.getItem(GUEST_TOKEN_KEY) || '').trim(); } catch (_) {}
+    // Guest Mode is disabled in production. A stale token may remain in this
+    // browser from an older session; never attach it to a Registered login.
+    // Keep the legacy token/vault untouched so recoverable data is not deleted.
     var response = await request({
       action: 'registerUser',
       idToken: idToken,
-      guestToken: guestToken,
       name: safeText(fields.name || existing.name || app.authUser.displayName || '', 80),
       college: safeText(fields.college || existing.college || '', 120),
       batch: safeText(fields.batch || existing.batch || existing.class || '', 40),
