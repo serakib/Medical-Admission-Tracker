@@ -113,9 +113,9 @@ function card(){
  <p id="mat-promo-message" class="text-sm text-gray-600 dark:text-gray-300" aria-live="polite"></p>
  <div class="flex items-center justify-between gap-2 border-t border-gray-100 dark:border-gray-700 pt-3"><span class="text-xs text-gray-500 dark:text-gray-400">Permanent Promo PB Balance</span><strong id="mat-promo-balance" class="text-base text-amber-600">— PB</strong></div>
  <div id="mat-admin-panel" class="hidden border-t border-rose-200 dark:border-rose-900 pt-4 space-y-4">
-  <div><p class="text-xs font-bold uppercase tracking-wider text-rose-600">Restricted access</p><h3 class="text-base font-extrabold text-gray-900 dark:text-white">Promo Code Admin</h3><p class="text-xs text-gray-500 dark:text-gray-400">Global defaults and individual member overrides. Individual values override global values.</p></div>
+  <div><p class="text-xs font-bold uppercase tracking-wider text-rose-600">Restricted access</p><h3 class="text-base font-extrabold text-gray-900 dark:text-white">Promo &amp; Reward Administration</h3><p class="text-xs text-gray-500 dark:text-gray-400">Global defaults and individual member overrides. Individual values override global values.</p></div>
   <details class="rounded-xl border border-amber-300 dark:border-amber-800 p-3">
-   <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 font-extrabold text-sm text-amber-800 dark:text-amber-300"><span><i class="fa-solid fa-crown mr-1" aria-hidden="true"></i> Premium Golden Name Access</span><span class="text-xs font-normal text-gray-500">Expand / Collapse</span></summary>
+   <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 font-extrabold text-sm text-amber-800 dark:text-amber-300"><span><i class="fa-solid fa-crown mr-1" aria-hidden="true"></i> Golden Name Access</span><span class="text-xs font-normal text-gray-500">Expand / Collapse</span></summary>
    <section id="mat-premium-name-access" class="hidden rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/20 p-3 space-y-3 mt-3">
    <div><p class="text-xs text-gray-600 dark:text-gray-300">Admin members get this automatically. Super Admin can manually grant or revoke it for subscribers after subscription payment is confirmed.</p></div>
    <div class="flex flex-col sm:flex-row gap-2"><select id="mat-premium-name-member" class="min-w-0 flex-1 rounded-lg border border-amber-300 dark:border-amber-800 bg-white dark:bg-gray-900 px-3 py-2 text-sm"><option value="">Choose a registered member</option></select><button id="mat-premium-name-grant" type="button" class="rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2 text-sm font-extrabold text-white">Grant Golden Name</button></div>
@@ -123,7 +123,7 @@ function card(){
   </section>
   </details>
   <details class="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
-   <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 font-bold text-sm"><span>Global Promo Settings</span><span class="text-xs font-normal text-gray-500">Expand / Collapse</span></summary>
+   <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 font-bold text-sm"><span>Global Promo Configuration</span><span class="text-xs font-normal text-gray-500">Expand / Collapse</span></summary>
    <form id="mat-promo-global-form" class="rounded-xl border border-gray-200 dark:border-gray-700 p-3 space-y-2 mt-3">
    <label class="block text-xs font-semibold">Global Promo Code<input id="mat-global-code" class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" placeholder="Leave blank to keep Daily/Weekly code"></label>
    <div class="grid grid-cols-2 gap-2"><label class="text-xs font-semibold">PB per redeem<input id="mat-global-reward" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" placeholder="Default"></label><label class="text-xs font-semibold">Redeem limit<input id="mat-global-limit" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" placeholder="Default"></label></div>
@@ -133,7 +133,7 @@ function card(){
   </details>
   <section id="mat-member-overrides" class="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
    <details>
-    <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm">Admin-only Promo Code & Individual Overrides</span><span class="text-xs text-gray-500">Expand / Collapse</span></summary>
+    <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm">Member Promo Overrides</span><span class="text-xs text-gray-500">Expand / Collapse</span></summary>
     <div class="pt-3 space-y-3">
      <p class="text-xs text-gray-500 dark:text-gray-400">Admin select করলে Super Admin তার Admin-only code access, PB reward এবং redemption limit আলাদাভাবে সেট করতে পারবেন। Regular member-এর override-ও এখান থেকে manage হবে।</p>
      <div class="flex justify-end"><button type="button" id="mat-member-add-more" class="rounded-lg border border-rose-300 dark:border-rose-800 px-3 py-2 text-xs font-extrabold text-rose-700 dark:text-rose-300">+ Add More</button></div>
@@ -144,7 +144,7 @@ function card(){
   </section>
   <section id="mat-admin-overrides" class="hidden rounded-xl border border-rose-300 dark:border-rose-900 p-3">
    <details>
-    <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm">Admin Override · Super Admin Only</span><span class="text-xs text-gray-500">Expand / Collapse</span></summary>
+    <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm">Admin-specific Promo Overrides · Super Admin</span><span class="text-xs text-gray-500">Expand / Collapse</span></summary>
     <div class="pt-3 space-y-3">
      <p class="text-xs text-gray-500">প্রতিটি Admin member-এর আলাদা Admin-only code, PB reward ও redemption limit manage করুন। Member Override থেকে আলাদা।</p>
      <div class="flex justify-end"><button type="button" id="mat-admin-override-add-more" class="rounded-lg border border-rose-300 dark:border-rose-800 px-3 py-2 text-xs font-extrabold text-rose-700 dark:text-rose-300">+ Add More</button></div>
@@ -154,11 +154,11 @@ function card(){
    </details>
   </section>
   <details id="mat-admin-members-details" class="rounded-2xl border border-violet-200 dark:border-violet-900 p-3" open>
-   <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 font-bold text-sm"><span>Admin Members</span><span class="text-xs font-normal text-gray-500">Expand / Collapse</span></summary>
+   <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 font-bold text-sm"><span>Admin Team &amp; Access</span><span class="text-xs font-normal text-gray-500">Expand / Collapse</span></summary>
    <div class="pt-3"><div id="mat-admin-members" class="space-y-2 text-sm"></div></div>
   </details>
   <section id="mat-admin-only-code-controls" class="hidden rounded-xl border border-rose-200 dark:border-rose-900 p-3 space-y-3">
-   <div><h4 class="font-bold text-sm">Master Admin-only Promo Code · Super Admin</h4><p class="mt-1 text-xs text-gray-500">সব Admin account-এর shared code ও reward/limit এখানে নিয়ন্ত্রণ করুন। প্রতিটি Admin-এর নিজস্ব override থাকলে সেটি Master setting-কে override করবে।</p></div>
+   <div><h4 class="font-bold text-sm">Shared Admin-only Promo Code · Super Admin</h4><p class="mt-1 text-xs text-gray-500">সব Admin account-এর shared code ও reward/limit এখানে নিয়ন্ত্রণ করুন। প্রতিটি Admin-এর নিজস্ব override থাকলে সেটি Master setting-কে override করবে।</p></div>
    <label class="block text-xs font-semibold">Shared Admin-only Promo Code<input id="mat-admin-fixed-code" class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" autocomplete="off" maxlength="80" placeholder="Enter master promo code"></label>
    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
     <label class="block text-xs font-semibold">PB per redeem<input id="mat-admin-fixed-reward" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" placeholder="Default: 100000"></label>
@@ -239,17 +239,17 @@ function ensureAdminDashboard(){
    <div class="min-h-full">
     <header class="relative border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0"><div class="h-11 w-11 shrink-0 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-shield-halved text-xl"></i></div><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.18em] font-extrabold text-rose-600">Control Center</p><h1 class="text-xl sm:text-2xl font-black truncate">Admin Management</h1></div></div>
+      <div class="flex items-center gap-3 min-w-0"><div class="h-11 w-11 shrink-0 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-shield-halved text-xl"></i></div><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.18em] font-extrabold text-rose-600">ADMINISTRATION</p><h1 class="text-xl sm:text-2xl font-black truncate">Admin Control Center</h1></div></div>
       <button id="mat-admin-dashboard-close" type="button" class="shrink-0 rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-2 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-xmark mr-1"></i> Close</button>
      </div>
     </header>
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
      <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-rose-950 text-white p-5 sm:p-7 shadow-lg">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><p class="text-sm text-rose-200 font-bold">Restricted administrator area</p><h2 class="text-2xl sm:text-3xl font-black mt-1">Welcome to Admin Control Center</h2><p class="text-sm text-slate-300 mt-2 max-w-2xl">Manage administrator access, promo rewards and member-specific settings from one place.</p></div><span class="inline-flex items-center gap-2 self-start rounded-full bg-white/10 border border-white/15 px-3 py-2 text-xs font-bold"><i class="fa-solid fa-lock"></i> Verified Admin</span></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><p class="text-sm text-rose-200 font-bold">Restricted administrator area</p><h2 class="text-2xl sm:text-3xl font-black mt-1">Administration Overview</h2><p class="text-sm text-slate-300 mt-2 max-w-2xl">Manage administrator access, promo rewards and member-specific settings from one place.</p></div><span class="inline-flex items-center gap-2 self-start rounded-full bg-white/10 border border-white/15 px-3 py-2 text-xs font-bold"><i class="fa-solid fa-lock"></i> Verified Admin</span></div>
      </div>
      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"><p class="text-xs font-bold text-slate-500">ACCESS</p><p class="mt-1 text-lg font-black">Admin Members</p><p class="text-xs text-slate-500 mt-1">Manage trusted admin accounts</p></div>
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"><p class="text-xs font-bold text-slate-500">REWARDS</p><p class="mt-1 text-lg font-black">Promo Settings</p><p class="text-xs text-slate-500 mt-1">Global and individual reward rules</p></div>
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"><p class="text-xs font-bold text-slate-500">ACCESS &amp; ROLES</p><p class="mt-1 text-lg font-black">Admin Team</p><p class="text-xs text-slate-500 mt-1">Manage trusted admin accounts</p></div>
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"><p class="text-xs font-bold text-slate-500">PROMO &amp; REWARDS</p><p class="mt-1 text-lg font-black">Promo Configuration</p><p class="text-xs text-slate-500 mt-1">Global and individual reward rules</p></div>
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"><p class="text-xs font-bold text-slate-500">SECURITY</p><p class="mt-1 text-lg font-black">Role Protected</p><p class="text-xs text-slate-500 mt-1">Actions are verified by backend</p></div>
      </div>
      <div id="mat-admin-dashboard-content" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-sm"></div>
@@ -274,7 +274,7 @@ function ensureAdminDashboard(){
   button.id='mat-admin-management-nav';
   button.type='button';
   button.className='w-full flex items-center gap-3 text-left';
-  button.innerHTML='<i class="fa-solid fa-shield-halved"></i><span>Admin Management</span>';
+  button.innerHTML='<i class="fa-solid fa-shield-halved"></i><span>Admin Control Center</span>';
   button.addEventListener('click',()=>{
    // The dashboard opens only while backend-confirmed Admin access is active.
    const d=$('mat-admin-dashboard');
@@ -516,8 +516,8 @@ async function loadAdmin(){
    {id:'mat-premium-name-access',label:'Golden Name',group:'Access & Rewards',keywords:'premium subscriber name access'},
    {id:'mat-promo-global-form',label:'Global Promo',group:'Access & Rewards',keywords:'promo code global reward'},
    {id:'mat-member-overrides',label:'Member Overrides',group:'Access & Rewards',keywords:'member individual promo limit'},
-   {id:'mat-admin-overrides',label:'Admin Override',group:'Admin Team',keywords:'admin individual admin only promo code reward limit'},
-   {id:'mat-admin-members',label:'Admin Members',group:'Admin Team',keywords:'admins roles remove members'},
+   {id:'mat-admin-overrides',label:'Admin Promo Overrides',group:'Admin Team',keywords:'admin individual admin only promo code reward limit'},
+   {id:'mat-admin-members',label:'Admin Team',group:'Admin Team',keywords:'admins roles remove members'},
    {id:'mat-admin-add-form',label:'Add Admin',group:'Admin Team',keywords:'invite add email admin'},
    {id:'mat-admin-unlimited-toggle',label:'Admin Code',group:'Admin Team',keywords:'unlimited admin only code'},
   ];
@@ -595,7 +595,7 @@ async function loadAdmin(){
  }
  const box=$('mat-admin-members');
  box.className='rounded-2xl border border-violet-200 dark:border-violet-900 bg-white dark:bg-gray-900 p-3 sm:p-4 space-y-3';
- box.innerHTML='<div class="flex flex-wrap items-center justify-between gap-2"><div><h4 class="font-bold text-gray-900 dark:text-white">Admin Members</h4><p class="text-xs text-gray-500">Admin access, suspension and membership controls</p></div><span class="rounded-full bg-violet-100 dark:bg-violet-950 px-2.5 py-1 text-xs font-bold text-violet-700 dark:text-violet-300">'+activeAdminMembers.filter(m=>m.role==='ADMIN').length+' Admins</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'+activeAdminMembers.map(m=>{const status=String(m.status||'ACTIVE').toUpperCase(),suspended=status==='SUSPENDED',removed=false,root=m.role==='SUPER_ADMIN';return '<article class="rounded-xl border border-gray-200 dark:border-gray-700 p-3 space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="font-semibold text-sm break-words">'+esc(m.websiteName||m.profile&&m.profile.name||m.email||'Admin member')+'</p><p class="text-xs text-gray-500 mt-0.5 break-all">'+esc(m.email)+'</p><p class="text-xs text-gray-500 mt-0.5">'+(root?'Super Admin':'Admin Member')+'</p></div><span class="shrink-0 rounded-full px-2 py-1 text-[10px] font-bold '+(root?'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300':suspended?'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300':removed?'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300':'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300')+'">'+(root?'SUPER ADMIN':suspended?'SUSPENDED':removed?'REMOVED':'ACTIVE')+'</span></div>'+(suspended&&m.suspendedUntil?'<p class="text-xs text-amber-700 dark:text-amber-300">Access resumes: '+esc(m.suspendedUntil)+'</p>':'')+(!root&&members.canManage&&!removed?'<div class="flex flex-wrap gap-2 pt-1">'+(suspended?'<button data-reactivate="'+esc(m.email)+'" class="rounded-lg border border-emerald-400 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">Reactivate</button>':'<button data-suspend="'+esc(m.email)+'" class="rounded-lg border border-amber-400 px-3 py-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">Suspend Temporarily</button>')+'<button data-remove="'+esc(m.email)+'" class="rounded-lg border border-rose-300 px-3 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300">Remove Admin</button></div>':'')+'<div class="pt-1"><button type="button" data-view-admin-profile="'+esc(m.userId)+'" class="rounded-lg border border-violet-300 px-3 py-1.5 text-xs font-bold text-violet-700 dark:text-violet-300" '+(!m.profile||!m.userId?'disabled':'')+'>View Profile</button></div></article>';}).join('')+'</div>';
+ box.innerHTML='<div class="flex flex-wrap items-center justify-between gap-2"><div><h4 class="font-bold text-gray-900 dark:text-white">Admin Team &amp; Access</h4><p class="text-xs text-gray-500">Admin access, suspension and membership controls</p></div><span class="rounded-full bg-violet-100 dark:bg-violet-950 px-2.5 py-1 text-xs font-bold text-violet-700 dark:text-violet-300">'+activeAdminMembers.filter(m=>m.role==='ADMIN').length+' Admins</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'+activeAdminMembers.map(m=>{const status=String(m.status||'ACTIVE').toUpperCase(),suspended=status==='SUSPENDED',removed=false,root=m.role==='SUPER_ADMIN';return '<article class="rounded-xl border border-gray-200 dark:border-gray-700 p-3 space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="font-semibold text-sm break-words">'+esc(m.websiteName||m.profile&&m.profile.name||m.email||'Admin member')+'</p><p class="text-xs text-gray-500 mt-0.5 break-all">'+esc(m.email)+'</p><p class="text-xs text-gray-500 mt-0.5">'+(root?'Super Admin':'Admin Member')+'</p></div><span class="shrink-0 rounded-full px-2 py-1 text-[10px] font-bold '+(root?'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300':suspended?'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300':removed?'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300':'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300')+'">'+(root?'SUPER ADMIN':suspended?'SUSPENDED':removed?'REMOVED':'ACTIVE')+'</span></div>'+(suspended&&m.suspendedUntil?'<p class="text-xs text-amber-700 dark:text-amber-300">Access resumes: '+esc(m.suspendedUntil)+'</p>':'')+(!root&&members.canManage&&!removed?'<div class="flex flex-wrap gap-2 pt-1">'+(suspended?'<button data-reactivate="'+esc(m.email)+'" class="rounded-lg border border-emerald-400 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">Reactivate</button>':'<button data-suspend="'+esc(m.email)+'" class="rounded-lg border border-amber-400 px-3 py-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">Suspend Temporarily</button>')+'<button data-remove="'+esc(m.email)+'" class="rounded-lg border border-rose-300 px-3 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300">Remove Admin</button></div>':'')+'<div class="pt-1"><button type="button" data-view-admin-profile="'+esc(m.userId)+'" class="rounded-lg border border-violet-300 px-3 py-1.5 text-xs font-bold text-violet-700 dark:text-violet-300" '+(!m.profile||!m.userId?'disabled':'')+'>View Profile</button></div></article>';}).join('')+'</div>';
  $('mat-admin-add-form').classList.toggle('hidden',!members.canManage);
  box.querySelectorAll('[data-view-admin-profile]').forEach(button=>button.onclick=()=>{
   const member=adminMemberRecords.find(item=>String(item.userId||'')===String(button.dataset.viewAdminProfile||''));
