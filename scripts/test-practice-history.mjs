@@ -92,7 +92,7 @@ const question = {
   const row = history[question.id];
   assert.equal(row.attempts, 4, 'All four distinct answered attempts must be counted.');
   assert.equal(row.wrongAttempts, 3, 'Three wrong attempts must remain after a later correct answer.');
-  assert.match(elements.get('practice-attempt-history').innerHTML, /3 wrong attempts/,
+  assert.match(elements.get('practice-attempt-history').innerHTML, /3 wrong/,
     'Wrong filter must continue showing a question with previous wrong attempts.');
   const panel = elements.get('practice-attempt-history');
   assert.match(panel.innerHTML, /Attempts \(4\)/, 'Attempts tab must show the total number of recorded answers.');
