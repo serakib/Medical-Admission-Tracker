@@ -13,8 +13,15 @@
         const response = await fetch(appBase + 'index.html', { cache: 'no-store' });
         if (!response.ok) throw new Error('The application could not be loaded.');
         const appHtml = await response.text();
+        // Deep preparation URLs must resolve the root app's relative CSS, scripts,
+        // images and navigation links against the actual deployment base path.
+        const baseTag = '<base href="' + appBase.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">';
+        const rootedAppHtml = appHtml.replace(/<head(\\s[^>]*)?>/i, function (headTag) {
+          return headTag + '\\n  ' + baseTag;
+        });
+        if (rootedAppHtml === appHtml) throw new Error('The application document has no head element.');
         document.open();
-        document.write(appHtml);
+        document.write(rootedAppHtml);
         document.close();
       } catch (error) {
         document.body.innerHTML = '<main style="font-family:system-ui;padding:2rem"><h1>Preparation is temporarily unavailable</h1><p>Please return to the Medical Admission home page.</p><a href="' + appBase + '">Open Medical Admission Pro</a></main>';
