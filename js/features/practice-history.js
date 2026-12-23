@@ -18,6 +18,30 @@
       try { localStorage.setItem(storageKey(), JSON.stringify(value)); }
       catch (error) { console.warn('[Practice history] Could not save local history:', error); }
     };
+    let practiceSyncPromise = null;
+    let lastPracticeSyncAt = 0;
+    const syncPracticeHistory = () => {
+      const league = window.MedGlobalLeague;
+      if (!app.authUser || app.authUser.isAnonymous === true ||
+          !league || typeof league.syncPracticeHistory !== 'function') return Promise.resolve(false);
+      if (practiceSyncPromise) return practiceSyncPromise;
+      if (Date.now() - lastPracticeSyncAt < 30000) return Promise.resolve(false);
+      const entries = Object.entries(safeRead()).filter(([, entry]) => entry && entry.attempted).map(([key, entry]) => ({
+        key,
+        questionId: entry.question && entry.question.id != null ? String(entry.question.id) : null,
+        subject: entry.subject || (entry.question && entry.question.subject) || 'Medical',
+        attempts: Math.max(0, Number(entry.attempts) || 0),
+        wrongAttempts: Math.max(0, Number(entry.wrongAttempts) || 0),
+        updatedAt: Number(entry.updatedAt) || Date.now()
+      }));
+      if (!entries.length) return Promise.resolve(false);
+      lastPracticeSyncAt = Date.now();
+      practiceSyncPromise = league.syncPracticeHistory(entries).then(() => true).catch(error => {
+        console.warn('[Practice history] Server sync failed; local history is retained.', error);
+        return false;
+      }).finally(() => { practiceSyncPromise = null; });
+      return practiceSyncPromise;
+    };
     // Reconcile the counter with the recent saved exam snapshots as well. This
     // backfills model/random exams completed before this tracker counted all modes.
     const syncSavedExamHistory = () => {
@@ -112,6 +136,7 @@
       const view=document.getElementById('view-practice');if(!view)return;let panel=document.getElementById('practice-attempt-history');
       if(!panel){panel=document.createElement('section');panel.id='practice-attempt-history';panel.className='practice-attempt-history';const host=document.getElementById('enhanced-review-history')||document.getElementById('practice-browser')||view;host.insertAdjacentElement('afterend',panel);}
       syncSavedExamHistory();
+      syncPracticeHistory();
       const attempts=safeRead(),rk='med_review_history_v2_'+accountKey();let reviews={};try{reviews=JSON.parse(localStorage.getItem(rk)||'{}')||{};}catch(_){}
       const map=new Map();Object.values(attempts).filter(e=>e&&e.attempted).forEach(e=>{const r=reviews[e.key]||{};map.set(e.key,{...e,reviewed:!!r.reviewed,wrong:cumulativeWrongAttempts(e)>0||!!(r.wrong===undefined?!e.correct:r.wrong)});});
       Object.values(reviews).filter(e=>e&&(e.reviewed||e.wrong)).forEach(e=>{const p=map.get(e.key)||{};map.set(e.key,{...e,...p,key:e.key,question:p.question||e.question,reviewed:!!e.reviewed,wrong:cumulativeWrongAttempts(p)>0||!!e.wrong});});
@@ -175,6 +200,7 @@
           };
         });
         safeWrite(history);
+        syncPracticeHistory();
         const rk='med_review_history_v2_'+accountKey();let rh={};try{rh=JSON.parse(localStorage.getItem(rk)||'{}')||{};}catch(_){}
         state.questions.forEach((q,i)=>{const ans=state.userAnswers[i];if(ans===null||ans===undefined||ans==='')return;const key=questionKey(q),ci=answerIndexForQuestion(q),p=rh[key]||{key,question:q,reviewed:false,wrong:false};rh[key]={...p,key,question:q,userAnswerIndex:Number(ans),correctAnswerIndex:ci>=0?ci:null,wrong:ci>=0&&Number(ans)!==ci,updatedAt:now};});
         try{localStorage.setItem(rk,JSON.stringify(rh));}catch(_){}renderHistory();
@@ -194,6 +220,7 @@
       return result;
     };
     renderHistory();
+    syncPracticeHistory();
   };
   if (document.readyState === 'complete') ready();
   else window.addEventListener('load', ready, { once: true });
