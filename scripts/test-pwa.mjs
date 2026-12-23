@@ -563,6 +563,8 @@ assert.match(app, /Login \/ Register/,
   'Restricted features must offer the login popup action.');
 assert.match(app, /if \(!this\.isRegisteredAccount\(\)\) return false;/,
   'The app must not load leaderboard data for logged-out visitors.');
+assert.doesNotMatch(matApi, /Guest Mode is permanently unavailable|Guest Mode has been removed from production|suppliedGuestToken|mat_claim_guest_account/,
+  'The production API source must not expose legacy account-mode authentication or claim routes.');
 assert.match(matApi, /Public visitors cannot perform server-side account actions/,
   'Unauthenticated feature API actions must be denied server-side.');
 assert.equal(fs.existsSync(path.join(root, '.github/workflows/restore-guest-mode.yml')), false,
