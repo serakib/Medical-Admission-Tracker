@@ -247,6 +247,33 @@ const MAT_RANK_ORDER = [
   "Mythic V","Mythic IV","Mythic III","Mythic II","Mythic I","Immortal"
 ];
 
+function matRankPromotionCost(index: number) {
+  if (index < 0 || index >= MAT_RANK_ORDER.length-1) return 0;
+  let requirement = 500;
+  for (let step=1;step<=index;step++) requirement = Math.max(5,Math.round((500+requirement*0.2)/5)*5);
+  return requirement;
+}
+function matRankMilestoneCap(index: number) {
+  const safeIndex=Math.max(0,Math.min(MAT_RANK_ORDER.length-1,Math.floor(Number(index)||0)));
+  const tierStart=Math.floor(safeIndex/5)*5;
+  let cap=0;
+  for(let i=tierStart;i<safeIndex;i++) cap+=matRankPromotionCost(i);
+  return cap;
+}
+function matPeriodRankFromRP(periodEarnedRP: number) {
+  let index=0;
+  let rp=Math.max(0,Number(periodEarnedRP)||0);
+  while(index<MAT_RANK_ORDER.length-1) {
+    const tierEnd=Math.min(Math.floor(index/5)*5+5,MAT_RANK_ORDER.length);
+    let required=0;
+    for(let i=0;i<tierEnd;i++) required+=matRankPromotionCost(i);
+    if(required<=0||rp<required) break;
+    index=Math.min(MAT_RANK_ORDER.length-1,Math.floor(index/5)*5+5);
+    rp=matRankMilestoneCap(index);
+  }
+  return MAT_RANK_ORDER[index];
+}
+
 function dhakaDateKey(value: Date) {
   return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka"}).format(value);
 }
@@ -327,7 +354,7 @@ async function accountProgressSnapshot(userId: string, latest: Record<string, an
   const accuracy = correct+wrong ? correct/(correct+wrong)*100 : 0;
   const user = {
     ...publicProfile(latest),
-    weeklyRP,weeklyRankPoints:weeklyRP,monthlyRP,
+    weeklyRP,weeklyRankPoints:weeklyRP,weeklyRank:matPeriodRankFromRP(weeklyRP),monthlyRP,
     highestWeeklyRP,highestMonthlyRP,highestRank,
     questionsPracticed:uniqueQuestions.size,
     quizzes:attemptRows.length,totalAttempts:attemptRows.length,
