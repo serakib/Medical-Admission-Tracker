@@ -16,12 +16,14 @@ assert.equal(calculateAggregateAccuracy([{ accuracy: '51.4%' }, { accuracy: '51.
   'Legacy local snapshots without answer counts must retain the prior fallback.');
 
 const root = new URL('../', import.meta.url);
-const [backend, globalLeague, profileUi, app, driveBridge] = await Promise.all([
+const [backend, globalLeague, profileUi, app, driveBridge, edgeBackend, periodMigration] = await Promise.all([
   readFile(new URL('apps-script/Medical_Admission_Tracker_Backend.gs', root), 'utf8'),
   readFile(new URL('js/integrations/global-league-system.js', root), 'utf8'),
   readFile(new URL('js/integrations/leaderboard-experience.js', root), 'utf8'),
   readFile(new URL('js/app.js', root), 'utf8'),
-  readFile(new URL('apps-script/Drive_Supabase_Sync.gs', root), 'utf8')
+  readFile(new URL('apps-script/Drive_Supabase_Sync.gs', root), 'utf8'),
+  readFile(new URL('supabase/functions/mat-api/index.ts', root), 'utf8'),
+  readFile(new URL('supabase/migrations/20261223110000_fix_rp_ledger_period_aggregation.sql', root), 'utf8')
 ]);
 
 const ownerProfileStart = backend.indexOf('function matPublicProfile_(r, includeEmail)');
@@ -319,6 +321,20 @@ assert.equal(driveVerifyFixtures.sameTimestamp('2026-12-21T00:00:00+06:00', '202
 
 
 assert.ok(globalLeague.includes('profileMirrorPromise = Promise.resolve(true);'), 'Supabase profile updates must not write a Firestore mirror.');
+assert.ok(applyProfile.includes('user.questionsPracticed != null') && applyProfile.includes('Number(profile.questionsPracticed)||0'),
+  'Partial leaderboard rows must not reset the canonical unique-question count.');
+assert.ok(applyProfile.includes('user.monthlyRP != null || user.monthlyRankPoints != null') && applyProfile.includes('Number(profile.monthlyRP)||0'),
+  'Partial leaderboard rows must not reset current-month RP.');
+assert.ok(applyProfile.includes('Number(profile.highestWeeklyRP)||0') && applyProfile.includes('Number(profile.highestMonthlyRP)||0'),
+  'Partial leaderboard rows must preserve historical period RP records.');
+assert.match(edgeBackend, /Number\(event\.total_rp_delta \?\? event\.rp_delta\)/,
+  'Progress snapshots must use canonical total_rp_delta, not legacy PB-only rp_delta.');
+assert.match(edgeBackend, /row\.question_id\|\|row\.question_key/,
+  'Unique question count must use canonical question IDs and fall back to question keys.');
+assert.match(edgeBackend, /date\.getUTCDay\(\)\+1/,
+  'Progress snapshot weekly boundaries must match the Saturday-start leaderboard period.');
+assert.match(periodMigration, /sum\(greatest\(0,coalesce\(l\.total_rp_delta,l\.rp_delta\)\)\)/,
+  'Weekly and monthly leaderboard totals must ignore legacy RP-only conversion rows.');
 assert.ok(app.includes("action: 'profile'") || app.includes('MedGlobalLeague.getProfile'), 'Profile hydration must prefer the Supabase profile API.');
 const legacySyncStart = app.indexOf('async syncFirebaseStudentProfile(fields = {})');
 const legacySyncEnd = app.indexOf('\n    getDemoLeaderboardRows()', legacySyncStart);
