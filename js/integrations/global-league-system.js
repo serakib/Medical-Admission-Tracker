@@ -567,14 +567,32 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     profile.rank = RANKS.indexOf(user.rank) >= 0 ? user.rank : RANKS[0];
     profile.weeklyRank = RANKS.indexOf(user.weeklyRank) >= 0 ? user.weeklyRank : (RANKS.indexOf(profile.weeklyRank) >= 0 ? profile.weeklyRank : RANKS[0]);
     profile.highestRank = RANKS.indexOf(user.highestRank) >= 0 ? user.highestRank : (RANKS.indexOf(profile.highestRank) >= 0 ? profile.highestRank : profile.rank);
-    profile.questionsPracticed = Math.max(0,Number(user.questionsPracticed)||0);
-    profile.totalAttempts = Math.max(0,Number(user.totalAttempts ?? user.quizzes)||0);
+    // Partial leaderboard/profile rows omit progress metrics. Preserve the last
+    // canonical snapshot instead of replacing those values with false zeroes.
+    profile.questionsPracticed = user.questionsPracticed != null
+      ? Math.max(0,Number(user.questionsPracticed)||0)
+      : Math.max(0,Number(profile.questionsPracticed)||0);
+    profile.totalAttempts = user.totalAttempts != null || user.quizzes != null
+      ? Math.max(0,Number(user.totalAttempts ?? user.quizzes)||0)
+      : Math.max(0,Number(profile.totalAttempts)||0);
     profile.quizzes = profile.totalAttempts;
-    profile.accuracy = Math.max(0,Number(user.accuracy)||0);
-    profile.bestScore = Math.max(0,Number(user.bestScore)||0);
-    profile.monthlyRP = Math.max(0,Number(user.monthlyRP)||0);
-    profile.highestMonthlyRP = Math.max(0,Number(user.highestMonthlyRP)||0,profile.monthlyRP);
-    profile.highestWeeklyRP = Math.max(0,Number(user.highestWeeklyRP)||0,profile.weeklyRP);
+    profile.accuracy = user.accuracy != null
+      ? Math.max(0,Number(user.accuracy)||0)
+      : Math.max(0,Number(profile.accuracy)||0);
+    profile.bestScore = user.bestScore != null
+      ? Math.max(0,Number(user.bestScore)||0)
+      : Math.max(0,Number(profile.bestScore)||0);
+    if (user.monthlyRP != null || user.monthlyRankPoints != null) {
+      profile.monthlyRP = Math.max(0,Number(user.monthlyRP != null ? user.monthlyRP : user.monthlyRankPoints)||0);
+    } else {
+      profile.monthlyRP = Math.max(0,Number(profile.monthlyRP)||0);
+    }
+    profile.highestMonthlyRP = user.highestMonthlyRP != null
+      ? Math.max(0,Number(user.highestMonthlyRP)||0,profile.monthlyRP)
+      : Math.max(0,Number(profile.highestMonthlyRP)||0,profile.monthlyRP);
+    profile.highestWeeklyRP = user.highestWeeklyRP != null
+      ? Math.max(0,Number(user.highestWeeklyRP)||0,profile.weeklyRP)
+      : Math.max(0,Number(profile.highestWeeklyRP)||0,profile.weeklyRP);
     if (user.promoPB != null) profile.promoPB = Math.max(0,Number(user.promoPB)||0);
     profile.includePendingFriends = user.includePendingFriends === true;
     if (user.mobile != null) profile.mobile = safeText(user.mobile,24);
