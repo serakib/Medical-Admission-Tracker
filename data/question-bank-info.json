@@ -1,18 +1,18 @@
 {
-  "totalQuestions": 1887,
+  "totalQuestions": 1886,
   "subjects": {
-    "biology": 570,
+    "biology": 569,
     "chemistry": 435,
     "physics": 364,
     "english": 251,
-    "gk": 174,
-    "mathematics": 46,
+    "gk": 175,
+    "mathematics": 45,
     "accounting": 21,
     "management": 14,
     "bangla": 12
   },
-  "practiceTaggedQuestions": 702,
+  "practiceTaggedQuestions": 701,
   "yearTaggedQuestions": 1139,
   "untaggedYearQuestions": 46,
-  "note": "Counts are calculated from questions.json. Year/source labels are retained from the supplied question records; automated checks validate structure and answer keys, not the historical authenticity of source labels."
+  "note": "Counts are calculated from questions.json. Medical admission practice sets use Biology, Chemistry, Physics, English, and General Knowledge/Aptitude/Human Qualities; automated checks validate structure and answer keys, not historical authenticity of source labels."
 }
