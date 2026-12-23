@@ -79,7 +79,7 @@ assert.match(globalLeague, /function sanitizeRewardErrorMessage\(value\)/,
 assert.match(globalLeague, /var cleanMessage = sanitizeRewardErrorMessage\(reward\.message\)/,
   'Previously saved reward-cache messages must be scrubbed on read.');
 
-assert.match(worker, /shell-v57/,
+assert.match(worker, /shell-v58/,
   'The PWA shell cache must be bumped so previously cached Guest announcement content is discarded.');
 
 assert.equal(manifest.display, 'standalone');
@@ -171,7 +171,7 @@ assert.match(worker, /const isOfflineDocument = requestedUrl\.pathname === new U
 assert.match(worker, /data\/questions\.json/);
 assert.match(worker, /data\/du-ka-questions\.json/);
 assert.match(worker, /du-ka-questions/);
-assert.match(worker, /shell-v57/);
+assert.match(worker, /shell-v58/);
 assert.match(html, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
 assert.match(offline, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
 assert.match(fallback404, /integrated-features\.js\?v=public-mode-50q-20261222-1/);
@@ -378,7 +378,7 @@ assert.ok(loginPage.includes('setPersistence(auth, browserLocalPersistence)') &&
   registerPage.includes('setPersistence(auth, browserLocalPersistence)'),
   'Both auth pages must explicitly use Firebase LOCAL persistence.');
 
-assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v57'/,
+assert.match(worker, /const SHELL_CACHE = CACHE_PREFIX \+ 'shell-v58'/,
   'The Preparation URL history fix must activate a fresh shell cache for existing PWA installs.');
 assert.ok(app.includes("this.setPreparationRoute(route, 'question-bank', item.id)"),
   'Selecting a Question Bank category must update the URL to its matching Preparation route.');
@@ -440,7 +440,7 @@ assert.ok(html.includes("menuPaths={exams:'/exams/',community:'/community/',more
   'Opening the Exams, Community or More dropdown must update its own section URL without a reload.');
 assert.ok(html.includes("initialMenuPaths={'/exams/':'exams','/community/':'community','/more/':'more'}"),
   'Direct section URLs must reopen the matching desktop dropdown.');
-assert.match(worker, /shell-v57/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
+assert.match(worker, /shell-v58/, 'Top-level and nested section URLs must be available in a fresh PWA shell cache.');
 assert.ok(app.includes("'/community/notifications'"), 'Community notifications must retain a direct route.');
 assert.match(app, /history\.pushState\(\{[\s\S]*matPreparationRoute: true/,
   'App route changes must create browser history entries.');
@@ -454,7 +454,7 @@ assert.match(html, /window\.history\.pushState[\s\S]*matHeaderMenu/,
   'Top-level menu clicks must create browser history entries so Back restores the previous URL.');
 assert.match(html, /window\.addEventListener\('popstate'/,
   'Top-level menus must restore or close when browser history changes.');
-assert.match(worker, /shell-v57/, 'The silent route/history update must use a fresh PWA shell cache.');
+assert.match(worker, /shell-v58/, 'The silent route/history update must use a fresh PWA shell cache.');
 assert.ok(redirects.includes('/exams/previous-year-questions/* / 200'),
   'Nested previous-year routes must resolve directly.');
 assert.match(app, /activateAppRoute\(preparationPathRoute\)/, 'Direct section URLs must open their matching app view.');
@@ -531,9 +531,9 @@ assert.match(globalLeague, /if \(!GUEST_MODE_ENABLED\) \{ closeVisitorAccess\(\)
   'Guest access modal must not be mounted while Guest Mode is paused.');
 assert.ok(!loginHtml.includes('signInAnonymously'),
   'Login portal must not import Firebase anonymous sign-in.');
-assert.match(app, /Guest Mode is paused\. Use the dedicated Registered Login\/Register routes\./,
-  'Authentication buttons must route directly to Registered Login/Register.');
-assert.match(worker, /shell-v57/,
+assert.doesNotMatch(app, /Guest Mode is paused\. Use the dedicated Registered Login\/Register routes\.|Guest account · server-side profile active|: 'Visitor'/,
+  'Account UI fallbacks must use neutral registered-account wording.');
+assert.match(worker, /shell-v58/,
   'The PWA shell cache must be invalidated for the logged-out public mode.');
 assert.match(app, /const REGISTERED_ACCOUNT_REQUIRED = true;/,
   'Registered Account access must remain a reversible, explicit feature switch.');
@@ -565,6 +565,14 @@ assert.doesNotMatch(html, /practising as a Guest|start practising as a Guest|>Vi
   'The main app must not advertise anonymous Guest or Visitor access.');
 assert.doesNotMatch(read('student-guide.html'), /Visitor হিসেবে দেখা যায়|Guest হিসেবে Question Bank/i,
   'Student Guide must require a Registered Account.');
+assert.doesNotMatch(globalLeague, /Guest Student|Guest account · Device session/,
+  'Active account/profile UI must never expose retired account labels.');
+assert.doesNotMatch(leaderboardExperience, /Guest session প্রস্তুত নয়|Guest session বা login যাচাই করুন/,
+  'Friends and profile errors must use registered-account guidance only.');
+for (const [label, source] of [['offline', offline], ['404', fallback404]]) {
+  assert.doesNotMatch(source, /MedVisitorAccess|guest-production-disabled|guest-ui-disabled/i,
+    label + ' shell must not expose or invoke retired account access UI.');
+}
 
 
 assert.match(styles, /#question-bank-content\.mat-scroll-reveal\s*\{[^}]*opacity:\s*1/s, 'Question Bank wrapper must not remain transparent after category selection.');
