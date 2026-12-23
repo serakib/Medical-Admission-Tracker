@@ -42,9 +42,6 @@
   function normalizeFriendRequestList(requests, direction) {
     return (Array.isArray(requests) ? requests : []).map(request => normalizeFriendRequest(request, direction));
   }
-  // Guest Mode is disabled in production. Legacy Guest tokens remain stored for
-  // recoverability but are never treated as a live identity by this feature.
-  const guestToken = () => '';
   const userId = () => {
     if (typeof app.getLocalIdentityKey === 'function') {
       const identity = String(app.getLocalIdentityKey() || '');
