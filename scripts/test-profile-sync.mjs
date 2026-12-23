@@ -132,6 +132,13 @@ function leagueExportHasRefresh() {
 }
 
 
+const authStateStart = app.indexOf("setAuthState(user, notice = '')");
+const authStateEnd = app.indexOf('\n    async signInWithGooglePopup', authStateStart);
+assert.ok(authStateStart >= 0 && authStateEnd > authStateStart, 'Auth state handler must remain independently testable.');
+const authState = app.slice(authStateStart, authStateEnd);
+assert.ok(authState.includes('if (this.questionsLoaded) this.updateSubjectCountsUI();'),
+  'Dashboard and subject question counts must refresh after Firebase restores or clears the account identity.');
+
 const progressStatsStart = app.indexOf('loadProgressStats(options = {})');
 const progressStatsEnd = app.indexOf('\n    clearStorageHistory()', progressStatsStart);
 assert.ok(progressStatsStart >= 0 && progressStatsEnd > progressStatsStart, 'Progress statistics loader must expose its completion promise.');

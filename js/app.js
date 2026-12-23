@@ -932,7 +932,9 @@ class MedicalExamApp {
     setAuthState(user, notice = '') {
         this.authUser = user && user.isAnonymous !== true ? user : null;
         this.publicQuestionSet = null;
-        if (this.questionsLoaded) this.getAccessibleQuestionBank();
+        // Question data may load before Firebase restores the signed-in account.
+        // Recompute public/registered question counts whenever identity changes.
+        if (this.questionsLoaded) this.updateSubjectCountsUI();
         this.resetServerProgressForIdentity();
         const button = document.getElementById('authStatusBtn');
         const icon = document.getElementById('authStatusIcon');
