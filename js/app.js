@@ -963,7 +963,7 @@ class MedicalExamApp {
         }
 
         const accountEmail = document.getElementById('auth-account-email');
-        if (accountEmail) accountEmail.textContent = user?.email || user?.displayName || 'Visitor';
+        if (accountEmail) accountEmail.textContent = user?.email || user?.displayName || 'Not signed in';
         this.renderAccountProfile();
         // Initial performance data is owned by the startup readiness stage.
         // Later sign-in changes are refreshed by the auth-resolved listener below.
@@ -978,7 +978,7 @@ class MedicalExamApp {
     }
 
     openAuthModal(mode = this.authUser ? 'account' : 'login') {
-        // Guest Mode is paused. Use the dedicated Registered Login/Register routes.
+        // Authentication uses the dedicated Registered Login/Register routes.
         if (mode === 'login') { if (typeof window.redirectToLogin === 'function') window.redirectToLogin(); return; }
         if (mode === 'register') { if (typeof window.redirectToRegister === 'function') window.redirectToRegister(); return; }
         const modal = document.getElementById('authModal');
@@ -2063,7 +2063,7 @@ class MedicalExamApp {
             (window.__matVerifiedAdmin === true && window.__matVerifiedAdminUid === activeUid);
         const identity = isAdminAccount || isRegisteredUser ? 'registered' : 'visitor';
 
-        if (name) name.textContent = user?.displayName || (user?.email ? user.email.split('@')[0] : 'Visitor');
+        if (name) name.textContent = user?.displayName || (user?.email ? user.email.split('@')[0] : 'Student');
         if (email) email.textContent = user
             ? (user.email || user.displayName || 'Registered account')
             : 'Sign in to manage and sync your profile';
@@ -3169,7 +3169,7 @@ class MedicalExamApp {
         if(profileLoginTarget) profileLoginTarget.classList.toggle('hidden',isRegisteredProfile);
         const adminBadge=document.getElementById('profile-admin-badge');
         if(adminBadge) adminBadge.classList.toggle('hidden',!(this.authUser&&this.profile?.isAdmin===true));
-        set('profile-email',this.authUser?(this.profile?.email||this.authUser.email||'Signed in'):(hasGuestServerSession?'Guest account · server-side profile active':'Sign in to manage and sync your profile'));
+        set('profile-email',this.authUser?(this.profile?.email||this.authUser.email||'Signed in'):'Sign in to manage and sync your profile');
         const canonicalPracticed = hasServerIdentity && Number.isFinite(Number(this.profile?.questionsPracticed))
             ? Math.max(0,Number(this.profile.questionsPracticed)) : practiced.size;
         set('profile-seen-count',metric(canonicalPracticed)); set('profile-attempt-count',metric(attempts)); set('profile-best-score',metric(best.toFixed(2))); set('profile-accuracy',metric(accuracyText));
@@ -3192,7 +3192,7 @@ class MedicalExamApp {
         set('profile-coverage-count',`${coveredCount.toLocaleString()} / ${coverageTotal.toLocaleString()} questions covered`);
         const bar=document.getElementById('profile-progress-bar');if(bar)bar.style.width=`${coverage}%`;
         const note=document.getElementById('profile-performance-note');if(note) note.textContent=!progressVerified?'আপনার performance data এখনো verify করা যায়নি।':attempts?('আপনার গড় Accuracy '+accuracyText+' এবং Best Score '+best.toFixed(2)+'। ধারাবাহিক practice করলে এই trend আরও উন্নত হবে।'):'এখনও কোনো exam attempt নেই। Practice বা Model Test শুরু করুন—আপনার progress এখানে automatically তৈরি হবে।';
-        const action=document.getElementById('profile-auth-action');if(action)action.textContent=(this.authUser||hasGuestServerSession)?'Account':'Create Account';
+        const action=document.getElementById('profile-auth-action');if(action)action.textContent=this.authUser?'Account':'Sign in';
         const formatExamDate = item => {
             // Prefer the actual exam start timestamp. Older date-only values cannot
             // reliably provide a time, so never invent one for those records.
