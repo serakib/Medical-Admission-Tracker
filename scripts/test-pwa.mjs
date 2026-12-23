@@ -481,8 +481,8 @@ assert.match(worker, /Never substitute the main app shell for a real route such 
 assert.match(worker, /const isAppRoot = requestedUrl\.pathname === appRootUrl\.pathname/,
   'Only the actual app root may fall back to the cached index shell.');
 
-assert.match(html, /app\.bundle\.js\?v=registered-auth-session-20261223-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account-mode change.');
-assert.match(offline, /app\.bundle\.js\?v=registered-auth-session-20261223-1/, 'Offline app must use the same fresh app bundle version.');
+assert.match(html, /app\.bundle\.js\?v=weighted-accuracy-20261223-1/, 'Main app bundle must bypass stale browser and PWA cache entries after the account progress metric change.');
+assert.match(offline, /app\.bundle\.js\?v=weighted-accuracy-20261223-1/, 'Offline app must use the same fresh app bundle version.');
 
 
 const matApi = read('supabase/functions/mat-api/index.ts');
