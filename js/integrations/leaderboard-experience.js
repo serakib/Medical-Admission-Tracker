@@ -1469,7 +1469,7 @@
         college: profile.college || '',
         batch: profile.batch || profile.class || '',
         avatar: profile.avatar || '',
-        accountType: app.authUser ? 'REGISTERED' : 'GUEST',
+        accountType: app.authUser ? 'REGISTERED' : 'VISITOR',
         isAdmin: profile.isAdmin === true,
         isGoldName: profile.isGoldName === true || profile.isAdmin === true,
         xp: Number(progress.xp ?? progress.totalXP ?? 0) || 0,
@@ -1491,7 +1491,7 @@
         college: profile.college || row.college || '',
         batch: profile.batch || profile.class || row.batch || '',
         avatar: profile.avatar || row.avatar || '',
-        accountType: app.authUser ? 'REGISTERED' : (row.accountType || 'GUEST'),
+        accountType: app.authUser ? 'REGISTERED' : 'VISITOR',
         isAdmin: profile.isAdmin != null ? profile.isAdmin === true : row.isAdmin === true,
         isGoldName: profile.isGoldName != null ? (profile.isGoldName === true || profile.isAdmin === true) : row.isGoldName === true,
         // Do not let a cached leaderboard row replace the signed-in profile's rank/trophy.
