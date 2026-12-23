@@ -152,7 +152,7 @@ try {
     assert.equal(pathname, entryPath, label + ' must remain on its public entry route without redirecting to Login.');
     assert.ok(await page.locator('#view-home').count() > 0, label + ' must render the Dashboard shell.');
     const bodyText = await page.locator('body').innerText();
-    assert.doesNotMatch(bodyText, /continue as guest|guest mode|visitor mode|guest student/i,
+    assert.doesNotMatch(bodyText, /\bguest\b|\bvisitor\b/i,
       label + ' must not expose Guest or Visitor access.');
 
     const accessibleCount = await page.evaluate(() => window.app.getAccessibleQuestionBank().length);
