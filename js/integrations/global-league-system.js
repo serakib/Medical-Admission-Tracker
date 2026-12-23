@@ -2587,7 +2587,12 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     var ownId = String(currentUserId() || '');
     // Ask the backend to include this account even when it is outside the public Top-N list.
     var payload = { action: 'leaderboard', period: period, includeUserIds: ownId ? [ownId] : [] };
-    var response = await request(payload, { method: 'GET' });
+    // Supabase mat-api requires a verified Firebase ID token for leaderboard reads.
+    // Send it in the POST body (not the URL) so authenticated requests are never
+    // mistaken for public visitors and the token is not exposed in query-string logs.
+    var credentials = await credentialsForCurrentUser();
+    payload = Object.assign({}, payload, credentials);
+    var response = await request(payload, { method: 'POST' });
     var entries = extractEntries(response);
     var responsePeriod = String(response && (response.period || response.scope) || '').toLowerCase();
     if (responsePeriod && responsePeriod !== period) throw new Error('Leaderboard period mismatch: ' + responsePeriod);
@@ -2738,9 +2743,14 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
           return false;
         }
       }
+      // Login state alone is not sufficient: every protected leaderboard request
+      // must carry the current Firebase ID token to the Supabase Edge Function.
+      // Use POST for every period so the token stays in the request body.
+      var leaderboardCredentials = await credentialsForCurrentUser();
+      leaderboardPayload = Object.assign({}, leaderboardPayload, leaderboardCredentials);
       var requestController = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var requestTimedOut = false, requestTimeoutId = 0;
-      var leaderboardRequestOptions = { method: periodForRequest === 'friends' ? 'POST' : 'GET' };
+      var leaderboardRequestOptions = { method: 'POST' };
       if (requestController) leaderboardRequestOptions.signal = requestController.signal;
       var leaderboardRequestPromise = request(leaderboardPayload, leaderboardRequestOptions);
       var leaderboardTimeoutPromise = new Promise(function (_, reject) {
