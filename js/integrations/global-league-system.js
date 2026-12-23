@@ -95,7 +95,8 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
   function accountKey() {
     if (typeof app.getLocalIdentityKey === 'function') return app.getLocalIdentityKey();
     if (app.authUser && app.authUser.uid) return String(app.authUser.uid);
-    if (getGuestToken() && !readExpiredGuest()) return String(localStorage.getItem(GUEST_ID_KEY) || 'guest');
+    // Production is Registered-only. Keep legacy Guest records untouched, but never
+    // let an old browser token become the active identity while Guest Mode is paused.
     return 'guest-pending';
   }
   function readSelectedRank() {
@@ -264,6 +265,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     return true;
   }
   async function restoreSavedGuestAccount(index) {
+    if (!GUEST_MODE_ENABLED) throw new Error('Guest Mode is unavailable. Please sign in with a Registered Account.');
     var list = getSavedGuestAccounts();
     var item = list[Math.max(0, Number(index) || 0)];
     if (!item) throw new Error('আগের Guest account পাওয়া যায়নি।');
@@ -865,13 +867,9 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     if (app.authUser && typeof app.authUser.getIdToken === 'function') {
       return { idToken: await app.authUser.getIdToken() };
     }
-    var token = readExpiredGuest() ? '' : getGuestToken();
-    if (!token) {
-      // Never open the account dialog from background startup/sync work.
-      // It is opened only by an explicit account-required user action.
-      throw new Error('Guest session প্রস্তুত হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।');
-    }
-    return { guestToken: token };
+    // Guest credentials are never used in production. Preserve legacy tokens/vault
+    // for possible future recovery, but require a verified Registered login here.
+    throw new Error('Registered account login is required for this action.');
   }
 
   // Refresh the signed-in/Guest account snapshot without repeating registration
@@ -1082,7 +1080,7 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
   // without this guard that event can recursively start another API sync.
   var streakSyncPromise = null;
   function syncDailyStreak() {
-    if (!app.authUser && (!getGuestToken() || readExpiredGuest())) return Promise.resolve(false);
+    if (!app.authUser || app.authUser.isAnonymous === true) return Promise.resolve(false);
     if (streakSyncPromise) return streakSyncPromise;
     // Defer work one microtask so the guard is installed before getAccountProgress()
     // can synchronously dispatch another student-progress-updated event.
@@ -1163,9 +1161,9 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     if (Object.prototype.hasOwnProperty.call(allowed, 'name') && allowed.name.length < 2) {
       throw new Error('নাম কমপক্ষে ২ অক্ষরের হতে হবে।');
     }
-    // Guest profile edits are written to the server-backed Guest identity after bootstrap.
-    // If Guest bootstrap is still resolving, wait for the server-backed identity.
-    if (!app.authUser && (!getGuestToken() || readExpiredGuest())) await syncIdentity();
+    if (!app.authUser || app.authUser.isAnonymous === true) {
+      throw new Error('Registered account login is required to edit your profile.');
+    }
     var creds = await credentialsForCurrentUser();
     var response = await request(Object.assign({ action: 'updateProfile' }, creds, allowed));
     // Show a confirmed-save state only when the server explicitly confirms the write.
@@ -2713,7 +2711,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     }, 25000);
     try {
       // Public leaderboard fetch does not wait for Firebase or Guest identity sync.
-      if (app.authStateResolved && (app.authUser || getGuestToken())) {
+      if (app.authStateResolved && app.authUser && app.authUser.isAnonymous !== true) {
         syncIdentity().catch(function (identityError) {
           console.warn('[Medical API] Background identity refresh failed:', identityError);
         });
@@ -3788,7 +3786,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
   loadLeaderboard(true);
   if (app.authStateResolved) {
     Promise.resolve().then(function () {
-      if (app.authUser || getGuestToken()) return syncIdentity();
+      if (app.authUser && app.authUser.isAnonymous !== true) return syncIdentity();
       return null;
     }).then(preloadOtherLeaderboardPeriod).catch(function (error) {
       console.warn('[Leaderboard] Background startup preparation failed:', error);
