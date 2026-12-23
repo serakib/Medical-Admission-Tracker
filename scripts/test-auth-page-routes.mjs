@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const login = await readFile(new URL('../login/index.html', import.meta.url), 'utf8');
 const register = await readFile(new URL('../register/index.html', import.meta.url), 'utf8');
+const app = await readFile(new URL('../js/app.js', import.meta.url), 'utf8');
 
 function indexOfOrFail(source, marker, label) {
   const index = source.indexOf(marker);
@@ -27,4 +28,18 @@ assert.match(register, /<h1 id="authTitle">ফ্রি অ্যাকাউন
 assert.match(register, /আগে থেকেই অ্যাকাউন্ট আছে\?/);
 assert.match(register, /onclick="switchTab\('login'\)">লগইন/);
 
-console.log('Auth page route checks passed: login and registration have distinct initial states, and hydration runs after auth helpers.');
+assert.match(app, /await setPersistence\(this\.auth, browserLocalPersistence\)/,
+  'Main app must settle Firebase persistence before registering its auth observer.');
+assert.match(app, /await this\.auth\.authStateReady\(\)/,
+  'Main app must wait for Firebase initial auth restoration before its first account snapshot.');
+for (const [label, source] of [['login', login], ['register', register]]) {
+  assert.match(source, /await verifyPersistedAuthSession\(credential\.user\)/,
+    label + ': email sign-in must verify the persisted Firebase user before redirect.');
+  assert.match(source, /await verifyPersistedAuthSession\(cred\.user\)/,
+    label + ': account creation must verify the persisted Firebase user before redirect.');
+  assert.match(source, /async function verifyPersistedAuthSession\(expectedUser\)/,
+    label + ': auth route must expose a shared persisted-session verification helper.');
+  assert.match(source, /await activeUser\.getIdToken\(\)/,
+    label + ': auth route must confirm an ID token exists before redirect.');
+}
+console.log('Auth page route checks passed: routes verify the persisted Firebase session and the main app restores persistence before listening.');

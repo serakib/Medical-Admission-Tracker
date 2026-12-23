@@ -875,10 +875,24 @@ class MedicalExamApp {
     }
 
     initAuth() {
-        try {
-            setPersistence(this.auth, browserLocalPersistence).catch(err => {
-                console.warn('Firebase persistence could not be set:', err);
-            });
+        // Resolve Firebase persistence before subscribing to the first auth snapshot.
+        // Starting the listener while setPersistence() is still pending can expose a
+        // transient null user after returning from the standalone Login route.
+        this.authReadyPromise = (async () => {
+            try {
+                await setPersistence(this.auth, browserLocalPersistence);
+            } catch (persistenceError) {
+                // Some browsers block persistent storage. Keep observing the live
+                // Firebase session rather than incorrectly forcing the visitor state.
+                console.warn('Firebase local persistence could not be confirmed:', persistenceError);
+            }
+            try {
+                if (typeof this.auth.authStateReady === 'function') {
+                    await this.auth.authStateReady();
+                }
+            } catch (stateReadyError) {
+                console.warn('Firebase initial auth state readiness check failed:', stateReadyError);
+            }
 
             onAuthStateChanged(this.auth, async user => {
                 this.authStateResolved = false;
@@ -904,13 +918,14 @@ class MedicalExamApp {
                 }
             });
             this.authReady = true;
-        } catch (error) {
+        })().catch(error => {
             console.error('Firebase initialization error:', error);
             this.setAuthState(null, 'Firebase Authentication could not be initialized. Please sign in with a Registered Account.');
             this.authStateResolved = true;
             try { window.dispatchEvent(new CustomEvent('student-auth-state-resolved', { detail: { user: null, authUnavailable: true } })); } catch (_) {}
             // Public mode remains available when Firebase authentication is unavailable.
-        }
+        });
+        return this.authReadyPromise;
     }
 
     setAuthState(user, notice = '') {

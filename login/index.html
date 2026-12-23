@@ -252,7 +252,8 @@
 
             try {
                 await authPersistenceReady;
-                await signInWithEmailAndPassword(auth, email, password);
+                const credential = await signInWithEmailAndPassword(auth, email, password);
+                await verifyPersistedAuthSession(credential.user);
                 triggerSuccessfulAuthFlow("Welcome back to Medical Admission Pro!");
             } catch (error) {
                 showAlert(error.message || "Invalid login credentials.");
@@ -277,6 +278,7 @@
             try {
                 await authPersistenceReady;
                 const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await verifyPersistedAuthSession(cred.user);
                 const userUid = cred.user.uid;
                 
                 if (db) {
@@ -320,13 +322,25 @@
                 showAlert(`Opening ${providerName} Sign-In...`, 'success');
                 await authPersistenceReady;
                 const result = await signInWithPopup(auth, provider);
-                const user = result.user;
+                const user = await verifyPersistedAuthSession(result.user);
                 triggerSuccessfulAuthFlow(`Successfully authenticated via ${providerName} (${user.email || user.displayName})!`);
             } catch (error) {
                 console.error(`${providerName} Auth Error:`, error);
                 showAlert(error.message || `${providerName} Sign-In failed.`);
             }
         };
+
+        async function verifyPersistedAuthSession(expectedUser) {
+            if (typeof auth.authStateReady === 'function') await auth.authStateReady();
+            const activeUser = auth.currentUser;
+            if (!activeUser || !expectedUser || activeUser.uid !== expectedUser.uid) {
+                throw new Error('Firebase sign-in was not retained in this browser session. Please try signing in again.');
+            }
+            // Force token availability before leaving the Login route; the main app
+            // will independently resolve the same persisted Firebase identity.
+            await activeUser.getIdToken();
+            return activeUser;
+        }
 
         function triggerSuccessfulAuthFlow(message) {
             showAlert(message, 'success');
