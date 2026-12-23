@@ -1,17 +1,13 @@
 {
-  "totalQuestions": 1886,
+  "totalQuestions": 1795,
   "subjects": {
-    "biology": 569,
+    "biology": 551,
     "chemistry": 435,
-    "physics": 364,
+    "physics": 372,
     "english": 251,
-    "gk": 175,
-    "mathematics": 45,
-    "accounting": 21,
-    "management": 14,
-    "bangla": 12
+    "gk": 186
   },
-  "practiceTaggedQuestions": 701,
+  "practiceTaggedQuestions": 610,
   "yearTaggedQuestions": 1139,
   "untaggedYearQuestions": 46,
   "note": "Counts are calculated from questions.json. Medical admission practice sets use Biology, Chemistry, Physics, English, and General Knowledge/Aptitude/Human Qualities; automated checks validate structure and answer keys, not historical authenticity of source labels."
