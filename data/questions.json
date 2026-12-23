@@ -32703,5 +32703,1705 @@
     "explanation": "অ্যাসিটোনে Grignard reagent-এর CH₃ যুক্ত হয়ে hydrolysis-এর পর তৃতীয় শ্রেণির অ্যালকোহল 2-methylpropan-2-ol তৈরি হয়।",
     "source": "Medical Admission Question Practice — Set 6",
     "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_001",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "লোহায় মরিচা পড়া মূলত কোন ধরনের প্রক্রিয়া?",
+    "options": {
+      "A": "O₂ ও আর্দ্রতা-নির্ভর তড়িৎরাসায়নিক জারণ",
+      "B": "রাসায়নিক গঠন অপরিবর্তিত ভৌত পরিবর্তন",
+      "C": "শুধু পানিতে ঘটা বিজারণ প্রক্রিয়া",
+      "D": "শুষ্ক O₂ এর সাথে সরাসরি জারণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "আর্দ্রতা ও অক্সিজেনের উপস্থিতিতে লোহা তড়িৎরাসায়নিকভাবে জারিত হয়ে মরিচা তৈরি করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_002",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "আদি পৃথিবীর মতো গ্যাস-মিশ্রণে বৈদ্যুতিক স্ফুলিঙ্গ দিয়ে অ্যামিনো এসিড তৈরি করে ওপারিন-হ্যালডেন মতবাদকে সমর্থন করে কোন পরীক্ষা (১৯৫৩)?",
+    "options": {
+      "A": "মেসেলসন-স্টাল পরীক্ষা",
+      "B": "হার্শে-চেজ পরীক্ষা",
+      "C": "মিলার-ইউরে পরীক্ষা",
+      "D": "গ্রিফিথের পরীক্ষা"
+    },
+    "correctAnswer": "C",
+    "explanation": "মিথেন, অ্যামোনিয়া, হাইড্রোজেন ও জলীয় বাষ্পের মিশ্রণে বৈদ্যুতিক স্ফুলিঙ্গ দিয়ে অ্যামিনো এসিড তৈরি করা হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_003",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Which of the following sentences of comparison is correct?",
+    "options": {
+      "A": "He is more intelligent than any other boy in the class.",
+      "B": "He is most intelligent than any other boy in the class.",
+      "C": "He is more intelligent than all other boy in the class.",
+      "D": "He is more intelligent than any boy in the class."
+    },
+    "correctAnswer": "A",
+    "explanation": "Comparative degree-এর পর একবচন noun থাকলে 'than any other + singular noun' বসে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_004",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "মোলাসেস থেকে ইথানল উৎপাদনে ইস্টের কোন এনজাইম গ্লুকোজকে ইথানল ও CO₂ এ রূপান্তরিত করে?",
+    "options": {
+      "A": "ডায়াস্টেজ",
+      "B": "পেপসিন",
+      "C": "জাইমেজ",
+      "D": "ইনভারটেজ"
+    },
+    "correctAnswer": "C",
+    "explanation": "ইনভারটেজ সুক্রোজ ভাঙে; জাইমেজ গ্লুকোজকে ইথানল ও CO₂-এ রূপান্তর করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_005",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "E তড়িচ্চালক শক্তি ও r অভ্যন্তরীণ রোধের একটি কোষকে I প্রবাহ দিয়ে চার্জ করা হচ্ছে। এ সময় কোষের প্রান্তীয় বিভব পার্থক্য V কত?",
+    "options": {
+      "A": "Ir",
+      "B": "E",
+      "C": "E − Ir",
+      "D": "E + Ir"
+    },
+    "correctAnswer": "D",
+    "explanation": "চার্জিংয়ের সময় V = E + Ir।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_006",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "করোনারি ধমনিতে রক্তপ্রবাহ সম্পূর্ণ বন্ধ হয়ে হৃৎপেশির একাংশ মরে যাওয়াকে চিকিৎসাবিজ্ঞানে কী বলে?",
+    "options": {
+      "A": "অ্যানজাইনা পেক্টোরিস",
+      "B": "অ্যারিদমিয়া",
+      "C": "পেরিকার্ডাইটিস",
+      "D": "মায়োকার্ডিয়াল ইনফার্কশন"
+    },
+    "correctAnswer": "D",
+    "explanation": "রক্ত সরবরাহ বন্ধ হয়ে হৃৎপেশির নেক্রোসিসকে মায়োকার্ডিয়াল ইনফার্কশন বলে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_007",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "রাতে বা আর্দ্র ভোরে পাতার কিনারার হাইডাথোড দিয়ে তরল পানি ফোঁটা আকারে বের হওয়াকে কী বলে?",
+    "options": {
+      "A": "ইমবাইবিশন",
+      "B": "নিঃস্রাবণ (গাটেশন)",
+      "C": "রক্তক্ষরণ (ব্লিডিং)",
+      "D": "প্রস্বেদন"
+    },
+    "correctAnswer": "B",
+    "explanation": "মূলজ চাপের কারণে হাইডাথোড দিয়ে তরল পানি নির্গত হওয়াকে গাটেশন বলে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_008",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "সমুদ্রে ছড়িয়ে পড়া তেলের হাইড্রোকার্বন দ্রুত ভাঙতে সক্ষম জিন-প্রকৌশলে তৈরি 'সুপারবাগ' কোন ব্যাকটেরিয়া?",
+    "options": {
+      "A": "Agrobacterium tumefaciens",
+      "B": "Escherichia coli",
+      "C": "Bacillus thuringiensis",
+      "D": "Pseudomonas putida"
+    },
+    "correctAnswer": "D",
+    "explanation": "আনন্দমোহন চক্রবর্তী তেল-বিয়োজক সুপারবাগ তৈরি করেন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_009",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "এনজাইনা চিকিৎসায় ব্যবহৃত নাইট্রোগ্লিসারিন কোন যৌগকে গাঢ় HNO₃ ও গাঢ় H₂SO₄ দ্বারা নাইট্রেশন করে তৈরি করা হয়?",
+    "options": {
+      "A": "ফেনল",
+      "B": "ইথিলিন গ্লাইকল",
+      "C": "টলুইন",
+      "D": "গ্লিসারল"
+    },
+    "correctAnswer": "D",
+    "explanation": "গ্লিসারলের নাইট্রেশনে গ্লিসারাইল ট্রাইনাইট্রেট তৈরি হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_010",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "'To turn a deaf ear to something' means —",
+    "options": {
+      "A": "to ignore a request or advice",
+      "B": "to listen very carefully",
+      "C": "to become hard of hearing",
+      "D": "to speak in a loud voice"
+    },
+    "correctAnswer": "A",
+    "explanation": "ইডিয়মটির অর্থ অনুরোধ বা উপদেশ অগ্রাহ্য করা।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_011",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "শ্বসনিক বস্তু হিসেবে ফ্যাট ব্যবহৃত হলে শ্বসন অনুপাত (RQ) কেমন হয়?",
+    "options": {
+      "A": "শূন্য",
+      "B": "ঠিক ১",
+      "C": "১-এর কম (প্রায় ০.৭)",
+      "D": "১-এর বেশি (প্রায় ১.৩)"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফ্যাট জারণে তুলনামূলক বেশি O₂ লাগে; RQ প্রায় ০.৭।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_012",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "উদ্ভিজ্জ তেলকে বনস্পতি (হাইড্রোজেনেটেড চর্বি) তে রূপান্তরে H₂ এর সাথে কোন প্রভাবক ব্যবহার করা হয়?",
+    "options": {
+      "A": "আয়রন (Fe)",
+      "B": "অনার্দ্র AlCl₃",
+      "C": "ভ্যানাডিয়াম পেন্টাক্সাইড (V₂O₅)",
+      "D": "সূক্ষ্ম চূর্ণ নিকেল (Ni)"
+    },
+    "correctAnswer": "D",
+    "explanation": "অসম্পৃক্ত উদ্ভিজ্জ তেলের হাইড্রোজেনেশনে নিকেল প্রভাবক ব্যবহৃত হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_013",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কমিউনিটি মেডিসিনের জরিপে একজন অংশগ্রহণকারী মাঝপথে আর অংশ নিতে চান না। শিক্ষার্থীর করণীয় কোনটি?",
+    "options": {
+      "A": "চাপ বা জবাবদিহি না চেয়ে তাঁকে সরে যেতে দেওয়া ও অধিকার সম্মান করা",
+      "B": "জরিপ অসম্পূর্ণ থাকবে বলে চাপ দিতে থাকা",
+      "C": "কারণ লিখিতভাবে না দিলে সরে যেতে না দেওয়া",
+      "D": "বাকি উত্তর নিজে অনুমান করে পূরণ করা"
+    },
+    "correctAnswer": "A",
+    "explanation": "গবেষণার নৈতিকতা অনুযায়ী অংশগ্রহণকারী যেকোনো সময় স্বেচ্ছায় সরে যেতে পারেন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_014",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "স্ত্রী Anopheles মশাই ম্যালেরিয়া পরজীবীর বাহক, তা প্রমাণ করে ১৯০২ সালে নোবেল পুরস্কার পান কে?",
+    "options": {
+      "A": "ক্যামিলো গলজি",
+      "B": "চার্লস ল্যাভেরান",
+      "C": "রবার্ট কখ",
+      "D": "রোনাল্ড রস"
+    },
+    "correctAnswer": "D",
+    "explanation": "রোনাল্ড রস মশার মাধ্যমে ম্যালেরিয়া সংক্রমণ প্রমাণ করেন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_015",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "অসমান আকারের দুটি সাবানের বুদবুদকে সরু নল দিয়ে যুক্ত করলে কী ঘটবে?",
+    "options": {
+      "A": "বড়টি ছোট হবে এবং ছোটটি বড় হবে",
+      "B": "উভয় বুদবুদ সমান হবে",
+      "C": "ছোটটি আরও ছোট এবং বড়টি আরও বড় হবে",
+      "D": "কোনো পরিবর্তন হবে না"
+    },
+    "correctAnswer": "C",
+    "explanation": "বুদবুদের অতিরিক্ত চাপ P = 4T/r; ছোটটির চাপ বেশি, তাই বাতাস বড়টিতে যায়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_016",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "অগ্ন্যাশয় রসের যে এনজাইম স্নেহপদার্থকে ফ্যাটি এসিড ও গ্লিসারলে পরিণত করে, তার প্রচলিত নাম কী?",
+    "options": {
+      "A": "অ্যামাইলপসিন",
+      "B": "স্টিয়াপসিন",
+      "C": "রেনিন",
+      "D": "ট্রিপসিন"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্যানক্রিয়াটিক লাইপেজকে স্টিয়াপসিন বলা হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_017",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the antonym of 'VOLUNTARY' (as in 'voluntary blood donation').",
+    "options": {
+      "A": "Willing",
+      "B": "Compulsory",
+      "C": "Optional",
+      "D": "Free"
+    },
+    "correctAnswer": "B",
+    "explanation": "Voluntary-এর বিপরীত Compulsory।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_018",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "প্রতিকূল পরিবেশে Bacillus ও Clostridium ব্যাকটেরিয়ার কোষের ভেতরে তৈরি তাপসহিষ্ণু সুপ্ত গঠনকে কী বলে?",
+    "options": {
+      "A": "সিস্ট",
+      "B": "এন্ডোস্পোর",
+      "C": "কনিডিয়া",
+      "D": "জুস্পোর"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রতিকূল পরিবেশে এরা এন্ডোস্পোর তৈরি করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_019",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "স্থির (DC) প্রবাহের ক্ষেত্রে একটি আদর্শ আবেশকের আবেশী প্রতিঘাত কত?",
+    "options": {
+      "A": "অসীম",
+      "B": "L এর সমান",
+      "C": "শূন্য",
+      "D": "2πL"
+    },
+    "correctAnswer": "C",
+    "explanation": "Xₗ = 2πfL; DC-তে f = 0, তাই Xₗ = 0।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_020",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Hydra-র এপিডার্মিসের সংখ্যাগরিষ্ঠ কোষ, যা আবরণ তৈরি ও সংকোচন উভয় কাজ করে, কোনটি?",
+    "options": {
+      "A": "পেশি-আবরণী কোষ",
+      "B": "গ্রন্থি কোষ",
+      "C": "ইন্টারস্টিশিয়াল কোষ",
+      "D": "নিডোসাইট"
+    },
+    "correctAnswer": "A",
+    "explanation": "পেশি-আবরণী কোষ আবরণ ও সংকোচন—দুই কাজ করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_021",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "অসমান মানের ন্যূনতম কয়টি সমতলীয় ভেক্টরের লব্ধি শূন্য হতে পারে?",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "5",
+      "D": "3"
+    },
+    "correctAnswer": "D",
+    "explanation": "দুটি অসমান ভেক্টরের লব্ধি শূন্য হয় না; অন্তত তিনটি ভেক্টর ত্রিভুজ গঠন করতে পারে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_022",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Medical examination of a dead body to find out the cause of death is called —",
+    "options": {
+      "A": "Diagnosis",
+      "B": "Biopsy",
+      "C": "Autopsy",
+      "D": "Prognosis"
+    },
+    "correctAnswer": "C",
+    "explanation": "মৃতদেহ পরীক্ষা করে মৃত্যুর কারণ নির্ণয়কে Autopsy বলে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_023",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "CH₄ + 2O₂ → CO₂ + 2H₂O; ΔH = −890 kJ mol⁻¹। 8 g মিথেন সম্পূর্ণ দহনে কত তাপ উৎপন্ন হবে?",
+    "options": {
+      "A": "222.5 kJ",
+      "B": "1780 kJ",
+      "C": "445 kJ",
+      "D": "890 kJ"
+    },
+    "correctAnswer": "C",
+    "explanation": "১৬ g (১ mol) থেকে ৮৯০ kJ; ৮ g (০.৫ mol) থেকে ৪৪৫ kJ।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_024",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "একজন HIV-পজিটিভ রোগীকে সেবা দিতে কর্মী অস্বীকার করছেন। চিকিৎসকের সবচেয়ে উপযুক্ত পদক্ষেপ কোনটি?",
+    "options": {
+      "A": "রোগীর অবস্থা সবাইকে জানানো",
+      "B": "অন্য হাসপাতালে স্থানান্তর",
+      "C": "আদর্শ সতর্কতা মেনে নিরাপদ ও বৈষম্যহীন সেবা নিশ্চিত করা",
+      "D": "আলাদা করে ন্যূনতম সেবা দেওয়া"
+    },
+    "correctAnswer": "C",
+    "explanation": "Standard precautions মেনে বৈষম্যহীন সেবা দিতে হবে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_025",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "এনজাইম ক্রিয়ার 'আবিষ্ট সংযোজন' (Induced fit) মডেল প্রস্তাব করেন কে?",
+    "options": {
+      "A": "এমিল ফিশার",
+      "B": "কোশল্যান্ড",
+      "C": "বুখনার",
+      "D": "সামনার"
+    },
+    "correctAnswer": "B",
+    "explanation": "Induced fit model প্রস্তাব করেন কোশল্যান্ড।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_026",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "'মাইকোলজির জনক' কাকে বলা হয়?",
+    "options": {
+      "A": "ইরউইন ফ্রাঙ্ক স্মিথ",
+      "B": "এফ. ই. ফ্রিৎশ",
+      "C": "পিয়ের আন্তোনিও মিকেলি",
+      "D": "আলেকজান্ডার ফ্লেমিং"
+    },
+    "correctAnswer": "C",
+    "explanation": "পিয়ের আন্তোনিও মিকেলিকে মাইকোলজির জনক বলা হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_027",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the appropriate word: Prevention is better ___ cure.",
+    "options": {
+      "A": "then",
+      "B": "than",
+      "C": "to",
+      "D": "from"
+    },
+    "correctAnswer": "B",
+    "explanation": "সঠিক phrase হলো 'better than cure'।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_028",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Identify the part with an error: 'You will fail / the exam / unless you / do not work hard.'",
+    "options": {
+      "A": "the exam",
+      "B": "do not work hard",
+      "C": "You will fail",
+      "D": "unless you"
+    },
+    "correctAnswer": "B",
+    "explanation": "Unless অর্থ if not; তাই এর পরে do not ব্যবহার করা যাবে না।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_029",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "একই তাপমাত্রায় AgCl, AgBr ও AgI এর Ksp যথাক্রমে 1.8×10⁻¹⁰, 5.0×10⁻¹³ ও 8.5×10⁻¹⁷। পানিতে কোনটির দ্রাব্যতা সবচেয়ে কম?",
+    "options": {
+      "A": "তিনটিরই সমান",
+      "B": "AgI",
+      "C": "AgCl",
+      "D": "AgBr"
+    },
+    "correctAnswer": "B",
+    "explanation": "Ksp সবচেয়ে কম AgI-এর, তাই এর দ্রাব্যতা সবচেয়ে কম।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_030",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "1.6 g মিথেনে (CH₄) মোট কতটি ইলেকট্রন আছে? (C=12, H=1; Nₐ=6.022×10²³)",
+    "options": {
+      "A": "6.022×10²²",
+      "B": "6.022×10²⁴",
+      "C": "3.011×10²³",
+      "D": "6.022×10²³"
+    },
+    "correctAnswer": "D",
+    "explanation": "১.৬ g CH₄ = ০.১ mol; অণুপ্রতি ১০টি ইলেকট্রন, মোট Nₐ।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_031",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the antonym of 'HUMANE'.",
+    "options": {
+      "A": "Cruel",
+      "B": "Compassionate",
+      "C": "Merciful",
+      "D": "Kind"
+    },
+    "correctAnswer": "A",
+    "explanation": "Humane-এর বিপরীত Cruel।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_032",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Ulothrix-এর সূত্রের গোড়ার লম্বা, প্রায় বর্ণহীন কোষটি কী, যা সূত্রকে অবলম্বনে আটকে রাখে?",
+    "options": {
+      "A": "হোল্ডফাস্ট (মূলাঙ্গ কোষ)",
+      "B": "অ্যাকাইনিট",
+      "C": "পাইরিনয়েড",
+      "D": "হেটারোসিস্ট"
+    },
+    "correctAnswer": "A",
+    "explanation": "Holdfast কোষ সূত্রকে অবলম্বনে আটকে রাখে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_033",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি NAND গেটের দুটি ইনপুট একসাথে যুক্ত করলে গেটটি কোন গেটের মতো কাজ করে?",
+    "options": {
+      "A": "NOT",
+      "B": "NOR",
+      "C": "AND",
+      "D": "OR"
+    },
+    "correctAnswer": "A",
+    "explanation": "A NAND A = NOT A।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_034",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "স্থির তাপমাত্রায় নির্দিষ্ট ভরের আদর্শ গ্যাসের চাপ দ্বিগুণ করা হলে অণুগুলোর crms কী হবে?",
+    "options": {
+      "A": "অপরিবর্তিত থাকবে",
+      "B": "√2 গুণ হবে",
+      "C": "অর্ধেক হবে",
+      "D": "দ্বিগুণ হবে"
+    },
+    "correctAnswer": "A",
+    "explanation": "crms = √(3RT/M); তাপমাত্রা স্থির থাকলে বেগ অপরিবর্তিত।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_035",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "হাইড্রোজেনের আইসোটোপ ট্রিটিয়ামের (³H) নিউক্লিয়াসে কয়টি নিউট্রন থাকে?",
+    "options": {
+      "A": "3",
+      "B": "2",
+      "C": "0",
+      "D": "1"
+    },
+    "correctAnswer": "B",
+    "explanation": "নিউট্রন সংখ্যা = ৩ − ১ = ২।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_036",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "বেকিং পাউডারে খাবার সোডার (NaHCO₃) সাথে অম্লীয় উপাদান হিসেবে সাধারণত কোনটি থাকে?",
+    "options": {
+      "A": "অক্সালিক এসিড",
+      "B": "বেনজোয়িক এসিড",
+      "C": "টারটারিক এসিড বা ক্রিম অব টারটার",
+      "D": "বোরিক এসিড"
+    },
+    "correctAnswer": "C",
+    "explanation": "বেকিং পাউডারে NaHCO₃-এর সঙ্গে টারটারিক অ্যাসিডজাতীয় অম্ল থাকে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_037",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "আয়তনমিতিক ফ্লাস্ক কখনো তাপ দেওয়া বা গরম দ্রবণ রাখা উচিত নয় কেন?",
+    "options": {
+      "A": "তাপে কাচ প্রসারিত হয়ে নির্দিষ্ট আয়তন বদলে যায়",
+      "B": "গরম দ্রবণ জমাট বাঁধে",
+      "C": "তাপে দাগ মুছে যায়",
+      "D": "কাচ দ্রবণের সঙ্গে বিক্রিয়া করে"
+    },
+    "correctAnswer": "A",
+    "explanation": "তাপে ফ্লাস্কের ক্রমাঙ্কিত আয়তন বদলে পরিমাপের নির্ভুলতা নষ্ট হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_038",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "একজন আদিবাসী রোগী বাংলা ভালো বোঝেন না। অস্ত্রোপচারের সম্মতি নিতে সবচেয়ে উপযুক্ত পদক্ষেপ কোনটি?",
+    "options": {
+      "A": "সম্মতি ছাড়াই অস্ত্রোপচার",
+      "B": "১০ বছরের শিশুকে অনুবাদক করা",
+      "C": "বাংলা সম্মতিপত্রে দ্রুত টিপসই নেওয়া",
+      "D": "নির্ভরযোগ্য দোভাষীর মাধ্যমে নিজের ভাষায় বুঝিয়ে সম্মতি নেওয়া"
+    },
+    "correctAnswer": "D",
+    "explanation": "রোগীর বোধগম্য ভাষায় ব্যাখ্যা দিয়ে informed consent নিতে হবে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_039",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "আবৃতবীজী উদ্ভিদের জাতিজনি শ্রেণিবিন্যাসের 'Die Natürlichen Pflanzenfamilien' গ্রন্থের রচয়িতা কারা?",
+    "options": {
+      "A": "বেনথাম ও হুকার",
+      "B": "ক্যারোলাস লিনিয়াস",
+      "C": "এংলার ও প্রান্টল",
+      "D": "আর্মেন তাখতাজান"
+    },
+    "correctAnswer": "C",
+    "explanation": "গ্রন্থটি এংলার ও প্রান্টল রচনা করেন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_040",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "তড়িৎচুম্বকীয় বর্ণালির দৃশ্যমান অঞ্চলের তরঙ্গদৈর্ঘ্যের পরিসর প্রায় কত?",
+    "options": {
+      "A": "1000–2500 nm",
+      "B": "400–700 nm",
+      "C": "10–200 nm",
+      "D": "1–10 pm"
+    },
+    "correctAnswer": "B",
+    "explanation": "দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্য আনুমানিক ৪০০–৭০০ nm।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_041",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Balanoglossus (অ্যাকর্ন কৃমি) কোন পর্বের প্রাণী?",
+    "options": {
+      "A": "Hemichordata",
+      "B": "Annelida",
+      "C": "Echinodermata",
+      "D": "Chordata (Cephalochordata)"
+    },
+    "correctAnswer": "A",
+    "explanation": "Balanoglossus হেমিকর্ডাটা পর্বের প্রাণী।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_042",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the synonym of 'VIGILANT'.",
+    "options": {
+      "A": "Sleepy",
+      "B": "Careless",
+      "C": "Anxious",
+      "D": "Watchful"
+    },
+    "correctAnswer": "D",
+    "explanation": "Vigilant-এর সমার্থক Watchful।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_043",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "সার্বজনীন গ্যাস ধ্রুবক R-এর মাত্রা সমীকরণ কোনটি? (Θ=তাপমাত্রা, N=পদার্থের পরিমাণ)",
+    "options": {
+      "A": "[ML²T⁻²Θ⁻¹N⁻¹]",
+      "B": "[MLT⁻²Θ⁻¹N⁻¹]",
+      "C": "[ML²T⁻¹Θ⁻¹N⁻¹]",
+      "D": "[ML²T⁻²ΘN⁻¹]"
+    },
+    "correctAnswer": "A",
+    "explanation": "R = শক্তি/(mol·তাপমাত্রা), তাই মাত্রা [ML²T⁻²Θ⁻¹N⁻¹]।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_044",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কঙ্কাল পেশি সংকোচনের সময় সারকোমিয়ারের কোন অংশ ছোট হতে হতে প্রায় বিলুপ্ত হয়ে যায়?",
+    "options": {
+      "A": "H অঞ্চল",
+      "B": "M রেখা",
+      "C": "Z রেখা",
+      "D": "A ব্যান্ড"
+    },
+    "correctAnswer": "A",
+    "explanation": "সংকোচনে H zone ছোট হয়ে প্রায় বিলুপ্ত হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_045",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "MYOPIA : EYE :: DEAFNESS : ?",
+    "options": {
+      "A": "Noise",
+      "B": "Ear",
+      "C": "Sound",
+      "D": "Hearing aid"
+    },
+    "correctAnswer": "B",
+    "explanation": "Myopia চোখের সমস্যা; deafness কানের/শ্রবণ অঙ্গের সমস্যা।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_046",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "সিকল সেল অ্যানিমিয়ায় হিমোগ্লোবিনের β-শৃঙ্খলের ৬ নম্বর অবস্থানে গ্লুটামিক এসিডের পরিবর্তে কোন অ্যামিনো এসিড বসে?",
+    "options": {
+      "A": "লাইসিন",
+      "B": "ভ্যালিন",
+      "C": "অ্যালানিন",
+      "D": "গ্লাইসিন"
+    },
+    "correctAnswer": "B",
+    "explanation": "HbS-এ β-৬ অবস্থানে glutamic acid-এর বদলে valine থাকে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_047",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "মস্তিষ্কের নিলয়ে (ventricle) সেরিব্রোস্পাইনাল তরল (CSF) উৎপন্ন করে কোন গঠন?",
+    "options": {
+      "A": "কোরয়েড প্লেক্সাস",
+      "B": "করপাস ক্যালোসাম",
+      "C": "পিনিয়াল বডি",
+      "D": "অ্যারাকনয়েড ভিলাই"
+    },
+    "correctAnswer": "A",
+    "explanation": "CSF প্রধানত কোরয়েড প্লেক্সাসে উৎপন্ন হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_048",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি তাপ ইঞ্জিনের দক্ষতা ৪০%। প্রতি চক্রে ৫০০ J কাজ করলে উৎস থেকে কত তাপ গ্রহণ করে?",
+    "options": {
+      "A": "200 J",
+      "B": "1250 J",
+      "C": "750 J",
+      "D": "2000 J"
+    },
+    "correctAnswer": "B",
+    "explanation": "η = W/Q₁; Q₁ = 500/0.40 = 1250 J।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_049",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "রোগীকে প্রতি ৮ ঘণ্টা পরপর একটি ক্যাপসুল খেতে হবে। সোমবার সকাল ৮টায় প্রথমটি খেলে সপ্তমটি কখন?",
+    "options": {
+      "A": "মঙ্গলবার রাত ১২টা",
+      "B": "বুধবার সকাল ৮টা",
+      "C": "বৃহস্পতিবার সকাল ৮টা",
+      "D": "বুধবার বিকাল ৪টা"
+    },
+    "correctAnswer": "B",
+    "explanation": "প্রথম থেকে সপ্তমের ব্যবধান ৬×৮ = ৪৮ ঘণ্টা; বুধবার সকাল ৮টা।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_050",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ডায়াবেটিস রোগী নিয়মিত ওষুধ খাননি বলে স্বীকার করলে চিকিৎসকের উপযুক্ত প্রতিক্রিয়া কোনটি?",
+    "options": {
+      "A": "ফলো-আপে আসতে নিষেধ",
+      "B": "ওষুধের মাত্রা দ্বিগুণ",
+      "C": "বকাঝকা করা",
+      "D": "তিরস্কার না করে কারণ জেনে বাস্তবসম্মত পরিকল্পনা করা"
+    },
+    "correctAnswer": "D",
+    "explanation": "সহানুভূতিশীলভাবে অনিয়মের কারণ বুঝে যৌথ পরিকল্পনা করা উচিত।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_051",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "ক্রিকেট বল ক্যাচ ধরার সময় খেলোয়াড় হাত পিছনের দিকে টানেন, কারণ—",
+    "options": {
+      "A": "ভরবেগের পরিবর্তন কমে",
+      "B": "গতিশক্তি বাড়ে",
+      "C": "সংঘাতের সময় বাড়িয়ে হাতে প্রযুক্ত বল কমে",
+      "D": "ঘাত বাড়ে"
+    },
+    "correctAnswer": "C",
+    "explanation": "সময় বাড়ালে একই ভরবেগ পরিবর্তনের জন্য গড় বল কমে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_052",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "কোনো তেজস্ক্রিয় নিউক্লিয়াস থেকে কেবল γ রশ্মি নির্গত হলে কী পরিবর্তন ঘটে?",
+    "options": {
+      "A": "ভর সংখ্যা ৪ ও পারমাণবিক সংখ্যা ২ কমে",
+      "B": "পারমাণবিক সংখ্যা ১ বাড়ে",
+      "C": "ভর সংখ্যা ১ কমে",
+      "D": "ভর সংখ্যা ও পারমাণবিক সংখ্যা অপরিবর্তিত থাকে"
+    },
+    "correctAnswer": "D",
+    "explanation": "γ নির্গমনে নিউক্লিয়াসের শক্তি কমে, কিন্তু A ও Z অপরিবর্তিত থাকে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_053",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "এক সারিতে রনি বাম দিক থেকে ১২তম এবং ডান দিক থেকে ৮তম। মোট কতজন?",
+    "options": {
+      "A": "20",
+      "B": "19",
+      "C": "21",
+      "D": "18"
+    },
+    "correctAnswer": "B",
+    "explanation": "মোট = ১২ + ৮ − ১ = ১৯।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_054",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "কোন বিক্রিয়ায় H₂O₂ বিজারক হিসেবে কাজ করে?",
+    "options": {
+      "A": "2KI + H₂O₂ + H₂SO₄ → I₂ + K₂SO₄ + 2H₂O",
+      "B": "PbS + 4H₂O₂ → PbSO₄ + 4H₂O",
+      "C": "2KMnO₄ + 3H₂SO₄ + 5H₂O₂ → K₂SO₄ + 2MnSO₄ + 8H₂O + 5O₂",
+      "D": "2FeSO₄ + H₂SO₄ + H₂O₂ → Fe₂(SO₄)₃ + 2H₂O"
+    },
+    "correctAnswer": "C",
+    "explanation": "এখানে H₂O₂ জারিত হয়ে O₂ হয়; তাই এটি বিজারক।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_055",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "১৮৯৮ সালে বিড়াল ও প্যাঁচার স্নায়ুকোষে গলজি বস্তু প্রথম বর্ণনা করেন কে?",
+    "options": {
+      "A": "ক্যামিলো গলজি",
+      "B": "রবার্ট হুক",
+      "C": "রবার্ট ব্রাউন",
+      "D": "জর্জ প্যালাডে"
+    },
+    "correctAnswer": "A",
+    "explanation": "গলজি বস্তু ক্যামিলো গলজি বর্ণনা করেন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_056",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the synonym of 'AUGMENT'.",
+    "options": {
+      "A": "Diminish",
+      "B": "Examine",
+      "C": "Increase",
+      "D": "Delay"
+    },
+    "correctAnswer": "C",
+    "explanation": "Augment অর্থ বৃদ্ধি করা।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_057",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "After a full recovery, the patient was ___ from the hospital yesterday.",
+    "options": {
+      "A": "discharged",
+      "B": "rusticated",
+      "C": "expelled",
+      "D": "deported"
+    },
+    "correctAnswer": "A",
+    "explanation": "হাসপাতাল থেকে সুস্থ রোগীকে discharged করা হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_058",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "h উচ্চতা থেকে একটি বস্তু মুক্তভাবে পড়ে এবং একই উচ্চতা থেকে অন্যটি ঘর্ষণহীন আনত তল বেয়ে নামে। ভূমিতে পৌঁছালে কোনটি সঠিক?",
+    "options": {
+      "A": "মুক্তপতন বস্তুর দ্রুতি কম",
+      "B": "আনত তলের বস্তুর দ্রুতি কম",
+      "C": "দ্রুতি সমান, কিন্তু পৌঁছানোর সময় ভিন্ন",
+      "D": "দ্রুতি ও সময় উভয় সমান"
+    },
+    "correctAnswer": "C",
+    "explanation": "শক্তি সংরক্ষণে উভয়ের চূড়ান্ত দ্রুতি √(2gh); সময় ভিন্ন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_059",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "মূলের শাখা (পার্শ্বমূল) কোন স্তর থেকে অন্তর্জাতভাবে উৎপন্ন হয়?",
+    "options": {
+      "A": "অন্তঃত্বক (এন্ডোডার্মিস)",
+      "B": "মজ্জা (পিথ)",
+      "C": "পরিচক্র (পেরিসাইকেল)",
+      "D": "বহিঃত্বক (এপিব্লেমা)"
+    },
+    "correctAnswer": "C",
+    "explanation": "পার্শ্বমূল পেরিসাইকেল থেকে উৎপন্ন হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_060",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "খাদ্যের উৎস মৌচাকের খুব কাছে হলে কর্মী মৌমাছি কোন নাচ দেখায়?",
+    "options": {
+      "A": "বৃত্তাকার নাচ",
+      "B": "কম্পন নাচ",
+      "C": "ওয়াগল নাচ",
+      "D": "কাস্তে নাচ"
+    },
+    "correctAnswer": "A",
+    "explanation": "নিকটবর্তী খাদ্য উৎসের জন্য round dance হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_061",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "মশার মাধ্যমে ম্যালেরিয়া পরজীবীর সংক্রমণ প্রমাণ করে ১৯০২ সালে চিকিৎসাবিজ্ঞানে নোবেল পুরস্কার পান কে?",
+    "options": {
+      "A": "চার্লস লাভেরান",
+      "B": "লুই পাস্তুর",
+      "C": "রোনাল্ড রস",
+      "D": "রবার্ট কখ"
+    },
+    "correctAnswer": "C",
+    "explanation": "রোনাল্ড রস ম্যালেরিয়া সংক্রমণে মশার ভূমিকা প্রমাণ করেন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_062",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "The day she passed the MBBS admission test was a red-letter day for her family. 'A red-letter day' means —",
+    "options": {
+      "A": "a day of hard work",
+      "B": "a memorable and happy day",
+      "C": "a day of mourning",
+      "D": "a day of danger"
+    },
+    "correctAnswer": "B",
+    "explanation": "Red-letter day অর্থ স্মরণীয় আনন্দের দিন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_063",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "NH₄Cl-এর জলীয় দ্রবণের প্রকৃতি কেমন এবং কেন?",
+    "options": {
+      "A": "ক্ষারীয়, Cl⁻ আর্দ্রবিশ্লেষিত হয়ে OH⁻ দেয়",
+      "B": "নিরপেক্ষ, সবল এসিড ও সবল ক্ষারকের লবণ",
+      "C": "অম্লীয়, NH₄⁺ আর্দ্রবিশ্লেষিত হয়ে H₃O⁺ দেয়",
+      "D": "ক্ষারীয়, NH₄⁺ পানি থেকে H⁺ গ্রহণ করে"
+    },
+    "correctAnswer": "C",
+    "explanation": "NH₄⁺ আয়ন জলীয় আর্দ্রবিশ্লেষণে H₃O⁺ উৎপন্ন করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_064",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "কোনো মাসের ৫ তারিখ সোমবার হলে ২৬ তারিখ কী বার?",
+    "options": {
+      "A": "রবিবার",
+      "B": "বুধবার",
+      "C": "মঙ্গলবার",
+      "D": "সোমবার"
+    },
+    "correctAnswer": "D",
+    "explanation": "২৬−৫ = ২১ দিন = ৩ সপ্তাহ; তাই সোমবার।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_065",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ঘাসফড়িং-এর ডিম ফুটে যে ডানাহীন, প্রায় পূর্ণাঙ্গের মতো অপরিণত শিশু বের হয়, তাকে কী বলে?",
+    "options": {
+      "A": "নিম্ফ",
+      "B": "ইমাগো",
+      "C": "লার্ভা",
+      "D": "পিউপা"
+    },
+    "correctAnswer": "A",
+    "explanation": "অসম্পূর্ণ রূপান্তরে ঘাসফড়িংয়ের juvenile stage হলো nymph।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_066",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "আগে পেট্রোলে অ্যান্টি-নকিং এজেন্ট হিসেবে ব্যবহৃত কোন যৌগটি বায়ুতে সিসা দূষণের প্রধান কারণ ছিল?",
+    "options": {
+      "A": "লেড সালফেট (PbSO₄)",
+      "B": "টেট্রাইথাইল লেড [(C₂H₅)₄Pb]",
+      "C": "লেড নাইট্রেট [Pb(NO₃)₂]",
+      "D": "MTBE"
+    },
+    "correctAnswer": "B",
+    "explanation": "টেট্রাইথাইল লেড পেট্রোলের anti-knock additive ছিল।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_067",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "CH₃CHO-এর সাথে HCN যুক্ত হয়ে সায়ানোহাইড্রিন গঠনের বিক্রিয়াটি কোন ধরনের?",
+    "options": {
+      "A": "কেন্দ্রাকর্ষী প্রতিস্থাপন",
+      "B": "অপসারণ",
+      "C": "নিউক্লিওফিলিক যুত",
+      "D": "ইলেকট্রোফিলিক যুত"
+    },
+    "correctAnswer": "C",
+    "explanation": "CN⁻ কার্বনিল কার্বনে আক্রমণ করে nucleophilic addition ঘটায়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_068",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the correct passive form: 'Do not touch the wire.'",
+    "options": {
+      "A": "The wire is not touched.",
+      "B": "Do not let the wire touched.",
+      "C": "Let the wire is not touched.",
+      "D": "Let not the wire be touched."
+    },
+    "correctAnswer": "D",
+    "explanation": "Negative imperative-এর passive: Let not + object + be + past participle।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_069",
+    "year": "practice",
+    "subject": "gk",
+    "category": "medical",
+    "question": "১৯৭২ সালের মূল সংবিধানে রাষ্ট্র পরিচালনার চারটি মূলনীতির অন্তর্ভুক্ত নয় কোনটি?",
+    "options": {
+      "A": "ধর্মনিরপেক্ষতা",
+      "B": "গণতন্ত্র",
+      "C": "যুক্তরাষ্ট্রীয় (ফেডারেল) শাসনব্যবস্থা",
+      "D": "জাতীয়তাবাদ"
+    },
+    "correctAnswer": "C",
+    "explanation": "মূল চার নীতি: জাতীয়তাবাদ, সমাজতন্ত্র, গণতন্ত্র ও ধর্মনিরপেক্ষতা।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_070",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "একটি হাসপাতালে ১২০০ রোগীর ২৫% শিশু, শিশুদের ৪০% মেয়ে। মেয়ে শিশু রোগী কতজন?",
+    "options": {
+      "A": "480",
+      "B": "180",
+      "C": "120",
+      "D": "300"
+    },
+    "correctAnswer": "C",
+    "explanation": "শিশু ৩০০; তার ৪০% = ১২০।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_071",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "Drosophila-র লার্ভার লালাগ্রন্থির কোষে পাওয়া বৃহদাকার বহুসূত্রক ক্রোমোসোমকে কী বলে?",
+    "options": {
+      "A": "ল্যাম্পব্রাশ ক্রোমোসোম",
+      "B": "স্যাট-ক্রোমোসোম",
+      "C": "পলিটিন ক্রোমোসোম",
+      "D": "B-ক্রোমোসোম"
+    },
+    "correctAnswer": "C",
+    "explanation": "বারবার DNA প্রতিলিপি হলেও পৃথক না হওয়ায় polytene chromosome তৈরি হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_072",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "সন্তান প্রসবের পর মাতৃস্তনে দুধ উৎপাদন উদ্দীপিত করে অগ্র পিটুইটারির কোন হরমোন?",
+    "options": {
+      "A": "প্রোজেস্টেরন",
+      "B": "অক্সিটোসিন",
+      "C": "প্রোল্যাক্টিন",
+      "D": "রিলাক্সিন"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রোল্যাক্টিন দুধ উৎপাদন উদ্দীপিত করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_073",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "জলাশয়ে কৃষিজমি থেকে ধুয়ে আসা কোন উপাদানের আধিক্যে ইউট্রোফিকেশন ও দ্রবীভূত অক্সিজেন হ্রাস ঘটে?",
+    "options": {
+      "A": "সোডিয়াম ও পটাশিয়াম",
+      "B": "কার্বনেট ও বাইকার্বনেট",
+      "C": "ফসফেট ও নাইট্রেট",
+      "D": "সালফেট ও ক্লোরাইড"
+    },
+    "correctAnswer": "C",
+    "explanation": "ফসফেট ও নাইট্রেটের আধিক্যে শৈবালের অতিবৃদ্ধি ঘটে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_074",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "ধারাটির পরবর্তী সংখ্যা কত? 1, 2, 6, 24, 120, ?",
+    "options": {
+      "A": "240",
+      "B": "720",
+      "C": "840",
+      "D": "600"
+    },
+    "correctAnswer": "B",
+    "explanation": "পরপর ২, ৩, ৪, ৫, ৬ দিয়ে গুণ; পরের সংখ্যা ৭২০।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_075",
+    "year": "practice",
+    "subject": "gk",
+    "category": "medical",
+    "question": "WHO দক্ষিণ-পূর্ব এশিয়া অঞ্চলের অংশ হিসেবে বাংলাদেশ কোন সালে পোলিওমুক্ত সনদ লাভ করে?",
+    "options": {
+      "A": "2008",
+      "B": "2014",
+      "C": "2017",
+      "D": "2011"
+    },
+    "correctAnswer": "B",
+    "explanation": "বাংলাদেশ ২০১৪ সালে পোলিওমুক্ত সনদ পায়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_076",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "গ্রাফাইটে প্রতিটি কার্বন পরমাণুর সংকরণ কোনটি?",
+    "options": {
+      "A": "sp²",
+      "B": "sp",
+      "C": "sp³d",
+      "D": "sp³"
+    },
+    "correctAnswer": "A",
+    "explanation": "গ্রাফাইটে প্রতিটি কার্বন sp² সংকরিত।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_077",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "10 mL 0.1 M HCl দ্রবণকে পানি দিয়ে লঘু করে মোট আয়তন 1 L করা হলো। লঘু দ্রবণের pH কত?",
+    "options": {
+      "A": "3",
+      "B": "2",
+      "C": "1",
+      "D": "4"
+    },
+    "correctAnswer": "A",
+    "explanation": "নতুন ঘনমাত্রা 10⁻³ M; pH = 3।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_078",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "দুটি বস্তুর মধ্যবর্তী স্থান বায়ুর পরিবর্তে পানি দিয়ে পূর্ণ করলে তাদের মধ্যকার মহাকর্ষ বলের কী পরিবর্তন হবে?",
+    "options": {
+      "A": "কমে যাবে",
+      "B": "শূন্য হবে",
+      "C": "অপরিবর্তিত থাকবে",
+      "D": "বেড়ে যাবে"
+    },
+    "correctAnswer": "C",
+    "explanation": "মহাকর্ষ বল মাধ্যমের প্রকৃতির ওপর নির্ভর করে না।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_079",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "f ফোকাস দূরত্বের সমোত্তল লেন্সকে প্রধান অক্ষের লম্ব তল বরাবর কেটে দুটি সমান সমতলোত্তল অংশ করলে প্রতিটির ফোকাস দূরত্ব কত?",
+    "options": {
+      "A": "f",
+      "B": "4f",
+      "C": "f/2",
+      "D": "2f"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রতিটি অর্ধাংশের বক্রতল অপরিবর্তিত এবং সমতল পৃষ্ঠ যুক্ত হওয়ায় ফোকাস দূরত্ব 2f হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_080",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "বরফ পানির উপর ভাসে কেন?",
+    "options": {
+      "A": "বরফে O–H বন্ধন দীর্ঘ হয়",
+      "B": "H-বন্ধনে বরফের কেলাস ফাঁপা খাঁচাসদৃশ",
+      "C": "বরফে অণু পানির চেয়ে ঘনভাবে সজ্জিত",
+      "D": "বরফে সব হাইড্রোজেন বন্ধন ভেঙে যায়"
+    },
+    "correctAnswer": "B",
+    "explanation": "হাইড্রোজেন বন্ধনে বরফের উন্মুক্ত কেলাস কাঠামো তৈরি হয়; ঘনত্ব কমে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_081",
+    "year": "practice",
+    "subject": "gk",
+    "category": "medical",
+    "question": "প্রতি বছর সশস্ত্র বাহিনী দিবস পালিত হয় কোন তারিখে?",
+    "options": {
+      "A": "২৬ মার্চ",
+      "B": "১৬ ডিসেম্বর",
+      "C": "২১ নভেম্বর",
+      "D": "১৭ এপ্রিল"
+    },
+    "correctAnswer": "C",
+    "explanation": "মুক্তিযুদ্ধে তিন বাহিনীর সম্মিলিত অভিযানের স্মরণে ২১ নভেম্বর পালিত হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_082",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "ত্বরণ-সময় লেখচিত্র ও সময় অক্ষের মধ্যবর্তী ক্ষেত্রফল কী নির্দেশ করে?",
+    "options": {
+      "A": "সরণ",
+      "B": "কাজ",
+      "C": "বেগের পরিবর্তন",
+      "D": "বল"
+    },
+    "correctAnswer": "C",
+    "explanation": "ত্বরণ-সময় গ্রাফের ক্ষেত্রফল বেগের পরিবর্তন নির্দেশ করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_083",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "2 mm দূরত্বে রাখা দুটি সমান্তরাল ধাতব পাতের মধ্যে 100 V বিভব পার্থক্য। সুষম তড়িৎক্ষেত্রের তীব্রতা কত?",
+    "options": {
+      "A": "2×10⁻⁵ V m⁻¹",
+      "B": "5×10⁴ V m⁻¹",
+      "C": "50 V m⁻¹",
+      "D": "200 V m⁻¹"
+    },
+    "correctAnswer": "B",
+    "explanation": "E = V/d = 100/(2×10⁻³) = 5×10⁴ V m⁻¹।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_084",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "রাতের ডিউটিতে ইন্টার্নকে এমন জটিল procedure একা করতে বলা হলো যা তিনি আগে শেখেননি। উপযুক্ত পদক্ষেপ কোনটি?",
+    "options": {
+      "A": "ইন্টারনেট দেখে একাই করা",
+      "B": "রোগীকে অন্য হাসপাতালে পাঠানো",
+      "C": "কাউকে না জানিয়ে সকাল পর্যন্ত অপেক্ষা",
+      "D": "নিজের অনভিজ্ঞতা জানিয়ে ঊর্ধ্বতন চিকিৎসকের তত্ত্বাবধান চাওয়া"
+    },
+    "correctAnswer": "D",
+    "explanation": "নিজের দক্ষতার সীমা স্বীকার করে তত্ত্বাবধান/সহায়তা চাওয়া রোগী-নিরাপত্তার অংশ।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_085",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "Cu, Ag ও Au 'মুদ্রা ধাতু' পর্যায় সারণির কোন গ্রুপের অন্তর্ভুক্ত?",
+    "options": {
+      "A": "গ্রুপ 1",
+      "B": "গ্রুপ 12",
+      "C": "গ্রুপ 2",
+      "D": "গ্রুপ 11"
+    },
+    "correctAnswer": "D",
+    "explanation": "Cu, Ag ও Au গ্রুপ ১১-এর মৌল।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_086",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "ব্যাকেলাইট প্রস্তুতিতে কোন দুটি যৌগের ঘনীভবন পলিমারকরণ ঘটানো হয়?",
+    "options": {
+      "A": "ফেনল ও অ্যাসিটালডিহাইড",
+      "B": "মেলামাইন ও ফরমালডিহাইড",
+      "C": "ইউরিয়া ও ফরমালডিহাইড",
+      "D": "ফেনল ও ফরমালডিহাইড"
+    },
+    "correctAnswer": "D",
+    "explanation": "ফেনল ও ফরমালডিহাইডের condensation polymerization-এ Bakelite হয়।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_087",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Fill in the blank: She has a great liking ___ classical music.",
+    "options": {
+      "A": "with",
+      "B": "for",
+      "C": "to",
+      "D": "of"
+    },
+    "correctAnswer": "B",
+    "explanation": "সঠিক phrase হলো liking for।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_088",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "সাকসিনিক ডিহাইড্রোজিনেজ এনজাইমের competitive inhibitor হিসেবে কোনটি কাজ করে?",
+    "options": {
+      "A": "সাইট্রিক এসিড",
+      "B": "ম্যালোনিক এসিড",
+      "C": "অক্সালোঅ্যাসিটিক এসিড",
+      "D": "পাইরুভিক এসিড"
+    },
+    "correctAnswer": "B",
+    "explanation": "ম্যালোনেট succinate-এর গঠনগত অনুরূপ; competitive inhibitor।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_089",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কোন রোগের টিকা ব্যাকটেরিয়ার নিষ্ক্রিয়কৃত বিষ (টক্সয়েড) দিয়ে তৈরি?",
+    "options": {
+      "A": "ধনুষ্টংকার (টিটেনাস)",
+      "B": "হাম",
+      "C": "পোলিও (OPV)",
+      "D": "যক্ষ্মা (BCG)"
+    },
+    "correctAnswer": "A",
+    "explanation": "টিটেনাস টিকা tetanus toxoid দিয়ে তৈরি।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_090",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ফুসফুস অতিরিক্ত প্রসারিত হলে ভেগাস স্নায়ুর মাধ্যমে প্রশ্বাস থামিয়ে দেয় কোন প্রতিবর্ত?",
+    "options": {
+      "A": "হাঁচি প্রতিবর্ত",
+      "B": "হেরিং-ব্রয়ার প্রতিবর্ত",
+      "C": "ব্যারোরিসেপ্টর প্রতিবর্ত",
+      "D": "বেইনব্রিজ প্রতিবর্ত"
+    },
+    "correctAnswer": "B",
+    "explanation": "ফুসফুসের stretch receptor-নির্ভর Hering–Breuer inflation reflex।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_091",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "নিষ্ক্রিয় গ্যাসগুলোর স্ফুটনাঙ্ক He থেকে Rn-এর দিকে বাড়ে কেন?",
+    "options": {
+      "A": "সমযোজী বন্ধন গঠিত হয়",
+      "B": "আকার ও polarizability বাড়ায় London dispersion বল বাড়ে",
+      "C": "স্থায়ী dipole-dipole বল বাড়ে",
+      "D": "হাইড্রোজেন বন্ধন বাড়ে"
+    },
+    "correctAnswer": "B",
+    "explanation": "পরমাণুর আকার ও polarizability বাড়লে London dispersion force বাড়ে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_092",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "ভেজাল মদে কোন অ্যালকোহল থাকলে অন্ধত্ব এমনকি মৃত্যু ঘটতে পারে?",
+    "options": {
+      "A": "মিথানল (CH₃OH)",
+      "B": "ইথিলিন গ্লাইকল",
+      "C": "ইথানল (C₂H₅OH)",
+      "D": "গ্লিসারল"
+    },
+    "correctAnswer": "A",
+    "explanation": "মিথানল বিষাক্ত; এর বিপাকজাত পদার্থ গুরুতর ক্ষতি করতে পারে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_093",
+    "year": "practice",
+    "subject": "gk",
+    "category": "medical",
+    "question": "১৯৫২ সালের ২১ ফেব্রুয়ারি ঢাকায় সভা-সমাবেশ ও মিছিল নিষিদ্ধ করে জারি করা কোন আদেশ ভেঙে ছাত্ররা মিছিল বের করেছিল?",
+    "options": {
+      "A": "সামরিক আইন",
+      "B": "কারফিউ",
+      "C": "জরুরি অবস্থা",
+      "D": "১৪৪ ধারা"
+    },
+    "correctAnswer": "D",
+    "explanation": "ছাত্ররা ১৪৪ ধারা ভেঙে মিছিল বের করেন।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_094",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "মূত্রথলির গ্রীবায় মূত্রনালির গোড়া ঘিরে থাকা কোন গ্রন্থি শুক্ররসে দুধের মতো পাতলা তরল যোগ করে?",
+    "options": {
+      "A": "বালবোইউরেথ্রাল (কাউপারস) গ্রন্থি",
+      "B": "এপিডিডাইমিস",
+      "C": "প্রোস্টেট গ্রন্থি",
+      "D": "শুক্রথলি (সেমিনাল ভেসিকল)"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রোস্টেট গ্রন্থি শুক্ররসে দুধের মতো তরল যোগ করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_095",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কিছু বীজে (যেমন গোলমরিচ) নিউসেলাসের অবশিষ্ট অংশ খাদ্যভাণ্ডার হিসেবে থাকলে তাকে কী বলে?",
+    "options": {
+      "A": "পেরিস্পার্ম",
+      "B": "স্কুটেলাম",
+      "C": "অ্যালিউরন স্তর",
+      "D": "এন্ডোস্পার্ম"
+    },
+    "correctAnswer": "A",
+    "explanation": "নিউসেলাসের অবশিষ্ট খাদ্যসঞ্চয়ী অংশ perisperm।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_096",
+    "year": "practice",
+    "subject": "english",
+    "category": "medical",
+    "question": "Choose the correctly spelt word (a disease causing pain in the joints).",
+    "options": {
+      "A": "Reumatism",
+      "B": "Rheumetism",
+      "C": "Rhumatism",
+      "D": "Rheumatism"
+    },
+    "correctAnswer": "D",
+    "explanation": "সঠিক বানান Rheumatism।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_097",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "৬৮০ nm-এর বেশি তরঙ্গদৈর্ঘ্যের আলোতে সালোকসংশ্লেষণের quantum efficiency কমে যাওয়ার ঘটনাকে কী বলে?",
+    "options": {
+      "A": "ফটোফসফোরাইলেশন",
+      "B": "রেড ড্রপ (এমারসন প্রভাব)",
+      "C": "ফটোরেসপিরেশন",
+      "D": "সোলারাইজেশন"
+    },
+    "correctAnswer": "B",
+    "explanation": "দীর্ঘ তরঙ্গদৈর্ঘ্যের red light-এ quantum yield হ্রাসকে red drop বলে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_098",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "0°C তাপমাত্রা ও 2 atm চাপে 1 mol আদর্শ গ্যাসের আয়তন কত?",
+    "options": {
+      "A": "22.4 L",
+      "B": "11.2 L",
+      "C": "5.6 L",
+      "D": "44.8 L"
+    },
+    "correctAnswer": "B",
+    "explanation": "০°C ও ১ atm-এ ২২.৪ L; ২ atm-এ ১১.২ L।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_099",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "প্রাকৃতিক রাবারের মনোমার কোনটি?",
+    "options": {
+      "A": "ক্লোরোপ্রিন",
+      "B": "বিউটা-1,3-ডাইইন",
+      "C": "আইসোপ্রিন (2-মিথাইলবিউটা-1,3-ডাইইন)",
+      "D": "স্টাইরিন"
+    },
+    "correctAnswer": "C",
+    "explanation": "প্রাকৃতিক রাবার cis-1,4-polyisoprene।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s7_100",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "রুই মাছের চোয়ালে দাঁত না থাকায় খাদ্য চূর্ণ করতে সাহায্য করে কোনটি?",
+    "options": {
+      "A": "ফুলকা-রেকার",
+      "B": "জিহ্বার দাঁত",
+      "C": "ভোমেরীয় দাঁত",
+      "D": "গলবিলীয় দাঁত"
+    },
+    "correctAnswer": "D",
+    "explanation": "রুই মাছের pharyngeal teeth খাদ্য চূর্ণ করতে সাহায্য করে।",
+    "source": "Practice Set 7",
+    "difficulty": "medium"
   }
 ]
