@@ -946,6 +946,12 @@ var MAT_GUEST_PAGE_ENTRY_AT = Date.now();
     if (response.user) applyProfile(response.user);
     return response;
   }
+  async function syncPracticeHistory(entries) {
+    if (!app.authUser || app.authUser.isAnonymous === true) return { success:false, skipped:true };
+    await syncIdentity();
+    var creds = await credentialsForCurrentUser();
+    return await request(Object.assign({ action:'syncPracticeHistory', entries:Array.isArray(entries)?entries.slice(0,1000):[] },creds));
+  }
   async function requestGuestDeletion() {
     await syncIdentity();
     if (app.authUser) throw new Error('This option is only for Guest accounts.');
@@ -3747,6 +3753,7 @@ style.textContent += '#leaderboard-list .overflow-x-auto{width:100%;max-width:10
     loadLeaderboard: loadLeaderboard,
     recordLeaderboardResult: recordLeaderboardResult,
     getProgress: getServerProgress,
+    syncPracticeHistory: syncPracticeHistory,
     applyAccountSnapshot: applyProfile,
     convertPB: convertPB,
     getProfile: getProfile,
