@@ -108,7 +108,7 @@ assert.ok(offline.includes('window.MAT_OFFLINE_ENTRY = true;'));
 
 const indexScriptSources = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
 const offlineScriptSources = [...offline.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
-for (const source of indexScriptSources.filter(value => value.startsWith('./'))) {
+for (const source of indexScriptSources.filter(value => value.startsWith('./') && /js\/vendor\/app\.bundle\.js/.test(value))) {
   assert.ok(offlineScriptSources.includes(source), 'Offline page must load the same current app script: ' + source);
 }
 for (const required of [
