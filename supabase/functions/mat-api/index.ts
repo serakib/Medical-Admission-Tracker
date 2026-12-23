@@ -26,35 +26,17 @@ async function sha256(value: string) {
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest)).map(v => v.toString(16).padStart(2, "0")).join("");
 }
-async function authenticate(
-  payload: Record<string, unknown>,
-  options: { allowGuestDeletion?: boolean } = {}
-) {
-  const guestToken = String(payload.guestToken || "").trim();
-  if (guestToken) {
-    if (!options.allowGuestDeletion) {
-      throw new Error("Guest Mode is temporarily disabled. Please sign in with a Registered Account.");
-    }
-    const tokenHash = await sha256(guestToken);
-    const { data, error } = await supabase.from("mat_students").select("*")
-      .eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
-    if (error) throw error;
-    if (!data) throw new Error("Guest session expired or invalid.");
-    await supabase.from("mat_students").update({ last_seen_at: new Date().toISOString() })
-      .eq("user_id", data.user_id).eq("account_type", "GUEST");
-    return data;
-  }
+async function authenticate(payload: Record<string, unknown>) {
   const token = String(payload.idToken || payload.firebaseIdToken || "").trim();
-  if (!token) throw new Error("Authentication required: send Firebase idToken or guestToken.");
+  if (!token) throw new Error("Registered account sign-in is required.");
   const { payload: claims } = await jwtVerify(token, firebaseJwks, {
-    issuer: "https://securetoken.google.com/" + PROJECT_ID,
-    audience: PROJECT_ID
+    issuer: "https://securetoken.google.com/" + PROJECT_ID, audience: PROJECT_ID
   });
   const uid = String(claims.sub || "");
   if (!uid) throw new Error("Firebase identity could not be verified.");
   const { data, error } = await supabase.from("mat_students").select("*").eq("user_id", uid).maybeSingle();
   if (error) throw error;
-  if (!data) throw new Error("Registered profile not found. Call registerUser once after login.");
+  if (!data || String(data.account_type || "").toUpperCase() !== "REGISTERED") throw new Error("Registered profile not found.");
   await supabase.from("mat_students").update({ email: String(claims.email || data.email || ""), last_seen_at: new Date().toISOString() }).eq("user_id", uid);
   return data;
 }
@@ -138,24 +120,16 @@ function validateCustomPromoCode(value: unknown, allowEmpty = false) {
 }
 
 async function resolvePresenceIdentity(payload: Record<string, unknown>) {
-  const guestToken = String(payload.guestToken || "").trim();
-  if (guestToken) {
-    const tokenHash = await sha256(guestToken);
-    const { data, error } = await supabase.from("mat_students")
-      .select("user_id").eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
-    if (error) throw error;
-    if (!data?.user_id) throw new Error("Guest session expired or invalid. Create a new Guest session.");
-    return String(data.user_id);
-  }
-
   const idToken = String(payload.idToken || payload.firebaseIdToken || "").trim();
-  if (!idToken) throw new Error("Authentication required: send Firebase idToken or guestToken.");
+  if (!idToken) throw new Error("Registered account sign-in is required.");
   const { payload: claims } = await jwtVerify(idToken, firebaseJwks, {
-    issuer: "https://securetoken.google.com/" + PROJECT_ID,
-    audience: PROJECT_ID
+    issuer: "https://securetoken.google.com/" + PROJECT_ID, audience: PROJECT_ID
   });
   const uid = String(claims.sub || "");
   if (!uid) throw new Error("Firebase identity could not be verified.");
+  const { data, error } = await supabase.from("mat_students").select("user_id,account_type").eq("user_id",uid).maybeSingle();
+  if (error) throw error;
+  if (!data || String(data.account_type || "").toUpperCase() !== "REGISTERED") throw new Error("Registered profile not found.");
   return uid;
 }
 
@@ -179,32 +153,17 @@ async function recordPresenceHeartbeat(payload: Record<string, unknown>) {
 }
 
 async function resolveSiteLikeIdentity(payload: Record<string, unknown>) {
-  const guestToken = String(payload.guestToken || "").trim();
-  if (guestToken) {
-    const tokenHash = await sha256(guestToken);
-    const { data, error } = await supabase.from("mat_students")
-      .select("user_id").eq("guest_token_hash", tokenHash).eq("account_type", "GUEST").maybeSingle();
-    if (error) throw error;
-    if (!data?.user_id) throw new Error("Guest session expired or invalid. Create a new Guest session.");
-    return await sha256("account:GUEST:" + String(data.user_id));
-  }
-
   const idToken = String(payload.idToken || payload.firebaseIdToken || "").trim();
   if (idToken) {
     const { payload: claims } = await jwtVerify(idToken, firebaseJwks, {
-      issuer: "https://securetoken.google.com/" + PROJECT_ID,
-      audience: PROJECT_ID
+      issuer: "https://securetoken.google.com/" + PROJECT_ID, audience: PROJECT_ID
     });
     const uid = String(claims.sub || "");
     if (!uid) throw new Error("Firebase identity could not be verified.");
-    // Students.UserID is the Firebase localId for registered accounts.
     return await sha256("account:REGISTERED:" + uid);
   }
-
   const visitorId = String(payload.visitorId || "").trim();
-  if (!/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(visitorId)) {
-    throw new Error("A valid visitor identifier is required.");
-  }
+  if (!/^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(visitorId)) throw new Error("A valid visitor identifier is required.");
   return await sha256(visitorId);
 }
 
@@ -269,10 +228,6 @@ function publicProfile(row: Record<string, any>, privateFields = true) {
     showStudySummary: extra.showStudySummary === true,
     note: privateFields ? String(extra.note || "") : "",
     noteExpiresAt: privateFields ? String(extra.noteExpiresAt || "") : "",
-    accountDeletionPending: Boolean(row.guest_deletion_scheduled_at),
-    accountDeletionScheduledAt: row.guest_deletion_scheduled_at || "",
-    guestDeletionPending: row.account_type === "GUEST" && Boolean(row.guest_deletion_scheduled_at),
-    guestDeletionReason: row.guest_deletion_reason || "",
     lastActiveAt: row.last_seen_at || ""
   };
   if (!privateFields) { delete out.email; delete out.mobile; delete out.bloodGroup; delete out.promoPB; }
@@ -333,20 +288,10 @@ Deno.serve(async (request: Request) => {
     } else return json({ success: false, error: "Method not allowed." }, 405, origin);
 
     const action = String(payload.action || "health").trim();
-    const suppliedGuestToken = String(payload.guestToken || "").trim();
     const authToken = String(payload.idToken || payload.firebaseIdToken || "").trim();
     const authOnlyActions = ["registerUser", "signup", "login"];
-    if (suppliedGuestToken) {
-      throw new Error("Guest Mode is permanently unavailable. Please sign in with a Registered Account.");
-    }
     if (!authToken && !["health", "capabilities", ...authOnlyActions].includes(action)) {
       throw new Error("Authentication required. Public visitors cannot perform server-side account actions.");
-    }
-    if (["createGuest", "guestCreate", "requestGuestDeletion", "cancelGuestDeletion"].includes(action) ||
-        action.startsWith("adminListGuest") || action.startsWith("adminCreateGuest") ||
-        action.startsWith("adminResolveGuest") || action.startsWith("adminExtendGuest") ||
-        action.startsWith("adminCancelGuest") || action.startsWith("adminDeleteGuest")) {
-      throw new Error("Guest Mode has been removed from production.");
     }
     if (action === "health" || action === "capabilities") {
       let databaseStatus = "ok";
@@ -376,7 +321,7 @@ Deno.serve(async (request: Request) => {
         backend: "Supabase Postgres + Edge Functions",
         database: databaseStatus,
         ...(databaseError ? { databaseError } : {}),
-        capabilities: ["supabase-profile-storage","firebase-id-token-verification","registered-account-only-authentication","logged-out-public-practice-limited-to-50","guest-mode-removed-from-production","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-guest-deletion-schedule","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-guest-deletion-review","supabase-guest-deletion-audit","supabase-atomic-pb-conversion"]
+        capabilities: ["supabase-profile-storage","firebase-id-token-verification","registered-account-only-authentication","logged-out-public-practice-limited-to-50","atomic-idempotent-exam-rewards","supabase-only-runtime","no-apps-script-runtime-dependency","supabase-site-likes","firebase-verified-like-identity","supabase-presence-heartbeat","fixed-two-hour-exam-pb-ledger","scheduled-exam-pb-settlement","supabase-notification-state-sync","supabase-notification-state-rpc","supabase-private-profile-fields","supabase-registered-account-deletion","supabase-promo-redemption-ledger","supabase-activity-notification-feed","supabase-admin-role-bootstrap","supabase-admin-member-management","supabase-admin-promo-management","supabase-premium-name-access-management","supabase-atomic-pb-conversion"]
       }, healthy ? 200 : 503, origin);
     }
 
@@ -432,56 +377,15 @@ Deno.serve(async (request: Request) => {
         }).eq("user_id", uid);
         if (error) throw error;
       }
-      const guestToken = String(payload.guestToken || "").trim();
-      let guestClaim = null;
-      if (guestToken) {
-        guestClaim = await supabase.rpc("mat_claim_guest_account", {
-          p_guest_token_hash: await sha256(guestToken),
-          p_registered_user_id: uid
-        });
-        if (guestClaim.error) throw guestClaim.error;
-      }
       const { data: user, error } = await supabase.from("mat_students").select("*").eq("user_id", uid).single();
       if (error) throw error;
       return json({
         success: true,
         created: !existing,
-        guestClaim: guestClaim?.data || null,
         user: publicProfile(user),
-        message: guestClaim?.data?.claimed
-          ? "Registered profile created and Guest data transferred."
-          : (existing ? "Profile loaded." : "Registered profile created.")
+        message: existing ? "Profile loaded." : "Registered profile created."
       }, 200, origin);
     }
-
-    if (action === "createGuest" || action === "guestCreate") {
-      throw new Error("Guest Mode is temporarily disabled. Please use a Registered Account.");
-      /* Reversible legacy Guest restore/create implementation retained below.
-      const token = String(payload.guestToken || "").trim();
-      if (token) {
-        const { data: existing, error } = await supabase.from("mat_students").select("*").eq("guest_token_hash", await sha256(token)).eq("account_type","GUEST").maybeSingle();
-        if (error || !existing) throw new Error("This Guest session is no longer available. A new Guest account will not be created automatically.");
-        await supabase.from("mat_students").update({ last_seen_at: new Date().toISOString() }).eq("user_id", existing.user_id);
-        return json({ success: true, user: publicProfile(existing), guestToken: token, existing: true }, 200, origin);
-      }
-      throw new Error("Guest Mode is temporarily disabled. New Guest accounts cannot be created.");
-      // Reversible legacy Guest creation implementation retained below.
-      // Guest identity is created automatically on first entry. Optional profile
-      // details can be completed later; never block the default Guest session.
-      const name = String(payload.name || "Guest Student").trim().slice(0,80) || "Guest Student";
-      const college = String(payload.college || "").trim().slice(0,120);
-      const batch = String(payload.batch || "").trim().slice(0,40);
-      const guestToken = crypto.randomUUID() + "-" + crypto.randomUUID();
-      const userId = "guest_" + crypto.randomUUID().replaceAll("-","").toLowerCase();
-      const { data: user, error } = await supabase.from("mat_students").insert({
-        user_id: userId, account_type: "GUEST", name, college, batch,
-        guest_token_hash: await sha256(guestToken), last_seen_at: new Date().toISOString()
-      }).select("*").single();
-      if (error) throw error;
-      return json({ success: true, user: publicProfile(user), guestToken, existing: false }, 200, origin);
-      */
-    }
-
 
     if (action === "convertPB") {
       const user = await authenticate(payload);
@@ -600,60 +504,6 @@ Deno.serve(async (request: Request) => {
         if (updateError) throw updateError;
         return json(await connectionSnapshot(user.user_id),200,origin);
       }
-    }
-
-    if (action === "requestGuestDeletion" || action === "cancelGuestDeletion") {
-      const user = await authenticate(payload, { allowGuestDeletion: true });
-      if (user.account_type !== "GUEST") throw new Error("This flow is only for Guest accounts.");
-      const now = new Date();
-      const existingDeadline = user.guest_deletion_scheduled_at ? Date.parse(user.guest_deletion_scheduled_at) : 0;
-      if (action === "requestGuestDeletion") {
-        if (Number.isFinite(existingDeadline) && existingDeadline > now.getTime()) {
-          return json({success:true,pending:true,requestedAt:user.guest_deletion_requested_at || null,
-            scheduledAt:user.guest_deletion_scheduled_at,user:publicProfile(user)},200,origin);
-        }
-        const requestedAt = now.toISOString();
-        const scheduledAt = new Date(now.getTime()+72*60*60*1000).toISOString();
-        const {data:saved,error:updateError} = await supabase.from("mat_students").update({
-          guest_deletion_requested_at:requestedAt,guest_deletion_scheduled_at:scheduledAt,
-          guest_deletion_reason:"",last_seen_at:requestedAt,updated_at:requestedAt
-        }).eq("user_id",user.user_id).select("*").single();
-        if (updateError) throw updateError;
-        const requestId = crypto.randomUUID();
-        const {error:requestError} = await supabase.from("mat_guest_deletion_requests").insert({
-          request_id:requestId,target_user_id:user.user_id,status:"PENDING",requested_by:user.user_id,
-          requested_at:requestedAt,reason:"",scheduled_at:scheduledAt,metadata:{source:"self-service"}
-        });
-        if (requestError) throw requestError;
-        const {error:auditError} = await supabase.from("mat_guest_deletion_audit").insert({
-          event_id:"evt_"+crypto.randomUUID(),target_user_id:user.user_id,event:"SELF_DELETION_REQUESTED",
-          actor_email:user.email || null,actor_role:"GUEST",event_at:requestedAt,
-          previous_deadline:user.guest_deletion_scheduled_at || null,new_deadline:scheduledAt,
-          notes:"Guest initiated deletion",metadata:{requestId}
-        });
-        if (auditError) throw auditError;
-        return json({success:true,pending:true,requestedAt,scheduledAt,user:publicProfile(saved)},200,origin);
-      }
-      if (!Number.isFinite(existingDeadline) || !user.guest_deletion_scheduled_at || existingDeadline <= now.getTime()) {
-        throw new Error("The deletion window has ended or no deletion is pending.");
-      }
-      const {data:saved,error:updateError} = await supabase.from("mat_students").update({
-        guest_deletion_requested_at:null,guest_deletion_scheduled_at:null,guest_deletion_reason:"",
-        last_seen_at:now.toISOString(),updated_at:now.toISOString()
-      }).eq("user_id",user.user_id).select("*").single();
-      if (updateError) throw updateError;
-      const {error:requestError} = await supabase.from("mat_guest_deletion_requests").update({
-        status:"CANCELLED",updated_at:now.toISOString()
-      }).eq("target_user_id",user.user_id).eq("status","PENDING");
-      if (requestError) throw requestError;
-      const {error:auditError} = await supabase.from("mat_guest_deletion_audit").insert({
-        event_id:"evt_"+crypto.randomUUID(),target_user_id:user.user_id,event:"SELF_DELETION_CANCELLED",
-        actor_email:user.email || null,actor_role:"GUEST",event_at:now.toISOString(),
-        previous_deadline:user.guest_deletion_scheduled_at,new_deadline:null,
-        notes:"Guest cancelled own deletion",metadata:{}
-      });
-      if (auditError) throw auditError;
-      return json({success:true,pending:false,user:publicProfile(saved)},200,origin);
     }
 
     if (action === "deleteAccount") {
@@ -1321,285 +1171,6 @@ Deno.serve(async (request: Request) => {
       return json(reward,200,origin);
     }
 
-
-    const guestAdminActions = [
-      "adminListGuestDeletionTargets","adminCreateGuestDeletionRequest","adminListGuestDeletionRequests",
-      "adminResolveGuestDeletionRequest","adminExtendGuestDeletion","adminCancelGuestDeletion",
-      "adminListGuestDeletionAudit","adminDeleteGuestDeletionAudit"
-    ];
-    if (guestAdminActions.includes(action)) {
-      const superOnly = new Set([
-        "adminListGuestDeletionRequests","adminResolveGuestDeletionRequest","adminExtendGuestDeletion",
-        "adminCancelGuestDeletion","adminListGuestDeletionAudit","adminDeleteGuestDeletionAudit"
-      ]);
-      const actor = await requireAdmin(payload, superOnly.has(action));
-      const now = new Date();
-      const nowIso = now.toISOString();
-
-      if (action === "adminListGuestDeletionTargets") {
-        const { data, error } = await supabase.from("mat_students")
-          .select("user_id,name,college,batch,avatar,account_type,public_profile,guest_deletion_requested_at,guest_deletion_scheduled_at,guest_deletion_reason,last_seen_at,updated_at")
-          .eq("account_type","GUEST").order("last_seen_at",{ascending:false}).limit(1000);
-        if (error) throw error;
-        const guests = (data || []).map((row:any) => ({
-          userId:String(row.user_id),
-          name:String(row.name || "Guest Student"),
-          deletionPending:!!row.guest_deletion_scheduled_at,
-          scheduledAt:row.guest_deletion_scheduled_at || "",
-          reason:String(row.guest_deletion_reason || ""),
-          profile:publicProfile(row,false)
-        }));
-        return json({success:true,guests},200,origin);
-      }
-
-      if (action === "adminCreateGuestDeletionRequest") {
-        const userId = String(payload.userId || "").trim().slice(0,160);
-        const reason = String(payload.reason || "").replace(/[\\u0000-\\u001f\\u007f]/g,"").trim().slice(0,500);
-        if (!userId) throw new Error("Choose a Guest account.");
-        if (reason.length < 5) throw new Error("A reason of at least 5 characters is required.");
-        const {data:target,error:targetError} = await supabase.from("mat_students")
-          .select("user_id,name,account_type,guest_deletion_scheduled_at").eq("user_id",userId).maybeSingle();
-        if (targetError) throw targetError;
-        if (!target || String(target.account_type || "").toUpperCase() !== "GUEST") throw new Error("Guest account not found.");
-        if (target.guest_deletion_scheduled_at) throw new Error("This Guest account already has a deletion schedule.");
-        const requestId = crypto.randomUUID();
-        const {data:existing,error:existingError} = await supabase.from("mat_guest_deletion_requests")
-          .select("request_id").eq("target_user_id",userId).eq("status","PENDING").maybeSingle();
-        if (existingError) throw existingError;
-        if (existing) throw new Error("A pending deletion request already exists for this Guest account.");
-        const {error:insertError} = await supabase.from("mat_guest_deletion_requests").insert({
-          request_id:requestId,target_user_id:userId,status:"PENDING",requested_by:actor.user.user_id,
-          requested_at:nowIso,reason,metadata:{source:"admin-review",actorEmail:actor.email,actorRole:actor.role}
-        });
-        if (insertError) throw insertError;
-        try {
-          const {error:auditError} = await supabase.from("mat_guest_deletion_audit").insert({
-            event_id:"evt_"+crypto.randomUUID(),target_user_id:userId,event:"ADMIN_DELETION_REQUESTED",
-            actor_email:actor.email,actor_role:actor.role,event_at:nowIso,notes:reason,
-            metadata:{requestId,requestedBy:actor.user.user_id}
-          });
-          if (auditError) throw auditError;
-        } catch (auditError) {
-          await supabase.from("mat_guest_deletion_requests").delete().eq("request_id",requestId).eq("status","PENDING");
-          throw auditError;
-        }
-        return json({success:true,verified:true,requestId,status:"PENDING"},200,origin);
-      }
-
-      if (action === "adminListGuestDeletionRequests") {
-        const {data:requests,error} = await supabase.from("mat_guest_deletion_requests")
-          .select("request_id,target_user_id,status,requested_by,requested_at,reason,reviewed_by,reviewed_at,decision,scheduled_at,metadata")
-          .eq("status","PENDING").order("requested_at",{ascending:true}).limit(500);
-        if (error) throw error;
-        const ids=Array.from(new Set((requests||[]).map((row:any)=>String(row.target_user_id))));
-        const [{data:profiles,error:profileError},{data:actors,error:actorError}] = await Promise.all([
-          ids.length ? supabase.from("mat_students").select("user_id,name,college,batch,avatar,account_type,public_profile").in("user_id",ids) : {data:[],error:null},
-          supabase.from("mat_students").select("user_id,name,email").in("user_id",Array.from(new Set((requests||[]).map((row:any)=>String(row.requested_by)))))
-        ]);
-        if (profileError) throw profileError;
-        if (actorError) throw actorError;
-        const profileById=new Map((profiles||[]).map((row:any)=>[String(row.user_id),row]));
-        const actorById=new Map((actors||[]).map((row:any)=>[String(row.user_id),row]));
-        const mapped=(requests||[]).map((row:any)=>{
-          const profile=profileById.get(String(row.target_user_id)) || null;
-          const requestedBy=actorById.get(String(row.requested_by)) || null;
-          return {
-            requestId:String(row.request_id),userId:String(row.target_user_id),status:String(row.status),
-            requestedBy:String(requestedBy?.name || requestedBy?.email || row.requested_by),
-            requestedAt:row.requested_at,reason:String(row.reason || ""),
-            name:String(profile?.name || "Guest Student"),
-            profile:profile ? publicProfile(profile,false) : null
-          };
-        });
-        return json({success:true,requests:mapped},200,origin);
-      }
-
-      if (action === "adminResolveGuestDeletionRequest") {
-        const requestId=String(payload.requestId || "").trim().slice(0,160);
-        const decision=String(payload.decision || "").trim().toUpperCase();
-        if (!requestId || !["APPROVE","REJECT"].includes(decision)) throw new Error("Choose a valid deletion request decision.");
-        const {data:req,error:reqError}=await supabase.from("mat_guest_deletion_requests")
-          .select("*").eq("request_id",requestId).eq("status","PENDING").maybeSingle();
-        if (reqError) throw reqError;
-        if (!req) throw new Error("Pending Guest deletion request not found.");
-        const {data:target,error:targetError}=await supabase.from("mat_students")
-          .select("user_id,account_type,guest_deletion_requested_at,guest_deletion_scheduled_at,guest_deletion_reason")
-          .eq("user_id",req.target_user_id).maybeSingle();
-        if (targetError) throw targetError;
-        if (!target || String(target.account_type || "").toUpperCase() !== "GUEST") throw new Error("Target Guest account no longer exists.");
-        const scheduledAt=decision==="APPROVE" ? new Date(now.getTime()+2*60*60*1000).toISOString() : null;
-        const requestUpdate:any={
-          status:decision==="APPROVE"?"APPROVED":"REJECTED",reviewed_by:actor.user.user_id,
-          reviewed_at:nowIso,decision,scheduled_at:scheduledAt,updated_at:nowIso
-        };
-        if (decision==="APPROVE") {
-          const {error:updateStudentError}=await supabase.from("mat_students").update({
-            guest_deletion_requested_at:nowIso,guest_deletion_scheduled_at:scheduledAt,
-            guest_deletion_reason:String(req.reason || "").slice(0,500),updated_at:nowIso,last_seen_at:nowIso
-          }).eq("user_id",req.target_user_id).eq("account_type","GUEST");
-          if (updateStudentError) throw updateStudentError;
-        }
-        const {data:updatedRequest,error:updateRequestError}=await supabase.from("mat_guest_deletion_requests")
-          .update(requestUpdate).eq("request_id",requestId).eq("status","PENDING").select("request_id").maybeSingle();
-        if (updateRequestError || !updatedRequest) {
-          if (decision==="APPROVE") await supabase.from("mat_students").update({
-            guest_deletion_requested_at:target.guest_deletion_requested_at || null,
-            guest_deletion_scheduled_at:target.guest_deletion_scheduled_at || null,
-            guest_deletion_reason:target.guest_deletion_reason || "",updated_at:nowIso
-          }).eq("user_id",req.target_user_id);
-          if (updateRequestError) throw updateRequestError;
-          throw new Error("This Guest deletion request was already reviewed. Refresh the queue.");
-        }
-        try {
-          const {error:auditError}=await supabase.from("mat_guest_deletion_audit").insert({
-            event_id:"evt_"+crypto.randomUUID(),target_user_id:req.target_user_id,
-            event:decision==="APPROVE"?"ADMIN_DELETION_APPROVED":"ADMIN_DELETION_REJECTED",
-            actor_email:actor.email,actor_role:actor.role,event_at:nowIso,
-            previous_deadline:target.guest_deletion_scheduled_at || null,new_deadline:scheduledAt,
-            notes:String(req.reason || ""),metadata:{requestId,decision}
-          });
-          if (auditError) throw auditError;
-        } catch (auditError) {
-          await supabase.from("mat_guest_deletion_requests").update({
-            status:"PENDING",reviewed_by:null,reviewed_at:null,decision:null,scheduled_at:null,updated_at:nowIso
-          }).eq("request_id",requestId);
-          if (decision==="APPROVE") await supabase.from("mat_students").update({
-            guest_deletion_requested_at:target.guest_deletion_requested_at || null,
-            guest_deletion_scheduled_at:target.guest_deletion_scheduled_at || null,
-            guest_deletion_reason:target.guest_deletion_reason || "",updated_at:nowIso
-          }).eq("user_id",req.target_user_id);
-          throw auditError;
-        }
-        return json({success:true,verified:true,requestId,decision,scheduledAt},200,origin);
-      }
-
-      if (action === "adminExtendGuestDeletion") {
-        const userId=String(payload.userId || "").trim().slice(0,160);
-        const minutes=Number(payload.extensionMinutes);
-        const reason=String(payload.reason || "").replace(/[\\u0000-\\u001f\\u007f]/g,"").trim().slice(0,500);
-        if (!userId || !Number.isSafeInteger(minutes) || minutes<1 || minutes>525600) throw new Error("Extension must be between 1 minute and 365 days.");
-        if (reason.length<5) throw new Error("A reason of at least 5 characters is required.");
-        const {data:target,error:targetError}=await supabase.from("mat_students")
-          .select("user_id,account_type,guest_deletion_scheduled_at").eq("user_id",userId).maybeSingle();
-        if (targetError) throw targetError;
-        const deadline=Date.parse(target?.guest_deletion_scheduled_at || "");
-        if (!target || String(target.account_type || "").toUpperCase()!=="GUEST" || !Number.isFinite(deadline) || deadline<=now.getTime()) {
-          throw new Error("An active approved Guest deletion schedule was not found.");
-        }
-        const nextDeadline=new Date(deadline+minutes*60000).toISOString();
-        const {error:updateError}=await supabase.from("mat_students").update({
-          guest_deletion_scheduled_at:nextDeadline,updated_at:nowIso,last_seen_at:nowIso
-        }).eq("user_id",userId).eq("account_type","GUEST");
-        if (updateError) throw updateError;
-        const {data:req,error:reqError}=await supabase.from("mat_guest_deletion_requests")
-          .select("request_id,scheduled_at,status,decision").eq("target_user_id",userId)
-          .in("status",["APPROVED","PENDING"]).order("reviewed_at",{ascending:false}).limit(1).maybeSingle();
-        if (reqError) throw reqError;
-        if (req) {
-          const {error:updateRequestError}=await supabase.from("mat_guest_deletion_requests")
-            .update({scheduled_at:nextDeadline,updated_at:nowIso}).eq("request_id",req.request_id);
-          if (updateRequestError) {
-            await supabase.from("mat_students").update({guest_deletion_scheduled_at:target.guest_deletion_scheduled_at,updated_at:nowIso}).eq("user_id",userId);
-            throw updateRequestError;
-          }
-        }
-        const {error:auditError}=await supabase.from("mat_guest_deletion_audit").insert({
-          event_id:"evt_"+crypto.randomUUID(),target_user_id:userId,event:"ADMIN_DELETION_EXTENDED",
-          actor_email:actor.email,actor_role:actor.role,event_at:nowIso,
-          previous_deadline:target.guest_deletion_scheduled_at,new_deadline:nextDeadline,
-          notes:reason,metadata:{extensionMinutes:minutes}
-        });
-        if (auditError) {
-          await supabase.from("mat_students").update({
-            guest_deletion_scheduled_at:target.guest_deletion_scheduled_at,updated_at:nowIso
-          }).eq("user_id",userId).eq("account_type","GUEST");
-          if (req) await supabase.from("mat_guest_deletion_requests").update({
-            scheduled_at:req.scheduled_at,updated_at:nowIso
-          }).eq("request_id",req.request_id);
-          throw auditError;
-        }
-        return json({success:true,verified:true,userId,scheduledAt:nextDeadline},200,origin);
-      }
-
-      if (action === "adminCancelGuestDeletion") {
-        const userId=String(payload.userId || "").trim().slice(0,160);
-        if (!userId) throw new Error("Guest account ID is required.");
-        const {data:target,error:targetError}=await supabase.from("mat_students")
-          .select("user_id,account_type,guest_deletion_requested_at,guest_deletion_scheduled_at,guest_deletion_reason")
-          .eq("user_id",userId).maybeSingle();
-        if (targetError) throw targetError;
-        if (!target || String(target.account_type || "").toUpperCase()!=="GUEST" || !target.guest_deletion_scheduled_at) {
-          throw new Error("An approved Guest deletion schedule was not found.");
-        }
-        const {error:updateError}=await supabase.from("mat_students").update({
-          guest_deletion_requested_at:null,guest_deletion_scheduled_at:null,guest_deletion_reason:"",
-          updated_at:nowIso,last_seen_at:nowIso
-        }).eq("user_id",userId).eq("account_type","GUEST");
-        if (updateError) throw updateError;
-        const {data:req,error:reqError}=await supabase.from("mat_guest_deletion_requests")
-          .select("request_id,status,decision,scheduled_at").eq("target_user_id",userId)
-          .in("status",["APPROVED","PENDING"]).order("reviewed_at",{ascending:false}).limit(1).maybeSingle();
-        if (reqError) throw reqError;
-        if (req) {
-          const {error:updateRequestError}=await supabase.from("mat_guest_deletion_requests")
-            .update({status:"CANCELLED",decision:"CANCELLED_BY_SUPER_ADMIN",updated_at:nowIso}).eq("request_id",req.request_id);
-          if (updateRequestError) {
-            await supabase.from("mat_students").update({
-              guest_deletion_requested_at:target.guest_deletion_requested_at,
-              guest_deletion_scheduled_at:target.guest_deletion_scheduled_at,
-              guest_deletion_reason:target.guest_deletion_reason || "",updated_at:nowIso
-            }).eq("user_id",userId);
-            throw updateRequestError;
-          }
-        }
-        const {error:auditError}=await supabase.from("mat_guest_deletion_audit").insert({
-          event_id:"evt_"+crypto.randomUUID(),target_user_id:userId,event:"ADMIN_DELETION_CANCELLED",
-          actor_email:actor.email,actor_role:actor.role,event_at:nowIso,
-          previous_deadline:target.guest_deletion_scheduled_at,new_deadline:null,
-          notes:"Super Admin cancelled approved Guest deletion",metadata:{}
-        });
-        if (auditError) {
-          await supabase.from("mat_students").update({
-            guest_deletion_requested_at:target.guest_deletion_requested_at,
-            guest_deletion_scheduled_at:target.guest_deletion_scheduled_at,
-            guest_deletion_reason:target.guest_deletion_reason || "",updated_at:nowIso
-          }).eq("user_id",userId).eq("account_type","GUEST");
-          if (req) await supabase.from("mat_guest_deletion_requests").update({
-            status:req.status,decision:req.decision,scheduled_at:req.scheduled_at,updated_at:nowIso
-          }).eq("request_id",req.request_id);
-          throw auditError;
-        }
-        return json({success:true,verified:true,userId,cancelled:true},200,origin);
-      }
-
-      if (action === "adminListGuestDeletionAudit") {
-        const {data,error}=await supabase.from("mat_guest_deletion_audit")
-          .select("event_id,target_user_id,event,actor_email,actor_role,event_at,previous_deadline,new_deadline,notes")
-          .order("event_at",{ascending:false}).limit(200);
-        if (error) throw error;
-        const events=(data||[]).map((row:any)=>({
-          eventId:String(row.event_id),userId:String(row.target_user_id),event:String(row.event),
-          actor:String(row.actor_email || "System"),role:String(row.actor_role || "ADMIN"),
-          at:row.event_at,previousDeadline:row.previous_deadline || "",newDeadline:row.new_deadline || "",
-          notes:String(row.notes || "")
-        }));
-        return json({success:true,events},200,origin);
-      }
-
-      if (action === "adminDeleteGuestDeletionAudit") {
-        const ids=Array.isArray(payload.eventIds)
-          ? Array.from(new Set(payload.eventIds.map((value:any)=>String(value || "").trim()).filter(Boolean)))
-          : [];
-        if (!ids.length) throw new Error("Select at least one audit event.");
-        if (ids.length>100) throw new Error("Remove no more than 100 audit events per request.");
-        const {data,error}=await supabase.from("mat_guest_deletion_audit").delete()
-          .in("event_id",ids).select("event_id");
-        if (error) throw error;
-        const removed=(data||[]).length;
-        if (removed!==ids.length) throw new Error("Not all selected audit records were found; refresh the audit list before retrying.");
-        return json({success:true,verified:true,removed},200,origin);
-      }
-    }
 
     // Never proxy website traffic to Apps Script. Historical records can be
     // imported separately; unsupported actions fail fast instead of hanging
