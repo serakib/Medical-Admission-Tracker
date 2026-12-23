@@ -29439,5 +29439,2079 @@
     "explanation": "",
     "source": "Medical Admission Question Practice — Set 2",
     "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_011",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "2, 3 ও 6 μF ধারকত্বের তিনটি ধারককে শ্রেণিবদ্ধভাবে যুক্ত করে 10V ব্যাটারির সাথে সংযোগ দেয়া হলে বর্তনীতে চার্জের পরিমান কত হবে?",
+    "options": {
+      "A": "$1\\times 10^{-5}\\text{ C}$",
+      "B": "$1.5\\times 10^{-5}\\text{ C}$",
+      "C": "$3.0\\times 10^{-5}\\text{ C}$",
+      "D": "$6.0\\times 10^{-5}\\text{ C}$"
+    },
+    "correctAnswer": "A",
+    "explanation": "শ্রেণিতে তুল্য ধারকত্ব $\\frac{1}{C_s} = \\frac{1}{2}+\\frac{1}{3}+\\frac{1}{6} = 1 \\implies C_s = 1\\ \\mu\\text{F}$। চার্জ $q = C_s V = 1\\times 10^{-6}\\times 10 = 1\\times 10^{-5}\\text{ C}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_012",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "মঙ্গলগ্রহে মুক্তি বেগের মান কত? (ব্যাসার্ধ, $R=3.4\\times 10^6\\text{ m}$, ভর $M=6.6\\times 10^{23}\\text{ kg}$)",
+    "options": {
+      "A": "$5.1\\text{ km s}^{-1}$",
+      "B": "$6.1\\text{ km s}^{-1}$",
+      "C": "$7.1\\text{ km s}^{-1}$",
+      "D": "$510\\text{ km s}^{-1}$"
+    },
+    "correctAnswer": "A",
+    "explanation": "$v_e = \\sqrt{\\frac{2GM}{R}} \\approx 5.09\\text{ km s}^{-1} \\approx 5.1\\text{ km s}^{-1}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_013",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "মাইটোসিস কোষ বিভাজনের কোন ধাপে নিউক্লিওলাসের বিলুপ্তি ঘটে?",
+    "options": {
+      "A": "ইন্টারফেজ",
+      "B": "অ্যানাফেজ",
+      "C": "টেলোফেজ",
+      "D": "প্রোফেজ"
+    },
+    "correctAnswer": "D",
+    "explanation": "প্রোফেজের শেষ দিকে নিউক্লিয়ার মেমব্রেন ও নিউক্লিওলাস বিলুপ্ত হতে থাকে।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_014",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "একটি বস্তু আলোর বেগে ধাবিত হলে এর ভর কত?",
+    "options": {
+      "A": "0",
+      "B": "অসীম",
+      "C": "অপরিবর্তিত",
+      "D": "কোনোটিই নয়"
+    },
+    "correctAnswer": "B",
+    "explanation": "$m = \\frac{m_0}{\\sqrt{1 - v^2/c^2}}$ সমীকরণে $v = c$ হলে ভর অসীম হয়।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_015",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "মূল বিন্দু হতে $3x + 4y = 5$ রেখার লম্ব দূরত্ব কত?",
+    "options": {
+      "A": "5",
+      "B": "1",
+      "C": "15",
+      "D": "20"
+    },
+    "correctAnswer": "B",
+    "explanation": "$d = \\frac{\\vert{}0+0-5\\vert{}}{\\sqrt{3^2+4^2}} = \\frac{5}{5} = 1$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_016",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "$y^2 = 4x + 3y - 7$ অধিবৃত্তের (parabola) উপকেন্দ্রিক লম্বের দৈর্ঘ্য কত?",
+    "options": {
+      "A": "8",
+      "B": "4",
+      "C": "16",
+      "D": "12"
+    },
+    "correctAnswer": "B",
+    "explanation": "$(y - 3/2)^2 = 4(x - \\dots)$ আকারে আনলে $4a = 4$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_017",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি সুষম চৌম্বকক্ষেত্র $\\vec{B}$ এর সমান্তরালে $\\vec{v}$ বেগে গতিশীল একটি আধান $q$ এর উপর প্রযুক্ত বলের মান–",
+    "options": {
+      "A": "$Bqv$",
+      "B": "$q/(Bv)$",
+      "C": "0",
+      "D": "$qv/B$"
+    },
+    "correctAnswer": "C",
+    "explanation": "$F = qvB\\sin\\theta$; সমান্তরালে $\\theta = 0^\\circ$ হওয়ায় $F = 0$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_018",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "de Historia Plantarum গ্রন্থের প্রণেতা কে?",
+    "options": {
+      "A": "Theophrastus",
+      "B": "Linnaeus",
+      "C": "Aristotle",
+      "D": "Bentham"
+    },
+    "correctAnswer": "A",
+    "explanation": "উদ্ভিদবিজ্ঞানের জনক থিওফ্রাস্টাস এই গ্রন্থটি রচনা করেন।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_019",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "$\\text{He}^+$ এর ১ম ও ২য় শক্তিস্তরের শক্তির পার্থক্য কত eV?",
+    "options": {
+      "A": "3.4",
+      "B": "10.2",
+      "C": "40.8",
+      "D": "91.8"
+    },
+    "correctAnswer": "C",
+    "explanation": "$\\Delta E = 13.6 \\times Z^2 \\left(\\frac{1}{1^2} - \\frac{1}{2^2}\\right) = 13.6 \\times 4 \\times \\frac{3}{4} = 40.8\\text{ eV}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_020",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "কোনটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ?",
+    "options": {
+      "A": "$K_2Cr_2O_7$",
+      "B": "$KMnO_4$",
+      "C": "$H_2SO_4$",
+      "D": "$Na_2S_2O_3$"
+    },
+    "correctAnswer": "A",
+    "explanation": "পটাশিয়াম ডাইক্রোমেট বিশুদ্ধ ও স্থায়ী হওয়ায় এটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_021",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "একজন সাইকেল আরোহী ঘণ্টায় 24km বেগে 30m ব্যাসার্ধের একটি বৃত্তাকার পথে মোড় নিচ্ছে। তাকে উল্লম্বের সাথে কত কোণে হেলে থাকতে হবে?",
+    "options": {
+      "A": "$\\tan^{-1}(0.015)$",
+      "B": "$\\tan^{-1}(0.115)$",
+      "C": "$\\tan^{-1}(0.15)$",
+      "D": "$\\tan^{-1}(0.215)$"
+    },
+    "correctAnswer": "C",
+    "explanation": "$v = \\frac{24\\times 1000}{3600} = 6.67\\text{ m/s}$, $\\tan\\theta = \\frac{v^2}{rg} = \\frac{6.67^2}{30\\times 9.8} \\approx 0.15$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_022",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "IUPAC পদ্ধতিতে $\\text{CH}_3\\text{–CH(CH}_3\\text{)–CH}_2\\text{–C(CH}_3\\text{)(OH)–CH}_2\\text{–CH}_3$ যৌগটির নাম কী?",
+    "options": {
+      "A": "2, 4-ডাইমিথাইল হেক্সানল-4",
+      "B": "3, 5-ডাইমিথাইল হেক্সানল-3",
+      "C": "2-ইথাইল-5-মিথাইল পেন্টানল-2",
+      "D": "2-বিউটাইল বিউটানল-2"
+    },
+    "correctAnswer": "B",
+    "explanation": "৬ কার্বনের শিকলে ৩ নং কার্বনে -OH এবং ৩ ও ৫ নং কার্বনে দুটি মিথাইল মূলক।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_023",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "$\\sin(3\\sin^{-1}x)$ এর মান কত?",
+    "options": {
+      "A": "$3x - x^2$",
+      "B": "$3x - 4x^3$",
+      "C": "$4x^3 - 3x$",
+      "D": "$3x - 4x^2$"
+    },
+    "correctAnswer": "B",
+    "explanation": "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$ সূত্র থেকে সরাসরি পাওয়া যায়।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_024",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "বায়ু ও হীরকের মধ্যকার সংকট কোণ $25^\\circ$। হীরকের প্রতিসরাঙ্ক কত?",
+    "options": {
+      "A": "2",
+      "B": "2.5",
+      "C": "2.546",
+      "D": "2.366"
+    },
+    "correctAnswer": "D",
+    "explanation": "$\\mu = \\frac{1}{\\sin 25^\\circ} \\approx \\frac{1}{0.4226} \\approx 2.366$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_025",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "বায়ুর জলীয় বাষ্পের পরিমাণ মাপার জন্য কোন যন্ত্র ব্যবহৃত হয়?",
+    "options": {
+      "A": "ব্যারোমিটার",
+      "B": "হাইগ্রোমিটার",
+      "C": "ভোল্টমিটার",
+      "D": "থার্মোমিটার"
+    },
+    "correctAnswer": "B",
+    "explanation": "হাইগ্রোমিটার দিয়ে বায়ুর আপেক্ষিক আর্দ্রতা বা জলীয় বাষ্পের পরিমাণ মাপা হয়।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_026",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি তেজস্ক্রিয় আইসোটোপের 200 গ্রামের একটি নমুনার অর্ধ-জীবন 20 বছর। 60 বছর পেরিয়ে গেলে আসল আইসোটোপের কতটুকু অবশিষ্ট থাকবে?",
+    "options": {
+      "A": "3.3 গ্রাম",
+      "B": "10 গ্রাম",
+      "C": "25 গ্রাম",
+      "D": "48 গ্রাম"
+    },
+    "correctAnswer": "C",
+    "explanation": "অর্ধায়ুর সংখ্যা $n = 60/20 = 3$; অবশিষ্ট $= \\frac{200}{2^3} = \\frac{200}{8} = 25$ গ্রাম।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_027",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "কোনটি বিপরীত ম্যাট্রিক্সের বৈশিষ্ট্য নয়?",
+    "options": {
+      "A": "$(A^{-1})^{-1}=A$",
+      "B": "$(AB)^{-1}=A^{-1}B^{-1}$",
+      "C": "$(A^T)^{-1}=(A^{-1})^T$",
+      "D": "$(BA)A^{-1}=B$"
+    },
+    "correctAnswer": "B",
+    "explanation": "সঠিক সূত্র হলো $(AB)^{-1} = B^{-1}A^{-1}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_028",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "হীরকের পৃষ্ঠতলে একটি আলোক রশ্মি $60^\\circ$ কোণে আপতিত হয়ে $12^\\circ$ কোণে প্রতিসৃত হল। হীরকের সমাবর্তন কোণ কত ডিগ্রী?",
+    "options": {
+      "A": "76.5",
+      "B": "67.9",
+      "C": "56",
+      "D": "47"
+    },
+    "correctAnswer": "A",
+    "explanation": "$\\mu = \\frac{\\sin 60^\\circ}{\\sin 12^\\circ} \\approx 4.165$; $\\theta_p = \\tan^{-1}(4.165) \\approx 76.5^\\circ$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_029",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "জ্যামিতিক সমাণুতা প্রদর্শন করতে পারে কোনটি?",
+    "options": {
+      "A": "$\\text{CH}_2=\\text{CHCl}$",
+      "B": "$\\text{CH}_3\\text{–CH}=\\text{CHCl}$",
+      "C": "$\\text{CH}_2=\\text{CCl}_2$",
+      "D": "$\\text{CH}_3\\text{–CH}_2\\text{–CH}=\\text{CH}_2$"
+    },
+    "correctAnswer": "B",
+    "explanation": "দ্বিবন্ধনের উভয় কার্বনে দুটি ভিন্ন মূলক থাকায় এটি সিস-ট্রান্স সমাণুতা দেখায়।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_030",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "ভস্মীভূত নক্ষত্র এর নিজের মহাকর্ষের প্রভাবেই সঙ্কুচিত হয়ে কৃষ্ণবিবরে রূপ নিতে পারে। তবে এর জন্য এর ভর যদি সৌরভরের 2.25 গুণ হয়, সেক্ষেত্রে ঘটনা-দিগন্তের ব্যাসার্ধ কত? [এক সৌরভর = $2 \\times 10^{30}\\text{ kg}$]",
+    "options": {
+      "A": "6.67 km",
+      "B": "5.39 km",
+      "C": "4.43 km",
+      "D": "3.59 km"
+    },
+    "correctAnswer": "A",
+    "explanation": "$R_s = \\frac{2GM}{c^2} \\approx \\frac{2\\times 6.67\\times 10^{-11}\\times 4.5\\times 10^{30}}{9\\times 10^{16}} \\approx 6.67\\text{ km}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_031",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "কোনটি হেটারোসাইক্লিক যৌগ?",
+    "options": {
+      "A": "সাইক্লোপ্রোপেন",
+      "B": "বেনজিন",
+      "C": "থায়োফিন",
+      "D": "সাইক্লোহেক্সেন"
+    },
+    "correctAnswer": "C",
+    "explanation": "থায়োফিনের বলয়ে কার্বন ছাড়াও সালফার (S) পরমাণু থাকে।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_032",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "একটি হুইটস্টোন ব্রিজের চার বাহুতে যথাক্রমে 6, 3, 4 ও 6 Ω মানের চারটি রোধ রয়েছে। চতুর্থ বাহুর রোধের সাথে কত রোধ সমান্তরালে ব্যবহার করলে ব্রিজটি সাম্যাবস্থায় থাকবে?",
+    "options": {
+      "A": "$3\\ \\Omega$",
+      "B": "$4\\ \\Omega$",
+      "C": "$5\\ \\Omega$",
+      "D": "$6\\ \\Omega$"
+    },
+    "correctAnswer": "A",
+    "explanation": "সাম্যাবস্থায় $S' = \\frac{QR}{P} = \\frac{3\\times 4}{6} = 2\\ \\Omega$। $\\frac{1}{6}+\\frac{1}{x}=\\frac{1}{2} \\implies x = 3\\ \\Omega$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_033",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "কোনটি নিউক্লিওফাইল?",
+    "options": {
+      "A": "$BF_3$",
+      "B": "$NO_2^+$",
+      "C": "$NH_3$",
+      "D": "$AlCl_3$"
+    },
+    "correctAnswer": "C",
+    "explanation": "$NH_3$ অণুতে নাইট্রোজেনের একজোড়া মুক্তজোড় ইলেকট্রন থাকে।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_034",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "একটি মৌলের ইলেকট্রন বিন্যাস $\\dots 4s^2 4p^6 4d^{10} 4f^3 5s^2 5p^6 6s^2$ হলে পর্যায় সারণীতে তার অবস্থান হবে–",
+    "options": {
+      "A": "৬ষ্ঠ পর্যায়, ২য় গ্রুপ",
+      "B": "৫ম পর্যায়, ৬ষ্ঠ গ্রুপ",
+      "C": "৪র্থ পর্যায়, ৩য় গ্রুপ",
+      "D": "৬ষ্ঠ পর্যায়, ৩য় গ্রুপ"
+    },
+    "correctAnswer": "D",
+    "explanation": "$4f$ অরবিটালে ইলেকট্রন থাকায় এটি ল্যান্থানাইড সিরিজের (গ্রুপ ৩, পর্যায় ৬) মৌল।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_035",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "স্থির তাপমাত্রায় 30 cm (Hg) চাপে 200 cm³ হাইড্রোজেন গ্যাস এবং 40 cm(Hg) চাপে 300 cm³ নাইট্রোজেন গ্যাসকে 400 cm³ আয়তনের শূন্য ফ্লাস্কে রাখা হলে মিশ্রণের মোট চাপ কত হবে?",
+    "options": {
+      "A": "40 cm (Hg)",
+      "B": "30 cm (Hg)",
+      "C": "35 cm (Hg)",
+      "D": "45 cm (Hg)"
+    },
+    "correctAnswer": "D",
+    "explanation": "$P = \\frac{P_1V_1 + P_2V_2}{V} = \\frac{30\\times 200 + 40\\times 300}{400} = \\frac{18000}{400} = 45\\text{ cm (Hg)}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_036",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "কমন ইমিটার অ্যাম্প্লিফায়ার ট্রানজিস্টার এর ইনপুট ও আউটপুট সিগন্যাল এর মধ্যে কত ডিগ্রি ফেজ পার্থক্য থাকে?",
+    "options": {
+      "A": "$0^\\circ$",
+      "B": "$180^\\circ$",
+      "C": "$90^\\circ$",
+      "D": "$360^\\circ$"
+    },
+    "correctAnswer": "B",
+    "explanation": "কমন ইমিটার কনফিগারেশনে আউটপুট সিগন্যাল ইনপুটের বিপরীত দশায় ($180^\\circ$) থাকে।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_037",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "$f(x) = \\sqrt{3-x}$ ফাংশনটির ডোমেন হবে।",
+    "options": {
+      "A": "$[0, 3)$",
+      "B": "$(-\\infty, 3]$",
+      "C": "$[3, +\\infty)$",
+      "D": "$(-\\infty, +\\infty)$"
+    },
+    "correctAnswer": "B",
+    "explanation": "$3-x \\ge 0 \\implies x \\le 3$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_038",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কোনটি সঠিক?",
+    "options": {
+      "A": "$-CN > -COX > =C=O > -COOH$",
+      "B": "$-SO_3H > -CN > -NH_2 > -NO_2$",
+      "C": "$-COOH > -NH_2 > -CN > =CO$",
+      "D": "$=C=C= > -C\\equiv C- > -CN > -NO_2$"
+    },
+    "correctAnswer": "B",
+    "explanation": "কার্যকরী মূলকের অগ্রাধিকার ক্রম অনুযায়ী এটিই সঠিক।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_039",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "আধুনিক পর্যায় সারণীতে মৌলসমূহের ভৌত ও রাসায়নিক ধর্ম পর্যায়ক্রমে নিম্নের কোনটির সংখ্যার ভিত্তিতে আবর্তিত হয়?",
+    "options": {
+      "A": "নিউট্রন",
+      "B": "প্রোটন",
+      "C": "প্রোটন ও নিউট্রন",
+      "D": "ইলেকট্রন ও নিউট্রন"
+    },
+    "correctAnswer": "B",
+    "explanation": "পারমাণবিক সংখ্যা বা প্রোটন সংখ্যার ওপর ভিত্তি করে আধুনিক পর্যায় সারণি গঠিত।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_040",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "রক্ষীকোষে পটাশিয়াম আয়নের ($K^+$) ঘনত্ব বৃদ্ধি পেলে কি ঘটে? i. রক্ষীকোষের অভিস্রবণিক চাপ বৃদ্ধি পায় ii. রক্ষীকোষের স্ফীতিচাপ হ্রাস পায় iii. রক্ষীকোষে পানি প্রবেশ করে — কোনটি সঠিক?",
+    "options": {
+      "A": "i ও ii",
+      "B": "i ও iii",
+      "C": "ii ও iii",
+      "D": "i, ii ও iii"
+    },
+    "correctAnswer": "B",
+    "explanation": "$K^+$ বাড়লে অভিস্রবণিক চাপ বাড়ে ও পানি প্রবেশ করে স্ফীতিচাপ বাড়ায়।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_041",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "স্থিরাবস্থা হতে খাড়া নিম্নমুখী গমনের ক্ষেত্রে পতনকাল কত?",
+    "options": {
+      "A": "$\\sqrt{h/g}$",
+      "B": "$\\sqrt{2h/g}$",
+      "C": "$\\sqrt{h/2g}$",
+      "D": "$\\sqrt{g/h}$"
+    },
+    "correctAnswer": "B",
+    "explanation": "$h = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2h/g}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_042",
+    "year": "practice",
+    "subject": "physics",
+    "category": "medical",
+    "question": "হাইড্রোজেনের পারমাণবিক বর্ণালীর লাইমেন সিরিজে রেখা সৃষ্টিকারী চতুর্থ শক্তিস্তর থেকে আগত ইলেকট্রনের বিকিরিত শক্তির তরঙ্গ সংখ্যা কত হবে? [$R_H = 10.97 \\times 10^6\\text{ m}^{-1}$]",
+    "options": {
+      "A": "$2.056655 \\times 10^6\\text{ m}^{-1}$",
+      "B": "$10.284375 \\times 10^{-6}\\text{ m}^{-1}$",
+      "C": "$10.284375 \\times 10^6\\text{ m}^{-1}$",
+      "D": "$10.284375 \\times 10^5\\text{ m}^{-1}$"
+    },
+    "correctAnswer": "C",
+    "explanation": "$\\bar{\\nu} = R_H\\left(\\frac{1}{1^2} - \\frac{1}{4^2}\\right) = 10.97\\times 10^6 \\times \\frac{15}{16} = 10.284375 \\times 10^6\\text{ m}^{-1}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_043",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "অ্যাভোগেড্রোর সূত্র কোনটি?",
+    "options": {
+      "A": "$P \\propto T$ ($V, n$ স্থির)",
+      "B": "$V \\propto 1/P$ ($n, T$ স্থির)",
+      "C": "$V \\propto T$ ($n, P$ স্থির)",
+      "D": "$V \\propto n$ ($P, T$ স্থির)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_044",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "Fe(III) দ্রবণে $4.2 \\times 10^{-3}\\text{ mol/L}$ ঘনমাত্রার 50 mL দ্রবণের সাথে $1.5 \\times 10^{-4}\\text{ mol/L}$ ঘনমাত্রার 30 mL NaOH দ্রবণ যোগ করলে $\\text{Fe(OH)}_3$ এর আয়নিক গুণফল–",
+    "options": {
+      "A": "দ্রাব্যতা গুণফল অপেক্ষা কম হবে",
+      "B": "দ্রাব্যতা গুণফল অপেক্ষা বেশী হবে",
+      "C": "দ্রাব্যতা গুণফলের সমান হবে",
+      "D": "কোন পরিবর্তন হবে না"
+    },
+    "correctAnswer": "B",
+    "explanation": "$K_{ip} \\approx 4.67\\times 10^{-16} \\gg K_{sp}(\\text{Fe(OH)}_3)$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_045",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "$\\text{NH}_4\\text{SH(s)} \\rightleftharpoons \\text{NH}_3\\text{(g)} + \\text{H}_2\\text{S(g)}$ বিক্রিয়ার $K_p$ ও $K_c$ এর মধ্যে সম্পর্ক কোনটি?",
+    "options": {
+      "A": "$K_p = K_c(RT)^{-2}$",
+      "B": "$K_p = K_c(RT)^2$",
+      "C": "$K_p = K_c RT$",
+      "D": "$K_p = K_c(RT)^{-1}$"
+    },
+    "correctAnswer": "B",
+    "explanation": "গ্যাসীয় মোল সংখ্যার পরিবর্তন $\\Delta n = (1+1) - 0 = 2$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_046",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "অসমতা $\\vert{}5 - 2x\\vert{} \\ge 4$ এর সমাধান সেট–",
+    "options": {
+      "A": "$(-\\infty, 1/2]$",
+      "B": "$[1/2, 9/2]$",
+      "C": "$[1/2, 9/2] \\cup (-\\infty, 1/2]$",
+      "D": "$(-\\infty, 1/2] \\cup [9/2, \\infty)$"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_047",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "$0.001\\text{ M KOH}$ দ্রবণের pH কত?",
+    "options": {
+      "A": "14",
+      "B": "0.01",
+      "C": "11",
+      "D": "7"
+    },
+    "correctAnswer": "C",
+    "explanation": "$pOH = -\\log(10^{-3}) = 3 \\implies pH = 14 - 3 = 11$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_048",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "$\\int \\frac{1}{x \\ln x} dx = ?$",
+    "options": {
+      "A": "$\\ln(\\ln x) + c$",
+      "B": "$1/\\ln x + c$",
+      "C": "$\\ln x + c$",
+      "D": "$x \\ln x + c$"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_049",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "অবস্থান ভেক্টর $\\vec{r} = 3x\\hat{i} + 2y\\hat{j} + 4z\\hat{k}$ এর ডাইভারজেন্স কত?",
+    "options": {
+      "A": "9",
+      "B": "24",
+      "C": "5",
+      "D": "$9xyz$"
+    },
+    "correctAnswer": "A",
+    "explanation": "$\\nabla \\cdot \\vec{r} = 3 + 2 + 4 = 9$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_050",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কোনটি উভধর্মী অক্সাইড?",
+    "options": {
+      "A": "$Al_2O_3$",
+      "B": "$CO_2$",
+      "C": "$SO_2$",
+      "D": "$N_2O_5$"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_051",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "একটি জৈব যৌগ ব্রোমিন পানিকে বর্ণহীন করে এবং ওজোনোলাইসিস বিক্রিয়ায় সমমোলার প্রোপানাল ও মিথান্যাল উৎপন্ন করে। যৌগটি কোনটি?",
+    "options": {
+      "A": "$\\text{CH}_3\\text{–CH}_2\\text{–CH}=\\text{CH}_2$",
+      "B": "$\\text{CH}_3\\text{–C(CH}_3\\text{)}=\\text{CH}_2$",
+      "C": "$\\text{CH}_3\\text{–CH}=\\text{CH–CH}_3$",
+      "D": "$\\text{CH}_3\\text{–CH}_2\\text{–C}\\equiv\\text{CH}$"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_052",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "10% $Na_2CO_3$ দ্রবণের মোলার ঘনমাত্রা কত হবে?",
+    "options": {
+      "A": "$0.9434\\text{ mol kg}^{-1}$",
+      "B": "$0.9434\\text{ mol L}^{-1}$",
+      "C": "$0.9434\\text{ mol L}^{-2}$",
+      "D": "$9.4340\\text{ mol L}^{-1}$"
+    },
+    "correctAnswer": "B",
+    "explanation": "$S = \\frac{10\\times x}{M} = \\frac{10\\times 10}{106} \\approx 0.9434\\text{ M}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_053",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "প্রতি সেকেন্ডে 10 লি. পানি 10m উপরে তোলার জন্য কত ক্ষমতার পাম্প প্রয়োজন হবে?",
+    "options": {
+      "A": "980J",
+      "B": "998J",
+      "C": "980W",
+      "D": "998W"
+    },
+    "correctAnswer": "C",
+    "explanation": "$P = \\frac{mgh}{t} = \\frac{10\\times 9.8\\times 10}{1} = 980\\text{ W}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_054",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "$ACl_5$ এর জ্যামিতিক আকৃতি কোনটি? ('A' এর পারমাণবিক সংখ্যা 15)",
+    "options": {
+      "A": "অষ্টতলকীয়",
+      "B": "চতুস্তলকীয়",
+      "C": "ত্রিকোণীয় দ্বি-পিরামিড",
+      "D": "বর্গাকার পিরামিড"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_055",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিস এর অনুপাত হলো –",
+    "options": {
+      "A": "13 : 3",
+      "B": "9 : 7",
+      "C": "1 : 2 : 1",
+      "D": "1 : 4 : 6 : 4 : 1"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_056",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "1 ন্যানোমিটার =?",
+    "options": {
+      "A": "$1\\ \\text{Å}$",
+      "B": "$10\\ \\text{Å}$",
+      "C": "$0.1\\ \\text{Å}$",
+      "D": "$100\\ \\text{Å}$"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_057",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কোনটি সত্য নয়?",
+    "options": {
+      "A": "মাছের হৃৎপিণ্ড দুই প্রকোষ্ঠ বিশিষ্ট",
+      "B": "ব্যাঙের হৃৎপিণ্ড দুই প্রকোষ্ঠ বিশিষ্ট",
+      "C": "সরীসৃপের হৃৎপিণ্ড তিন প্রকোষ্ঠ বিশিষ্ট",
+      "D": "স্তন্যপায়ীর হৃৎপিণ্ড চার প্রকোষ্ঠ বিশিষ্ট"
+    },
+    "correctAnswer": "B",
+    "explanation": "ব্যাঙের হৃৎপিণ্ড ৩ প্রকোষ্ঠবিশিষ্ট (২টি অলিন্দ, ১টি নিলয়)।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_058",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "একটি অডিও ক্যাসেট প্লেয়ার ও একটি টেলিভিশনের তীব্রতা লেভেল যথাক্রমে 93 dB এবং 85 dB। এদের সম্মিলিত শব্দের তীব্রতা লেভেল কত?",
+    "options": {
+      "A": "93.82 dB",
+      "B": "93.42 dB",
+      "C": "93.33 dB",
+      "D": "93.64 dB"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_059",
+    "year": "practice",
+    "subject": "mathematics",
+    "category": "medical",
+    "question": "$(x - 3)^2 + (y - 2)^2 = 25$ বৃত্তের একটি জ্যা কেন্দ্রে $\\pi/2$ কোণ তৈরি করে। জ্যাটির দৈর্ঘ্য কত একক?",
+    "options": {
+      "A": "$5\\sqrt{3}$",
+      "B": "$5\\sqrt{3}/6$",
+      "C": "$5\\sqrt{2}$",
+      "D": "$7\\sqrt{3}$"
+    },
+    "correctAnswer": "C",
+    "explanation": "ব্যাসার্ধ $r=5$; জ্যা $= \\sqrt{5^2+5^2} = 5\\sqrt{2}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_060",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কোন হরমোন রক্তে সোডিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
+    "options": {
+      "A": "Renin",
+      "B": "Insulin",
+      "C": "Aldosterone",
+      "D": "Angiotensin"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_061",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "স্টেম কোষ কোথায় থাকে?",
+    "options": {
+      "A": "অস্থি",
+      "B": "অস্থিমজ্জা",
+      "C": "পেশী",
+      "D": "পেশী টিস্যু"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_062",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "যদি $y = 1/x$ হয়, তবে $y$ এর 20 তম অন্তরক সহগ কত?",
+    "options": {
+      "A": "$20!/x^{20}$",
+      "B": "$21!/x^{21}$",
+      "C": "$20!/x^{21}$",
+      "D": "$22!/x^{22}$"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_063",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "ধানের ব্যাকটেরিয়াজনিত রোগ কোনটি?",
+    "options": {
+      "A": "Blight",
+      "B": "Brown spot",
+      "C": "Canker",
+      "D": "Gumosis"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_064",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "একটি বস্তুকে 30 m উচ্চতা থেকে ফেলে দেওয়া হলো। ভূমি হতে কত উচ্চতায় বস্তুটির গতিশক্তি বিভব শক্তির দ্বিগুণ হবে?",
+    "options": {
+      "A": "10 m",
+      "B": "15 m",
+      "C": "20 m",
+      "D": "30 m"
+    },
+    "correctAnswer": "A",
+    "explanation": "$x = \\frac{h}{n+1} = \\frac{30}{2+1} = 10\\text{ m}$।",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_065",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "কোন নদী রুই মাছের প্রধান প্রাকৃতিক প্রজনন কেন্দ্র?",
+    "options": {
+      "A": "হালদা",
+      "B": "আড়িয়াল খাঁ",
+      "C": "মধুমতি",
+      "D": "যমুনা"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_066",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "Phytophthora infestans ছত্রাক কোন রোগের জন্য দায়ী?",
+    "options": {
+      "A": "ধানের ব্লাইট",
+      "B": "গমের ব্লাস্ট",
+      "C": "গোল আলুর আর্লি ব্লাইট",
+      "D": "গোল আলুর লেট ব্লাইট"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_067",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "নিউক্লিওসাইডের উপাদান হলো– i. নাইট্রোজেনঘটিত ক্ষার ii. পেন্টোজ সুগার iii. ফসফেট",
+    "options": {
+      "A": "i ও ii",
+      "B": "ii ও iii",
+      "C": "i ও iii",
+      "D": "i, ii ও iii"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_068",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "প্রাকৃতিক খাদ্যসংরক্ষক হিসাবে ব্যবহৃত হয় কোনটি?",
+    "options": {
+      "A": "$SO_2$",
+      "B": "NaCl",
+      "C": "$NaNO_3$",
+      "D": "$Na_2CO_3$"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_069",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "1 কুরি =?",
+    "options": {
+      "A": "$3.7 \\times 10^7\\text{ Bq}$",
+      "B": "$3.7 \\times 10^{-7}\\text{ Bq}$",
+      "C": "$3.7 \\times 10^{10}\\text{ Bq}$",
+      "D": "$3.7 \\times 10^{-10}\\text{ Bq}$"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_070",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "$^nC_2 + ^nC_3 + ^{n+1}C_4$ এর মান কত?",
+    "options": {
+      "A": "$^nC_4$",
+      "B": "$^{n+1}C_4$",
+      "C": "$^{n+2}C_4$",
+      "D": "$^{n+2}C_3$"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_071",
+    "year": "practice",
+    "subject": "chemistry",
+    "category": "medical",
+    "question": "যদি $30^\\circ\\text{C}$ তাপমাত্রা ও $6 \\times 10^5\\text{ Pa}$ চাপের একটি গ্যাসকে সমোষ্ণ প্রক্রিয়ায় তিনগুণ আয়তনে প্রসারিত করা হয়, তবে গ্যাসটির চূড়ান্ত চাপ কত Pa?",
+    "options": {
+      "A": "$2 \\times 10^5$",
+      "B": "$2.5 \\times 10^5$",
+      "C": "$3 \\times 10^5$",
+      "D": "$4.5 \\times 10^5$"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s2_072",
+    "year": "practice",
+    "subject": "biology",
+    "category": "medical",
+    "question": "দুটি সমান বলের লব্ধির বর্গ বলদ্বয়ের গুণফলের 3 গুণ। বলদ্বয়ের অন্তর্ভুক্ত কোণ কত?",
+    "options": {
+      "A": "$120^\\circ$",
+      "B": "$60^\\circ$",
+      "C": "$30^\\circ$",
+      "D": "কোনোটিই নয়"
+    },
+    "correctAnswer": "B",
+    "explanation": "$3P^2 = P^2 + P^2 + 2P^2\\cos\\theta \\implies \\cos\\theta = 1/2 \\implies \\theta = 60^\\circ$।সেট ৩: ৬০টি প্রশ্ন (হিসাববিজ্ঞান, ব্যবস্থাপনা, বাংলা ও ইংরেজি)",
+    "source": "Medical Admission Question Practice — Set 2",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_001",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "কোনটি ব্যাংক তহবিলের প্রধান উৎস?",
+    "options": {
+      "A": "পরিশোধিত মূলধন",
+      "B": "আমানত",
+      "C": "সঞ্চিত তহবিল",
+      "D": "কেন্দ্রীয় ব্যাংকের ঋণ"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_002",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "বাংলাদেশে কোম্পানি নিবন্ধনের জন্য দায়িত্বশীল সংস্থা কোনটি?",
+    "options": {
+      "A": "বাংলাদেশ ব্যাংক",
+      "B": "রেজিস্ট্রার অব জয়েন্ট স্টক কোম্পানিস এন্ড ফার্মস",
+      "C": "চেম্বার অব কমার্স",
+      "D": "ঢাকা স্টক এক্সচেঞ্জ"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_003",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "অনুপার্জিত আয়ের সমন্বয় দাখিলা ____।",
+    "options": {
+      "A": "দায় হ্রাস করে ও রাজস্ব-আয় বৃদ্ধি করে।",
+      "B": "দায় হ্রাস করে ও রাজস্ব-আয় হ্রাস করে।",
+      "C": "সম্পত্তি বৃদ্ধি করে ও দায় বৃদ্ধি করে।",
+      "D": "সম্পত্তি বৃদ্ধি করে ও রাজস্ব-আয় বৃদ্ধি করে।"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_004",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "The synonym of 'intrepid' is",
+    "options": {
+      "A": "coward",
+      "B": "indifferent",
+      "C": "arrogant",
+      "D": "fearless"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_005",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "কোন ব্যবসায়ের ক্ষেত্রে দ্রুত সিদ্ধান্ত গ্রহণ করা যায়?",
+    "options": {
+      "A": "সমবায় প্রতিষ্ঠান",
+      "B": "অংশীদারি কারবার",
+      "C": "যৌথমূলধনী কোম্পানি",
+      "D": "একমালিকানা কারবার"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_006",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "'তাহার হাসিতে গান, তাহার কান্নায় গান।' কোন ধরনের বাক্য?",
+    "options": {
+      "A": "সরল",
+      "B": "জটিল",
+      "C": "যৌগিক",
+      "D": "খণ্ডবাক্য"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_007",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "বৈজ্ঞানিক ব্যবস্থাপনার জনক কে?",
+    "options": {
+      "A": "পিটার ড্রাকার",
+      "B": "হেনরি ফেয়ল",
+      "C": "ফ্রেডরিক ডব্লিউ টেইলর",
+      "D": "আব্রাহাম মাসলো"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_008",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "What is the antonym of 'bellicose'?",
+    "options": {
+      "A": "Martial",
+      "B": "Belligerent",
+      "C": "Peaceful",
+      "D": "Happy"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_009",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "She likes ____ adventure books.",
+    "options": {
+      "A": "reads",
+      "B": "reading",
+      "C": "to reading",
+      "D": "read"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_010",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "নিচের কোনটি স্বল্পমেয়াদী অর্থায়নের উৎস নয়?",
+    "options": {
+      "A": "বাণিজ্যিক পত্র",
+      "B": "প্রদেয় বিল",
+      "C": "ডিবেঞ্চার",
+      "D": "বিল বাট্টাকরণ"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_011",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "'সোনার তরী' কবিতায় 'নৌকার মাঝি' কিসের প্রতীক?",
+    "options": {
+      "A": "সৃষ্টিকর্মের",
+      "B": "কবির নিজের",
+      "C": "অনন্ত কালস্রোতের",
+      "D": "মহাকালের"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_012",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "পাবলিক লিমিটেড কোম্পানির ক্ষেত্রে ন্যূনতম মূলধন নির্ধারণের প্রধান উদ্দেশ্য–",
+    "options": {
+      "A": "বিনিয়োগকারীদের সুরক্ষা",
+      "B": "কোম্পানির খ্যাতি বৃদ্ধি",
+      "C": "ব্যবস্থাপনার দক্ষতা বৃদ্ধি",
+      "D": "সরকারের রাজস্ব বৃদ্ধি"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_013",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "১৩ জুন তারিখে, ২/১০, নিট/৩০ শর্তে ৭৫০ টাকার পণ্য বাকিতে বিক্রয় করা হয়। ১৬ জুন তারিখে ৫০ টাকার বিক্রয় ফেরত আসে। ২৩ জুন তারিখে সম্পূর্ণ অর্থ পাওয়া গেলে প্রাপ্ত অর্থের পরিমাণ কত?",
+    "options": {
+      "A": "৭০০ টাকা",
+      "B": "৬৮৫ টাকা",
+      "C": "৬৮৬ টাকা",
+      "D": "৬৫০ টাকা"
+    },
+    "correctAnswer": "C",
+    "explanation": "নিট বিক্রয় $= 750-50 = 700$ টাকা; ১০ দিনের মধ্যে পরিশোধে ২% বাট্টা বাদ দিলে $700 - 14 = 686$ টাকা।",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_014",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "'সংশয়'-এর বিপরীতার্থক শব্দ কোনটি?",
+    "options": {
+      "A": "অপচয়",
+      "B": "নির্ভয়",
+      "C": "বিস্ময়",
+      "D": "প্রত্যয়"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_015",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "নিচের কোন বানানটি শুদ্ধ?",
+    "options": {
+      "A": "পরিস্কার",
+      "B": "শ্রদ্ধাভাজনীয়াষু",
+      "C": "স্নেহাশীষ",
+      "D": "সংস্রব"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_016",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "একটি বন্ডের মূল্য অভিহিত মূল্যের থেকে বেশি হলে বন্ডটিকে বলা হয় ____।",
+    "options": {
+      "A": "সমমূল্যে লেনদেন",
+      "B": "ছাড়ে লেনদেন",
+      "C": "প্রিমিয়ামে লেনদেন",
+      "D": "সমমানের নিচে লেনদেন"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_017",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "The gift was wrapped ____ blue paper.",
+    "options": {
+      "A": "by",
+      "B": "on",
+      "C": "in",
+      "D": "around"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_018",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "কোন শব্দজোড় বিপরীত নয়?",
+    "options": {
+      "A": "প্রাচ্য-প্রতীচ্য",
+      "B": "আবাহন-বিসর্জন",
+      "C": "সাম্য-বৈষম্য",
+      "D": "যোজন-সংযোজন"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_019",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "মূল্য বৃদ্ধির সময়কালে কোন মজুতপণ্যের মূল্যায়ন পদ্ধতি সর্বনিম্ন আয়কর ব্যয় সৃষ্টি করবে?",
+    "options": {
+      "A": "ফিফো (FIFO)",
+      "B": "লিফো (LIFO)",
+      "C": "ভারযুক্ত গড় পদ্ধতি",
+      "D": "সব পদ্ধতির জন্য একই"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_020",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "নিম্নের কোনটি রূপান্তর ব্যয়ের অংশ নয়–",
+    "options": {
+      "A": "প্রত্যক্ষ কাঁচামাল",
+      "B": "প্রত্যক্ষ মজুরি",
+      "C": "পরোক্ষ কাঁচামাল",
+      "D": "পরোক্ষ মজুরি"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_021",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "একাধিক কর্মপন্থার মধ্য হতে সর্বোত্তম বিকল্পটি বেছে নেওয়াকে কি বলা হয়?",
+    "options": {
+      "A": "পূর্বানুমান",
+      "B": "পরিকল্পনা",
+      "C": "সিদ্ধান্তগ্রহণ",
+      "D": "কর্মসংস্থান"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_022",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "কোনটি মৌলিক শব্দ?",
+    "options": {
+      "A": "চাঁদ",
+      "B": "বন্ধুত্ব",
+      "C": "প্রশাসন",
+      "D": "দায়িত্ব"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_023",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "নিচের কোন বাক্যটি শুদ্ধ?",
+    "options": {
+      "A": "কলেজ চলাকালীন সময়ে হর্ন বাজানো নিষেধ।",
+      "B": "কলেজ চলাকালীন সময়ে হর্ন বাজানো নিষিদ্ধ।",
+      "C": "কলেজ চলাকালীন হর্ন বাজানো নিষেধ।",
+      "D": "কলেজ সময়ে হর্ন বাজানো নিষিদ্ধ।"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_024",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "ব্যাংক হার হ্রাস পেলে বাজারে অর্থ সরবরাহ–",
+    "options": {
+      "A": "হ্রাস পায়",
+      "B": "অপরিবর্তিত থাকে",
+      "C": "বৃদ্ধি পায়",
+      "D": "উঠানামা করে"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_025",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "'ক্যাশ রিজার্ভ রেশিও' যার কাছে রাখা হয় ____।",
+    "options": {
+      "A": "অর্থ মন্ত্রণালয়",
+      "B": "বিশ্বব্যাংক",
+      "C": "কেন্দ্রীয় ব্যাংক",
+      "D": "ব্যাংকের কেন্দ্রীয় কার্যালয়"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_026",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "কোন অংশীদার একটি ব্যবসায়ে মূলধন বিনিয়োগ করে কিন্তু এর ব্যবস্থাপনায় কোনো সক্রিয় ভূমিকা পালন করে না?",
+    "options": {
+      "A": "ঘুমন্ত অংশীদার",
+      "B": "সীমিত অংশীদার",
+      "C": "সাধারণ অংশীদার",
+      "D": "নামমাত্র অংশীদার"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_027",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "Capital Asset Pricing Model কি প্রকাশ করে?",
+    "options": {
+      "A": "মূলধন ও মূল্যের সম্পর্ক",
+      "B": "লাভ-ক্ষতির সম্পর্ক",
+      "C": "ঝুঁকি ও আয়ের সম্পর্ক",
+      "D": "বিনিয়োগ ও মুনাফার সম্পর্ক"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_028",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "কোনটি মালিকানা স্বত্বের অংশ?",
+    "options": {
+      "A": "সাধারণ রিজার্ভ",
+      "B": "পরিশোধিত মূলধন",
+      "C": "শেয়ার প্রিমিয়াম",
+      "D": "উপরের সবগুলি"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_029",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "NSF চেক দ্বারা বুঝায়–",
+    "options": {
+      "A": "চেক সময়মতো উপস্থাপিত না হওয়া",
+      "B": "চেকের টাকার পরিমাণে অঙ্ক ও কথায় গড়মিল",
+      "C": "নির্দিষ্ট তারিখের পূর্বেই উপস্থাপিত চেক",
+      "D": "হিসাবধারীর হিসাবে পর্যাপ্ত টাকা না থাকা"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_030",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "Choose the correct spelling:",
+    "options": {
+      "A": "Exhilarating",
+      "B": "Exhilaraiting",
+      "C": "Exhailarating",
+      "D": "Exahilaraiting"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_031",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "কোনটি রবীন্দ্রনাথ ঠাকুর রচিত উপন্যাস?",
+    "options": {
+      "A": "চোরাবালি",
+      "B": "ডাকঘর",
+      "C": "অচলায়তন",
+      "D": "চোখের বালি"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_032",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "'Jettison' বলতে কী বোঝায়? (What is meant by Jettison?)",
+    "options": {
+      "A": "পণ্য ক্রয় (Goods purchase)",
+      "B": "পণ্য বোঝাই (Goods loading)",
+      "C": "পণ্য স্থানান্তর (Goods shipment)",
+      "D": "পণ্য নিক্ষেপ (Goods throwing)"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_033",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "নিচের কোনটি একমালিকানা কারবারের বৈশিষ্ট্য নয়?",
+    "options": {
+      "A": "সীমাবদ্ধ দায়",
+      "B": "সহজ গঠন",
+      "C": "নিয়ন্ত্রিত মুনাফা",
+      "D": "মালিকের পূর্ণ নিয়ন্ত্রন"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_034",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "The tall gentleman ____ by the door is the bank manager.",
+    "options": {
+      "A": "who standing",
+      "B": "is standing",
+      "C": "stands",
+      "D": "standing"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_035",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "পরিভাষার ক্ষেত্রে নিচের কোনটি ভুল?",
+    "options": {
+      "A": "Canon-প্রশংসা",
+      "B": "Gypsy-বেদে",
+      "C": "Index -নির্ঘণ্ট",
+      "D": "Taboo-নিষিদ্ধ"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_036",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "কোনটি বিলম্বিত মুনাফাজাতীয় খরচ?",
+    "options": {
+      "A": "অবচয়",
+      "B": "অবলোপন",
+      "C": "প্রাথমিক খরচ",
+      "D": "অগ্রিম প্রদত্ত ভাড়া"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_037",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "The patient's blood pressure was ____.",
+    "options": {
+      "A": "so high to ignore",
+      "B": "much higher to ignore",
+      "C": "too high to ignore",
+      "D": "more high to ignore"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_038",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "হার্জবার্গের দ্বি-উপাদান তত্ত্ব অনুযায়ী বেতন ও কাজের পরিবেশ হলো ____।",
+    "options": {
+      "A": "প্রেষণার উপাদান",
+      "B": "রক্ষণাবেক্ষণ বিষয়ক উপাদান",
+      "C": "আত্ম-বাস্তবায়ন চাহিদা",
+      "D": "বিকাশমূলক উপাদান"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_039",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "একটি যন্ত্রপাতির ক্রয়মূল্য ৬০,০০০ টাকা। এর ব্যবহারীকর জীবনকাল ১০ বছর এবং ভগ্নাবশেষ মূল্য ৫,০০০ টাকা। বর্ষ সংখ্যার সমষ্টি পদ্ধতি ব্যয় করলে ৮ম বর্ষে অবচয়ের পরিমাণ কত হবে?",
+    "options": {
+      "A": "৬,৮৭৫ টাকা",
+      "B": "৩,০০০ টাকা",
+      "C": "৫,৫০০ টাকা",
+      "D": "২,০০০ টাকা"
+    },
+    "correctAnswer": "B",
+    "explanation": "অবচয়যোগ্য মূল্য $= 55000$। বর্ষ সংখ্যার সমষ্টি $= 55$। ৮ম বছরের অবচয় $= 55000 \\times \\frac{3}{55} = 3000$ টাকা।",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_040",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "নিচের কোনটি মুনাফা জাতীয় ব্যয়?",
+    "options": {
+      "A": "মেশিনের ক্রয়মূল্য",
+      "B": "মেশিনের বীমা খরচ",
+      "C": "মেশিনের আমদানী শুল্ক",
+      "D": "মেশিনের সংস্থাপন ব্যয়"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_041",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "নিচের কোনটি পরিবর্তনশীল ব্যয়?",
+    "options": {
+      "A": "বিমা খরচ",
+      "B": "ব্যবস্থাপকের বেতন",
+      "C": "প্রত্যক্ষ কাঁচামাল",
+      "D": "কলকজার সরলরৈখিক অবচয়"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_042",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "The doctor suggested that the patient ____ weight.",
+    "options": {
+      "A": "should losing",
+      "B": "loss",
+      "C": "lose",
+      "D": "would lost"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_043",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "দ্বিস্বরধ্বনিযুক্ত শব্দ কোনটি?",
+    "options": {
+      "A": "তৈল",
+      "B": "রক্ষক",
+      "C": "স্বর্ণ",
+      "D": "আবরণ"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_044",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "কাজী নজরুল ইসলামের 'বিদ্রোহী' কবিতাটি কোন ছন্দে রচিত?",
+    "options": {
+      "A": "স্বরবৃত্ত",
+      "B": "অক্ষরবৃত্ত",
+      "C": "মাত্রাবৃত্ত",
+      "D": "স্বরাক্ষর"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_045",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "নিচের কোনটি প্রতি হিসাবের উদাহরণ নয়?",
+    "options": {
+      "A": "পুঞ্জীভূত অবচয়",
+      "B": "উত্তোলন",
+      "C": "অনুপার্জিত আয়",
+      "D": "বিক্রয় ফেরত"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_046",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "What is the meaning of the idiom 'To call it a day'?",
+    "options": {
+      "A": "Stop working on something",
+      "B": "Work hard for something",
+      "C": "Start working on something",
+      "D": "Restart working on something"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_047",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "বিমা ব্যবসায়ের মূল ভিত্তি কী?",
+    "options": {
+      "A": "মুনাফা",
+      "B": "ঝুঁকি বণ্টন",
+      "C": "সেবা প্রদান",
+      "D": "বিনিয়োগ"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_048",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "কোন হস্তান্তরযোগ্য দলিল একই পক্ষের নিকট দুইবার উপস্থাপন করতে হয়?",
+    "options": {
+      "A": "অঙ্গীকারপত্র",
+      "B": "বিনিময় বিল",
+      "C": "লভ্যাংশ পরোয়ানা",
+      "D": "চেক"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_049",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "Even as a child, sleep ____ Sumana.",
+    "options": {
+      "A": "liked",
+      "B": "eluded",
+      "C": "distrubed",
+      "D": "loved"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_050",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "একটি ফার্মের নিট মুনাফা ৬,০০০ টাকা এবং করের হার ৪০% হলে কর-পূর্ব মুনাফা হবে–",
+    "options": {
+      "A": "১০,০০০ টাকা",
+      "B": "২,০০০ টাকা",
+      "C": "৭,৯৪২ টাকা",
+      "D": "৩,০০০ টাকা"
+    },
+    "correctAnswer": "A",
+    "explanation": "কর-পূর্ব মুনাফা $= \\frac{6000}{1 - 0.40} = 10000$ টাকা।",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_051",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "ব্যবস্থাপনার কোন নীতি শ্রমিক ও ব্যবস্থাপনার মধ্যে সমতার গুরুত্ব দেয়?",
+    "options": {
+      "A": "আদেশের একতা",
+      "B": "দলগত মনোভাব",
+      "C": "ন্যায়পরায়ণতা",
+      "D": "শৃঙ্খলা"
+    },
+    "correctAnswer": "C",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_052",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "কোন নীতির অধীনে মালিকের ব্যক্তিগত লেনদেন এবং ব্যবসায়িক লেনদেনের মধ্যে পৃথকীকরণ করা হয়?",
+    "options": {
+      "A": "ব্যবসায়ের সত্তা নীতি",
+      "B": "রক্ষণশীলতার নীতি",
+      "C": "মুদ্রাভিত্তিক অনুমান",
+      "D": "ধারাবাহিকতা নীতি"
+    },
+    "correctAnswer": "A",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_053",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "প্রতিটি শেয়ার ১০০ টাকা মূল্যে ক্রয় করে এক বছর পর তা ১২৫ টাকায় বিক্রয় করা হল। শেয়ার প্রতি লভ্যাংশ প্রাপ্তি ৫ টাকা হলে মুনাফার হার কত?",
+    "options": {
+      "A": "২৫%",
+      "B": "২০%",
+      "C": "৩০%",
+      "D": "২৬%"
+    },
+    "correctAnswer": "C",
+    "explanation": "মোট আয় $= (125-100) + 5 = 30$ টাকা; মুনাফার হার $= \\frac{30}{100}\\times 100\\% = 30\\%$।",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_054",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "কোনটি ব্যবস্থাপনা চক্রের শেষ বা চূড়ান্ত ধাপ?",
+    "options": {
+      "A": "প্রেষণা",
+      "B": "নিয়ন্ত্রণ",
+      "C": "নির্দেশনা",
+      "D": "সমন্বয়"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_055",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "কোনটি স্থায়ী পরিকল্পনা?",
+    "options": {
+      "A": "বাজেট",
+      "B": "নীতি",
+      "C": "কর্মসূচি",
+      "D": "প্রকল্প"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_056",
+    "year": "practice",
+    "subject": "accounting",
+    "category": "du-ka",
+    "question": "কোনটি হাইব্রীড শেয়ার নামে পরিচিত?",
+    "options": {
+      "A": "বোনাস শেয়ার",
+      "B": "অগ্রাধিকার শেয়ার",
+      "C": "সাধারণ শেয়ার",
+      "D": "রাইট শেয়ার"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_057",
+    "year": "practice",
+    "subject": "bangla",
+    "category": "du-ka",
+    "question": "আঠারো বছর বয়স বেঁচে থাকে কীসে?",
+    "options": {
+      "A": "বেদনায়",
+      "B": "দুর্যোগে আর ঝড়ে",
+      "C": "আঘাতে",
+      "D": "অসহ্য বেদনায়"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_058",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "Choose the correct sentence:",
+    "options": {
+      "A": "Who belongs to the book?",
+      "B": "Whom does the book belong?",
+      "C": "To who the book belongs?",
+      "D": "Who does the book belong to?"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_059",
+    "year": "practice",
+    "subject": "management",
+    "category": "du-ka",
+    "question": "পেট্রোলিয়াম রিফাইনিং কোন শিল্পের উদাহরণ?",
+    "options": {
+      "A": "নিষ্কাশন শিল্প",
+      "B": "উৎপাদন শিল্প",
+      "C": "নির্মাণ শিল্প",
+      "D": "সেবা শিল্প"
+    },
+    "correctAnswer": "B",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
+  },
+  {
+    "id": "practice_chat_source_s3_060",
+    "year": "practice",
+    "subject": "english",
+    "category": "du-ka",
+    "question": "I asked him ____.",
+    "options": {
+      "A": "what name is his",
+      "B": "what was his name",
+      "C": "what is his name",
+      "D": "what his name was"
+    },
+    "correctAnswer": "D",
+    "explanation": "",
+    "source": "Medical Admission Question Practice — Set 3",
+    "difficulty": "medium"
   }
 ]
