@@ -8,6 +8,7 @@ const questions = JSON.parse(fs.readFileSync(path.join(root, 'data/questions.jso
 const duKaQuestions = JSON.parse(fs.readFileSync(path.join(root, 'data/du-ka-questions.json'), 'utf8'));
 assert.ok(Array.isArray(duKaQuestions), 'DU Ka dataset must be a separate JSON array.');
 const app = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
+const finalExam = fs.readFileSync(path.join(root, 'js/features/final-exam-type-lifetime.js'), 'utf8');
 const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
 
 const setupInitialization = app.indexOf('this.setup = {');
@@ -26,7 +27,7 @@ assert.ok(app.includes('q=>q.year===this.previousSelectedYear&&q.isPreviousYear&
   'The selected Previous Year category must constrain the displayed paper.');
 assert.ok(app.includes('q.year === selectedYear && q.isPreviousYear && (!this.previousCategory || this.getQuestionCategory(q) === this.previousCategory)'),
   'The selected Previous Year category must constrain the quiz question pool.');
-assert.ok(app.includes("(!this.previousCategory || this.getQuestionCategory(q)===this.previousCategory)"),
+assert.ok(finalExam.includes("(!this.previousCategory || this.getQuestionCategory(q)===this.previousCategory)"),
   'The timed Previous Year exam must exclude other admission categories from the selected year.');
 assert.ok(app.includes('renderQuestionBankCategoryPicker()'), 'Question Bank must use a category-first picker.');
 assert.ok(app.includes('updateQuestionBankFilters()'), 'Question Bank filters must be rebuilt for the selected admission category.');
